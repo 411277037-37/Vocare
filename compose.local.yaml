@@ -1,0 +1,83 @@
+name: vocare-local
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vocare
+      POSTGRES_USER: vocare_user
+      POSTGRES_PASSWORD: vocare_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - vocare_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vocare_user -d vocare"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  setup:
+    image: vocare-backend-local
+    build: ./backend
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["alembic upgrade head && python scripts/ensure_demo.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: &backend-environment
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://vocare_user:vocare_password@postgres:5432/vocare
+      JWT_SECRET: vocare-local-development-secret-change-before-any-public-use-2026
+      ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      ALLOWED_HOSTS: localhost,127.0.0.1,backend,testserver
+      API_DOCS_ENABLED: "true"
+      HSTS_ENABLED: "false"
+      LOG_FORMAT: text
+
+  backend:
+    image: vocare-backend-local
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    environment: *backend-environment
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    image: vocare-frontend-local
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.local
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VOCARE_BACKEND_PROXY_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+
+  verify:
+    image: vocare-backend-local
+    profiles: ["tools"]
+    entrypoint: ["python", "scripts/verify_local_stack.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: *backend-environment
+
+  reset-demo:
+    image: vocare-backend-local
+    profiles: ["tools"]
+    entrypoint: ["python", "scripts/seed_demo.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: *backend-environment
+
+volumes:
+  vocare_postgres_data:

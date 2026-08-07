@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import os
+from contextlib import contextmanager
+from typing import Iterator
+
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.config import settings
+
+
+def create_database_engine(database_url: str | None = None) -> Engine:
+    connect_args = (
+        {"prepare_threshold": None}
+        if os.getenv("VOCARE_TEST_EPHEMERAL_PGLITE") == "1"
+        else {}
+    )
+    return create_engine(
+        database_url or settings.database_url,
+        pool_pre_ping=True,
+        pool_size=settings.database_pool_size,
+        max_overflow=settings.database_max_overflow,
+        pool_timeout=settings.database_pool_timeout_seconds,
+        pool_recycle=settings.database_pool_recycle_seconds,
+        connect_args=connect_args,
+    )
+
+
+engine = create_database_engine()
+SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+
+
+@contextmanager
+def transaction(
+    session_factory: sessionmaker[Session] | None = None,
+) -> Iterator[Session]:
+    factory = session_factory or SessionLocal
+    session = factory()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def check_database(database_engine: Engine | None = None) -> None:
+    with (database_engine or engine).connect() as connection:
+        connection.execute(text("SELECT 1"))

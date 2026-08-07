@@ -1,0 +1,477 @@
+from __future__ import annotations
+
+from datetime import date, datetime, time
+from typing import Any
+
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Numeric,
+    String,
+    Text,
+    Time,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Senior(Base):
+    __tablename__ = "seniors"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    birth_date: Mapped[date | None] = mapped_column(Date)
+    phone: Mapped[str | None] = mapped_column(String(30))
+    preferred_language: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="zh-TW"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class FamilyMember(Base):
+    __tablename__ = "family_members"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    relationship_label: Mapped[str] = mapped_column(String(30), nullable=False)
+    phone: Mapped[str | None] = mapped_column(String(30))
+    email: Mapped[str | None] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class UserAccount(Base):
+    __tablename__ = "user_accounts"
+    __table_args__ = (
+        CheckConstraint("role IN ('senior', 'family')", name="ck_user_accounts_role"),
+        CheckConstraint(
+            "(role = 'senior' AND senior_id IS NOT NULL AND family_member_id IS NULL) "
+            "OR (role = 'family' AND family_member_id IS NOT NULL AND senior_id IS NULL)",
+            name="ck_user_accounts_profile_for_role",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String(254), nullable=False, unique=True)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
+    senior_id: Mapped[int | None] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), unique=True
+    )
+    family_member_id: Mapped[int | None] = mapped_column(
+        ForeignKey("family_members.id", ondelete="CASCADE"), unique=True
+    )
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class AuthSession(Base):
+    __tablename__ = "auth_sessions"
+    __table_args__ = (
+        Index("idx_auth_sessions_account", "account_id"),
+        Index("idx_auth_sessions_refresh_hash", "refresh_token_hash", unique=True),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(
+        ForeignKey("user_accounts.id", ondelete="CASCADE"), nullable=False
+    )
+    refresh_token_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class PasswordResetToken(Base):
+    __tablename__ = "password_reset_tokens"
+    __table_args__ = (
+        Index("idx_password_reset_tokens_account", "account_id", "created_at"),
+        Index("idx_password_reset_tokens_hash", "token_hash", unique=True),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(
+        ForeignKey("user_accounts.id", ondelete="CASCADE"), nullable=False
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class SeniorSettings(Base):
+    __tablename__ = "senior_settings"
+    __table_args__ = (
+        CheckConstraint(
+            "font_scale BETWEEN 0.8 AND 2.0", name="ck_senior_settings_font_scale"
+        ),
+        CheckConstraint(
+            "(do_not_disturb_start IS NULL AND do_not_disturb_end IS NULL) OR "
+            "(do_not_disturb_start IS NOT NULL AND do_not_disturb_end IS NOT NULL)",
+            name="ck_senior_settings_dnd_pair",
+        ),
+    )
+
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), primary_key=True
+    )
+    interface_language: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="zh-TW"
+    )
+    timezone: Mapped[str] = mapped_column(
+        String(50), nullable=False, server_default="Asia/Taipei"
+    )
+    font_scale: Mapped[float] = mapped_column(
+        Numeric(3, 2), nullable=False, server_default="1.00"
+    )
+    voice_playback_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    microphone_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+    camera_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+    do_not_disturb_start: Mapped[time | None] = mapped_column(Time)
+    do_not_disturb_end: Mapped[time | None] = mapped_column(Time)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+
+class FamilyInvitation(Base):
+    __tablename__ = "family_invitations"
+    __table_args__ = (
+        CheckConstraint("use_count >= 0", name="ck_family_invitations_use_count"),
+        Index("idx_family_invitations_senior", "senior_id", "created_at"),
+        Index("idx_family_invitations_code_hash", "code_hash", unique=True),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    code_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    can_view_health: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_receive_alerts: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    use_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class DataAccessLog(Base):
+    __tablename__ = "data_access_logs"
+    __table_args__ = (
+        CheckConstraint("actor_role IN ('senior', 'family')", name="ck_access_logs_role"),
+        CheckConstraint(
+            "resource_type IN ('daily_summary', 'medications', 'medication_records', "
+            "'life_statuses', 'check_ins', 'weekly_trend')",
+            name="ck_access_logs_resource_type",
+        ),
+        Index("idx_access_logs_senior_time", "senior_id", "accessed_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    actor_account_id: Mapped[int] = mapped_column(
+        ForeignKey("user_accounts.id", ondelete="CASCADE"), nullable=False
+    )
+    actor_role: Mapped[str] = mapped_column(String(20), nullable=False)
+    resource_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    accessed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class SeniorFamilyLink(Base):
+    __tablename__ = "senior_family_links"
+
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), primary_key=True
+    )
+    family_member_id: Mapped[int] = mapped_column(
+        ForeignKey("family_members.id", ondelete="CASCADE"), primary_key=True
+    )
+    can_view_health: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_receive_alerts: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class Medication(Base):
+    __tablename__ = "medications"
+    __table_args__ = (Index("idx_medications_senior", "senior_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    dosage: Mapped[str] = mapped_column(String(100), nullable=False)
+    instruction: Mapped[str | None] = mapped_column(String(300))
+    reminder_times: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class MedicationRecord(Base):
+    __tablename__ = "medication_records"
+    __table_args__ = (
+        UniqueConstraint(
+            "medication_id", "scheduled_at", name="uq_medication_record_schedule"
+        ),
+        CheckConstraint(
+            "status IN ('pending', 'snoozed', 'taken', 'missed', 'skipped')",
+            name="ck_medication_records_status",
+        ),
+        Index("idx_records_senior_time", "senior_id", "scheduled_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    medication_id: Mapped[int] = mapped_column(
+        ForeignKey("medications.id", ondelete="CASCADE"), nullable=False
+    )
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    scheduled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    taken_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    snoozed_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    missed_alert_id: Mapped[int | None] = mapped_column(
+        ForeignKey("alerts.id", ondelete="SET NULL")
+    )
+    note: Mapped[str | None] = mapped_column(String(300))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+
+class Reminder(Base):
+    __tablename__ = "reminders"
+    __table_args__ = (
+        CheckConstraint(
+            "reminder_type IN ('appointment', 'hydration', 'meal', 'rest', 'other')",
+            name="ck_reminders_type",
+        ),
+        CheckConstraint(
+            "status IN ('pending', 'snoozed', 'completed', 'missed', 'cancelled')",
+            name="ck_reminders_status",
+        ),
+        CheckConstraint(
+            "missed_after_minutes BETWEEN 1 AND 1440",
+            name="ck_reminders_missed_after_minutes",
+        ),
+        Index("idx_reminders_senior_time", "senior_id", "scheduled_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    reminder_type: Mapped[str] = mapped_column(String(30), nullable=False)
+    title: Mapped[str] = mapped_column(String(100), nullable=False)
+    description: Mapped[str | None] = mapped_column(String(500))
+    scheduled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="pending"
+    )
+    missed_after_minutes: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default="30"
+    )
+    snoozed_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+
+class LifeStatus(Base):
+    __tablename__ = "life_statuses"
+    __table_args__ = (
+        CheckConstraint(
+            "category IN ('hydration', 'meal', 'sleep', 'discomfort')",
+            name="ck_life_statuses_category",
+        ),
+        CheckConstraint(
+            "meal_status IS NULL OR meal_status IN ('finished', 'partial', 'skipped')",
+            name="ck_life_statuses_meal_status",
+        ),
+        CheckConstraint(
+            "amount_ml IS NULL OR amount_ml BETWEEN 1 AND 5000",
+            name="ck_life_statuses_amount_ml",
+        ),
+        CheckConstraint(
+            "sleep_hours IS NULL OR sleep_hours BETWEEN 0 AND 24",
+            name="ck_life_statuses_sleep_hours",
+        ),
+        CheckConstraint(
+            "discomfort_level IS NULL OR discomfort_level BETWEEN 0 AND 10",
+            name="ck_life_statuses_discomfort_level",
+        ),
+        CheckConstraint(
+            "(category = 'hydration' AND amount_ml IS NOT NULL AND meal_status IS NULL "
+            "AND sleep_hours IS NULL AND discomfort_level IS NULL) OR "
+            "(category = 'meal' AND amount_ml IS NULL AND meal_status IS NOT NULL "
+            "AND sleep_hours IS NULL AND discomfort_level IS NULL) OR "
+            "(category = 'sleep' AND amount_ml IS NULL AND meal_status IS NULL "
+            "AND sleep_hours IS NOT NULL AND discomfort_level IS NULL) OR "
+            "(category = 'discomfort' AND amount_ml IS NULL AND meal_status IS NULL "
+            "AND sleep_hours IS NULL AND discomfort_level IS NOT NULL)",
+            name="ck_life_statuses_value_for_category",
+        ),
+        Index("idx_life_statuses_senior_time", "senior_id", "recorded_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    category: Mapped[str] = mapped_column(String(30), nullable=False)
+    amount_ml: Mapped[int | None] = mapped_column(Integer)
+    meal_status: Mapped[str | None] = mapped_column(String(20))
+    sleep_hours: Mapped[float | None] = mapped_column(Numeric(4, 2))
+    discomfort_level: Mapped[int | None] = mapped_column(Integer)
+    note: Mapped[str | None] = mapped_column(String(300))
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class CheckIn(Base):
+    __tablename__ = "check_ins"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('safe', 'need_help', 'no_response')",
+            name="ck_check_ins_status",
+        ),
+        Index("idx_check_ins_senior_time", "senior_id", "checked_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    note: Mapped[str | None] = mapped_column(String(300))
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class Alert(Base):
+    __tablename__ = "alerts"
+    __table_args__ = (
+        CheckConstraint(
+            "alert_type IN ('medication', 'check_in', 'health', 'fall', 'device')",
+            name="ck_alerts_type",
+        ),
+        CheckConstraint(
+            "severity IN ('info', 'warning', 'critical')",
+            name="ck_alerts_severity",
+        ),
+        CheckConstraint(
+            "status IN ('open', 'acknowledged', 'resolved')",
+            name="ck_alerts_status",
+        ),
+        Index("idx_alerts_senior_status", "senior_id", "status"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    alert_type: Mapped[str] = mapped_column(String(30), nullable=False)
+    severity: Mapped[str] = mapped_column(String(20), nullable=False)
+    title: Mapped[str] = mapped_column(String(100), nullable=False)
+    message: Mapped[str] = mapped_column(String(500), nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="open"
+    )
+    handled_by_family_member_id: Mapped[int | None] = mapped_column(
+        ForeignKey("family_members.id", ondelete="SET NULL")
+    )
+    handled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class Message(Base):
+    __tablename__ = "messages"
+    __table_args__ = (
+        CheckConstraint(
+            "sender_role IN ('senior', 'family')", name="ck_messages_sender_role"
+        ),
+        Index("idx_messages_pair", "senior_id", "family_member_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    family_member_id: Mapped[int] = mapped_column(
+        ForeignKey("family_members.id", ondelete="CASCADE"), nullable=False
+    )
+    sender_role: Mapped[str] = mapped_column(String(20), nullable=False)
+    content: Mapped[str] = mapped_column(String(1000), nullable=False)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+def model_dict(instance: Base) -> dict[str, Any]:
+    return {
+        column.name: getattr(instance, column.name)
+        for column in instance.__table__.columns
+    }

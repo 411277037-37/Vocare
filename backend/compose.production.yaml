@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vocare
+      POSTGRES_USER: vocare_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - vocare_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vocare_user -d vocare"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?ALLOWED_ORIGINS is required}
+      ALLOWED_HOSTS: localhost,127.0.0.1,${ALLOWED_HOSTS:?ALLOWED_HOSTS is required}
+      PASSWORD_RESET_EXPOSE_TOKEN: "false"
+      API_DOCS_ENABLED: "false"
+      HSTS_ENABLED: "true"
+      LOG_FORMAT: json
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - backend
+
+  backup:
+    build: .
+    profiles: ["backup"]
+    entrypoint: ["python", "scripts/backup_database.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?ALLOWED_ORIGINS is required}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:?ALLOWED_HOSTS is required}
+      PASSWORD_RESET_EXPOSE_TOKEN: "false"
+      BACKUP_DIRECTORY: /backups
+      BACKUP_RETENTION_COUNT: ${BACKUP_RETENTION_COUNT:-14}
+    volumes:
+      - vocare_backups:/backups
+    networks:
+      - backend
+
+volumes:
+  vocare_postgres_data:
+  vocare_backups:
+
+networks:
+  backend:
+    internal: true

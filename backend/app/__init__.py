@@ -1,0 +1,2 @@
+"""VoCare backend application package."""
+

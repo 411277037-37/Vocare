@@ -1,0 +1,769 @@
+from __future__ import annotations
+
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
+from datetime import date
+from typing import Annotated, Literal
+
+from fastapi import Depends, FastAPI, Query, Request, Response, status
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from app.config import settings
+from app.database import check_database
+from app.dependencies import get_current_user
+from app.http_controls import (
+    RequestControlsMiddleware,
+    configure_logging,
+    error_response,
+    install_exception_handlers,
+)
+from app.schemas import (
+    AlertCreate,
+    AlertOut,
+    AlertUpdate,
+    AuthUser,
+    ChangePasswordRequest,
+    CheckInCreate,
+    CheckInOut,
+    DataAccessLogOut,
+    DailySummary,
+    FamilyInvitationCreate,
+    FamilyInvitationCreated,
+    FamilyInvitationOut,
+    FamilyInvitationRedeem,
+    FamilyLinkCreate,
+    FamilyLinkOut,
+    FamilyLinkUpdate,
+    FamilyMemberOut,
+    FamilyRegister,
+    FamilyMemberUpdate,
+    LoginRequest,
+    LifeStatusCreate,
+    LifeStatusOut,
+    MedicationCreate,
+    MedicationOut,
+    MedicationRecordCreate,
+    MedicationRecordAction,
+    MedicationRecordOut,
+    MedicationUpdate,
+    MessageCreate,
+    MessageOut,
+    ReminderAction,
+    ReminderCreate,
+    ReminderOut,
+    RefreshTokenRequest,
+    PasswordResetConfirm,
+    PasswordResetRequest,
+    PasswordResetRequested,
+    SeniorOut,
+    SeniorRegister,
+    SeniorUpdate,
+    SeniorSettingsOut,
+    SeniorSettingsUpdate,
+    TokenResponse,
+    WeeklyTrendSummary,
+)
+from app.security import create_access_token, validate_security_settings
+from app.services import (
+    AuthenticationError,
+    AuthorizationError,
+    VoCareService,
+)
+
+
+service = VoCareService()
+CurrentUser = Annotated[AuthUser, Depends(get_current_user)]
+logger = logging.getLogger(__name__)
+configure_logging()
+
+
+async def _reminder_scan_loop() -> None:
+    while True:
+        try:
+            await asyncio.to_thread(service.process_due_reminders)
+        except Exception:
+            logger.exception("提醒排程掃描失敗")
+        await asyncio.sleep(max(settings.reminder_scan_interval_seconds, 5))
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    validate_security_settings()
+    check_database()
+    reminder_task = asyncio.create_task(_reminder_scan_loop())
+    try:
+        yield
+    finally:
+        reminder_task.cancel()
+        with suppress(asyncio.CancelledError):
+            await reminder_task
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description="VoCare 長者智慧陪伴照護系統後端 API",
+    lifespan=lifespan,
+    docs_url="/docs" if settings.api_docs_enabled else None,
+    redoc_url="/redoc" if settings.api_docs_enabled else None,
+    openapi_url="/openapi.json" if settings.api_docs_enabled else None,
+)
+
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(settings.allowed_origins),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.add_middleware(RequestControlsMiddleware)
+install_exception_handlers(app)
+
+
+def _token_response(account: dict, auth_session: dict | None = None) -> dict:
+    auth_session = auth_session or service.create_auth_session(account["account_id"])
+    token, expires_in = create_access_token(
+        account_id=account["account_id"],
+        role=account["role"],
+        profile_id=account["profile_id"],
+        session_id=auth_session["session_id"],
+    )
+    return {
+        "access_token": token,
+        "refresh_token": auth_session["refresh_token"],
+        "token_type": "bearer",
+        "expires_in": expires_in,
+        "refresh_expires_in": auth_session["refresh_expires_in"],
+        "user": account,
+    }
+
+
+@app.get("/health", tags=["System"])
+def health() -> dict[str, str]:
+    return {
+        "status": "ok",
+        "service": settings.app_name,
+        "version": settings.app_version,
+    }
+
+
+@app.get("/health/live", tags=["System"])
+def health_live() -> dict[str, str]:
+    return {
+        "status": "ok",
+        "service": settings.app_name,
+        "version": settings.app_version,
+    }
+
+
+@app.get("/health/ready", tags=["System"])
+def health_ready(request: Request):
+    try:
+        check_database()
+    except Exception:
+        logger.exception(
+            "資料庫就緒檢查失敗",
+            extra={"request_id": getattr(request.state, "request_id", None)},
+        )
+        return error_response(
+            request,
+            status_code=503,
+            code="database_unavailable",
+            message="服務尚未就緒",
+        )
+    return {
+        "status": "ready",
+        "service": settings.app_name,
+        "version": settings.app_version,
+        "checks": {"database": "ok"},
+    }
+
+
+@app.post(
+    "/api/v1/auth/register/senior",
+    response_model=TokenResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["Authentication"],
+)
+def register_senior(payload: SeniorRegister):
+    return _token_response(service.register_senior(payload.model_dump()))
+
+
+@app.post(
+    "/api/v1/auth/register/family",
+    response_model=TokenResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["Authentication"],
+)
+def register_family(payload: FamilyRegister):
+    return _token_response(service.register_family(payload.model_dump()))
+
+
+@app.post(
+    "/api/v1/auth/login", response_model=TokenResponse, tags=["Authentication"]
+)
+def login(payload: LoginRequest):
+    return _token_response(service.authenticate(str(payload.email), payload.password))
+
+
+@app.post(
+    "/api/v1/auth/refresh", response_model=TokenResponse, tags=["Authentication"]
+)
+def refresh_token(payload: RefreshTokenRequest):
+    refreshed = service.refresh_auth_session(payload.refresh_token)
+    return _token_response(refreshed["account"], refreshed)
+
+
+@app.post(
+    "/api/v1/auth/logout",
+    status_code=status.HTTP_204_NO_CONTENT,
+    tags=["Authentication"],
+)
+def logout(current_user: CurrentUser):
+    if current_user.session_id is None:
+        raise AuthenticationError("登入工作階段不存在")
+    service.revoke_auth_session(current_user.account_id, current_user.session_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.post(
+    "/api/v1/auth/change-password",
+    status_code=status.HTTP_204_NO_CONTENT,
+    tags=["Authentication"],
+)
+def change_password(payload: ChangePasswordRequest, current_user: CurrentUser):
+    service.change_password(
+        current_user, payload.current_password, payload.new_password
+    )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.post(
+    "/api/v1/auth/forgot-password",
+    response_model=PasswordResetRequested,
+    response_model_exclude_none=True,
+    status_code=status.HTTP_202_ACCEPTED,
+    tags=["Authentication"],
+)
+def forgot_password(payload: PasswordResetRequest):
+    reset_token = service.request_password_reset(str(payload.email))
+    return {
+        "message": "若此 Email 已註冊，系統已建立密碼重設請求",
+        "reset_token": (
+            reset_token if settings.password_reset_expose_token else None
+        ),
+        "expires_in": (
+            settings.password_reset_token_expire_minutes * 60
+            if reset_token and settings.password_reset_expose_token
+            else None
+        ),
+    }
+
+
+@app.post(
+    "/api/v1/auth/reset-password",
+    status_code=status.HTTP_204_NO_CONTENT,
+    tags=["Authentication"],
+)
+def reset_password(payload: PasswordResetConfirm):
+    service.reset_password(payload.reset_token, payload.new_password)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.get("/api/v1/auth/me", response_model=AuthUser, tags=["Authentication"])
+def me(current_user: CurrentUser):
+    return current_user
+
+
+@app.get("/api/v1/seniors", response_model=list[SeniorOut], tags=["Seniors"])
+def list_seniors(current_user: CurrentUser):
+    return service.list_accessible_seniors(current_user)
+
+
+@app.get("/api/v1/seniors/{senior_id}", response_model=SeniorOut, tags=["Seniors"])
+def get_senior(senior_id: int, current_user: CurrentUser):
+    service.authorize_senior_access(current_user, senior_id)
+    return service.get_senior(senior_id)
+
+
+@app.patch(
+    "/api/v1/seniors/{senior_id}", response_model=SeniorOut, tags=["Seniors"]
+)
+def update_senior_profile(
+    senior_id: int, payload: SeniorUpdate, current_user: CurrentUser
+):
+    return service.update_senior_profile(
+        current_user, senior_id, payload.model_dump(exclude_unset=True)
+    )
+
+
+@app.get(
+    "/api/v1/family-members", response_model=list[FamilyMemberOut], tags=["Family"]
+)
+def list_family_members(
+    current_user: CurrentUser,
+    senior_id: int | None = Query(default=None, gt=0),
+):
+    target_senior_id = senior_id
+    if target_senior_id is None:
+        if current_user.role != "senior":
+            raise AuthorizationError("家屬查詢必須指定已綁定的長者")
+        target_senior_id = current_user.profile_id
+    service.authorize_senior_access(current_user, target_senior_id)
+    return service.list_family_members(target_senior_id)
+
+
+@app.patch(
+    "/api/v1/family-members/{family_member_id}",
+    response_model=FamilyMemberOut,
+    tags=["Family"],
+)
+def update_family_profile(
+    family_member_id: int,
+    payload: FamilyMemberUpdate,
+    current_user: CurrentUser,
+):
+    return service.update_family_profile(
+        current_user,
+        family_member_id,
+        payload.model_dump(exclude_unset=True),
+    )
+
+
+@app.post(
+    "/api/v1/family-links",
+    response_model=FamilyLinkOut,
+    status_code=201,
+    tags=["Family"],
+)
+def link_family(payload: FamilyLinkCreate, current_user: CurrentUser):
+    service.authorize_family_link(current_user, payload.senior_id)
+    return service.link_family(payload.model_dump())
+
+
+@app.patch(
+    "/api/v1/family-links/{senior_id}/{family_member_id}",
+    response_model=FamilyLinkOut,
+    tags=["Family"],
+)
+def update_family_link(
+    senior_id: int,
+    family_member_id: int,
+    payload: FamilyLinkUpdate,
+    current_user: CurrentUser,
+):
+    service.authorize_family_link(current_user, senior_id)
+    return service.update_family_link(
+        senior_id,
+        family_member_id,
+        payload.model_dump(exclude_unset=True),
+    )
+
+
+@app.delete(
+    "/api/v1/family-links/{senior_id}/{family_member_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    tags=["Family"],
+)
+def delete_family_link(
+    senior_id: int,
+    family_member_id: int,
+    current_user: CurrentUser,
+):
+    service.authorize_family_link(current_user, senior_id)
+    service.delete_family_link(senior_id, family_member_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.post(
+    "/api/v1/seniors/{senior_id}/family-invitations",
+    response_model=FamilyInvitationCreated,
+    status_code=status.HTTP_201_CREATED,
+    tags=["Family"],
+)
+def create_family_invitation(
+    senior_id: int,
+    payload: FamilyInvitationCreate,
+    current_user: CurrentUser,
+):
+    service.authorize_family_link(current_user, senior_id)
+    return service.create_family_invitation(senior_id, payload.model_dump())
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/family-invitations",
+    response_model=list[FamilyInvitationOut],
+    tags=["Family"],
+)
+def list_family_invitations(senior_id: int, current_user: CurrentUser):
+    service.authorize_family_link(current_user, senior_id)
+    return service.list_family_invitations(senior_id)
+
+
+@app.delete(
+    "/api/v1/seniors/{senior_id}/family-invitations/{invitation_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    tags=["Family"],
+)
+def revoke_family_invitation(
+    senior_id: int,
+    invitation_id: int,
+    current_user: CurrentUser,
+):
+    service.authorize_family_link(current_user, senior_id)
+    service.revoke_family_invitation(senior_id, invitation_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.post(
+    "/api/v1/family-invitations/redeem",
+    response_model=FamilyLinkOut,
+    tags=["Family"],
+)
+def redeem_family_invitation(
+    payload: FamilyInvitationRedeem,
+    current_user: CurrentUser,
+):
+    return service.redeem_family_invitation(
+        current_user, payload.invitation_code
+    )
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/settings",
+    response_model=SeniorSettingsOut,
+    tags=["Settings"],
+)
+def get_senior_settings(senior_id: int, current_user: CurrentUser):
+    service.authorize_family_link(current_user, senior_id)
+    return service.get_senior_settings(senior_id)
+
+
+@app.patch(
+    "/api/v1/seniors/{senior_id}/settings",
+    response_model=SeniorSettingsOut,
+    tags=["Settings"],
+)
+def update_senior_settings(
+    senior_id: int,
+    payload: SeniorSettingsUpdate,
+    current_user: CurrentUser,
+):
+    service.authorize_family_link(current_user, senior_id)
+    return service.update_senior_settings(
+        senior_id, payload.model_dump(exclude_unset=True)
+    )
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/access-logs",
+    response_model=list[DataAccessLogOut],
+    tags=["Privacy"],
+)
+def list_data_access_logs(
+    senior_id: int,
+    current_user: CurrentUser,
+    limit: int = Query(default=100, ge=1, le=200),
+):
+    service.authorize_family_link(current_user, senior_id)
+    return service.list_data_access_logs(senior_id, limit)
+
+
+@app.post(
+    "/api/v1/medications",
+    response_model=MedicationOut,
+    status_code=201,
+    tags=["Medication"],
+)
+def create_medication(payload: MedicationCreate, current_user: CurrentUser):
+    service.authorize_senior_access(current_user, payload.senior_id, "health")
+    return service.create_medication(payload.model_dump())
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/medications",
+    response_model=list[MedicationOut],
+    tags=["Medication"],
+)
+def list_medications(senior_id: int, current_user: CurrentUser, active_only: bool = True):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    result = service.list_medications(senior_id, active_only)
+    service.record_data_access(current_user, senior_id, "medications")
+    return result
+
+
+@app.patch(
+    "/api/v1/medications/{medication_id}",
+    response_model=MedicationOut,
+    tags=["Medication"],
+)
+def update_medication(
+    medication_id: int,
+    payload: MedicationUpdate,
+    current_user: CurrentUser,
+):
+    service.authorize_medication(current_user, medication_id)
+    return service.update_medication(
+        medication_id, payload.model_dump(exclude_unset=True)
+    )
+
+
+@app.post(
+    "/api/v1/medication-records",
+    response_model=MedicationRecordOut,
+    status_code=201,
+    tags=["Medication"],
+)
+def record_medication(payload: MedicationRecordCreate, current_user: CurrentUser):
+    service.authorize_medication(current_user, payload.medication_id)
+    return service.record_medication(payload.model_dump())
+
+
+@app.patch(
+    "/api/v1/medication-records/{record_id}",
+    response_model=MedicationRecordOut,
+    tags=["Medication"],
+)
+def update_medication_record(
+    record_id: int,
+    payload: MedicationRecordAction,
+    current_user: CurrentUser,
+):
+    service.authorize_medication_record(current_user, record_id)
+    return service.update_medication_record(
+        record_id, payload.model_dump(exclude_none=True)
+    )
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/medication-records",
+    response_model=list[MedicationRecordOut],
+    tags=["Medication"],
+)
+def list_medication_records(
+    senior_id: int,
+    current_user: CurrentUser,
+    target_date: date | None = Query(default=None, alias="date"),
+    limit: int = Query(default=100, ge=1, le=200),
+):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    result = service.list_medication_records(senior_id, target_date, limit)
+    service.record_data_access(current_user, senior_id, "medication_records")
+    return result
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/medication-schedule",
+    response_model=list[MedicationRecordOut],
+    tags=["Medication"],
+)
+def medication_schedule(
+    senior_id: int,
+    current_user: CurrentUser,
+    target_date: date = Query(alias="date"),
+):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    result = service.materialize_medication_schedule(senior_id, target_date)
+    service.record_data_access(current_user, senior_id, "medication_records")
+    return result
+
+
+@app.post(
+    "/api/v1/reminders",
+    response_model=ReminderOut,
+    status_code=201,
+    tags=["Reminders"],
+)
+def create_reminder(payload: ReminderCreate, current_user: CurrentUser):
+    service.authorize_senior_access(current_user, payload.senior_id, "health")
+    return service.create_reminder(payload.model_dump())
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/reminders",
+    response_model=list[ReminderOut],
+    tags=["Reminders"],
+)
+def list_reminders(
+    senior_id: int,
+    current_user: CurrentUser,
+    target_date: date | None = Query(default=None, alias="date"),
+    reminder_status: Literal[
+        "pending", "snoozed", "completed", "missed", "cancelled"
+    ]
+    | None = Query(default=None, alias="status"),
+    limit: int = Query(default=100, ge=1, le=200),
+):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    return service.list_reminders(senior_id, target_date, reminder_status, limit)
+
+
+@app.patch(
+    "/api/v1/reminders/{reminder_id}",
+    response_model=ReminderOut,
+    tags=["Reminders"],
+)
+def update_reminder(
+    reminder_id: int,
+    payload: ReminderAction,
+    current_user: CurrentUser,
+):
+    service.authorize_reminder(current_user, reminder_id)
+    return service.update_reminder(reminder_id, payload.model_dump(exclude_none=True))
+
+
+@app.post(
+    "/api/v1/life-statuses",
+    response_model=LifeStatusOut,
+    status_code=201,
+    tags=["Life Status"],
+)
+def create_life_status(payload: LifeStatusCreate, current_user: CurrentUser):
+    if current_user.role != "senior" or current_user.profile_id != payload.senior_id:
+        raise AuthorizationError("生活狀態只能由長者本人回報")
+    return service.create_life_status(payload.model_dump())
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/life-statuses",
+    response_model=list[LifeStatusOut],
+    tags=["Life Status"],
+)
+def list_life_statuses(
+    senior_id: int,
+    current_user: CurrentUser,
+    target_date: date | None = Query(default=None, alias="date"),
+    category: Literal["hydration", "meal", "sleep", "discomfort"]
+    | None = None,
+    limit: int = Query(default=100, ge=1, le=200),
+):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    result = service.list_life_statuses(senior_id, target_date, category, limit)
+    service.record_data_access(current_user, senior_id, "life_statuses")
+    return result
+
+
+@app.post(
+    "/api/v1/check-ins",
+    response_model=CheckInOut,
+    status_code=201,
+    tags=["Safety"],
+)
+def create_check_in(payload: CheckInCreate, current_user: CurrentUser):
+    if current_user.role != "senior" or current_user.profile_id != payload.senior_id:
+        raise AuthorizationError("平安回報只能由長者本人送出")
+    return service.create_check_in(payload.model_dump())
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/check-ins",
+    response_model=list[CheckInOut],
+    tags=["Safety"],
+)
+def list_check_ins(
+    senior_id: int,
+    current_user: CurrentUser,
+    target_date: date | None = Query(default=None, alias="date"),
+    limit: int = Query(default=100, ge=1, le=200),
+):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    result = service.list_check_ins(senior_id, target_date, limit)
+    service.record_data_access(current_user, senior_id, "check_ins")
+    return result
+
+
+@app.post(
+    "/api/v1/alerts", response_model=AlertOut, status_code=201, tags=["Alerts"]
+)
+def create_alert(payload: AlertCreate, current_user: CurrentUser):
+    service.authorize_senior_access(current_user, payload.senior_id, "alerts")
+    return service.create_alert(payload.model_dump())
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/alerts",
+    response_model=list[AlertOut],
+    tags=["Alerts"],
+)
+def list_alerts(
+    senior_id: int,
+    current_user: CurrentUser,
+    alert_status: Literal["open", "acknowledged", "resolved"] | None = Query(
+        default=None, alias="status"
+    ),
+):
+    service.authorize_senior_access(current_user, senior_id, "alerts")
+    return service.list_alerts(senior_id, alert_status)
+
+
+@app.patch("/api/v1/alerts/{alert_id}", response_model=AlertOut, tags=["Alerts"])
+def update_alert(alert_id: int, payload: AlertUpdate, current_user: CurrentUser):
+    service.authorize_alert_update(current_user, alert_id, payload.family_member_id)
+    return service.update_alert(alert_id, payload.model_dump())
+
+
+@app.post(
+    "/api/v1/messages", response_model=MessageOut, status_code=201, tags=["Messages"]
+)
+def create_message(payload: MessageCreate, current_user: CurrentUser):
+    expected_role = "senior" if current_user.role == "senior" else "family"
+    if payload.sender_role != expected_role:
+        raise AuthorizationError("留言的 sender_role 必須符合目前登入身分")
+    service.authorize_message_participant(
+        current_user, payload.senior_id, payload.family_member_id
+    )
+    return service.create_message(payload.model_dump())
+
+
+@app.get("/api/v1/messages", response_model=list[MessageOut], tags=["Messages"])
+def list_messages(
+    current_user: CurrentUser,
+    senior_id: int = Query(gt=0),
+    family_member_id: int = Query(gt=0),
+):
+    service.authorize_message_participant(
+        current_user, senior_id, family_member_id
+    )
+    return service.list_messages(senior_id, family_member_id)
+
+
+@app.patch(
+    "/api/v1/messages/{message_id}/read",
+    response_model=MessageOut,
+    tags=["Messages"],
+)
+def mark_message_read(message_id: int, current_user: CurrentUser):
+    return service.mark_message_read(current_user, message_id)
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/daily-summary",
+    response_model=DailySummary,
+    tags=["Dashboard"],
+)
+def daily_summary(
+    senior_id: int, current_user: CurrentUser, target_date: date = Query(alias="date")
+):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    result = service.daily_summary(senior_id, target_date)
+    service.record_data_access(current_user, senior_id, "daily_summary")
+    return result
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/weekly-trend",
+    response_model=WeeklyTrendSummary,
+    tags=["Dashboard"],
+)
+def weekly_trend(
+    senior_id: int,
+    current_user: CurrentUser,
+    end_date: date | None = Query(default=None),
+):
+    service.authorize_senior_access(current_user, senior_id, "health")
+    result = service.weekly_trend(senior_id, end_date)
+    service.record_data_access(current_user, senior_id, "weekly_trend")
+    return result

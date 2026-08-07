@@ -1,0 +1,77 @@
+# VoCare PostgreSQL 資料庫
+
+## 技術決定
+
+- 資料庫：PostgreSQL
+- Python ORM：SQLAlchemy 2
+- 驅動：Psycopg 3
+- 遷移：Alembic
+- 時間：資料庫存含時區時間；每日摘要依 `APP_TIMEZONE=Asia/Taipei` 換算日期
+- 用藥提醒時間：使用 PostgreSQL `JSONB` 儲存 `HH:MM` 陣列
+
+應用程式不再支援 SQLite，也不會產生 `.db` 檔案。
+
+## 資料表
+
+| 資料表 | 用途 |
+|---|---|
+| `seniors` | 長者基本資料 |
+| `family_members` | 家屬基本資料 |
+| `user_accounts` | 登入 Email、Argon2 密碼雜湊、角色及對應個人資料 |
+| `auth_sessions` | Refresh Token 雜湊、到期與撤銷狀態 |
+| `password_reset_tokens` | 一次性密碼重設 Token 雜湊、期限與使用狀態 |
+| `senior_family_links` | 長者與家屬綁定、查看與警報權限 |
+| `family_invitations` | 一次性家屬邀請碼雜湊、期限與預設授權 |
+| `senior_settings` | 字體、語言、時區、裝置權限與勿擾設定 |
+| `data_access_logs` | 家屬查看健康資料與摘要的稽核紀錄 |
+| `medications` | 用藥計畫與提醒時間 |
+| `medication_records` | 每個預定時段的服藥結果 |
+| `reminders` | 回診、喝水、吃飯、休息及其他一次性提醒與狀態 |
+| `life_statuses` | 飲水、飲食、睡眠與身體不適的結構化回報 |
+| `check_ins` | 每日平安回報 |
+| `alerts` | 藥物、平安、健康、跌倒與裝置警報 |
+| `messages` | 長者與家屬留言 |
+
+## 重要約束
+
+- 同一位家屬與長者只能綁定一次。
+- 登入 Email 不分大小寫儲存為小寫，且不可重複。
+- 每個長者或家屬個人資料最多對應一個登入帳號。
+- Refresh Token 只保存 SHA-256 雜湊；登出或改密碼會撤銷對應工作階段。
+- 密碼重設 Token 只保存 SHA-256 雜湊；同一帳號重新申請時舊 Token 失效，成功重設後撤銷所有登入工作階段。
+- 家屬邀請碼只保存 SHA-256 雜湊，單一邀請最多使用一次，且可到期或撤銷。
+- `senior` 帳號只能連到 `senior_id`；`family` 帳號只能連到 `family_member_id`。
+- 同一藥物的同一個 `scheduled_at` 只能回報一次。
+- 服藥時段支援 `pending`、`snoozed`、`taken`、`missed`、`skipped`；漏服警報 ID 會保存在原紀錄，防止重複建立。
+- 一般提醒支援 `pending`、`snoozed`、`completed`、`missed`、`cancelled`。
+- `life_statuses` 依類別限制只接受對應數值，例如飲水只能填 `amount_ml`，不會同時混入睡眠時數。
+- 刪除長者時，相關用藥、紀錄、回報、警報及訊息會連帶刪除。
+- 刪除家屬時，已處理警報仍保留，但處理者會設為空值。
+- API 狀態值同時受 Pydantic 與 PostgreSQL `CHECK` 約束保護。
+
+## 修改資料模型的流程
+
+先修改 `app/models.py`，再執行：
+
+```bash
+alembic revision --autogenerate -m "說明這次修改"
+alembic upgrade head
+alembic check
+python -m unittest discover -s tests -v
+```
+
+產生的遷移檔要先檢查內容，不能未閱讀就直接套用到正式資料庫。
+
+目前遷移順序：
+
+1. `20260807_0001`：PostgreSQL 初始 8 張表
+2. `20260807_0002`：登入帳號表
+3. `20260807_0003`：提醒、生活狀態及服藥狀態欄位
+4. `20260807_0004`：帳號工作階段、家屬邀請、長者設定與資料存取紀錄
+5. `20260807_0005`：密碼重設 Token 與七日趨勢存取紀錄類型
+
+v0.8.0 只新增部署、健康檢查、錯誤處理與備份能力；v1.0.0 進行最終驗收、安全修正與交付整理。兩版都沒有變更資料模型，因此不建立空的第六版遷移。
+
+## SQLite 舊資料
+
+v0.1.0 的 `data/vocare.db` 只含本機展示資料，因此 v0.2.0 不搬移該資料，改由 `python scripts/seed_demo.py` 在 PostgreSQL 重建展示資料。未來若已有真實使用者資料，必須另外撰寫一次性遷移腳本並驗證筆數，不能直接複製 `.db` 檔。

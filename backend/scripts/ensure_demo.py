@@ -1,0 +1,32 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+from sqlalchemy import select
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from app.database import transaction  # noqa: E402
+from app.models import UserAccount  # noqa: E402
+from scripts.seed_demo import main as seed_demo  # noqa: E402
+
+
+def main() -> None:
+    demo_emails = {"senior@vocare.demo", "family@vocare.demo"}
+    with transaction() as session:
+        existing = set(
+            session.scalars(
+                select(UserAccount.email).where(UserAccount.email.in_(demo_emails))
+            ).all()
+        )
+    if existing == demo_emails:
+        print("VoCare 展示帳號已存在，保留目前本機資料")
+        return
+    seed_demo()
+
+
+if __name__ == "__main__":
+    main()
