@@ -194,7 +194,6 @@ const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: "safety", label: "安全與求助", icon: ShieldCheck },
   { id: "family", label: "家屬協作", icon: Users },
   { id: "device", label: "機器人與裝置", icon: Radio },
-  { id: "settings", label: "設定與隱私", icon: Settings2 },
 ];
 
 const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home; badge?: number }[] = [
@@ -763,14 +762,6 @@ export default function HomePage() {
           </section>
         </div>
 
-        <section className="quick-section"><header><div><p className="eyebrow">QUICK ACCESS</p><h2>常用功能</h2></div></header><div className="quick-grid">
-          {[
-            { id: "safety" as ToolId, title: "平安與安全", copy: "跌倒確認與快速求助", icon: ShieldCheck, tone: "mint" },
-            { id: "life" as ToolId, title: "生活狀態", copy: "喝水、吃飯、睡眠與不適", icon: HeartHandshake, tone: "sand" },
-            { id: "medicine" as ToolId, title: "用藥協作", copy: "大按鈕與漏服追蹤", icon: Pill, tone: "rose" },
-            { id: "family" as ToolId, title: "家屬協作", copy: "留言、摘要與聯絡", icon: Users, tone: "violet" },
-          ].map(({ id, title, copy, icon: Icon, tone }) => <button className={`quick-card ${tone}`} key={title} onClick={() => openTool(id)}><span><Icon /></span><div><strong>{title}</strong><small>{copy}</small></div><ChevronRight /></button>)}
-        </div></section>
       </>
     );
   }
@@ -867,7 +858,54 @@ export default function HomePage() {
         <button className="phone-hotspot" onClick={startCallFlow} aria-label="打電話"><span>打電話</span></button>
       </nav>
     </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
-      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={section === id ? "active" : ""} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span>{id === "family" && <i>1</i>}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("family")}><Users />前往家屬端</button><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回陪伴畫面</button></div></aside>
+      <aside className="sidebar">
+        <div className="sidebar-brand system-brand">
+          <img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />
+          VoCare
+        </div>
+
+        <div className="profile-chip">
+          <span>吳</span>
+          <div>
+            <strong>午安，子昂</strong>
+            <small>長者智慧照護</small>
+          </div>
+        </div>
+
+        <nav>
+          {navItems.map(({ id, label, icon: Icon }) => (
+            <button
+              className={section === id ? "active" : ""}
+              key={id}
+              onClick={() => setSection(id)}
+            >
+              <Icon />
+              <span>{label}</span>
+              {id === "family" && <i>1</i>}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <button className="sidebar-bottom-button" onClick={() => setScreen("family")}>
+            <Users />
+            <span>前往家屬端</span>
+          </button>
+
+          <button
+            className={`sidebar-bottom-button settings-button ${section === "settings" ? "active" : ""}`}
+            onClick={() => setSection("settings")}
+          >
+            <Settings2 />
+            <span>設定與隱私</span>
+          </button>
+
+          <button className="sidebar-bottom-button" onClick={() => setScreen("face")}>
+            <ChevronLeft />
+            <span>返回陪伴畫面</span>
+          </button>
+        </div>
+      </aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button onClick={() => setScreen("face")}><Home /></button></header><div className="content-inner">{section === "overview" ? renderOverview() : renderSectionPage(section)}</div></div>
     </section>}
 
