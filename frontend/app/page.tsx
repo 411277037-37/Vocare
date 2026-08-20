@@ -30,6 +30,7 @@ import {
   Settings2,
   ShieldCheck,
   Sparkles,
+  Type,
   UserRound,
   Users,
   Utensils,
@@ -56,6 +57,14 @@ type FamilySectionId = "family-overview" | "family-alerts" | "family-health" | "
 type ToolId = "schedule" | "medicine" | "health" | "life" | "companion" | "safety" | "family" | "device" | "privacy";
 type Overlay = "voice" | "tool" | "call-select" | "call-confirm" | "call-active" | null;
 type WakeStatus = "off" | "requesting" | "standby" | "awake" | "denied" | "unsupported";
+
+type FontSizeOption = "standard" | "large" | "xlarge";
+
+const fontSizePixels: Record<FontSizeOption, string> = {
+  standard: "16px",
+  large: "18px",
+  xlarge: "20px",
+};
 
 type VoiceResultEvent = Event & {
   resultIndex: number;
@@ -276,8 +285,20 @@ export default function HomePage() {
   const [messages, setMessages] = useState<ApiMessage[]>([]);
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
   const [settings, setSettings] = useState({ camera: true, microphone: true, familyShare: false, fatigue: true });
+  const [fontSize, setFontSize] = useState<FontSizeOption>("standard");
   const [familyAlertHandled, setFamilyAlertHandled] = useState(false);
   const [familyMessage, setFamilyMessage] = useState("");
+
+  useEffect(() => {
+    const savedFontSize = window.localStorage.getItem("vocare-font-size");
+    const initialFontSize: FontSizeOption =
+      savedFontSize === "large" || savedFontSize === "xlarge"
+        ? savedFontSize
+        : "standard";
+
+    setFontSize(initialFontSize);
+    document.documentElement.style.fontSize = fontSizePixels[initialFontSize];
+  }, []);
 
   const selectedContact = contacts.find((contact) => contact.id === selectedContactId) ?? null;
   const familyActivities = useMemo(() => {
@@ -499,6 +520,20 @@ export default function HomePage() {
     try { recognition.start(); } catch { /* 手動範例仍可作為瀏覽器備援 */ }
     return () => recognition.abort();
   }, [overlay, voiceState]);
+
+  function changeFontSize(size: FontSizeOption) {
+    setFontSize(size);
+    document.documentElement.style.fontSize = fontSizePixels[size];
+    window.localStorage.setItem("vocare-font-size", size);
+
+    const labels: Record<FontSizeOption, string> = {
+      standard: "標準字體",
+      large: "大字體",
+      xlarge: "特大字體",
+    };
+
+    showToast(`已切換為${labels[size]}`);
+  }
 
   function showToast(message: string) {
     setToast(message);
@@ -768,7 +803,108 @@ export default function HomePage() {
 
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     const info = sectionInfo[id];
-    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startCallFlow}><Phone />快速聯絡</button>}</section><div className="section-card-grid">{info.tools.map(({ id: toolId, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
+
+    return (
+      <>
+        <section className="section-hero">
+          <div>
+            <p className="eyebrow">{info.eyebrow}</p>
+            <h1>{info.title}</h1>
+            <p>{info.intro}</p>
+          </div>
+          {id === "safety" && (
+            <button className="urgent-button" onClick={startCallFlow}>
+              <Phone />
+              快速聯絡
+            </button>
+          )}
+        </section>
+
+        <div className="section-card-grid">
+          {info.tools.map(({ id: toolId, title, copy, icon: Icon, tone, meta }, index) => (
+            <button
+              className={`section-card ${tone}`}
+              key={`${title}-${index}`}
+              onClick={() => openTool(toolId)}
+            >
+              <span className="section-icon">
+                <Icon />
+              </span>
+              <span className="section-copy">
+                <small>{meta}</small>
+                <strong>{title}</strong>
+                <p>{copy}</p>
+              </span>
+              <ChevronRight />
+            </button>
+          ))}
+        </div>
+
+        {id === "settings" && (
+          <section className="font-size-panel">
+            <div className="font-size-info">
+              <span className="font-size-icon">
+                <Type />
+              </span>
+              <div>
+                <p className="eyebrow">TEXT SIZE</p>
+                <h2>字體大小</h2>
+                <p>選擇最容易閱讀的文字大小，設定會自動保留。</p>
+              </div>
+            </div>
+
+            <div className="font-size-actions" aria-label="選擇字體大小">
+              <button
+                className={fontSize === "standard" ? "active" : ""}
+                onClick={() => changeFontSize("standard")}
+                aria-pressed={fontSize === "standard"}
+              >
+                <span className="font-preview standard">Aa</span>
+                <strong>標準</strong>
+                <small>100%</small>
+              </button>
+
+              <button
+                className={fontSize === "large" ? "active" : ""}
+                onClick={() => changeFontSize("large")}
+                aria-pressed={fontSize === "large"}
+              >
+                <span className="font-preview large">Aa</span>
+                <strong>大字</strong>
+                <small>約 112%</small>
+              </button>
+
+              <button
+                className={fontSize === "xlarge" ? "active" : ""}
+                onClick={() => changeFontSize("xlarge")}
+                aria-pressed={fontSize === "xlarge"}
+              >
+                <span className="font-preview xlarge">Aa</span>
+                <strong>特大字</strong>
+                <small>125%</small>
+              </button>
+            </div>
+          </section>
+        )}
+
+        <section className="explain-panel">
+          <span>
+            <Bot />
+          </span>
+          <div>
+            <p className="eyebrow">BACKGROUND INTELLIGENCE</p>
+            <h2>這些能力會在背景一起運作</h2>
+            <p>
+              {id === "health"
+                ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。"
+                : id === "safety"
+                  ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。"
+                  : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}
+            </p>
+          </div>
+        </section>
+      </>
+    );
   }
 
   function renderFamilyOverview() {
