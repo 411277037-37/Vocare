@@ -98,14 +98,25 @@ class Settings:
     password_reset_expose_token: bool = _env_bool(
         "PASSWORD_RESET_EXPOSE_TOKEN", "true"
     )
-    medication_missed_after_minutes: int = int(
-        os.getenv("MEDICATION_MISSED_AFTER_MINUTES", "30")
+    reminder_missed_after_minutes: int = int(
+        os.getenv("REMINDER_MISSED_AFTER_MINUTES", "30")
     )
+    reminder_snooze_minutes: int = int(os.getenv("REMINDER_SNOOZE_MINUTES", "10"))
     reminder_scan_interval_seconds: int = int(
         os.getenv("REMINDER_SCAN_INTERVAL_SECONDS", "60")
     )
+    access_log_dedupe_seconds: int = int(
+        os.getenv("ACCESS_LOG_DEDUPE_SECONDS", "300")
+    )
     backup_directory: str = os.getenv("BACKUP_DIRECTORY", "backups")
     backup_retention_count: int = int(os.getenv("BACKUP_RETENTION_COUNT", "14"))
+    openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
+    openai_base_url: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    openai_vision_model: str = os.getenv("OPENAI_VISION_MODEL", "gpt-6-astra")
+    openai_chat_model: str = os.getenv("OPENAI_CHAT_MODEL", "gpt-6-astra")
+    medication_scan_max_image_bytes: int = int(
+        os.getenv("MEDICATION_SCAN_MAX_IMAGE_BYTES", str(5 * 1024 * 1024))
+    )
 
 
 settings = Settings()

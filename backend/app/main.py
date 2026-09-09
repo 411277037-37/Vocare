@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import date
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, Query, Request, Response, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -23,6 +23,8 @@ from app.schemas import (
     AlertCreate,
     AlertOut,
     AlertUpdate,
+    AssistantRequest,
+    AssistantResponse,
     AuthUser,
     ChangePasswordRequest,
     CheckInCreate,
@@ -47,11 +49,15 @@ from app.schemas import (
     MedicationRecordCreate,
     MedicationRecordAction,
     MedicationRecordOut,
+    MedicationScanRequest,
+    MedicationScanResult,
     MedicationUpdate,
     MessageCreate,
     MessageOut,
     ReminderAction,
     ReminderCreate,
+    ReminderNotificationAction,
+    ReminderNotificationOut,
     ReminderOut,
     RefreshTokenRequest,
     PasswordResetConfirm,
@@ -65,7 +71,9 @@ from app.schemas import (
     TokenResponse,
     WeeklyTrendSummary,
 )
+from app.assistant_ai import AssistantAIError, respond_to_senior
 from app.security import create_access_token, validate_security_settings
+from app.medication_ai import MedicationAIError, analyze_medication_image
 from app.services import (
     AuthenticationError,
     AuthorizationError,
@@ -341,7 +349,20 @@ def update_family_profile(
 )
 def link_family(payload: FamilyLinkCreate, current_user: CurrentUser):
     service.authorize_family_link(current_user, payload.senior_id)
-    return service.link_family(payload.model_dump())
+    return service.link_family(payload.model_dump(), current_user.account_id)
+
+
+@app.get(
+    "/api/v1/family-links/{senior_id}/{family_member_id}",
+    response_model=FamilyLinkOut,
+    tags=["Family"],
+)
+def get_family_link(
+    senior_id: int,
+    family_member_id: int,
+    current_user: CurrentUser,
+):
+    return service.get_family_link(current_user, senior_id, family_member_id)
 
 
 @app.patch(
@@ -357,6 +378,7 @@ def update_family_link(
 ):
     service.authorize_family_link(current_user, senior_id)
     return service.update_family_link(
+        current_user,
         senior_id,
         family_member_id,
         payload.model_dump(exclude_unset=True),
@@ -473,14 +495,50 @@ def list_data_access_logs(
 
 
 @app.post(
+    "/api/v1/assistant/respond",
+    response_model=AssistantResponse,
+    tags=["Assistant"],
+)
+async def assistant_respond(
+    payload: AssistantRequest,
+    current_user: CurrentUser,
+):
+    service.authorize_senior_access(current_user, payload.senior_id, "health")
+    try:
+        return await respond_to_senior(payload.message)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except AssistantAIError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.post(
     "/api/v1/medications",
     response_model=MedicationOut,
     status_code=201,
     tags=["Medication"],
 )
 def create_medication(payload: MedicationCreate, current_user: CurrentUser):
-    service.authorize_senior_access(current_user, payload.senior_id, "health")
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
     return service.create_medication(payload.model_dump())
+
+
+@app.post(
+    "/api/v1/medications/analyze-image",
+    response_model=MedicationScanResult,
+    tags=["Medication"],
+)
+async def analyze_medication_bag(
+    payload: MedicationScanRequest,
+    current_user: CurrentUser,
+):
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
+    try:
+        return await analyze_medication_image(payload.image_data_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except MedicationAIError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @app.get(
@@ -489,7 +547,7 @@ def create_medication(payload: MedicationCreate, current_user: CurrentUser):
     tags=["Medication"],
 )
 def list_medications(senior_id: int, current_user: CurrentUser, active_only: bool = True):
-    service.authorize_senior_access(current_user, senior_id, "health")
+    service.authorize_senior_access(current_user, senior_id, "health", "medications")
     result = service.list_medications(senior_id, active_only)
     service.record_data_access(current_user, senior_id, "medications")
     return result
@@ -549,7 +607,7 @@ def list_medication_records(
     target_date: date | None = Query(default=None, alias="date"),
     limit: int = Query(default=100, ge=1, le=200),
 ):
-    service.authorize_senior_access(current_user, senior_id, "health")
+    service.authorize_senior_access(current_user, senior_id, "health", "medication_records")
     result = service.list_medication_records(senior_id, target_date, limit)
     service.record_data_access(current_user, senior_id, "medication_records")
     return result
@@ -565,7 +623,7 @@ def medication_schedule(
     current_user: CurrentUser,
     target_date: date = Query(alias="date"),
 ):
-    service.authorize_senior_access(current_user, senior_id, "health")
+    service.authorize_senior_access(current_user, senior_id, "health", "medication_records")
     result = service.materialize_medication_schedule(senior_id, target_date)
     service.record_data_access(current_user, senior_id, "medication_records")
     return result
@@ -578,7 +636,7 @@ def medication_schedule(
     tags=["Reminders"],
 )
 def create_reminder(payload: ReminderCreate, current_user: CurrentUser):
-    service.authorize_senior_access(current_user, payload.senior_id, "health")
+    service.authorize_senior_access(current_user, payload.senior_id, "schedule", "reminders")
     return service.create_reminder(payload.model_dump())
 
 
@@ -597,8 +655,10 @@ def list_reminders(
     | None = Query(default=None, alias="status"),
     limit: int = Query(default=100, ge=1, le=200),
 ):
-    service.authorize_senior_access(current_user, senior_id, "health")
-    return service.list_reminders(senior_id, target_date, reminder_status, limit)
+    service.authorize_senior_access(current_user, senior_id, "schedule", "reminders")
+    result = service.list_reminders(senior_id, target_date, reminder_status, limit)
+    service.record_data_access(current_user, senior_id, "reminders")
+    return result
 
 
 @app.patch(
@@ -613,6 +673,43 @@ def update_reminder(
 ):
     service.authorize_reminder(current_user, reminder_id)
     return service.update_reminder(reminder_id, payload.model_dump(exclude_none=True))
+
+
+@app.get(
+    "/api/v1/seniors/{senior_id}/reminder-notifications",
+    response_model=list[ReminderNotificationOut],
+    tags=["Reminders"],
+)
+def list_reminder_notifications(
+    senior_id: int,
+    current_user: CurrentUser,
+    pending_only: bool = Query(default=False),
+    target_date: date | None = Query(default=None, alias="date"),
+    limit: int = Query(default=100, ge=1, le=200),
+):
+    service.authorize_senior_access(
+        current_user, senior_id, "schedule", "reminder_notifications"
+    )
+    service.process_due_reminders()
+    result = service.list_reminder_notifications(
+        senior_id, pending_only, target_date, limit
+    )
+    service.record_data_access(current_user, senior_id, "reminder_notifications")
+    return result
+
+
+@app.patch(
+    "/api/v1/reminder-notifications/{notification_id}",
+    response_model=ReminderNotificationOut,
+    tags=["Reminders"],
+)
+def update_reminder_notification(
+    notification_id: int,
+    payload: ReminderNotificationAction,
+    current_user: CurrentUser,
+):
+    service.authorize_reminder_notification(current_user, notification_id)
+    return service.update_reminder_notification(notification_id, payload.status)
 
 
 @app.post(
@@ -640,7 +737,7 @@ def list_life_statuses(
     | None = None,
     limit: int = Query(default=100, ge=1, le=200),
 ):
-    service.authorize_senior_access(current_user, senior_id, "health")
+    service.authorize_senior_access(current_user, senior_id, "life_status", "life_statuses")
     result = service.list_life_statuses(senior_id, target_date, category, limit)
     service.record_data_access(current_user, senior_id, "life_statuses")
     return result
@@ -669,7 +766,7 @@ def list_check_ins(
     target_date: date | None = Query(default=None, alias="date"),
     limit: int = Query(default=100, ge=1, le=200),
 ):
-    service.authorize_senior_access(current_user, senior_id, "health")
+    service.authorize_senior_access(current_user, senior_id, "safety", "check_ins")
     result = service.list_check_ins(senior_id, target_date, limit)
     service.record_data_access(current_user, senior_id, "check_ins")
     return result
@@ -679,7 +776,7 @@ def list_check_ins(
     "/api/v1/alerts", response_model=AlertOut, status_code=201, tags=["Alerts"]
 )
 def create_alert(payload: AlertCreate, current_user: CurrentUser):
-    service.authorize_senior_access(current_user, payload.senior_id, "alerts")
+    service.authorize_senior_access(current_user, payload.senior_id, "alerts", "alerts")
     return service.create_alert(payload.model_dump())
 
 
@@ -695,8 +792,10 @@ def list_alerts(
         default=None, alias="status"
     ),
 ):
-    service.authorize_senior_access(current_user, senior_id, "alerts")
-    return service.list_alerts(senior_id, alert_status)
+    service.authorize_senior_access(current_user, senior_id, "alerts", "alerts")
+    result = service.list_alerts(senior_id, alert_status)
+    service.record_data_access(current_user, senior_id, "alerts")
+    return result
 
 
 @app.patch("/api/v1/alerts/{alert_id}", response_model=AlertOut, tags=["Alerts"])
@@ -727,7 +826,9 @@ def list_messages(
     service.authorize_message_participant(
         current_user, senior_id, family_member_id
     )
-    return service.list_messages(senior_id, family_member_id)
+    result = service.list_messages(senior_id, family_member_id)
+    service.record_data_access(current_user, senior_id, "messages")
+    return result
 
 
 @app.patch(
@@ -747,8 +848,9 @@ def mark_message_read(message_id: int, current_user: CurrentUser):
 def daily_summary(
     senior_id: int, current_user: CurrentUser, target_date: date = Query(alias="date")
 ):
-    service.authorize_senior_access(current_user, senior_id, "health")
-    result = service.daily_summary(senior_id, target_date)
+    service.authorize_senior_access(current_user, senior_id, "daily_summary", "daily_summary")
+    visibility = service.summary_visibility(current_user, senior_id)
+    result = service.daily_summary(senior_id, target_date, visibility)
     service.record_data_access(current_user, senior_id, "daily_summary")
     return result
 
@@ -763,7 +865,8 @@ def weekly_trend(
     current_user: CurrentUser,
     end_date: date | None = Query(default=None),
 ):
-    service.authorize_senior_access(current_user, senior_id, "health")
-    result = service.weekly_trend(senior_id, end_date)
+    service.authorize_senior_access(current_user, senior_id, "daily_summary", "weekly_trend")
+    visibility = service.summary_visibility(current_user, senior_id)
+    result = service.weekly_trend(senior_id, end_date, visibility)
     service.record_data_access(current_user, senior_id, "weekly_trend")
     return result

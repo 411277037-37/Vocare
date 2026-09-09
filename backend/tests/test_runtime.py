@@ -17,7 +17,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
     def test_v1_release_identity_schema_and_migration_head(self) -> None:
         self.assertEqual(settings.app_version, "1.0.0")
         self.assertEqual(app.version, "1.0.0")
-        self.assertEqual(len(Base.metadata.tables), 16)
+        self.assertEqual(len(Base.metadata.tables), 17)
 
         project_root = Path(__file__).resolve().parent.parent
         alembic_config = Config(project_root / "alembic.ini")
@@ -25,7 +25,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "script_location", str(project_root / "alembic")
         )
         heads = ScriptDirectory.from_config(alembic_config).get_heads()
-        self.assertEqual(heads, ["20260807_0005"])
+        self.assertEqual(heads, ["20260908_0008"])
 
     def test_valid_production_settings_pass(self) -> None:
         production = replace(
@@ -57,8 +57,8 @@ class RuntimeConfigurationTest(unittest.TestCase):
             for method, operation in path.items()
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
-        self.assertEqual(len(schema["paths"]), 44)
-        self.assertEqual(len(operations), 49)
+        self.assertEqual(len(schema["paths"]), 48)
+        self.assertEqual(len(operations), 54)
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
 
 

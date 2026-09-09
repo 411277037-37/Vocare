@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -404,6 +404,126 @@ class VoCareApiTest(unittest.TestCase):
                 200,
             )
 
+    def test_help_alert_flow_persists_and_rejects_unlinked_family(self) -> None:
+        with TestClient(main_module.app) as client:
+            senior = client.post(
+                "/api/v1/auth/register/senior",
+                json={
+                    "name": "求助測試長者",
+                    "birth_date": None,
+                    "phone": None,
+                    "preferred_language": "zh-TW",
+                    "email": "help-senior@example.com",
+                    "password": "SeniorPassword123!",
+                },
+            ).json()
+            family = client.post(
+                "/api/v1/auth/register/family",
+                json={
+                    "name": "已綁定家屬",
+                    "relationship_label": "女兒",
+                    "phone": None,
+                    "email": "help-family@example.com",
+                    "password": "FamilyPassword123!",
+                },
+            ).json()
+            stranger = client.post(
+                "/api/v1/auth/register/family",
+                json={
+                    "name": "未綁定家屬",
+                    "relationship_label": "其他",
+                    "phone": None,
+                    "email": "help-stranger@example.com",
+                    "password": "FamilyPassword123!",
+                },
+            ).json()
+            senior_id = senior["user"]["profile_id"]
+            family_id = family["user"]["profile_id"]
+            senior_headers = {"Authorization": f"Bearer {senior['access_token']}"}
+            family_headers = {"Authorization": f"Bearer {family['access_token']}"}
+            stranger_headers = {
+                "Authorization": f"Bearer {stranger['access_token']}"
+            }
+
+            linked = client.post(
+                "/api/v1/family-links",
+                headers=senior_headers,
+                json={
+                    "senior_id": senior_id,
+                    "family_member_id": family_id,
+                    "can_view_health": True,
+                    "can_receive_alerts": True,
+                },
+            )
+            self.assertEqual(linked.status_code, 201)
+
+            help_response = client.post(
+                "/api/v1/check-ins",
+                headers=senior_headers,
+                json={
+                    "senior_id": senior_id,
+                    "status": "need_help",
+                    "help_type": "emergency",
+                    "note": "本人需要緊急協助",
+                },
+            )
+            self.assertEqual(help_response.status_code, 201)
+            self.assertEqual(help_response.json()["help_type"], "emergency")
+
+            family_alerts = client.get(
+                f"/api/v1/seniors/{senior_id}/alerts", headers=family_headers
+            )
+            self.assertEqual(family_alerts.status_code, 200)
+            self.assertEqual(len(family_alerts.json()), 1)
+            alert_id = family_alerts.json()[0]["id"]
+
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/alerts",
+                    headers=stranger_headers,
+                ).status_code,
+                403,
+            )
+            self.assertEqual(
+                client.patch(
+                    f"/api/v1/alerts/{alert_id}",
+                    headers=stranger_headers,
+                    json={
+                        "status": "resolved",
+                        "family_member_id": stranger["user"]["profile_id"],
+                    },
+                ).status_code,
+                403,
+            )
+
+            acknowledged = client.patch(
+                f"/api/v1/alerts/{alert_id}",
+                headers=family_headers,
+                json={"status": "acknowledged", "family_member_id": family_id},
+            )
+            self.assertEqual(acknowledged.status_code, 200)
+            self.assertIsNotNone(acknowledged.json()["handled_at"])
+
+            resolved = client.patch(
+                f"/api/v1/alerts/{alert_id}",
+                headers=family_headers,
+                json={"status": "resolved", "family_member_id": family_id},
+            )
+            self.assertEqual(resolved.status_code, 200)
+            self.assertEqual(resolved.json()["status"], "resolved")
+            self.assertEqual(
+                resolved.json()["handled_by_family_member_id"], family_id
+            )
+
+            reloaded = client.get(
+                f"/api/v1/seniors/{senior_id}/alerts", headers=family_headers
+            ).json()
+            self.assertEqual(reloaded[0]["status"], "resolved")
+            self.assertIsNotNone(reloaded[0]["handled_at"])
+            self.assertGreaterEqual(
+                reloaded[0]["handled_at"], acknowledged.json()["handled_at"]
+            )
+
     def test_v1_health_error_contract_and_request_controls(self) -> None:
         with patch.object(main_module, "check_database", return_value=None) as db_check:
             with TestClient(main_module.app) as client:
@@ -496,6 +616,384 @@ class VoCareApiTest(unittest.TestCase):
                     internal_error.json()["error"]["code"], "internal_error"
                 )
                 self.assertNotIn("sensitive", internal_error.text)
+
+
+    def test_reminder_notification_api_permissions_and_persistence(self) -> None:
+        with TestClient(main_module.app) as client:
+            senior = client.post(
+                "/api/v1/auth/register/senior",
+                json={
+                    "name": "提醒測試長者",
+                    "birth_date": None,
+                    "phone": None,
+                    "preferred_language": "zh-TW",
+                    "email": "notification-senior@example.com",
+                    "password": "SeniorPassword123!",
+                },
+            ).json()
+            family = client.post(
+                "/api/v1/auth/register/family",
+                json={
+                    "name": "已綁定家屬",
+                    "relationship_label": "女兒",
+                    "phone": None,
+                    "email": "notification-family@example.com",
+                    "password": "FamilyPassword123!",
+                },
+            ).json()
+            stranger = client.post(
+                "/api/v1/auth/register/family",
+                json={
+                    "name": "未綁定家屬",
+                    "relationship_label": "其他",
+                    "phone": None,
+                    "email": "notification-stranger@example.com",
+                    "password": "FamilyPassword123!",
+                },
+            ).json()
+            senior_id = senior["user"]["profile_id"]
+            family_id = family["user"]["profile_id"]
+            senior_headers = {"Authorization": f"Bearer {senior['access_token']}"}
+            family_headers = {"Authorization": f"Bearer {family['access_token']}"}
+            stranger_headers = {"Authorization": f"Bearer {stranger['access_token']}"}
+            self.assertEqual(
+                client.post(
+                    "/api/v1/family-links",
+                    headers=senior_headers,
+                    json={
+                        "senior_id": senior_id,
+                        "family_member_id": family_id,
+                        "can_view_health": True,
+                        "can_receive_alerts": True,
+                    },
+                ).status_code,
+                201,
+            )
+            due_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+            created = client.post(
+                "/api/v1/reminders",
+                headers=senior_headers,
+                json={
+                    "senior_id": senior_id,
+                    "reminder_type": "appointment",
+                    "title": "回診",
+                    "description": "攜帶健保卡",
+                    "location": "市立醫院",
+                    "scheduled_at": due_at.isoformat(),
+                },
+            )
+            self.assertEqual(created.status_code, 201)
+
+            pending = client.get(
+                f"/api/v1/seniors/{senior_id}/reminder-notifications",
+                headers=senior_headers,
+                params={"pending_only": True},
+            )
+            self.assertEqual(pending.status_code, 200)
+            self.assertEqual(len(pending.json()), 1)
+            notification_id = pending.json()[0]["id"]
+            self.assertEqual(pending.json()[0]["location"], "市立醫院")
+
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/reminder-notifications",
+                    headers=stranger_headers,
+                ).status_code,
+                403,
+            )
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/reminder-notifications",
+                    headers=family_headers,
+                ).status_code,
+                200,
+            )
+            self.assertEqual(
+                client.patch(
+                    f"/api/v1/reminder-notifications/{notification_id}",
+                    headers=family_headers,
+                    json={"status": "completed"},
+                ).status_code,
+                403,
+            )
+            completed = client.patch(
+                f"/api/v1/reminder-notifications/{notification_id}",
+                headers=senior_headers,
+                json={"status": "completed"},
+            )
+            repeated = client.patch(
+                f"/api/v1/reminder-notifications/{notification_id}",
+                headers=senior_headers,
+                json={"status": "completed"},
+            )
+            self.assertEqual(completed.status_code, 200)
+            self.assertEqual(repeated.status_code, 200)
+            self.assertEqual(completed.json()["action"], "completed")
+            self.assertEqual(
+                repeated.json()["action_at"], completed.json()["action_at"]
+            )
+
+    def test_permission_revocation_and_access_audit_are_persistent_and_deduplicated(self) -> None:
+        with TestClient(main_module.app) as client:
+            senior = client.post(
+                "/api/v1/auth/register/senior",
+                json={
+                    "name": "隱私測試長者",
+                    "birth_date": None,
+                    "phone": None,
+                    "preferred_language": "zh-TW",
+                    "email": "privacy-senior@example.com",
+                    "password": "SeniorPassword123!",
+                },
+            ).json()
+            other_senior = client.post(
+                "/api/v1/auth/register/senior",
+                json={
+                    "name": "其他長者",
+                    "birth_date": None,
+                    "phone": None,
+                    "preferred_language": "zh-TW",
+                    "email": "privacy-other-senior@example.com",
+                    "password": "SeniorPassword123!",
+                },
+            ).json()
+            family = client.post(
+                "/api/v1/auth/register/family",
+                json={
+                    "name": "授權家屬",
+                    "relationship_label": "女兒",
+                    "phone": None,
+                    "email": "privacy-family@example.com",
+                    "password": "FamilyPassword123!",
+                },
+            ).json()
+            stranger = client.post(
+                "/api/v1/auth/register/family",
+                json={
+                    "name": "未綁定家屬",
+                    "relationship_label": "其他",
+                    "phone": None,
+                    "email": "privacy-stranger@example.com",
+                    "password": "FamilyPassword123!",
+                },
+            ).json()
+            senior_id = senior["user"]["profile_id"]
+            family_id = family["user"]["profile_id"]
+            senior_headers = {"Authorization": f"Bearer {senior['access_token']}"}
+            other_senior_headers = {
+                "Authorization": f"Bearer {other_senior['access_token']}"
+            }
+            family_headers = {"Authorization": f"Bearer {family['access_token']}"}
+            stranger_headers = {
+                "Authorization": f"Bearer {stranger['access_token']}"
+            }
+
+            created_link = client.post(
+                "/api/v1/family-links",
+                headers=senior_headers,
+                json={
+                    "senior_id": senior_id,
+                    "family_member_id": family_id,
+                    "can_view_health": True,
+                    "can_receive_alerts": True,
+                },
+            )
+            self.assertEqual(created_link.status_code, 201)
+            self.assertTrue(created_link.json()["can_view_schedule"])
+
+            own_permissions = client.get(
+                f"/api/v1/family-links/{senior_id}/{family_id}",
+                headers=senior_headers,
+            )
+            family_permissions = client.get(
+                f"/api/v1/family-links/{senior_id}/{family_id}",
+                headers=family_headers,
+            )
+            self.assertEqual(own_permissions.status_code, 200)
+            self.assertEqual(family_permissions.status_code, 200)
+
+            medication = client.post(
+                "/api/v1/medications",
+                headers=senior_headers,
+                json={
+                    "senior_id": senior_id,
+                    "name": "測試藥物",
+                    "dosage": "1 顆",
+                    "instruction": None,
+                    "reminder_times": ["08:00"],
+                },
+            )
+            self.assertEqual(medication.status_code, 201)
+            for _ in range(2):
+                self.assertEqual(
+                    client.get(
+                        f"/api/v1/seniors/{senior_id}/medications",
+                        headers=family_headers,
+                    ).status_code,
+                    200,
+                )
+
+            self.assertEqual(
+                client.patch(
+                    f"/api/v1/family-links/{senior_id}/{family_id}",
+                    headers=family_headers,
+                    json={"can_view_health": True},
+                ).status_code,
+                403,
+            )
+            self.assertEqual(
+                client.patch(
+                    f"/api/v1/family-links/{senior_id}/{family_id}",
+                    headers=other_senior_headers,
+                    json={"can_view_health": False},
+                ).status_code,
+                403,
+            )
+
+            revoked = client.patch(
+                f"/api/v1/family-links/{senior_id}/{family_id}",
+                headers=senior_headers,
+                json={"can_view_health": False},
+            )
+            repeated = client.patch(
+                f"/api/v1/family-links/{senior_id}/{family_id}",
+                headers=senior_headers,
+                json={"can_view_health": False},
+            )
+            self.assertEqual(revoked.status_code, 200)
+            self.assertEqual(repeated.status_code, 200)
+            self.assertFalse(revoked.json()["can_view_health"])
+
+            for _ in range(2):
+                self.assertEqual(
+                    client.get(
+                        f"/api/v1/seniors/{senior_id}/medications",
+                        headers=family_headers,
+                    ).status_code,
+                    403,
+                )
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/medications",
+                    headers=stranger_headers,
+                ).status_code,
+                403,
+            )
+
+            # 第一階段警報權限與第二階段行程權限不受健康授權撤銷影響。
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/alerts",
+                    headers=family_headers,
+                ).status_code,
+                200,
+            )
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/reminders",
+                    headers=family_headers,
+                ).status_code,
+                200,
+            )
+
+            for _ in range(2):
+                partial_summary = client.get(
+                    f"/api/v1/seniors/{senior_id}/daily-summary",
+                    headers=family_headers,
+                    params={"date": "2026-09-08"},
+                )
+                self.assertEqual(partial_summary.status_code, 200)
+                self.assertIsNone(partial_summary.json()["medication_total"])
+                self.assertFalse(partial_summary.json()["availability"]["health"]["available"])
+                self.assertTrue(partial_summary.json()["availability"]["life_status"]["available"])
+            partial_trend = client.get(
+                f"/api/v1/seniors/{senior_id}/weekly-trend",
+                headers=family_headers,
+                params={"end_date": "2026-09-08"},
+            )
+            self.assertEqual(partial_trend.status_code, 200)
+            self.assertEqual(len(partial_trend.json()["days"]), 7)
+            self.assertIsNone(partial_trend.json()["days"][-1]["medication_total"])
+
+            summary_revoked = client.patch(
+                f"/api/v1/family-links/{senior_id}/{family_id}",
+                headers=senior_headers,
+                json={"can_view_daily_summary": False},
+            )
+            self.assertEqual(summary_revoked.status_code, 200)
+            for _ in range(2):
+                self.assertEqual(
+                    client.get(
+                        f"/api/v1/seniors/{senior_id}/daily-summary",
+                        headers=family_headers,
+                        params={"date": "2026-09-08"},
+                    ).status_code,
+                    403,
+                )
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/weekly-trend",
+                    headers=family_headers,
+                ).status_code,
+                403,
+            )
+
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/access-logs",
+                    headers=family_headers,
+                ).status_code,
+                403,
+            )
+            self.assertEqual(
+                client.get(
+                    f"/api/v1/seniors/{senior_id}/access-logs",
+                    headers=other_senior_headers,
+                ).status_code,
+                403,
+            )
+            logs = client.get(
+                f"/api/v1/seniors/{senior_id}/access-logs",
+                headers=senior_headers,
+                params={"limit": 100},
+            )
+            self.assertEqual(logs.status_code, 200)
+            items = logs.json()
+            medication_logs = [
+                item for item in items
+                if item["resource_type"] == "medications"
+                and item["actor_account_id"] == family["user"]["account_id"]
+            ]
+            self.assertEqual(
+                sorted(item["result"] for item in medication_logs),
+                ["allowed", "denied"],
+            )
+            stranger_denied = [
+                item for item in items
+                if item["resource_type"] == "medications"
+                and item["actor_account_id"] == stranger["user"]["account_id"]
+                and item["result"] == "denied"
+            ]
+            self.assertEqual(len(stranger_denied), 1)
+            changes = [
+                item for item in items
+                if item["resource_type"] == "permissions"
+                and item["action"] == "update"
+                and item["before_value"]["can_view_health"] is True
+                and item["after_value"]["can_view_health"] is False
+            ]
+            self.assertEqual(len(changes), 1)
+            self.assertTrue(changes[0]["before_value"]["can_view_health"])
+            self.assertFalse(changes[0]["after_value"]["can_view_health"])
+            daily_logs = [
+                item for item in items
+                if item["resource_type"] == "daily_summary"
+                and item["actor_account_id"] == family["user"]["account_id"]
+            ]
+            self.assertEqual(
+                sorted(item["result"] for item in daily_logs),
+                ["allowed", "denied"],
+            )
 
 
 if __name__ == "__main__":

@@ -1,5 +1,13 @@
 # VoCare Backend 版本紀錄
 
+## v1.0.0 整合版更新 — 2026-09-08
+
+- 新增藥袋影像 AI 辨識 API，使用 OpenAI Responses API 視覺輸入。
+- 回傳結果採嚴格 JSON Schema，並要求前端人工核對後才建立用藥計畫。
+- 加入 JPEG、PNG、WebP 內容簽名與大小限制，影像不寫入 VoCare 資料庫。
+- 新增長者陪伴 AI 對話 API，回應不會寫入 VoCare 資料庫。
+- OpenAPI 契約擴充為 46 條路徑、51 項操作。
+
 ## v1.0.0 — 2026-08-07
 
 - 完成正式版驗收與版本統一。

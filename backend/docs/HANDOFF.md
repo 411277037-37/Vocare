@@ -9,7 +9,7 @@
 - 本機 API 基底：`http://127.0.0.1:8000/api/v1`
 - 開發文件：`http://127.0.0.1:8000/docs`
 - 資料庫：PostgreSQL；不支援 SQLite
-- API 契約：44 條 OpenAPI 路徑、49 項操作
+- API 契約：46 條 OpenAPI 路徑、51 項操作
 - 資料庫：16 張業務資料表，Alembic head `20260807_0005`
 
 前端應以 `docs/API.md` 的方法、路徑、欄位與狀態為準，不要從畫面文字反推 API。

@@ -14,6 +14,7 @@ export type ApiReminder = {
   reminder_type: "appointment" | "hydration" | "meal" | "rest" | "other";
   title: string;
   description: string | null;
+  location: string | null;
   scheduled_at: string;
   status: "pending" | "snoozed" | "completed" | "missed" | "cancelled";
 };
@@ -31,6 +32,52 @@ export type ApiMedicationRecord = {
   medication_id: number;
   scheduled_at: string;
   status: "pending" | "snoozed" | "taken" | "missed" | "skipped";
+  snoozed_until: string | null;
+  taken_at: string | null;
+  note: string | null;
+};
+
+export type ApiReminderNotification = {
+  id: number;
+  senior_id: number;
+  source_type: "medication" | "reminder";
+  source_id: number;
+  medication_record_id: number | null;
+  reminder_id: number | null;
+  scheduled_at: string;
+  due_at: string;
+  notified_at: string | null;
+  action: "notified" | "snoozed" | "taken" | "skipped" | "completed" | "missed";
+  action_at: string | null;
+  snoozed_until: string | null;
+  title: string;
+  description: string | null;
+  location: string | null;
+  medication_name: string | null;
+  dosage: string | null;
+  instruction: string | null;
+  note: string | null;
+};
+
+export type MedicationScanItem = {
+  name: string;
+  dosage: string;
+  instruction: string | null;
+  schedule_text: string | null;
+  reminder_times: string[];
+  confidence: number;
+};
+
+export type MedicationScanResult = {
+  usable: boolean;
+  patient_name: string | null;
+  medications: MedicationScanItem[];
+  warnings: string[];
+  requires_confirmation: true;
+};
+
+export type AssistantResponse = {
+  reply: string;
 };
 
 export type ApiLifeStatus = {
@@ -47,8 +94,22 @@ export type ApiLifeStatus = {
 export type ApiCheckIn = {
   id: number;
   status: "safe" | "need_help" | "no_response";
+  help_type: "discomfort" | "family_assistance" | "emergency" | null;
   note: string | null;
   checked_at: string;
+};
+
+export type ApiAlert = {
+  id: number;
+  senior_id: number;
+  alert_type: "medication" | "check_in" | "health" | "fall" | "device";
+  severity: "info" | "warning" | "critical";
+  title: string;
+  message: string;
+  status: "open" | "acknowledged" | "resolved";
+  handled_by_family_member_id: number | null;
+  handled_at: string | null;
+  created_at: string;
 };
 
 export type ApiMessage = {
@@ -63,19 +124,145 @@ export type ApiMessage = {
 
 export type DailySummary = {
   date: string;
-  medication_total: number;
-  medication_taken: number;
-  medication_pending: number;
-  reminder_total: number;
-  reminder_completed: number;
-  reminder_pending: number;
-  hydration_total_ml: number;
-  meals_finished: number;
+  start_date: string;
+  end_date: string;
+  timezone: string;
+  generated_at: string;
+  availability: SummaryAvailability;
+  medication_total: number | null;
+  medication_taken: number | null;
+  medication_pending: number | null;
+  medication_snoozed: number | null;
+  medication_skipped: number | null;
+  medication_missed: number | null;
+  medication_adherence_rate: number | null;
+  reminder_total: number | null;
+  reminder_completed: number | null;
+  reminder_pending: number | null;
+  reminder_snoozed: number | null;
+  reminder_missed: number | null;
+  hydration_total_ml: number | null;
+  meals_finished: number | null;
+  meals_partial: number | null;
+  meals_skipped: number | null;
   sleep_hours: number | null;
   discomfort_max_level: number | null;
   latest_check_in: ApiCheckIn | null;
-  open_alerts: number;
-  unread_family_messages: number;
+  check_in_count: number | null;
+  need_help_count: number | null;
+  open_alerts: number | null;
+  critical_alerts: number | null;
+  unread_family_messages: number | null;
+  latest_activity_at: string | null;
+};
+
+export type SummaryAvailability = Record<string, {
+  available: boolean;
+  has_data: boolean | null;
+  reason: string | null;
+}>;
+
+export type WeeklyTrendDay = {
+  date: string;
+  availability: SummaryAvailability;
+  medication_total: number | null;
+  medication_taken: number | null;
+  medication_pending: number | null;
+  medication_snoozed: number | null;
+  medication_missed: number | null;
+  medication_skipped: number | null;
+  medication_adherence_rate: number | null;
+  reminder_total: number | null;
+  reminder_completed: number | null;
+  reminder_pending: number | null;
+  reminder_snoozed: number | null;
+  reminder_missed: number | null;
+  reminder_completion_rate: number | null;
+  hydration_total_ml: number | null;
+  meals_finished: number | null;
+  meals_partial: number | null;
+  meals_skipped: number | null;
+  sleep_hours: number | null;
+  discomfort_max_level: number | null;
+  latest_check_in_status: "safe" | "need_help" | "no_response" | null;
+  check_in_count: number | null;
+  need_help_count: number | null;
+  alerts_created: number | null;
+  critical_alerts_created: number | null;
+  latest_activity_at: string | null;
+};
+
+export type WeeklyTrendSummary = {
+  start_date: string;
+  end_date: string;
+  timezone: string;
+  generated_at: string;
+  availability: SummaryAvailability;
+  days: WeeklyTrendDay[];
+  medication_adherence_rate: number | null;
+  reminder_completion_rate: number | null;
+  average_daily_hydration_ml: number | null;
+  average_sleep_hours: number | null;
+  sleep_reported_days: number | null;
+  check_in_days: number | null;
+  alerts_created: number | null;
+  critical_alerts_created: number | null;
+};
+
+export type ApiFamilyLink = {
+  senior_id: number;
+  family_member_id: number;
+  can_view_health: boolean;
+  can_receive_alerts: boolean;
+  can_view_schedule: boolean;
+  can_view_life_status: boolean;
+  can_view_safety_status: boolean;
+  can_view_daily_summary: boolean;
+  can_use_messages: boolean;
+  can_view_device: boolean;
+  can_view_location: boolean;
+  created_at: string;
+  updated_at: string;
+  updated_by_account_id: number | null;
+};
+
+export type FamilyPermissionField =
+  | "can_view_health"
+  | "can_receive_alerts"
+  | "can_view_schedule"
+  | "can_view_life_status"
+  | "can_view_safety_status"
+  | "can_view_daily_summary"
+  | "can_use_messages"
+  | "can_view_device"
+  | "can_view_location";
+
+export type ApiSeniorSettings = {
+  senior_id: number;
+  interface_language: string;
+  timezone: string;
+  font_scale: number;
+  voice_playback_enabled: boolean;
+  microphone_enabled: boolean;
+  camera_enabled: boolean;
+  do_not_disturb_start: string | null;
+  do_not_disturb_end: string | null;
+  updated_at: string;
+};
+
+export type ApiDataAccessLog = {
+  id: number;
+  senior_id: number;
+  actor_account_id: number;
+  actor_role: "senior" | "family";
+  actor_name: string;
+  resource_type: "daily_summary" | "medications" | "medication_records" | "life_statuses" | "check_ins" | "weekly_trend" | "reminders" | "reminder_notifications" | "alerts" | "messages" | "device" | "location" | "permissions";
+  action: "view" | "update" | "export";
+  result: "allowed" | "denied";
+  resource_identifier: string | null;
+  before_value: Record<string, boolean> | null;
+  after_value: Record<string, boolean> | null;
+  accessed_at: string;
 };
 
 type LoginResponse = {
@@ -141,6 +328,59 @@ export async function loginDemo(
 }
 
 export const vocareApi = {
+  familyLink: (
+    session: ApiSession,
+    seniorId: number,
+    familyMemberId: number,
+  ) => request<ApiFamilyLink>(
+    `/family-links/${seniorId}/${familyMemberId}`,
+    {},
+    session.accessToken,
+  ),
+  updateFamilyLink: (
+    session: ApiSession,
+    seniorId: number,
+    familyMemberId: number,
+    changes: Partial<Pick<ApiFamilyLink, FamilyPermissionField>>,
+  ) => request<ApiFamilyLink>(
+    `/family-links/${seniorId}/${familyMemberId}`,
+    { method: "PATCH", body: JSON.stringify(changes) },
+    session.accessToken,
+  ),
+  seniorSettings: (session: ApiSession, seniorId: number) =>
+    request<ApiSeniorSettings>(
+      `/seniors/${seniorId}/settings`,
+      {},
+      session.accessToken,
+    ),
+  updateSeniorSettings: (
+    session: ApiSession,
+    seniorId: number,
+    changes: Partial<ApiSeniorSettings>,
+  ) => request<ApiSeniorSettings>(
+    `/seniors/${seniorId}/settings`,
+    { method: "PATCH", body: JSON.stringify(changes) },
+    session.accessToken,
+  ),
+  accessLogs: (session: ApiSession, seniorId: number, limit = 50) =>
+    request<ApiDataAccessLog[]>(
+      `/seniors/${seniorId}/access-logs?limit=${limit}`,
+      {},
+      session.accessToken,
+    ),
+  assistantReply: (
+    session: ApiSession,
+    seniorId: number,
+    message: string,
+  ) =>
+    request<AssistantResponse>(
+      "/assistant/respond",
+      {
+        method: "POST",
+        body: JSON.stringify({ senior_id: seniorId, message }),
+      },
+      session.accessToken,
+    ),
   reminders: (session: ApiSession, seniorId: number) =>
     request<ApiReminder[]>(
       `/seniors/${seniorId}/reminders?limit=100`,
@@ -154,8 +394,9 @@ export const vocareApi = {
       reminder_type: ApiReminder["reminder_type"];
       title: string;
       description: string;
+      location?: string | null;
       scheduled_at: string;
-      missed_after_minutes: number;
+      missed_after_minutes?: number;
     },
   ) =>
     request<ApiReminder>(
@@ -180,10 +421,63 @@ export const vocareApi = {
       },
       session.accessToken,
     ),
+  reminderNotifications: (
+    session: ApiSession,
+    seniorId: number,
+    options: { pendingOnly?: boolean; date?: string } = {},
+  ) => {
+    const query = new URLSearchParams();
+    if (options.pendingOnly) query.set("pending_only", "true");
+    if (options.date) query.set("date", options.date);
+    query.set("limit", "100");
+    return request<ApiReminderNotification[]>(
+      `/seniors/${seniorId}/reminder-notifications?${query.toString()}`,
+      {},
+      session.accessToken,
+    );
+  },
+  updateReminderNotification: (
+    session: ApiSession,
+    notificationId: number,
+    status: "snoozed" | "taken" | "skipped" | "completed",
+  ) =>
+    request<ApiReminderNotification>(
+      `/reminder-notifications/${notificationId}`,
+      { method: "PATCH", body: JSON.stringify({ status }) },
+      session.accessToken,
+    ),
   medications: (session: ApiSession, seniorId: number) =>
     request<ApiMedication[]>(
       `/seniors/${seniorId}/medications`,
       {},
+      session.accessToken,
+    ),
+  createMedication: (
+    session: ApiSession,
+    payload: {
+      senior_id: number;
+      name: string;
+      dosage: string;
+      instruction: string | null;
+      reminder_times: string[];
+    },
+  ) =>
+    request<ApiMedication>(
+      "/medications",
+      { method: "POST", body: JSON.stringify(payload) },
+      session.accessToken,
+    ),
+  analyzeMedicationImage: (
+    session: ApiSession,
+    seniorId: number,
+    imageDataUrl: string,
+  ) =>
+    request<MedicationScanResult>(
+      "/medications/analyze-image",
+      {
+        method: "POST",
+        body: JSON.stringify({ senior_id: seniorId, image_data_url: imageDataUrl }),
+      },
       session.accessToken,
     ),
   medicationSchedule: (session: ApiSession, seniorId: number, date: string) =>
@@ -232,16 +526,49 @@ export const vocareApi = {
     ),
   createCheckIn: (
     session: ApiSession,
-    payload: { senior_id: number; status: "safe" | "need_help"; note: string },
+    payload: {
+      senior_id: number;
+      status: "safe" | "need_help";
+      help_type?: "discomfort" | "family_assistance" | "emergency";
+      note: string;
+    },
   ) =>
     request<ApiCheckIn>(
       "/check-ins",
       { method: "POST", body: JSON.stringify(payload) },
       session.accessToken,
     ),
+  alerts: (session: ApiSession, seniorId: number) =>
+    request<ApiAlert[]>(
+      `/seniors/${seniorId}/alerts`,
+      {},
+      session.accessToken,
+    ),
+  updateAlert: (
+    session: ApiSession,
+    alertId: number,
+    status: "acknowledged" | "resolved",
+  ) =>
+    request<ApiAlert>(
+      `/alerts/${alertId}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({
+          status,
+          family_member_id: session.profileId,
+        }),
+      },
+      session.accessToken,
+    ),
   dailySummary: (session: ApiSession, seniorId: number, date: string) =>
     request<DailySummary>(
       `/seniors/${seniorId}/daily-summary?date=${date}`,
+      {},
+      session.accessToken,
+    ),
+  weeklyTrend: (session: ApiSession, seniorId: number, endDate?: string) =>
+    request<WeeklyTrendSummary>(
+      `/seniors/${seniorId}/weekly-trend${endDate ? `?end_date=${endDate}` : ""}`,
       {},
       session.accessToken,
     ),

@@ -51,6 +51,8 @@ Authorization: Bearer <access_token>
 | 修改長者設定 | PATCH | `/seniors/{senior_id}/settings` |
 | 查看資料存取紀錄 | GET | `/seniors/{senior_id}/access-logs` |
 | 建立用藥計畫 | POST | `/medications` |
+| AI 辨識藥袋影像 | POST | `/medications/analyze-image` |
+| AI 陪伴對話 | POST | `/assistant/respond` |
 | 查詢用藥計畫 | GET | `/seniors/{senior_id}/medications` |
 | 修改／停用用藥計畫 | PATCH | `/medications/{medication_id}` |
 | 產生／查詢每日服藥排程 | GET | `/seniors/{senior_id}/medication-schedule?date=2026-08-07` |

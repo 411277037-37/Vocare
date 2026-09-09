@@ -28,6 +28,7 @@ from app.models import (
     Message,
     PasswordResetToken,
     Reminder,
+    ReminderNotification,
     Senior,
     SeniorFamilyLink,
     SeniorSettings,
@@ -69,6 +70,18 @@ def utc_now() -> datetime:
 
 
 class VoCareService:
+    FAMILY_PERMISSION_FIELDS = {
+        "health": "can_view_health",
+        "schedule": "can_view_schedule",
+        "life_status": "can_view_life_status",
+        "safety": "can_view_safety_status",
+        "daily_summary": "can_view_daily_summary",
+        "alerts": "can_receive_alerts",
+        "messages": "can_use_messages",
+        "device": "can_view_device",
+        "location": "can_view_location",
+    }
+
     def __init__(
         self, session_factory: sessionmaker[Session] | None = None
     ) -> None:
@@ -356,20 +369,36 @@ class VoCareService:
         user: AuthUser,
         senior_id: int,
         permission: str | None = None,
+        resource_type: str | None = None,
+        resource_identifier: str | None = None,
     ) -> None:
+        denial: str | None = None
         with transaction(self.session_factory) as session:
             self._require(session, Senior, senior_id)
             if user.role == "senior":
                 if user.profile_id != senior_id:
-                    raise AuthorizationError("無權查看或操作其他長者資料")
-                return
-            link = session.get(SeniorFamilyLink, (senior_id, user.profile_id))
-            if link is None:
-                raise AuthorizationError("這個帳號未與該長者綁定")
-            if permission == "health" and not link.can_view_health:
-                raise AuthorizationError("這個帳號沒有查看健康資料的權限")
-            if permission == "alerts" and not link.can_receive_alerts:
-                raise AuthorizationError("這個帳號沒有接收警報的權限")
+                    denial = "無權查看或操作其他長者資料"
+            else:
+                link = session.get(SeniorFamilyLink, (senior_id, user.profile_id))
+                if link is None:
+                    denial = "這個帳號未與該長者綁定"
+                elif permission is not None:
+                    field = self.FAMILY_PERMISSION_FIELDS.get(permission)
+                    if field is None:
+                        raise ValueError(f"未知的家屬授權分類：{permission}")
+                    if not getattr(link, field):
+                        denial = "長者尚未授權查看這項資料"
+            if denial and resource_type:
+                self._record_data_access_in_session(
+                    session,
+                    user,
+                    senior_id,
+                    resource_type,
+                    result="denied",
+                    resource_identifier=resource_identifier,
+                )
+        if denial:
+            raise AuthorizationError(denial)
 
     def authorize_family_link(self, user: AuthUser, senior_id: int) -> None:
         if user.role != "senior" or user.profile_id != senior_id:
@@ -379,19 +408,34 @@ class VoCareService:
         with transaction(self.session_factory) as session:
             medication = self._require(session, Medication, medication_id)
             senior_id = medication.senior_id
-        self.authorize_senior_access(user, senior_id, "health")
+        self.authorize_senior_access(
+            user, senior_id, "health", "medications", str(medication_id)
+        )
 
     def authorize_medication_record(self, user: AuthUser, record_id: int) -> None:
         with transaction(self.session_factory) as session:
             record = self._require(session, MedicationRecord, record_id)
             senior_id = record.senior_id
-        self.authorize_senior_access(user, senior_id, "health")
+        self.authorize_senior_access(
+            user, senior_id, "health", "medication_records", str(record_id)
+        )
 
     def authorize_reminder(self, user: AuthUser, reminder_id: int) -> None:
         with transaction(self.session_factory) as session:
             reminder = self._require(session, Reminder, reminder_id)
             senior_id = reminder.senior_id
-        self.authorize_senior_access(user, senior_id, "health")
+        self.authorize_senior_access(user, senior_id, "schedule", "reminders", str(reminder_id))
+
+    def authorize_reminder_notification(
+        self, user: AuthUser, notification_id: int
+    ) -> None:
+        with transaction(self.session_factory) as session:
+            notification = self._require(
+                session, ReminderNotification, notification_id
+            )
+            senior_id = notification.senior_id
+        if user.role != "senior" or user.profile_id != senior_id:
+            raise AuthorizationError("提醒通知只能由長者本人操作")
 
     def authorize_alert_update(
         self, user: AuthUser, alert_id: int, family_member_id: int
@@ -401,7 +445,9 @@ class VoCareService:
         with transaction(self.session_factory) as session:
             alert = self._require(session, Alert, alert_id)
             senior_id = alert.senior_id
-        self.authorize_senior_access(user, senior_id, "alerts")
+        self.authorize_senior_access(
+            user, senior_id, "alerts", "alerts", str(alert_id)
+        )
 
     def authorize_message_participant(
         self, user: AuthUser, senior_id: int, family_member_id: int
@@ -410,7 +456,7 @@ class VoCareService:
             raise AuthorizationError("只能以自己的長者身分收發留言")
         if user.role == "family" and user.profile_id != family_member_id:
             raise AuthorizationError("只能以自己的家屬身分收發留言")
-        self.authorize_senior_access(user, senior_id)
+        self.authorize_senior_access(user, senior_id, "messages", "messages")
 
     def list_accessible_seniors(self, user: AuthUser) -> list[dict[str, Any]]:
         with transaction(self.session_factory) as session:
@@ -493,7 +539,9 @@ class VoCareService:
             rows = session.scalars(statement.order_by(FamilyMember.id)).all()
             return [model_dict(row) for row in rows]
 
-    def link_family(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def link_family(
+        self, payload: dict[str, Any], actor_account_id: int | None = None
+    ) -> dict[str, Any]:
         with transaction(self.session_factory) as session:
             self._require(session, Senior, payload["senior_id"])
             self._require(session, FamilyMember, payload["family_member_id"])
@@ -502,7 +550,9 @@ class VoCareService:
                 (payload["senior_id"], payload["family_member_id"]),
             ) is not None:
                 raise ConflictError("這位家屬已經與此長者綁定")
-            link = SeniorFamilyLink(**payload)
+            link = SeniorFamilyLink(
+                **payload, updated_by_account_id=actor_account_id
+            )
             session.add(link)
             try:
                 session.flush()
@@ -512,16 +562,74 @@ class VoCareService:
 
     def update_family_link(
         self,
+        user: AuthUser,
         senior_id: int,
         family_member_id: int,
         payload: dict[str, Any],
     ) -> dict[str, Any]:
+        self.authorize_family_link(user, senior_id)
         with transaction(self.session_factory) as session:
-            link = self._require_link(session, senior_id, family_member_id)
+            link = session.scalar(
+                select(SeniorFamilyLink)
+                .where(
+                    SeniorFamilyLink.senior_id == senior_id,
+                    SeniorFamilyLink.family_member_id == family_member_id,
+                )
+                .with_for_update()
+            )
+            if link is None:
+                raise NotFoundError("找不到家屬綁定")
+            before = {
+                field: getattr(link, field)
+                for field in self.FAMILY_PERMISSION_FIELDS.values()
+            }
             for field, value in payload.items():
                 setattr(link, field, value)
+            after = {
+                field: getattr(link, field)
+                for field in self.FAMILY_PERMISSION_FIELDS.values()
+            }
+            if before == after:
+                return model_dict(link)
+            link.updated_by_account_id = user.account_id
+            link.updated_at = utc_now()
+            session.add(
+                DataAccessLog(
+                    senior_id=senior_id,
+                    actor_account_id=user.account_id,
+                    actor_role=user.role,
+                    resource_type="permissions",
+                    action="update",
+                    result="allowed",
+                    resource_identifier=f"family-link:{family_member_id}",
+                    before_value=before,
+                    after_value=after,
+                    accessed_at=utc_now(),
+                )
+            )
             session.flush()
             return model_dict(link)
+
+    def get_family_link(
+        self, user: AuthUser, senior_id: int, family_member_id: int
+    ) -> dict[str, Any]:
+        if user.role == "senior":
+            if user.profile_id != senior_id:
+                raise AuthorizationError("只能查看自己的家屬授權")
+        elif user.profile_id != family_member_id:
+            raise AuthorizationError("家屬只能查看自己獲得的授權")
+        self.authorize_senior_access(
+            user, senior_id, resource_type="permissions",
+            resource_identifier=f"family-link:{family_member_id}",
+        )
+        with transaction(self.session_factory) as session:
+            link = self._require_link(session, senior_id, family_member_id)
+            result = model_dict(link)
+        self.record_data_access(
+            user, senior_id, "permissions",
+            resource_identifier=f"family-link:{family_member_id}",
+        )
+        return result
 
     def delete_family_link(self, senior_id: int, family_member_id: int) -> None:
         with transaction(self.session_factory) as session:
@@ -645,22 +753,77 @@ class VoCareService:
             session.flush()
             return model_dict(senior_settings)
 
-    def record_data_access(
-        self, user: AuthUser, senior_id: int, resource_type: str
+    def _record_data_access_in_session(
+        self,
+        session: Session,
+        user: AuthUser,
+        senior_id: int,
+        resource_type: str,
+        *,
+        action: str = "view",
+        result: str = "allowed",
+        resource_identifier: str | None = None,
     ) -> None:
-        if user.role != "family":
-            return
-        with transaction(self.session_factory) as session:
+        now = utc_now()
+        dedupe_key = "|".join(
+            (str(user.account_id), str(senior_id), resource_type, action, result)
+        )
+        advisory_key = int.from_bytes(
+            sha256(dedupe_key.encode("utf-8")).digest()[:8],
+            byteorder="big",
+            signed=True,
+        )
+        session.execute(select(func.pg_advisory_xact_lock(advisory_key)))
+        recent = session.scalar(
+            select(DataAccessLog.id)
+            .where(
+                DataAccessLog.senior_id == senior_id,
+                DataAccessLog.actor_account_id == user.account_id,
+                DataAccessLog.resource_type == resource_type,
+                DataAccessLog.action == action,
+                DataAccessLog.result == result,
+                DataAccessLog.accessed_at
+                >= now - timedelta(seconds=settings.access_log_dedupe_seconds),
+            )
+            .limit(1)
+        )
+        if recent is None:
             session.add(
                 DataAccessLog(
                     senior_id=senior_id,
                     actor_account_id=user.account_id,
                     actor_role=user.role,
                     resource_type=resource_type,
-                    accessed_at=utc_now(),
+                    action=action,
+                    result=result,
+                    resource_identifier=resource_identifier,
+                    accessed_at=now,
                 )
             )
             session.flush()
+
+    def record_data_access(
+        self,
+        user: AuthUser,
+        senior_id: int,
+        resource_type: str,
+        *,
+        action: str = "view",
+        result: str = "allowed",
+        resource_identifier: str | None = None,
+    ) -> None:
+        if user.role != "family":
+            return
+        with transaction(self.session_factory) as session:
+            self._record_data_access_in_session(
+                session,
+                user,
+                senior_id,
+                resource_type,
+                action=action,
+                result=result,
+                resource_identifier=resource_identifier,
+            )
 
     def list_data_access_logs(
         self, senior_id: int, limit: int = 100
@@ -808,9 +971,17 @@ class VoCareService:
     ) -> dict[str, Any]:
         now = utc_now()
         with transaction(self.session_factory) as session:
-            record = self._require(session, MedicationRecord, record_id)
+            record = session.scalar(
+                select(MedicationRecord)
+                .where(MedicationRecord.id == record_id)
+                .with_for_update()
+            )
+            if record is None:
+                raise NotFoundError("服藥紀錄不存在")
             requested_status = payload["status"]
             if record.status in {"taken", "skipped"}:
+                if record.status == requested_status:
+                    return model_dict(record)
                 raise ConflictError("已完成的服藥紀錄不能再次變更")
             if record.status == "missed" and requested_status != "taken":
                 raise ConflictError("漏服紀錄只能改為補服")
@@ -836,6 +1007,20 @@ class VoCareService:
                 record.snoozed_until = None
             if payload.get("note") is not None:
                 record.note = payload["note"]
+            notification = session.scalar(
+                select(ReminderNotification)
+                .where(
+                    ReminderNotification.medication_record_id == record.id,
+                    ReminderNotification.action == "notified",
+                )
+                .order_by(ReminderNotification.notified_at.desc())
+                .limit(1)
+                .with_for_update()
+            )
+            if notification is not None:
+                notification.action = requested_status
+                notification.action_at = now
+                notification.snoozed_until = record.snoozed_until
             session.flush()
             return model_dict(record)
 
@@ -898,9 +1083,17 @@ class VoCareService:
     ) -> dict[str, Any]:
         now = utc_now()
         with transaction(self.session_factory) as session:
-            reminder = self._require(session, Reminder, reminder_id)
+            reminder = session.scalar(
+                select(Reminder)
+                .where(Reminder.id == reminder_id)
+                .with_for_update()
+            )
+            if reminder is None:
+                raise NotFoundError("提醒不存在")
             requested_status = payload["status"]
             if reminder.status in {"completed", "cancelled"}:
+                if reminder.status == requested_status:
+                    return model_dict(reminder)
                 raise ConflictError("已完成或已取消的提醒不能再次變更")
             if reminder.status == "missed" and requested_status != "completed":
                 raise ConflictError("已逾時的提醒只能補登為完成")
@@ -918,8 +1111,176 @@ class VoCareService:
                 reminder.status = "cancelled"
                 reminder.completed_at = None
                 reminder.snoozed_until = None
+            notification = session.scalar(
+                select(ReminderNotification)
+                .where(
+                    ReminderNotification.reminder_id == reminder.id,
+                    ReminderNotification.action == "notified",
+                )
+                .order_by(ReminderNotification.notified_at.desc())
+                .limit(1)
+                .with_for_update()
+            )
+            if notification is not None:
+                notification.action = (
+                    "skipped" if requested_status == "cancelled" else requested_status
+                )
+                notification.action_at = now
+                notification.snoozed_until = reminder.snoozed_until
             session.flush()
             return model_dict(reminder)
+
+    @staticmethod
+    def _notification_dict(
+        session: Session, notification: ReminderNotification
+    ) -> dict[str, Any]:
+        result = model_dict(notification)
+        if notification.medication_record_id is not None:
+            record = session.get(
+                MedicationRecord, notification.medication_record_id
+            )
+            medication = (
+                session.get(Medication, record.medication_id) if record else None
+            )
+            result.update(
+                {
+                    "source_type": "medication",
+                    "source_id": notification.medication_record_id,
+                    "title": "吃藥時間到了",
+                    "description": medication.instruction if medication else None,
+                    "location": None,
+                    "medication_name": medication.name if medication else None,
+                    "dosage": medication.dosage if medication else None,
+                    "instruction": medication.instruction if medication else None,
+                    "note": record.note if record else None,
+                }
+            )
+        else:
+            reminder = session.get(Reminder, notification.reminder_id)
+            result.update(
+                {
+                    "source_type": "reminder",
+                    "source_id": notification.reminder_id,
+                    "title": reminder.title if reminder else "行程提醒",
+                    "description": reminder.description if reminder else None,
+                    "location": reminder.location if reminder else None,
+                    "medication_name": None,
+                    "dosage": None,
+                    "instruction": None,
+                    "note": reminder.description if reminder else None,
+                }
+            )
+        return result
+
+    def list_reminder_notifications(
+        self,
+        senior_id: int,
+        pending_only: bool = False,
+        target_date: date | None = None,
+        limit: int = 100,
+    ) -> list[dict[str, Any]]:
+        with transaction(self.session_factory) as session:
+            self._require(session, Senior, senior_id)
+            statement = select(ReminderNotification).where(
+                ReminderNotification.senior_id == senior_id
+            )
+            if pending_only:
+                statement = statement.where(
+                    ReminderNotification.action == "notified"
+                )
+            if target_date is not None:
+                local_scheduled_date = cast(
+                    func.timezone(
+                        settings.app_timezone,
+                        ReminderNotification.scheduled_at,
+                    ),
+                    Date,
+                )
+                statement = statement.where(local_scheduled_date == target_date)
+            rows = session.scalars(
+                statement.order_by(
+                    func.coalesce(
+                        ReminderNotification.action_at,
+                        ReminderNotification.notified_at,
+                        ReminderNotification.created_at,
+                    ).desc()
+                ).limit(limit)
+            ).all()
+            return [self._notification_dict(session, row) for row in rows]
+
+    def update_reminder_notification(
+        self, notification_id: int, status: str
+    ) -> dict[str, Any]:
+        now = utc_now()
+        with transaction(self.session_factory) as session:
+            notification = session.scalar(
+                select(ReminderNotification)
+                .where(ReminderNotification.id == notification_id)
+                .with_for_update()
+            )
+            if notification is None:
+                raise NotFoundError("提醒通知不存在")
+            if notification.action != "notified":
+                if notification.action == status:
+                    return self._notification_dict(session, notification)
+                raise ConflictError("這個提醒通知已經處理")
+
+            snoozed_until = None
+            if notification.medication_record_id is not None:
+                if status not in {"snoozed", "taken", "skipped"}:
+                    raise ConflictError("用藥提醒不支援這個操作")
+                record = session.scalar(
+                    select(MedicationRecord)
+                    .where(
+                        MedicationRecord.id
+                        == notification.medication_record_id
+                    )
+                    .with_for_update()
+                )
+                if record is None:
+                    raise NotFoundError("服藥紀錄不存在")
+                if status == "snoozed":
+                    snoozed_until = now + timedelta(
+                        minutes=settings.reminder_snooze_minutes
+                    )
+                    record.status = "snoozed"
+                    record.snoozed_until = snoozed_until
+                    record.taken_at = None
+                elif status == "taken":
+                    record.status = "taken"
+                    record.taken_at = now
+                    record.snoozed_until = None
+                else:
+                    record.status = "skipped"
+                    record.taken_at = None
+                    record.snoozed_until = None
+            else:
+                if status not in {"snoozed", "completed"}:
+                    raise ConflictError("行程提醒不支援這個操作")
+                reminder = session.scalar(
+                    select(Reminder)
+                    .where(Reminder.id == notification.reminder_id)
+                    .with_for_update()
+                )
+                if reminder is None:
+                    raise NotFoundError("提醒不存在")
+                if status == "snoozed":
+                    snoozed_until = now + timedelta(
+                        minutes=settings.reminder_snooze_minutes
+                    )
+                    reminder.status = "snoozed"
+                    reminder.snoozed_until = snoozed_until
+                    reminder.completed_at = None
+                else:
+                    reminder.status = "completed"
+                    reminder.completed_at = now
+                    reminder.snoozed_until = None
+
+            notification.action = status
+            notification.action_at = now
+            notification.snoozed_until = snoozed_until
+            session.flush()
+            return self._notification_dict(session, notification)
 
     def create_life_status(self, payload: dict[str, Any]) -> dict[str, Any]:
         values = dict(payload)
@@ -968,6 +1329,8 @@ class VoCareService:
         for senior_id in senior_ids:
             self.materialize_medication_schedule(senior_id, local_date)
 
+        medication_notified = 0
+        reminder_notified = 0
         medication_missed = 0
         reminder_missed = 0
         with transaction(self.session_factory) as session:
@@ -978,25 +1341,65 @@ class VoCareService:
             ).all()
             for record in medication_records:
                 due_at = record.snoozed_until or record.scheduled_at
-                deadline = due_at + timedelta(
-                    minutes=settings.medication_missed_after_minutes
-                )
-                if current_time < deadline:
+                if current_time < due_at:
                     continue
-                medication = self._require(session, Medication, record.medication_id)
-                alert = Alert(
-                    senior_id=record.senior_id,
-                    alert_type="medication",
-                    severity="warning",
-                    title="未按時服藥",
-                    message=f"{medication.name}（{medication.dosage}）已超過服藥時間。",
-                    status="open",
+                deadline = due_at + timedelta(
+                    minutes=settings.reminder_missed_after_minutes
                 )
-                session.add(alert)
-                session.flush()
-                record.status = "missed"
-                record.missed_alert_id = alert.id
-                medication_missed += 1
+                notification = session.scalar(
+                    select(ReminderNotification).where(
+                        ReminderNotification.medication_record_id == record.id,
+                        ReminderNotification.due_at == due_at,
+                    )
+                )
+                if current_time >= deadline:
+                    medication = self._require(
+                        session, Medication, record.medication_id
+                    )
+                    alert = Alert(
+                        senior_id=record.senior_id,
+                        alert_type="medication",
+                        severity="warning",
+                        title="未按時服藥",
+                        message=f"{medication.name}（{medication.dosage}）已超過服藥時間。",
+                        status="open",
+                    )
+                    session.add(alert)
+                    session.flush()
+                    record.status = "missed"
+                    record.missed_alert_id = alert.id
+                    if notification is None:
+                        notification = ReminderNotification(
+                            senior_id=record.senior_id,
+                            medication_record_id=record.id,
+                            scheduled_at=record.scheduled_at,
+                            due_at=due_at,
+                            notified_at=None,
+                            action="missed",
+                            action_at=current_time,
+                        )
+                        session.add(notification)
+                    elif notification.action == "notified":
+                        notification.action = "missed"
+                        notification.action_at = current_time
+                    medication_missed += 1
+                elif notification is None:
+                    inserted_id = session.scalar(
+                        pg_insert(ReminderNotification)
+                        .values(
+                            senior_id=record.senior_id,
+                            medication_record_id=record.id,
+                            scheduled_at=record.scheduled_at,
+                            due_at=due_at,
+                            notified_at=current_time,
+                            action="notified",
+                        )
+                        .on_conflict_do_nothing(
+                            constraint="uq_reminder_notifications_medication_due"
+                        )
+                        .returning(ReminderNotification.id)
+                    )
+                    medication_notified += int(inserted_id is not None)
 
             reminders = session.scalars(
                 select(Reminder)
@@ -1005,14 +1408,55 @@ class VoCareService:
             ).all()
             for reminder in reminders:
                 due_at = reminder.snoozed_until or reminder.scheduled_at
-                if current_time < due_at + timedelta(
-                    minutes=reminder.missed_after_minutes
-                ):
+                if current_time < due_at:
                     continue
-                reminder.status = "missed"
-                reminder_missed += 1
+                deadline = due_at + timedelta(
+                    minutes=settings.reminder_missed_after_minutes
+                )
+                notification = session.scalar(
+                    select(ReminderNotification).where(
+                        ReminderNotification.reminder_id == reminder.id,
+                        ReminderNotification.due_at == due_at,
+                    )
+                )
+                if current_time >= deadline:
+                    reminder.status = "missed"
+                    if notification is None:
+                        notification = ReminderNotification(
+                            senior_id=reminder.senior_id,
+                            reminder_id=reminder.id,
+                            scheduled_at=reminder.scheduled_at,
+                            due_at=due_at,
+                            notified_at=None,
+                            action="missed",
+                            action_at=current_time,
+                        )
+                        session.add(notification)
+                    elif notification.action == "notified":
+                        notification.action = "missed"
+                        notification.action_at = current_time
+                    reminder_missed += 1
+                elif notification is None:
+                    inserted_id = session.scalar(
+                        pg_insert(ReminderNotification)
+                        .values(
+                            senior_id=reminder.senior_id,
+                            reminder_id=reminder.id,
+                            scheduled_at=reminder.scheduled_at,
+                            due_at=due_at,
+                            notified_at=current_time,
+                            action="notified",
+                        )
+                        .on_conflict_do_nothing(
+                            constraint="uq_reminder_notifications_reminder_due"
+                        )
+                        .returning(ReminderNotification.id)
+                    )
+                    reminder_notified += int(inserted_id is not None)
             session.flush()
         return {
+            "medication_notified": medication_notified,
+            "reminder_notified": reminder_notified,
             "medication_missed": medication_missed,
             "reminder_missed": reminder_missed,
         }
@@ -1021,23 +1465,44 @@ class VoCareService:
         values = dict(payload)
         values["checked_at"] = values.get("checked_at") or utc_now()
         with transaction(self.session_factory) as session:
-            self._require(session, Senior, payload["senior_id"])
+            senior = session.scalar(
+                select(Senior)
+                .where(Senior.id == payload["senior_id"])
+                .with_for_update()
+            )
+            if senior is None:
+                raise NotFoundError("長者不存在")
+
+            is_duplicate_help = False
+            help_type = payload.get("help_type")
+            if payload["status"] == "need_help" and help_type:
+                duplicate_since = utc_now() - timedelta(minutes=5)
+                is_duplicate_help = session.scalar(
+                    select(CheckIn.id).where(
+                        CheckIn.senior_id == payload["senior_id"],
+                        CheckIn.status == "need_help",
+                        CheckIn.help_type == help_type,
+                        CheckIn.created_at >= duplicate_since,
+                    ).limit(1)
+                ) is not None
+
             check_in = CheckIn(**values)
             session.add(check_in)
 
-            if payload["status"] in {"need_help", "no_response"}:
+            if payload["status"] in {"need_help", "no_response"} and not is_duplicate_help:
                 severity = (
                     "critical" if payload["status"] == "need_help" else "warning"
                 )
-                title = (
-                    "長者需要協助"
-                    if payload["status"] == "need_help"
-                    else "平安確認未回應"
-                )
+                help_titles = {
+                    "discomfort": "長者跌倒或身體不舒服",
+                    "family_assistance": "長者請求家人協助",
+                    "emergency": "長者需要緊急協助",
+                }
+                title = help_titles.get(help_type, "長者需要協助") if payload["status"] == "need_help" else "平安確認未回應"
                 session.add(
                     Alert(
                         senior_id=payload["senior_id"],
-                        alert_type="check_in",
+                        alert_type="fall" if help_type == "discomfort" else "check_in",
                         severity=severity,
                         title=title,
                         message=payload.get("note") or title,
@@ -1098,8 +1563,7 @@ class VoCareService:
                 raise ConflictError("已結案的警報不能改回未結案狀態")
             alert.status = payload["status"]
             alert.handled_by_family_member_id = payload["family_member_id"]
-            if alert.handled_at is None:
-                alert.handled_at = utc_now()
+            alert.handled_at = utc_now()
             session.flush()
             return model_dict(alert)
 
@@ -1136,6 +1600,11 @@ class VoCareService:
         self, user: AuthUser, message_id: int
     ) -> dict[str, Any]:
         with transaction(self.session_factory) as session:
+            target = self._require(session, Message, message_id)
+            senior_id = target.senior_id
+            family_member_id = target.family_member_id
+        self.authorize_message_participant(user, senior_id, family_member_id)
+        with transaction(self.session_factory) as session:
             message = self._require(session, Message, message_id)
             self._require_link(
                 session, message.senior_id, message.family_member_id
@@ -1157,348 +1626,253 @@ class VoCareService:
                 session.flush()
             return model_dict(message)
 
-    def daily_summary(
-        self, senior_id: int, target_date: date
-    ) -> dict[str, Any]:
+    def summary_visibility(self, user: AuthUser, senior_id: int) -> dict[str, bool]:
+        if user.role == "senior":
+            return {key: True for key in ("health", "schedule", "life_status", "safety", "alerts", "messages")}
         with transaction(self.session_factory) as session:
-            senior = self._require(session, Senior, senior_id)
-            local_scheduled_date = cast(
-                func.timezone(
-                    settings.app_timezone, MedicationRecord.scheduled_at
-                ),
-                Date,
-            )
-            medication_rows = session.execute(
-                select(MedicationRecord.status, func.count(MedicationRecord.id))
-                .where(
-                    MedicationRecord.senior_id == senior_id,
-                    local_scheduled_date == target_date,
-                )
-                .group_by(MedicationRecord.status)
-            ).all()
-            medication_counts = dict(medication_rows)
-
-            local_reminder_date = cast(
-                func.timezone(settings.app_timezone, Reminder.scheduled_at), Date
-            )
-            reminder_rows = session.execute(
-                select(Reminder.status, func.count(Reminder.id))
-                .where(
-                    Reminder.senior_id == senior_id,
-                    local_reminder_date == target_date,
-                    Reminder.status != "cancelled",
-                )
-                .group_by(Reminder.status)
-            ).all()
-            reminder_counts = dict(reminder_rows)
-
-            local_life_date = cast(
-                func.timezone(settings.app_timezone, LifeStatus.recorded_at), Date
-            )
-            hydration_total_ml = session.scalar(
-                select(func.coalesce(func.sum(LifeStatus.amount_ml), 0)).where(
-                    LifeStatus.senior_id == senior_id,
-                    local_life_date == target_date,
-                    LifeStatus.category == "hydration",
-                )
-            )
-            meal_rows = session.execute(
-                select(LifeStatus.meal_status, func.count(LifeStatus.id))
-                .where(
-                    LifeStatus.senior_id == senior_id,
-                    local_life_date == target_date,
-                    LifeStatus.category == "meal",
-                )
-                .group_by(LifeStatus.meal_status)
-            ).all()
-            meal_counts = dict(meal_rows)
-            latest_sleep = session.scalar(
-                select(LifeStatus.sleep_hours)
-                .where(
-                    LifeStatus.senior_id == senior_id,
-                    local_life_date == target_date,
-                    LifeStatus.category == "sleep",
-                )
-                .order_by(LifeStatus.recorded_at.desc())
-                .limit(1)
-            )
-            discomfort_max = session.scalar(
-                select(func.max(LifeStatus.discomfort_level)).where(
-                    LifeStatus.senior_id == senior_id,
-                    local_life_date == target_date,
-                    LifeStatus.category == "discomfort",
-                )
-            )
-
-            local_check_in_date = cast(
-                func.timezone(settings.app_timezone, CheckIn.checked_at), Date
-            )
-            latest_check_in = session.scalar(
-                select(CheckIn)
-                .where(
-                    CheckIn.senior_id == senior_id,
-                    local_check_in_date == target_date,
-                )
-                .order_by(CheckIn.checked_at.desc())
-                .limit(1)
-            )
-
-            alert_counts = session.execute(
-                select(
-                    func.count(Alert.id),
-                    func.count(Alert.id).filter(Alert.severity == "critical"),
-                ).where(Alert.senior_id == senior_id, Alert.status == "open")
-            ).one()
-            unread_messages = session.scalar(
-                select(func.count(Message.id)).where(
-                    Message.senior_id == senior_id,
-                    Message.sender_role == "family",
-                    Message.read_at.is_(None),
-                )
-            )
+            link = self._require_link(session, senior_id, user.profile_id)
             return {
-                "senior": model_dict(senior),
-                "date": target_date,
-                "medication_total": sum(medication_counts.values()),
-                "medication_taken": medication_counts.get("taken", 0),
-                "medication_missed": medication_counts.get("missed", 0),
-                "medication_pending": medication_counts.get("pending", 0),
-                "medication_snoozed": medication_counts.get("snoozed", 0),
-                "medication_skipped": medication_counts.get("skipped", 0),
-                "reminder_total": sum(reminder_counts.values()),
-                "reminder_completed": reminder_counts.get("completed", 0),
-                "reminder_missed": reminder_counts.get("missed", 0),
-                "reminder_pending": reminder_counts.get("pending", 0),
-                "reminder_snoozed": reminder_counts.get("snoozed", 0),
-                "hydration_total_ml": int(hydration_total_ml or 0),
-                "meals_finished": meal_counts.get("finished", 0),
-                "meals_partial": meal_counts.get("partial", 0),
-                "meals_skipped": meal_counts.get("skipped", 0),
-                "sleep_hours": float(latest_sleep) if latest_sleep is not None else None,
-                "discomfort_max_level": discomfort_max,
-                "latest_check_in": (
-                    model_dict(latest_check_in) if latest_check_in else None
-                ),
-                "open_alerts": alert_counts[0],
-                "critical_alerts": alert_counts[1],
-                "unread_family_messages": unread_messages or 0,
+                "health": link.can_view_health,
+                "schedule": link.can_view_schedule,
+                "life_status": link.can_view_life_status,
+                "safety": link.can_view_safety_status,
+                "alerts": link.can_receive_alerts,
+                "messages": link.can_use_messages,
             }
 
-    def weekly_trend(
-        self, senior_id: int, end_date: date | None = None
-    ) -> dict[str, Any]:
-        trend_end = end_date or utc_now().astimezone(
-            ZoneInfo(settings.app_timezone)
-        ).date()
-        trend_start = trend_end - timedelta(days=6)
-        trend_dates = [trend_start + timedelta(days=index) for index in range(7)]
+    @staticmethod
+    def _availability(available: bool, has_data: bool = False) -> dict[str, Any]:
+        return {
+            "available": available,
+            "has_data": has_data if available else None,
+            "reason": None if available else "permission_required",
+        }
 
-        days: dict[date, dict[str, Any]] = {
-            day: {
-                "date": day,
-                "medication_total": 0,
-                "medication_taken": 0,
-                "medication_missed": 0,
-                "medication_skipped": 0,
+    def _aggregate_summary_days(
+        self,
+        session: Session,
+        senior_id: int,
+        start_date: date,
+        end_date: date,
+        cutoff: datetime,
+        visibility: dict[str, bool],
+    ) -> dict[date, dict[str, Any]]:
+        dates = [start_date + timedelta(days=index) for index in range((end_date - start_date).days + 1)]
+        days: dict[date, dict[str, Any]] = {}
+        for day_date in dates:
+            days[day_date] = {
+                "date": day_date,
+                "availability": {
+                    key: self._availability(visibility[key]) for key in visibility
+                },
+                "medication_total": 0 if visibility["health"] else None,
+                "medication_taken": 0 if visibility["health"] else None,
+                "medication_pending": 0 if visibility["health"] else None,
+                "medication_snoozed": 0 if visibility["health"] else None,
+                "medication_missed": 0 if visibility["health"] else None,
+                "medication_skipped": 0 if visibility["health"] else None,
                 "medication_adherence_rate": None,
-                "reminder_total": 0,
-                "reminder_completed": 0,
-                "reminder_missed": 0,
+                "reminder_total": 0 if visibility["schedule"] else None,
+                "reminder_completed": 0 if visibility["schedule"] else None,
+                "reminder_pending": 0 if visibility["schedule"] else None,
+                "reminder_snoozed": 0 if visibility["schedule"] else None,
+                "reminder_missed": 0 if visibility["schedule"] else None,
                 "reminder_completion_rate": None,
-                "hydration_total_ml": 0,
-                "meals_finished": 0,
-                "meals_partial": 0,
-                "meals_skipped": 0,
+                "hydration_total_ml": None,
+                "meals_finished": None,
+                "meals_partial": None,
+                "meals_skipped": None,
                 "sleep_hours": None,
                 "discomfort_max_level": None,
                 "latest_check_in_status": None,
-                "alerts_created": 0,
-                "critical_alerts_created": 0,
+                "latest_check_in": None,
+                "check_in_count": 0 if visibility["safety"] else None,
+                "need_help_count": 0 if visibility["safety"] else None,
+                "alerts_created": 0 if visibility["alerts"] else None,
+                "critical_alerts_created": 0 if visibility["alerts"] else None,
+                "latest_activity_at": None,
             }
-            for day in trend_dates
-        }
 
-        with transaction(self.session_factory) as session:
-            senior = self._require(session, Senior, senior_id)
-
-            medication_date = cast(
-                func.timezone(settings.app_timezone, MedicationRecord.scheduled_at),
-                Date,
-            ).label("local_date")
-            medication_rows = session.execute(
-                select(
-                    medication_date,
-                    MedicationRecord.status,
-                    func.count(MedicationRecord.id),
-                )
+        if visibility["health"]:
+            local_date = cast(func.timezone(settings.app_timezone, MedicationRecord.scheduled_at), Date).label("local_date")
+            rows = session.execute(
+                select(local_date, MedicationRecord.status, func.count(MedicationRecord.id), func.max(MedicationRecord.updated_at))
                 .where(
                     MedicationRecord.senior_id == senior_id,
-                    medication_date.between(trend_start, trend_end),
+                    MedicationRecord.scheduled_at <= cutoff,
+                    local_date.between(start_date, end_date),
                 )
-                .group_by(medication_date, MedicationRecord.status)
+                .group_by(local_date, MedicationRecord.status)
             ).all()
-            for local_date, medication_status, count in medication_rows:
-                day = days[local_date]
-                day["medication_total"] += count
-                field = {
-                    "taken": "medication_taken",
-                    "missed": "medication_missed",
-                    "skipped": "medication_skipped",
-                }.get(medication_status)
-                if field is not None:
-                    day[field] += count
+            for local_day, status_value, count, activity_at in rows:
+                item = days[local_day]
+                item["availability"]["health"]["has_data"] = True
+                item["medication_total"] += count
+                item[f"medication_{status_value}"] += count
+                item["latest_activity_at"] = max(filter(None, (item["latest_activity_at"], activity_at)), default=None)
 
-            reminder_date = cast(
-                func.timezone(settings.app_timezone, Reminder.scheduled_at), Date
-            ).label("local_date")
-            reminder_rows = session.execute(
-                select(reminder_date, Reminder.status, func.count(Reminder.id))
+        if visibility["schedule"]:
+            local_date = cast(func.timezone(settings.app_timezone, Reminder.scheduled_at), Date).label("local_date")
+            rows = session.execute(
+                select(local_date, Reminder.status, func.count(Reminder.id), func.max(Reminder.updated_at))
                 .where(
                     Reminder.senior_id == senior_id,
+                    Reminder.scheduled_at <= cutoff,
                     Reminder.status != "cancelled",
-                    reminder_date.between(trend_start, trend_end),
+                    local_date.between(start_date, end_date),
                 )
-                .group_by(reminder_date, Reminder.status)
+                .group_by(local_date, Reminder.status)
             ).all()
-            for local_date, reminder_status, count in reminder_rows:
-                day = days[local_date]
-                day["reminder_total"] += count
-                if reminder_status == "completed":
-                    day["reminder_completed"] += count
-                elif reminder_status == "missed":
-                    day["reminder_missed"] += count
+            for local_day, status_value, count, activity_at in rows:
+                item = days[local_day]
+                item["availability"]["schedule"]["has_data"] = True
+                item["reminder_total"] += count
+                item[f"reminder_{status_value}"] += count
+                item["latest_activity_at"] = max(filter(None, (item["latest_activity_at"], activity_at)), default=None)
 
-            life_date = cast(
-                func.timezone(settings.app_timezone, LifeStatus.recorded_at), Date
-            ).label("local_date")
-            life_rows = session.execute(
-                select(
-                    life_date,
-                    LifeStatus.category,
-                    LifeStatus.amount_ml,
-                    LifeStatus.meal_status,
-                    LifeStatus.sleep_hours,
-                    LifeStatus.discomfort_level,
-                )
-                .where(
-                    LifeStatus.senior_id == senior_id,
-                    life_date.between(trend_start, trend_end),
-                )
-                .order_by(life_date, LifeStatus.recorded_at)
+        if visibility["life_status"]:
+            local_date = cast(func.timezone(settings.app_timezone, LifeStatus.recorded_at), Date).label("local_date")
+            rows = session.execute(
+                select(local_date, LifeStatus.category, LifeStatus.amount_ml, LifeStatus.meal_status, LifeStatus.sleep_hours, LifeStatus.discomfort_level, LifeStatus.recorded_at)
+                .where(LifeStatus.senior_id == senior_id, local_date.between(start_date, end_date))
+                .order_by(local_date, LifeStatus.recorded_at)
             ).all()
-            for row in life_rows:
-                day = days[row.local_date]
+            for row in rows:
+                item = days[row.local_date]
+                item["availability"]["life_status"]["has_data"] = True
                 if row.category == "hydration":
-                    day["hydration_total_ml"] += int(row.amount_ml or 0)
-                elif row.category == "meal" and row.meal_status is not None:
-                    day[f"meals_{row.meal_status}"] += 1
-                elif row.category == "sleep" and row.sleep_hours is not None:
-                    day["sleep_hours"] = float(row.sleep_hours)
-                elif (
-                    row.category == "discomfort"
-                    and row.discomfort_level is not None
-                ):
-                    current_level = day["discomfort_max_level"]
-                    day["discomfort_max_level"] = max(
-                        current_level or 0, row.discomfort_level
-                    )
+                    item["hydration_total_ml"] = (item["hydration_total_ml"] or 0) + int(row.amount_ml)
+                elif row.category == "meal":
+                    for field in ("meals_finished", "meals_partial", "meals_skipped"):
+                        if item[field] is None:
+                            item[field] = 0
+                    item[f"meals_{row.meal_status}"] += 1
+                elif row.category == "sleep":
+                    item["sleep_hours"] = float(row.sleep_hours)
+                elif row.category == "discomfort":
+                    current = item["discomfort_max_level"]
+                    item["discomfort_max_level"] = max(current, row.discomfort_level) if current is not None else row.discomfort_level
+                item["latest_activity_at"] = max(filter(None, (item["latest_activity_at"], row.recorded_at)), default=None)
 
-            check_in_date = cast(
-                func.timezone(settings.app_timezone, CheckIn.checked_at), Date
-            ).label("local_date")
-            check_in_rows = session.execute(
-                select(check_in_date, CheckIn.status)
-                .where(
-                    CheckIn.senior_id == senior_id,
-                    check_in_date.between(trend_start, trend_end),
-                )
-                .order_by(check_in_date, CheckIn.checked_at)
+        if visibility["safety"]:
+            local_date = cast(func.timezone(settings.app_timezone, CheckIn.checked_at), Date).label("local_date")
+            rows = session.scalars(
+                select(CheckIn)
+                .where(CheckIn.senior_id == senior_id, local_date.between(start_date, end_date))
+                .order_by(CheckIn.checked_at)
             ).all()
-            for local_date, check_in_status in check_in_rows:
-                days[local_date]["latest_check_in_status"] = check_in_status
+            for check_in in rows:
+                local_day = check_in.checked_at.astimezone(ZoneInfo(settings.app_timezone)).date()
+                item = days[local_day]
+                item["availability"]["safety"]["has_data"] = True
+                item["check_in_count"] += 1
+                if check_in.status == "need_help":
+                    item["need_help_count"] += 1
+                item["latest_check_in_status"] = check_in.status
+                item["latest_check_in"] = model_dict(check_in)
+                item["latest_activity_at"] = max(filter(None, (item["latest_activity_at"], check_in.checked_at)), default=None)
 
-            alert_date = cast(
-                func.timezone(settings.app_timezone, Alert.created_at), Date
-            ).label("local_date")
-            alert_rows = session.execute(
-                select(
-                    alert_date,
-                    func.count(Alert.id),
-                    func.count(Alert.id).filter(Alert.severity == "critical"),
-                )
-                .where(
-                    Alert.senior_id == senior_id,
-                    alert_date.between(trend_start, trend_end),
-                )
-                .group_by(alert_date)
+        if visibility["alerts"]:
+            local_date = cast(func.timezone(settings.app_timezone, Alert.created_at), Date).label("local_date")
+            rows = session.execute(
+                select(local_date, func.count(Alert.id), func.count(Alert.id).filter(Alert.severity == "critical"), func.max(Alert.created_at))
+                .where(Alert.senior_id == senior_id, local_date.between(start_date, end_date))
+                .group_by(local_date)
             ).all()
-            for local_date, alert_count, critical_count in alert_rows:
-                days[local_date]["alerts_created"] = alert_count
-                days[local_date]["critical_alerts_created"] = critical_count
+            for local_day, count, critical_count, activity_at in rows:
+                item = days[local_day]
+                item["availability"]["alerts"]["has_data"] = True
+                item["alerts_created"] = count
+                item["critical_alerts_created"] = critical_count
+                item["latest_activity_at"] = max(filter(None, (item["latest_activity_at"], activity_at)), default=None)
 
+        for item in days.values():
+            if visibility["health"] and item["medication_total"]:
+                item["medication_adherence_rate"] = round(item["medication_taken"] / item["medication_total"] * 100, 1)
+            if visibility["schedule"] and item["reminder_total"]:
+                item["reminder_completion_rate"] = round(item["reminder_completed"] / item["reminder_total"] * 100, 1)
+        return days
+
+    def _summary_cutoff(self, end_date: date, now: datetime) -> datetime:
+        local_today = now.astimezone(ZoneInfo(settings.app_timezone)).date()
+        if end_date >= local_today:
+            return now
+        local_end = datetime.combine(end_date + timedelta(days=1), time.min, ZoneInfo(settings.app_timezone))
+        return local_end.astimezone(timezone.utc) - timedelta(microseconds=1)
+
+    def daily_summary(
+        self, senior_id: int, target_date: date, visibility: dict[str, bool] | None = None
+    ) -> dict[str, Any]:
+        permissions = visibility or {key: True for key in ("health", "schedule", "life_status", "safety", "alerts", "messages")}
+        now = utc_now()
+        with transaction(self.session_factory) as session:
+            senior = self._require(session, Senior, senior_id)
+            item = self._aggregate_summary_days(session, senior_id, target_date, target_date, self._summary_cutoff(target_date, now), permissions)[target_date]
+            if permissions["alerts"]:
+                open_alerts, critical_alerts = session.execute(
+                    select(func.count(Alert.id), func.count(Alert.id).filter(Alert.severity == "critical"))
+                    .where(Alert.senior_id == senior_id, Alert.status != "resolved")
+                ).one()
+            else:
+                open_alerts = critical_alerts = None
+            if permissions["messages"]:
+                unread_messages, latest_message_at = session.execute(
+                    select(func.count(Message.id).filter(Message.sender_role == "family", Message.read_at.is_(None)), func.max(Message.created_at))
+                    .where(Message.senior_id == senior_id)
+                ).one()
+                item["availability"]["messages"]["has_data"] = bool(latest_message_at)
+                item["latest_activity_at"] = max(filter(None, (item["latest_activity_at"], latest_message_at)), default=None)
+            else:
+                unread_messages = None
+            return {
+                **item,
+                "senior": model_dict(senior),
+                "start_date": target_date,
+                "end_date": target_date,
+                "timezone": settings.app_timezone,
+                "generated_at": now,
+                "open_alerts": open_alerts,
+                "critical_alerts": critical_alerts,
+                "unread_family_messages": unread_messages,
+            }
+
+    def weekly_trend(
+        self, senior_id: int, end_date: date | None = None, visibility: dict[str, bool] | None = None
+    ) -> dict[str, Any]:
+        now = utc_now()
+        trend_end = end_date or now.astimezone(ZoneInfo(settings.app_timezone)).date()
+        trend_start = trend_end - timedelta(days=6)
+        permissions = visibility or {key: True for key in ("health", "schedule", "life_status", "safety", "alerts", "messages")}
+        with transaction(self.session_factory) as session:
+            senior = self._require(session, Senior, senior_id)
+            days = self._aggregate_summary_days(session, senior_id, trend_start, trend_end, self._summary_cutoff(trend_end, now), permissions)
             senior_result = model_dict(senior)
 
-        medication_taken = 0
-        medication_actionable = 0
-        reminder_completed = 0
-        reminder_actionable = 0
-        hydration_total = 0
-        sleep_values: list[float] = []
-        check_in_days = 0
-        alerts_created = 0
-        critical_alerts_created = 0
-        for day in days.values():
-            medication_denominator = (
-                day["medication_taken"]
-                + day["medication_missed"]
-                + day["medication_skipped"]
-            )
-            if medication_denominator:
-                day["medication_adherence_rate"] = round(
-                    day["medication_taken"] / medication_denominator * 100, 1
-                )
-            reminder_denominator = (
-                day["reminder_completed"] + day["reminder_missed"]
-            )
-            if reminder_denominator:
-                day["reminder_completion_rate"] = round(
-                    day["reminder_completed"] / reminder_denominator * 100, 1
-                )
-            medication_taken += day["medication_taken"]
-            medication_actionable += medication_denominator
-            reminder_completed += day["reminder_completed"]
-            reminder_actionable += reminder_denominator
-            hydration_total += day["hydration_total_ml"]
-            if day["sleep_hours"] is not None:
-                sleep_values.append(day["sleep_hours"])
-            if day["latest_check_in_status"] is not None:
-                check_in_days += 1
-            alerts_created += day["alerts_created"]
-            critical_alerts_created += day["critical_alerts_created"]
-
+        day_values = list(days.values())
+        med_total = sum(item["medication_total"] or 0 for item in day_values)
+        med_taken = sum(item["medication_taken"] or 0 for item in day_values)
+        reminder_total = sum(item["reminder_total"] or 0 for item in day_values)
+        reminder_completed = sum(item["reminder_completed"] or 0 for item in day_values)
+        hydration_values = [item["hydration_total_ml"] for item in day_values if item["hydration_total_ml"] is not None]
+        sleep_values = [item["sleep_hours"] for item in day_values if item["sleep_hours"] is not None]
+        availability = {
+            key: self._availability(permissions[key], any(item["availability"][key]["has_data"] is True for item in day_values))
+            for key in permissions
+        }
         return {
             "senior": senior_result,
             "start_date": trend_start,
             "end_date": trend_end,
-            "days": list(days.values()),
-            "medication_adherence_rate": (
-                round(medication_taken / medication_actionable * 100, 1)
-                if medication_actionable
-                else None
-            ),
-            "reminder_completion_rate": (
-                round(reminder_completed / reminder_actionable * 100, 1)
-                if reminder_actionable
-                else None
-            ),
-            "average_daily_hydration_ml": round(hydration_total / 7, 1),
-            "average_sleep_hours": (
-                round(sum(sleep_values) / len(sleep_values), 1)
-                if sleep_values
-                else None
-            ),
-            "sleep_reported_days": len(sleep_values),
-            "check_in_days": check_in_days,
-            "alerts_created": alerts_created,
-            "critical_alerts_created": critical_alerts_created,
+            "timezone": settings.app_timezone,
+            "generated_at": now,
+            "availability": availability,
+            "days": day_values,
+            "medication_adherence_rate": round(med_taken / med_total * 100, 1) if permissions["health"] and med_total else None,
+            "reminder_completion_rate": round(reminder_completed / reminder_total * 100, 1) if permissions["schedule"] and reminder_total else None,
+            "average_daily_hydration_ml": round(sum(hydration_values) / len(hydration_values), 1) if hydration_values else None,
+            "average_sleep_hours": round(sum(sleep_values) / len(sleep_values), 1) if sleep_values else None,
+            "sleep_reported_days": len(sleep_values) if permissions["life_status"] else None,
+            "check_in_days": sum(1 for item in day_values if item["check_in_count"]) if permissions["safety"] else None,
+            "alerts_created": sum(item["alerts_created"] or 0 for item in day_values) if permissions["alerts"] else None,
+            "critical_alerts_created": sum(item["critical_alerts_created"] or 0 for item in day_values) if permissions["alerts"] else None,
         }

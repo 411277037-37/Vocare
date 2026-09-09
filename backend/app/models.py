@@ -197,8 +197,18 @@ class DataAccessLog(Base):
         CheckConstraint("actor_role IN ('senior', 'family')", name="ck_access_logs_role"),
         CheckConstraint(
             "resource_type IN ('daily_summary', 'medications', 'medication_records', "
-            "'life_statuses', 'check_ins', 'weekly_trend')",
+            "'life_statuses', 'check_ins', 'weekly_trend', 'reminders', "
+            "'reminder_notifications', 'alerts', 'messages', 'device', 'location', "
+            "'permissions')",
             name="ck_access_logs_resource_type",
+        ),
+        CheckConstraint(
+            "action IN ('view', 'update', 'export')",
+            name="ck_access_logs_action",
+        ),
+        CheckConstraint(
+            "result IN ('allowed', 'denied')",
+            name="ck_access_logs_result",
         ),
         Index("idx_access_logs_senior_time", "senior_id", "accessed_at"),
     )
@@ -212,6 +222,15 @@ class DataAccessLog(Base):
     )
     actor_role: Mapped[str] = mapped_column(String(20), nullable=False)
     resource_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    action: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="view"
+    )
+    result: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="allowed"
+    )
+    resource_identifier: Mapped[str | None] = mapped_column(String(200))
+    before_value: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    after_value: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     accessed_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
@@ -232,8 +251,35 @@ class SeniorFamilyLink(Base):
     can_receive_alerts: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default="true"
     )
+    can_view_schedule: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_view_life_status: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_view_safety_status: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_view_daily_summary: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_use_messages: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_view_device: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    can_view_location: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+    updated_by_account_id: Mapped[int | None] = mapped_column(
+        ForeignKey("user_accounts.id", ondelete="SET NULL")
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
     )
 
 
@@ -316,6 +362,7 @@ class Reminder(Base):
     reminder_type: Mapped[str] = mapped_column(String(30), nullable=False)
     title: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str | None] = mapped_column(String(500))
+    location: Mapped[str | None] = mapped_column(String(200))
     scheduled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, server_default="pending"
@@ -330,6 +377,61 @@ class Reminder(Base):
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+
+class ReminderNotification(Base):
+    __tablename__ = "reminder_notifications"
+    __table_args__ = (
+        CheckConstraint(
+            "(medication_record_id IS NOT NULL AND reminder_id IS NULL) OR "
+            "(medication_record_id IS NULL AND reminder_id IS NOT NULL)",
+            name="ck_reminder_notifications_source",
+        ),
+        CheckConstraint(
+            "action IN ('notified', 'snoozed', 'taken', 'skipped', "
+            "'completed', 'missed')",
+            name="ck_reminder_notifications_action",
+        ),
+        UniqueConstraint(
+            "medication_record_id",
+            "due_at",
+            name="uq_reminder_notifications_medication_due",
+        ),
+        UniqueConstraint(
+            "reminder_id",
+            "due_at",
+            name="uq_reminder_notifications_reminder_due",
+        ),
+        Index(
+            "idx_reminder_notifications_senior_time",
+            "senior_id",
+            "notified_at",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(
+        ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
+    )
+    medication_record_id: Mapped[int | None] = mapped_column(
+        ForeignKey("medication_records.id", ondelete="CASCADE")
+    )
+    reminder_id: Mapped[int | None] = mapped_column(
+        ForeignKey("reminders.id", ondelete="CASCADE")
+    )
+    scheduled_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    action: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="notified"
+    )
+    action_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    snoozed_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
     )
 
 
@@ -393,6 +495,11 @@ class CheckIn(Base):
             "status IN ('safe', 'need_help', 'no_response')",
             name="ck_check_ins_status",
         ),
+        CheckConstraint(
+            "help_type IS NULL OR help_type IN "
+            "('discomfort', 'family_assistance', 'emergency')",
+            name="ck_check_ins_help_type",
+        ),
         Index("idx_check_ins_senior_time", "senior_id", "checked_at"),
     )
 
@@ -401,6 +508,7 @@ class CheckIn(Base):
         ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
     )
     status: Mapped[str] = mapped_column(String(20), nullable=False)
+    help_type: Mapped[str | None] = mapped_column(String(30))
     note: Mapped[str | None] = mapped_column(String(300))
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = mapped_column(

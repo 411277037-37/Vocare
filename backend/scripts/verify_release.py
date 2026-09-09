@@ -17,8 +17,8 @@ from app.models import Base  # noqa: E402
 
 
 EXPECTED_VERSION = "1.0.0"
-EXPECTED_PATHS = 44
-EXPECTED_OPERATIONS = 49
+EXPECTED_PATHS = 46
+EXPECTED_OPERATIONS = 51
 EXPECTED_TABLES = 16
 EXPECTED_MIGRATION_HEAD = "20260807_0005"
 
@@ -80,7 +80,7 @@ def main() -> None:
 
     print(
         "[OK] VoCare Backend v1.0.0："
-        "44 條路徑、49 項操作、16 張資料表、Alembic head 20260807_0005"
+        "46 條路徑、51 項操作、16 張資料表、Alembic head 20260807_0005"
     )
 
 

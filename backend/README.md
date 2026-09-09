@@ -14,6 +14,7 @@ VoCare 長者智慧陪伴照護系統後端。使用 FastAPI、PostgreSQL、SQLA
 - 家屬只能存取已綁定且獲授權的長者資料
 - 阻擋冒用其他長者／家屬 ID 的越權操作
 - 用藥計畫、服藥回報與每日平安回報
+- 藥袋影像透過 OpenAI Responses API 與結構化輸出擷取用藥資料，必須經人工確認後才建立計畫
 - 修改／停用用藥計畫，依日期查詢服藥與平安回報紀錄
 - `need_help`／`no_response` 自動建立警報
 - 長者可修改家屬授權或解除綁定，權限變更立即生效
@@ -36,10 +37,10 @@ VoCare 長者智慧陪伴照護系統後端。使用 FastAPI、PostgreSQL、SQLA
 - 非 root Docker 映像、正式 Compose 設定與啟動時自動執行 Alembic
 - PostgreSQL custom-format 備份、`pg_restore --list` 驗證及保留份數輪替
 - PostgreSQL 16 張業務資料表、Alembic 五版遷移
-- 49 項 API 操作與開發環境 Swagger 文件
+- 51 項 API 操作與開發環境 Swagger 文件
 - 正式版靜態驗收工具與組員交接文件
 
-AI 對話、語音、手機推播與 WebSocket 尚未加入。
+完整 AI 自由對話、手機推播與 WebSocket 尚未加入；本版的語音功能使用瀏覽器語音辨識與語音合成。
 
 ## 需要先安裝
 
@@ -156,7 +157,11 @@ python scripts/verify_local_stack.py
 | `API_DOCS_ENABLED` | 是否開啟 Swagger、ReDoc 與 OpenAPI URL | 開發 `true`、正式預設 `false` |
 | `HSTS_ENABLED` | HTTPS 回應是否加入 HSTS | 開發 `false`、正式預設 `true` |
 | `LOG_LEVEL`／`LOG_FORMAT` | 日誌層級與 `json`／`text` 格式 | `INFO`／`json` |
-| `MAX_REQUEST_BODY_BYTES` | 接受的最大 HTTP request body | `1048576` |
+| `MAX_REQUEST_BODY_BYTES` | 接受的最大 HTTP request body | `8388608` |
+| `OPENAI_API_KEY` | 藥袋影像 AI 辨識所需的後端 API Key | 無，必須自行設定 |
+| `OPENAI_VISION_MODEL` | 藥袋辨識使用的視覺模型 | `gpt-6-astra` |
+| `OPENAI_CHAT_MODEL` | 長者 AI 陪伴對話使用的模型 | `gpt-6-astra` |
+| `MEDICATION_SCAN_MAX_IMAGE_BYTES` | 解碼後影像大小上限 | `5242880` |
 | `DATABASE_POOL_SIZE` | PostgreSQL 基本連線池大小 | `5` |
 | `DATABASE_MAX_OVERFLOW` | 連線池額外連線上限 | `10` |
 | `DATABASE_POOL_TIMEOUT_SECONDS` | 取得資料庫連線的等待秒數 | `10` |

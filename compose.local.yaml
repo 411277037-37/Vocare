@@ -35,6 +35,12 @@ services:
       API_DOCS_ENABLED: "true"
       HSTS_ENABLED: "false"
       LOG_FORMAT: text
+      MAX_REQUEST_BODY_BYTES: "8388608"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_VISION_MODEL: ${OPENAI_VISION_MODEL:-gpt-6-astra}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-6-astra}
+      MEDICATION_SCAN_MAX_IMAGE_BYTES: "5242880"
 
   backend:
     image: vocare-backend-local

@@ -4,6 +4,7 @@ import {
   Activity,
   Bell,
   Bot,
+  Camera,
   CalendarClock,
   Check,
   ChevronLeft,
@@ -30,23 +31,31 @@ import {
   Settings2,
   ShieldCheck,
   Sparkles,
-  Type,
   UserRound,
   Users,
   Utensils,
+  Volume2,
   Wifi,
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  type ApiAlert,
   type ApiCheckIn,
+  type ApiDataAccessLog,
+  type ApiFamilyLink,
   type ApiLifeStatus,
   type ApiMedication,
   type ApiMedicationRecord,
   type ApiMessage,
   type ApiReminder,
+  type ApiReminderNotification,
   type ApiSession,
+  type ApiSeniorSettings,
   type DailySummary,
+  type FamilyPermissionField,
+  type MedicationScanItem,
+  type WeeklyTrendSummary,
   loginDemo,
   vocareApi,
 } from "./vocare-api";
@@ -55,15 +64,36 @@ type Screen = "face" | "system" | "family";
 type SectionId = "overview" | "schedule" | "health" | "companion" | "safety" | "family" | "device" | "settings";
 type FamilySectionId = "family-overview" | "family-alerts" | "family-health" | "family-message" | "family-device" | "family-access";
 type ToolId = "schedule" | "medicine" | "health" | "life" | "companion" | "safety" | "family" | "device" | "privacy";
-type Overlay = "voice" | "tool" | "call-select" | "call-confirm" | "call-active" | null;
+type Overlay = "voice" | "tool" | "call-select" | "call-confirm" | "call-active" | "help" | "medication-setup" | "medication-reminder" | null;
 type WakeStatus = "off" | "requesting" | "standby" | "awake" | "denied" | "unsupported";
+type MedicationSetupMode = "choose" | "manual" | "scan";
+type MedicationEditorRole = "senior" | "family";
+type MedicationDraft = {
+  name: string;
+  dosage: string;
+  instruction: string;
+  scheduleText: string;
+  timesText: string;
+  confidence?: number;
+};
 
-type FontSizeOption = "standard" | "large" | "xlarge";
+const permissionOptions: { key: FamilyPermissionField; title: string; copy: string }[] = [
+  { key: "can_view_health", title: "健康與用藥資料", copy: "藥物、服用結果與健康趨勢" },
+  { key: "can_view_schedule", title: "行程與提醒", copy: "行程、提醒與處理結果" },
+  { key: "can_view_life_status", title: "每日生活回報", copy: "喝水、飲食、睡眠與身體狀態" },
+  { key: "can_view_safety_status", title: "平安狀態", copy: "本人平安回報與安全確認" },
+  { key: "can_receive_alerts", title: "警報與求助通知", copy: "求助警報及家屬處理狀態" },
+  { key: "can_use_messages", title: "留言與聯絡", copy: "雙向留言與聯絡內容" },
+  { key: "can_view_device", title: "裝置狀態", copy: "裝置與連線狀態（目前為 Demo）" },
+  { key: "can_view_location", title: "位置資料", copy: "系統提供位置功能時才可查看" },
+  { key: "can_view_daily_summary", title: "照護總覽", copy: "彙整後的每日照護摘要" },
+];
 
-const fontSizePixels: Record<FontSizeOption, string> = {
-  standard: "16px",
-  large: "18px",
-  xlarge: "20px",
+const accessResourceLabels: Record<ApiDataAccessLog["resource_type"], string> = {
+  daily_summary: "每日照護摘要", medications: "健康與用藥", medication_records: "服藥紀錄",
+  life_statuses: "每日生活回報", check_ins: "平安狀態", weekly_trend: "健康趨勢",
+  reminders: "行程與提醒", reminder_notifications: "提醒通知", alerts: "警報與求助",
+  messages: "留言與聯絡", device: "裝置狀態", location: "位置資料", permissions: "授權設定",
 };
 
 type VoiceResultEvent = Event & {
@@ -106,6 +136,7 @@ type Reminder = {
   time: string;
   title: string;
   note: string;
+  location: string;
   done: boolean;
   kind: "schedule" | "life" | "health";
   backendId?: number;
@@ -116,15 +147,13 @@ type Medicine = {
   name: string;
   dose: string;
   time: string;
+  scheduledAt?: string;
   taken: boolean;
   recordId?: number;
   status?: ApiMedicationRecord["status"];
+  instruction: string;
+  note: string;
 };
-const initialReminders: Reminder[] = [
-  { id: 1, scheduledAt: new Date().toISOString(), time: "下午 2:00", title: "回診前整理健保卡與藥袋", note: "家屬已協助確認", done: false, kind: "schedule" },
-  { id: 2, scheduledAt: new Date().toISOString(), time: "下午 6:30", title: "吃晚餐與喝水", note: "日常生活提醒", done: false, kind: "life" },
-  { id: 3, scheduledAt: new Date().toISOString(), time: "晚上 9:00", title: "今日生活回顧", note: "和 VoCare 說說今天過得如何", done: false, kind: "health" },
-];
 
 function localDateString(date = new Date()) {
   return new Intl.DateTimeFormat("en-CA", {
@@ -161,6 +190,7 @@ function mapApiReminder(reminder: ApiReminder): Reminder {
     time: formatUiTime(reminder.scheduled_at),
     title: reminder.title,
     note: reminder.description ?? "由 VoCare 後端同步",
+    location: reminder.location ?? "",
     done: reminder.status === "completed",
     kind:
       reminder.reminder_type === "appointment"
@@ -181,9 +211,12 @@ function mapMedication(
     name: medication.name,
     dose: medication.dosage,
     time: record ? formatUiTime(record.scheduled_at) : fallbackTime,
+    scheduledAt: record?.snoozed_until ?? record?.scheduled_at,
     taken: record?.status === "taken",
     recordId: record?.id,
     status: record?.status,
+    instruction: medication.instruction ?? "請依照藥袋或醫囑使用",
+    note: record?.note ?? "",
   };
 }
 
@@ -197,17 +230,18 @@ const contacts = [
 
 const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: "overview", label: "今日總覽", icon: Home },
-  { id: "schedule", label: "行程與提醒", icon: CalendarClock },
   { id: "health", label: "用藥與健康", icon: Activity },
+  { id: "schedule", label: "行程與提醒", icon: CalendarClock },
+  { id: "family", label: "家屬協作", icon: Users },
   { id: "companion", label: "陪伴與活動", icon: Sparkles },
   { id: "safety", label: "安全與求助", icon: ShieldCheck },
-  { id: "family", label: "家屬協作", icon: Users },
   { id: "device", label: "機器人與裝置", icon: Radio },
+  { id: "settings", label: "設定與隱私", icon: Settings2 },
 ];
 
-const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home; badge?: number }[] = [
+const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home }[] = [
   { id: "family-overview", label: "照護總覽", icon: Home },
-  { id: "family-alerts", label: "警報與事件", icon: CircleAlert, badge: 1 },
+  { id: "family-alerts", label: "警報與事件", icon: CircleAlert },
   { id: "family-health", label: "健康與用藥", icon: Activity },
   { id: "family-message", label: "留言與聯絡", icon: MessageCircle },
   { id: "family-device", label: "裝置狀態", icon: MonitorSmartphone },
@@ -252,6 +286,42 @@ const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; tit
   ] },
 };
 
+function draftFromScan(item: MedicationScanItem): MedicationDraft {
+  return {
+    name: item.name,
+    dosage: item.dosage,
+    instruction: item.instruction ?? "",
+    scheduleText: item.schedule_text ?? "",
+    timesText: item.reminder_times.join(", "),
+    confidence: item.confidence,
+  };
+}
+
+function emptyMedicationDraft(): MedicationDraft {
+  return {
+    name: "",
+    dosage: "",
+    instruction: "",
+    scheduleText: "",
+    timesText: "08:00",
+  };
+}
+
+async function optimizeMedicationImage(file: File): Promise<string> {
+  if (!file.type.startsWith("image/")) throw new Error("請選擇藥袋照片");
+  if (file.size > 15 * 1024 * 1024) throw new Error("照片太大，請重新拍攝");
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("瀏覽器無法處理這張照片");
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL("image/jpeg", 0.82);
+}
+
 export default function HomePage() {
   const [screen, setScreen] = useState<Screen>("face");
   const [section, setSection] = useState<SectionId>("overview");
@@ -261,53 +331,55 @@ export default function HomePage() {
   const [toast, setToast] = useState("");
   const [voiceState, setVoiceState] = useState<"idle" | "listening" | "thinking" | "reply">("idle");
   const [voiceText, setVoiceText] = useState("");
+  const [voiceReply, setVoiceReply] = useState("");
   const [wakeEnabled, setWakeEnabled] = useState(false);
   const [wakeStatus, setWakeStatus] = useState<WakeStatus>("off");
   const [selectedContactId, setSelectedContactId] = useState<string | null>(null);
   const [callSeconds, setCallSeconds] = useState(0);
-  const [reminders, setReminders] = useState(initialReminders);
+  const [reminders, setReminders] = useState<Reminder[]>([]);
   const [addingReminder, setAddingReminder] = useState(false);
-  const [newReminder, setNewReminder] = useState({ title: "", time: "14:00" });
+  const [newReminder, setNewReminder] = useState({ title: "", time: "14:00", location: "", note: "" });
   const [energy, setEnergy] = useState("有點累");
   const [safeChecked, setSafeChecked] = useState(false);
   const [lifeChecks, setLifeChecks] = useState({ water: true, meal: false, sleep: true, body: true });
-  const [medicines, setMedicines] = useState<Medicine[]>([
-    { id: 1, name: "血壓藥", dose: "1 顆", time: "早上 8:00", taken: true },
-    { id: 2, name: "維生素 D", dose: "1 顆", time: "中午 12:30", taken: false },
-  ]);
+  const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [apiStatus, setApiStatus] = useState<"connecting" | "connected" | "error">("connecting");
   const [apiMessage, setApiMessage] = useState("正在連接本機後端");
   const [seniorSession, setSeniorSession] = useState<ApiSession | null>(null);
   const [familySession, setFamilySession] = useState<ApiSession | null>(null);
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null);
+  const [weeklyTrend, setWeeklyTrend] = useState<WeeklyTrendSummary | null>(null);
   const [lifeStatuses, setLifeStatuses] = useState<ApiLifeStatus[]>([]);
   const [checkIns, setCheckIns] = useState<ApiCheckIn[]>([]);
+  const [alerts, setAlerts] = useState<ApiAlert[]>([]);
+  const [reminderNotifications, setReminderNotifications] = useState<ApiReminderNotification[]>([]);
+  const [pendingNotifications, setPendingNotifications] = useState<ApiReminderNotification[]>([]);
   const [messages, setMessages] = useState<ApiMessage[]>([]);
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
-  const [settings, setSettings] = useState({ camera: true, microphone: true, familyShare: false, fatigue: true });
-  const [fontSize, setFontSize] = useState<FontSizeOption>("standard");
-  const [familyAlertHandled, setFamilyAlertHandled] = useState(false);
+  const [settings, setSettings] = useState({ camera: true, microphone: true, fatigue: true });
+  const [seniorSettings, setSeniorSettings] = useState<ApiSeniorSettings | null>(null);
+  const [familyPermissions, setFamilyPermissions] = useState<ApiFamilyLink | null>(null);
+  const [accessLogs, setAccessLogs] = useState<ApiDataAccessLog[]>([]);
+  const [savingPermission, setSavingPermission] = useState<FamilyPermissionField | null>(null);
   const [familyMessage, setFamilyMessage] = useState("");
-
-  useEffect(() => {
-    const savedFontSize = window.localStorage.getItem("vocare-font-size");
-    const initialFontSize: FontSizeOption =
-      savedFontSize === "large" || savedFontSize === "xlarge"
-        ? savedFontSize
-        : "standard";
-
-    setFontSize(initialFontSize);
-    document.documentElement.style.fontSize = fontSizePixels[initialFontSize];
-  }, []);
+  const [helpStep, setHelpStep] = useState<"choose" | "assess">("choose");
+  const [medicationEditorRole, setMedicationEditorRole] = useState<MedicationEditorRole>("senior");
+  const [medicationSetupMode, setMedicationSetupMode] = useState<MedicationSetupMode>("choose");
+  const [medicationDrafts, setMedicationDrafts] = useState<MedicationDraft[]>([emptyMedicationDraft()]);
+  const [medicationImageDataUrl, setMedicationImageDataUrl] = useState("");
+  const [medicationScanWarnings, setMedicationScanWarnings] = useState<string[]>([]);
+  const [medicationScanState, setMedicationScanState] = useState<"idle" | "ready" | "analyzing" | "done">("idle");
+  const [isBlinking, setIsBlinking] = useState(false);
 
   const selectedContact = contacts.find((contact) => contact.id === selectedContactId) ?? null;
+  const dueNotification = pendingNotifications[0] ?? null;
   const familyActivities = useMemo(() => {
     const reminderItems = reminders.map((item) => ({
       id: `reminder-${item.id}`,
       at: item.scheduledAt,
       time: formatShortDateTime(item.scheduledAt),
-      title: item.done ? "已完成提醒" : "新增或更新提醒",
-      detail: `${item.title}${item.done ? "・已完成" : "・待完成"}`,
+      title: item.backendStatus === "completed" ? "已完成提醒" : item.backendStatus === "snoozed" ? "提醒已延後" : item.backendStatus === "missed" ? "提醒逾時未處理" : "新增或更新提醒",
+      detail: `${item.title}・${item.backendStatus === "completed" ? "已完成" : item.backendStatus === "snoozed" ? "10 分鐘後提醒" : item.backendStatus === "missed" ? "漏接提醒" : "待完成"}`,
     }));
     const lifeItems = lifeStatuses.map((item) => ({
       id: `life-${item.id}`,
@@ -325,32 +397,83 @@ export default function HomePage() {
       title: item.status === "safe" ? "完成平安確認" : "本人需要協助",
       detail: item.note ?? (item.status === "safe" ? "本人主動回報平安" : "請家屬儘快確認"),
     }));
-    return [...reminderItems, ...lifeItems, ...checkInItems]
+    const notificationItems = reminderNotifications
+      .filter((item) => item.action !== "notified")
+      .map((item) => ({
+        id: `notification-${item.id}`,
+        at: item.action_at ?? item.notified_at ?? item.due_at,
+        time: formatShortDateTime(item.action_at ?? item.notified_at ?? item.due_at),
+        title: item.source_type === "medication" ? "用藥提醒狀態更新" : "行程提醒狀態更新",
+        detail: `${item.medication_name ?? item.title}・${({ taken: "已服用", completed: "已完成", snoozed: "10 分鐘後提醒", skipped: "已略過", missed: "逾時未處理", notified: "已通知" } as const)[item.action]}`,
+      }));
+    const alertItems = alerts.map((item) => ({
+      id: `alert-${item.id}`,
+      at: item.handled_at ?? item.created_at,
+      time: formatShortDateTime(item.handled_at ?? item.created_at),
+      title: item.status === "resolved" ? "警報已處理" : item.status === "acknowledged" ? "警報已查看" : "收到警報",
+      detail: item.title,
+    }));
+    return [...alertItems, ...notificationItems, ...reminderItems, ...lifeItems, ...checkInItems]
       .sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime())
       .slice(0, 6);
-  }, [reminders, lifeStatuses, checkIns]);
+  }, [alerts, reminderNotifications, reminders, lifeStatuses, checkIns]);
 
   const syncSharedData = useCallback(async (senior: ApiSession, family: ApiSession) => {
     const today = localDateString();
+    const [permissions, backendSettings, backendAccessLogs, backendPendingNotifications] = await Promise.all([
+      vocareApi.familyLink(family, senior.profileId, family.profileId),
+      vocareApi.seniorSettings(senior, senior.profileId),
+      vocareApi.accessLogs(senior, senior.profileId, 50),
+      vocareApi.reminderNotifications(senior, senior.profileId, { pendingOnly: true }),
+    ]);
+    setFamilyPermissions(permissions);
+    setSeniorSettings(backendSettings);
+    setAccessLogs(backendAccessLogs);
+    setPendingNotifications(backendPendingNotifications);
+    if (backendPendingNotifications.length > 0) setOverlay("medication-reminder");
+    if (!permissions.can_view_schedule) { setReminders([]); setReminderNotifications([]); }
+    if (!permissions.can_view_health) setMedicines([]);
+    if (!permissions.can_view_life_status) setLifeStatuses([]);
+    if (!permissions.can_view_safety_status) setCheckIns([]);
+    if (!permissions.can_receive_alerts) setAlerts([]);
+    if (!permissions.can_use_messages) setMessages([]);
+    if (!permissions.can_view_daily_summary) { setDailySummary(null); setWeeklyTrend(null); }
+    setSettings((value) => ({
+      ...value,
+      camera: backendSettings.camera_enabled,
+      microphone: backendSettings.microphone_enabled,
+    }));
+
     const [
       backendReminders,
       backendMedications,
       medicationSchedule,
       backendLifeStatuses,
       backendCheckIns,
+      backendAlerts,
       summary,
+      trend,
       backendMessages,
+      backendNotificationHistory,
     ] = await Promise.all([
-      vocareApi.reminders(family, senior.profileId),
-      vocareApi.medications(family, senior.profileId),
-      vocareApi.medicationSchedule(family, senior.profileId, today),
-      vocareApi.lifeStatuses(family, senior.profileId, today),
-      vocareApi.checkIns(family, senior.profileId, today),
-      vocareApi.dailySummary(family, senior.profileId, today),
-      vocareApi.messages(family, senior.profileId, family.profileId),
-    ]);
-    const recordByMedication = new Map(
-      medicationSchedule.map((record) => [record.medication_id, record]),
+      permissions.can_view_schedule ? vocareApi.reminders(family, senior.profileId) : Promise.resolve([]),
+      permissions.can_view_health ? vocareApi.medications(family, senior.profileId) : Promise.resolve([]),
+      permissions.can_view_health ? vocareApi.medicationSchedule(family, senior.profileId, today) : Promise.resolve([]),
+      permissions.can_view_life_status ? vocareApi.lifeStatuses(family, senior.profileId, today) : Promise.resolve([]),
+      permissions.can_view_safety_status ? vocareApi.checkIns(family, senior.profileId, today) : Promise.resolve([]),
+      permissions.can_receive_alerts ? vocareApi.alerts(family, senior.profileId) : Promise.resolve([]),
+      permissions.can_view_daily_summary ? vocareApi.dailySummary(family, senior.profileId, today) : Promise.resolve(null),
+      permissions.can_view_daily_summary ? vocareApi.weeklyTrend(family, senior.profileId, today) : Promise.resolve(null),
+      permissions.can_use_messages ? vocareApi.messages(family, senior.profileId, family.profileId) : Promise.resolve([]),
+      permissions.can_view_schedule ? vocareApi.reminderNotifications(family, senior.profileId, { date: today }) : Promise.resolve([]),
+    ]).catch((error) => {
+      setReminders([]); setMedicines([]); setLifeStatuses([]); setCheckIns([]);
+      setAlerts([]); setMessages([]); setReminderNotifications([]);
+      setDailySummary(null); setWeeklyTrend(null);
+      throw error;
+    });
+    const medicationById = new Map(
+      backendMedications.map((medication) => [medication.id, medication]),
     );
     const reportedCategories = new Set(
       backendLifeStatuses.map((item) => item.category),
@@ -361,12 +484,15 @@ export default function HomePage() {
 
     setReminders(backendReminders.map(mapApiReminder));
     setMedicines(
-      backendMedications.map((medication) =>
-        mapMedication(medication, recordByMedication.get(medication.id)),
-      ),
+      medicationSchedule.flatMap((record) => {
+        const medication = medicationById.get(record.medication_id);
+        return medication ? [mapMedication(medication, record)] : [];
+      }),
     );
     setLifeStatuses(backendLifeStatuses);
     setCheckIns(backendCheckIns);
+    setAlerts(backendAlerts);
+    setReminderNotifications(backendNotificationHistory);
     setMessages(backendMessages);
     setLifeChecks({
       water: reportedCategories.has("hydration"),
@@ -376,9 +502,61 @@ export default function HomePage() {
     });
     setSafeChecked(backendCheckIns.some((item) => item.status === "safe"));
     setDailySummary(summary);
+    setWeeklyTrend(trend);
     setLastSyncedAt(new Date());
     setApiStatus("connected");
     setApiMessage("本機後端已連線・兩端資料已同步");
+  }, []);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let scheduleTimer: number | undefined;
+    let blinkTimer: number | undefined;
+    let secondBlinkTimer: number | undefined;
+    let active = true;
+
+    const scheduleBlink = () => {
+      if (!active || reducedMotion.matches) return;
+      const delay = 3000 + Math.random() * 4000;
+      scheduleTimer = window.setTimeout(() => {
+        if (!active) return;
+        const doubleBlink = Math.random() < 0.18;
+        setIsBlinking(true);
+        blinkTimer = window.setTimeout(() => {
+          setIsBlinking(false);
+          if (doubleBlink) {
+            secondBlinkTimer = window.setTimeout(() => {
+              if (!active) return;
+              setIsBlinking(true);
+              blinkTimer = window.setTimeout(() => {
+                setIsBlinking(false);
+                scheduleBlink();
+              }, 360);
+            }, 105);
+          } else {
+            scheduleBlink();
+          }
+        }, 360);
+      }, delay);
+    };
+
+    const handleMotionPreference = () => {
+      window.clearTimeout(scheduleTimer);
+      window.clearTimeout(blinkTimer);
+      window.clearTimeout(secondBlinkTimer);
+      setIsBlinking(false);
+      scheduleBlink();
+    };
+
+    reducedMotion.addEventListener("change", handleMotionPreference);
+    scheduleBlink();
+    return () => {
+      active = false;
+      reducedMotion.removeEventListener("change", handleMotionPreference);
+      window.clearTimeout(scheduleTimer);
+      window.clearTimeout(blinkTimer);
+      window.clearTimeout(secondBlinkTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -408,7 +586,7 @@ export default function HomePage() {
   }, [syncSharedData]);
 
   useEffect(() => {
-    if (screen !== "family" || !seniorSession || !familySession) return;
+    if (!seniorSession || !familySession) return;
     let active = true;
     const refresh = async () => {
       try {
@@ -435,6 +613,12 @@ export default function HomePage() {
     const timer = window.setInterval(() => setCallSeconds((value) => value + 1), 1000);
     return () => window.clearInterval(timer);
   }, [overlay]);
+
+  useEffect(() => {
+    if (overlay !== "medication-reminder" || !dueNotification || !("speechSynthesis" in window)) return;
+    speakReminderNotification(dueNotification);
+    return () => window.speechSynthesis.cancel();
+  }, [overlay, dueNotification]);
 
   useEffect(() => {
     if (!wakeEnabled || overlay === "voice" || !settings.microphone) return;
@@ -511,6 +695,7 @@ export default function HomePage() {
       }
       if (!transcript.trim()) return;
       setVoiceText(transcript.trim());
+      setVoiceReply("");
       setVoiceState("thinking");
       window.setTimeout(() => setVoiceState("reply"), 900);
     };
@@ -520,20 +705,6 @@ export default function HomePage() {
     try { recognition.start(); } catch { /* 手動範例仍可作為瀏覽器備援 */ }
     return () => recognition.abort();
   }, [overlay, voiceState]);
-
-  function changeFontSize(size: FontSizeOption) {
-    setFontSize(size);
-    document.documentElement.style.fontSize = fontSizePixels[size];
-    window.localStorage.setItem("vocare-font-size", size);
-
-    const labels: Record<FontSizeOption, string> = {
-      standard: "標準字體",
-      large: "大字體",
-      xlarge: "特大字體",
-    };
-
-    showToast(`已切換為${labels[size]}`);
-  }
 
   function showToast(message: string) {
     setToast(message);
@@ -550,13 +721,158 @@ export default function HomePage() {
     setOverlay("call-select");
   }
 
+  function startHelpFlow() {
+    setHelpStep("choose");
+    setOverlay("help");
+  }
+
+  function openMedicationSetup(role: MedicationEditorRole) {
+    setMedicationEditorRole(role);
+    setMedicationSetupMode("choose");
+    setMedicationDrafts([emptyMedicationDraft()]);
+    setMedicationImageDataUrl("");
+    setMedicationScanWarnings([]);
+    setMedicationScanState("idle");
+    setOverlay("medication-setup");
+  }
+
   function closeOverlay() {
     setOverlay(null);
     setActiveTool(null);
     setAddingReminder(false);
     setVoiceState("idle");
     setVoiceText("");
+    setVoiceReply("");
     if (wakeEnabled) setWakeStatus("standby");
+  }
+
+  async function chooseMedicationImage(file: File | undefined) {
+    if (!file) return;
+    try {
+      const optimized = await optimizeMedicationImage(file);
+      setMedicationImageDataUrl(optimized);
+      setMedicationScanWarnings([]);
+      setMedicationScanState("ready");
+    } catch (error) {
+      showApiError(error, "照片處理失敗");
+    }
+  }
+
+  async function analyzeMedicationBag() {
+    const session = medicationEditorRole === "family" ? familySession : seniorSession;
+    if (!session || !seniorSession) return showToast("本機後端尚未連線");
+    if (!medicationImageDataUrl) return showToast("請先拍攝或選擇藥袋照片");
+    setMedicationScanState("analyzing");
+    try {
+      const result = await vocareApi.analyzeMedicationImage(
+        session,
+        seniorSession.profileId,
+        medicationImageDataUrl,
+      );
+      setMedicationScanWarnings(result.warnings);
+      if (!result.usable || !result.medications.length) {
+        setMedicationDrafts([]);
+        setMedicationScanState("done");
+        return showToast("照片中的藥袋資訊不足，請重新拍攝");
+      }
+      setMedicationDrafts(result.medications.map(draftFromScan));
+      setMedicationScanState("done");
+      showToast("AI 辨識完成，請逐欄確認");
+    } catch (error) {
+      setMedicationScanState("ready");
+      showApiError(error, "藥袋辨識失敗");
+    }
+  }
+
+  function updateMedicationDraft(index: number, key: keyof MedicationDraft, value: string) {
+    setMedicationDrafts((items) => items.map((item, itemIndex) => (
+      itemIndex === index ? { ...item, [key]: value } : item
+    )));
+  }
+
+  async function saveMedicationDrafts() {
+    const session = medicationEditorRole === "family" ? familySession : seniorSession;
+    if (!session || !seniorSession) return showToast("本機後端尚未連線");
+    if (!medicationDrafts.length) return showToast("目前沒有可以儲存的用藥資訊");
+    const normalized = medicationDrafts.map((draft) => ({
+      ...draft,
+      reminderTimes: draft.timesText.split(/[，,\s]+/).map((value) => value.trim()).filter(Boolean),
+    }));
+    if (normalized.some((draft) => !draft.name.trim() || !draft.dosage.trim())) {
+      return showToast("請確認每一筆藥名與劑量");
+    }
+    if (normalized.some((draft) => !draft.reminderTimes.length || draft.reminderTimes.some((value) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)))) {
+      return showToast("提醒時間請使用 08:00 格式，多個時間用逗號分隔");
+    }
+    try {
+      await Promise.all(normalized.map((draft) => vocareApi.createMedication(session, {
+        senior_id: seniorSession.profileId,
+        name: draft.name.trim(),
+        dosage: draft.dosage.trim(),
+        instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；") || null,
+        reminder_times: draft.reminderTimes,
+      })));
+      await syncSharedData(seniorSession, familySession ?? session);
+      closeOverlay();
+      showToast("用藥資訊已確認並建立提醒");
+    } catch (error) {
+      showApiError(error, "用藥資訊儲存失敗");
+    }
+  }
+
+  async function askFamilyToSetMedication() {
+    if (!seniorSession || !familySession) return showToast("本機後端尚未連線");
+    try {
+      await vocareApi.createMessage(seniorSession, {
+        senior_id: seniorSession.profileId,
+        family_member_id: familySession.profileId,
+        sender_role: "senior",
+        content: "請協助我新增或確認用藥資訊。",
+      });
+      await syncSharedData(seniorSession, familySession);
+      closeOverlay();
+      showToast("已通知家屬協助設定用藥");
+    } catch (error) {
+      showApiError(error, "通知家屬失敗");
+    }
+  }
+
+  async function executeVoiceIntent() {
+    const normalized = voiceText.replace(/\s/g, "");
+    if (["救命", "需要幫助", "跌倒", "胸痛", "喘不過氣", "頭暈", "不舒服"].some((word) => normalized.includes(word))) {
+      setHelpStep(normalized.includes("救命") || normalized.includes("胸痛") || normalized.includes("喘不過氣") ? "assess" : "choose");
+      setOverlay("help");
+      return;
+    }
+    if (normalized.includes("打電話") || normalized.includes("聯絡")) {
+      const contact = contacts.find((item) => normalized.includes(item.name) || normalized.includes(item.relation));
+      setSelectedContactId(contact?.id ?? null);
+      setOverlay(contact ? "call-confirm" : "call-select");
+      return;
+    }
+    if (normalized.includes("用藥") || normalized.includes("吃藥") || normalized.includes("藥袋")) {
+      openMedicationSetup("senior");
+      return;
+    }
+    if (normalized.includes("提醒") || normalized.includes("行程") || normalized.includes("回診")) {
+      closeOverlay();
+      setScreen("system");
+      setSection("schedule");
+      showToast("已打開行程與提醒，請再確認時間");
+      return;
+    }
+    if (!seniorSession) return showToast("本機後端尚未連線");
+    setVoiceReply("");
+    setVoiceState("thinking");
+    try {
+      const response = await vocareApi.assistantReply(seniorSession, seniorSession.profileId, voiceText);
+      setVoiceReply(response.reply);
+      setVoiceState("reply");
+      speakAssistantReply(response.reply);
+    } catch (error) {
+      setVoiceState("idle");
+      showApiError(error, "AI 對話失敗");
+    }
   }
 
   async function toggleWakeListening() {
@@ -634,23 +950,57 @@ export default function HomePage() {
     showToast(error instanceof Error ? error.message : fallback);
   }
 
+  async function updateFamilyPermission(key: FamilyPermissionField, enabled: boolean) {
+    if (!seniorSession || !familySession || !familyPermissions) return showToast("本機後端尚未連線");
+    setSavingPermission(key);
+    try {
+      const updated = await vocareApi.updateFamilyLink(
+        seniorSession,
+        seniorSession.profileId,
+        familySession.profileId,
+        { [key]: enabled },
+      );
+      setFamilyPermissions(updated);
+      await syncSharedData(seniorSession, familySession);
+      showToast("授權設定已儲存");
+    } catch (error) {
+      showApiError(error, "授權設定儲存失敗，已保留原設定");
+    } finally {
+      setSavingPermission(null);
+    }
+  }
+
+  async function updateSensorSetting(key: "camera" | "microphone", enabled: boolean) {
+    if (!seniorSession) return showToast("本機後端尚未連線");
+    try {
+      const updated = await vocareApi.updateSeniorSettings(
+        seniorSession,
+        seniorSession.profileId,
+        { [key === "camera" ? "camera_enabled" : "microphone_enabled"]: enabled },
+      );
+      setSeniorSettings(updated);
+      setSettings((value) => ({ ...value, [key]: enabled }));
+      showToast("設定已儲存");
+    } catch (error) {
+      showApiError(error, "設定儲存失敗，已保留原設定");
+    }
+  }
+
   async function addReminder() {
     if (!newReminder.title.trim()) return showToast("請先輸入提醒內容");
     if (!seniorSession) return showToast("本機後端尚未連線");
     try {
-      const [hours, minutes] = newReminder.time.split(":").map(Number);
-      const scheduledAt = new Date();
-      scheduledAt.setHours(hours, minutes, 0, 0);
+      const scheduledAt = new Date(`${localDateString()}T${newReminder.time}:00+08:00`);
       const created = await vocareApi.createReminder(seniorSession, {
         senior_id: seniorSession.profileId,
         reminder_type: "appointment",
         title: newReminder.title.trim(),
-        description: "由長者端新增",
+        description: newReminder.note.trim() || "由長者端新增",
+        location: newReminder.location.trim() || null,
         scheduled_at: scheduledAt.toISOString(),
-        missed_after_minutes: 60,
       });
       setReminders((items) => [...items, mapApiReminder(created)]);
-      setNewReminder({ title: "", time: "14:00" });
+      setNewReminder({ title: "", time: "14:00", location: "", note: "" });
       setAddingReminder(false);
       await refreshDailySummary();
       showToast("已儲存到本機 PostgreSQL");
@@ -696,6 +1046,43 @@ export default function HomePage() {
     }
   }
 
+  async function submitHelpRequest(
+    helpType: "discomfort" | "family_assistance" | "emergency",
+    note: string,
+  ) {
+    if (!seniorSession) {
+      showToast("本機後端尚未連線，求助通知未送出");
+      return false;
+    }
+    try {
+      await vocareApi.createCheckIn(seniorSession, {
+        senior_id: seniorSession.profileId,
+        status: "need_help",
+        help_type: helpType,
+        note,
+      });
+      showToast("已將求助通知家屬");
+      if (familySession) {
+        void syncSharedData(seniorSession, familySession).catch(() => undefined);
+      }
+      return true;
+    } catch (error) {
+      showApiError(error, "求助通知送出失敗");
+      return false;
+    }
+  }
+
+  async function handleAlert(alert: ApiAlert, status: "acknowledged" | "resolved") {
+    if (!familySession || !seniorSession) return showToast("本機後端尚未連線");
+    try {
+      await vocareApi.updateAlert(familySession, alert.id, status);
+      await syncSharedData(seniorSession, familySession);
+      showToast(status === "acknowledged" ? "已保存查看紀錄" : "警報已處理並永久保存");
+    } catch (error) {
+      showApiError(error, "警報狀態更新失敗");
+    }
+  }
+
   async function saveLifeReport() {
     if (!seniorSession) return showToast("本機後端尚未連線");
     const common = { senior_id: seniorSession.profileId, recorded_at: new Date().toISOString() };
@@ -729,23 +1116,56 @@ export default function HomePage() {
         seniorSession,
         medicine.recordId,
         status,
-        status === "snoozed" ? 30 : undefined,
+        status === "snoozed" ? 10 : undefined,
       );
       setMedicines((items) =>
         items.map((item) =>
-          item.id === medicine.id
-            ? { ...item, taken: updated.status === "taken", status: updated.status }
+          item.recordId === medicine.recordId
+            ? {
+                ...item,
+                taken: updated.status === "taken",
+                status: updated.status,
+                scheduledAt: updated.snoozed_until ?? updated.scheduled_at,
+              }
             : item,
         ),
       );
       await refreshDailySummary();
-      showToast(status === "taken" ? "服藥紀錄已寫入後端" : status === "snoozed" ? "已設定 30 分鐘後提醒" : "已記錄本次略過");
+      showToast(status === "taken" ? "服藥紀錄已寫入後端" : status === "snoozed" ? "已設定 10 分鐘後提醒" : "已記錄本次略過");
     } catch (error) {
       showApiError(error, "用藥紀錄更新失敗");
     }
   }
 
+  async function handleReminderNotification(
+    notification: ApiReminderNotification,
+    status: "snoozed" | "taken" | "skipped" | "completed",
+  ) {
+    if (!seniorSession) return showToast("本機後端尚未連線");
+    try {
+      await vocareApi.updateReminderNotification(
+        seniorSession,
+        notification.id,
+        status,
+      );
+      setPendingNotifications((items) => items.filter((item) => item.id !== notification.id));
+      closeOverlay();
+      showToast(
+        status === "taken" ? "已服用，紀錄已寫入後端" :
+          status === "completed" ? "已完成，紀錄已寫入後端" :
+            status === "snoozed" ? "已設定 10 分鐘後重新提醒" :
+              "已略過，紀錄已寫入後端",
+      );
+      if (familySession) {
+        void syncSharedData(seniorSession, familySession).catch(() => undefined);
+      }
+    } catch (error) {
+      showApiError(error, "提醒狀態更新失敗");
+    }
+  }
+
   function runVoiceExample(text: string) {
+    setVoiceReply("");
     setVoiceText(text);
     setVoiceState("thinking");
     window.setTimeout(() => setVoiceState("reply"), 900);
@@ -753,6 +1173,32 @@ export default function HomePage() {
 
   function formatCallTime(seconds: number) {
     return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  }
+
+  function speakReminderNotification(notification: ApiReminderNotification) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const message = new SpeechSynthesisUtterance(
+        notification.source_type === "medication"
+          ? `現在是吃藥時間，請服用${notification.dosage ?? "指定劑量"}${notification.medication_name ?? "藥品"}。`
+          : `現在是行程提醒時間，${notification.title}。`,
+      );
+      message.lang = "zh-TW";
+      message.rate = 0.86;
+      window.speechSynthesis.speak(message);
+    } catch {
+      // 語音不可用時仍保留提醒視窗與後端狀態。
+    }
+  }
+
+  function speakAssistantReply(reply: string) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const message = new SpeechSynthesisUtterance(reply);
+    message.lang = "zh-TW";
+    message.rate = 0.9;
+    window.speechSynthesis.speak(message);
   }
 
   function renderOverview() {
@@ -764,6 +1210,12 @@ export default function HomePage() {
       denied: "麥克風未允許・點此重新開啟",
       unsupported: "此瀏覽器請點卡片手動使用",
     };
+    const pendingSchedule = reminders
+      .filter((item) => !item.done && !["missed", "cancelled"].includes(item.backendStatus ?? ""))
+      .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
+    const pendingMedicationCount = medicines.filter((item) =>
+      !["taken", "skipped", "missed"].includes(item.status ?? ""),
+    ).length;
     return (
       <>
         <section className="welcome-row">
@@ -777,8 +1229,8 @@ export default function HomePage() {
         {!safeChecked && <section className="attention-banner"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>可以現在回報，或讓 VoCare 稍後再詢問。</p></div><button onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>}
 
         <section className="status-grid" aria-label="今日狀態摘要">
-          <button className="status-card violet" onClick={() => setSection("schedule")}><span><CalendarClock /></span><div><small>待完成事項</small><strong>{reminders.filter((item) => !item.done).length} 件</strong><p>下一項：下午 2:00</p></div><ChevronRight /></button>
-          <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><small>今日用藥</small><strong>{medicines.filter((item) => item.taken).length} / {medicines.length}</strong><p>1 項待確認</p></div><ChevronRight /></button>
+          <button className="status-card violet" onClick={() => setSection("schedule")}><span><CalendarClock /></span><div><small>待完成事項</small><strong>{pendingSchedule.length} 件</strong><p>{pendingSchedule[0] ? `下一項：${pendingSchedule[0].time}` : "目前沒有待完成事項"}</p></div><ChevronRight /></button>
+          <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><small>今日用藥</small><strong>{medicines.filter((item) => item.taken).length} / {medicines.length}</strong><p>{pendingMedicationCount ? `${pendingMedicationCount} 項待確認` : "目前沒有待確認項目"}</p></div><ChevronRight /></button>
           <button className="status-card mint" onClick={() => openTool("life")}><span><HeartHandshake /></span><div><small>生活狀態</small><strong>{Object.values(lifeChecks).filter(Boolean).length} / 4</strong><p>喝水、吃飯、睡眠、身體</p></div><ChevronRight /></button>
           <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家屬訊息</small><strong>1 則未讀</strong><p>女兒小美・上午 10:20</p></div><ChevronRight /></button>
         </section>
@@ -797,147 +1249,57 @@ export default function HomePage() {
           </section>
         </div>
 
+        <section className="quick-section"><header><div><p className="eyebrow">QUICK ACCESS</p><h2>常用功能</h2></div></header><div className="quick-grid">
+          {[
+            { id: "medicine" as ToolId, title: "今日用藥", copy: "確認服藥或新增藥袋", icon: Pill, tone: "rose" },
+            { id: "schedule" as ToolId, title: "行程提醒", copy: "回診、外出與重要約定", icon: CalendarClock, tone: "violet" },
+            { id: "family" as ToolId, title: "聯絡家屬", copy: "留言、回覆與直接通話", icon: Users, tone: "mint" },
+            { id: "companion" as ToolId, title: "陪伴活動", copy: "聊天、放鬆與短問答", icon: Sparkles, tone: "sand" },
+          ].map(({ id, title, copy, icon: Icon, tone }) => <button className={`quick-card ${tone}`} key={title} onClick={() => openTool(id)}><span><Icon /></span><div><strong>{title}</strong><small>{copy}</small></div><ChevronRight /></button>)}
+        </div></section>
       </>
     );
   }
 
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     const info = sectionInfo[id];
-
-    return (
-      <>
-        <section className="section-hero">
-          <div>
-            <p className="eyebrow">{info.eyebrow}</p>
-            <h1>{info.title}</h1>
-            <p>{info.intro}</p>
-          </div>
-          {id === "safety" && (
-            <button className="urgent-button" onClick={startCallFlow}>
-              <Phone />
-              快速聯絡
-            </button>
-          )}
-        </section>
-
-        <div className="section-card-grid">
-          {info.tools.map(({ id: toolId, title, copy, icon: Icon, tone, meta }, index) => (
-            <button
-              className={`section-card ${tone}`}
-              key={`${title}-${index}`}
-              onClick={() => openTool(toolId)}
-            >
-              <span className="section-icon">
-                <Icon />
-              </span>
-              <span className="section-copy">
-                <small>{meta}</small>
-                <strong>{title}</strong>
-                <p>{copy}</p>
-              </span>
-              <ChevronRight />
-            </button>
-          ))}
-        </div>
-
-        {id === "settings" && (
-          <section className="font-size-panel">
-            <div className="font-size-info">
-              <span className="font-size-icon">
-                <Type />
-              </span>
-              <div>
-                <p className="eyebrow">TEXT SIZE</p>
-                <h2>字體大小</h2>
-                <p>選擇最容易閱讀的文字大小，設定會自動保留。</p>
-              </div>
-            </div>
-
-            <div className="font-size-actions" aria-label="選擇字體大小">
-              <button
-                className={fontSize === "standard" ? "active" : ""}
-                onClick={() => changeFontSize("standard")}
-                aria-pressed={fontSize === "standard"}
-              >
-                <span className="font-preview standard">Aa</span>
-                <strong>標準</strong>
-                <small>100%</small>
-              </button>
-
-              <button
-                className={fontSize === "large" ? "active" : ""}
-                onClick={() => changeFontSize("large")}
-                aria-pressed={fontSize === "large"}
-              >
-                <span className="font-preview large">Aa</span>
-                <strong>大字</strong>
-                <small>約 112%</small>
-              </button>
-
-              <button
-                className={fontSize === "xlarge" ? "active" : ""}
-                onClick={() => changeFontSize("xlarge")}
-                aria-pressed={fontSize === "xlarge"}
-              >
-                <span className="font-preview xlarge">Aa</span>
-                <strong>特大字</strong>
-                <small>125%</small>
-              </button>
-            </div>
-          </section>
-        )}
-
-        <section className="explain-panel">
-          <span>
-            <Bot />
-          </span>
-          <div>
-            <p className="eyebrow">BACKGROUND INTELLIGENCE</p>
-            <h2>這些能力會在背景一起運作</h2>
-            <p>
-              {id === "health"
-                ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。"
-                : id === "safety"
-                  ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。"
-                  : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}
-            </p>
-          </div>
-        </section>
-      </>
-    );
+    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.map(({ id: toolId, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
 
   function renderFamilyOverview() {
-    const pendingReminders = reminders.filter((item) => !item.done && item.backendStatus !== "cancelled");
+    const pendingReminders = reminders.filter((item) => !item.done && !["cancelled", "missed"].includes(item.backendStatus ?? ""));
+    const pendingAlerts = alerts.filter((alert) => alert.status !== "resolved");
+    const latestPendingAlert = pendingAlerts[0];
+    const latestCheckIn = checkIns[0] ?? null;
     const latestPendingReminder = [...pendingReminders].sort(
       (a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime(),
     )[0];
     return <>
       <section className="family-welcome">
-        <div><p className="eyebrow">FAMILY CARE CENTER</p><h1>午安，小美</h1><p>爸爸目前在家；{lastSyncedAt ? `資料同步於 ${formatShortDateTime(lastSyncedAt.toISOString())}` : "正在同步最新資料"}。</p></div>
+        <div><p className="eyebrow">FAMILY CARE CENTER</p><h1>午安，小美</h1><p>{lastSyncedAt ? `授權與資料同步於 ${formatShortDateTime(lastSyncedAt.toISOString())}` : "正在同步最新授權與資料"}。</p></div>
         <button className="family-call-button" onClick={() => { setSelectedContactId("father"); setOverlay("call-confirm"); }}><Phone /><span><strong>聯絡爸爸</strong><small>發起語音通話</small></span></button>
       </section>
 
       <section className="care-person-card">
-        <span className="care-avatar">吳</span><div><small>目前照護對象</small><strong>吳爸爸・在家</strong><p><i /> 12 分鐘前有正常互動</p></div><span className="care-status"><ShieldCheck />狀態穩定</span>
+        <span className="care-avatar">吳</span><div><small>目前照護對象</small><strong>吳爸爸</strong><p><i /> {!familyPermissions?.can_view_daily_summary ? "長者尚未授權照護總覽" : dailySummary?.latest_activity_at ? `最近活動或回報：${formatShortDateTime(dailySummary.latest_activity_at)}` : "最近活動：尚無紀錄"}</p></div><span className="care-status"><ShieldCheck />授權已同步</span>
       </section>
 
       <section className="family-stat-grid" aria-label="長者今日照護摘要">
-        <button className="family-stat mint" onClick={() => setFamilySection("family-alerts")}><span><ShieldCheck /></span><small>今日安全</small><strong>{dailySummary?.latest_check_in?.status === "safe" ? "本人已回報平安" : "尚待平安確認"}</strong><p>{dailySummary?.open_alerts ? `${dailySummary.open_alerts} 件警報待查看` : "目前沒有待處理警報"}</p></button>
-        <button className="family-stat rose" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><strong>{dailySummary ? `${dailySummary.medication_taken} / ${dailySummary.medication_total} 已確認` : "讀取中"}</strong><p>{dailySummary?.medication_pending ? `${dailySummary.medication_pending} 項尚待確認` : "目前沒有待確認項目"}</p></button>
-        <button className="family-stat sand" onClick={() => setFamilySection("family-health")}><span><HeartHandshake /></span><small>生活狀態</small><strong>{dailySummary ? `${dailySummary.hydration_total_ml} ml 飲水` : "讀取中"}</strong><p>{dailySummary?.sleep_hours != null ? `睡眠 ${dailySummary.sleep_hours} 小時` : "尚未回報睡眠"}</p></button>
-        <button className="family-stat violet" onClick={() => setFamilySection("family-device")}><span><Wifi /></span><small>裝置連線</small><strong>全部正常</strong><p>手機電量 78%</p></button>
+        <button className="family-stat mint" onClick={() => setFamilySection("family-alerts")}><span><ShieldCheck /></span><small>今日安全</small><strong>{!familyPermissions?.can_view_safety_status ? "長者尚未授權" : latestCheckIn?.status === "safe" ? "本人已回報平安" : latestCheckIn ? "已有安全／求助回報" : "尚無紀錄"}</strong><p>{latestCheckIn ? `最後回報：${formatShortDateTime(latestCheckIn.checked_at)}` : familyPermissions?.can_view_safety_status ? "今天尚無平安回報" : "不顯示平安資料"}；{familyPermissions?.can_receive_alerts ? `${pendingAlerts.length} 件未處理警報` : "警報未授權"}</p></button>
+        <button className="family-stat rose" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><strong>{!familyPermissions?.can_view_health ? "長者尚未授權" : dailySummary?.availability.health?.has_data ? `${dailySummary.medication_taken} / ${dailySummary.medication_total} 已服用` : "尚無紀錄"}</strong><p>{familyPermissions?.can_view_health && dailySummary?.availability.health?.has_data ? `待確認 ${dailySummary.medication_pending}・稍後 ${dailySummary.medication_snoozed}・略過 ${dailySummary.medication_skipped}・漏服 ${dailySummary.medication_missed}` : "今天尚無已到期用藥資料"}</p></button>
+        <button className="family-stat sand" onClick={() => setFamilySection("family-health")}><span><HeartHandshake /></span><small>生活狀態</small><strong>{!familyPermissions?.can_view_life_status ? "長者尚未授權" : dailySummary?.hydration_total_ml == null ? "飲水尚無紀錄" : `${dailySummary.hydration_total_ml} ml 飲水`}</strong><p>{familyPermissions?.can_view_life_status ? `${dailySummary?.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${dailySummary.meals_finished} 次`}・${dailySummary?.sleep_hours == null ? "睡眠尚無紀錄" : `睡眠 ${dailySummary.sleep_hours} 小時`}` : "不顯示生活資料"}</p></button>
+        <button className="family-stat violet" onClick={() => setFamilySection("family-device")}><span><Wifi /></span><small>裝置連線</small><strong>{familyPermissions?.can_view_device ? "Demo 資料" : "長者尚未授權"}</strong><p>{familyPermissions?.can_view_device ? "尚未串接真實裝置狀態" : "不顯示裝置資料"}</p></button>
       </section>
 
-      {!familyAlertHandled && <section className="family-alert-card"><span><CircleAlert /></span><div><small>今天上午 11:32・低度風險</small><strong>起身時出現短暫不穩</strong><p>系統已詢問本人，爸爸回答「我沒事」，後續活動恢復正常。判斷來源：姿勢變化＋本人回應。</p></div><button onClick={() => { setFamilyAlertHandled(true); showToast("已標記事件為已查看"); }}><Check />我已查看</button></section>}
+      {latestPendingAlert && <section className="family-alert-card"><span><CircleAlert /></span><div><small>{formatShortDateTime(latestPendingAlert.created_at)}・{latestPendingAlert.severity === "critical" ? "緊急" : latestPendingAlert.severity === "warning" ? "注意" : "資訊"}</small><strong>{latestPendingAlert.title}</strong><p>{latestPendingAlert.message}</p></div><button onClick={() => void handleAlert(latestPendingAlert, latestPendingAlert.status === "open" ? "acknowledged" : "resolved")}><Check />{latestPendingAlert.status === "open" ? "我已查看" : "標示已處理"}</button></section>}
 
       <div className="family-overview-grid">
-        <section className="panel family-summary-panel"><header className="panel-head"><div><p className="eyebrow">DAILY SUMMARY</p><h2>今日生活摘要</h2></div><button onClick={() => setFamilySection("family-health")}>查看詳情<ChevronRight /></button></header><div className="summary-list">
-          <article><span className="violet"><CalendarClock /></span><div><strong>行程與提醒</strong><small>{latestPendingReminder ? `${pendingReminders.length} 件待完成・下一項：${latestPendingReminder.time} ${latestPendingReminder.title}` : "目前沒有待完成提醒"}</small></div>{pendingReminders.length ? <Clock3 /> : <Check />}</article>
-          <article><span className="mint"><Droplets /></span><div><strong>喝水</strong><small>{dailySummary?.hydration_total_ml ? `本人今日回報 ${dailySummary.hydration_total_ml} ml` : "今天尚未回報喝水"}</small></div>{dailySummary?.hydration_total_ml ? <Check /> : <Clock3 />}</article>
-          <article><span className="sand"><Utensils /></span><div><strong>用餐</strong><small>{dailySummary?.meals_finished ? `本人已回報完成 ${dailySummary.meals_finished} 餐` : "今天尚未回報用餐"}</small></div>{dailySummary?.meals_finished ? <Check /> : <Clock3 />}</article>
-          <article><span className="rose"><Moon /></span><div><strong>睡眠</strong><small>{dailySummary?.sleep_hours != null ? `本人回報 ${dailySummary.sleep_hours} 小時` : "昨晚睡眠尚未回報"}</small></div>{dailySummary?.sleep_hours != null ? <Check /> : <Clock3 />}</article>
-        </div></section>
+        <section className="panel family-summary-panel"><header className="panel-head"><div><p className="eyebrow">DAILY SUMMARY</p><h2>今日生活摘要</h2></div><button onClick={() => setFamilySection("family-health")}>查看詳情<ChevronRight /></button></header>{familyPermissions?.can_view_daily_summary ? <div className="summary-list">
+          <article><span className="violet"><CalendarClock /></span><div><strong>行程與提醒</strong><small>{!familyPermissions.can_view_schedule ? "長者尚未授權" : latestPendingReminder ? `${pendingReminders.length} 件待完成・下一項：${latestPendingReminder.time} ${latestPendingReminder.title}` : "目前沒有已到期未完成提醒"}</small></div>{familyPermissions.can_view_schedule && pendingReminders.length ? <Clock3 /> : <Check />}</article>
+          <article><span className="mint"><Droplets /></span><div><strong>喝水</strong><small>{!familyPermissions.can_view_life_status ? "長者尚未授權" : dailySummary?.hydration_total_ml == null ? "尚無紀錄" : `本人今日回報 ${dailySummary.hydration_total_ml} ml`}</small></div>{dailySummary?.hydration_total_ml != null ? <Check /> : <Clock3 />}</article>
+          <article><span className="sand"><Utensils /></span><div><strong>用餐</strong><small>{!familyPermissions.can_view_life_status ? "長者尚未授權" : dailySummary?.meals_finished == null ? "尚無紀錄" : `完成 ${dailySummary.meals_finished} 餐・部分 ${dailySummary.meals_partial} 餐・略過 ${dailySummary.meals_skipped} 餐`}</small></div>{dailySummary?.meals_finished != null ? <Check /> : <Clock3 />}</article>
+          <article><span className="rose"><Moon /></span><div><strong>睡眠</strong><small>{!familyPermissions.can_view_life_status ? "長者尚未授權" : dailySummary?.sleep_hours != null ? `最新回報 ${dailySummary.sleep_hours} 小時` : "尚無紀錄"}</small></div>{dailySummary?.sleep_hours != null ? <Check /> : <Clock3 />}</article>
+        </div> : <p>長者尚未授權查看每日照護總覽。</p>}</section>
         <section className="panel family-log-panel"><header className="panel-head"><div><p className="eyebrow">LATEST ACTIVITY</p><h2>最近動態</h2></div></header><div className="family-log">
           {familyActivities.length ? familyActivities.map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.detail}</small></span></article>) : <article><time>—</time><span><strong>尚無今日動態</strong><small>老人端新增或更新資料後會自動出現在這裡</small></span></article>}
         </div></section>
@@ -946,33 +1308,101 @@ export default function HomePage() {
   }
 
   /* eslint-disable react/no-unescaped-entities */
+  function renderWeeklyTrend() {
+    if (!familyPermissions?.can_view_daily_summary) {
+      return <section className="panel"><h2>最近七日趨勢</h2><p>長者尚未授權查看照護總覽。</p></section>;
+    }
+    if (!weeklyTrend) {
+      return <section className="panel"><h2>最近七日趨勢</h2><p>{apiStatus === "error" ? "趨勢載入失敗，請稍後再試。" : "正在載入趨勢…"}</p></section>;
+    }
+    const completedDays = weeklyTrend.days.filter((day) => day.medication_adherence_rate === 100).length;
+    return <section className="panel"><p className="eyebrow">SEVEN-DAY TREND</p><h2>最近七日趨勢</h2><p>{weeklyTrend.availability.health?.available ? `最近七天有 ${completedDays} 天已到期用藥全數完成。` : "長者尚未授權健康與用藥資料。"}</p><div className="family-med-list">{weeklyTrend.days.map((day) => {
+      const label = new Date(`${day.date}T00:00:00+08:00`).toLocaleDateString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", weekday: "short" });
+      const medication = day.availability.health?.available ? (day.availability.health.has_data ? `用藥 ${day.medication_taken}/${day.medication_total} 已服・完成率 ${day.medication_adherence_rate}%・稍後 ${day.medication_snoozed}・略過 ${day.medication_skipped}・漏服 ${day.medication_missed}` : "用藥尚無紀錄") : "用藥未授權";
+      const life = day.availability.life_status?.available ? [day.hydration_total_ml == null ? "飲水尚無紀錄" : `飲水 ${day.hydration_total_ml} ml`, day.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${day.meals_finished} 次`, day.sleep_hours == null ? "睡眠尚無紀錄" : `睡眠 ${day.sleep_hours} 小時`].join("・") : "生活資料未授權";
+      const safety = day.availability.safety?.available ? (day.check_in_count ? `平安／求助回報 ${day.check_in_count} 次，其中求助 ${day.need_help_count} 次` : "平安狀態尚無紀錄") : "平安狀態未授權";
+      const alertsText = day.availability.alerts?.available ? `警報 ${day.alerts_created} 件` : "警報未授權";
+      return <span key={day.date}><i className={day.medication_adherence_rate === 100 ? "done" : ""}>{day.medication_adherence_rate === 100 ? <Check /> : <Clock3 />}</i><b>{label}</b><small>{medication}</small><small>{life}</small><small>{safety}・{alertsText}</small></span>;
+    })}</div></section>;
+  }
+
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
-    if (id === "family-alerts") return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>查看系統判斷線索、本人回應與家屬處理狀態，不只顯示風險分數。</p></div></section><section className="family-event-list"><article className={familyAlertHandled ? "handled" : ""}><span><CircleAlert /></span><div><small>今天上午 11:32・低度風險</small><strong>起身時短暫不穩</strong><p>姿勢快速變化，但未倒地；系統詢問後本人回答「我沒事」，5 分鐘內活動恢復。</p><label>判斷來源：姿勢線索＋本人回應・信心 84%</label></div><button onClick={() => { setFamilyAlertHandled(true); showToast("事件已標示為已處理"); }}>{familyAlertHandled ? <><Check />已處理</> : "標示已處理"}</button></article><article className="handled"><span><ShieldCheck /></span><div><small>昨天晚上 9:10・已結案</small><strong>睡前平安確認</strong><p>本人主動回報平安，無異常聲音或姿勢線索。</p><label>本人回報＋互動紀錄</label></div><button><Check />已處理</button></article></section></>;
-    if (id === "family-health") return <><section className="section-hero"><div><p className="eyebrow">HEALTH & MEDICATION</p><h1>健康與用藥</h1><p>老人端的服藥確認與生活回報會自動同步；系統不進行疾病診斷或提供調藥建議。</p></div></section><section className="family-detail-grid"><article className="panel"><p className="eyebrow">TODAY'S MEDICATION</p><h2>今日用藥</h2><div className="family-med-list">{medicines.length ? medicines.map((medicine) => <span key={medicine.id}><i className={medicine.status === "taken" ? "done" : ""}>{medicine.status === "taken" ? <Check /> : <Clock3 />}</i><b>{medicine.time}・{medicine.name} {medicine.dose}</b><small>{medicine.status === "taken" ? "本人已確認服用" : medicine.status === "snoozed" ? "本人已選擇稍後提醒" : medicine.status === "skipped" ? "本人已略過本次" : medicine.status === "missed" ? "已標示為漏服" : "尚待本人確認"}</small></span>) : <span><i><Clock3 /></i><b>尚無今日用藥資料</b><small>老人端資料建立後會顯示在這裡</small></span>}</div><button className="secondary-wide" onClick={() => showToast("已建立家屬協助確認紀錄")}><Send />協助詢問本人</button></article><article className="panel"><p className="eyebrow">TODAY'S LIFE STATUS</p><h2>今日生活回報</h2><div className="trend-note"><HeartHandshake /><span><strong>{dailySummary ? `飲水 ${dailySummary.hydration_total_ml} ml・完成 ${dailySummary.meals_finished} 餐` : "正在讀取"}</strong><small>{dailySummary?.sleep_hours != null ? `睡眠 ${dailySummary.sleep_hours} 小時` : "睡眠尚未回報"}；{dailySummary?.discomfort_max_level != null ? `不適程度最高 ${dailySummary.discomfort_max_level}` : "身體狀態尚未回報"}</small></span></div></article></section></>;
+    if (id === "family-alerts" && !familyPermissions?.can_receive_alerts) return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>長者尚未授權查看警報與求助通知。</p></div></section></>;
+    if (id === "family-message" && !familyPermissions?.can_use_messages) return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>長者尚未授權查看留言與聯絡資料。</p></div></section></>;
+    if (id === "family-device" && !familyPermissions?.can_view_device) return <><section className="section-hero"><div><p className="eyebrow">DEVICE STATUS</p><h1>裝置狀態</h1><p>長者尚未授權查看裝置狀態。</p></div></section></>;
+    if (id === "family-alerts") return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>顯示長者實際送出的求助與後端警報，以及家屬已保存的處理狀態。</p></div></section><section className="family-event-list">{alerts.length ? alerts.map((alert) => <article className={alert.status === "resolved" ? "handled" : ""} key={alert.id}><span>{alert.status === "resolved" ? <ShieldCheck /> : <CircleAlert />}</span><div><small>{formatShortDateTime(alert.created_at)}・{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "注意" : "資訊"}</small><strong>{alert.title}</strong><p>{alert.message}</p><label>{alert.status === "open" ? "尚未查看" : alert.status === "acknowledged" ? `已查看${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}` : `已處理${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}`}</label></div>{alert.status === "resolved" ? <button disabled><Check />已處理</button> : <button onClick={() => void handleAlert(alert, alert.status === "open" ? "acknowledged" : "resolved")}><Check />{alert.status === "open" ? "我已查看" : "標示已處理"}</button>}</article>) : <article className="handled"><span><ShieldCheck /></span><div><strong>目前沒有待處理警報</strong><p>長者送出求助後，會自動顯示在這裡。</p></div></article>}</section></>;
+    if (id === "family-health") return <>
+      <section className="section-hero"><div><p className="eyebrow">HEALTH & MEDICATION</p><h1>健康、生活與用藥趨勢</h1><p>顯示 PostgreSQL 中的今日紀錄與最近七日客觀趨勢，不提供診斷或調藥建議。</p></div>{familyPermissions?.can_view_health && <button className="urgent-button family-phone" onClick={() => openMedicationSetup("family")}><Camera />新增用藥</button>}</section>
+      <section className="family-detail-grid">
+        <article className="panel"><p className="eyebrow">TODAY'S MEDICATION</p><h2>今日用藥</h2>{familyPermissions?.can_view_health ? <div className="family-med-list">{medicines.length ? medicines.map((medicine) => <span key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><i className={medicine.status === "taken" ? "done" : ""}>{medicine.status === "taken" ? <Check /> : <Clock3 />}</i><b>{medicine.time}・{medicine.name} {medicine.dose}</b><small>{medicine.status === "taken" ? "本人已確認服用" : medicine.status === "snoozed" ? "本人已選擇 10 分鐘後提醒" : medicine.status === "skipped" ? "本人已略過本次" : medicine.status === "missed" ? "已標示為漏服" : "尚待本人確認"}</small></span>) : <span><i><Clock3 /></i><b>尚無紀錄</b><small>今天尚無已到期用藥紀錄。</small></span>}</div> : <p>長者尚未授權查看健康與用藥資料。</p>}</article>
+        <article className="panel"><p className="eyebrow">TODAY'S LIFE STATUS</p><h2>今日生活回報</h2>{familyPermissions?.can_view_life_status ? <div className="trend-note"><HeartHandshake /><span><strong>{dailySummary?.hydration_total_ml == null ? "飲水尚無紀錄" : `飲水 ${dailySummary.hydration_total_ml} ml`}・{dailySummary?.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${dailySummary.meals_finished} 次`}</strong><small>{dailySummary?.sleep_hours == null ? "睡眠尚無紀錄" : `最新睡眠 ${dailySummary.sleep_hours} 小時`}；{dailySummary?.discomfort_max_level == null ? "身體狀態尚無紀錄" : `本人回報不適程度最高 ${dailySummary.discomfort_max_level}`}</small></span></div> : <p>長者尚未授權查看每日生活回報。</p>}</article>
+      </section>
+      {renderWeeklyTrend()}
+    </>;
     if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以直接發起通話。</p></div><button className="urgent-button family-phone" onClick={() => { setSelectedContactId("father"); setOverlay("call-confirm"); }}><Phone />立即通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><textarea className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder="例如：爸，記得吃午餐，晚上我再打電話給你。" /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給爸爸</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "小美" : "爸爸"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div></>;
-    if (id === "family-device") return <><section className="section-hero"><div><p className="eyebrow">DEVICE STATUS</p><h1>裝置狀態</h1><p>確認手機、底盤、感測器、網路與同步狀態；無法確認時不會顯示為正常。</p></div></section><section className="family-device-grid"><article><span><MonitorSmartphone /></span><div><small>長者手機</small><strong>已連線・78%</strong><p>最後同步：剛剛</p></div><i>正常</i></article><article><span><Radio /></span><div><small>移動底盤</small><strong>已連線・目前停止</strong><p>安全鎖定正常</p></div><i>正常</i></article><article><span><Wifi /></span><div><small>居家網路</small><strong>連線穩定</strong><p>所有事件均已同步</p></div><i>正常</i></article><article><span><Activity /></span><div><small>相機視野</small><strong>畫面清楚</strong><p>未遮擋・不提供家屬即時監看</p></div><i>正常</i></article></section></>;
-    return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與存取紀錄</h1><p>家屬只能查看本人已授權的摘要與警報，完整影像與對話內容不會預設分享。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list"><span><Check /><div><strong>安全警報與處理狀態</strong><small>跌倒、求助及長時間無回應</small></div></span><span><Check /><div><strong>每日生活摘要</strong><small>喝水、飲食、睡眠、活動與本人回報</small></div></span><span><Check /><div><strong>用藥確認紀錄</strong><small>只顯示提醒與確認，不提供調藥建議</small></div></span><span className="off"><X /><div><strong>完整相機影像</strong><small>未授權，僅由系統在裝置端分析線索</small></div></span></div></section><section className="panel"><p className="eyebrow">ACCESS LOG</p><h2>最近存取紀錄</h2><div className="access-log"><article><span>美</span><div><strong>小美查看今日摘要</strong><small>今天 12:31・家屬端</small></div></article><article><span>系</span><div><strong>系統新增安全事件紀錄</strong><small>今天 11:32・自動產生</small></div></article><article><span>吳</span><div><strong>本人開啟生活摘要分享</strong><small>昨天 19:42・長者端</small></div></article></div></section></div></>;
+    if (id === "family-device") return <><section className="section-hero"><div><p className="eyebrow">DEVICE STATUS</p><h1>裝置狀態</h1><p>此分類已獲授權，但真實裝置遙測尚未串接，目前不顯示模擬正常狀態。</p></div></section></>;
+    return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
   }
 
   function renderFamilyPortal() {
     return <section className="dashboard-shell family-portal">
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><span>美</span><div><strong>小美</strong><small>吳爸爸的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon, badge }) => <button className={familySection === id ? "active" : ""} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{badge && !familyAlertHandled ? <i>{badge}</i> : null}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回長者端</button></div></aside>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><span>美</span><div><strong>小美</strong><small>吳爸爸的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i>{pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回長者端</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand"><span className="brand-dot" />VoCare 家屬端</div><button onClick={() => setScreen("face")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
+  }
+
+  function renderMedicationDraftEditors() {
+    return <div className="medication-draft-list">{medicationDrafts.map((draft, index) => <section className="medication-draft" key={`${index}-${draft.name}`}>
+      <header><strong>第 {index + 1} 筆用藥</strong>{draft.confidence != null && <small>AI 辨識信心 {Math.round(draft.confidence * 100)}%</small>}</header>
+      <label>藥品名稱<input value={draft.name} onChange={(event) => updateMedicationDraft(index, "name", event.target.value)} placeholder="請依藥袋確認" /></label>
+      <label>每次劑量<input value={draft.dosage} onChange={(event) => updateMedicationDraft(index, "dosage", event.target.value)} placeholder="例如：1 顆" /></label>
+      <label>藥袋服法<input value={draft.scheduleText} onChange={(event) => updateMedicationDraft(index, "scheduleText", event.target.value)} placeholder="例如：每日三次、飯後" /></label>
+      <label>提醒時間<input value={draft.timesText} onChange={(event) => updateMedicationDraft(index, "timesText", event.target.value)} placeholder="例如：08:00, 13:00, 19:00" /><small>多個時間以逗號分隔；請依醫師或藥師指示確認。</small></label>
+      <label>注意事項<input value={draft.instruction} onChange={(event) => updateMedicationDraft(index, "instruction", event.target.value)} placeholder="依藥袋內容填寫" /></label>
+    </section>)}</div>;
+  }
+
+  function renderMedicationSetup() {
+    if (medicationSetupMode === "choose") return <>
+      <p className="dialog-lead">{medicationEditorRole === "family" ? "請替爸爸選擇建立方式。" : "可以自己輸入、拍攝完整藥袋，或請家屬協助。"}</p>
+      <div className="medication-source-grid">
+        <button onClick={() => { setMedicationDrafts([emptyMedicationDraft()]); setMedicationSetupMode("manual"); }}><Plus /><span><strong>自己輸入</strong><small>依照藥袋填寫藥名、劑量與時間</small></span></button>
+        <button onClick={() => setMedicationSetupMode("scan")}><Camera /><span><strong>拍藥袋辨識</strong><small>由 AI 讀取後，再逐欄確認</small></span></button>
+        {medicationEditorRole === "senior" && <button onClick={() => void askFamilyToSetMedication()}><Users /><span><strong>請家屬幫忙</strong><small>傳送一則用藥設定請求給家屬</small></span></button>}
+      </div>
+    </>;
+
+    if (medicationSetupMode === "manual") return <>
+      <div className="info-note"><ShieldCheck /><span><strong>請依藥袋或醫囑填寫</strong><small>VoCare 不會自行更改劑量或補服方式。</small></span></div>
+      {renderMedicationDraftEditors()}
+      <div className="confirm-buttons"><button onClick={() => void saveMedicationDrafts()}><Check />確認並建立提醒</button><button onClick={() => setMedicationSetupMode("choose")}><ChevronLeft />返回</button></div>
+    </>;
+
+    return <>
+      <div className="scan-instruction"><Camera /><span><strong>請拍攝完整藥袋</strong><small>確認姓名、藥名、用量、服法與注意事項都清楚入鏡。照片只用於本次 AI 辨識，不存入資料庫。</small></span></div>
+      <label className="medication-photo-picker">
+        <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => void chooseMedicationImage(event.target.files?.[0])} />
+        {medicationImageDataUrl ? <img src={medicationImageDataUrl} alt="待辨識的藥袋照片" /> : <><Camera /><strong>拍照或選擇照片</strong><small>支援 JPEG、PNG、WebP</small></>}
+      </label>
+      {medicationScanState !== "done" && <button className="primary-wide" disabled={medicationScanState === "analyzing" || !medicationImageDataUrl} onClick={() => void analyzeMedicationBag()}><Camera />{medicationScanState === "analyzing" ? "AI 正在辨識，請稍候…" : "開始 AI 辨識"}</button>}
+      {medicationScanWarnings.length > 0 && <div className="scan-warnings"><CircleAlert /> <span><strong>請特別確認</strong>{medicationScanWarnings.map((warning) => <small key={warning}>{warning}</small>)}</span></div>}
+      {medicationScanState === "done" && medicationDrafts.length > 0 && <><p className="confirm-reminder">AI 只負責預填。請逐欄核對，確認後才會建立用藥提醒。</p>{renderMedicationDraftEditors()}<button className="primary-wide" onClick={() => void saveMedicationDrafts()}><Check />我已核對，建立用藥提醒</button></>}
+      <button className="secondary-wide" onClick={() => setMedicationSetupMode("choose")}><ChevronLeft />返回選擇方式</button>
+    </>;
   }
 
   /* eslint-enable react/no-unescaped-entities */
   function renderTool() {
     switch (activeTool) {
-      case "schedule": return <><p className="dialog-lead">用語音或文字新增回診、外出與重要約定；用藥提醒會由獨立模組管理。</p><div className="voice-example" onClick={() => { closeOverlay(); setOverlay("voice"); }}><Mic /><span><strong>直接說：「提醒我下週三上午九點去醫院回診。」</strong><small>資訊不足時會先追問，建立前再次確認</small></span><ChevronRight /></div><div className="mini-timeline">{reminders.filter((item) => item.kind === "schedule").map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.note}</small></span></article>)}</div>{addingReminder ? <div className="inline-form"><label>事項<input value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label><label>開始時間<input type="time" value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label><button onClick={addReminder}><Check />確認建立</button></div> : <button className="primary-wide" onClick={() => setAddingReminder(true)}><Plus />新增行程或提醒</button>}</>;
-      case "medicine": { const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? "")); return <><div className="info-note"><CircleAlert /><span><strong>用藥提醒獨立管理</strong><small>系統不會建議補服、加倍或自行調整劑量。</small></span></div><div className="medicine-list">{medicines.map((medicine) => <article key={medicine.id}><span><Pill /></span><div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後" : ""}</small></div><button className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check />已服用</> : medicine.status === "skipped" ? "已略過" : "確認服用"}</button></article>)}</div><div className="three-actions"><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 />稍後提醒</button><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X />略過本次</button></div><button className="secondary-wide" onClick={() => showToast("已依授權通知家屬協助確認")}><Send />請家屬協助確認</button></>; }
+      case "schedule": return <><p className="dialog-lead">用語音或文字新增回診、外出與重要約定；用藥提醒會由獨立模組管理。</p><div className="voice-example" onClick={() => { closeOverlay(); setOverlay("voice"); }}><Mic /><span><strong>直接說：「提醒我下週三上午九點去醫院回診。」</strong><small>資訊不足時會先追問，建立前再次確認</small></span><ChevronRight /></div><div className="mini-timeline">{reminders.filter((item) => item.kind === "schedule").map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.location ? `${item.location}・` : ""}{item.note}</small></span></article>)}</div>{addingReminder ? <div className="inline-form"><label>事項<input value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label><label>開始時間<input type="time" value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label><label>地點<input value={newReminder.location} onChange={(event) => setNewReminder((value) => ({ ...value, location: event.target.value }))} placeholder="例如：市立醫院" /></label><label>備註<input value={newReminder.note} onChange={(event) => setNewReminder((value) => ({ ...value, note: event.target.value }))} placeholder="例如：攜帶健保卡" /></label><button onClick={addReminder}><Check />確認建立</button></div> : <button className="primary-wide" onClick={() => setAddingReminder(true)}><Plus />新增行程或提醒</button>}</>;
+      case "medicine": { const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? "")); return <><div className="info-note"><CircleAlert /><span><strong>用藥提醒獨立管理</strong><small>系統會依 PostgreSQL 中的排程自動顯示提醒，不會建議補服、加倍或自行調整劑量。</small></span></div><div className="medication-manage-actions"><button onClick={() => openMedicationSetup("senior")}><Plus /><span><strong>新增用藥資訊</strong><small>自己輸入、拍藥袋或請家屬協助</small></span></button></div><div className="medicine-list">{medicines.map((medicine) => <article key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><span><Pill /></span><div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後 10 分鐘" : ""}</small></div><button className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check />已服用</> : medicine.status === "skipped" ? "已略過" : medicine.status === "missed" ? "補登服用" : "確認服用"}</button></article>)}</div><div className="three-actions"><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 />10 分鐘後提醒</button><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X />略過本次</button></div><button className="secondary-wide" onClick={() => void askFamilyToSetMedication()}><Send />請家屬協助設定用藥</button></>; }
       case "health": return <><p className="dialog-question">你現在的精神怎麼樣？</p><div className="choice-row">{["精神很好", "有點累", "很疲倦"].map((value) => <button className={energy === value ? "selected" : ""} key={value} onClick={() => setEnergy(value)}>{value}</button>)}</div><div className="reason-card"><Activity /><div><strong>目前判斷：{energy}</strong><p>原因：連續使用 48 分鐘、眨眼次數增加、本人回報「{energy}」。</p><small>與個人平常狀態比較・信心 82%</small></div></div><button className="primary-wide" onClick={() => showToast("已安排 12 分鐘後休息與伸展")}><Coffee />安排合適的休息</button></>;
       case "life": { const items = [{ key: "water", label: "今天有喝水", icon: Droplets }, { key: "meal", label: "今天有吃飯", icon: Utensils }, { key: "sleep", label: "昨晚睡得還可以", icon: Moon }, { key: "body", label: "身體沒有不舒服", icon: HeartHandshake }] as const; return <><p className="dialog-lead">資料以本人回答為主，不宣稱相機能精準判斷喝水量或進食量。</p><div className="life-grid">{items.map(({ key, label, icon: Icon }) => <button className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}><Icon /><span>{label}</span>{lifeChecks[key] && <Check />}</button>)}</div><button className="primary-wide" onClick={() => void saveLifeReport()}><Check />儲存本人回報</button></>; }
       case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>我記得你最近在準備智慧照護競賽。要聊進度、放鬆一下，還是玩個短遊戲？</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => showToast("個人記憶可由本人查看、修正或刪除")}><Bot />查看個人記憶</button></div></>;
-      case "safety": return <><div className={`safe-card ${safeChecked ? "confirmed" : ""}`}><ShieldCheck /><strong>{safeChecked ? "今天已回報平安" : "今天尚未留下平安紀錄"}</strong><p>{safeChecked ? "紀錄會依分享授權出現在家屬摘要。" : "若沒有回應，系統會依固定安全規則提高警報。"}</p></div><button className="safe-button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button><button className="danger-soft" onClick={startCallFlow}><Phone />我需要幫助</button><div className="safety-rule"><strong>最近事件：沒有高風險警報</strong><small>相機視野正常・12 分鐘前有正常互動・信心 91%</small></div></>;
-      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>女兒小美</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>目前分享：平安警報與照護摘要</strong><small>提醒、生活回報與用藥狀態會透過後端同步</small></span><button onClick={() => { setSettings((value) => ({ ...value, familyShare: !value.familyShare })); showToast(settings.familyShare ? "已關閉生活摘要分享" : "已開啟生活摘要分享"); }}>{settings.familyShare ? "關閉" : "管理"}</button></div></>; }
+      case "safety": return <><div className={`safe-card ${safeChecked ? "confirmed" : ""}`}><ShieldCheck /><strong>{safeChecked ? "今天已回報平安" : "今天尚未留下平安紀錄"}</strong><p>{safeChecked ? "紀錄會依分享授權出現在家屬摘要。" : "若沒有回應，系統會依固定安全規則提高警報。"}</p></div><button className="safe-button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button><button className="danger-soft" onClick={startHelpFlow}><CircleAlert />我需要幫助</button><div className="safety-rule"><strong>最近事件：沒有高風險警報</strong><small>相機視野正常・12 分鐘前有正常互動・信心 91%</small></div></>;
+      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>女兒小美</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => { setActiveTool("privacy"); setOverlay("tool"); }}>管理</button></div></>; }
       case "device": return <><div className="device-grid"><article><span><MonitorSmartphone /></span><strong>Android 手機</strong><small>已連線・電量 78%</small></article><article><span><Radio /></span><strong>移動底盤</strong><small>已連線・目前停止</small></article><article><span><Wifi /></span><strong>網路</strong><small>穩定・事件已同步</small></article><article><span><Activity /></span><strong>視野</strong><small>清楚・未遭遮擋</small></article></div><div className="info-note"><ShieldCheck /><span><strong>安全優先</strong><small>疑似跌倒時底盤會立即停止；無法確認時不會假裝已完成偵測。</small></span></div></>;
-      case "privacy": return <><div className="setting-list">{[{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }, { key: "fatigue", title: "疲勞主動關懷", copy: "依個人基準提供休息建議" }, { key: "familyShare", title: "家屬生活摘要", copy: "只分享摘要，不直接分享完整影像" }].map((item) => { const key = item.key as keyof typeof settings; return <button key={item.key} onClick={() => setSettings((value) => ({ ...value, [key]: !value[key] }))}><span><strong>{item.title}</strong><small>{item.copy}</small></span><i className={settings[key] ? "on" : ""}><b /></i></button>; })}</div><button className="secondary-wide" onClick={() => showToast("已開啟個人記憶與資料存取紀錄")}><LockKeyhole />查看、修改或刪除個人資料</button></>;
+      case "privacy": return <><p className="dialog-lead">授權狀態與設定均由 PostgreSQL 載入；後端會在每次家屬請求時重新驗證。</p><div className="setting-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <button disabled={!familyPermissions || savingPermission === item.key} key={item.key} onClick={() => void updateFamilyPermission(item.key, !enabled)}><span><strong>{item.title}</strong><small>{item.copy}</small></span><i className={enabled ? "on" : ""}><b /></i></button>; })}</div><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}</small></span><i className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>近期存取紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前沒有存取紀錄</strong><small>家屬查看或遭拒時會記錄於此</small></div></article>}</div></>;
       default: return null;
     }
   }
@@ -983,77 +1413,77 @@ export default function HomePage() {
     {screen === "face" ? <section className="companion-screen" aria-label="VoCare 陪伴首頁">
       <div className="face-art-stage">
         <img className="face-preview-art" src="/vocare-first-screen-mouth.png" alt="VoCare 陪伴首頁：會自然眨動的紫色眼睛、藍紫色聲波嘴巴、更多功能與打電話" />
-        <div className="blink-eyes" aria-hidden="true">
-          <span className="blink-eye blink-eye-left" />
-          <span className="blink-eye blink-eye-right" />
+        <div className={`blink-eyes${isBlinking ? " is-blinking" : ""}`} aria-hidden="true">
+          <span className="blink-eye blink-eye-left">
+            <i className="blink-lid blink-lid-top"><b /></i>
+            <i className="blink-lid blink-lid-bottom"><b /></i>
+            <i className="blink-closed-line" />
+          </span>
+          <span className="blink-eye blink-eye-right">
+            <i className="blink-lid blink-lid-top"><b /></i>
+            <i className="blink-lid blink-lid-bottom"><b /></i>
+            <i className="blink-closed-line" />
+          </span>
         </div>
       </div>
       <button className="family-entry" onClick={() => { setScreen("family"); setFamilySection("family-overview"); }}><Users /><span><strong>家屬端</strong><small>查看照護摘要</small></span><ChevronRight /></button>
+      <div className={`face-voice-status ${wakeStatus}`}>
+        <button onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><Mic /><span><strong>隨時跟我說話</strong><small>{wakeEnabled ? "正在等你說「嗨 VoCare」" : "點這裡說話，或開啟語音喚醒"}</small></span></button>
+        <button className="face-wake-toggle" onClick={() => void toggleWakeListening()} aria-label={wakeEnabled ? "關閉語音喚醒" : "開啟語音喚醒"}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
+      </div>
       <nav className="face-preview-actions" aria-label="主要操作">
         <button className="more-hotspot" onClick={() => { setScreen("system"); setSection("overview"); }} aria-label="更多功能"><span>更多功能</span></button>
         <button className="phone-hotspot" onClick={startCallFlow} aria-label="打電話"><span>打電話</span></button>
       </nav>
+      <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
-      <aside className="sidebar">
-        <div className="sidebar-brand system-brand">
-          <img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />
-          VoCare
-        </div>
-
-        <div className="profile-chip">
-          <span>吳</span>
-          <div>
-            <strong>午安，子昂</strong>
-            <small>長者智慧照護</small>
-          </div>
-        </div>
-
-        <nav>
-          {navItems.map(({ id, label, icon: Icon }) => (
-            <button
-              className={section === id ? "active" : ""}
-              key={id}
-              onClick={() => setSection(id)}
-            >
-              <Icon />
-              <span>{label}</span>
-              {id === "family" && <i>1</i>}
-            </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-footer">
-          <button className="sidebar-bottom-button" onClick={() => setScreen("family")}>
-            <Users />
-            <span>前往家屬端</span>
-          </button>
-
-          <button
-            className={`sidebar-bottom-button settings-button ${section === "settings" ? "active" : ""}`}
-            onClick={() => setSection("settings")}
-          >
-            <Settings2 />
-            <span>設定與隱私</span>
-          </button>
-
-          <button className="sidebar-bottom-button" onClick={() => setScreen("face")}>
-            <ChevronLeft />
-            <span>返回陪伴畫面</span>
-          </button>
-        </div>
-      </aside>
+      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={section === id ? "active" : ""} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span>{id === "family" && <i>1</i>}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("family")}><Users />前往家屬端</button><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回陪伴畫面</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button onClick={() => setScreen("face")}><Home /></button></header><div className="content-inner">{section === "overview" ? renderOverview() : renderSectionPage(section)}</div></div>
     </section>}
 
-    {overlay === "voice" && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog voice-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><div className={`voice-orb ${voiceState}`}><Mic /></div><p className="eyebrow">AI 語音助理</p><h2>{voiceState === "idle" ? "想請 VoCare 幫你什麼？" : voiceState === "listening" ? "我正在聽，請說話" : voiceState === "thinking" ? "讓我確認一下…" : "我理解的是這樣"}</h2>{voiceState === "idle" && <><p className="dialog-lead centered">不用按住按鈕；開啟語音喚醒後，平常只要說「嗨 VoCare」。重要操作仍會先確認。</p><button className="listen-button" onClick={() => setVoiceState("listening")}><Mic />開始聆聽</button><div className="example-commands">{["提醒我明天早上九點去回診", "我今天有點頭暈", "打電話給女兒", "我今天喝了兩杯水"].map((text) => <button key={text} onClick={() => runVoiceExample(text)}>「{text}」</button>)}</div></>}{voiceState === "listening" && <><div className="voice-bars">{[1,2,3,4,5,6,7].map((bar) => <i key={bar} />)}</div><p className="dialog-lead centered">不用按住，說完停頓一下就會自動辨識。若瀏覽器無法使用麥克風，也可用下方按鈕示範。</p><button className="listen-button" onClick={() => runVoiceExample("提醒我明天早上九點去醫院回診")}>使用文字範例繼續</button></>}{voiceState === "thinking" && <div className="thinking-dots"><i /><i /><i /></div>}{voiceState === "reply" && <div className="confirm-intent"><small>辨識內容</small><strong>「{voiceText}」</strong><div><CalendarClock /><span><b>明天上午 9:00</b><p>{voiceText.includes("打電話") ? "準備聯絡女兒小美" : voiceText.includes("頭暈") ? "記錄身體不適並提供聯絡選項" : voiceText.includes("喝") ? "記錄本人回報的飲水情形" : "前往醫院回診"}</p></span></div><p>這樣正確嗎？確認後才會執行。</p><div className="confirm-buttons"><button onClick={() => { closeOverlay(); showToast("已確認並完成語音操作"); }}><Check />正確，執行</button><button onClick={() => setVoiceState("listening")}><Mic />重新說明</button></div></div>}</section></div>}
+    {overlay === "voice" && <div className="overlay" onMouseDown={closeOverlay}>
+      <section className="dialog voice-dialog" onMouseDown={(event) => event.stopPropagation()}>
+        <button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button>
+        <div className={`voice-orb ${voiceState}`}><Mic /></div>
+        <p className="eyebrow">AI 語音助理</p>
+        <h2>{voiceState === "idle" ? "想請 VoCare 幫你什麼？" : voiceState === "listening" ? "我正在聽，請說話" : voiceState === "thinking" ? "VoCare 正在想…" : voiceReply ? "VoCare 回應" : "我理解的是這樣"}</h2>
+        {voiceState === "idle" && <>
+          <p className="dialog-lead centered">不用按住按鈕；開啟語音喚醒後，平常只要說「嗨 VoCare」。聊天會由 AI 回應，重要操作仍會先確認。</p>
+          <button className="listen-button" onClick={() => setVoiceState("listening")}><Mic />開始聆聽</button>
+          <div className="example-commands">{["今天想找人聊聊天", "我今天有點頭暈", "打電話給女兒", "幫我設定用藥"].map((text) => <button key={text} onClick={() => runVoiceExample(text)}>「{text}」</button>)}</div>
+        </>}
+        {voiceState === "listening" && <>
+          <div className="voice-bars">{[1,2,3,4,5,6,7].map((bar) => <i key={bar} />)}</div>
+          <p className="dialog-lead centered">不用按住，說完停頓一下就會自動辨識。若瀏覽器無法使用麥克風，也可用下方按鈕示範。</p>
+          <button className="listen-button" onClick={() => runVoiceExample("今天想找人聊聊天")}>使用聊天範例繼續</button>
+        </>}
+        {voiceState === "thinking" && <div className="thinking-dots"><i /><i /><i /></div>}
+        {voiceState === "reply" && voiceReply && <div className="assistant-reply">
+          <Bot /><p>{voiceReply}</p>
+          <div className="confirm-buttons"><button onClick={() => { setVoiceReply(""); setVoiceState("listening"); }}><Mic />繼續說話</button><button onClick={closeOverlay}><Check />好的</button></div>
+        </div>}
+        {voiceState === "reply" && !voiceReply && <div className="confirm-intent">
+          <small>辨識內容</small><strong>「{voiceText}」</strong>
+          <div>{voiceText.includes("打電話") ? <Phone /> : voiceText.includes("頭暈") || voiceText.includes("幫助") ? <CircleAlert /> : voiceText.includes("用藥") || voiceText.includes("吃藥") ? <Pill /> : <Bot />}<span><b>執行前確認</b><p>{voiceText.includes("打電話") ? "準備聯絡指定聯絡人" : voiceText.includes("頭暈") || voiceText.includes("幫助") ? "開啟身體不適求助" : voiceText.includes("用藥") || voiceText.includes("吃藥") ? "開啟用藥設定" : voiceText.includes("提醒") || voiceText.includes("行程") || voiceText.includes("回診") ? "打開行程與提醒" : "讓 VoCare 回應這段話"}</p></span></div>
+          <p>這樣正確嗎？確認後才會執行或回應。</p>
+          <div className="confirm-buttons"><button onClick={() => void executeVoiceIntent()}><Check />正確，繼續</button><button onClick={() => { setVoiceReply(""); setVoiceState("listening"); }}><Mic />重新說明</button></div>
+        </div>}
+      </section>
+    </div>}
 
     {overlay === "tool" && activeTool && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog tool-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">VOCARE FUNCTION</p><h2>{activeToolTitle[activeTool]}</h2>{renderTool()}</section></div>}
 
+    {overlay === "medication-setup" && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog medication-setup-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">MEDICATION SETUP</p><h2>{medicationEditorRole === "family" ? "替爸爸設定用藥" : "新增用藥資訊"}</h2>{renderMedicationSetup()}</section></div>}
+
+    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><section className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol"><CircleAlert /></span><p className="eyebrow">HELP</p><h2>{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 Demo 通話流程")) { setSelectedContactId("emergency"); setOverlay("call-confirm"); } }}><Phone /><span><strong>需要緊急協助</strong><small>通知家屬並進入 119 Demo 通話流程</small></span></button><button onClick={async () => { if (await submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況")) setHelpStep("assess"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>先通知家屬，再確認危險狀況</small></span></button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人請求家人前來協助")) { setSelectedContactId("daughter"); setOverlay("call-confirm"); } }}><Users /><span><strong>請家人來幫我</strong><small>通知家屬並進入 Demo 通話流程</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話僅為 Demo。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助")) { setSelectedContactId("emergency"); setOverlay("call-confirm"); } }}><Phone />有，需要緊急協助</button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人身體不適並請求家人協助")) { setSelectedContactId("daughter"); setOverlay("call-confirm"); } }}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</section></div>}
+
+    {overlay === "medication-reminder" && dueNotification && <div className="overlay medication-reminder-overlay"><section className="dialog medication-reminder-dialog"><span className="reminder-pill">{dueNotification.source_type === "medication" ? <Pill /> : <CalendarClock />}</span><p className="eyebrow">{dueNotification.source_type === "medication" ? "MEDICATION REMINDER" : "SCHEDULE REMINDER"}</p><h2>{dueNotification.source_type === "medication" ? "吃藥時間到了" : dueNotification.title}</h2>{dueNotification.source_type === "medication" ? <><strong>{dueNotification.medication_name}・{dueNotification.dosage}</strong><p>使用方式：{dueNotification.instruction ?? "請依照藥袋或醫囑使用"}</p><p>原定時間：{formatUiTime(dueNotification.scheduled_at)}</p><p>備註：{dueNotification.note || "無"}</p></> : <><strong>{formatUiTime(dueNotification.scheduled_at)}{dueNotification.location ? `・${dueNotification.location}` : ""}</strong><p>備註：{dueNotification.description || "無"}</p></>}<button className="repeat-reminder" onClick={() => speakReminderNotification(dueNotification)}><Volume2 />再說一次</button><div className="medication-reminder-actions">{dueNotification.source_type === "medication" ? <><button onClick={() => void handleReminderNotification(dueNotification, "taken")}><Check />已服用</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button><button onClick={() => void handleReminderNotification(dueNotification, "skipped")}><X />略過</button></> : <><button onClick={() => void handleReminderNotification(dueNotification, "completed")}><Check />我知道了</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button></>}</div></section></div>}
+
     {overlay === "call-select" && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog call-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay}><X /></button><span className="call-symbol"><Phone /></span><p className="eyebrow">PHONE</p><h2>你想打給誰？</h2><p className="dialog-lead">請選擇聯絡人，撥打前還會再次確認。</p><div className="contact-list">{contacts.filter((contact) => contact.id !== "father").map((contact) => <button className={selectedContactId === contact.id ? "selected" : ""} key={contact.id} onClick={() => setSelectedContactId(contact.id)}><span>{contact.initials}</span><div><strong>{contact.name}</strong><small>{contact.relation}・{contact.phone}</small></div>{selectedContactId === contact.id && <Check />}</button>)}</div><button className="primary-wide" disabled={!selectedContact} onClick={() => selectedContact && setOverlay("call-confirm")}>下一步：確認撥打</button></section></div>}
 
-    {overlay === "call-confirm" && selectedContact && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog confirm-call" onMouseDown={(event) => event.stopPropagation()}><span className="contact-big">{selectedContact.initials}</span><p className="eyebrow">撥打前二次確認</p><h2>要打給{selectedContact.name}嗎？</h2><p>{selectedContact.relation}・{selectedContact.phone}</p><button className="call-confirm-button" onClick={() => { setCallSeconds(0); setOverlay("call-active"); }}><Phone />確定撥打</button><button className="secondary-wide" onClick={() => setOverlay("call-select")}><ChevronLeft />重新選擇</button></section></div>}
+    {overlay === "call-confirm" && selectedContact && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog confirm-call" onMouseDown={(event) => event.stopPropagation()}><span className="contact-big">{selectedContact.initials}</span><p className="eyebrow">Demo 通話・撥打前二次確認</p><h2>要進入與{selectedContact.name}的 Demo 通話嗎？</h2><p>{selectedContact.relation}・{selectedContact.phone}</p><p className="dialog-lead">此版本不會真的撥出電話；緊急狀況請自行撥打 119。</p><button className="call-confirm-button" onClick={() => { setCallSeconds(0); setOverlay("call-active"); }}><Phone />進入 Demo 通話</button><button className="secondary-wide" onClick={() => setOverlay("call-select")}><ChevronLeft />重新選擇</button></section></div>}
 
-    {overlay === "call-active" && selectedContact && <div className="overlay call-overlay"><section className="dialog active-call"><span className="contact-big xlarge">{selectedContact.initials}</span><p>正在與{selectedContact.relation}通話</p><h2>{selectedContact.name}</h2><strong>{formatCallTime(callSeconds)}</strong><div className="call-wave">{[1,2,3,4,5,6,7].map((bar) => <i key={bar} />)}</div><button onClick={() => { closeOverlay(); showToast(`與${selectedContact.name}的通話已結束`); }}><PhoneOff /><span>結束通話</span></button></section></div>}
+    {overlay === "call-active" && selectedContact && <div className="overlay call-overlay"><section className="dialog active-call"><span className="contact-big xlarge">{selectedContact.initials}</span><p>Demo 通話畫面・未實際撥出</p><h2>{selectedContact.name}</h2><strong>{formatCallTime(callSeconds)}</strong><div className="call-wave">{[1,2,3,4,5,6,7].map((bar) => <i key={bar} />)}</div><button onClick={() => { closeOverlay(); showToast(`已結束與${selectedContact.name}的 Demo 通話流程`); }}><PhoneOff /><span>結束 Demo</span></button></section></div>}
     {toast && <div className="toast" role="status"><Check />{toast}</div>}
   </main>;
 }

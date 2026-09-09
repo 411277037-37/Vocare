@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import os
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
+from unittest.mock import patch
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
-from sqlalchemy import create_engine, inspect
+from sqlalchemy import create_engine, inspect, select
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 
@@ -430,10 +433,11 @@ class VoCareServiceTest(unittest.TestCase):
         self.assertEqual(summary["medication_missed"], 0)
 
     def test_need_help_check_in_creates_critical_alert(self) -> None:
-        self.service.create_check_in(
+        check_in = self.service.create_check_in(
             {
                 "senior_id": self.senior["id"],
                 "status": "need_help",
+                "help_type": "discomfort",
                 "note": "我有點不舒服",
                 "checked_at": datetime.now(timezone.utc),
             }
@@ -442,8 +446,28 @@ class VoCareServiceTest(unittest.TestCase):
         alerts = self.service.list_alerts(self.senior["id"], "open")
 
         self.assertEqual(len(alerts), 1)
+        self.assertEqual(check_in["help_type"], "discomfort")
         self.assertEqual(alerts[0]["severity"], "critical")
-        self.assertEqual(alerts[0]["alert_type"], "check_in")
+        self.assertEqual(alerts[0]["alert_type"], "fall")
+
+    def test_duplicate_help_type_within_five_minutes_creates_one_alert(self) -> None:
+        occurred_at = datetime.now(timezone.utc)
+        for offset in (0, 60):
+            self.service.create_check_in(
+                {
+                    "senior_id": self.senior["id"],
+                    "status": "need_help",
+                    "help_type": "family_assistance",
+                    "note": "請家人來幫我",
+                    "checked_at": occurred_at + timedelta(seconds=offset),
+                }
+            )
+
+        check_ins = self.service.list_check_ins(self.senior["id"])
+        alerts = self.service.list_alerts(self.senior["id"])
+        self.assertEqual(len(check_ins), 2)
+        self.assertEqual(len(alerts), 1)
+        self.assertEqual(alerts[0]["title"], "長者請求家人協助")
 
     def test_linked_family_can_resolve_alert(self) -> None:
         alert = self.service.create_alert(
@@ -462,9 +486,13 @@ class VoCareServiceTest(unittest.TestCase):
         )
 
         self.assertEqual(updated["status"], "resolved")
+        self.assertIsNotNone(updated["handled_at"])
         self.assertEqual(
             updated["handled_by_family_member_id"], self.family["id"]
         )
+        reloaded = self.service.list_alerts(self.senior["id"], "resolved")
+        self.assertEqual(len(reloaded), 1)
+        self.assertEqual(reloaded[0]["handled_at"], updated["handled_at"])
 
     def test_unlinked_family_cannot_send_message(self) -> None:
         other_family = self.service.create_family_member(
@@ -509,6 +537,26 @@ class VoCareServiceTest(unittest.TestCase):
             self.service.record_medication(payload)
 
     def test_senior_can_update_and_remove_family_permissions(self) -> None:
+        senior_account = self.service.register_senior(
+            {
+                "name": "授權測試長者",
+                "birth_date": None,
+                "phone": None,
+                "preferred_language": "zh-TW",
+                "email": "permission-senior@example.com",
+                "password": "password-123",
+            }
+        )
+        senior_user = AuthUser(**senior_account)
+        self.service.link_family(
+            {
+                "senior_id": senior_user.profile_id,
+                "family_member_id": self.family["id"],
+                "can_view_health": True,
+                "can_receive_alerts": True,
+            },
+            senior_user.account_id,
+        )
         family_user = AuthUser(
             account_id=1,
             email="family@example.com",
@@ -518,19 +566,20 @@ class VoCareServiceTest(unittest.TestCase):
             created_at=datetime.now(timezone.utc),
         )
         updated = self.service.update_family_link(
-            self.senior["id"],
+            senior_user,
+            senior_user.profile_id,
             self.family["id"],
             {"can_view_health": False},
         )
         self.assertFalse(updated["can_view_health"])
         with self.assertRaises(AuthorizationError):
             self.service.authorize_senior_access(
-                family_user, self.senior["id"], "health"
+                family_user, senior_user.profile_id, "health"
             )
 
-        self.service.delete_family_link(self.senior["id"], self.family["id"])
+        self.service.delete_family_link(senior_user.profile_id, self.family["id"])
         with self.assertRaises(AuthorizationError):
-            self.service.authorize_senior_access(family_user, self.senior["id"])
+            self.service.authorize_senior_access(family_user, senior_user.profile_id)
 
     def test_medication_can_be_updated_and_deactivated(self) -> None:
         medication = self.service.create_medication(
@@ -760,12 +809,12 @@ class VoCareServiceTest(unittest.TestCase):
                 "title": "回診",
                 "description": "心臟內科",
                 "scheduled_at": datetime(2026, 8, 7, 0, 0, tzinfo=timezone.utc),
-                "missed_after_minutes": 10,
+                "missed_after_minutes": 30,
             }
         )
 
         result = self.service.process_due_reminders(
-            datetime(2026, 8, 7, 0, 11, tzinfo=timezone.utc)
+            datetime(2026, 8, 7, 0, 31, tzinfo=timezone.utc)
         )
         missed = self.service.list_reminders(
             self.senior["id"], date(2026, 8, 7), "missed"
@@ -778,6 +827,172 @@ class VoCareServiceTest(unittest.TestCase):
         self.assertEqual(missed["status"], "missed")
         self.assertEqual(completed["status"], "completed")
         self.assertIsNotNone(completed["completed_at"])
+
+    def test_due_reminder_is_notified_once_and_survives_service_restart(self) -> None:
+        due_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        self.service.create_reminder(
+            {
+                "senior_id": self.senior["id"],
+                "reminder_type": "appointment",
+                "title": "回診",
+                "description": "攜帶健保卡",
+                "location": "市立醫院",
+                "scheduled_at": due_at,
+                "missed_after_minutes": 30,
+            }
+        )
+
+        first = self.service.process_due_reminders(due_at + timedelta(seconds=2))
+        second = self.service.process_due_reminders(due_at + timedelta(seconds=2))
+        restarted_service = VoCareService(self.session_factory)
+        pending = restarted_service.list_reminder_notifications(
+            self.senior["id"], pending_only=True
+        )
+
+        self.assertEqual(first["reminder_notified"], 1)
+        self.assertEqual(second["reminder_notified"], 0)
+        self.assertEqual(len(pending), 1)
+        self.assertEqual(pending[0]["location"], "市立醫院")
+        self.assertEqual(pending[0]["action"], "notified")
+
+    def test_concurrent_scans_create_one_notification(self) -> None:
+        due_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        self.service.create_reminder(
+            {
+                "senior_id": self.senior["id"],
+                "reminder_type": "other",
+                "title": "同時掃描測試",
+                "description": None,
+                "location": None,
+                "scheduled_at": due_at,
+                "missed_after_minutes": 30,
+            }
+        )
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            results = list(
+                executor.map(
+                    lambda _: VoCareService(self.session_factory).process_due_reminders(
+                        due_at + timedelta(seconds=2)
+                    ),
+                    range(2),
+                )
+            )
+
+        notifications = self.service.list_reminder_notifications(
+            self.senior["id"]
+        )
+        self.assertEqual(sum(item["reminder_notified"] for item in results), 1)
+        self.assertEqual(len(notifications), 1)
+
+    def test_snooze_reappears_after_ten_minutes_and_completion_is_idempotent(self) -> None:
+        due_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        self.service.create_reminder(
+            {
+                "senior_id": self.senior["id"],
+                "reminder_type": "appointment",
+                "title": "領藥",
+                "description": None,
+                "location": "藥局",
+                "scheduled_at": due_at,
+                "missed_after_minutes": 30,
+            }
+        )
+        self.service.process_due_reminders(due_at + timedelta(seconds=2))
+        first_notification = self.service.list_reminder_notifications(
+            self.senior["id"], pending_only=True
+        )[0]
+
+        snoozed = self.service.update_reminder_notification(
+            first_notification["id"], "snoozed"
+        )
+        self.assertEqual(snoozed["action"], "snoozed")
+        self.assertAlmostEqual(
+            (snoozed["snoozed_until"] - snoozed["action_at"]).total_seconds(),
+            600,
+            delta=1,
+        )
+
+        self.service.process_due_reminders(
+            snoozed["snoozed_until"] + timedelta(seconds=1)
+        )
+        second_notification = self.service.list_reminder_notifications(
+            self.senior["id"], pending_only=True
+        )[0]
+        self.assertNotEqual(second_notification["id"], first_notification["id"])
+        completed = self.service.update_reminder_notification(
+            second_notification["id"], "completed"
+        )
+        repeated = self.service.update_reminder_notification(
+            second_notification["id"], "completed"
+        )
+        self.assertEqual(completed["action"], "completed")
+        self.assertEqual(repeated["action_at"], completed["action_at"])
+        self.assertEqual(
+            self.service.list_reminders(self.senior["id"])[0]["status"],
+            "completed",
+        )
+
+    def test_medication_notification_can_be_skipped_and_persists(self) -> None:
+        medication = self.service.create_medication(
+            {
+                "senior_id": self.senior["id"],
+                "name": "血壓藥",
+                "dosage": "1 顆",
+                "instruction": "飯後服用",
+                "reminder_times": ["08:00"],
+            }
+        )
+        target_date = datetime.now(ZoneInfo("Asia/Taipei")).date()
+        record = self.service.materialize_medication_schedule(
+            self.senior["id"], target_date
+        )[0]
+        self.service.process_due_reminders(
+            record["scheduled_at"] + timedelta(seconds=1)
+        )
+        notification = self.service.list_reminder_notifications(
+            self.senior["id"], pending_only=True
+        )[0]
+        skipped = self.service.update_reminder_notification(
+            notification["id"], "skipped"
+        )
+
+        self.assertEqual(skipped["medication_name"], medication["name"])
+        self.assertEqual(skipped["action"], "skipped")
+        self.assertEqual(
+            self.service.list_medication_records(self.senior["id"])[0]["status"],
+            "skipped",
+        )
+
+    def test_unhandled_notification_becomes_missed_after_thirty_minutes(self) -> None:
+        due_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        reminder = self.service.create_reminder(
+            {
+                "senior_id": self.senior["id"],
+                "reminder_type": "appointment",
+                "title": "復健",
+                "description": None,
+                "location": None,
+                "scheduled_at": due_at,
+                "missed_after_minutes": 30,
+            }
+        )
+        self.service.process_due_reminders(due_at + timedelta(seconds=2))
+        result = self.service.process_due_reminders(
+            due_at + timedelta(minutes=30, seconds=1)
+        )
+        events = self.service.list_reminder_notifications(self.senior["id"])
+
+        self.assertEqual(result["reminder_missed"], 1)
+        self.assertEqual(events[0]["action"], "missed")
+        self.assertEqual(
+            self.service.list_reminders(self.senior["id"])[0]["id"],
+            reminder["id"],
+        )
+        self.assertEqual(
+            self.service.list_reminders(self.senior["id"])[0]["status"],
+            "missed",
+        )
 
     def test_life_statuses_are_aggregated_into_daily_summary(self) -> None:
         recorded_at = datetime(2026, 8, 7, 4, 0, tzinfo=timezone.utc)
@@ -874,12 +1089,107 @@ class VoCareServiceTest(unittest.TestCase):
         self.assertEqual(trend["end_date"], date(2026, 8, 7))
         self.assertEqual(len(trend["days"]), 7)
         self.assertEqual(trend["medication_adherence_rate"], 50.0)
-        self.assertEqual(trend["average_daily_hydration_ml"], 100.0)
+        self.assertEqual(trend["average_daily_hydration_ml"], 700.0)
         self.assertEqual(trend["average_sleep_hours"], 7.5)
         self.assertEqual(trend["check_in_days"], 1)
         self.assertEqual(trend["alerts_created"], 1)
         self.assertEqual(trend["critical_alerts_created"], 1)
         self.assertEqual(trend["days"][-1]["latest_check_in_status"], "safe")
+
+    def test_daily_and_weekly_summary_share_due_time_and_taipei_rules(self) -> None:
+        medication = self.service.create_medication(
+            {
+                "senior_id": self.senior["id"],
+                "name": "統計測試藥物",
+                "dosage": "1 顆",
+                "instruction": None,
+                "reminder_times": ["08:00"],
+            }
+        )
+        for hour, status_value in (
+            (0, "taken"),
+            (1, "snoozed"),
+            (2, "skipped"),
+            (3, "missed"),
+            (3.5, "pending"),
+            (5, "pending"),
+        ):
+            scheduled_at = datetime(2026, 8, 7, int(hour), int(hour % 1 * 60), tzinfo=timezone.utc)
+            self.service.record_medication(
+                {
+                    "medication_id": medication["id"],
+                    "scheduled_at": scheduled_at,
+                    "status": status_value,
+                    "taken_at": scheduled_at if status_value == "taken" else None,
+                    "note": None,
+                }
+            )
+
+        for amount, recorded_at in (
+            (200, datetime(2026, 8, 6, 15, 30, tzinfo=timezone.utc)),
+            (300, datetime(2026, 8, 6, 16, 30, tzinfo=timezone.utc)),
+            (250, datetime(2026, 8, 7, 2, 0, tzinfo=timezone.utc)),
+        ):
+            self.service.create_life_status(
+                {
+                    "senior_id": self.senior["id"],
+                    "category": "hydration",
+                    "amount_ml": amount,
+                    "note": None,
+                    "recorded_at": recorded_at,
+                }
+            )
+        self.service.create_life_status(
+            {
+                "senior_id": self.senior["id"],
+                "category": "meal",
+                "meal_status": "finished",
+                "note": None,
+                "recorded_at": datetime(2026, 8, 7, 3, 0, tzinfo=timezone.utc),
+            }
+        )
+        self.service.create_check_in(
+            {
+                "senior_id": self.senior["id"],
+                "status": "need_help",
+                "help_type": "family_assistance",
+                "note": "需要協助",
+                "checked_at": datetime(2026, 8, 7, 3, 30, tzinfo=timezone.utc),
+            }
+        )
+        with self.session_factory.begin() as session:
+            alert = session.scalar(
+                select(Alert)
+                .where(Alert.senior_id == self.senior["id"])
+                .order_by(Alert.id.desc())
+                .limit(1)
+            )
+            alert.created_at = datetime(2026, 8, 7, 3, 30, tzinfo=timezone.utc)
+
+        now = datetime(2026, 8, 7, 4, 0, tzinfo=timezone.utc)
+        with patch("app.services.utc_now", return_value=now):
+            daily = self.service.daily_summary(self.senior["id"], date(2026, 8, 7))
+            weekly = self.service.weekly_trend(self.senior["id"], date(2026, 8, 7))
+
+        today = weekly["days"][-1]
+        self.assertEqual([item["date"] for item in weekly["days"]], [date(2026, 8, 1) + timedelta(days=index) for index in range(7)])
+        self.assertIsNone(weekly["days"][0]["hydration_total_ml"])
+        self.assertEqual(daily["hydration_total_ml"], 550)
+        self.assertEqual(today["hydration_total_ml"], 550)
+        self.assertEqual(today["meals_finished"], 1)
+        self.assertIsNone(today["sleep_hours"])
+        self.assertEqual(today["medication_total"], 5)
+        self.assertEqual(today["medication_taken"], 1)
+        self.assertEqual(today["medication_snoozed"], 1)
+        self.assertEqual(today["medication_skipped"], 1)
+        self.assertEqual(today["medication_missed"], 1)
+        self.assertEqual(today["medication_pending"], 1)
+        self.assertEqual(today["medication_adherence_rate"], 20.0)
+        self.assertEqual(daily["medication_total"], today["medication_total"])
+        self.assertEqual(daily["medication_adherence_rate"], today["medication_adherence_rate"])
+        self.assertEqual(today["check_in_count"], 1)
+        self.assertEqual(today["need_help_count"], 1)
+        self.assertEqual(today["alerts_created"], 1)
 
 
 if __name__ == "__main__":

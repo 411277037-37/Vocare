@@ -142,19 +142,46 @@ class FamilyLinkCreate(ApiModel):
     family_member_id: int = Field(gt=0)
     can_view_health: bool = True
     can_receive_alerts: bool = True
+    can_view_schedule: bool = True
+    can_view_life_status: bool = True
+    can_view_safety_status: bool = True
+    can_view_daily_summary: bool = True
+    can_use_messages: bool = True
+    can_view_device: bool = True
+    can_view_location: bool = False
 
 
 class FamilyLinkOut(FamilyLinkCreate):
     created_at: datetime
+    updated_at: datetime
+    updated_by_account_id: int | None
 
 
 class FamilyLinkUpdate(ApiModel):
     can_view_health: bool | None = None
     can_receive_alerts: bool | None = None
+    can_view_schedule: bool | None = None
+    can_view_life_status: bool | None = None
+    can_view_safety_status: bool | None = None
+    can_view_daily_summary: bool | None = None
+    can_use_messages: bool | None = None
+    can_view_device: bool | None = None
+    can_view_location: bool | None = None
 
     @model_validator(mode="after")
     def require_change(self):
-        if self.can_view_health is None and self.can_receive_alerts is None:
+        permission_fields = (
+            "can_view_health",
+            "can_receive_alerts",
+            "can_view_schedule",
+            "can_view_life_status",
+            "can_view_safety_status",
+            "can_view_daily_summary",
+            "can_use_messages",
+            "can_view_device",
+            "can_view_location",
+        )
+        if not any(getattr(self, field) is not None for field in permission_fields):
             raise ValueError("至少要提供一個家屬授權欄位")
         return self
 
@@ -244,7 +271,19 @@ class DataAccessLogOut(ApiModel):
         "life_statuses",
         "check_ins",
         "weekly_trend",
+        "reminders",
+        "reminder_notifications",
+        "alerts",
+        "messages",
+        "device",
+        "location",
+        "permissions",
     ]
+    action: Literal["view", "update", "export"]
+    result: Literal["allowed", "denied"]
+    resource_identifier: str | None
+    before_value: dict[str, Any] | None
+    after_value: dict[str, Any] | None
     accessed_at: datetime
 
 
@@ -272,6 +311,44 @@ class MedicationOut(MedicationCreate):
     id: int
     active: bool
     created_at: datetime
+
+
+class MedicationScanRequest(ApiModel):
+    senior_id: int = Field(gt=0)
+    image_data_url: str = Field(min_length=100, max_length=8_000_000)
+
+
+class MedicationScanItem(ApiModel):
+    name: str = Field(max_length=100)
+    dosage: str = Field(max_length=100)
+    instruction: str | None = Field(default=None, max_length=300)
+    schedule_text: str | None = Field(default=None, max_length=200)
+    reminder_times: list[str] = Field(default_factory=list, max_length=8)
+    confidence: float = Field(ge=0, le=1)
+
+    @field_validator("reminder_times")
+    @classmethod
+    def validate_scan_times(cls, values: list[str]) -> list[str]:
+        if not values:
+            return []
+        return MedicationCreate.validate_reminder_times(values)
+
+
+class MedicationScanResult(ApiModel):
+    usable: bool
+    patient_name: str | None = Field(default=None, max_length=100)
+    medications: list[MedicationScanItem] = Field(default_factory=list, max_length=20)
+    warnings: list[str] = Field(default_factory=list, max_length=20)
+    requires_confirmation: Literal[True] = True
+
+
+class AssistantRequest(ApiModel):
+    senior_id: int = Field(gt=0)
+    message: str = Field(min_length=1, max_length=500)
+
+
+class AssistantResponse(ApiModel):
+    reply: str = Field(min_length=1, max_length=800)
 
 
 class MedicationUpdate(ApiModel):
@@ -332,6 +409,7 @@ class ReminderCreate(ApiModel):
     reminder_type: Literal["appointment", "hydration", "meal", "rest", "other"]
     title: str = Field(min_length=1, max_length=100)
     description: str | None = Field(default=None, max_length=500)
+    location: str | None = Field(default=None, max_length=200)
     scheduled_at: datetime
     missed_after_minutes: int = Field(default=30, ge=1, le=1440)
 
@@ -356,6 +434,34 @@ class ReminderAction(ApiModel):
         if self.status != "snoozed" and self.snooze_minutes is not None:
             raise ValueError("只有稍後提醒可以提供 snooze_minutes")
         return self
+
+
+class ReminderNotificationAction(ApiModel):
+    status: Literal["snoozed", "taken", "skipped", "completed"]
+
+
+class ReminderNotificationOut(ApiModel):
+    id: int
+    senior_id: int
+    source_type: Literal["medication", "reminder"]
+    source_id: int
+    medication_record_id: int | None
+    reminder_id: int | None
+    scheduled_at: datetime
+    due_at: datetime
+    notified_at: datetime | None
+    action: Literal[
+        "notified", "snoozed", "taken", "skipped", "completed", "missed"
+    ]
+    action_at: datetime | None
+    snoozed_until: datetime | None
+    title: str
+    description: str | None
+    location: str | None
+    medication_name: str | None
+    dosage: str | None
+    instruction: str | None
+    note: str | None
 
 
 class LifeStatusCreate(ApiModel):
@@ -392,8 +498,15 @@ class LifeStatusOut(LifeStatusCreate):
 class CheckInCreate(ApiModel):
     senior_id: int = Field(gt=0)
     status: Literal["safe", "need_help", "no_response"]
+    help_type: Literal["discomfort", "family_assistance", "emergency"] | None = None
     note: str | None = Field(default=None, max_length=300)
     checked_at: datetime | None = None
+
+    @model_validator(mode="after")
+    def validate_help_type(self):
+        if self.help_type is not None and self.status != "need_help":
+            raise ValueError("help_type 只能用於 need_help 求助紀錄")
+        return self
 
 
 class CheckInOut(CheckInCreate):
@@ -436,67 +549,93 @@ class MessageOut(MessageCreate):
     created_at: datetime
 
 
+class SummaryCategoryAvailability(ApiModel):
+    available: bool
+    has_data: bool | None
+    reason: str | None = None
+
+
 class DailySummary(ApiModel):
     senior: SeniorOut
     date: date
-    medication_total: int
-    medication_taken: int
-    medication_missed: int
-    medication_pending: int
-    medication_snoozed: int
-    medication_skipped: int
-    reminder_total: int
-    reminder_completed: int
-    reminder_missed: int
-    reminder_pending: int
-    reminder_snoozed: int
-    hydration_total_ml: int
-    meals_finished: int
-    meals_partial: int
-    meals_skipped: int
+    start_date: date
+    end_date: date
+    timezone: str
+    generated_at: datetime
+    availability: dict[str, SummaryCategoryAvailability]
+    medication_total: int | None
+    medication_taken: int | None
+    medication_missed: int | None
+    medication_pending: int | None
+    medication_snoozed: int | None
+    medication_skipped: int | None
+    medication_adherence_rate: float | None
+    reminder_total: int | None
+    reminder_completed: int | None
+    reminder_missed: int | None
+    reminder_pending: int | None
+    reminder_snoozed: int | None
+    hydration_total_ml: int | None
+    meals_finished: int | None
+    meals_partial: int | None
+    meals_skipped: int | None
     sleep_hours: float | None
     discomfort_max_level: int | None
     latest_check_in: CheckInOut | None
-    open_alerts: int
-    critical_alerts: int
-    unread_family_messages: int
+    check_in_count: int | None
+    need_help_count: int | None
+    open_alerts: int | None
+    critical_alerts: int | None
+    unread_family_messages: int | None
+    latest_activity_at: datetime | None
 
 
 class WeeklyTrendDay(ApiModel):
     date: date
-    medication_total: int
-    medication_taken: int
-    medication_missed: int
-    medication_skipped: int
+    availability: dict[str, SummaryCategoryAvailability]
+    medication_total: int | None
+    medication_taken: int | None
+    medication_pending: int | None
+    medication_snoozed: int | None
+    medication_missed: int | None
+    medication_skipped: int | None
     medication_adherence_rate: float | None
-    reminder_total: int
-    reminder_completed: int
-    reminder_missed: int
+    reminder_total: int | None
+    reminder_completed: int | None
+    reminder_pending: int | None
+    reminder_snoozed: int | None
+    reminder_missed: int | None
     reminder_completion_rate: float | None
-    hydration_total_ml: int
-    meals_finished: int
-    meals_partial: int
-    meals_skipped: int
+    hydration_total_ml: int | None
+    meals_finished: int | None
+    meals_partial: int | None
+    meals_skipped: int | None
     sleep_hours: float | None
     discomfort_max_level: int | None
     latest_check_in_status: Literal["safe", "need_help", "no_response"] | None
-    alerts_created: int
-    critical_alerts_created: int
+    check_in_count: int | None
+    need_help_count: int | None
+    alerts_created: int | None
+    critical_alerts_created: int | None
+    latest_activity_at: datetime | None
 
 
 class WeeklyTrendSummary(ApiModel):
     senior: SeniorOut
     start_date: date
     end_date: date
+    timezone: str
+    generated_at: datetime
+    availability: dict[str, SummaryCategoryAvailability]
     days: list[WeeklyTrendDay] = Field(min_length=7, max_length=7)
     medication_adherence_rate: float | None
     reminder_completion_rate: float | None
-    average_daily_hydration_ml: float
+    average_daily_hydration_ml: float | None
     average_sleep_hours: float | None
-    sleep_reported_days: int
-    check_in_days: int
-    alerts_created: int
-    critical_alerts_created: int
+    sleep_reported_days: int | None
+    check_in_days: int | None
+    alerts_created: int | None
+    critical_alerts_created: int | None
 
 
 class ErrorDetail(ApiModel):

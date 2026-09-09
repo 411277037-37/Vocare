@@ -9,6 +9,7 @@
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
+    "types": ["vite/client", "@cloudflare/workers-types/2023-07-01"],
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",

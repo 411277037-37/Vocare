@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const developmentPreviewMeta =
@@ -30,4 +31,46 @@ test("renders development preview metadata", async () => {
     /^text\/html\b/i,
   );
   assert.match(await response.text(), developmentPreviewMeta);
+});
+
+test("medication and reminder status comes from backend APIs", async () => {
+  const pageSource = await readFile(
+    new URL("../app/page.tsx", import.meta.url),
+    "utf8",
+  );
+  const apiSource = await readFile(
+    new URL("../app/vocare-api.ts", import.meta.url),
+    "utf8",
+  );
+
+  assert.doesNotMatch(pageSource, /const initialReminders/);
+  assert.doesNotMatch(pageSource, /name: "血壓藥"/);
+  assert.doesNotMatch(pageSource, /name: "維生素 D"/);
+  assert.match(apiSource, /reminderNotifications:/);
+  assert.match(apiSource, /updateReminderNotification:/);
+  assert.match(pageSource, /medicationSchedule\.flatMap/);
+});
+
+test("permissions and access records come from backend APIs", async () => {
+  const pageSource = await readFile(
+    new URL("../app/page.tsx", import.meta.url),
+    "utf8",
+  );
+  const apiSource = await readFile(
+    new URL("../app/vocare-api.ts", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(apiSource, /familyLink:/);
+  assert.match(apiSource, /updateFamilyLink:/);
+  assert.match(apiSource, /accessLogs:/);
+  assert.match(apiSource, /weeklyTrend:/);
+  assert.match(pageSource, /permissions\.can_view_health/);
+  assert.match(pageSource, /weeklyTrend\.days\.map/);
+  assert.match(pageSource, /飲水尚無紀錄/);
+  assert.match(pageSource, /setMedicines\(/);
+  assert.doesNotMatch(pageSource, /小美查看今日摘要/);
+  assert.doesNotMatch(pageSource, /系統新增安全事件紀錄/);
+  assert.doesNotMatch(pageSource, /今天 12:31・家屬端/);
+  assert.doesNotMatch(pageSource, /const initialWeeklyTrend/);
 });
