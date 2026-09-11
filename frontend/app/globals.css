@@ -210,3 +210,15 @@ button:focus-visible { outline: 4px solid rgba(117,106,166,.22); outline-offset:
   .overlay { padding: 8px; }.dialog { max-height: calc(100svh - 16px); padding: 29px 18px 20px; border-radius: 25px; }.example-commands, .choice-row, .life-grid, .activity-grid, .device-grid, .medication-manage-actions, .medication-reminder-actions { grid-template-columns: 1fr; }.inline-form, .medication-draft { grid-template-columns: 1fr; }.medication-draft label { grid-column: 1/-1; }.mini-timeline article { grid-template-columns: 1fr; }.medicine-list article { grid-template-columns: 42px 1fr; }.medicine-list article button { grid-column: 1/-1; }.three-actions, .family-actions, .confirm-buttons { grid-template-columns: 1fr; }.medication-reminder-actions button:last-child { grid-column: auto; }.share-summary { grid-template-columns: 32px 1fr; }.share-summary button { grid-column: 1/-1; }.toast { max-width: calc(100% - 24px); white-space: normal; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }.blink-lid,.blink-closed-line { display: none !important; } }
+
+.water-intake { min-width: 0; margin-bottom: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--mint); }
+.water-intake h3 { margin: 0; font-size: 1.4rem; }
+.water-intake p { line-height: 1.6; overflow-wrap: anywhere; }
+.water-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.water-presets button { min-height: 64px; padding: 8px; border: 1px solid #75927e; border-radius: 14px; background: var(--surface); color: var(--ink); font-size: 1.3rem; font-weight: 800; }
+.water-intake label { display: block; margin-bottom: 8px; font-size: 1.2rem; font-weight: 800; }
+.water-input { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; }
+.water-input input { width: 100%; min-width: 0; min-height: 58px; padding: 10px; border: 2px solid #75927e; border-radius: 12px; background: var(--surface); font-size: 1.4rem; }
+.water-intake .primary-wide { font-size: 1.2rem; min-height: 64px; }
+.water-intake :disabled { opacity: .6; cursor: wait; }
+.water-intake :focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }

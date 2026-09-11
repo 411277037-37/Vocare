@@ -467,7 +467,7 @@ class ReminderNotificationOut(ApiModel):
 class LifeStatusCreate(ApiModel):
     senior_id: int = Field(gt=0)
     category: Literal["hydration", "meal", "sleep", "discomfort"]
-    amount_ml: int | None = Field(default=None, ge=1, le=5000)
+    amount_ml: int | None = Field(default=None, strict=True, ge=1, le=2000)
     meal_status: Literal["finished", "partial", "skipped"] | None = None
     sleep_hours: float | None = Field(default=None, ge=0, le=24)
     discomfort_level: int | None = Field(default=None, ge=0, le=10)
@@ -490,6 +490,8 @@ class LifeStatusCreate(ApiModel):
 
 
 class LifeStatusOut(LifeStatusCreate):
+    # Historical records may predate the stricter creation limit.
+    amount_ml: int | None = Field(default=None, ge=1, le=5000)
     id: int
     recorded_at: datetime
     created_at: datetime

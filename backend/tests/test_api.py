@@ -51,6 +51,61 @@ class VoCareApiTest(unittest.TestCase):
         Base.metadata.create_all(self.engine)
         main_module.service = VoCareService(self.session_factory)
 
+    def test_water_intake_validation_totals_and_permissions(self) -> None:
+        with TestClient(main_module.app) as client:
+            senior = client.post("/api/v1/auth/register/senior", json={
+                "name": "飲水測試", "birth_date": "1950-01-01",
+                "email": "water@example.com", "password": "SeniorPassword123!",
+            }).json()
+            family = client.post("/api/v1/auth/register/family", json={
+                "name": "飲水家屬", "relationship_label": "女兒",
+                "email": "water-family@example.com", "password": "FamilyPassword123!",
+            }).json()
+            sid, fid = senior["user"]["profile_id"], family["user"]["profile_id"]
+            sh = {"Authorization": f"Bearer {senior['access_token']}"}
+            fh = {"Authorization": f"Bearer {family['access_token']}"}
+            base = f"/api/v1/seniors/{sid}"
+            params = {"date": "2026-09-11"}
+            trend_params = {"end_date": "2026-09-11"}
+            self.assertEqual(client.get(base + "/daily-summary", headers=fh, params=params).status_code, 403)
+            self.assertEqual(client.post("/api/v1/family-links", headers=sh, json={
+                "senior_id": sid, "family_member_id": fid,
+            }).status_code, 201)
+            self.assertIsNone(client.get(base + "/daily-summary", headers=fh, params=params).json()["hydration_total_ml"])
+            payload = {"senior_id": sid, "category": "hydration", "recorded_at": "2026-09-11T04:00:00Z"}
+            for invalid in [None, True, False, 0, -1, 1.5, 200.0, "200", "", "abc", 2001]:
+                with self.subTest(invalid=invalid):
+                    self.assertEqual(client.post("/api/v1/life-statuses", headers=sh,
+                        json={**payload, "amount_ml": invalid}).status_code, 422)
+            ids = []
+            for amount in [200, 300]:
+                response = client.post("/api/v1/life-statuses", headers=sh, json={**payload, "amount_ml": amount})
+                self.assertEqual(response.status_code, 201)
+                self.assertEqual(response.json()["amount_ml"], amount)
+                ids.append(response.json()["id"])
+            self.assertNotEqual(*ids)
+            self.assertEqual(len(client.get(base + "/life-statuses", headers=sh, params=params).json()), 2)
+            for category, field, value in [("meal", "meal_status", "finished"), ("sleep", "sleep_hours", 7), ("discomfort", "discomfort_level", 0)]:
+                self.assertEqual(client.post("/api/v1/life-statuses", headers=sh, json={
+                    "senior_id": sid, "recorded_at": payload["recorded_at"], "category": category, field: value,
+                }).status_code, 201)
+            self.assertEqual(client.get(base + "/daily-summary", headers=fh, params=params).json()["hydration_total_ml"], 500)
+            trend = client.get(base + "/weekly-trend", headers=fh, params=trend_params).json()
+            self.assertEqual(trend["days"][-1]["hydration_total_ml"], 500)
+            self.assertIsNone(trend["days"][0]["hydration_total_ml"])
+            self.assertEqual(client.post("/api/v1/life-statuses", headers=fh, json={**payload, "amount_ml": 200}).status_code, 403)
+            for amount in [1, 2000]:
+                self.assertEqual(client.post("/api/v1/life-statuses", headers=sh, json={**payload, "amount_ml": amount}).status_code, 201)
+            self.assertEqual(client.patch(f"/api/v1/family-links/{sid}/{fid}", headers=sh,
+                json={"can_view_life_status": False}).status_code, 200)
+            self.assertEqual(client.get(base + "/life-statuses", headers=fh).status_code, 403)
+            self.assertIsNone(client.get(base + "/daily-summary", headers=fh, params=params).json()["hydration_total_ml"])
+            self.assertTrue(all(day["hydration_total_ml"] is None for day in client.get(base + "/weekly-trend", headers=fh, params=trend_params).json()["days"]))
+            self.assertEqual(client.patch(f"/api/v1/family-links/{sid}/{fid}", headers=sh,
+                json={"can_view_daily_summary": False}).status_code, 200)
+            for endpoint in ["/daily-summary", "/weekly-trend"]:
+                self.assertEqual(client.get(base + endpoint, headers=fh, params=params).status_code, 403)
+
     def test_authenticated_v05_flow(self) -> None:
         with TestClient(main_module.app) as client:
             self.assertEqual(client.get("/api/v1/seniors").status_code, 401)
