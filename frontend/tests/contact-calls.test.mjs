@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFile } from 'node:fs/promises';
+import ts from 'typescript';
+import { Window } from 'happy-dom';
+import { matchContacts, isEmergencyCallCommand } from '../app/contact-matching.ts';
+
+const people = [
+  { id: 1, name: '測試小美', relationship: '女兒', phone: '+886912345678', initials: '美', is_active: true },
+  { id: 2, name: '測試兒子', relationship: '兒子', phone: '+886912345679', initials: '兒', is_active: true },
+  { id: 3, name: '測試照護', relationship: '照護聯絡人', phone: '+88671234567', initials: '照', is_active: true },
+];
+for (const [query, id] of [['打電話給測試小美', 1], ['打給女兒', 1], ['幫我聯絡兒子', 2], ['打給照護員', 3]]) {
+  test(`deterministic voice matching: ${query}`, () => assert.deepEqual(matchContacts(query, people).map(p => p.id), [id]));
+}
+test('voice ambiguity, inactive and unknown targets are never guessed', () => {
+  assert.equal(matchContacts('打給女兒', [...people, { ...people[0], id: 4 }]).length, 2);
+  assert.equal(matchContacts('打給不存在的人', people).length, 0);
+  assert.equal(matchContacts('打給女兒', [{ ...people[0], is_active: false }]).length, 0);
+});
+
+const window = new Window();
+globalThis.window = window; globalThis.document = window.document; globalThis.HTMLElement = window.HTMLElement;
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+const { createElement, act } = await import('react');
+const { createRoot } = await import('react-dom/client');
+const url = source => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
+const compile = source => ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+const api = url(compile((await readFile(new URL('../app/vocare-api.ts', import.meta.url), 'utf8')).replace('import.meta.env.VITE_API_BASE_URL', 'undefined')));
+let component = compile(await readFile(new URL('../app/contact-calls.tsx', import.meta.url), 'utf8'));
+for (const [name, path] of Object.entries({ react: import.meta.resolve('react'), 'react/jsx-runtime': import.meta.resolve('react/jsx-runtime'), 'lucide-react': import.meta.resolve('lucide-react'), './vocare-api': api, './contact-matching': new URL('../app/contact-matching.ts', import.meta.url).href })) component = component.replaceAll(`from "${name}"`, `from ${JSON.stringify(path)}`);
+const { CallDialog, FamilyContactHistory } = await import(url(component));
+const session = { profileId: 1, role: 'senior', accessToken: 'test' };
+let container, root, posts, changes, records, fail, allowed, contactRows;
+async function mount(Component, props) {
+  container = document.createElement('div'); document.body.append(container); root = createRoot(container);
+  await act(async () => root.render(createElement(Component, props)));
+}
+async function click(text) {
+  const button = [...container.querySelectorAll('button')].find(b => b.textContent === text);
+  assert.ok(button, `Missing button: ${text}`);
+  await act(async () => button.click());
+}
+test.beforeEach(() => {
+  posts = []; changes = []; records = []; fail = false; allowed = true; contactRows = people;
+  globalThis.fetch = async (path, options = {}) => {
+    if (fail) return Response.json({ error: { message: '測試 API 失敗' } }, { status: 500 });
+    if (String(path).includes('family-links')) return Response.json({ can_use_messages: allowed });
+    if (!allowed) return Response.json({ error: { message: '未授權' } }, { status: 403 });
+    if (options.method === 'POST') {
+      const payload = JSON.parse(options.body); posts.push(payload);
+      const target = people.find(p => p.id === payload.contact_id);
+      const record = { id: 1, status: 'initiated', source: payload.source, is_demo: true, name_snapshot: target?.name ?? '119', relationship_snapshot: target?.relationship ?? '系統緊急選項', duration_seconds: 0, created_at: new Date().toISOString() };
+      records.push(record); return Response.json(record);
+    }
+    if (options.method === 'PATCH') {
+      const payload = JSON.parse(options.body); changes.push(payload.status);
+      const record = { ...records[0], status: payload.status, ...(payload.status === 'connected' ? { connected_at: new Date().toISOString() } : {}), duration_seconds: payload.status === 'ended' ? 12 : 0 };
+      records[0] = record; return Response.json(record);
+    }
+    return Response.json(String(path).includes('/contacts') ? contactRows : records);
+  };
+});
+test.afterEach(async () => { if (root) { await act(async () => root.unmount()); root = null; container.remove(); } });
+
+test('API list, confirmation, rapid clicks, ringing, connected and persisted end', async () => {
+  await mount(CallDialog, { session, seniorId: 1, request: { source: 'button' }, onClose() {} });
+  assert.match(container.textContent, /Demo 通話，不會實際撥號/);
+  await act(async () => container.querySelector('[aria-label="打給女兒測試小美"]').click());
+  assert.equal(posts.length, 0);
+  assert.match(container.textContent, /要打給女兒測試小美嗎/);
+  const button = [...container.querySelectorAll('button')].find(b => b.textContent === '確認撥打');
+  await act(async () => { button.click(); button.click(); });
+  assert.equal(posts.length, 1); assert.equal(posts[0].contact_id, 1); assert.equal(posts[0].source, 'button');
+  assert.match(container.textContent, /Demo 響鈴中/);
+  await click('模擬接通 Demo');
+  await click('掛斷 Demo 通話');
+  assert.deepEqual(changes, ['ringing', 'connected', 'ended']);
+  assert.match(container.textContent, /12 秒/); assert.match(container.textContent, /結果已儲存/);
+});
+test('voice unique match confirms target and preserves source', async () => {
+  await mount(CallDialog, { session, seniorId: 1, request: { source: 'voice', query: '打給女兒' }, onClose() {} });
+  assert.match(container.textContent, /要打給女兒測試小美嗎/); assert.equal(posts.length, 0);
+  await click('確認撥打'); assert.equal(posts[0].source, 'voice');
+});
+test('voice multiple matches presents choices', async () => {
+  contactRows = [...people, { ...people[0], id: 9, name: '另一位女兒' }];
+  await mount(CallDialog, { session, seniorId: 1, request: { source: 'voice', query: '打給女兒' }, onClose() {} });
+  assert.match(container.textContent, /找到多位符合/); assert.equal(container.querySelectorAll('.contact-list button').length, 2); assert.equal(posts.length, 0);
+});
+test('unknown voice target and API failure have no fake contacts', async () => {
+  await mount(CallDialog, { session, seniorId: 1, request: { source: 'voice', query: '打給陌生人' }, onClose() {} });
+  assert.match(container.textContent, /找不到這位聯絡人/);
+  fail = true; await click('重新載入');
+  assert.match(container.textContent, /API 失敗/); assert.equal(container.querySelectorAll('.contact-list button').length, 0);
+});
+test('119 requires an additional explicit confirmation and never renders a telephone link', async () => {
+  await mount(CallDialog, { session, seniorId: 1, request: { source: 'emergency', emergency: true }, onClose() {} });
+  await click('確認撥打'); assert.equal(posts.length, 0);
+  assert.match(container.textContent, /再次確認/); assert.match(container.textContent, /真實緊急情況請使用實際電話撥打 119/);
+  await click('確認進入 119 Demo（不會撥號）');
+  assert.equal(posts[0].system_target, '119'); assert.equal(posts[0].emergency_confirmed, true);
+  assert.equal(container.querySelector('a[href^="tel:"]'), null);
+});
+test('failed creation retains idempotency key and does not display fake ringing', async () => {
+  await mount(CallDialog, { session, seniorId: 1, request: { source: 'voice', query: '打給女兒' }, onClose() {} });
+  let key;
+  const fetch = globalThis.fetch;
+  globalThis.fetch = async (path, options) => {
+    if (options?.method === 'POST') { key = JSON.parse(options.body).idempotency_key; return Response.json({ error: { message: '失敗' } }, { status: 500 }); }
+    return fetch(path, options);
+  };
+  await click('確認撥打'); assert.doesNotMatch(container.textContent, /Demo 響鈴中/);
+  globalThis.fetch = fetch;
+  await click('確認撥打'); assert.equal(posts[0].idempotency_key, key);
+});
+test('family shows backend history and clears data when permission is revoked', async () => {
+  records = [{ id: 8, name_snapshot: '測試女兒', relationship_snapshot: '女兒', source: 'voice', status: 'ended', is_demo: true, duration_seconds: 19, created_at: '2026-09-11T00:00:00Z' }];
+  const props = { session: { ...session, role: 'family' }, seniorId: 1, allowed: true };
+  await mount(FamilyContactHistory, props);
+  assert.match(container.textContent, /19 秒/); assert.match(container.textContent, /台北時間/);
+  await act(async () => root.render(createElement(FamilyContactHistory, { ...props, allowed: false })));
+  assert.match(container.textContent, /未授權/); assert.doesNotMatch(container.textContent, /19 秒|測試女兒|912345678/);
+});
+test('family empty state and API failure do not invent history', async () => {
+  await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
+  assert.match(container.textContent, /尚無通話紀錄/);
+});
+test('phone data array is removed and polling is bounded to five seconds', async () => {
+  const page = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  const ui = await readFile(new URL('../app/contact-calls.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /const contacts\s*=|id: "daughter"|id: "son"|tel:119/);
+  assert.match(ui, /setInterval\(\(\) => void refresh\(\), 5000\)/);
+  assert.match(ui, /permissions.can_use_messages/);
+});
+
+test('cancel before confirmation creates no record', async () => {
+  let closed = false;
+  await mount(CallDialog, { session, seniorId: 1, request: { source: 'voice', query: '打給女兒' }, onClose() { closed = true; } });
+  await click('取消'); assert.equal(closed, true); assert.equal(posts.length, 0);
+});
+test('family polling clears contacts and history after server permission revocation', async t => {
+  let tick;
+  t.mock.method(window, 'setInterval', callback => { tick = callback; return 0; });
+  records = [{ id: 9, name_snapshot: '原有紀錄', relationship_snapshot: '女兒', source: 'button', status: 'ended', is_demo: true, duration_seconds: 25, created_at: '2026-09-11T00:00:00Z' }];
+  await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
+  assert.match(container.textContent, /原有紀錄/);
+  allowed = false; await act(async () => tick());
+  assert.match(container.textContent, /未授權/); assert.doesNotMatch(container.textContent, /原有紀錄|測試小美|912345678/);
+});
+test('family API failure clears real rows and does not substitute fixtures', async t => {
+  let tick;
+  t.mock.method(window, 'setInterval', callback => { tick = callback; return 0; });
+  await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
+  assert.match(container.textContent, /測試小美/);
+  fail = true; await act(async () => tick());
+  assert.match(container.textContent, /API 失敗/); assert.doesNotMatch(container.textContent, /測試小美|912345678/);
+});
+test('an open family call dialog is cleared when permission is revoked', async () => {
+  const props = { session: { ...session, role: 'family' }, seniorId: 1, request: { source: 'button' }, onClose() {}, allowed: true };
+  await mount(CallDialog, props); assert.match(container.textContent, /測試小美/);
+  await act(async () => root.render(createElement(CallDialog, { ...props, allowed: false })));
+  assert.match(container.textContent, /未授權/); assert.doesNotMatch(container.textContent, /測試小美/);
+});
+
+
+test('119 voice recognition requires the exact controlled target', () => {
+  assert.equal(isEmergencyCallCommand('打給119'), true);
+  assert.equal(isEmergencyCallCommand('幫我聯絡一一九'), true);
+  assert.equal(isEmergencyCallCommand('打給119123'), false);
+  assert.equal(isEmergencyCallCommand('打給女兒119生日'), false);
+});

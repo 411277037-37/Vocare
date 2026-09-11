@@ -17,6 +17,7 @@ from sqlalchemy import (
     Time,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -583,3 +584,56 @@ def model_dict(instance: Base) -> dict[str, Any]:
         column.name: getattr(instance, column.name)
         for column in instance.__table__.columns
     }
+
+
+class SeniorContact(Base):
+    __tablename__ = "senior_contacts"
+    __table_args__ = (
+        Index("uq_active_senior_contact", "senior_id", "name", "relationship", "phone", unique=True, postgresql_where=text("is_active")),
+        CheckConstraint("display_order >= 0", name="ck_contacts_order"),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    family_account_id: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    relationship: Mapped[str] = mapped_column(String(30), nullable=False)
+    phone: Mapped[str] = mapped_column(String(16), nullable=False)
+    initials: Mapped[str] = mapped_column(String(4), nullable=False)
+    is_favorite: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    display_order: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+    is_emergency_contact: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    created_by_account_id: Mapped[int] = mapped_column(ForeignKey("user_accounts.id", ondelete="RESTRICT"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+
+
+class CallRecord(Base):
+    __tablename__ = "call_records"
+    __table_args__ = (
+        UniqueConstraint("initiated_by_account_id", "idempotency_key", name="uq_call_idempotency"),
+        Index("idx_calls_senior_time", "senior_id", "created_at", "id"),
+        CheckConstraint("(contact_id IS NOT NULL AND system_target IS NULL) OR (contact_id IS NULL AND system_target = '119')", name="ck_calls_target"),
+        CheckConstraint("source IN ('button', 'voice', 'emergency')", name="ck_calls_source"),
+        CheckConstraint("status IN ('initiated', 'ringing', 'connected', 'ended', 'cancelled', 'failed')", name="ck_calls_status"),
+        CheckConstraint("duration_seconds >= 0", name="ck_calls_duration"),
+        CheckConstraint("is_demo = true", name="ck_calls_demo_only"),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    contact_id: Mapped[int | None] = mapped_column(ForeignKey("senior_contacts.id", ondelete="RESTRICT"))
+    system_target: Mapped[str | None] = mapped_column(String(10))
+    initiated_by_account_id: Mapped[int] = mapped_column(ForeignKey("user_accounts.id", ondelete="RESTRICT"), nullable=False)
+    source: Mapped[str] = mapped_column(String(20), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="initiated")
+    name_snapshot: Mapped[str] = mapped_column(String(80), nullable=False)
+    relationship_snapshot: Mapped[str] = mapped_column(String(30), nullable=False)
+    idempotency_key: Mapped[str] = mapped_column(String(36), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    ringing_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    connected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_seconds: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    is_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+    failure_code: Mapped[str | None] = mapped_column(String(40))
+    provider_reference: Mapped[str | None] = mapped_column(String(120))

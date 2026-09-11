@@ -12,6 +12,8 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from app.database import transaction  # noqa: E402
 from app.models import UserAccount  # noqa: E402
 from scripts.seed_demo import main as seed_demo  # noqa: E402
+from scripts.seed_contacts import ensure_demo_contacts  # noqa: E402
+from app.services import VoCareService  # noqa: E402
 
 
 def main() -> None:
@@ -23,6 +25,7 @@ def main() -> None:
             ).all()
         )
     if existing == demo_emails:
+        ensure_demo_contacts(VoCareService())
         print("VoCare 展示帳號已存在，保留目前本機資料")
         return
     seed_demo()

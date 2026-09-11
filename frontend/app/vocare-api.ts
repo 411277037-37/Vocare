@@ -271,6 +271,23 @@ type LoginResponse = {
   user: { role: "senior" | "family"; profile_id: number };
 };
 
+export type ApiContact = {
+  id: number; senior_id: number; family_account_id: number | null;
+  name: string; relationship: string; phone: string; initials: string;
+  is_favorite: boolean; display_order: number; is_active: boolean; is_emergency_contact: boolean;
+  created_by_account_id: number; created_at: string; updated_at: string;
+};
+export type ContactInput = Pick<ApiContact, "name" | "relationship" | "phone" | "is_favorite" | "display_order" | "is_emergency_contact">;
+export type CallSource = "button" | "voice" | "emergency";
+export type CallStatus = "initiated" | "ringing" | "connected" | "ended" | "cancelled" | "failed";
+export type ApiCallRecord = {
+  id: number; senior_id: number; contact_id: number | null; system_target: "119" | null;
+  initiated_by_account_id: number; source: CallSource; status: CallStatus;
+  name_snapshot: string; relationship_snapshot: string; created_at: string;
+  ringing_at: string | null; connected_at: string | null; ended_at: string | null;
+  duration_seconds: number; is_demo: boolean; failure_code: string | null; provider_reference: string | null;
+};
+
 export class VoCareApiError extends Error {
   constructor(
     message: string,
@@ -328,6 +345,13 @@ export async function loginDemo(
 }
 
 export const vocareApi = {
+  contacts: (session: ApiSession, seniorId: number) => request<ApiContact[]>(`/seniors/${seniorId}/contacts`, {}, session.accessToken),
+  createContact: (session: ApiSession, seniorId: number, payload: ContactInput) => request<ApiContact>(`/seniors/${seniorId}/contacts`, { method: "POST", body: JSON.stringify(payload) }, session.accessToken),
+  updateContact: (session: ApiSession, id: number, payload: Partial<ContactInput>) => request<ApiContact>(`/contacts/${id}`, { method: "PATCH", body: JSON.stringify(payload) }, session.accessToken),
+  deleteContact: (session: ApiSession, id: number) => request<ApiContact>(`/contacts/${id}`, { method: "DELETE" }, session.accessToken),
+  callRecords: (session: ApiSession, seniorId: number, beforeId?: number) => request<ApiCallRecord[]>(`/seniors/${seniorId}/call-records?limit=20${beforeId ? `&before_id=${beforeId}` : ""}`, {}, session.accessToken),
+  createCall: (session: ApiSession, seniorId: number, payload: { contact_id?: number; system_target?: "119"; source: CallSource; idempotency_key: string; emergency_confirmed: boolean }) => request<ApiCallRecord>(`/seniors/${seniorId}/call-records`, { method: "POST", body: JSON.stringify(payload) }, session.accessToken),
+  updateCall: (session: ApiSession, id: number, status: Exclude<CallStatus, "initiated">) => request<ApiCallRecord>(`/call-records/${id}`, { method: "PATCH", body: JSON.stringify({ status, ...(status === "failed" ? { failure_code: "demo_failure" } : {}) }) }, session.accessToken),
   familyLink: (
     session: ApiSession,
     seniorId: number,

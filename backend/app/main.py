@@ -870,3 +870,43 @@ def weekly_trend(
     result = service.weekly_trend(senior_id, end_date, visibility)
     service.record_data_access(current_user, senior_id, "weekly_trend")
     return result
+
+
+# Contacts and Demo calls share the existing messages permission and identity.
+from app.contact_calls import ContactCalls  # noqa: E402
+from app.contact_schemas import ContactCreate, ContactUpdate, ContactOut, CallCreate, CallUpdate, CallOut  # noqa: E402
+
+
+@app.get("/api/v1/seniors/{senior_id}/contacts", response_model=list[ContactOut], tags=["Contacts"])
+def list_contacts(senior_id: int, current_user: CurrentUser, include_inactive: bool = False):
+    return ContactCalls(service).contacts(current_user, senior_id, include_inactive)
+
+
+@app.post("/api/v1/seniors/{senior_id}/contacts", response_model=ContactOut, status_code=201, tags=["Contacts"])
+def create_contact(senior_id: int, payload: ContactCreate, current_user: CurrentUser):
+    return ContactCalls(service).create_contact(current_user, senior_id, payload.model_dump())
+
+
+@app.patch("/api/v1/contacts/{contact_id}", response_model=ContactOut, tags=["Contacts"])
+def update_contact(contact_id: int, payload: ContactUpdate, current_user: CurrentUser):
+    return ContactCalls(service).update_contact(current_user, contact_id, payload.model_dump(exclude_unset=True))
+
+
+@app.delete("/api/v1/contacts/{contact_id}", response_model=ContactOut, tags=["Contacts"])
+def deactivate_contact(contact_id: int, current_user: CurrentUser):
+    return ContactCalls(service).update_contact(current_user, contact_id, {"is_active": False})
+
+
+@app.get("/api/v1/seniors/{senior_id}/call-records", response_model=list[CallOut], tags=["Demo Calls"])
+def list_call_records(senior_id: int, current_user: CurrentUser, limit: int = Query(default=20, ge=1, le=100), before_id: int | None = Query(default=None, gt=0)):
+    return ContactCalls(service).calls(current_user, senior_id, limit, before_id)
+
+
+@app.post("/api/v1/seniors/{senior_id}/call-records", response_model=CallOut, status_code=201, tags=["Demo Calls"])
+def create_call_record(senior_id: int, payload: CallCreate, current_user: CurrentUser):
+    return ContactCalls(service).create_call(current_user, senior_id, payload.model_dump())
+
+
+@app.patch("/api/v1/call-records/{call_id}", response_model=CallOut, tags=["Demo Calls"])
+def update_call_record(call_id: int, payload: CallUpdate, current_user: CurrentUser):
+    return ContactCalls(service).update_call(current_user, call_id, payload.model_dump())

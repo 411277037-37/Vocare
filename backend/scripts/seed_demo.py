@@ -5,15 +5,17 @@ from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import text
+from sqlalchemy import text, select
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.config import settings  # noqa: E402
-from app.database import engine  # noqa: E402
+from app.database import engine, transaction  # noqa: E402
 from app.services import VoCareService  # noqa: E402
+from app.models import UserAccount  # noqa: E402
+from scripts.seed_contacts import ensure_demo_contacts  # noqa: E402
 
 
 def reset_demo_data() -> None:
@@ -40,10 +42,17 @@ def main() -> None:
     if settings.app_env != "development":
         raise SystemExit("seed_demo.py 只能在 APP_ENV=development 執行")
 
-    reset_demo_data()
     service = VoCareService()
+    with transaction() as session:
+        accounts = {row.email: service._account_dict(row) for row in session.scalars(
+            select(UserAccount).where(UserAccount.email.in_(["senior@vocare.demo", "family@vocare.demo"]))
+        )}
+    if len(accounts) == 2:
+        ensure_demo_contacts(service)
+        print("Demo 資料已存在，保留現有資料")
+        return
 
-    senior_account = service.register_senior(
+    senior_account = accounts.get("senior@vocare.demo") or service.register_senior(
         {
             "name": "王志明",
             "birth_date": date(1952, 6, 18),
@@ -53,7 +62,7 @@ def main() -> None:
             "password": "SeniorDemo123!",
         }
     )
-    family_account = service.register_family(
+    family_account = accounts.get("family@vocare.demo") or service.register_family(
         {
             "name": "王小美",
             "relationship_label": "女兒",
@@ -72,6 +81,7 @@ def main() -> None:
             "can_receive_alerts": True,
         }
     )
+    ensure_demo_contacts(service)
     medication = service.create_medication(
         {
             "senior_id": senior_id,

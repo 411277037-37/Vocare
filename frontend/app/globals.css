@@ -222,3 +222,22 @@ button:focus-visible { outline: 4px solid rgba(117,106,166,.22); outline-offset:
 .water-intake .primary-wide { font-size: 1.2rem; min-height: 64px; }
 .water-intake :disabled { opacity: .6; cursor: wait; }
 .water-intake :focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }
+
+.contact-call-dialog { overflow-wrap: anywhere; min-width: 0; }
+.contact-call-dialog .contact-list button { min-height: 80px; font-size: 1.25rem; }
+.contact-call-dialog .contact-list button > div { min-width: 0; }
+.contact-call-dialog .contact-list strong { font-size: 1.35rem; }
+.contact-call-dialog .contact-list small { font-size: 1rem; }
+.contact-call-dialog .primary-wide, .contact-call-dialog .secondary-wide, .contact-call-dialog .call-confirm-button { min-height: 60px; font-size: 1.15rem; padding: 12px; white-space: normal; }
+.contact-call-dialog .eyebrow { padding-right: 28px; font-size: 1.05rem; }
+.demo-duration { display: block; margin: 20px 0; font-size: 2rem; }
+.contact-editor { display: grid; gap: 12px; min-width: 0; margin: 20px 0; }
+.contact-editor label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 700; min-width: 0; }
+.contact-editor input:not([type=checkbox]) { width: 100%; min-width: 0; min-height: 52px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 1.15rem; background: var(--surface); }
+.contact-editor input[type=checkbox] { width: 24px; height: 24px; }
+.contact-history { margin-top: 20px; min-width: 0; overflow-wrap: anywhere; }
+.contact-history-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); padding: 18px 0; }
+.contact-history-row strong, .contact-history-row time { flex-basis: 100%; }
+.contact-history-row button { min-height: 48px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--violet-soft); color: var(--ink); }
+.contact-call-dialog :focus-visible, .contact-history :focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }
+.contact-call-dialog :disabled, .contact-history :disabled { opacity: .6; cursor: wait; }

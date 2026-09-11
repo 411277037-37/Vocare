@@ -1,5 +1,9 @@
 "use client";
 
+import { CallDialog, FamilyContactHistory } from "./contact-calls";
+import type { CallSource } from "./vocare-api";
+import { isEmergencyCallCommand } from "./contact-matching";
+
 import { WaterIntake } from "./water-intake";
 
 import {
@@ -25,7 +29,6 @@ import {
   MonitorSmartphone,
   Moon,
   Phone,
-  PhoneOff,
   Pill,
   Plus,
   Radio,
@@ -66,7 +69,7 @@ type Screen = "face" | "system" | "family";
 type SectionId = "overview" | "schedule" | "health" | "companion" | "safety" | "family" | "device" | "settings";
 type FamilySectionId = "family-overview" | "family-alerts" | "family-health" | "family-message" | "family-device" | "family-access";
 type ToolId = "schedule" | "medicine" | "health" | "life" | "companion" | "safety" | "family" | "device" | "privacy";
-type Overlay = "voice" | "tool" | "call-select" | "call-confirm" | "call-active" | "help" | "medication-setup" | "medication-reminder" | null;
+type Overlay = "voice" | "tool" | "call-select" | "help" | "medication-setup" | "medication-reminder" | null;
 type WakeStatus = "off" | "requesting" | "standby" | "awake" | "denied" | "unsupported";
 type MedicationSetupMode = "choose" | "manual" | "scan";
 type MedicationEditorRole = "senior" | "family";
@@ -222,13 +225,7 @@ function mapMedication(
   };
 }
 
-const contacts = [
-  { id: "father", name: "吳爸爸", relation: "父親", phone: "0911-222-333", initials: "吳" },
-  { id: "daughter", name: "小美", relation: "女兒", phone: "0912-345-678", initials: "美" },
-  { id: "son", name: "志明", relation: "兒子", phone: "0922-123-456", initials: "志" },
-  { id: "care", name: "林小姐", relation: "照護聯絡人", phone: "07-123-4567", initials: "林" },
-  { id: "emergency", name: "緊急服務", relation: "119", phone: "119", initials: "急" },
-];
+
 
 const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: "overview", label: "今日總覽", icon: Home },
@@ -336,8 +333,7 @@ export default function HomePage() {
   const [voiceReply, setVoiceReply] = useState("");
   const [wakeEnabled, setWakeEnabled] = useState(false);
   const [wakeStatus, setWakeStatus] = useState<WakeStatus>("off");
-  const [selectedContactId, setSelectedContactId] = useState<string | null>(null);
-  const [callSeconds, setCallSeconds] = useState(0);
+  const [callRequest, setCallRequest] = useState<{ query?: string; source: CallSource; emergency?: boolean }>({ source: "button" });
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [addingReminder, setAddingReminder] = useState(false);
   const [newReminder, setNewReminder] = useState({ title: "", time: "14:00", location: "", note: "" });
@@ -373,7 +369,6 @@ export default function HomePage() {
   const [medicationScanState, setMedicationScanState] = useState<"idle" | "ready" | "analyzing" | "done">("idle");
   const [isBlinking, setIsBlinking] = useState(false);
 
-  const selectedContact = contacts.find((contact) => contact.id === selectedContactId) ?? null;
   const dueNotification = pendingNotifications[0] ?? null;
   const familyActivities = useMemo(() => {
     const reminderItems = reminders.map((item) => ({
@@ -610,11 +605,6 @@ export default function HomePage() {
     };
   }, [screen, seniorSession, familySession, syncSharedData]);
 
-  useEffect(() => {
-    if (overlay !== "call-active") return;
-    const timer = window.setInterval(() => setCallSeconds((value) => value + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, [overlay]);
 
   useEffect(() => {
     if (overlay !== "medication-reminder" || !dueNotification || !("speechSynthesis" in window)) return;
@@ -719,7 +709,12 @@ export default function HomePage() {
   }
 
   function startCallFlow() {
-    setSelectedContactId(null);
+    setCallRequest({ source: "button" });
+    setOverlay("call-select");
+  }
+
+  function startEmergencyDemo() {
+    setCallRequest({ source: "emergency", emergency: true });
     setOverlay("call-select");
   }
 
@@ -846,10 +841,9 @@ export default function HomePage() {
       setOverlay("help");
       return;
     }
-    if (normalized.includes("打電話") || normalized.includes("聯絡")) {
-      const contact = contacts.find((item) => normalized.includes(item.name) || normalized.includes(item.relation));
-      setSelectedContactId(contact?.id ?? null);
-      setOverlay(contact ? "call-confirm" : "call-select");
+    if (/打電話|打給|聯絡/.test(normalized)) {
+      setCallRequest(isEmergencyCallCommand(normalized) ? { source: "emergency", emergency: true } : { source: "voice", query: normalized });
+      setOverlay("call-select");
       return;
     }
     if (normalized.includes("用藥") || normalized.includes("吃藥") || normalized.includes("藥袋")) {
@@ -1172,9 +1166,7 @@ export default function HomePage() {
     window.setTimeout(() => setVoiceState("reply"), 900);
   }
 
-  function formatCallTime(seconds: number) {
-    return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-  }
+
 
   function speakReminderNotification(notification: ApiReminderNotification) {
     if (!("speechSynthesis" in window)) return;
@@ -1233,7 +1225,7 @@ export default function HomePage() {
           <button className="status-card violet" onClick={() => setSection("schedule")}><span><CalendarClock /></span><div><small>待完成事項</small><strong>{pendingSchedule.length} 件</strong><p>{pendingSchedule[0] ? `下一項：${pendingSchedule[0].time}` : "目前沒有待完成事項"}</p></div><ChevronRight /></button>
           <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><small>今日用藥</small><strong>{medicines.filter((item) => item.taken).length} / {medicines.length}</strong><p>{pendingMedicationCount ? `${pendingMedicationCount} 項待確認` : "目前沒有待確認項目"}</p></div><ChevronRight /></button>
           <button className="status-card mint" onClick={() => openTool("life")}><span><HeartHandshake /></span><div><small>生活狀態</small><strong>{Object.values(lifeChecks).filter(Boolean).length} / 4</strong><p>喝水、吃飯、睡眠、身體</p></div><ChevronRight /></button>
-          <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家屬訊息</small><strong>1 則未讀</strong><p>女兒小美・上午 10:20</p></div><ChevronRight /></button>
+          <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家屬訊息</small><strong>1 則未讀</strong><p>查看家屬留言</p></div><ChevronRight /></button>
         </section>
 
         <div className="overview-grid">
@@ -1277,8 +1269,8 @@ export default function HomePage() {
     )[0];
     return <>
       <section className="family-welcome">
-        <div><p className="eyebrow">FAMILY CARE CENTER</p><h1>午安，小美</h1><p>{lastSyncedAt ? `授權與資料同步於 ${formatShortDateTime(lastSyncedAt.toISOString())}` : "正在同步最新授權與資料"}。</p></div>
-        <button className="family-call-button" onClick={() => { setSelectedContactId("father"); setOverlay("call-confirm"); }}><Phone /><span><strong>聯絡爸爸</strong><small>發起語音通話</small></span></button>
+        <div><p className="eyebrow">FAMILY CARE CENTER</p><h1>家屬照護中心</h1><p>{lastSyncedAt ? `授權與資料同步於 ${formatShortDateTime(lastSyncedAt.toISOString())}` : "正在同步最新授權與資料"}。</p></div>
+        <button className="family-call-button" onClick={() => { startCallFlow(); }}><Phone /><span><strong>聯絡人與 Demo 通話</strong><small>Demo，不會實際撥號</small></span></button>
       </section>
 
       <section className="care-person-card">
@@ -1340,14 +1332,14 @@ export default function HomePage() {
       </section>
       {renderWeeklyTrend()}
     </>;
-    if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以直接發起通話。</p></div><button className="urgent-button family-phone" onClick={() => { setSelectedContactId("father"); setOverlay("call-confirm"); }}><Phone />立即通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><textarea className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder="例如：爸，記得吃午餐，晚上我再打電話給你。" /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給爸爸</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "小美" : "爸爸"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div></>;
+    if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以查看 Demo 通話紀錄。</p></div><button className="urgent-button family-phone" onClick={() => { startCallFlow(); }}><Phone />Demo 通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><textarea className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder="例如：爸，記得吃午餐，晚上我再打電話給你。" /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給爸爸</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "家屬" : "長者"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div><FamilyContactHistory session={familySession} seniorId={seniorSession?.profileId ?? 0} allowed={!!familyPermissions?.can_use_messages} /></>;
     if (id === "family-device") return <><section className="section-hero"><div><p className="eyebrow">DEVICE STATUS</p><h1>裝置狀態</h1><p>此分類已獲授權，但真實裝置遙測尚未串接，目前不顯示模擬正常狀態。</p></div></section></>;
     return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
   }
 
   function renderFamilyPortal() {
     return <section className="dashboard-shell family-portal">
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><span>美</span><div><strong>小美</strong><small>吳爸爸的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i>{pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回長者端</button></div></aside>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><span>美</span><div><strong>家屬</strong><small>吳爸爸的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i>{pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回長者端</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand"><span className="brand-dot" />VoCare 家屬端</div><button onClick={() => setScreen("face")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
   }
@@ -1401,7 +1393,7 @@ export default function HomePage() {
       case "life": { const items = [{ key: "meal", label: "今天有吃飯", icon: Utensils }, { key: "sleep", label: "昨晚睡得還可以", icon: Moon }, { key: "body", label: "身體沒有不舒服", icon: HeartHandshake }] as const; return <><p className="dialog-lead">資料以本人回答為主，不宣稱相機能精準判斷喝水量或進食量。</p><WaterIntake session={seniorSession} onAdded={() => { void refreshDailySummary().catch(() => undefined); }} /><div className="life-grid">{items.map(({ key, label, icon: Icon }) => <button className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}><Icon /><span>{label}</span>{lifeChecks[key] && <Check />}</button>)}</div><button className="primary-wide" onClick={() => void saveLifeReport()}><Check />儲存本人回報</button></>; }
       case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>我記得你最近在準備智慧照護競賽。要聊進度、放鬆一下，還是玩個短遊戲？</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => showToast("個人記憶可由本人查看、修正或刪除")}><Bot />查看個人記憶</button></div></>;
       case "safety": return <><div className={`safe-card ${safeChecked ? "confirmed" : ""}`}><ShieldCheck /><strong>{safeChecked ? "今天已回報平安" : "今天尚未留下平安紀錄"}</strong><p>{safeChecked ? "紀錄會依分享授權出現在家屬摘要。" : "若沒有回應，系統會依固定安全規則提高警報。"}</p></div><button className="safe-button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button><button className="danger-soft" onClick={startHelpFlow}><CircleAlert />我需要幫助</button><div className="safety-rule"><strong>最近事件：沒有高風險警報</strong><small>相機視野正常・12 分鐘前有正常互動・信心 91%</small></div></>;
-      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>女兒小美</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => { setActiveTool("privacy"); setOverlay("tool"); }}>管理</button></div></>; }
+      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => { setActiveTool("privacy"); setOverlay("tool"); }}>管理</button></div></>; }
       case "device": return <><div className="device-grid"><article><span><MonitorSmartphone /></span><strong>Android 手機</strong><small>已連線・電量 78%</small></article><article><span><Radio /></span><strong>移動底盤</strong><small>已連線・目前停止</small></article><article><span><Wifi /></span><strong>網路</strong><small>穩定・事件已同步</small></article><article><span><Activity /></span><strong>視野</strong><small>清楚・未遭遮擋</small></article></div><div className="info-note"><ShieldCheck /><span><strong>安全優先</strong><small>疑似跌倒時底盤會立即停止；無法確認時不會假裝已完成偵測。</small></span></div></>;
       case "privacy": return <><p className="dialog-lead">授權狀態與設定均由 PostgreSQL 載入；後端會在每次家屬請求時重新驗證。</p><div className="setting-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <button disabled={!familyPermissions || savingPermission === item.key} key={item.key} onClick={() => void updateFamilyPermission(item.key, !enabled)}><span><strong>{item.title}</strong><small>{item.copy}</small></span><i className={enabled ? "on" : ""}><b /></i></button>; })}</div><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}</small></span><i className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>近期存取紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前沒有存取紀錄</strong><small>家屬查看或遭拒時會記錄於此</small></div></article>}</div></>;
       default: return null;
@@ -1476,15 +1468,12 @@ export default function HomePage() {
 
     {overlay === "medication-setup" && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog medication-setup-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">MEDICATION SETUP</p><h2>{medicationEditorRole === "family" ? "替爸爸設定用藥" : "新增用藥資訊"}</h2>{renderMedicationSetup()}</section></div>}
 
-    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><section className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol"><CircleAlert /></span><p className="eyebrow">HELP</p><h2>{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 Demo 通話流程")) { setSelectedContactId("emergency"); setOverlay("call-confirm"); } }}><Phone /><span><strong>需要緊急協助</strong><small>通知家屬並進入 119 Demo 通話流程</small></span></button><button onClick={async () => { if (await submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況")) setHelpStep("assess"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>先通知家屬，再確認危險狀況</small></span></button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人請求家人前來協助")) { setSelectedContactId("daughter"); setOverlay("call-confirm"); } }}><Users /><span><strong>請家人來幫我</strong><small>通知家屬並進入 Demo 通話流程</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話僅為 Demo。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助")) { setSelectedContactId("emergency"); setOverlay("call-confirm"); } }}><Phone />有，需要緊急協助</button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人身體不適並請求家人協助")) { setSelectedContactId("daughter"); setOverlay("call-confirm"); } }}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</section></div>}
+    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><section className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol"><CircleAlert /></span><p className="eyebrow">HELP</p><h2>{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 Demo 通話流程")) { startEmergencyDemo(); } }}><Phone /><span><strong>需要緊急協助</strong><small>通知家屬並進入 119 Demo 通話流程</small></span></button><button onClick={async () => { if (await submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況")) setHelpStep("assess"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>先通知家屬，再確認危險狀況</small></span></button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人請求家人前來協助")) { setCallRequest({ source: "emergency" }); setOverlay("call-select"); } }}><Users /><span><strong>請家人來幫我</strong><small>通知家屬並進入 Demo 通話流程</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話僅為 Demo。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助")) { startEmergencyDemo(); } }}><Phone />有，需要緊急協助</button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人身體不適並請求家人協助")) { setCallRequest({ source: "emergency" }); setOverlay("call-select"); } }}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</section></div>}
 
     {overlay === "medication-reminder" && dueNotification && <div className="overlay medication-reminder-overlay"><section className="dialog medication-reminder-dialog"><span className="reminder-pill">{dueNotification.source_type === "medication" ? <Pill /> : <CalendarClock />}</span><p className="eyebrow">{dueNotification.source_type === "medication" ? "MEDICATION REMINDER" : "SCHEDULE REMINDER"}</p><h2>{dueNotification.source_type === "medication" ? "吃藥時間到了" : dueNotification.title}</h2>{dueNotification.source_type === "medication" ? <><strong>{dueNotification.medication_name}・{dueNotification.dosage}</strong><p>使用方式：{dueNotification.instruction ?? "請依照藥袋或醫囑使用"}</p><p>原定時間：{formatUiTime(dueNotification.scheduled_at)}</p><p>備註：{dueNotification.note || "無"}</p></> : <><strong>{formatUiTime(dueNotification.scheduled_at)}{dueNotification.location ? `・${dueNotification.location}` : ""}</strong><p>備註：{dueNotification.description || "無"}</p></>}<button className="repeat-reminder" onClick={() => speakReminderNotification(dueNotification)}><Volume2 />再說一次</button><div className="medication-reminder-actions">{dueNotification.source_type === "medication" ? <><button onClick={() => void handleReminderNotification(dueNotification, "taken")}><Check />已服用</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button><button onClick={() => void handleReminderNotification(dueNotification, "skipped")}><X />略過</button></> : <><button onClick={() => void handleReminderNotification(dueNotification, "completed")}><Check />我知道了</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button></>}</div></section></div>}
 
-    {overlay === "call-select" && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog call-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay}><X /></button><span className="call-symbol"><Phone /></span><p className="eyebrow">PHONE</p><h2>你想打給誰？</h2><p className="dialog-lead">請選擇聯絡人，撥打前還會再次確認。</p><div className="contact-list">{contacts.filter((contact) => contact.id !== "father").map((contact) => <button className={selectedContactId === contact.id ? "selected" : ""} key={contact.id} onClick={() => setSelectedContactId(contact.id)}><span>{contact.initials}</span><div><strong>{contact.name}</strong><small>{contact.relation}・{contact.phone}</small></div>{selectedContactId === contact.id && <Check />}</button>)}</div><button className="primary-wide" disabled={!selectedContact} onClick={() => selectedContact && setOverlay("call-confirm")}>下一步：確認撥打</button></section></div>}
+    {overlay === "call-select" && <CallDialog allowed={screen !== "family" || !!familyPermissions?.can_use_messages} session={screen === "family" ? familySession : seniorSession} seniorId={seniorSession?.profileId ?? 0} request={callRequest} onClose={closeOverlay} />}
 
-    {overlay === "call-confirm" && selectedContact && <div className="overlay" onMouseDown={closeOverlay}><section className="dialog confirm-call" onMouseDown={(event) => event.stopPropagation()}><span className="contact-big">{selectedContact.initials}</span><p className="eyebrow">Demo 通話・撥打前二次確認</p><h2>要進入與{selectedContact.name}的 Demo 通話嗎？</h2><p>{selectedContact.relation}・{selectedContact.phone}</p><p className="dialog-lead">此版本不會真的撥出電話；緊急狀況請自行撥打 119。</p><button className="call-confirm-button" onClick={() => { setCallSeconds(0); setOverlay("call-active"); }}><Phone />進入 Demo 通話</button><button className="secondary-wide" onClick={() => setOverlay("call-select")}><ChevronLeft />重新選擇</button></section></div>}
-
-    {overlay === "call-active" && selectedContact && <div className="overlay call-overlay"><section className="dialog active-call"><span className="contact-big xlarge">{selectedContact.initials}</span><p>Demo 通話畫面・未實際撥出</p><h2>{selectedContact.name}</h2><strong>{formatCallTime(callSeconds)}</strong><div className="call-wave">{[1,2,3,4,5,6,7].map((bar) => <i key={bar} />)}</div><button onClick={() => { closeOverlay(); showToast(`已結束與${selectedContact.name}的 Demo 通話流程`); }}><PhoneOff /><span>結束 Demo</span></button></section></div>}
     {toast && <div className="toast" role="status"><Check />{toast}</div>}
   </main>;
 }
