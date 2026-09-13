@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from app import account_recovery, mailer
+from app.schemas import EmailVerificationConfirm
+
 import asyncio
 import logging
 from contextlib import asynccontextmanager, suppress
@@ -199,26 +202,30 @@ def health_ready(request: Request):
 
 @app.post(
     "/api/v1/auth/register/senior",
-    response_model=TokenResponse,
+    response_model=PasswordResetRequested,
     status_code=status.HTTP_201_CREATED,
     tags=["Authentication"],
 )
 def register_senior(payload: SeniorRegister, request: Request, response: Response):
     csrf_guard(request)
     limit_requests(service, "register", request.client.host, settings.registration_limit)
-    return _token_response(service.register_senior(payload.model_dump()), response)
+    mailer.validate_mail_settings()
+    account = service.register_senior(payload.model_dump())
+    return _registration_email(account)
 
 
 @app.post(
     "/api/v1/auth/register/family",
-    response_model=TokenResponse,
+    response_model=PasswordResetRequested,
     status_code=status.HTTP_201_CREATED,
     tags=["Authentication"],
 )
 def register_family(payload: FamilyRegister, request: Request, response: Response):
     csrf_guard(request)
     limit_requests(service, "register", request.client.host, settings.registration_limit)
-    return _token_response(service.register_family(payload.model_dump()), response)
+    mailer.validate_mail_settings()
+    account = service.register_family(payload.model_dump())
+    return _registration_email(account)
 
 
 @app.post(
@@ -279,19 +286,8 @@ def change_password(payload: ChangePasswordRequest, current_user: CurrentUser):
     status_code=status.HTTP_202_ACCEPTED,
     tags=["Authentication"],
 )
-def forgot_password(payload: PasswordResetRequest):
-    reset_token = service.request_password_reset(str(payload.email))
-    return {
-        "message": "若此 Email 已註冊，系統已建立密碼重設請求",
-        "reset_token": (
-            reset_token if settings.password_reset_expose_token else None
-        ),
-        "expires_in": (
-            settings.password_reset_token_expire_minutes * 60
-            if reset_token and settings.password_reset_expose_token
-            else None
-        ),
-    }
+def forgot_password(payload: PasswordResetRequest, request: Request):
+    return _request_account_email(payload, request, "reset_password")
 
 
 @app.post(
@@ -299,7 +295,9 @@ def forgot_password(payload: PasswordResetRequest):
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["Authentication"],
 )
-def reset_password(payload: PasswordResetConfirm):
+def reset_password(payload: PasswordResetConfirm, request: Request):
+    csrf_guard(request)
+    limit_requests(service, "account-confirm", request.client.host, settings.login_request_limit)
     service.reset_password(payload.reset_token, payload.new_password)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
@@ -935,17 +933,18 @@ def update_call_record(call_id: int, payload: CallUpdate, current_user: CurrentU
     return ContactCalls(service).update_call(current_user, call_id, payload.model_dump())
 
 
-@app.post("/api/v1/auth/register", response_model=TokenResponse, status_code=201, tags=["Authentication"])
+@app.post("/api/v1/auth/register", response_model=PasswordResetRequested, status_code=201, tags=["Authentication"])
 def register(payload: RegisterRequest, request: Request, response: Response):
     csrf_guard(request)
     limit_requests(service, "register", request.client.host, settings.registration_limit)
+    mailer.validate_mail_settings()
     values = payload.model_dump(exclude={"role"})
     if payload.role == "senior":
         values.pop("relationship_label")
         account = service.register_senior(values)
     else:
         account = service.register_family(values)
-    return _token_response(account, response)
+    return _registration_email(account)
 
 
 @app.post("/api/v1/auth/logout-all", status_code=204, tags=["Authentication"])
@@ -974,3 +973,46 @@ def demo_login(payload: DemoLoginRequest, request: Request, response: Response):
             raise AuthenticationError("展示帳號尚未完成 setup")
         identity = service._account_dict(account)
     return _token_response(identity, response, service.create_auth_session(identity["account_id"], is_demo=True))
+
+
+@app.exception_handler(mailer.MailDeliveryError)
+async def mail_failure(request: Request, exc: mailer.MailDeliveryError):
+    return error_response(request, status_code=503, code="mail_unavailable", message=str(exc))
+
+
+def _registration_email(account):
+    account_recovery.issue_token(service, account["email"], "verify_email")
+    return {"message": "驗證信已寄出，請驗證 Email 後登入。"}
+
+
+def _request_account_email(payload, request, purpose):
+    csrf_guard(request)
+    source = request.client.host
+    # Both address and source are bucketed for existing and unknown accounts.
+    limit_requests(service, "mail-source", source, settings.account_email_source_limit)
+    limit_requests(service, "mail-address", str(payload.email).strip().lower(), settings.account_email_limit)
+    account_recovery.issue_token(service, str(payload.email), purpose)
+    return {"message": account_recovery.MESSAGE}
+
+
+@app.post("/api/v1/auth/email-verification/request", status_code=202, response_model=PasswordResetRequested)
+def request_verification(payload: PasswordResetRequest, request: Request):
+    return _request_account_email(payload, request, "verify_email")
+
+
+@app.post("/api/v1/auth/email-verification/confirm", status_code=204)
+def confirm_verification(payload: EmailVerificationConfirm, request: Request):
+    csrf_guard(request)
+    limit_requests(service, "account-confirm", request.client.host, settings.login_request_limit)
+    account_recovery.confirm_token(service, payload.token, "verify_email")
+    return Response(status_code=204)
+
+
+@app.post("/api/v1/auth/password-reset/request", status_code=202, response_model=PasswordResetRequested)
+def request_reset(payload: PasswordResetRequest, request: Request):
+    return _request_account_email(payload, request, "reset_password")
+
+
+@app.post("/api/v1/auth/password-reset/confirm", status_code=204)
+def confirm_reset(payload: PasswordResetConfirm, request: Request):
+    return reset_password(payload, request)

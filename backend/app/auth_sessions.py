@@ -49,7 +49,7 @@ def authenticate(service, email, password, source):
         blocked = bucket.locked_until and bucket.locked_until > now
         blocked = blocked or (account and account.locked_until and account.locked_until > now)
         valid = verify_password(password, account.password_hash if account else _DUMMY_HASH)
-        if not blocked and account and account.is_active and valid and (not email.endswith("@vocare.demo") or settings.demo_mode):
+        if not blocked and account and account.is_active and (account.email_verified or not account.email_verification_required or (settings.demo_mode and email.endswith("@vocare.demo"))) and valid and (not email.endswith("@vocare.demo") or settings.demo_mode):
             bucket.count = 0
             bucket.locked_until = None
             account.failed_login_count = 0

@@ -25,7 +25,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "script_location", str(project_root / "alembic")
         )
         heads = ScriptDirectory.from_config(alembic_config).get_heads()
-        self.assertEqual(heads, ["20260913_0010"])
+        self.assertEqual(heads, ["20260913_0011"])
 
     def test_valid_production_settings_pass(self) -> None:
         production = replace(
@@ -57,8 +57,8 @@ class RuntimeConfigurationTest(unittest.TestCase):
             for method, operation in path.items()
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
-        self.assertEqual(len(schema["paths"]), 56)
-        self.assertEqual(len(operations), 65)
+        self.assertEqual(len(schema["paths"]), 60)
+        self.assertEqual(len(operations), 69)
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
 
 

@@ -1,15 +1,20 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { enterDemo, expireSession, getAuth, getServerAuth, loginAccount, logoutAccount, recoverSession, registerAccount, subscribeAuth, type LoginSession } from "./auth-session";
+import { RecoveryForm, readRecoveryLink } from "./account-recovery";
+import { accountAction } from "./auth-session";
 import { vocareApi } from "./vocare-api";
 
 export function AuthGate({ children }: { children: (session: LoginSession, seniorId: number, familyId: number) => ReactNode }) {
   const session = useSyncExternalStore(subscribeAuth, getAuth, getServerAuth);
+  const [recovery, setRecovery] = useState<ReturnType<typeof readRecoveryLink>>(null);
   const [loading, setLoading] = useState(true);
   const [demo, setDemo] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
+    const link = readRecoveryLink();
+    if (link) { expireSession(); void Promise.resolve().then(() => { if (active) { setRecovery(link); setLoading(false); } }); return () => { active = false; }; }
     const base = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "/api/v1";
     void fetch(`${base}/auth/config`, { cache: "no-store" }).then(r => r.ok ? r.json() : { demo_mode: false }).then(data => { if (active) setDemo((data as { demo_mode: boolean }).demo_mode === true); }).catch(() => undefined);
     void recoverSession().catch(() => undefined).finally(() => { if (active) setLoading(false); });
@@ -17,12 +22,16 @@ export function AuthGate({ children }: { children: (session: LoginSession, senio
     window.addEventListener("pageshow", restore);
     return () => { active = false; window.removeEventListener("pageshow", restore); };
   }, []);
+  if (recovery) return <RecoveryForm link={recovery} onDone={() => setRecovery(null)} />;
   if (loading) return <main className="auth-screen"><p role="status">正在確認登入狀態…</p></main>;
   if (!session) return <LoginForm demo={demo} externalError={error} />;
   return <AccountWorkspace key={session.accountId} session={session} demo={demo} onError={setError}>{children}</AccountWorkspace>;
 }
 
 export function LoginForm({ demo, externalError = "" }: { demo: boolean; externalError?: string }) {
+  const [forgot, setForgot] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [notice, setNotice] = useState("");
   const [register, setRegister] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,8 +48,9 @@ export function LoginForm({ demo, externalError = "" }: { demo: boolean; externa
     catch (error) { setError(error instanceof Error ? error.message : "登入失敗"); }
     finally { lock.current = false; setBusy(false); }
   }
+  if (forgot) return <RecoveryForm onDone={() => setForgot(false)} />;
   return <main className="auth-screen"><section className="auth-card"><p className="eyebrow">VoCare</p><h1>{register ? "建立帳號" : "登入 VoCare"}</h1><p>使用 VoCare 後端帳號登入。網站平台登入與此帳號分開。</p>
-    <form onSubmit={e => { e.preventDefault(); void submit(() => register ? registerAccount({ name, email, password, role }) : loginAccount(email, password)); }}>
+    <form onSubmit={e => { e.preventDefault(); void submit(() => register ? registerAccount({ name, email, password, role }).then(result => { setSent(true); setNotice(result.message); }) : loginAccount(email, password)); }}>
       {register && <><label>姓名<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} /></label><label>註冊身分<select value={role} onChange={e => setRole(e.target.value as "senior" | "family")}><option value="senior">長者</option><option value="family">家屬</option></select></label></>}
       <label>Email<input required type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label>
       <label>密碼<input required type={visible ? "text" : "password"} minLength={register ? 10 : 1} maxLength={128} autoComplete={register ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} /></label>
@@ -49,6 +59,10 @@ export function LoginForm({ demo, externalError = "" }: { demo: boolean; externa
       {error && <p role="alert">{error}</p>}
       <button className="primary-wide" disabled={busy}>{busy ? "處理中…" : register ? "註冊" : "登入"}</button>
     </form>
+    {notice && <p role="status">{notice}</p>}
+    {sent && <button className="secondary-wide" disabled={busy} onClick={() => void submit(async () => { const result = await accountAction("email-verification/request", { email }); setNotice(result.message); })}>重新寄送驗證信</button>}
+    <button className="secondary-wide" disabled={busy} onClick={() => setForgot(true)}>忘記密碼</button>
+    <button className="secondary-wide" disabled={busy} onClick={() => void submit(async () => { const result = await accountAction("email-verification/request", { email }); setNotice(result.message); })}>寄送 Email 驗證信</button>
     <button className="secondary-wide" disabled={busy} onClick={() => { setRegister(!register); setError(""); }}>{register ? "已有帳號，登入" : "建立長者／家屬帳號"}</button>
     {demo && <div className="demo-login"><h2>展示模式</h2><button className="secondary-wide" disabled={busy} onClick={() => void submit(() => enterDemo("senior"))}>進入展示模式：長者</button><button className="secondary-wide" disabled={busy} onClick={() => void submit(() => enterDemo("family"))}>進入展示模式：家屬</button></div>}
   </section></main>;

@@ -31,12 +31,13 @@ class AuthMigrationTest(unittest.TestCase):
         with engine.connect() as db:
             self.assertEqual(db.scalar(text("SELECT count(*) FROM senior_contacts")), 3)
             self.assertEqual(db.scalar(text("SELECT count(*) FROM user_accounts")), 3)
+            self.assertFalse(db.scalar(text("SELECT email_verification_required FROM user_accounts WHERE id=:id"), {"id": aid}))
             self.assertFalse(db.scalar(text("SELECT email_verified FROM user_accounts WHERE id=:id"), {"id": aid}))
         run("-m", "alembic", "downgrade", "-1")
-        self.assertNotIn("used_refresh_tokens", inspect(engine).get_table_names())
+        self.assertNotIn("purpose", [column["name"] for column in inspect(engine).get_columns("password_reset_tokens")])
         self.assertIn("call_records", inspect(engine).get_table_names())
         run("-m", "alembic", "upgrade", "head")
         with engine.connect() as db:
             self.assertEqual(db.scalar(text("SELECT password_hash FROM user_accounts WHERE id=:id"), {"id": aid}), "existing-hash")
             self.assertEqual(db.scalar(text("SELECT count(*) FROM senior_contacts")), 3)
-            self.assertEqual(db.scalar(text("SELECT version_num FROM alembic_version")), "20260913_0010")
+            self.assertEqual(db.scalar(text("SELECT version_num FROM alembic_version")), "20260913_0011")

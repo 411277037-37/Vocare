@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  referrer: "no-referrer",
   title: "VoCare｜長者智慧陪伴與照護",
   description: "結合 AI 陪伴、健康感知、安全確認與家屬協作的長者智慧照護介面。",
   other: {

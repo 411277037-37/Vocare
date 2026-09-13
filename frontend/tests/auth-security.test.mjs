@@ -10,6 +10,7 @@ const { act, createElement } = await import('react');
 const { createRoot } = await import('react-dom/client');
 const auth = await import(await clientModuleUrl('../app/auth-session.ts'));
 const { AuthGate, LoginForm } = await import(await clientModuleUrl('../app/auth-gate.tsx'));
+const { RecoveryForm, readRecoveryLink } = await import(await clientModuleUrl('../app/account-recovery.tsx'));
 const { vocareApi } = await import(await clientModuleUrl('../app/vocare-api.ts'));
 let root, container, requests, fail, refreshFail, demo, role;
 function installFetch() {
@@ -19,6 +20,8 @@ function installFetch() {
     if (fail || (refreshFail && url.endsWith('/auth/refresh'))) return Response.json({ error: { message: '登入失敗' } }, { status: 401 });
     if (url.endsWith('/auth/me')) return Response.json({ account_id: 1, profile_id: 1, role, email: 'test@example.com', is_demo: false, email_verified: false });
     if (url.endsWith('/auth/logout') || url.endsWith('/auth/logout-all')) return new Response(null, { status: 204 });
+    if (url.includes('/confirm')) return new Response(null, { status: 204 });
+    if (url.includes('/request') || url.endsWith('/register')) return Response.json({ message: '驗證信已寄出；若 Email 符合條件，請查看信箱。' });
     if (url.includes('/auth/')) return Response.json({ access_token: 'test-access' });
     if (url.includes('/family-members')) return Response.json([]);
     if (url.endsWith('/seniors')) return Response.json([{ id: 1, name: '測試長者' }]);
@@ -28,7 +31,7 @@ function installFetch() {
 async function mount(Component, props) { container = document.createElement('div'); document.body.append(container); root = createRoot(container); await act(async () => root.render(createElement(Component, props))); }
 async function enter(selector, value) { await act(async () => { const input = container.querySelector(selector); Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, value); input.dispatchEvent(new window.Event('input', { bubbles: true })); }); }
 async function click(text) { const button = [...container.querySelectorAll('button')].find(b => b.textContent === text); assert.ok(button, text); await act(async () => button.click()); }
-test.beforeEach(() => { auth.expireSession(); requests = []; fail = false; refreshFail = false; demo = false; role = 'senior'; installFetch(); });
+test.beforeEach(() => { window.happyDOM.setURL('http://localhost:5173/'); auth.expireSession(); requests = []; fail = false; refreshFail = false; demo = false; role = 'senior'; installFetch(); });
 test.afterEach(async () => { if (root) { await act(async () => root.unmount()); root = null; container.remove(); } auth.expireSession(); });
 
 test('login success takes role from me and sends only credentials', async () => {
@@ -40,10 +43,10 @@ test('login success takes role from me and sends only credentials', async () => 
   assert.equal(requests[0].headers['X-VoCare-CSRF'], '1');
   assert.equal('refreshToken' in auth.getAuth(), false);
 });
-test('registration cannot choose final role by UI state', async () => {
+test('registration waits for email verification without creating a session', async () => {
   role = 'family';
   await auth.registerAccount({ email: 'test@example.com', password: 'TestingPassword123!', name: '測試', role: 'senior' });
-  assert.equal(auth.getAuth().role, 'family');
+  assert.equal(auth.getAuth(), null);
 });
 test('login form error, labels, show password and duplicate submission lock', async () => {
   await mount(LoginForm, { demo: false });
@@ -98,4 +101,69 @@ test('no frontend demo passwords, token persistence or platform identity overrid
   assert.doesNotMatch(api + page, /SeniorDemo123|FamilyDemo123|loginDemo/);
   assert.doesNotMatch(state, /localStorage|sessionStorage|document.cookie/);
   assert.match(page, /session.role === "family" \? "family" : "face"/);
+});
+
+
+test('registration shows sent notice and resend without opening protected UI', async () => {
+  await mount(LoginForm, { demo: false });
+  await click('建立長者／家屬帳號');
+  await enter('input[type=email]', 'new@example.com');
+  await enter('input[type=password]', 'TestingPassword123!');
+  await enter('input:not([type])', '新長者');
+  await act(async () => container.querySelector('form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
+  assert.match(container.textContent, /驗證信已寄出/);
+  assert.equal(auth.getAuth(), null);
+  await click('重新寄送驗證信');
+  assert.equal(requests.filter(r => r.url.endsWith('/email-verification/request')).length, 1);
+});
+
+test('forgot password form uses generic backend result', async () => {
+  await mount(LoginForm, { demo: false }); await click('忘記密碼');
+  await enter('input[type=email]', 'unknown@example.com'); await click('寄送重設連結');
+  assert.equal(requests.filter(r => r.url.endsWith('/password-reset/request')).length, 1);
+  assert.match(container.textContent, /若 Email 符合條件/);
+});
+
+for (const purpose of ['verify_email', 'reset_password']) {
+  test(`${purpose} link confirms once and removes URL token only on success`, async () => {
+    const parameter = purpose === 'verify_email' ? 'verify_email_token' : 'reset_password_token';
+    window.happyDOM.setURL(`http://localhost:5173/?${parameter}=test-link-token&keep=yes`);
+    await mount(RecoveryForm, { link: readRecoveryLink(), onDone() {} });
+    assert.equal(requests.length, 0);
+    if (purpose === 'reset_password') await enter('input[type=password]', 'NewPassword123!');
+    await click('確認');
+    assert.doesNotMatch(window.location.search, /token/); assert.match(window.location.search, /keep=yes/);
+    assert.match(container.textContent, purpose === 'verify_email' ? /驗證成功/ : /所有裝置已登出/);
+    assert.equal(window.localStorage.length, 0); assert.equal(window.sessionStorage.length, 0); assert.equal(window.document.cookie, '');
+  });
+}
+
+test('link failure preserves input and URL without false success', async () => {
+  window.happyDOM.setURL('http://localhost:5173/?reset_password_token=test-link-token'); fail = true;
+  await mount(RecoveryForm, { link: readRecoveryLink(), onDone() {} });
+  await enter('input[type=password]', 'NewPassword123!'); await click('確認');
+  assert.match(container.textContent, /登入失敗/); assert.doesNotMatch(container.textContent, /密碼已重設/);
+  assert.equal(container.querySelector('input').value, 'NewPassword123!'); assert.match(window.location.search, /reset_password_token/);
+});
+
+test('recovery form locks rapid duplicate submits while pending', async () => {
+  await mount(RecoveryForm, { onDone() {} }); await enter('input[type=email]', 'test@example.com');
+  let release; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (...args) => { await new Promise(resolve => { release = resolve; }); return realFetch(...args); };
+  await act(async () => { const form = container.querySelector('form'); for (let i = 0; i < 2; i++) form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })); });
+  assert.equal(container.querySelector('.primary-wide').disabled, true);
+  await act(async () => release()); assert.equal(requests.length, 1);
+});
+
+test('auth gate prioritizes verification link over restoring an existing session', async () => {
+  window.happyDOM.setURL('http://localhost:5173/?verify_email_token=test-link-token');
+  await mount(AuthGate, { children: () => createElement('p', null, '敏感資料') });
+  assert.match(container.textContent, /驗證 Email/); assert.doesNotMatch(container.textContent, /敏感資料/);
+  assert.equal(requests.filter(r => r.url.endsWith('/refresh')).length, 0);
+});
+
+test('demo remains an explicit backend login', async () => {
+  await mount(LoginForm, { demo: true }); await click('進入展示模式：長者');
+  assert.equal(requests.filter(r => r.url.endsWith('/demo')).length, 1);
+  assert.ok(auth.getAuth());
 });

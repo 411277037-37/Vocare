@@ -418,7 +418,7 @@ class VoCareApiTest(unittest.TestCase):
                 json={"email": "V07-SENIOR@example.com"},
             )
             self.assertEqual(reset_request.status_code, 202)
-            reset_token = reset_request.json().get("reset_token")
+            reset_token = next(token for token, purpose in client.last_mail_tokens if purpose == "reset_password")
             self.assertIsNotNone(reset_token)
             reset = client.post(
                 "/api/v1/auth/reset-password",

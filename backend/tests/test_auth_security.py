@@ -37,7 +37,7 @@ class AuthSecurityTest(unittest.TestCase):
             account = db.get(UserAccount, self.account_id)
             self.assertTrue(account.password_hash.startswith("$argon2id$"))
             self.assertNotEqual(account.password_hash, self.credentials["password"])
-            self.assertFalse(account.email_verified)
+            self.assertTrue(account.email_verified)
             self.assertIsNotNone(account.password_changed_at)
         self.assertNotIn("password", str(self.identity))
         self.assertNotIn("refresh_token", self.identity)

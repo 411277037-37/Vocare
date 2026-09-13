@@ -79,6 +79,7 @@ class UserAccount(Base):
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default="true"
     )
+    email_verification_required: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
     email_verified: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
     failed_login_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     login_failure_window_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -119,9 +120,11 @@ class PasswordResetToken(Base):
     __tablename__ = "password_reset_tokens"
     __table_args__ = (
         Index("idx_password_reset_tokens_account", "account_id", "created_at"),
+        CheckConstraint("purpose IN ('verify_email', 'reset_password')", name="ck_account_token_purpose"),
         Index("idx_password_reset_tokens_hash", "token_hash", unique=True),
     )
 
+    purpose: Mapped[str] = mapped_column(String(20), nullable=False, server_default="reset_password")
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     account_id: Mapped[int] = mapped_column(
         ForeignKey("user_accounts.id", ondelete="CASCADE"), nullable=False

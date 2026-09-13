@@ -211,8 +211,8 @@ class VoCareService:
         )
         with transaction(self.session_factory) as session:
             account = self._require(session, UserAccount, account_id)
-            if not account.is_active:
-                raise AuthenticationError("帳號已停用")
+            if not account.is_active or (account.email_verification_required and not account.email_verified and not (is_demo or (settings.demo_mode and account.email.endswith("@vocare.demo")))):
+                raise AuthenticationError("帳號尚未驗證或已停用")
             auth_session.is_demo = is_demo or account.email.endswith("@vocare.demo")
             session.add(auth_session)
             session.flush()
@@ -264,75 +264,12 @@ class VoCareService:
             session.flush()
 
     def request_password_reset(self, email: str) -> str | None:
-        normalized_email = self._normalize_email(email)
-        raw_token = create_password_reset_token()
-        now = utc_now()
-        with transaction(self.session_factory) as session:
-            account = session.scalar(
-                select(UserAccount).where(UserAccount.email == normalized_email)
-            )
-            if account is None or not account.is_active:
-                return None
-            session.execute(
-                PasswordResetToken.__table__.update()
-                .where(
-                    PasswordResetToken.account_id == account.id,
-                    PasswordResetToken.used_at.is_(None),
-                )
-                .values(used_at=now)
-            )
-            session.add(
-                PasswordResetToken(
-                    id=str(uuid4()),
-                    account_id=account.id,
-                    token_hash=hash_password_reset_token(raw_token),
-                    expires_at=now
-                    + timedelta(minutes=settings.password_reset_token_expire_minutes),
-                )
-            )
-            session.flush()
-        return raw_token
+        from app.account_recovery import issue_token
+        return issue_token(self, email, "reset_password", send=False)
 
     def reset_password(self, reset_token: str, new_password: str) -> None:
-        token_hash = hash_password_reset_token(reset_token.strip())
-        now = utc_now()
-        with transaction(self.session_factory) as session:
-            token_record = session.scalar(
-                select(PasswordResetToken)
-                .where(PasswordResetToken.token_hash == token_hash)
-                .with_for_update()
-            )
-            if (
-                token_record is None
-                or token_record.used_at is not None
-                or token_record.expires_at <= now
-            ):
-                raise AuthenticationError("密碼重設連結無效、已過期或已使用")
-            account = self._require(session, UserAccount, token_record.account_id)
-            if not account.is_active:
-                raise AuthenticationError("帳號已停用")
-            if verify_password(new_password, account.password_hash):
-                raise ConflictError("新密碼不可與目前密碼相同")
-            account.password_hash = hash_password(new_password)
-            account.password_changed_at = utc_now()
-            token_record.used_at = now
-            session.execute(
-                PasswordResetToken.__table__.update()
-                .where(
-                    PasswordResetToken.account_id == account.id,
-                    PasswordResetToken.used_at.is_(None),
-                )
-                .values(used_at=now)
-            )
-            session.execute(
-                AuthSession.__table__.update()
-                .where(
-                    AuthSession.account_id == account.id,
-                    AuthSession.revoked_at.is_(None),
-                )
-                .values(revoked_at=now)
-            )
-            session.flush()
+        from app.account_recovery import confirm_token
+        confirm_token(self, reset_token, "reset_password", new_password)
 
     def authorize_senior_access(
         self,

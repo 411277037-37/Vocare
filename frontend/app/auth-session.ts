@@ -38,7 +38,7 @@ async function establish(path: string, body?: unknown) {
   return session;
 }
 export async function loginAccount(email: string, password: string) { expireSession(); return establish("login", { email, password }); }
-export async function registerAccount(data: { email: string; password: string; name: string; role: "senior" | "family" }) { expireSession(); return establish("register", data); }
+export async function registerAccount(data: { email: string; password: string; name: string; role: "senior" | "family" }) { expireSession(); return authFetch<{ message: string }>("register", data); }
 export async function enterDemo(role: "senior" | "family") { expireSession(); return establish("demo", { role }); }
 export function recoverSession(): Promise<LoginSession> {
   if (!refreshing) {
@@ -57,3 +57,5 @@ export async function logoutAccount(all = false) {
   expireSession();
   await authFetch(all ? "logout-all" : "logout", undefined, token);
 }
+
+export async function accountAction(path: string, body: unknown) { return authFetch<{ message: string }>(path, body); }

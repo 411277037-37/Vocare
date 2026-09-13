@@ -162,16 +162,21 @@ class ChangePasswordRequest(ApiModel):
 
 
 class PasswordResetRequest(ApiModel):
+    model_config = ConfigDict(extra="forbid")
     email: EmailStr
 
 
 class PasswordResetRequested(ApiModel):
     message: str
-    reset_token: str | None = None
-    expires_in: int | None = None
+
+
+class EmailVerificationConfirm(ApiModel):
+    model_config = ConfigDict(extra="forbid")
+    token: str = Field(min_length=32, max_length=256)
 
 
 class PasswordResetConfirm(ApiModel):
+    model_config = ConfigDict(extra="forbid")
     reset_token: str = Field(min_length=32, max_length=256)
     new_password: str = Field(min_length=10, max_length=128)
 
