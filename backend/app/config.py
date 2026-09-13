@@ -79,24 +79,27 @@ class Settings:
     database_pool_recycle_seconds: int = int(
         os.getenv("DATABASE_POOL_RECYCLE_SECONDS", "1800")
     )
-    jwt_secret: str = os.getenv(
-        "JWT_SECRET",
-        "development-only-change-this-secret-before-deployment-2026",
-    )
+    jwt_secret: str = os.getenv("JWT_SECRET", "")
+    demo_mode: bool = _env_bool("DEMO_MODE", "false")
+    login_failure_limit: int = int(os.getenv("LOGIN_FAILURE_LIMIT", "5"))
+    auth_window_minutes: int = int(os.getenv("AUTH_WINDOW_MINUTES", "15"))
+    login_request_limit: int = int(os.getenv("LOGIN_REQUEST_LIMIT", "60"))
+    registration_limit: int = int(os.getenv("REGISTRATION_LIMIT", "20"))
+    refresh_cookie_name: str = "vocare_refresh"
     jwt_algorithm: str = os.getenv("JWT_ALGORITHM", "HS256")
     jwt_issuer: str = os.getenv("JWT_ISSUER", "vocare-backend")
     jwt_audience: str = os.getenv("JWT_AUDIENCE", "vocare-frontend")
     access_token_expire_minutes: int = int(
-        os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60")
+        os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "15")
     )
     refresh_token_expire_days: int = int(
-        os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "30")
+        os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "7")
     )
     password_reset_token_expire_minutes: int = int(
         os.getenv("PASSWORD_RESET_TOKEN_EXPIRE_MINUTES", "30")
     )
     password_reset_expose_token: bool = _env_bool(
-        "PASSWORD_RESET_EXPOSE_TOKEN", "true"
+        "PASSWORD_RESET_EXPOSE_TOKEN", "false"
     )
     reminder_missed_after_minutes: int = int(
         os.getenv("REMINDER_MISSED_AFTER_MINUTES", "30")

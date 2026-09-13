@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';
-import ts from 'typescript';
+import { clientModuleUrl } from './client-modules.mjs';
 import { Window } from 'happy-dom';
 
 const window = new Window();
@@ -11,19 +10,8 @@ globalThis.HTMLElement = window.HTMLElement;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createElement, act } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const moduleUrl = source => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
-const compile = source => ts.transpileModule(source, { compilerOptions: {
-  target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX,
-} }).outputText;
-const api = moduleUrl(compile((await readFile(new URL('../app/vocare-api.ts', import.meta.url), 'utf8')).replace('import.meta.env.VITE_API_BASE_URL', 'undefined')));
-let component = compile(await readFile(new URL('../app/water-intake.tsx', import.meta.url), 'utf8'));
-for (const [name, url] of Object.entries({
-  'react': import.meta.resolve('react'),
-  'react/jsx-runtime': import.meta.resolve('react/jsx-runtime'),
-  './vocare-api': api,
-  './water-intake-state': new URL('../app/water-intake-state.ts', import.meta.url).href,
-})) component = component.replaceAll(`from "${name}"`, `from ${JSON.stringify(url)}`);
-const { WaterIntake } = await import(moduleUrl(component));
+const { WaterIntake } = await import(await clientModuleUrl('../app/water-intake.tsx'));
+
 
 test('rendered drinking form: presets, custom totals, errors, duplicate lock and labels', async () => {
   const container = document.createElement('div'); document.body.append(container);

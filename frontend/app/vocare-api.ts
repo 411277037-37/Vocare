@@ -1,10 +1,11 @@
+import { requestToken, recoverSession, expireSession } from "./auth-session";
+
 const API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ??
   "/api/v1";
 
 export type ApiSession = {
   accessToken: string;
-  refreshToken: string;
   role: "senior" | "family";
   profileId: number;
 };
@@ -265,11 +266,7 @@ export type ApiDataAccessLog = {
   accessed_at: string;
 };
 
-type LoginResponse = {
-  access_token: string;
-  refresh_token: string;
-  user: { role: "senior" | "family"; profile_id: number };
-};
+
 
 export type ApiContact = {
   id: number; senior_id: number; family_account_id: number | null;
@@ -302,15 +299,25 @@ async function request<T>(
   options: RequestInit = {},
   accessToken?: string,
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  let response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
+    credentials: "include",
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      "X-VoCare-CSRF": "1",
+      ...(requestToken(accessToken) ? { Authorization: `Bearer ${requestToken(accessToken)}` } : {}),
       ...options.headers,
     },
   });
 
+  if (response.status === 401 && accessToken) {
+    try {
+      const session = await recoverSession();
+      response = await fetch(`${API_BASE_URL}${path}`, { ...options, credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json", "X-VoCare-CSRF": "1", Authorization: `Bearer ${session.accessToken}`, ...options.headers } });
+    } catch { expireSession(); throw new VoCareApiError("登入已失效，請重新登入", 401); }
+    if (response.status === 401) expireSession();
+  }
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as
       | { error?: { message?: string }; detail?: string }
@@ -325,26 +332,11 @@ async function request<T>(
   return (await response.json()) as T;
 }
 
-export async function loginDemo(
-  role: "senior" | "family",
-): Promise<ApiSession> {
-  const credentials =
-    role === "senior"
-      ? { email: "senior@vocare.demo", password: "SeniorDemo123!" }
-      : { email: "family@vocare.demo", password: "FamilyDemo123!" };
-  const response = await request<LoginResponse>("/auth/login", {
-    method: "POST",
-    body: JSON.stringify(credentials),
-  });
-  return {
-    accessToken: response.access_token,
-    refreshToken: response.refresh_token,
-    role: response.user.role,
-    profileId: response.user.profile_id,
-  };
-}
-
 export const vocareApi = {
+  accessibleSeniors: (session: ApiSession) => request<{ id: number; name: string }[]>("/seniors", {}, session.accessToken),
+  familyMembers: (session: ApiSession, seniorId: number) => request<{ id: number; name: string }[]>(`/family-members?senior_id=${seniorId}`, {}, session.accessToken),
+  createInvitation: (session: ApiSession, seniorId: number) => request<{ invitation_code: string }>(`/seniors/${seniorId}/family-invitations`, { method: "POST", body: JSON.stringify({ expires_in_hours: 1 }) }, session.accessToken),
+  acceptInvitation: (session: ApiSession, code: string) => request<unknown>("/family-invitations/redeem", { method: "POST", body: JSON.stringify({ invitation_code: code }) }, session.accessToken),
   contacts: (session: ApiSession, seniorId: number) => request<ApiContact[]>(`/seniors/${seniorId}/contacts`, {}, session.accessToken),
   createContact: (session: ApiSession, seniorId: number, payload: ContactInput) => request<ApiContact>(`/seniors/${seniorId}/contacts`, { method: "POST", body: JSON.stringify(payload) }, session.accessToken),
   updateContact: (session: ApiSession, id: number, payload: Partial<ContactInput>) => request<ApiContact>(`/contacts/${id}`, { method: "PATCH", body: JSON.stringify(payload) }, session.accessToken),

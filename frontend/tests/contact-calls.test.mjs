@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import ts from 'typescript';
+import { clientModuleUrl } from './client-modules.mjs';
 import { Window } from 'happy-dom';
 import { matchContacts, isEmergencyCallCommand } from '../app/contact-matching.ts';
 
@@ -24,12 +24,8 @@ globalThis.window = window; globalThis.document = window.document; globalThis.HT
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createElement, act } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const url = source => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
-const compile = source => ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-const api = url(compile((await readFile(new URL('../app/vocare-api.ts', import.meta.url), 'utf8')).replace('import.meta.env.VITE_API_BASE_URL', 'undefined')));
-let component = compile(await readFile(new URL('../app/contact-calls.tsx', import.meta.url), 'utf8'));
-for (const [name, path] of Object.entries({ react: import.meta.resolve('react'), 'react/jsx-runtime': import.meta.resolve('react/jsx-runtime'), 'lucide-react': import.meta.resolve('lucide-react'), './vocare-api': api, './contact-matching': new URL('../app/contact-matching.ts', import.meta.url).href })) component = component.replaceAll(`from "${name}"`, `from ${JSON.stringify(path)}`);
-const { CallDialog, FamilyContactHistory } = await import(url(component));
+const { CallDialog, FamilyContactHistory } = await import(await clientModuleUrl('../app/contact-calls.tsx'));
+
 const session = { profileId: 1, role: 'senior', accessToken: 'test' };
 let container, root, posts, changes, records, fail, allowed, contactRows;
 async function mount(Component, props) {

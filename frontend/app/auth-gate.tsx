@@ -1,0 +1,92 @@
+"use client";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { enterDemo, expireSession, getAuth, getServerAuth, loginAccount, logoutAccount, recoverSession, registerAccount, subscribeAuth, type LoginSession } from "./auth-session";
+import { vocareApi } from "./vocare-api";
+
+export function AuthGate({ children }: { children: (session: LoginSession, seniorId: number, familyId: number) => ReactNode }) {
+  const session = useSyncExternalStore(subscribeAuth, getAuth, getServerAuth);
+  const [loading, setLoading] = useState(true);
+  const [demo, setDemo] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    const base = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "/api/v1";
+    void fetch(`${base}/auth/config`, { cache: "no-store" }).then(r => r.ok ? r.json() : { demo_mode: false }).then(data => { if (active) setDemo((data as { demo_mode: boolean }).demo_mode === true); }).catch(() => undefined);
+    void recoverSession().catch(() => undefined).finally(() => { if (active) setLoading(false); });
+    const restore = (event: PageTransitionEvent) => { if (event.persisted) { expireSession(); void recoverSession().catch(() => undefined); } };
+    window.addEventListener("pageshow", restore);
+    return () => { active = false; window.removeEventListener("pageshow", restore); };
+  }, []);
+  if (loading) return <main className="auth-screen"><p role="status">正在確認登入狀態…</p></main>;
+  if (!session) return <LoginForm demo={demo} externalError={error} />;
+  return <AccountWorkspace key={session.accountId} session={session} demo={demo} onError={setError}>{children}</AccountWorkspace>;
+}
+
+export function LoginForm({ demo, externalError = "" }: { demo: boolean; externalError?: string }) {
+  const [register, setRegister] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [role, setRole] = useState<"senior" | "family">("senior");
+  const [visible, setVisible] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(externalError);
+  const lock = useRef(false);
+  async function submit(action: () => Promise<unknown>) {
+    if (lock.current) return;
+    lock.current = true; setBusy(true); setError("");
+    try { await action(); setPassword(""); }
+    catch (error) { setError(error instanceof Error ? error.message : "登入失敗"); }
+    finally { lock.current = false; setBusy(false); }
+  }
+  return <main className="auth-screen"><section className="auth-card"><p className="eyebrow">VoCare</p><h1>{register ? "建立帳號" : "登入 VoCare"}</h1><p>使用 VoCare 後端帳號登入。網站平台登入與此帳號分開。</p>
+    <form onSubmit={e => { e.preventDefault(); void submit(() => register ? registerAccount({ name, email, password, role }) : loginAccount(email, password)); }}>
+      {register && <><label>姓名<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} /></label><label>註冊身分<select value={role} onChange={e => setRole(e.target.value as "senior" | "family")}><option value="senior">長者</option><option value="family">家屬</option></select></label></>}
+      <label>Email<input required type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label>
+      <label>密碼<input required type={visible ? "text" : "password"} minLength={register ? 10 : 1} maxLength={128} autoComplete={register ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} /></label>
+      <button type="button" className="secondary-wide" aria-label={visible ? "隱藏密碼" : "顯示密碼"} onClick={() => setVisible(!visible)}>{visible ? "隱藏密碼" : "顯示密碼"}</button>
+      {register && <p>密碼需 10–128 字元。Email 尚未驗證；家屬需接受長者邀請並獲授權。</p>}
+      {error && <p role="alert">{error}</p>}
+      <button className="primary-wide" disabled={busy}>{busy ? "處理中…" : register ? "註冊" : "登入"}</button>
+    </form>
+    <button className="secondary-wide" disabled={busy} onClick={() => { setRegister(!register); setError(""); }}>{register ? "已有帳號，登入" : "建立長者／家屬帳號"}</button>
+    {demo && <div className="demo-login"><h2>展示模式</h2><button className="secondary-wide" disabled={busy} onClick={() => void submit(() => enterDemo("senior"))}>進入展示模式：長者</button><button className="secondary-wide" disabled={busy} onClick={() => void submit(() => enterDemo("family"))}>進入展示模式：家屬</button></div>}
+  </section></main>;
+}
+
+function AccountWorkspace({ session, demo, children, onError }: { session: LoginSession; demo: boolean; children: (session: LoginSession, seniorId: number, familyId: number) => ReactNode; onError: (message: string) => void }) {
+  const [seniors, setSeniors] = useState<{ id: number; name: string }[]>([]);
+  const [family, setFamily] = useState<{ id: number; name: string }[]>([]);
+  const [selected, setSelected] = useState(session.role === "senior" ? session.profileId : 0);
+  const [familyId, setFamilyId] = useState(session.role === "family" ? session.profileId : 0);
+  const [invite, setInvite] = useState("");
+  const [newCode, setNewCode] = useState("");
+  const [error, setError] = useState("");
+  const [reload, setReload] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const lock = useRef(false);
+  useEffect(() => {
+    let active = true;
+    vocareApi.accessibleSeniors(session).then(rows => { if (active) { setSeniors(rows); setSelected(value => rows.some(r => r.id === value) ? value : rows[0]?.id ?? 0); } }).catch(() => { if (active) { setSeniors([]); setSelected(0); setError("無法載入可存取的長者，請重試"); } });
+    return () => { active = false; };
+  }, [session, reload]);
+  useEffect(() => {
+    let active = true;
+    if (session.role === "senior" && selected) void vocareApi.familyMembers(session, selected).then(rows => { if (active) { setFamily(rows); setFamilyId(value => rows.some(r => r.id === value) ? value : rows[0]?.id ?? 0); } }).catch(() => { if (active) { setFamily([]); setFamilyId(0); } });
+    return () => { active = false; };
+  }, [session, selected, reload]);
+  async function action(work: () => Promise<void>) {
+    if (lock.current) return;
+    lock.current = true; setBusy(true); setError("");
+    try { await work(); } catch (e) { const message = e instanceof Error ? e.message : "操作失敗"; setError(message); onError(message); }
+    finally { lock.current = false; setBusy(false); }
+  }
+  return <><details className="account-menu"><summary>帳號與登入</summary><header className="account-bar"><strong>{session.isDemo ? "展示模式" : "正式帳號"}・{session.role === "senior" ? "長者" : "家屬"}</strong><span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
+    {session.role === "family" && seniors.length > 0 && <label>照護對象<select value={selected} onChange={e => setSelected(Number(e.target.value))}>{seniors.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
+    {session.role === "senior" && family.length > 0 && <label>聯絡／授權家屬<select value={familyId} onChange={e => setFamilyId(Number(e.target.value))}>{family.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
+    <button disabled={busy} onClick={() => void action(() => logoutAccount())}>登出</button><button disabled={busy} onClick={() => void action(() => logoutAccount(true))}>登出所有裝置</button>
+    {demo && session.isDemo && <button disabled={busy} onClick={() => void action(async () => { await logoutAccount(); await enterDemo(session.role === "senior" ? "family" : "senior"); })}>切換展示身分</button>}
+    <details><summary>家屬邀請與綁定</summary>{session.role === "senior" ? <><button disabled={busy} onClick={() => void action(async () => setNewCode((await vocareApi.createInvitation(session, selected)).invitation_code))}>建立一小時有效的一次性邀請碼</button>{newCode && <p role="status">邀請碼：{newCode}</p>}<button onClick={() => setReload(n => n + 1)}>重新載入綁定家屬</button><p>家屬接受後，請在既有設定與隱私頁逐項授權。</p></> : <form onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label>長者邀請碼<input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button disabled={busy}>接受邀請</button></form>}</details>
+    {error && <p role="alert">{error}</p>}
+  </header></details>{selected ? children(session, selected, familyId) : <main className="auth-screen"><p>尚無已綁定的長者。請接受長者邀請；綁定後仍需長者逐項授權。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main>}</>;
+}

@@ -74,21 +74,40 @@ class FamilyMemberUpdate(ApiModel):
 
 
 class SeniorRegister(SeniorCreate):
+    model_config = ConfigDict(extra="forbid")
     email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
+    password: str = Field(min_length=10, max_length=128)
 
+
+    @field_validator("email")
+    @classmethod
+    def reserved_demo_email(cls, value):
+        if str(value).lower().endswith("@vocare.demo"):
+            raise ValueError("展示帳號由受控 setup 建立")
+        return value
 
 class FamilyRegister(FamilyMemberCreate):
+    model_config = ConfigDict(extra="forbid")
     email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
+    password: str = Field(min_length=10, max_length=128)
 
+
+    @field_validator("email")
+    @classmethod
+    def reserved_demo_email(cls, value):
+        if str(value).lower().endswith("@vocare.demo"):
+            raise ValueError("展示帳號由受控 setup 建立")
+        return value
 
 class LoginRequest(ApiModel):
+    model_config = ConfigDict(extra="forbid")
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
 
 
 class AuthUser(ApiModel):
+    is_demo: bool = False
+    email_verified: bool = False
     account_id: int
     email: EmailStr
     role: Literal["senior", "family"]
@@ -98,9 +117,29 @@ class AuthUser(ApiModel):
     session_id: str | None = Field(default=None, exclude=True)
 
 
+class RegisterRequest(ApiModel):
+    model_config = ConfigDict(extra="forbid")
+    email: EmailStr
+    password: str = Field(min_length=10, max_length=128)
+    name: str = Field(min_length=1, max_length=80)
+    role: Literal["senior", "family"]
+    relationship_label: str = Field(default="家屬", min_length=1, max_length=30)
+
+
+    @field_validator("email")
+    @classmethod
+    def reserved_demo_email(cls, value):
+        if str(value).lower().endswith("@vocare.demo"):
+            raise ValueError("展示帳號由受控 setup 建立")
+        return value
+
+class DemoLoginRequest(ApiModel):
+    model_config = ConfigDict(extra="forbid")
+    role: Literal["senior", "family"]
+
+
 class TokenResponse(ApiModel):
     access_token: str
-    refresh_token: str
     token_type: Literal["bearer"] = "bearer"
     expires_in: int
     refresh_expires_in: int
@@ -113,7 +152,7 @@ class RefreshTokenRequest(ApiModel):
 
 class ChangePasswordRequest(ApiModel):
     current_password: str = Field(min_length=1, max_length=128)
-    new_password: str = Field(min_length=8, max_length=128)
+    new_password: str = Field(min_length=10, max_length=128)
 
     @model_validator(mode="after")
     def require_new_password(self):
@@ -134,7 +173,7 @@ class PasswordResetRequested(ApiModel):
 
 class PasswordResetConfirm(ApiModel):
     reset_token: str = Field(min_length=32, max_length=256)
-    new_password: str = Field(min_length=8, max_length=128)
+    new_password: str = Field(min_length=10, max_length=128)
 
 
 class FamilyLinkCreate(ApiModel):
@@ -187,9 +226,9 @@ class FamilyLinkUpdate(ApiModel):
 
 
 class FamilyInvitationCreate(ApiModel):
-    can_view_health: bool = True
-    can_receive_alerts: bool = True
-    expires_in_hours: int = Field(default=24, ge=1, le=168)
+    can_view_health: bool = False
+    can_receive_alerts: bool = False
+    expires_in_hours: int = Field(default=1, ge=1, le=24)
 
 
 class FamilyInvitationOut(ApiModel):

@@ -137,7 +137,7 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
         try:
             response = await call_next(request)
         except Exception:
-            logger.exception(
+            logger.error(
                 "unhandled_exception",
                 extra={"request_id": request.state.request_id},
             )
@@ -163,6 +163,8 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
 
     @staticmethod
     def _set_headers(request: Request, response) -> None:
+        if request.url.path.startswith("/api/v1/auth/"):
+            response.headers["Cache-Control"] = "no-store"
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"

@@ -130,6 +130,7 @@ class VoCareService:
             "role": account.role,
             "profile_id": profile_id,
             "is_active": account.is_active,
+            "email_verified": account.email_verified,
             "created_at": account.created_at,
         }
 
@@ -165,7 +166,7 @@ class VoCareService:
             try:
                 session.flush()
             except IntegrityError as exc:
-                raise ConflictError("這個 Email 已經註冊") from exc
+                raise ConflictError("這個 Email 已經註冊") from None
             return self._account_dict(account)
 
     def register_family(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -190,32 +191,21 @@ class VoCareService:
             try:
                 session.flush()
             except IntegrityError as exc:
-                raise ConflictError("這個 Email 已經註冊") from exc
+                raise ConflictError("這個 Email 已經註冊") from None
             return self._account_dict(account)
 
-    def authenticate(self, email: str, password: str) -> dict[str, Any]:
-        normalized_email = self._normalize_email(email)
-        with transaction(self.session_factory) as session:
-            account = session.scalar(
-                select(UserAccount).where(UserAccount.email == normalized_email)
-            )
-            if (
-                account is None
-                or not account.is_active
-                or not verify_password(password, account.password_hash)
-            ):
-                raise AuthenticationError("Email 或密碼錯誤")
-            account.last_login_at = utc_now()
-            session.flush()
-            return self._account_dict(account)
+    def authenticate(self, email: str, password: str, source: str = "internal") -> dict[str, Any]:
+        from app.auth_sessions import authenticate
+        return authenticate(self, email, password, source)
 
-    def create_auth_session(self, account_id: int) -> dict[str, Any]:
+    def create_auth_session(self, account_id: int, is_demo: bool = False) -> dict[str, Any]:
         raw_refresh_token = create_refresh_token()
         now = utc_now()
         expires_at = now + timedelta(days=settings.refresh_token_expire_days)
         auth_session = AuthSession(
             id=str(uuid4()),
             account_id=account_id,
+            is_demo=is_demo,
             refresh_token_hash=hash_refresh_token(raw_refresh_token),
             expires_at=expires_at,
         )
@@ -223,6 +213,7 @@ class VoCareService:
             account = self._require(session, UserAccount, account_id)
             if not account.is_active:
                 raise AuthenticationError("帳號已停用")
+            auth_session.is_demo = is_demo or account.email.endswith("@vocare.demo")
             session.add(auth_session)
             session.flush()
             return {
@@ -232,35 +223,12 @@ class VoCareService:
             }
 
     def refresh_auth_session(self, refresh_token: str) -> dict[str, Any]:
-        token_hash = hash_refresh_token(refresh_token)
-        new_refresh_token = create_refresh_token()
-        now = utc_now()
+        from app.auth_sessions import refresh
+        return refresh(self, refresh_token)
+
+    def revoke_all_auth_sessions(self, account_id: int) -> None:
         with transaction(self.session_factory) as session:
-            auth_session = session.scalar(
-                select(AuthSession)
-                .where(AuthSession.refresh_token_hash == token_hash)
-                .with_for_update()
-            )
-            if (
-                auth_session is None
-                or auth_session.revoked_at is not None
-                or auth_session.expires_at <= now
-            ):
-                raise AuthenticationError("Refresh Token 無效、已過期或已登出")
-            account = self._require(session, UserAccount, auth_session.account_id)
-            if not account.is_active:
-                raise AuthenticationError("帳號已停用")
-            auth_session.refresh_token_hash = hash_refresh_token(new_refresh_token)
-            auth_session.last_used_at = now
-            session.flush()
-            return {
-                "account": self._account_dict(account),
-                "session_id": auth_session.id,
-                "refresh_token": new_refresh_token,
-                "refresh_expires_in": max(
-                    0, int((auth_session.expires_at - now).total_seconds())
-                ),
-            }
+            session.execute(AuthSession.__table__.update().where(AuthSession.account_id == account_id).values(revoked_at=utc_now()))
 
     def revoke_auth_session(self, account_id: int, session_id: str) -> None:
         with transaction(self.session_factory) as session:
@@ -284,6 +252,7 @@ class VoCareService:
             if verify_password(new_password, account.password_hash):
                 raise ConflictError("新密碼不可與目前密碼相同")
             account.password_hash = hash_password(new_password)
+            account.password_changed_at = utc_now()
             session.execute(
                 AuthSession.__table__.update()
                 .where(
@@ -345,6 +314,7 @@ class VoCareService:
             if verify_password(new_password, account.password_hash):
                 raise ConflictError("新密碼不可與目前密碼相同")
             account.password_hash = hash_password(new_password)
+            account.password_changed_at = utc_now()
             token_record.used_at = now
             session.execute(
                 PasswordResetToken.__table__.update()
@@ -640,7 +610,7 @@ class VoCareService:
     def create_family_invitation(
         self, senior_id: int, payload: dict[str, Any]
     ) -> dict[str, Any]:
-        invitation_code = token_urlsafe(9)
+        invitation_code = token_urlsafe(24)
         now = utc_now()
         invitation = FamilyInvitation(
             senior_id=senior_id,
@@ -651,6 +621,7 @@ class VoCareService:
         )
         with transaction(self.session_factory) as session:
             self._require(session, Senior, senior_id)
+            invitation.created_by_account_id = session.scalar(select(UserAccount.id).where(UserAccount.senior_id == senior_id))
             session.add(invitation)
             session.flush()
             result = model_dict(invitation)
@@ -710,10 +681,10 @@ class VoCareService:
             link = SeniorFamilyLink(
                 senior_id=invitation.senior_id,
                 family_member_id=user.profile_id,
-                can_view_health=invitation.can_view_health,
-                can_receive_alerts=invitation.can_receive_alerts,
+                **{field: False for field in self.FAMILY_PERMISSION_FIELDS.values()},
             )
             invitation.use_count += 1
+            invitation.used_at = now
             session.add(link)
             session.flush()
             return model_dict(link)

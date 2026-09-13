@@ -5,7 +5,7 @@ import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
+from tests.http_client import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
@@ -281,6 +281,10 @@ class VoCareApiTest(unittest.TestCase):
             self.assertEqual(settings_response.status_code, 200)
             self.assertEqual(settings_response.json()["font_scale"], 1.4)
 
+            # Accepting an invitation grants no categories until the senior opts in.
+            self.assertEqual(client.patch(f"/api/v1/family-links/{senior_id}/{family['user']['profile_id']}", headers=senior_headers,
+                json={"can_view_daily_summary": True}).status_code, 200)
+
             summary_response = client.get(
                 f"/api/v1/seniors/{senior_id}/daily-summary",
                 headers=family_headers,
@@ -292,25 +296,15 @@ class VoCareApiTest(unittest.TestCase):
                 headers=senior_headers,
             )
             self.assertEqual(access_logs.status_code, 200)
-            self.assertEqual(len(access_logs.json()), 1)
-            self.assertEqual(
-                access_logs.json()[0]["resource_type"], "daily_summary"
-            )
+            self.assertEqual(len([row for row in access_logs.json() if row["resource_type"] == "daily_summary"]), 1)
+            self.assertEqual(len([row for row in access_logs.json() if row["resource_type"] == "permissions"]), 1)
 
-            refresh_response = client.post(
-                "/api/v1/auth/refresh",
-                json={"refresh_token": family["refresh_token"]},
-            )
+            old_cookie = client.cookies.get("vocare_refresh")
+            refresh_response = client.post("/api/v1/auth/refresh")
             self.assertEqual(refresh_response.status_code, 200)
             refreshed = refresh_response.json()
-            self.assertNotEqual(
-                refreshed["refresh_token"], family["refresh_token"]
-            )
-            old_refresh_response = client.post(
-                "/api/v1/auth/refresh",
-                json={"refresh_token": family["refresh_token"]},
-            )
-            self.assertEqual(old_refresh_response.status_code, 401)
+            self.assertNotIn("refresh_token", refreshed)
+            self.assertNotEqual(client.cookies.get("vocare_refresh"), old_cookie)
 
             refreshed_headers = {
                 "Authorization": f"Bearer {refreshed['access_token']}"

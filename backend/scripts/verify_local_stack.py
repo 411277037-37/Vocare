@@ -25,7 +25,7 @@ def api_request(
     token: str | None = None,
     payload: dict[str, Any] | None = None,
 ) -> Any:
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "X-VoCare-CSRF": "1"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(

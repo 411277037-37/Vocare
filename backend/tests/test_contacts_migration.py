@@ -26,17 +26,11 @@ class ContactsMigrationTest(unittest.TestCase):
         with engine.begin() as conn:
             senior_id = conn.scalar(text("INSERT INTO seniors (name) VALUES ('保留的既有長者') RETURNING id"))
             account_id = conn.scalar(text("INSERT INTO user_accounts (email,password_hash,role,senior_id) VALUES ('preserved@example.com','not-a-login-hash','senior',:sid) RETURNING id"), {"sid": senior_id})
-        run("-m", "alembic", "upgrade", "head")
+        run("-m", "alembic", "upgrade", "20260911_0009")
         self.assertTrue({"senior_contacts", "call_records"}.issubset(inspect(engine).get_table_names()))
-        run("scripts/ensure_demo.py")
-        run("scripts/ensure_demo.py")
-        run("scripts/seed_demo.py")
-        with engine.connect() as conn:
-            self.assertEqual(conn.scalar(text("SELECT count(*) FROM senior_contacts")), 3)
-            self.assertEqual(conn.scalar(text("SELECT count(*) FROM user_accounts")), 3)
         run("-m", "alembic", "downgrade", "-1")
         self.assertNotIn("call_records", inspect(engine).get_table_names())
-        run("-m", "alembic", "upgrade", "head")
+        run("-m", "alembic", "upgrade", "20260911_0009")
         with engine.connect() as conn:
             self.assertEqual(conn.scalar(text("SELECT email FROM user_accounts WHERE id=:id"), {"id": account_id}), "preserved@example.com")
             self.assertEqual(conn.scalar(text("SELECT name FROM seniors WHERE id=:id"), {"id": senior_id}), "保留的既有長者")

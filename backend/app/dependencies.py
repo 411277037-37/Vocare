@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.database import transaction
+from app.config import settings
 from app.models import AuthSession, UserAccount
 from app.schemas import AuthUser
 from app.security import InvalidTokenError, decode_access_token
@@ -50,6 +51,7 @@ def get_current_user(
             or auth_session is None
             or auth_session.account_id != account.id
             or auth_session.revoked_at is not None
+            or (auth_session.is_demo and not settings.demo_mode)
             or auth_session.expires_at <= datetime.now(timezone.utc)
         ):
             raise HTTPException(
@@ -59,6 +61,8 @@ def get_current_user(
             )
         return AuthUser(
             account_id=account.id,
+            email_verified=account.email_verified,
+            is_demo=auth_session.is_demo,
             email=account.email,
             role=account.role,
             profile_id=expected_profile_id,

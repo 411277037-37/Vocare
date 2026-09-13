@@ -1,5 +1,8 @@
 "use client";
 
+import { AuthGate } from "./auth-gate";
+import type { LoginSession } from "./auth-session";
+
 import { CallDialog, FamilyContactHistory } from "./contact-calls";
 import type { CallSource } from "./vocare-api";
 import { isEmergencyCallCommand } from "./contact-matching";
@@ -55,13 +58,11 @@ import {
   type ApiMessage,
   type ApiReminder,
   type ApiReminderNotification,
-  type ApiSession,
   type ApiSeniorSettings,
   type DailySummary,
   type FamilyPermissionField,
   type MedicationScanItem,
   type WeeklyTrendSummary,
-  loginDemo,
   vocareApi,
 } from "./vocare-api";
 
@@ -321,8 +322,12 @@ async function optimizeMedicationImage(file: File): Promise<string> {
   return canvas.toDataURL("image/jpeg", 0.82);
 }
 
-export default function HomePage() {
-  const [screen, setScreen] = useState<Screen>("face");
+export default function AuthenticatedPage() {
+  return <AuthGate>{(session, seniorId, familyId) => <HomePage key={`${session.accountId}:${seniorId}:${familyId}`} session={session} seniorId={seniorId} familyMemberId={familyId} />}</AuthGate>;
+}
+
+function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession; seniorId: number; familyMemberId: number }) {
+  const [screen, setScreen] = useState<Screen>(session.role === "family" ? "family" : "face");
   const [section, setSection] = useState<SectionId>("overview");
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -343,8 +348,8 @@ export default function HomePage() {
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [apiStatus, setApiStatus] = useState<"connecting" | "connected" | "error">("connecting");
   const [apiMessage, setApiMessage] = useState("正在連接本機後端");
-  const [seniorSession, setSeniorSession] = useState<ApiSession | null>(null);
-  const [familySession, setFamilySession] = useState<ApiSession | null>(null);
+  const seniorSession = session.role === "senior" ? session : null;
+  const familySession = session.role === "family" ? session : null;
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null);
   const [weeklyTrend, setWeeklyTrend] = useState<WeeklyTrendSummary | null>(null);
   const [lifeStatuses, setLifeStatuses] = useState<ApiLifeStatus[]>([]);
@@ -415,15 +420,21 @@ export default function HomePage() {
       .slice(0, 6);
   }, [alerts, reminderNotifications, reminders, lifeStatuses, checkIns]);
 
-  const syncSharedData = useCallback(async (senior: ApiSession, family: ApiSession) => {
+  const syncSharedData = useCallback(async () => {
     const today = localDateString();
-    const [permissions, backendSettings, backendAccessLogs, backendPendingNotifications] = await Promise.all([
-      vocareApi.familyLink(family, senior.profileId, family.profileId),
-      vocareApi.seniorSettings(senior, senior.profileId),
-      vocareApi.accessLogs(senior, senior.profileId, 50),
-      vocareApi.reminderNotifications(senior, senior.profileId, { pendingOnly: true }),
+    const link = familyMemberId ? await vocareApi.familyLink(session, seniorId, familyMemberId) : null;
+    setFamilyPermissions(link);
+    // Owners read their own data. Family categories retain the server's flags.
+    const permissions = session.role === "senior" ? {
+      can_view_schedule: true, can_view_health: true, can_view_life_status: true,
+      can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
+      can_use_messages: !!link?.can_use_messages,
+    } : link!;
+    const [backendSettings, backendAccessLogs, backendPendingNotifications] = await Promise.all([
+      session.role === "senior" ? vocareApi.seniorSettings(session, seniorId) : Promise.resolve(null),
+      session.role === "senior" ? vocareApi.accessLogs(session, seniorId, 50) : Promise.resolve([]),
+      session.role === "senior" ? vocareApi.reminderNotifications(session, seniorId, { pendingOnly: true }) : Promise.resolve([]),
     ]);
-    setFamilyPermissions(permissions);
     setSeniorSettings(backendSettings);
     setAccessLogs(backendAccessLogs);
     setPendingNotifications(backendPendingNotifications);
@@ -437,8 +448,8 @@ export default function HomePage() {
     if (!permissions.can_view_daily_summary) { setDailySummary(null); setWeeklyTrend(null); }
     setSettings((value) => ({
       ...value,
-      camera: backendSettings.camera_enabled,
-      microphone: backendSettings.microphone_enabled,
+      camera: backendSettings?.camera_enabled ?? false,
+      microphone: backendSettings?.microphone_enabled ?? false,
     }));
 
     const [
@@ -453,16 +464,16 @@ export default function HomePage() {
       backendMessages,
       backendNotificationHistory,
     ] = await Promise.all([
-      permissions.can_view_schedule ? vocareApi.reminders(family, senior.profileId) : Promise.resolve([]),
-      permissions.can_view_health ? vocareApi.medications(family, senior.profileId) : Promise.resolve([]),
-      permissions.can_view_health ? vocareApi.medicationSchedule(family, senior.profileId, today) : Promise.resolve([]),
-      permissions.can_view_life_status ? vocareApi.lifeStatuses(family, senior.profileId, today) : Promise.resolve([]),
-      permissions.can_view_safety_status ? vocareApi.checkIns(family, senior.profileId, today) : Promise.resolve([]),
-      permissions.can_receive_alerts ? vocareApi.alerts(family, senior.profileId) : Promise.resolve([]),
-      permissions.can_view_daily_summary ? vocareApi.dailySummary(family, senior.profileId, today) : Promise.resolve(null),
-      permissions.can_view_daily_summary ? vocareApi.weeklyTrend(family, senior.profileId, today) : Promise.resolve(null),
-      permissions.can_use_messages ? vocareApi.messages(family, senior.profileId, family.profileId) : Promise.resolve([]),
-      permissions.can_view_schedule ? vocareApi.reminderNotifications(family, senior.profileId, { date: today }) : Promise.resolve([]),
+      permissions.can_view_schedule ? vocareApi.reminders(session, seniorId) : Promise.resolve([]),
+      permissions.can_view_health ? vocareApi.medications(session, seniorId) : Promise.resolve([]),
+      permissions.can_view_health ? vocareApi.medicationSchedule(session, seniorId, today) : Promise.resolve([]),
+      permissions.can_view_life_status ? vocareApi.lifeStatuses(session, seniorId, today) : Promise.resolve([]),
+      permissions.can_view_safety_status ? vocareApi.checkIns(session, seniorId, today) : Promise.resolve([]),
+      permissions.can_receive_alerts ? vocareApi.alerts(session, seniorId) : Promise.resolve([]),
+      permissions.can_view_daily_summary ? vocareApi.dailySummary(session, seniorId, today) : Promise.resolve(null),
+      permissions.can_view_daily_summary ? vocareApi.weeklyTrend(session, seniorId, today) : Promise.resolve(null),
+      permissions.can_use_messages ? vocareApi.messages(session, seniorId, familyMemberId) : Promise.resolve([]),
+      permissions.can_view_schedule ? vocareApi.reminderNotifications(session, seniorId, { date: today }) : Promise.resolve([]),
     ]).catch((error) => {
       setReminders([]); setMedicines([]); setLifeStatuses([]); setCheckIns([]);
       setAlerts([]); setMessages([]); setReminderNotifications([]);
@@ -503,7 +514,7 @@ export default function HomePage() {
     setLastSyncedAt(new Date());
     setApiStatus("connected");
     setApiMessage("本機後端已連線・兩端資料已同步");
-  }, []);
+  }, [session, seniorId, familyMemberId]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -558,36 +569,9 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
-
-    async function connectToBackend() {
-      try {
-        const [senior, family] = await Promise.all([
-          loginDemo("senior"),
-          loginDemo("family"),
-        ]);
-        if (!active) return;
-        setSeniorSession(senior);
-        setFamilySession(family);
-        await syncSharedData(senior, family);
-      } catch (error) {
-        if (!active) return;
-        setApiStatus("error");
-        setApiMessage(error instanceof Error ? error.message : "無法連接本機後端");
-      }
-    }
-
-    void connectToBackend();
-    return () => {
-      active = false;
-    };
-  }, [syncSharedData]);
-
-  useEffect(() => {
-    if (!seniorSession || !familySession) return;
-    let active = true;
     const refresh = async () => {
       try {
-        await syncSharedData(seniorSession, familySession);
+        await syncSharedData();
       } catch (error) {
         if (!active) return;
         setApiStatus("error");
@@ -603,7 +587,7 @@ export default function HomePage() {
       window.clearInterval(timer);
       window.removeEventListener("focus", onFocus);
     };
-  }, [screen, seniorSession, familySession, syncSharedData]);
+  }, [screen, syncSharedData]);
 
 
   useEffect(() => {
@@ -757,13 +741,13 @@ export default function HomePage() {
 
   async function analyzeMedicationBag() {
     const session = medicationEditorRole === "family" ? familySession : seniorSession;
-    if (!session || !seniorSession) return showToast("本機後端尚未連線");
+    if (!session) return showToast("本機後端尚未連線");
     if (!medicationImageDataUrl) return showToast("請先拍攝或選擇藥袋照片");
     setMedicationScanState("analyzing");
     try {
       const result = await vocareApi.analyzeMedicationImage(
         session,
-        seniorSession.profileId,
+        seniorId,
         medicationImageDataUrl,
       );
       setMedicationScanWarnings(result.warnings);
@@ -789,7 +773,7 @@ export default function HomePage() {
 
   async function saveMedicationDrafts() {
     const session = medicationEditorRole === "family" ? familySession : seniorSession;
-    if (!session || !seniorSession) return showToast("本機後端尚未連線");
+    if (!session) return showToast("本機後端尚未連線");
     if (!medicationDrafts.length) return showToast("目前沒有可以儲存的用藥資訊");
     const normalized = medicationDrafts.map((draft) => ({
       ...draft,
@@ -803,13 +787,13 @@ export default function HomePage() {
     }
     try {
       await Promise.all(normalized.map((draft) => vocareApi.createMedication(session, {
-        senior_id: seniorSession.profileId,
+        senior_id: seniorId,
         name: draft.name.trim(),
         dosage: draft.dosage.trim(),
         instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；") || null,
         reminder_times: draft.reminderTimes,
       })));
-      await syncSharedData(seniorSession, familySession ?? session);
+      await syncSharedData();
       closeOverlay();
       showToast("用藥資訊已確認並建立提醒");
     } catch (error) {
@@ -818,15 +802,15 @@ export default function HomePage() {
   }
 
   async function askFamilyToSetMedication() {
-    if (!seniorSession || !familySession) return showToast("本機後端尚未連線");
+    if (!seniorSession || !familyMemberId) return showToast("本機後端尚未連線");
     try {
       await vocareApi.createMessage(seniorSession, {
-        senior_id: seniorSession.profileId,
-        family_member_id: familySession.profileId,
+        senior_id: seniorId,
+        family_member_id: familyMemberId,
         sender_role: "senior",
         content: "請協助我新增或確認用藥資訊。",
       });
-      await syncSharedData(seniorSession, familySession);
+      await syncSharedData();
       closeOverlay();
       showToast("已通知家屬協助設定用藥");
     } catch (error) {
@@ -861,7 +845,7 @@ export default function HomePage() {
     setVoiceReply("");
     setVoiceState("thinking");
     try {
-      const response = await vocareApi.assistantReply(seniorSession, seniorSession.profileId, voiceText);
+      const response = await vocareApi.assistantReply(seniorSession, seniorId, voiceText);
       setVoiceReply(response.reply);
       setVoiceState("reply");
       speakAssistantReply(response.reply);
@@ -903,23 +887,22 @@ export default function HomePage() {
   }
 
   async function refreshDailySummary() {
-    if (!familySession || !seniorSession) return;
-    await syncSharedData(seniorSession, familySession);
+    await syncSharedData();
   }
 
   async function sendFamilyMessage() {
     const content = familyMessage.trim();
     if (!content) return showToast("請先輸入留言內容");
-    if (!familySession || !seniorSession) return showToast("本機後端尚未連線");
+    if (!familySession) return showToast("本機後端尚未連線");
     try {
       await vocareApi.createMessage(familySession, {
-        senior_id: seniorSession.profileId,
-        family_member_id: familySession.profileId,
+        senior_id: seniorId,
+        family_member_id: familyMemberId,
         sender_role: "family",
         content,
       });
       setFamilyMessage("");
-      await syncSharedData(seniorSession, familySession);
+      await syncSharedData();
       showToast("留言已同步到老人端");
     } catch (error) {
       showApiError(error, "留言傳送失敗");
@@ -927,15 +910,15 @@ export default function HomePage() {
   }
 
   async function sendSeniorReply() {
-    if (!familySession || !seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession || !familyMemberId) return showToast("本機後端尚未連線");
     try {
       await vocareApi.createMessage(seniorSession, {
-        senior_id: seniorSession.profileId,
-        family_member_id: familySession.profileId,
+        senior_id: seniorId,
+        family_member_id: familyMemberId,
         sender_role: "senior",
         content: "我很好，妳放心。",
       });
-      await syncSharedData(seniorSession, familySession);
+      await syncSharedData();
       showToast("語音回覆已同步到照顧端");
     } catch (error) {
       showApiError(error, "回覆傳送失敗");
@@ -947,17 +930,17 @@ export default function HomePage() {
   }
 
   async function updateFamilyPermission(key: FamilyPermissionField, enabled: boolean) {
-    if (!seniorSession || !familySession || !familyPermissions) return showToast("本機後端尚未連線");
+    if (!seniorSession || !familyMemberId || !familyPermissions) return showToast("本機後端尚未連線");
     setSavingPermission(key);
     try {
       const updated = await vocareApi.updateFamilyLink(
         seniorSession,
-        seniorSession.profileId,
-        familySession.profileId,
+        seniorId,
+        familyMemberId,
         { [key]: enabled },
       );
       setFamilyPermissions(updated);
-      await syncSharedData(seniorSession, familySession);
+      await syncSharedData();
       showToast("授權設定已儲存");
     } catch (error) {
       showApiError(error, "授權設定儲存失敗，已保留原設定");
@@ -971,7 +954,7 @@ export default function HomePage() {
     try {
       const updated = await vocareApi.updateSeniorSettings(
         seniorSession,
-        seniorSession.profileId,
+        seniorId,
         { [key === "camera" ? "camera_enabled" : "microphone_enabled"]: enabled },
       );
       setSeniorSettings(updated);
@@ -988,7 +971,7 @@ export default function HomePage() {
     try {
       const scheduledAt = new Date(`${localDateString()}T${newReminder.time}:00+08:00`);
       const created = await vocareApi.createReminder(seniorSession, {
-        senior_id: seniorSession.profileId,
+        senior_id: seniorId,
         reminder_type: "appointment",
         title: newReminder.title.trim(),
         description: newReminder.note.trim() || "由長者端新增",
@@ -1030,7 +1013,7 @@ export default function HomePage() {
     if (!seniorSession) return showToast("本機後端尚未連線");
     try {
       await vocareApi.createCheckIn(seniorSession, {
-        senior_id: seniorSession.profileId,
+        senior_id: seniorId,
         status: "safe",
         note: "本人從 VoCare 前端回報平安",
       });
@@ -1052,14 +1035,14 @@ export default function HomePage() {
     }
     try {
       await vocareApi.createCheckIn(seniorSession, {
-        senior_id: seniorSession.profileId,
+        senior_id: seniorId,
         status: "need_help",
         help_type: helpType,
         note,
       });
       showToast("已將求助通知家屬");
       if (familySession) {
-        void syncSharedData(seniorSession, familySession).catch(() => undefined);
+        void syncSharedData().catch(() => undefined);
       }
       return true;
     } catch (error) {
@@ -1069,10 +1052,10 @@ export default function HomePage() {
   }
 
   async function handleAlert(alert: ApiAlert, status: "acknowledged" | "resolved") {
-    if (!familySession || !seniorSession) return showToast("本機後端尚未連線");
+    if (!familySession) return showToast("本機後端尚未連線");
     try {
       await vocareApi.updateAlert(familySession, alert.id, status);
-      await syncSharedData(seniorSession, familySession);
+      await syncSharedData();
       showToast(status === "acknowledged" ? "已保存查看紀錄" : "警報已處理並永久保存");
     } catch (error) {
       showApiError(error, "警報狀態更新失敗");
@@ -1081,7 +1064,7 @@ export default function HomePage() {
 
   async function saveLifeReport() {
     if (!seniorSession) return showToast("本機後端尚未連線");
-    const common = { senior_id: seniorSession.profileId, recorded_at: new Date().toISOString() };
+    const common = { senior_id: seniorId, recorded_at: new Date().toISOString() };
     const reports: Record<string, string | number | null>[] = [];
     if (lifeChecks.meal) reports.push({ ...common, category: "meal", meal_status: "finished", note: "本人回報已吃飯" });
     if (lifeChecks.sleep) reports.push({ ...common, category: "sleep", sleep_hours: 7.5, note: "本人回報昨晚睡得還可以" });
@@ -1152,7 +1135,7 @@ export default function HomePage() {
               "已略過，紀錄已寫入後端",
       );
       if (familySession) {
-        void syncSharedData(seniorSession, familySession).catch(() => undefined);
+        void syncSharedData().catch(() => undefined);
       }
     } catch (error) {
       showApiError(error, "提醒狀態更新失敗");
@@ -1332,15 +1315,15 @@ export default function HomePage() {
       </section>
       {renderWeeklyTrend()}
     </>;
-    if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以查看 Demo 通話紀錄。</p></div><button className="urgent-button family-phone" onClick={() => { startCallFlow(); }}><Phone />Demo 通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><textarea className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder="例如：爸，記得吃午餐，晚上我再打電話給你。" /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給爸爸</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "家屬" : "長者"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div><FamilyContactHistory session={familySession} seniorId={seniorSession?.profileId ?? 0} allowed={!!familyPermissions?.can_use_messages} /></>;
+    if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以查看 Demo 通話紀錄。</p></div><button className="urgent-button family-phone" onClick={() => { startCallFlow(); }}><Phone />Demo 通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><textarea className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder="例如：爸，記得吃午餐，晚上我再打電話給你。" /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給爸爸</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "家屬" : "長者"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div><FamilyContactHistory session={familySession} seniorId={seniorId} allowed={!!familyPermissions?.can_use_messages} /></>;
     if (id === "family-device") return <><section className="section-hero"><div><p className="eyebrow">DEVICE STATUS</p><h1>裝置狀態</h1><p>此分類已獲授權，但真實裝置遙測尚未串接，目前不顯示模擬正常狀態。</p></div></section></>;
     return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
   }
 
   function renderFamilyPortal() {
     return <section className="dashboard-shell family-portal">
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><span>美</span><div><strong>家屬</strong><small>吳爸爸的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i>{pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回長者端</button></div></aside>
-      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand"><span className="brand-dot" />VoCare 家屬端</div><button onClick={() => setScreen("face")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><span>美</span><div><strong>家屬</strong><small>吳爸爸的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i>{pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
+      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand"><span className="brand-dot" />VoCare 家屬端</div><button onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
   }
 
@@ -1430,8 +1413,8 @@ export default function HomePage() {
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
-      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={section === id ? "active" : ""} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span>{id === "family" && <i>1</i>}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => setScreen("family")}><Users />前往家屬端</button><button className="back-face" onClick={() => setScreen("face")}><ChevronLeft />返回陪伴畫面</button></div></aside>
-      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button onClick={() => setScreen("face")}><Home /></button></header><div className="content-inner">{section === "overview" ? renderOverview() : renderSectionPage(section)}</div></div>
+      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={section === id ? "active" : ""} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span>{id === "family" && <i>1</i>}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "family" ? setScreen("family") : showToast("請登出後以家屬帳號登入；展示模式可使用上方切換展示身分")}><Users />前往家屬端</button><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
+      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{section === "overview" ? renderOverview() : renderSectionPage(section)}</div></div>
     </section>}
 
     {overlay === "voice" && <div className="overlay" onMouseDown={closeOverlay}>
@@ -1472,7 +1455,7 @@ export default function HomePage() {
 
     {overlay === "medication-reminder" && dueNotification && <div className="overlay medication-reminder-overlay"><section className="dialog medication-reminder-dialog"><span className="reminder-pill">{dueNotification.source_type === "medication" ? <Pill /> : <CalendarClock />}</span><p className="eyebrow">{dueNotification.source_type === "medication" ? "MEDICATION REMINDER" : "SCHEDULE REMINDER"}</p><h2>{dueNotification.source_type === "medication" ? "吃藥時間到了" : dueNotification.title}</h2>{dueNotification.source_type === "medication" ? <><strong>{dueNotification.medication_name}・{dueNotification.dosage}</strong><p>使用方式：{dueNotification.instruction ?? "請依照藥袋或醫囑使用"}</p><p>原定時間：{formatUiTime(dueNotification.scheduled_at)}</p><p>備註：{dueNotification.note || "無"}</p></> : <><strong>{formatUiTime(dueNotification.scheduled_at)}{dueNotification.location ? `・${dueNotification.location}` : ""}</strong><p>備註：{dueNotification.description || "無"}</p></>}<button className="repeat-reminder" onClick={() => speakReminderNotification(dueNotification)}><Volume2 />再說一次</button><div className="medication-reminder-actions">{dueNotification.source_type === "medication" ? <><button onClick={() => void handleReminderNotification(dueNotification, "taken")}><Check />已服用</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button><button onClick={() => void handleReminderNotification(dueNotification, "skipped")}><X />略過</button></> : <><button onClick={() => void handleReminderNotification(dueNotification, "completed")}><Check />我知道了</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button></>}</div></section></div>}
 
-    {overlay === "call-select" && <CallDialog allowed={screen !== "family" || !!familyPermissions?.can_use_messages} session={screen === "family" ? familySession : seniorSession} seniorId={seniorSession?.profileId ?? 0} request={callRequest} onClose={closeOverlay} />}
+    {overlay === "call-select" && <CallDialog allowed={screen !== "family" || !!familyPermissions?.can_use_messages} session={screen === "family" ? familySession : seniorSession} seniorId={seniorId} request={callRequest} onClose={closeOverlay} />}
 
     {toast && <div className="toast" role="status"><Check />{toast}</div>}
   </main>;

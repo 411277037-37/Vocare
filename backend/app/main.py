@@ -81,6 +81,13 @@ from app.services import (
 )
 
 
+from app.auth_http import csrf_guard, set_refresh_cookie, clear_refresh_cookie
+from app.auth_sessions import limit_requests
+from app.schemas import RegisterRequest, DemoLoginRequest
+from app.models import UserAccount
+from app.database import transaction
+from sqlalchemy import select
+
 service = VoCareService()
 CurrentUser = Annotated[AuthUser, Depends(get_current_user)]
 logger = logging.getLogger(__name__)
@@ -131,7 +138,7 @@ app.add_middleware(RequestControlsMiddleware)
 install_exception_handlers(app)
 
 
-def _token_response(account: dict, auth_session: dict | None = None) -> dict:
+def _token_response(account: dict, response: Response, auth_session: dict | None = None) -> dict:
     auth_session = auth_session or service.create_auth_session(account["account_id"])
     token, expires_in = create_access_token(
         account_id=account["account_id"],
@@ -139,9 +146,9 @@ def _token_response(account: dict, auth_session: dict | None = None) -> dict:
         profile_id=account["profile_id"],
         session_id=auth_session["session_id"],
     )
+    set_refresh_cookie(response, auth_session["refresh_token"], auth_session["refresh_expires_in"])
     return {
         "access_token": token,
-        "refresh_token": auth_session["refresh_token"],
         "token_type": "bearer",
         "expires_in": expires_in,
         "refresh_expires_in": auth_session["refresh_expires_in"],
@@ -196,8 +203,10 @@ def health_ready(request: Request):
     status_code=status.HTTP_201_CREATED,
     tags=["Authentication"],
 )
-def register_senior(payload: SeniorRegister):
-    return _token_response(service.register_senior(payload.model_dump()))
+def register_senior(payload: SeniorRegister, request: Request, response: Response):
+    csrf_guard(request)
+    limit_requests(service, "register", request.client.host, settings.registration_limit)
+    return _token_response(service.register_senior(payload.model_dump()), response)
 
 
 @app.post(
@@ -206,23 +215,34 @@ def register_senior(payload: SeniorRegister):
     status_code=status.HTTP_201_CREATED,
     tags=["Authentication"],
 )
-def register_family(payload: FamilyRegister):
-    return _token_response(service.register_family(payload.model_dump()))
+def register_family(payload: FamilyRegister, request: Request, response: Response):
+    csrf_guard(request)
+    limit_requests(service, "register", request.client.host, settings.registration_limit)
+    return _token_response(service.register_family(payload.model_dump()), response)
 
 
 @app.post(
     "/api/v1/auth/login", response_model=TokenResponse, tags=["Authentication"]
 )
-def login(payload: LoginRequest):
-    return _token_response(service.authenticate(str(payload.email), payload.password))
+def login(payload: LoginRequest, request: Request, response: Response):
+    csrf_guard(request)
+    limit_requests(service, "login-requests", request.client.host, settings.login_request_limit)
+    return _token_response(service.authenticate(str(payload.email), payload.password, request.client.host), response)
 
 
 @app.post(
     "/api/v1/auth/refresh", response_model=TokenResponse, tags=["Authentication"]
 )
-def refresh_token(payload: RefreshTokenRequest):
-    refreshed = service.refresh_auth_session(payload.refresh_token)
-    return _token_response(refreshed["account"], refreshed)
+def refresh_token(request: Request, response: Response):
+    csrf_guard(request)
+    raw = request.cookies.get(settings.refresh_cookie_name, "")
+    try:
+        refreshed = service.refresh_auth_session(raw)
+    except AuthenticationError:
+        result = error_response(request, status_code=401, code="unauthenticated", message="登入已失效，請重新登入")
+        clear_refresh_cookie(result)
+        return result
+    return _token_response(refreshed["account"], response, refreshed)
 
 
 @app.post(
@@ -230,11 +250,14 @@ def refresh_token(payload: RefreshTokenRequest):
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["Authentication"],
 )
-def logout(current_user: CurrentUser):
+def logout(current_user: CurrentUser, request: Request):
+    csrf_guard(request)
     if current_user.session_id is None:
         raise AuthenticationError("登入工作階段不存在")
     service.revoke_auth_session(current_user.account_id, current_user.session_id)
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    response = Response(status_code=204)
+    clear_refresh_cookie(response)
+    return response
 
 
 @app.post(
@@ -910,3 +933,44 @@ def create_call_record(senior_id: int, payload: CallCreate, current_user: Curren
 @app.patch("/api/v1/call-records/{call_id}", response_model=CallOut, tags=["Demo Calls"])
 def update_call_record(call_id: int, payload: CallUpdate, current_user: CurrentUser):
     return ContactCalls(service).update_call(current_user, call_id, payload.model_dump())
+
+
+@app.post("/api/v1/auth/register", response_model=TokenResponse, status_code=201, tags=["Authentication"])
+def register(payload: RegisterRequest, request: Request, response: Response):
+    csrf_guard(request)
+    limit_requests(service, "register", request.client.host, settings.registration_limit)
+    values = payload.model_dump(exclude={"role"})
+    if payload.role == "senior":
+        values.pop("relationship_label")
+        account = service.register_senior(values)
+    else:
+        account = service.register_family(values)
+    return _token_response(account, response)
+
+
+@app.post("/api/v1/auth/logout-all", status_code=204, tags=["Authentication"])
+def logout_all(request: Request, current_user: CurrentUser):
+    csrf_guard(request)
+    service.revoke_all_auth_sessions(current_user.account_id)
+    response = Response(status_code=204)
+    clear_refresh_cookie(response)
+    return response
+
+
+@app.get("/api/v1/auth/config", tags=["Authentication"])
+def auth_config():
+    return {"demo_mode": settings.demo_mode and settings.app_env == "development"}
+
+
+@app.post("/api/v1/auth/demo", response_model=TokenResponse, tags=["Authentication"])
+def demo_login(payload: DemoLoginRequest, request: Request, response: Response):
+    csrf_guard(request)
+    if not settings.demo_mode or settings.app_env != "development":
+        raise HTTPException(404, "展示模式未開啟")
+    limit_requests(service, "demo", request.client.host, settings.login_request_limit)
+    with transaction(service.session_factory) as db:
+        account = db.scalar(select(UserAccount).where(UserAccount.email == f"{payload.role}@vocare.demo", UserAccount.is_active.is_(True)))
+        if not account:
+            raise AuthenticationError("展示帳號尚未完成 setup")
+        identity = service._account_dict(account)
+    return _token_response(identity, response, service.create_auth_session(identity["account_id"], is_demo=True))

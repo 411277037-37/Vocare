@@ -26,6 +26,12 @@ def validate_security_settings(candidate=None) -> None:
         raise RuntimeError("DATABASE_URL 必須使用 PostgreSQL")
     if current.jwt_algorithm != "HS256":
         raise RuntimeError("目前 JWT_ALGORITHM 只允許 HS256")
+    if "*" in current.allowed_origins:
+        raise RuntimeError("Cookie 登入不可使用萬用 CORS origin")
+    if current.app_env in {"staging", "production"} and current.demo_mode:
+        raise RuntimeError("正式環境不可開啟 DEMO_MODE")
+    if min(current.login_failure_limit, current.auth_window_minutes, current.registration_limit, current.login_request_limit) < 1:
+        raise RuntimeError("登入防護設定必須大於零")
     if len(current.jwt_secret) < 32:
         raise RuntimeError("JWT_SECRET 至少需要 32 個字元")
     if (
@@ -98,6 +104,7 @@ def create_access_token(
         "iss": settings.jwt_issuer,
         "aud": settings.jwt_audience,
         "jti": str(uuid4()),
+        "type": "access",
     }
     return (
         jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm),
@@ -113,14 +120,16 @@ def decode_access_token(token: str) -> dict[str, object]:
             algorithms=[settings.jwt_algorithm],
             audience=settings.jwt_audience,
             issuer=settings.jwt_issuer,
-            options={"require": ["sub", "role", "profile_id", "sid", "iat", "exp"]},
+            options={"require": ["sub", "role", "profile_id", "sid", "iat", "exp", "iss", "aud", "jti", "type"]},
         )
         account_id = int(payload["sub"])
         profile_id = int(payload["profile_id"])
         role = payload["role"]
         session_id = str(payload["sid"])
         if (
-            account_id < 1
+            payload["type"] != "access"
+            or not isinstance(payload["jti"], str)
+            or account_id < 1
             or profile_id < 1
             or role not in {"senior", "family"}
             or len(session_id) != 36

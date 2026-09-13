@@ -29,7 +29,10 @@ services:
     environment: &backend-environment
       APP_ENV: development
       DATABASE_URL: postgresql+psycopg://vocare_user:vocare_password@postgres:5432/vocare
-      JWT_SECRET: vocare-local-development-secret-change-before-any-public-use-2026
+      JWT_SECRET: ${JWT_SECRET:?Generate a JWT_SECRET of at least 32 characters}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
       ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
       ALLOWED_HOSTS: localhost,127.0.0.1,backend,testserver
       API_DOCS_ENABLED: "true"

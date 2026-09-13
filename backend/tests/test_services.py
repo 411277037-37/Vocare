@@ -147,7 +147,7 @@ class VoCareServiceTest(unittest.TestCase):
             session_id=session_id,
         )
         claims = decode_access_token(token)
-        self.assertEqual(expires_in, 3600)
+        self.assertEqual(expires_in, 900)
         self.assertEqual(
             claims,
             {
@@ -311,7 +311,7 @@ class VoCareServiceTest(unittest.TestCase):
             family_user, invitation["invitation_code"]
         )
         self.assertFalse(link["can_view_health"])
-        self.assertTrue(link["can_receive_alerts"])
+        self.assertFalse(link["can_receive_alerts"])
         with self.assertRaises(ConflictError):
             self.service.redeem_family_invitation(
                 family_user, invitation["invitation_code"]

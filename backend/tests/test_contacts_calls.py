@@ -1,16 +1,18 @@
+from dataclasses import replace
+from app.config import settings
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 from uuid import uuid4
 import unittest
 
-from fastapi.testclient import TestClient
+from tests.http_client import TestClient
 from sqlalchemy import select
 from sqlalchemy.exc import OperationalError
 
 import app.main as main_module
 from app.contact_schemas import normalize_phone
-from app.models import SeniorContact
+from app.models import SeniorContact, UserAccount
 from scripts.seed_contacts import ensure_demo_contacts
 import tests.test_api as api_tests
 
@@ -32,8 +34,8 @@ class ContactsCallsTest(unittest.TestCase):
             self.assertEqual(response.status_code, 201, response.text)
             data = response.json()
             return data["user"], {"Authorization": f"Bearer {data['access_token']}"}
-        self.senior, self.sh = register("senior", "senior@vocare.demo")
-        self.family, self.fh = register("family", "family@vocare.demo")
+        self.senior, self.sh = register("senior", "contacts-senior@example.com")
+        self.family, self.fh = register("family", "contacts-family@example.com")
         self.other, self.oh = register("senior", "other@example.com")
         self.sid = self.senior["profile_id"]
         self.base = f"/api/v1/seniors/{self.sid}"
@@ -181,7 +183,11 @@ class ContactsCallsTest(unittest.TestCase):
         self.assertIsNone(record["provider_reference"])
         self.assertEqual(self.client.post(self.base + "/call-records", headers=self.sh, json={**payload, "emergency_confirmed": True, "is_demo": False}).status_code, 422)
 
+    @patch("scripts.seed_contacts.settings", replace(settings, app_env="development"))
     def test_demo_seed_idempotent_and_production_guard(self):
+        with self.session_factory.begin() as db:
+            db.get(UserAccount, self.senior["account_id"]).email = "senior@vocare.demo"
+            db.get(UserAccount, self.family["account_id"]).email = "family@vocare.demo"
         ensure_demo_contacts(main_module.service)
         ensure_demo_contacts(main_module.service)
         with self.session_factory() as session:
