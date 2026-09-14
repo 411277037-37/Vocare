@@ -9,3 +9,16 @@ vocare-*.manifest.json
 .vocare-metrics/
 vocare-backup-metrics.json
 .vocare-backup-metrics.lock
+
+# Production credentials and private release evidence
+.env.*
+!.env.example
+!.env.production.example
+secrets/
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+release-manifests/

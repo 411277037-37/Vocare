@@ -113,6 +113,8 @@ async def _reminder_scan_loop() -> None:
 async def lifespan(_: FastAPI):
     validate_security_settings()
     check_database()
+    if settings.app_env == "production":
+        check_schema_revision()
     reminder_task = asyncio.create_task(_reminder_scan_loop())
     try:
         yield

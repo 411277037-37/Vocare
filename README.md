@@ -108,3 +108,7 @@ chmod +x start-local.sh stop-local.sh verify-local.sh reset-demo.sh
 參閱 [完整維運文件](backend/docs/OPERATIONS_OBSERVABILITY.md)：手動 PostgreSQL custom-format 備份、manifest/checksum、隔離還原演練、opt-in 自動備份、保留政策 dry-run、Request ID、live/ready、受保護 metrics 與安全暫存清理。
 
 沒有新增業務稽核或 Session 系統；DataAccessLog 與照護資料不會自動清除。最新 migration head 仍為 `20260913_0011`。
+
+## 第九階段：正式環境準備
+
+[Production Readiness、Secrets 與 Release／Rollback 文件](backend/docs/PRODUCTION_READINESS.md)。本階段僅驗證與產生計畫，不部署；正式設定模板為專案根目錄的 `.env.production.example`，不可填入真實 Secret 後提交。

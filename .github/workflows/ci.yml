@@ -80,6 +80,19 @@ jobs:
       - name: Complete backend regression (AI calls mocked)
         working-directory: backend
         run: python -m pytest -q --ignore=tests/test_contacts_migration.py --ignore=tests/test_auth_migration.py --ignore=tests/test_operations_backup.py
+      - name: Production configuration and read-only smoke contract
+        working-directory: backend
+        run: python -m pytest -q tests/test_production.py
+      - name: Production compose configuration (generated fixtures only)
+        run: python backend/scripts/verify_production_ci.py --compose
+      - name: Build production backend image (no push)
+        run: docker build -t vocare-ci:${{ github.sha }} backend
+      - name: Production image startup configuration (network disabled)
+        run: python backend/scripts/verify_production_ci.py --image vocare-ci:${{ github.sha }}
+      - name: Release and rollback plans only
+        run: |
+          python backend/scripts/release_plan.py release --image vocare-ci:${{ github.sha }} --dry-run
+          python backend/scripts/release_plan.py rollback --image vocare-ci:${{ github.sha }} --previous-revision 20260913_0011 --dry-run
       - name: Always clean isolated test data (no backup artifacts)
         if: always()
         run: |
@@ -93,6 +106,8 @@ jobs:
           exit "$cleanup_status"
   frontend:
     runs-on: ubuntu-latest
+    env:
+      VITE_API_BASE_URL: https://api.example.com/api/v1
     defaults:
       run:
         working-directory: frontend

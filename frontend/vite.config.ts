@@ -1,3 +1,4 @@
+import { productionApiUrl, productionFrameworkBases } from "./build/production-policy.mjs";
 import vinext from "vinext";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
@@ -35,7 +36,8 @@ const localBindingConfig = {
     : [],
 };
 
-export default defineConfig(async () => {
+export default defineConfig(async ({ command }) => {
+  productionApiUrl(process.env, command === "build");
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= "false";
@@ -46,6 +48,7 @@ export default defineConfig(async () => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    envFile: command === "build" ? false : undefined,
     server: {
       host: "0.0.0.0",
       allowedHosts: ["terminal.local", "localhost", "127.0.0.1"],
@@ -66,6 +69,7 @@ export default defineConfig(async () => {
     plugins: [
       vinext(),
       sites(),
+      productionFrameworkBases(),
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,

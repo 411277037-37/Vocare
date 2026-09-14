@@ -28,14 +28,8 @@ class RuntimeConfigurationTest(unittest.TestCase):
         self.assertEqual(heads, ["20260913_0011"])
 
     def test_valid_production_settings_pass(self) -> None:
-        production = replace(
-            settings,
-            app_env="production",
-            jwt_secret="a-production-secret-that-is-longer-than-32-characters",
-            allowed_origins=("https://vocare.example.com",),
-            allowed_hosts=("api.vocare.example.com",),
-            password_reset_expose_token=False,
-        )
+        from tests.production_fixtures import production_settings
+        production = production_settings()
         validate_security_settings(production)
 
     def test_production_rejects_unsafe_defaults(self) -> None:

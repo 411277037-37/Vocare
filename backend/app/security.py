@@ -20,7 +20,9 @@ class InvalidTokenError(Exception):
 
 def validate_security_settings(candidate=None) -> None:
     current = candidate or settings
-    if current.app_env not in {"development", "test", "staging", "production"}:
+    from app.production import validate_production_settings
+    validate_production_settings(current)
+    if current.app_env not in {"local", "development", "test", "staging", "production"}:
         raise RuntimeError("APP_ENV 必須是 development、test、staging 或 production")
     if not current.database_url.startswith("postgresql+"):
         raise RuntimeError("DATABASE_URL 必須使用 PostgreSQL")
@@ -35,7 +37,7 @@ def validate_security_settings(candidate=None) -> None:
     if len(current.jwt_secret) < 32:
         raise RuntimeError("JWT_SECRET 至少需要 32 個字元")
     if (
-        current.app_env not in {"development", "test"}
+        current.app_env not in {"local", "development", "test"}
         and current.jwt_secret.startswith("development-only-")
     ):
         raise RuntimeError("正式環境不可沿用範例 JWT_SECRET")
@@ -46,7 +48,7 @@ def validate_security_settings(candidate=None) -> None:
     if current.password_reset_token_expire_minutes < 5:
         raise RuntimeError("PASSWORD_RESET_TOKEN_EXPIRE_MINUTES 至少需要 5 分鐘")
     if (
-        current.app_env not in {"development", "test"}
+        current.app_env not in {"local", "development", "test"}
         and current.password_reset_expose_token
     ):
         raise RuntimeError("正式環境不可在 API 回傳密碼重設 Token")

@@ -30,6 +30,17 @@ OPERATIONS = {"reminder_scan", "email", "backup", "cleanup", "backup_retention",
 
 def report_error(operation, operation_id):
     """Optional JSON error webhook; deliberately never accepts an exception/request."""
+    if settings.sentry_dsn:
+        try:
+            from app.production import sentry_endpoint
+            endpoint, key = sentry_endpoint(settings.sentry_dsn)
+            httpx.post(endpoint, headers={"X-Sentry-Auth": "Sentry sentry_version=7, sentry_key=" + key},
+                json={"event_id": uuid4().hex, "timestamp": datetime.now(timezone.utc).isoformat(),
+                      "platform": "python", "level": "error", "message": "operation_failed",
+                      "tags": {"operation": operation if operation in OPERATIONS else "http", "operation_id": operation_id}},
+                timeout=2, follow_redirects=False)
+        except Exception:
+            pass
     dsn = settings.error_tracking_dsn
     if not dsn: return
     try:

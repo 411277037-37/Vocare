@@ -63,6 +63,11 @@ def configure_logging() -> None:
         logging.getLogger(name).disabled = True
     for handler in root.handlers:
         handler.setFormatter(formatter)
+    # Uvicorn installs non-propagating handlers before importing the app.
+    # Apply the same allowlist there so startup exceptions cannot bypass it.
+    for name in ("uvicorn", "uvicorn.error"):
+        for handler in logging.getLogger(name).handlers:
+            handler.setFormatter(formatter)
 
 
 def safe_method(request):

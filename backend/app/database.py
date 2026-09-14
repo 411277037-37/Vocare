@@ -17,6 +17,7 @@ def create_database_engine(database_url: str | None = None) -> Engine:
         if os.getenv("VOCARE_TEST_EPHEMERAL_PGLITE") == "1"
         else {}
     )
+    connect_args["connect_timeout"] = settings.database_connect_timeout_seconds
     return create_engine(
         database_url or settings.database_url,
         pool_pre_ping=True,

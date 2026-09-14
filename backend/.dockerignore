@@ -10,3 +10,22 @@ htmlcov
 backups
 tests
 docs
+
+.env*
+secrets
+*.pem
+*.key
+*.crt
+*.dump
+node_modules
+
+# Docker's bare patterns do not exclude nested Python caches.
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.env*
+**/.git
+**/node_modules
+**/backups
+**/secrets
+**/*.dump

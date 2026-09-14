@@ -11,10 +11,10 @@ def csrf_guard(request: Request):
 
 
 def set_refresh_cookie(response: Response, token: str, max_age: int):
-    response.set_cookie(settings.refresh_cookie_name, token, max_age=max_age, httponly=True, secure=settings.app_env in {"production", "staging"}, samesite="strict", path="/api/v1/auth")
+    response.set_cookie(settings.refresh_cookie_name, token, max_age=max_age, httponly=True, secure=settings.refresh_cookie_secure or settings.app_env in {"production", "staging"}, samesite=settings.refresh_cookie_samesite, path=settings.refresh_cookie_path, domain=settings.refresh_cookie_domain or None)
     response.headers["Cache-Control"] = "no-store"
 
 
 def clear_refresh_cookie(response: Response):
-    response.delete_cookie(settings.refresh_cookie_name, path="/api/v1/auth", httponly=True, secure=settings.app_env in {"production", "staging"}, samesite="strict")
+    response.delete_cookie(settings.refresh_cookie_name, path=settings.refresh_cookie_path, domain=settings.refresh_cookie_domain or None, httponly=True, secure=settings.refresh_cookie_secure or settings.app_env in {"production", "staging"}, samesite=settings.refresh_cookie_samesite)
     response.headers["Cache-Control"] = "no-store"
