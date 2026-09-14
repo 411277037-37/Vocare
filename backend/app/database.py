@@ -51,3 +51,21 @@ def transaction(
 def check_database(database_engine: Engine | None = None) -> None:
     with (database_engine or engine).connect() as connection:
         connection.execute(text("SELECT 1"))
+
+
+def check_schema_revision(database_engine: Engine | None = None) -> None:
+    from pathlib import Path
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+    root = Path(__file__).resolve().parents[1]
+    config = Config(root / "alembic.ini")
+    config.set_main_option("script_location", str(root / "alembic"))
+    required = ScriptDirectory.from_config(config).get_heads()
+    with (database_engine or engine).connect() as connection:
+        current = list(connection.scalars(text("SELECT version_num FROM alembic_version")))
+        if len(required) != 1 or current != required:
+            raise RuntimeError("Migration is not current")
+        from app.models import Base
+        tables = set(connection.scalars(text("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")))
+        if not set(Base.metadata.tables).issubset(tables):
+            raise RuntimeError("Required tables unavailable")

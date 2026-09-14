@@ -6,6 +6,7 @@ import ssl
 from urllib.parse import urlencode, urlsplit
 
 from app.config import settings
+from app.observability import instrument
 
 
 class MailDeliveryError(Exception):
@@ -22,6 +23,7 @@ def validate_mail_settings():
         raise MailDeliveryError("正式寄信服務需要 HTTPS 與 SMTP TLS")
 
 
+@instrument("email")
 def send_account_email(email: str, raw_token: str, purpose: str, minutes: int):
     validate_mail_settings()
     title = "驗證 Email" if purpose == "verify_email" else "重設密碼"

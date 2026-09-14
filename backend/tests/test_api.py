@@ -574,7 +574,7 @@ class VoCareApiTest(unittest.TestCase):
             )
 
     def test_v1_health_error_contract_and_request_controls(self) -> None:
-        with patch.object(main_module, "check_database", return_value=None) as db_check:
+        with patch.object(main_module, "check_database", return_value=None) as db_check, patch.object(main_module, "check_schema_revision", return_value=None):
             with TestClient(main_module.app) as client:
                 live = client.get(
                     "/health/live", headers={"X-Request-ID": "request-123456"}

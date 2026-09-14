@@ -30,6 +30,10 @@ services:
       SMTP_FROM: ${SMTP_FROM:?SMTP_FROM is required}
       SMTP_TLS: "true"
       PUBLIC_FRONTEND_URL: ${PUBLIC_FRONTEND_URL:?PUBLIC_FRONTEND_URL is required}
+      METRICS_ENABLED: ${METRICS_ENABLED:-false}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      ERROR_TRACKING_DSN: ${ERROR_TRACKING_DSN:-}
+      BACKUP_DIRECTORY: /backups
       APP_ENV: production
       DEMO_MODE: "false"
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
@@ -43,6 +47,8 @@ services:
       HSTS_ENABLED: "true"
       LOG_FORMAT: json
       FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    volumes:
+      - vocare_backups:/backups:ro
     ports:
       - "127.0.0.1:8000:8000"
     networks:
@@ -52,11 +58,15 @@ services:
   backup:
     build: .
     profiles: ["backup"]
+    restart: on-failure
+    command: ["schedule"]
     entrypoint: ["python", "scripts/backup_database.py"]
     depends_on:
       postgres:
         condition: service_healthy
     environment:
+      ERROR_TRACKING_DSN: ${ERROR_TRACKING_DSN:-}
+      SECURITY_RETENTION_DAYS: ${SECURITY_RETENTION_DAYS:-30}
       APP_ENV: production
       DEMO_MODE: "false"
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
@@ -68,10 +78,13 @@ services:
       PASSWORD_RESET_EXPOSE_TOKEN: "false"
       BACKUP_DIRECTORY: /backups
       BACKUP_RETENTION_COUNT: ${BACKUP_RETENTION_COUNT:-14}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
     volumes:
       - vocare_backups:/backups
     networks:
       - backend
+      - mail-egress
 
 volumes:
   vocare_postgres_data:

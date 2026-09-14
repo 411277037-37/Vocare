@@ -121,6 +121,12 @@ class Settings:
     access_log_dedupe_seconds: int = int(
         os.getenv("ACCESS_LOG_DEDUPE_SECONDS", "300")
     )
+    metrics_enabled: bool = _env_bool("METRICS_ENABLED", "false")
+    metrics_token: str = os.getenv("METRICS_TOKEN", "")
+    error_tracking_dsn: str = os.getenv("ERROR_TRACKING_DSN", "")
+    backup_retention_days: int = int(os.getenv("BACKUP_RETENTION_DAYS", "30"))
+    backup_interval_seconds: int = int(os.getenv("BACKUP_INTERVAL_SECONDS", "86400"))
+    security_retention_days: int = int(os.getenv("SECURITY_RETENTION_DAYS", "30"))
     backup_directory: str = os.getenv("BACKUP_DIRECTORY", "backups")
     backup_retention_count: int = int(os.getenv("BACKUP_RETENTION_COUNT", "14"))
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")

@@ -1,2 +1,11 @@
 .env
 *.zip
+
+# Private operations data
+backups/
+*.dump
+vocare-*.manifest.json
+.vocare-*.partial
+.vocare-metrics/
+vocare-backup-metrics.json
+.vocare-backup-metrics.lock

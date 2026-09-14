@@ -1,125 +1,81 @@
-from __future__ import annotations
+"""Run from any directory: python backend/scripts/backup_database.py --help."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import argparse
-import os
-import shutil
-import subprocess
-from datetime import datetime, timezone
-from pathlib import Path
-
-from sqlalchemy.engine import make_url
-
+import json
+import logging
+import time
+from uuid import uuid4
 from app.config import settings
+from app.http_controls import configure_logging
+from app.observability import operation
+from app.operations_backup import create_backup, list_backups, verify_backup, retention, restore_backup, restore_drill, backup_lock, OperationsError
+from app.operations_cleanup import cleanup_security_data
+from app.database import SessionLocal
 
 
-def _postgres_environment(database_url: str) -> dict[str, str]:
-    url = make_url(database_url)
-    if not url.drivername.startswith("postgresql") or not url.database:
-        raise RuntimeError("備份只支援包含資料庫名稱的 PostgreSQL DATABASE_URL")
-    environment = os.environ.copy()
-    environment.update(
-        {
-            "PGHOST": url.host or "127.0.0.1",
-            "PGPORT": str(url.port or 5432),
-            "PGUSER": url.username or "",
-            "PGDATABASE": url.database,
-        }
-    )
-    if url.password:
-        environment["PGPASSWORD"] = url.password
-    sslmode = url.query.get("sslmode")
-    if sslmode:
-        environment["PGSSLMODE"] = sslmode
-    return environment
-
-
-def _rotate_backups(output_directory: Path, retention_count: int) -> list[Path]:
-    backups = sorted(
-        output_directory.glob("vocare-*.dump"),
-        key=lambda path: path.stat().st_mtime,
-        reverse=True,
-    )
-    removed: list[Path] = []
-    for old_backup in backups[retention_count:]:
-        old_backup.unlink()
-        removed.append(old_backup)
-    return removed
-
-
-def create_backup(
-    *,
-    database_url: str,
-    output_directory: Path,
-    retention_count: int,
-    timestamp: datetime | None = None,
-) -> Path:
-    if retention_count < 1:
-        raise RuntimeError("retention_count 必須大於 0")
-    pg_dump = shutil.which("pg_dump")
-    pg_restore = shutil.which("pg_restore")
-    if not pg_dump or not pg_restore:
-        raise RuntimeError("找不到 pg_dump 或 pg_restore，請先安裝 PostgreSQL client")
-
-    output_directory.mkdir(parents=True, exist_ok=True)
-    output_directory.chmod(0o700)
-    now = timestamp or datetime.now(timezone.utc)
-    filename = f"vocare-{now.strftime('%Y%m%dT%H%M%SZ')}.dump"
-    final_path = output_directory / filename
-    partial_path = output_directory / f".{filename}.partial"
-    environment = _postgres_environment(database_url)
-
+def main():
+    parser = argparse.ArgumentParser(description="VoCare backup, isolated restore, and security-data maintenance")
+    parser.add_argument("action", nargs="?", default="backup", choices=["backup", "list", "verify", "restore", "drill", "retention", "cleanup", "schedule"])
+    parser.add_argument("--output-directory", type=Path, default=Path(settings.backup_directory))
+    parser.add_argument("--retention-count", type=int, default=settings.backup_retention_count)
+    parser.add_argument("--retention-days", type=int, default=settings.backup_retention_days)
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--target-test-db")
+    parser.add_argument("--confirm-replace-test-db")
+    policy = parser.add_mutually_exclusive_group()
+    policy.add_argument("--apply", action="store_true", help="Apply retention/security cleanup")
+    policy.add_argument("--dry-run", action="store_true", help="Preview retention/security cleanup (default)")
+    parser.add_argument("--security-retention-days", type=int, default=settings.security_retention_days)
+    parser.add_argument("--interval-seconds", type=int, default=settings.backup_interval_seconds)
+    args = parser.parse_args()
+    configure_logging()
     try:
-        subprocess.run(
-            [
-                pg_dump,
-                "--format=custom",
-                "--no-owner",
-                "--no-privileges",
-                "--file",
-                str(partial_path),
-            ],
-            env=environment,
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-        subprocess.run(
-            [pg_restore, "--list", str(partial_path)],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-        if not partial_path.exists() or partial_path.stat().st_size == 0:
-            raise RuntimeError("pg_dump 未產生有效備份檔")
-        partial_path.chmod(0o600)
-        os.replace(partial_path, final_path)
-        _rotate_backups(output_directory, retention_count)
-        return final_path
-    except Exception:
-        partial_path.unlink(missing_ok=True)
-        raise
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="建立並驗證 VoCare PostgreSQL 備份")
-    parser.add_argument(
-        "--output-directory",
-        type=Path,
-        default=Path(settings.backup_directory),
-    )
-    parser.add_argument(
-        "--retention-count",
-        type=int,
-        default=settings.backup_retention_count,
-    )
-    arguments = parser.parse_args()
-    backup_path = create_backup(
-        database_url=settings.database_url,
-        output_directory=arguments.output_directory,
-        retention_count=arguments.retention_count,
-    )
-    print(f"Backup created: {backup_path}")
+        def backup():
+            with operation("backup"):
+                return create_backup(database_url=settings.database_url, output_directory=args.output_directory, retention_count=args.retention_count, retention_days=args.retention_days)
+        if args.action == "schedule":
+            if args.interval_seconds < 60: parser.error("Interval must be at least 60 seconds")
+            while True:
+                backup()
+                time.sleep(args.interval_seconds)
+        elif args.action == "backup":
+            backup()
+        elif args.action == "list":
+            for path, info in list_backups(args.output_directory): print(json.dumps({"file": path.name, "manifest": path.with_suffix('.manifest.json').name, "created_at": info["created_at"], "size_bytes": info["size_bytes"]}))
+        elif args.action == "verify":
+            if not args.archive: parser.error("--archive required")
+            verify_backup(args.archive); print("Backup verified")
+        elif args.action in {"restore", "drill"}:
+            if not args.archive: parser.error("--archive required")
+            with operation("restore"):
+                if args.action == "drill": restore_drill(database_url=settings.database_url, archive=args.archive, target=args.target_test_db)
+                else:
+                    if not args.target_test_db: parser.error("--target-test-db required")
+                    restore_backup(database_url=settings.database_url, archive=args.archive, target=args.target_test_db, confirm_replace=args.confirm_replace_test_db)
+        elif args.action == "retention":
+            with operation("backup_retention"), backup_lock(settings.database_url):
+                selected = retention(args.output_directory, days=args.retention_days, count=args.retention_count, dry_run=not args.apply)
+                print(json.dumps({"dry_run": not args.apply, "files": [p.name for p in selected]}))
+        elif args.action == "cleanup":
+            counts = cleanup_security_data(SessionLocal, retention_days=args.security_retention_days, dry_run=not args.apply)
+            print(json.dumps({"dry_run": not args.apply, "counts": counts}))
+    except Exception as error:
+        reasons = {
+            "Backup manifest, format, or checksum is invalid": "invalid_backup",
+            "Target exists; exact --confirm-replace-test-db is required": "target_exists",
+            "Another backup is already running": "backup_busy",
+            "Another cleanup is running": "cleanup_busy",
+            "PostgreSQL operation failed": "postgres_operation_failed",
+            "Unsafe backup directory": "unsafe_directory",
+        }
+        code = reasons.get(str(error), "maintenance_failed") if isinstance(error, OperationsError) else "maintenance_failed"
+        logging.getLogger("vocare.operations").error("maintenance_failed", extra={"operation_id": str(uuid4()), "failure_code": code})
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

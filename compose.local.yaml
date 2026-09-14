@@ -1,6 +1,24 @@
 name: vocare-local
 
 services:
+  backup:
+    image: vocare-backend-local
+    build: ./backend
+    profiles: ["backup"]
+    entrypoint: ["python", "scripts/backup_database.py"]
+    command: ["backup"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://vocare_user:vocare_password@postgres:5432/vocare
+      BACKUP_DIRECTORY: /backups
+      ERROR_TRACKING_DSN: ${ERROR_TRACKING_DSN:-}
+      BACKUP_RETENTION_COUNT: ${BACKUP_RETENTION_COUNT:-14}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+      SECURITY_RETENTION_DAYS: ${SECURITY_RETENTION_DAYS:-30}
+      LOG_FORMAT: text
+    volumes:
+      - vocare_backups:/backups
+
   mailpit:
     image: axllent/mailpit:v1.27
     restart: unless-stopped
@@ -34,6 +52,10 @@ services:
       postgres:
         condition: service_healthy
     environment: &backend-environment
+      METRICS_ENABLED: ${METRICS_ENABLED:-false}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      BACKUP_DIRECTORY: /backups
+      ERROR_TRACKING_DSN: ${ERROR_TRACKING_DSN:-}
       APP_ENV: development
       DATABASE_URL: postgresql+psycopg://vocare_user:vocare_password@postgres:5432/vocare
       JWT_SECRET: ${JWT_SECRET:?Generate a JWT_SECRET of at least 32 characters}
@@ -67,6 +89,8 @@ services:
       setup:
         condition: service_completed_successfully
     environment: *backend-environment
+    volumes:
+      - vocare_backups:/backups:ro
     ports:
       - "127.0.0.1:8000:8000"
 
@@ -103,4 +127,5 @@ services:
     environment: *backend-environment
 
 volumes:
+  vocare_backups:
   vocare_postgres_data:

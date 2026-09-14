@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 import logging
 import re
 import time
@@ -13,6 +14,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import settings
+from app.observability import http_requests, http_latency, http_inflight, report_error, current_operation
 from app.services import (
     AuthenticationError,
     AuthorizationError,
@@ -31,15 +33,20 @@ class JsonFormatter(logging.Formatter):
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "level": record.levelname,
             "logger": record.name,
-            "message": record.getMessage(),
+            "message": record.getMessage() if record.name.startswith("vocare.") and re.fullmatch(r"[a-z_]{1,60}", record.getMessage()) else "runtime_event",
         }
-        for name in ("request_id", "method", "path", "status_code", "duration_ms"):
+        for name in ("request_id", "method", "route", "status_code", "duration_ms", "operation_id", "operation", "result", "counts", "failure_code"):
             value = getattr(record, name, None)
+            if name == "operation_id" and value is None: value = current_operation.get()
             if value is not None:
                 payload[name] = value
-        if record.exc_info:
-            payload["exception"] = self.formatException(record.exc_info)
         return json.dumps(payload, ensure_ascii=False)
+
+
+class ReadableFormatter(JsonFormatter):
+    def format(self, record):
+        fields = json.loads(super().format(record))
+        return " ".join(f"{key}={value}" for key, value in fields.items())
 
 
 def configure_logging() -> None:
@@ -48,14 +55,18 @@ def configure_logging() -> None:
     if not root.handlers:
         root.addHandler(logging.StreamHandler())
     formatter: logging.Formatter
-    if settings.log_format == "json":
+    if settings.app_env == "production" or settings.log_format == "json":
         formatter = JsonFormatter()
     else:
-        formatter = logging.Formatter(
-            "%(asctime)s %(levelname)s [%(name)s] %(message)s"
-        )
+        formatter = ReadableFormatter()
+    for name in ("uvicorn.access", "httpx", "httpcore"):
+        logging.getLogger(name).disabled = True
     for handler in root.handlers:
         handler.setFormatter(formatter)
+
+
+def safe_method(request):
+    return request.method if request.method in {"GET", "POST", "PATCH", "DELETE", "PUT", "OPTIONS", "HEAD"} else "OTHER"
 
 
 def _request_id(request: Request) -> str:
@@ -110,6 +121,21 @@ async def _request_body_exceeds_limit(request: Request) -> bool:
 
 class RequestControlsMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
+        started = time.perf_counter()
+        code = 500
+        http_inflight.inc()
+        try:
+            response = await self._dispatch(request, call_next)
+            code = response.status_code
+            return response
+        finally:
+            method = safe_method(request)
+            route = getattr(request.scope.get("route"), "path", "__unmatched__")
+            http_requests.labels(method, route, str(code)).inc()
+            http_latency.labels(method, route).observe(time.perf_counter() - started)
+            http_inflight.dec()
+
+    async def _dispatch(self, request: Request, call_next):
         request.state.request_id = _request_id(request)
         started_at = time.perf_counter()
         if await _request_body_exceeds_limit(request):
@@ -124,8 +150,8 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
                 "request_rejected",
                 extra={
                     "request_id": request.state.request_id,
-                    "method": request.method,
-                    "path": request.url.path,
+                    "method": safe_method(request),
+                    "route": getattr(request.scope.get("route"), "path", "__unmatched__"),
                     "status_code": 413,
                     "duration_ms": round(
                         (time.perf_counter() - started_at) * 1000, 2
@@ -137,6 +163,7 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
         try:
             response = await call_next(request)
         except Exception:
+            await asyncio.to_thread(report_error, "http", request.state.request_id)
             logger.error(
                 "unhandled_exception",
                 extra={"request_id": request.state.request_id},
@@ -153,8 +180,8 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
             "request_completed",
             extra={
                 "request_id": request.state.request_id,
-                "method": request.method,
-                "path": request.url.path,
+                "method": safe_method(request),
+                "route": getattr(request.scope.get("route"), "path", "__unmatched__"),
                 "status_code": response.status_code,
                 "duration_ms": duration_ms,
             },

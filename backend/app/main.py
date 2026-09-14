@@ -14,7 +14,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.config import settings
-from app.database import check_database
+from app.database import check_database, check_schema_revision
+from app.observability import operation, metrics_bytes
+from secrets import compare_digest
 from app.dependencies import get_current_user
 from app.http_controls import (
     RequestControlsMiddleware,
@@ -93,16 +95,17 @@ from sqlalchemy import select
 
 service = VoCareService()
 CurrentUser = Annotated[AuthUser, Depends(get_current_user)]
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("vocare.runtime")
 configure_logging()
 
 
 async def _reminder_scan_loop() -> None:
     while True:
         try:
-            await asyncio.to_thread(service.process_due_reminders)
+            with operation("reminder_scan"):
+                await asyncio.to_thread(service.process_due_reminders)
         except Exception:
-            logger.exception("提醒排程掃描失敗")
+            logger.error("reminder_scan_failed")
         await asyncio.sleep(max(settings.reminder_scan_interval_seconds, 5))
 
 
@@ -117,6 +120,8 @@ async def lifespan(_: FastAPI):
         reminder_task.cancel()
         with suppress(asyncio.CancelledError):
             await reminder_task
+        from app.observability import mark_worker_stopped
+        mark_worker_stopped()
 
 
 app = FastAPI(
@@ -182,8 +187,8 @@ def health_ready(request: Request):
     try:
         check_database()
     except Exception:
-        logger.exception(
-            "資料庫就緒檢查失敗",
+        logger.error(
+            "readiness_failed",
             extra={"request_id": getattr(request.state, "request_id", None)},
         )
         return error_response(
@@ -192,11 +197,16 @@ def health_ready(request: Request):
             code="database_unavailable",
             message="服務尚未就緒",
         )
+    try:
+        check_schema_revision()
+    except Exception:
+        logger.error("migration_not_ready", extra={"request_id": getattr(request.state, "request_id", None)})
+        return error_response(request, status_code=503, code="migration_not_current", message="資料庫版本尚未就緒")
     return {
         "status": "ready",
         "service": settings.app_name,
         "version": settings.app_version,
-        "checks": {"database": "ok"},
+        "checks": {"database": "ok", "migration": "ok"},
     }
 
 
@@ -1016,3 +1026,15 @@ def request_reset(payload: PasswordResetRequest, request: Request):
 @app.post("/api/v1/auth/password-reset/confirm", status_code=204)
 def confirm_reset(payload: PasswordResetConfirm, request: Request):
     return reset_password(payload, request)
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics(request: Request):
+    # Disabled by default; every enabled deployment requires an independent
+    # secret. Forwarded IP headers cannot bypass this guard.
+    if not settings.metrics_enabled:
+        raise HTTPException(404, "Not found")
+    supplied = request.headers.get("Authorization", "")
+    if len(settings.metrics_token) < 32 or not compare_digest(supplied.encode("utf-8"), ("Bearer " + settings.metrics_token).encode("utf-8")):
+        raise HTTPException(403, "Metrics access denied")
+    return Response(content=metrics_bytes(), media_type="text/plain; version=0.0.4", headers={"Cache-Control": "no-store"})
