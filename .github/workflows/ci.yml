@@ -25,7 +25,7 @@ jobs:
     env:
       OPERATIONS_TEST_DATABASE_URL: postgresql+psycopg://postgres@127.0.0.1:5432/vocare_operations_test
       OPERATIONS_RESTORE_TEST_DB: vocare_restore_test
-      OPERATIONS_BACKUP_DIRECTORY: ${{ runner.temp }}/vocare-ci-backups
+      OPERATIONS_BACKUP_DIRECTORY: /tmp/vocare-ci-backups
       APP_ENV: test
       DATABASE_URL: postgresql+psycopg://postgres@127.0.0.1:5432/vocare_test
       TEST_DATABASE_URL: postgresql+psycopg://postgres@127.0.0.1:5432/vocare_test
