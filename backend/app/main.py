@@ -47,6 +47,10 @@ from app.schemas import (
     FamilyRegister,
     FamilyMemberUpdate,
     LoginRequest,
+    LocationCreate,
+    LocationOut,
+    DeviceStatusCreate,
+    DeviceStatusOut,
     LifeStatusCreate,
     LifeStatusOut,
     MedicationCreate,
@@ -1040,3 +1044,23 @@ def metrics(request: Request):
     if len(settings.metrics_token) < 32 or not compare_digest(supplied.encode("utf-8"), ("Bearer " + settings.metrics_token).encode("utf-8")):
         raise HTTPException(403, "Metrics access denied")
     return Response(content=metrics_bytes(), media_type="text/plain; version=0.0.4", headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/v1/seniors/{senior_id}/locations", response_model=LocationOut, status_code=201, tags=["Telemetry"])
+def create_location(senior_id: int, payload: LocationCreate, current_user: CurrentUser):
+    return service.create_telemetry(current_user, senior_id, payload.model_dump(), location=True)
+
+
+@app.get("/api/v1/seniors/{senior_id}/locations", response_model=list[LocationOut], tags=["Telemetry"])
+def list_locations(senior_id: int, current_user: CurrentUser, limit: int = Query(default=20, ge=1, le=100)):
+    return service.list_locations(current_user, senior_id, limit)
+
+
+@app.post("/api/v1/seniors/{senior_id}/device-status", response_model=DeviceStatusOut, status_code=201, tags=["Telemetry"])
+def create_device_status(senior_id: int, payload: DeviceStatusCreate, current_user: CurrentUser):
+    return service.create_telemetry(current_user, senior_id, payload.model_dump(), location=False)
+
+
+@app.get("/api/v1/seniors/{senior_id}/device-status/latest", response_model=DeviceStatusOut | None, tags=["Telemetry"])
+def latest_device_status(senior_id: int, current_user: CurrentUser):
+    return service.latest_device_status(current_user, senior_id)

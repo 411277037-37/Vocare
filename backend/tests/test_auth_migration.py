@@ -24,7 +24,8 @@ class AuthMigrationTest(unittest.TestCase):
         with engine.begin() as db:
             sid = db.scalar(text("INSERT INTO seniors (name) VALUES ('保留長者') RETURNING id"))
             aid = db.scalar(text("INSERT INTO user_accounts (email,password_hash,role,senior_id) VALUES ('preserved@example.com','existing-hash','senior',:sid) RETURNING id"), {"sid": sid})
-        run("-m", "alembic", "upgrade", "head")
+        # This test isolates the auth revision; telemetry has its own head drill.
+        run("-m", "alembic", "upgrade", "20260913_0011")
         run("scripts/ensure_demo.py")
         run("scripts/ensure_demo.py")
         run("scripts/seed_demo.py")
@@ -36,7 +37,7 @@ class AuthMigrationTest(unittest.TestCase):
         run("-m", "alembic", "downgrade", "-1")
         self.assertNotIn("purpose", [column["name"] for column in inspect(engine).get_columns("password_reset_tokens")])
         self.assertIn("call_records", inspect(engine).get_table_names())
-        run("-m", "alembic", "upgrade", "head")
+        run("-m", "alembic", "upgrade", "20260913_0011")
         with engine.connect() as db:
             self.assertEqual(db.scalar(text("SELECT password_hash FROM user_accounts WHERE id=:id"), {"id": aid}), "existing-hash")
             self.assertEqual(db.scalar(text("SELECT count(*) FROM senior_contacts")), 3)

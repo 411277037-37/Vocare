@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, time
 from typing import Any
+from uuid import UUID
 
 from sqlalchemy import (
     Boolean,
@@ -9,6 +10,8 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    Float,
+    Uuid,
     Index,
     Integer,
     Numeric,
@@ -667,3 +670,43 @@ class AuthAttemptBucket(Base):
     count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     window_started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class LocationRecord(Base):
+    __tablename__ = "location_records"
+    __table_args__ = (
+        UniqueConstraint("senior_id", "client_event_id", name="uq_location_senior_event"),
+        Index("idx_location_senior_captured", "senior_id", "captured_at", "id"),
+        CheckConstraint("latitude BETWEEN -90 AND 90", name="ck_location_latitude"),
+        CheckConstraint("longitude BETWEEN -180 AND 180", name="ck_location_longitude"),
+        CheckConstraint("accuracy_m > 0 AND accuracy_m <= 10000", name="ck_location_accuracy"),
+        CheckConstraint("source IN ('gps', 'network', 'manual', 'unknown')", name="ck_location_source"),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    latitude: Mapped[float] = mapped_column(Float, nullable=False)
+    longitude: Mapped[float] = mapped_column(Float, nullable=False)
+    accuracy_m: Mapped[float] = mapped_column(Float, nullable=False)
+    captured_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    source: Mapped[str] = mapped_column(String(20), nullable=False)
+    client_event_id: Mapped[UUID] = mapped_column(Uuid, nullable=False)
+
+
+class DeviceStatusRecord(Base):
+    __tablename__ = "device_status_records"
+    __table_args__ = (
+        UniqueConstraint("senior_id", "client_event_id", name="uq_device_senior_event"),
+        Index("idx_device_senior_captured", "senior_id", "captured_at", "id"),
+        CheckConstraint("battery_percent BETWEEN 0 AND 100", name="ck_device_battery"),
+        CheckConstraint("network_type IN ('wifi', 'cellular', 'offline', 'unknown')", name="ck_device_network"),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    battery_percent: Mapped[int] = mapped_column(Integer, nullable=False)
+    is_charging: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    network_type: Mapped[str] = mapped_column(String(20), nullable=False)
+    app_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    captured_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    client_event_id: Mapped[UUID] = mapped_column(Uuid, nullable=False)

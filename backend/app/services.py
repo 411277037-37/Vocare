@@ -23,6 +23,8 @@ from app.models import (
     FamilyInvitation,
     FamilyMember,
     LifeStatus,
+    LocationRecord,
+    DeviceStatusRecord,
     Medication,
     MedicationRecord,
     Message,
@@ -310,6 +312,47 @@ class VoCareService:
     def authorize_family_link(self, user: AuthUser, senior_id: int) -> None:
         if user.role != "senior" or user.profile_id != senior_id:
             raise AuthorizationError("只有長者本人可以新增家屬綁定")
+
+    def create_telemetry(self, user: AuthUser, senior_id: int, payload: dict[str, Any], *, location: bool) -> dict[str, Any]:
+        # Reuse the existing owner-only guard, independent of family read grants.
+        self.authorize_family_link(user, senior_id)
+        model = LocationRecord if location else DeviceStatusRecord
+        values = {**payload, "senior_id": senior_id}
+        with transaction(self.session_factory) as session:
+            self._require(session, Senior, senior_id)
+            created_id = session.scalar(
+                pg_insert(model).values(**values)
+                .on_conflict_do_nothing(index_elements=["senior_id", "client_event_id"])
+                .returning(model.id)
+            )
+            if created_id is not None:
+                return model_dict(session.get(model, created_id))
+            existing = session.scalar(select(model).where(
+                model.senior_id == senior_id, model.client_event_id == values["client_event_id"]
+            ))
+            if any(getattr(existing, key) != value for key, value in values.items()):
+                raise ConflictError("client_event_id 已用於不同內容")
+            return model_dict(existing)
+
+    def list_locations(self, user: AuthUser, senior_id: int, limit: int = 20) -> list[dict[str, Any]]:
+        if not 1 <= limit <= 100:
+            raise ValueError("limit 必須介於 1 與 100")
+        self.authorize_senior_access(user, senior_id, "location", "location")
+        with transaction(self.session_factory) as session:
+            rows = session.scalars(select(LocationRecord).where(LocationRecord.senior_id == senior_id)
+                .order_by(LocationRecord.captured_at.desc(), LocationRecord.id.desc()).limit(limit)).all()
+            result = [model_dict(row) for row in rows]
+        self.record_data_access(user, senior_id, "location")
+        return result
+
+    def latest_device_status(self, user: AuthUser, senior_id: int) -> dict[str, Any] | None:
+        self.authorize_senior_access(user, senior_id, "device", "device")
+        with transaction(self.session_factory) as session:
+            row = session.scalar(select(DeviceStatusRecord).where(DeviceStatusRecord.senior_id == senior_id)
+                .order_by(DeviceStatusRecord.captured_at.desc(), DeviceStatusRecord.id.desc()).limit(1))
+            result = model_dict(row) if row is not None else None
+        self.record_data_access(user, senior_id, "device")
+        return result
 
     def authorize_medication(self, user: AuthUser, medication_id: int) -> None:
         with transaction(self.session_factory) as session:

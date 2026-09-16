@@ -1,11 +1,13 @@
 from __future__ import annotations
 
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta, timezone
+from uuid import UUID
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import (
     BaseModel,
+    AwareDatetime,
     ConfigDict,
     EmailStr,
     Field,
@@ -694,3 +696,49 @@ class ErrorResponse(ApiModel):
     detail: str
     error: ErrorDetail
     request_id: str
+
+
+class TelemetryCreate(ApiModel):
+    model_config = ConfigDict(extra="forbid", from_attributes=True)
+    captured_at: AwareDatetime
+    client_event_id: UUID
+
+    @field_validator("captured_at", mode="before")
+    @classmethod
+    def explicit_timestamp(cls, value):
+        if not isinstance(value, (str, datetime)):
+            raise ValueError("captured_at 必須是含時區的時間")
+        return value
+
+    @field_validator("captured_at")
+    @classmethod
+    def not_future(cls, value):
+        if value > datetime.now(timezone.utc) + timedelta(minutes=5):
+            raise ValueError("captured_at 不可超過目前時間五分鐘")
+        return value
+
+
+class LocationCreate(TelemetryCreate):
+    latitude: float = Field(strict=True, ge=-90, le=90, allow_inf_nan=False)
+    longitude: float = Field(strict=True, ge=-180, le=180, allow_inf_nan=False)
+    accuracy_m: float = Field(strict=True, gt=0, le=10000, allow_inf_nan=False)
+    source: Literal["gps", "network", "manual", "unknown"]
+
+
+class LocationOut(LocationCreate):
+    id: int
+    senior_id: int
+    received_at: AwareDatetime
+
+
+class DeviceStatusCreate(TelemetryCreate):
+    battery_percent: int = Field(strict=True, ge=0, le=100)
+    is_charging: bool = Field(strict=True)
+    network_type: Literal["wifi", "cellular", "offline", "unknown"]
+    app_version: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9][A-Za-z0-9.+_-]*$")
+
+
+class DeviceStatusOut(DeviceStatusCreate):
+    id: int
+    senior_id: int
+    received_at: AwareDatetime
