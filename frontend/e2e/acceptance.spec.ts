@@ -1,0 +1,371 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { createHmac } from "node:crypto";
+import AxeBuilder from "@axe-core/playwright";
+import { test, expect, login, accountMenu, api, value, mailLink, bind, grant } from "./fixtures";
+
+test("auth: wrong password, me role, reload refresh and logout", async ({ world }) => {
+  const user = await world.account();
+  const page = user.page;
+  await page.goto("/");
+  await page.getByLabel("Email", { exact: true }).fill(user.email);
+  await page.getByLabel("密碼", { exact: true }).fill("incorrect-example-password");
+  await page.getByRole("button", { name: "登入", exact: true }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await login(page, user);
+  await accountMenu(page);
+  await expect(page.getByText("正式帳號・長者", { exact: true })).toBeVisible();
+  const refresh = page.waitForResponse(r => r.url().endsWith("/auth/refresh") && r.ok());
+  await page.reload();
+  await refresh;
+  await accountMenu(page);
+  await page.getByRole("button", { name: "登出", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  await expect(page.getByText("正式帳號・長者", { exact: true })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+});
+
+test("accessibility: login, companion, keyboard dialog and reduced motion", async ({ world }) => {
+  const user = await world.account();
+  const page = user.page;
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  const scan = async () => {
+    const result = await new AxeBuilder({ page }).analyze();
+    mkdirSync("e2e-artifacts", { recursive: true });
+    writeFileSync("e2e-artifacts/axe.json", JSON.stringify(result.violations.map(v => ({ id: v.id, impact: v.impact, targets: v.nodes.map(n => n.target) })), null, 2));
+    expect(result.violations.filter(v => ["critical", "serious"].includes(v.impact ?? "")).map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) }))).toEqual([]);
+  };
+  await scan();
+  await login(page, user);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const phone = page.getByRole("button", { name: "打電話", exact: true });
+  await phone.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("Shift+Tab");
+  await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("Tab");
+  await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  await scan();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(phone).toBeFocused();
+  await expect(page.locator(".blink-eyes")).not.toHaveClass(/is-blinking/);
+  await scan();
+});
+
+test("accessibility: core care screens, forms, emergency dialog and enlarged text", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  const audit = async (page: typeof senior.page, screen: string) => {
+    const result = await new AxeBuilder({ page }).analyze();
+    const findings = result.violations.map(v => ({ id: v.id, impact: v.impact, targets: v.nodes.map(n => n.target) }));
+    mkdirSync("e2e-artifacts", { recursive: true });
+    writeFileSync(`e2e-artifacts/axe-${screen}.json`, JSON.stringify(findings, null, 2));
+    expect.soft(findings.filter(v => ["critical", "serious"].includes(v.impact ?? "")), screen).toEqual([]);
+  };
+  await login(family.page, family);
+  await expect(family.page.getByRole("heading", { name: /照護/ }).first()).toBeVisible();
+  await audit(family.page, "family-overview");
+  await family.page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
+  await audit(family.page, "family-contacts");
+  await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+  await family.page.getByRole("button", { name: "新增用藥", exact: true }).click();
+  await family.page.getByRole("button", { name: /自己輸入/ }).click();
+  const medicationName = family.page.getByLabel("藥品名稱", { exact: true });
+  await medicationName.pressSequentially("Test medicine");
+  await expect(medicationName).toHaveValue("Test medicine");
+  await expect(medicationName).toBeFocused();
+  await audit(family.page, "medication-form");
+  await family.page.keyboard.press("Escape");
+  await login(senior.page, senior);
+  await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await audit(senior.page, "senior-overview");
+  await senior.page.getByRole("button", { name: "用藥與健康", exact: true }).click();
+  await senior.page.getByRole("button", { name: /生活狀態確認/ }).click();
+  await audit(senior.page, "water");
+  await senior.page.keyboard.press("Escape");
+  await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+  await senior.page.getByRole("button", { name: /家屬分享授權/ }).click();
+  await audit(senior.page, "permissions");
+  await senior.page.keyboard.press("Escape");
+  await senior.page.getByRole("button", { name: "返回陪伴畫面", exact: true }).first().click();
+  await senior.page.getByRole("button", { name: /我需要幫助/ }).click();
+  await audit(senior.page, "help");
+  await senior.page.keyboard.press("Escape");
+  await expect(senior.page.getByRole("dialog", { name: "求助確認" })).toBeVisible();
+  await senior.page.getByRole("button", { name: /我沒事/ }).click();
+  // Browser viewport at 200% desktop zoom equivalent, then double text size.
+  await senior.page.setViewportSize({ width: 720, height: 500 });
+  await senior.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  for (const name of ["更多功能", "打電話"]) {
+    const button = senior.page.getByRole("button", { name, exact: true });
+    await expect(button).toBeInViewport();
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  }
+  await senior.page.getByRole("button", { name: "打電話", exact: true }).click();
+  const close = senior.page.getByRole("button", { name: "關閉通話視窗" });
+  await close.focus();
+  await expect(close).toBeInViewport();
+  await senior.page.keyboard.press("Escape");
+  await expect(senior.page.getByRole("button", { name: "打電話", exact: true })).toBeFocused();
+});
+
+test("permissions and water: binding, grant, 500 ml trend, revoke and user switch", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family, false);
+  await login(family.page, family);
+  await expect(family.page.getByText("長者尚未授權照護總覽", { exact: true })).toBeVisible();
+  await login(senior.page, senior);
+  await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await senior.page.getByRole("button", { name: "用藥與健康", exact: true }).click();
+  await senior.page.getByRole("button", { name: /生活狀態確認/ }).click();
+  const water = senior.page.getByRole("dialog");
+  await water.getByLabel("自訂飲水量").fill("200");
+  await water.getByRole("button", { name: "新增飲水紀錄", exact: true }).click();
+  await expect(water.getByText("今天已回報 200 ml", { exact: true })).toBeVisible();
+  await water.getByLabel("自訂飲水量").fill("300");
+  await water.getByRole("button", { name: "新增飲水紀錄", exact: true }).click();
+  await expect(water.getByText("今天已回報 500 ml", { exact: true })).toBeVisible();
+  for (const invalid of ["0", "-1", "1.5", "abc", "2001"]) {
+    await water.getByLabel("自訂飲水量").fill(invalid);
+    await water.getByRole("button", { name: "新增飲水紀錄", exact: true }).click();
+    await expect(water.getByRole("alert")).toBeVisible();
+  }
+  for (const amount of [0, -1, 1.5, "300", 2001]) {
+    expect((await api("life-statuses", senior.token, { senior_id: senior.id, category: "hydration", amount_ml: amount })).status).toBe(422);
+  }
+  await senior.page.keyboard.press("Escape");
+  await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+  await senior.page.getByRole("button", { name: /家屬分享授權/ }).click();
+  for (const name of ["每日生活回報", "照護總覽"]) {
+    const toggle = senior.page.getByRole("dialog").getByRole("button", { name: new RegExp(name) });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  }
+  await expect(family.page.getByText("500 ml 飲水", { exact: true })).toBeVisible();
+  await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+  await expect(family.page.getByRole("heading", { name: "最近七日趨勢" })).toBeVisible();
+  await expect(family.page.locator(".family-med-list").filter({ hasText: "飲水 500 ml" })).toBeVisible();
+  // Delay delivery of one REAL response. No endpoint or response body is mocked.
+  await family.page.evaluate(() => {
+    const control = window as unknown as { held: boolean; releaseResponse: () => void; staleVisible: boolean };
+    const original = window.fetch.bind(window);
+    let armed = true;
+    window.fetch = async (...args) => {
+      const hold = armed && String(args[0]).includes("/daily-summary?");
+      if (hold) armed = false;
+      const response = await original(...args);
+      if (hold && response.ok) {
+        await response.clone().json();
+        await new Promise<void>(resolve => { control.releaseResponse = resolve; control.held = true; });
+      }
+      return response;
+    };
+    window.dispatchEvent(new Event("focus"));
+  });
+  await expect.poll(() => family.page.evaluate(() => (window as unknown as { held: boolean }).held)).toBe(true);
+  await grant(senior, family, false);
+  // Five-second polling plus bounded response/render time; no forced reload.
+  await expect(family.page.getByText(/飲水 500 ml/)).toHaveCount(0, { timeout: 7000 });
+  await expect(family.page.getByText("長者尚未授權查看健康與用藥資料。", { exact: true })).toBeVisible();
+  await family.page.evaluate(() => {
+    const control = window as unknown as { releaseResponse: () => void; staleVisible: boolean };
+    control.staleVisible = false;
+    new MutationObserver(() => {
+      if (document.body.textContent?.includes("500 ml")) control.staleVisible = true;
+    }).observe(document.body, { subtree: true, childList: true, characterData: true });
+    control.releaseResponse();
+  });
+  const nextLink = family.page.waitForResponse(r => r.url().includes("/family-links/") && r.ok());
+  await nextLink;
+  await expect(family.page.getByText(/500 ml/)).toHaveCount(0);
+  expect(await family.page.evaluate(() => (window as unknown as { staleVisible: boolean }).staleVisible)).toBe(false);
+  // Close the modal before switching accounts; protected workspace must unmount.
+  await senior.page.keyboard.press("Escape");
+  await accountMenu(senior.page);
+  await senior.page.getByRole("button", { name: "登出", exact: true }).click();
+  await login(senior.page, family);
+  await expect(senior.page.getByText(/500 ml/)).toHaveCount(0);
+});
+
+test("alerts: real help, five-minute dedup, acknowledge and resolve persist", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  await login(senior.page, senior);
+  await login(family.page, family);
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await senior.page.getByRole("button", { name: /我需要幫助/ }).click();
+    await senior.page.getByRole("button", { name: /跌倒或身體不舒服/ }).click();
+    await expect(senior.page.getByText("請確認是否有危險狀況", { exact: true })).toBeVisible();
+    await senior.page.getByRole("button", { name: "關閉", exact: true }).click();
+  }
+  await expect(family.page.getByRole("button", { name: "我已查看", exact: true })).toHaveCount(1);
+  const rows = await value<{ id: number; status: string }[]>(`seniors/${senior.id}/alerts`, senior.token);
+  expect(rows).toHaveLength(1);
+  expect(rows[0].status).toBe("open");
+  await family.page.getByRole("button", { name: "我已查看", exact: true }).click();
+  await expect(family.page.getByRole("button", { name: "標示已處理", exact: true })).toBeVisible();
+  await family.page.reload();
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
+  await family.page.getByRole("button", { name: "標示已處理", exact: true }).click();
+  await expect(family.page.getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+  await family.page.reload();
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
+  await expect(family.page.getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+});
+
+for (const action of ["taken", "snoozed", "skipped"] as const) {
+  test(`medication: due dialog ${action}, family status and notification dedup`, async ({ world }) => {
+    const senior = await world.account();
+    const family = await world.account("family");
+    await bind(senior, family);
+    const now = new Date(Date.now() - 60_000);
+    const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
+    await value("medications", senior.token, { senior_id: senior.id, name: "驗收用藥", dosage: "一顆（測試）", reminder_times: [time] });
+    await login(senior.page, senior);
+    const dialog = senior.page.getByRole("dialog", { name: "到期提醒" });
+    await expect(dialog).toBeVisible();
+    await senior.page.keyboard.press("Escape");
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: { taken: "已服用", snoozed: "10 分鐘後提醒", skipped: "略過" }[action], exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await login(family.page, family);
+    await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+    await expect(family.page.getByText({ taken: "本人已確認服用", snoozed: "本人已選擇 10 分鐘後提醒", skipped: "本人已略過本次" }[action], { exact: true })).toBeVisible();
+    const path = `seniors/${senior.id}/reminder-notifications`;
+    const first = await value<{ id: number; action: string; snoozed_until: string | null }[]>(path, senior.token);
+    const again = await value<{ id: number; action: string }[]>(path, senior.token);
+    expect(first).toHaveLength(1);
+    expect(again.map(row => row.id)).toEqual(first.map(row => row.id));
+    expect(first[0].action).toBe(action);
+    if (action === "snoozed") expect(Date.parse(first[0].snoozed_until!) - Date.now()).toBeGreaterThan(9 * 60_000);
+    await senior.page.reload();
+    await expect(senior.page.getByRole("button", { name: "打電話", exact: true })).toBeVisible();
+    await expect(dialog).toHaveCount(0);
+  });
+}
+
+for (const action of ["completed", "snoozed"] as const) {
+  test(`schedule: due reminder ${action} persists without duplicate notification`, async ({ world }) => {
+    const senior = await world.account();
+    const family = await world.account("family");
+    await bind(senior, family);
+    await value("reminders", senior.token, { senior_id: senior.id, reminder_type: "appointment", title: "驗收行程", scheduled_at: new Date(Date.now() - 60_000).toISOString() });
+    await login(senior.page, senior);
+    const dialog = senior.page.getByRole("dialog", { name: "到期提醒" });
+    await expect(dialog).toContainText("驗收行程");
+    await dialog.getByRole("button", { name: action === "completed" ? "我知道了" : "10 分鐘後提醒", exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await login(family.page, family);
+    const path = `seniors/${senior.id}/reminder-notifications`;
+    const records = await value<{ id: number; action: string }[]>(path, family.token);
+    expect(records).toHaveLength(1);
+    expect(records[0].action).toBe(action);
+    expect((await value<{ id: number }[]>(path, family.token)).map(r => r.id)).toEqual(records.map(r => r.id));
+    await expect(family.page.getByText(action === "completed" ? "驗收行程・已完成" : "驗收行程・10 分鐘後提醒", { exact: true }).first()).toBeVisible();
+  });
+}
+
+test("contacts: backend contact, explicit Demo connect hangup and family history", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  await value(`seniors/${senior.id}/contacts`, senior.token, { name: "測試聯絡人", relationship: "女兒", phone: "0900000000" });
+  await login(senior.page, senior);
+  await senior.page.getByRole("button", { name: "打電話", exact: true }).click();
+  await expect(senior.page.getByText("Demo 通話，不會實際撥號", { exact: true })).toBeVisible();
+  await senior.page.getByRole("button", { name: "打給女兒測試聯絡人" }).click();
+  await senior.page.getByRole("button", { name: "確認撥打", exact: true }).click();
+  await senior.page.getByRole("button", { name: "模擬接通 Demo", exact: true }).click();
+  await senior.page.getByRole("button", { name: "掛斷 Demo 通話", exact: true }).click();
+  await expect(senior.page.getByText("結果已儲存；Demo 不代表對方真的接聽。", { exact: true })).toBeVisible();
+  await expect(senior.page.locator('a[href^="tel:"]')).toHaveCount(0);
+  await login(family.page, family);
+  await family.page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
+  await expect(family.page.locator(".contact-history-row").filter({ hasText: "測試聯絡人" }).filter({ hasText: "通話" })).toBeVisible();
+  const calls = await value<{ status: string }[]>(`seniors/${senior.id}/call-records`, family.token);
+  expect(calls).toHaveLength(1);
+  expect(calls[0].status).toBe("ended");
+});
+
+test("recovery: Mailpit verify and reset links are single use; old sessions invalid", async ({ world }) => {
+  const user = await world.account("senior", false);
+  const page = user.page;
+  const verification = await mailLink(user.email, "verify_email");
+  await page.goto(verification);
+  await page.getByRole("button", { name: "確認", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Email 驗證成功");
+  expect((await api("auth/email-verification/confirm", "", { token: new URL(verification).searchParams.get("verify_email_token") })).ok).toBe(false);
+  await page.getByRole("button", { name: "返回登入", exact: true }).click();
+  await login(page, user);
+  const old = await value<{ access_token: string }>("auth/login", "", { email: user.email, password: user.password });
+  await accountMenu(page);
+  await page.getByRole("button", { name: "登出", exact: true }).click();
+  await page.getByRole("button", { name: "忘記密碼", exact: true }).click();
+  await page.getByLabel("Email", { exact: true }).fill(user.email);
+  await page.getByRole("button", { name: "寄送重設連結", exact: true }).click();
+  const reset = await mailLink(user.email, "reset_password");
+  await page.goto(reset);
+  const password = user.password + "-changed";
+  await page.getByLabel("新密碼（10 至 128 字元）").fill(password);
+  await page.getByRole("button", { name: "確認", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("密碼已重設");
+  expect((await api("auth/me", old.access_token)).status).toBe(401);
+  expect((await api("auth/password-reset/confirm", "", { reset_token: new URL(reset).searchParams.get("reset_password_token"), new_password: password })).ok).toBe(false);
+  await page.getByRole("button", { name: "返回登入", exact: true }).click();
+  await login(page, { ...user, password });
+});
+
+test("logout-all: previous API session and browser refresh are rejected", async ({ world }) => {
+  const user = await world.account();
+  await login(user.page, user);
+  await accountMenu(user.page);
+  const revoked = user.page.waitForResponse(r => r.url().endsWith("/auth/logout-all") && r.status() === 204);
+  await user.page.getByRole("button", { name: "登出所有裝置", exact: true }).click();
+  await expect(user.page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  await revoked;
+  expect((await api("auth/me", user.token)).status).toBe(401);
+  await user.page.reload();
+  await expect(user.page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+});
+
+test("auth: expired access is refreshed by real backend; local role is untrusted", async ({ world }) => {
+  const user = await world.account();
+  await user.page.addInitScript(() => {
+    localStorage.setItem("vocare-session", JSON.stringify({ role: "family", profileId: 999999 }));
+  });
+  await login(user.page, user);
+  await expect(user.page.getByRole("button", { name: "更多功能", exact: true })).toBeVisible();
+  let expired = false;
+  await user.page.route("**/api/v1/seniors/**", async route => {
+    const headers = route.request().headers();
+    if (!expired && headers.authorization) {
+      expired = true;
+      const [header, encoded] = headers.authorization.slice(7).split(".");
+      const claims = JSON.parse(Buffer.from(encoded, "base64url").toString());
+      // Test-owned signing key and session, only its time claims change.
+      const payload = Buffer.from(JSON.stringify({ ...claims, iat: 1, exp: 2 })).toString("base64url");
+      const signature = createHmac("sha256", process.env.JWT_SECRET!).update(`${header}.${payload}`).digest("base64url");
+      await route.continue({ headers: { ...headers, authorization: `Bearer ${header}.${payload}.${signature}` } });
+    } else await route.continue();
+  });
+  const rejected = user.page.waitForResponse(r => r.url().includes("/seniors/") && r.status() === 401);
+  const refreshed = user.page.waitForResponse(r => r.url().endsWith("/auth/refresh") && r.status() === 200);
+  await user.page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await rejected;
+  await refreshed;
+  await accountMenu(user.page);
+  await expect(user.page.getByText("正式帳號・長者", { exact: true })).toBeVisible();
+  await expect(user.page.getByRole("heading", { name: "登入 VoCare" })).toHaveCount(0);
+});

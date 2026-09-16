@@ -130,3 +130,41 @@ jobs:
         run: node --experimental-strip-types --test tests/*.test.mjs
       - name: Sites artifact verification
         run: npm run validate:artifact
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked test dependencies
+        run: |
+          pip install -r backend/requirements.txt
+          npm ci --prefix frontend
+      - name: Install Chromium and OS dependencies
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Real PostgreSQL 17 and Mailpit browser acceptance, twice
+        # Runner creates its own loopback-only containers, migrates the empty
+        # database, waits for /health/ready, then cleans only its own resources.
+        run: python scripts/run_e2e.py --repeat 2
+      - name: Validate safe failure evidence
+        id: evidence
+        if: failure()
+        run: python scripts/check_e2e_artifacts.py frontend/e2e-artifacts
+      - name: Upload only sanitized failure evidence
+        if: failure() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-safe-failure
+          path: frontend/e2e-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7

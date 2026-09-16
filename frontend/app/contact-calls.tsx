@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AccessibleDialog } from "./accessible-dialog";
 import { Phone, PhoneOff, X } from "lucide-react";
 import { vocareApi, VoCareApiError, type ApiContact, type ApiCallRecord, type ApiSession, type CallSource, type CallStatus, type ContactInput } from "./vocare-api";
 import { CALL_SOURCE_LABELS, CALL_STATUS_LABELS, matchContacts } from "./contact-matching";
@@ -39,7 +40,7 @@ export function ContactEditor({ session, seniorId, contact, onSaved, onCancel }:
 
 type CallDialogProps = { session: ApiSession | null; seniorId: number; request: { query?: string; source: CallSource; emergency?: boolean }; onClose: () => void; allowed?: boolean };
 export function CallDialog(props: CallDialogProps) {
-  if (props.allowed === false) return <div className="overlay"><section className="dialog" role="dialog" aria-modal="true" aria-label="通話未授權"><p role="alert">未授權查看或操作聯絡資料</p><button className="primary-wide" onClick={props.onClose}>關閉</button></section></div>;
+  if (props.allowed === false) return <div className="overlay"><AccessibleDialog onDismiss={props.onClose} className="dialog" aria-label="通話未授權"><p role="alert">未授權查看或操作聯絡資料</p><button className="primary-wide" onClick={props.onClose}>關閉</button></AccessibleDialog></div>;
   return <DemoCallDialog key={`${props.session?.role}:${props.session?.profileId}:${props.seniorId}`} {...props} />;
 }
 
@@ -110,7 +111,7 @@ function DemoCallDialog({ session, seniorId, request, onClose }: CallDialogProps
     if (session && call) void run(async () => setCall(await vocareApi.updateCall(session, call.id, status)));
   }
   const finished = call && ["ended", "cancelled", "failed"].includes(call.status);
-  return <div className="overlay call-overlay"><section className="dialog call-dialog contact-call-dialog" role="dialog" aria-modal="true" aria-labelledby="call-heading">
+  return <div className="overlay call-overlay"><AccessibleDialog onDismiss={(!call || finished) && !busy ? onClose : undefined} className="dialog call-dialog contact-call-dialog" role="dialog" aria-modal="true" aria-labelledby="call-heading">
     {(!call || finished) && <button className="dialog-close" disabled={busy} onClick={onClose} aria-label="關閉通話視窗"><X /></button>}
     <p className="eyebrow">{demoNotice}</p>
     <p>響鈴、接通、計時與掛斷均為展示流程。</p>
@@ -140,7 +141,7 @@ function DemoCallDialog({ session, seniorId, request, onClose }: CallDialogProps
     </>}
     {error && <p role="alert">{error}</p>}
     {error && !selected && !call && <button className="secondary-wide" onClick={() => setReload(n => n + 1)}>重新載入</button>}
-  </section></div>;
+  </AccessibleDialog></div>;
 }
 
 export function FamilyContactHistory({ session, seniorId, allowed }: { session: ApiSession | null; seniorId: number; allowed: boolean }) {

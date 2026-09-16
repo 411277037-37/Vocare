@@ -22,3 +22,11 @@ secrets/
 *.pfx
 *.crt
 release-manifests/
+
+# Disposable browser test output (may contain synthetic personal data)
+playwright-report/
+test-results/
+e2e-artifacts/
+*.webm
+*.trace.zip
+*.tsbuildinfo
