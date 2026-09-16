@@ -275,3 +275,9 @@ button, summary { min-height: 44px; min-width: 44px; }
 .attention-banner p, .status-card small, .status-card p, .insight-card p, .insight-card small { color: var(--muted); }
 .attention-banner button { background: #496e54; }
 .contact-editor label:has(input[type="checkbox"]) { min-height: 44px; align-items: center; }
+
+.family-telemetry { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+.family-telemetry .panel { min-width: 0; }
+.family-telemetry dl { display: grid; gap: .5rem; }
+.family-telemetry dt { font-weight: 700; }
+.family-telemetry dd { margin: 0 0 1rem; overflow-wrap: anywhere; }

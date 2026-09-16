@@ -1,5 +1,8 @@
 "use client";
 
+import { FamilyTelemetry } from "./family-telemetry";
+import type { LocationRecord, DeviceStatusRecord } from "./vocare-api";
+
 import { AccessibleDialog } from "./accessible-dialog";
 import { AuthGate } from "./auth-gate";
 import type { LoginSession } from "./auth-session";
@@ -91,8 +94,8 @@ const permissionOptions: { key: FamilyPermissionField; title: string; copy: stri
   { key: "can_view_safety_status", title: "平安狀態", copy: "本人平安回報與安全確認" },
   { key: "can_receive_alerts", title: "警報與求助通知", copy: "求助警報及家屬處理狀態" },
   { key: "can_use_messages", title: "留言與聯絡", copy: "雙向留言與聯絡內容" },
-  { key: "can_view_device", title: "裝置狀態", copy: "裝置與連線狀態（目前為 Demo）" },
-  { key: "can_view_location", title: "位置資料", copy: "系統提供位置功能時才可查看" },
+  { key: "can_view_device", title: "裝置狀態", copy: "裝置回報的電量、充電與網路類型" },
+  { key: "can_view_location", title: "位置資料", copy: "查看位置回報、定位精度與擷取時間" },
   { key: "can_view_daily_summary", title: "照護總覽", copy: "彙整後的每日照護摘要" },
 ];
 
@@ -245,7 +248,7 @@ const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home }[
   { id: "family-alerts", label: "警報與事件", icon: CircleAlert },
   { id: "family-health", label: "健康與用藥", icon: Activity },
   { id: "family-message", label: "留言與聯絡", icon: MessageCircle },
-  { id: "family-device", label: "裝置狀態", icon: MonitorSmartphone },
+  { id: "family-device", label: "位置與裝置", icon: MonitorSmartphone },
   { id: "family-access", label: "授權與紀錄", icon: LockKeyhole },
 ];
 
@@ -421,10 +424,13 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       .slice(0, 6);
   }, [alerts, reminderNotifications, reminders, lifeStatuses, checkIns]);
 
+  const [locations, setLocations] = useState<LocationRecord[]>([]);
+  const [deviceStatus, setDeviceStatus] = useState<DeviceStatusRecord | null>(null);
   const syncGeneration = useRef(0);
   const syncSharedData = useCallback(async () => {
     const generation = ++syncGeneration.current;
     const clearSharedData = () => {
+      setLocations([]); setDeviceStatus(null);
       setFamilyPermissions(null); setReminders([]); setMedicines([]);
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
       setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null);
@@ -436,6 +442,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     }) : null;
     if (generation !== syncGeneration.current) return;
     setFamilyPermissions(link);
+    if (!link?.can_view_location) setLocations([]);
+    if (!link?.can_view_device) setDeviceStatus(null);
     // Owners read their own data. Family categories retain the server's flags.
     const permissions = session.role === "senior" ? {
       can_view_schedule: true, can_view_health: true, can_view_life_status: true,
@@ -476,6 +484,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       trend,
       backendMessages,
       backendNotificationHistory,
+      backendLocations,
+      backendDeviceStatus,
     ] = await Promise.all([
       permissions.can_view_schedule ? vocareApi.reminders(session, seniorId) : Promise.resolve([]),
       permissions.can_view_health ? vocareApi.medications(session, seniorId) : Promise.resolve([]),
@@ -487,14 +497,19 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       permissions.can_view_daily_summary ? vocareApi.weeklyTrend(session, seniorId, today) : Promise.resolve(null),
       permissions.can_use_messages ? vocareApi.messages(session, seniorId, familyMemberId) : Promise.resolve([]),
       permissions.can_view_schedule ? vocareApi.reminderNotifications(session, seniorId, { date: today }) : Promise.resolve([]),
+      session.role === "family" && link?.can_view_location ? vocareApi.locations(session, seniorId, 1) : Promise.resolve([]),
+      session.role === "family" && link?.can_view_device ? vocareApi.latestDeviceStatus(session, seniorId) : Promise.resolve(null),
     ]).catch((error) => {
       if (generation !== syncGeneration.current) throw error;
+      setLocations([]); setDeviceStatus(null);
       setReminders([]); setMedicines([]); setLifeStatuses([]); setCheckIns([]);
       setAlerts([]); setMessages([]); setReminderNotifications([]);
       setDailySummary(null); setWeeklyTrend(null);
       throw error;
     });
     if (generation !== syncGeneration.current) return;
+    setLocations(backendLocations);
+    setDeviceStatus(backendDeviceStatus);
     const medicationById = new Map(
       backendMedications.map((medication) => [medication.id, medication]),
     );
@@ -584,6 +599,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
 
   useEffect(() => {
     let active = true;
+    const generationRef = syncGeneration;
     const refresh = async () => {
       try {
         await syncSharedData();
@@ -599,6 +615,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     window.addEventListener("focus", onFocus);
     return () => {
       active = false;
+      ++generationRef.current;
       window.clearInterval(timer);
       window.removeEventListener("focus", onFocus);
     };
@@ -1279,7 +1296,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
         <button className="family-stat mint" onClick={() => setFamilySection("family-alerts")}><span><ShieldCheck /></span><small>今日安全</small><strong>{!familyPermissions?.can_view_safety_status ? "長者尚未授權" : latestCheckIn?.status === "safe" ? "本人已回報平安" : latestCheckIn ? "已有安全／求助回報" : "尚無紀錄"}</strong><p>{latestCheckIn ? `最後回報：${formatShortDateTime(latestCheckIn.checked_at)}` : familyPermissions?.can_view_safety_status ? "今天尚無平安回報" : "不顯示平安資料"}；{familyPermissions?.can_receive_alerts ? `${pendingAlerts.length} 件未處理警報` : "警報未授權"}</p></button>
         <button className="family-stat rose" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><strong>{!familyPermissions?.can_view_health ? "長者尚未授權" : dailySummary?.availability.health?.has_data ? `${dailySummary.medication_taken} / ${dailySummary.medication_total} 已服用` : "尚無紀錄"}</strong><p>{familyPermissions?.can_view_health && dailySummary?.availability.health?.has_data ? `待確認 ${dailySummary.medication_pending}・稍後 ${dailySummary.medication_snoozed}・略過 ${dailySummary.medication_skipped}・漏服 ${dailySummary.medication_missed}` : "今天尚無已到期用藥資料"}</p></button>
         <button className="family-stat sand" onClick={() => setFamilySection("family-health")}><span><HeartHandshake /></span><small>生活狀態</small><strong>{!familyPermissions?.can_view_life_status ? "長者尚未授權" : dailySummary?.hydration_total_ml == null ? "飲水尚無紀錄" : `${dailySummary.hydration_total_ml} ml 飲水`}</strong><p>{familyPermissions?.can_view_life_status ? `${dailySummary?.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${dailySummary.meals_finished} 次`}・${dailySummary?.sleep_hours == null ? "睡眠尚無紀錄" : `睡眠 ${dailySummary.sleep_hours} 小時`}` : "不顯示生活資料"}</p></button>
-        <button className="family-stat violet" onClick={() => setFamilySection("family-device")}><span><Wifi /></span><small>裝置連線</small><strong>{familyPermissions?.can_view_device ? "Demo 資料" : "長者尚未授權"}</strong><p>{familyPermissions?.can_view_device ? "尚未串接真實裝置狀態" : "不顯示裝置資料"}</p></button>
+        <button className="family-stat violet" onClick={() => setFamilySection("family-device")}><span><Wifi /></span><small>裝置狀態</small><strong>{familyPermissions?.can_view_device ? (deviceStatus ? `電量 ${deviceStatus.battery_percent}%` : "尚無裝置回報") : "長者尚未授權"}</strong><p>查看位置與裝置回報</p></button>
       </section>
 
       {latestPendingAlert && <section className="family-alert-card"><span><CircleAlert /></span><div><small>{formatShortDateTime(latestPendingAlert.created_at)}・{latestPendingAlert.severity === "critical" ? "緊急" : latestPendingAlert.severity === "warning" ? "注意" : "資訊"}</small><strong>{latestPendingAlert.title}</strong><p>{latestPendingAlert.message}</p></div><button onClick={() => void handleAlert(latestPendingAlert, latestPendingAlert.status === "open" ? "acknowledged" : "resolved")}><Check />{latestPendingAlert.status === "open" ? "我已查看" : "標示已處理"}</button></section>}
@@ -1320,7 +1337,6 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
     if (id === "family-alerts" && !familyPermissions?.can_receive_alerts) return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>長者尚未授權查看警報與求助通知。</p></div></section></>;
     if (id === "family-message" && !familyPermissions?.can_use_messages) return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>長者尚未授權查看留言與聯絡資料。</p></div></section></>;
-    if (id === "family-device" && !familyPermissions?.can_view_device) return <><section className="section-hero"><div><p className="eyebrow">DEVICE STATUS</p><h1>裝置狀態</h1><p>長者尚未授權查看裝置狀態。</p></div></section></>;
     if (id === "family-alerts") return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>顯示長者實際送出的求助與後端警報，以及家屬已保存的處理狀態。</p></div></section><section className="family-event-list">{alerts.length ? alerts.map((alert) => <article className={alert.status === "resolved" ? "handled" : ""} key={alert.id}><span>{alert.status === "resolved" ? <ShieldCheck /> : <CircleAlert />}</span><div><small>{formatShortDateTime(alert.created_at)}・{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "注意" : "資訊"}</small><strong>{alert.title}</strong><p>{alert.message}</p><label>{alert.status === "open" ? "尚未查看" : alert.status === "acknowledged" ? `已查看${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}` : `已處理${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}`}</label></div>{alert.status === "resolved" ? <button disabled><Check />已處理</button> : <button onClick={() => void handleAlert(alert, alert.status === "open" ? "acknowledged" : "resolved")}><Check />{alert.status === "open" ? "我已查看" : "標示已處理"}</button>}</article>) : <article className="handled"><span><ShieldCheck /></span><div><strong>目前沒有待處理警報</strong><p>長者送出求助後，會自動顯示在這裡。</p></div></article>}</section></>;
     if (id === "family-health") return <>
       <section className="section-hero"><div><p className="eyebrow">HEALTH & MEDICATION</p><h1>健康、生活與用藥趨勢</h1><p>顯示 PostgreSQL 中的今日紀錄與最近七日客觀趨勢，不提供診斷或調藥建議。</p></div>{familyPermissions?.can_view_health && <button className="urgent-button family-phone" onClick={() => openMedicationSetup("family")}><Camera />新增用藥</button>}</section>
@@ -1331,7 +1347,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       {renderWeeklyTrend()}
     </>;
     if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以查看 Demo 通話紀錄。</p></div><button className="urgent-button family-phone" onClick={() => { startCallFlow(); }}><Phone />Demo 通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><label htmlFor="family-message">留言內容</label><textarea id="family-message" className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder="例如：爸，記得吃午餐，晚上我再打電話給你。" /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給爸爸</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "家屬" : "長者"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div><FamilyContactHistory session={familySession} seniorId={seniorId} allowed={!!familyPermissions?.can_use_messages} /></>;
-    if (id === "family-device") return <><section className="section-hero"><div><p className="eyebrow">DEVICE STATUS</p><h1>裝置狀態</h1><p>此分類已獲授權，但真實裝置遙測尚未串接，目前不顯示模擬正常狀態。</p></div></section></>;
+    if (id === "family-device") return <FamilyTelemetry permissions={familyPermissions} location={locations[0] ?? null} device={deviceStatus} failed={apiStatus === "error"} />;
     return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
   }
 

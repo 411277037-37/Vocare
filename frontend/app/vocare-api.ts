@@ -332,7 +332,20 @@ async function request<T>(
   return (await response.json()) as T;
 }
 
+export type LocationRecord = {
+  id: number; senior_id: number; latitude: number; longitude: number;
+  accuracy_m: number; captured_at: string; received_at: string;
+  source: "gps" | "network" | "manual" | "unknown"; client_event_id: string;
+};
+export type DeviceStatusRecord = {
+  id: number; senior_id: number; battery_percent: number; is_charging: boolean;
+  network_type: "wifi" | "cellular" | "offline" | "unknown";
+  app_version: string; captured_at: string; received_at: string; client_event_id: string;
+};
+
 export const vocareApi = {
+  locations: (session: ApiSession, seniorId: number, limit = 20) => request<LocationRecord[]>(`/seniors/${seniorId}/locations?limit=${limit}`, {}, session.accessToken),
+  latestDeviceStatus: (session: ApiSession, seniorId: number) => request<DeviceStatusRecord | null>(`/seniors/${seniorId}/device-status/latest`, {}, session.accessToken),
   accessibleSeniors: (session: ApiSession) => request<{ id: number; name: string }[]>("/seniors", {}, session.accessToken),
   familyMembers: (session: ApiSession, seniorId: number) => request<{ id: number; name: string }[]>(`/family-members?senior_id=${seniorId}`, {}, session.accessToken),
   createInvitation: (session: ApiSession, seniorId: number) => request<{ invitation_code: string }>(`/seniors/${seniorId}/family-invitations`, { method: "POST", body: JSON.stringify({ expires_in_hours: 1 }) }, session.accessToken),
