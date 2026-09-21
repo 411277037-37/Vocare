@@ -51,9 +51,21 @@ class RuntimeConfigurationTest(unittest.TestCase):
             for method, operation in path.items()
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
-        self.assertEqual(len(schema["paths"]), 60)
-        self.assertEqual(len(operations), 69)
+        self.assertEqual(len(schema["paths"]), 63)
+        self.assertEqual(len(operations), 73)
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
+        telemetry_operations = {
+            "/api/v1/seniors/{senior_id}/locations": ("get", "post"),
+            "/api/v1/seniors/{senior_id}/device-status": ("post",),
+            "/api/v1/seniors/{senior_id}/device-status/latest": ("get",),
+        }
+        for path, methods in telemetry_operations.items():
+            for method in methods:
+                self.assertEqual(
+                    schema["paths"][path][method]["security"],
+                    [{"HTTPBearer": []}],
+                    f"{method.upper()} {path} must require Bearer authentication",
+                )
 
 
 if __name__ == "__main__":
