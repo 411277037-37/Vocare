@@ -61,3 +61,47 @@
 測試沿用既有 API／帳號 fixture；SMTP 在測試中攔截，不連外。原始碼複製到不含 `.env` 的暫存目錄，設定只使用測試假值；PostgreSQL 容器用隨機名稱、loopback 隨機 port、tmpfs，測試結束只移除本次容器及其資料。既有 VoCare 資料庫未被連接或遷移。
 
 依本階段範圍，未執行完整後端／完整專案回歸，也未執行前端測試、TypeScript、ESLint、E2E、Production build 或 Sites 掃描。這些保留至第十一階段完整交付時驗證。
+
+## 第十一階段 B2：本機遙測模擬器
+
+`scripts/simulate_telemetry.py` 是一次性開發 CLI，使用 Python 標準函式庫，不讀取 `.env`、不啟動背景定位、不保存本機位置歷史。只允許 `localhost`、`127.0.0.1`、IPv6 `::1`（含等價完整表示），不可用於 production；沒有繞過參數。URL 必須是 http/https origin，不可包含帳密、路徑、query 或 fragment。`localhost` 固定連到 127.0.0.1，不經 DNS、環境代理或 HTTP redirect。HTTPS 保留憑證驗證。
+
+前提：依既有 local stack 流程啟動本機 PostgreSQL／backend，完成既有 migration，確認 backend 在 loopback 可用。使用專用本機測試長者帳號；需要 Email 驗證時使用既有本機 Mailpit 流程。本工具不啟動 stack、不執行 migration、不重設或清除任何資料。請勿將本機 port 轉送到 production；loopback 限制無法識別本機服務後方的遠端隧道。
+
+以下 `(0, 0)` 僅是公開的合成測試座標，沒有預設或硬編碼帳號。所有遙測欄位都必須由操作者提供，來源標記為 `manual`，擷取時間為執行當下 UTC。CLI 將文字參數解析為數值後，依後端範圍及嚴格型別驗證；電量文字 `50` 轉為整數，但 `50.0`、布林或其他字串拒絕。
+
+只檢查內容，不登入、不呼叫 HTTP：
+
+```sh
+python3 scripts/simulate_telemetry.py --dry-run \
+  --latitude 0 --longitude 0 --accuracy-m 10 \
+  --battery-percent 50 --is-charging false --network-type wifi --app-version 0.1-test
+```
+
+實際送出兩類紀錄（會互動詢問 Email，密碼只能由 getpass 輸入）：
+
+```sh
+python3 scripts/simulate_telemetry.py \
+  --latitude 0 --longitude 0 --accuracy-m 10 \
+  --battery-percent 50 --is-charging false --network-type wifi --app-version 0.1-test
+```
+
+可選 `--email` 指定測試 Email；不能指定密碼、Token 或 senior_id。預設 API 是 `http://127.0.0.1:8000`，可使用 `--api http://localhost:8000` 選擇本機 origin。登入後必須通過 `/auth/me` 的 senior 身分檢查，提交路徑的 ID 僅來自該身分。
+
+同次執行內以完全相同的 UUID、時間與內容重送，檢查回傳相同 record id：
+
+```sh
+python3 scripts/simulate_telemetry.py --repeat-idempotency-check \
+  --latitude 0 --longitude 0 --accuracy-m 10 \
+  --battery-percent 50 --is-charging false --network-type wifi --app-version 0.1-test
+```
+
+每次新執行都產生新的兩個事件 UUID；不要以重新執行當作冪等重送。正常輸出只包含兩個 record id 與冪等檢查結果。dry-run 標示「未送出」，只顯示準備送出的 payload，不顯示 Email 或憑證。密碼／Access Token 僅留在記憶體；Refresh Cookie 不保存、不使用。錯誤不回印 HTTP body、headers 或例外內容，連線 timeout 為 10 秒。401、403、409、422、redirect、非 JSON、逾時及冪等不一致都以非零狀態結束；沒有自動重試。兩次 POST 並非交易：若第二筆失敗或回應遺失，先前寫入可能已成功，應先查核，不要盲目重新執行。
+
+針對性測試（mock transport，不使用真實服務或資料庫）：
+
+```sh
+python3 -m unittest discover -s scripts/tests -p test_simulate_telemetry.py -v
+```
+
+B2 實際驗證：模擬器測試集合 13 項全部通過（含 URL、型別／範圍及錯誤狀態子案例），無跳過；`git diff --check` 通過。未連接真實服務，未執行 A／B1、完整後端／前端、E2E 或 production build；實際本機 stack 手動送出留待整合驗收。

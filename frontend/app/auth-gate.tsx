@@ -73,6 +73,7 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
   const [family, setFamily] = useState<{ id: number; name: string }[]>([]);
   const [selected, setSelected] = useState(session.role === "senior" ? session.profileId : 0);
   const [familyId, setFamilyId] = useState(session.role === "family" ? session.profileId : 0);
+  const [familyLoadError, setFamilyLoadError] = useState(false);
   const [familyLoaded, setFamilyLoaded] = useState(session.role === "family");
   const [invite, setInvite] = useState("");
   const [newCode, setNewCode] = useState("");
@@ -87,7 +88,7 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
   }, [session, reload]);
   useEffect(() => {
     let active = true;
-    if (session.role === "senior" && selected) void vocareApi.familyMembers(session, selected).then(rows => { if (active) { setFamily(rows); setFamilyId(value => rows.some(r => r.id === value) ? value : rows[0]?.id ?? 0); } }).catch(() => { if (active) { setFamily([]); setFamilyId(0); } }).finally(() => { if (active) setFamilyLoaded(true); });
+    if (session.role === "senior" && selected) void vocareApi.familyMembers(session, selected).then(rows => { if (active) { setFamilyLoadError(false); setFamily(rows); setFamilyId(value => rows.some(r => r.id === value) ? value : rows[0]?.id ?? 0); } }).catch(() => { if (active) { setFamilyLoadError(true); setFamily([]); setFamilyId(0); } }).finally(() => { if (active) setFamilyLoaded(true); });
     return () => { active = false; };
   }, [session, selected, reload]);
   async function action(work: () => Promise<void>) {
@@ -103,5 +104,5 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
     {demo && session.isDemo && <button disabled={busy} onClick={() => void action(async () => { await logoutAccount(); await enterDemo(session.role === "senior" ? "family" : "senior"); })}>切換展示身分</button>}
     <details><summary>家屬邀請與綁定</summary>{session.role === "senior" ? <><button disabled={busy} onClick={() => void action(async () => setNewCode((await vocareApi.createInvitation(session, selected)).invitation_code))}>建立一小時有效的一次性邀請碼</button>{newCode && <p role="status">邀請碼：{newCode}</p>}<button onClick={() => setReload(n => n + 1)}>重新載入綁定家屬</button><p>家屬接受後，請在既有設定與隱私頁逐項授權。</p></> : <form onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label>長者邀請碼<input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button disabled={busy}>接受邀請</button></form>}</details>
     {error && <p role="alert">{error}</p>}
-  </header></details>{!familyLoaded ? <main className="auth-screen"><p role="status">正在確認家屬綁定…</p></main> : selected ? children(session, selected, familyId) : <main className="auth-screen"><p>尚無已綁定的長者。請接受長者邀請；綁定後仍需長者逐項授權。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main>}</>;
+  </header></details>{familyLoadError ? <main className="auth-screen"><p role="alert">家屬綁定讀取失敗，請重新載入。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main> : !familyLoaded ? <main className="auth-screen"><p role="status">正在確認家屬綁定…</p></main> : selected ? children(session, selected, familyId) : <main className="auth-screen"><p>尚無已綁定的長者。請接受長者邀請；綁定後仍需長者逐項授權。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main>}</>;
 }

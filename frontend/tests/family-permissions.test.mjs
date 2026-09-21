@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { Window } from 'happy-dom';
+import { clientModuleUrl } from './client-modules.mjs';
+const window = new Window();
+Object.assign(globalThis, { window, document: window.document, HTMLElement: window.HTMLElement, Node: window.Node, IS_REACT_ACT_ENVIRONMENT: true });
+const { act, createElement } = await import('react');
+const { createRoot } = await import('react-dom/client');
+const { default: AuthenticatedPage } = await import(await clientModuleUrl('../app/page.tsx'));
+const auth = await import(await clientModuleUrl('../app/auth-session.ts'));
+
+const location = { id: 1, senior_id: 3, latitude: 23.45678, longitude: 121.23456, accuracy_m: 18, captured_at: '2026-09-16T01:02:03Z', received_at: '2026-09-16T01:03:00Z', source: 'network', client_event_id: 'test-location' };
+const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, network_type: 'cellular', app_version: '2.3.4', captured_at: location.captured_at, received_at: location.received_at, client_event_id: 'test-device' };
+let root, container, permissions, calls, empty, forbidden, held, release, accountId;
+let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch;
+function installFetch() {
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url: String(url), options });
+    if (url.endsWith('/auth/config')) return Response.json({ demo_mode: false });
+    if (url.endsWith('/auth/me')) return Response.json({ account_id: accountId, profile_id: role === 'senior' ? 3 : 8, role, email: 'test@example.com', email_verified: true, is_demo: false });
+    if (url.endsWith('/auth/logout')) return new Response(null, { status: 204 });
+    if (url.endsWith('/auth/refresh') || url.endsWith('/auth/login')) return Response.json({ access_token: 'test' });
+    if (url.endsWith('/seniors')) return Response.json([{ id: 3, name: '測試長者' }]);
+    if (url.includes('/family-members?')) return membersFail ? new Response('{}', {status: 403}) : Response.json(bound ? [{ id: 8, name: '測試家屬' }] : []);
+    if (url.includes('/family-links/')) {
+      if (options?.method === 'PATCH') {
+        if (holdPatch) await new Promise(resolve => { releasePatch = resolve; });
+        if (patchStatus !== 200) return Response.json({error: {message: '授權儲存遭拒'}}, {status: patchStatus});
+        permissions = {...permissions, ...JSON.parse(options.body)};
+      }
+      if (options?.method !== 'PATCH' && getStatus !== 200) return Response.json({error: {message: '授權讀取遭拒'}}, {status: getStatus});
+      const snapshot = {...permissions};
+      if (held && options?.method !== 'PATCH') await new Promise(resolve => release.push(resolve));
+      return Response.json(snapshot);
+    }
+    if (/locations\?|device-status/.test(url)) {
+      if (held) await new Promise(resolve => release.push(resolve));
+      if (forbidden) return Response.json({ error: { message: '長者尚未授權' } }, { status: 403 });
+      return Response.json(url.includes('/locations?') ? (empty ? [] : [location]) : (empty ? null : device));
+    }
+    if (/daily-summary|weekly-trend/.test(url)) return Response.json(null);
+    if (url.endsWith('/settings')) return Response.json({camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'});
+    return Response.json([]);
+  };
+}
+async function mount() {
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('設定與隱私');
+  await click('家屬分享授權');
+}
+async function click(label) {
+  const button = [...container.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === label || b.textContent.includes(label));
+  assert.ok(button, label); await act(async () => button.click());
+}
+const switches = () => [...container.querySelectorAll('[data-family-permissions] button')];
+async function refresh() { await act(async () => window.dispatchEvent(new window.Event('focus'))); }
+const patches = () => calls.filter(c => c.options?.method === 'PATCH');
+test.beforeEach(async () => {
+  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined;
+  window.happyDOM.setURL('http://localhost:5173/');
+  permissions = {};
+  calls = []; empty = false; forbidden = false; held = false; release = [];
+  installFetch(); await auth.loginAccount('test@example.com', 'test-password'); calls = []; container = document.createElement('div'); document.body.append(container); root = createRoot(container);
+});
+test.afterEach(async () => { await act(async () => root.unmount()); container.remove(); await window.happyDOM.abort(); });
+test('unbound senior sees explicit message instead of nine disabled switches', async () => {
+  bound = false; await mount();
+  assert.match(container.textContent, /目前尚未綁定家屬/);
+  assert.equal(calls.filter(c => c.url.includes('/family-links/')).length, 0);
+});
+
+test('bound senior can save all nine permissions with correct identity, body and token', async () => {
+  await mount();
+  assert.equal(switches().length, 9);
+  const fields = ['can_view_health', 'can_view_schedule', 'can_view_life_status', 'can_view_safety_status', 'can_receive_alerts', 'can_use_messages', 'can_view_device', 'can_view_location', 'can_view_daily_summary'];
+  assert.ok(calls.some(c => c.url.endsWith('/family-members?senior_id=3')));
+  assert.ok(calls.some(c => c.url.endsWith('/family-links/3/8')));
+  for (let i = 0; i < fields.length; i++) {
+    assert.equal(switches()[i].disabled, false);
+    await act(async () => switches()[i].click());
+    const request = patches().at(-1);
+    assert.equal(request.url, '/api/v1/family-links/3/8');
+    assert.deepEqual(JSON.parse(request.options.body), {[fields[i]]: true});
+    assert.equal(request.options.headers.Authorization, 'Bearer test');
+    assert.equal(switches()[i].getAttribute('aria-pressed'), 'true');
+    await refresh();
+    assert.equal(switches()[i].getAttribute('aria-pressed'), 'true');
+  }
+  assert.equal(patches().length, 9);
+});
+for (const status of [403, 404]) test(`PATCH ${status} preserves state and displays error`, async () => {
+  permissions.can_view_health = true; await mount(); patchStatus = status;
+  await act(async () => switches()[0].click());
+  assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
+  assert.match(container.querySelector('[role="alert"]').textContent, /授權設定儲存失敗.*已保留原設定.*授權儲存遭拒/);
+});
+test('PATCH 401 uses existing session refresh then safely expires protected UI', async () => {
+  await mount(); patchStatus = 401;
+  await act(async () => switches()[0].click());
+  assert.match(container.textContent, /登入 VoCare/);
+  assert.equal(container.querySelector('[data-family-permissions]'), null);
+});
+test('family UI remains read only', async () => {
+  role = 'family'; await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('授權與紀錄');
+  assert.equal(switches().length, 0); assert.equal(patches().length, 0);
+});
+test('failed family list is not confused with an empty binding', async () => {
+  membersFail = true; await act(async () => root.render(createElement(AuthenticatedPage)));
+  assert.match(container.textContent, /家屬綁定讀取失敗/);
+  assert.doesNotMatch(container.textContent, /目前尚未綁定家屬/);
+});
+for (const status of [403, 404]) test(`link GET ${status} is visibly explained`, async () => {
+  getStatus = status; await mount();
+  assert.equal(switches().length, 0); assert.match(container.textContent, /授權讀取失敗/);
+});
+test('pre-write slow GET cannot overwrite successful PATCH and polling pauses until save completes', async () => {
+  await mount(); held = true; await refresh(); assert.equal(release.length, 1);
+  holdPatch = true;
+  await act(async () => switches()[0].click());
+  assert.equal(switches()[0].getAttribute('aria-pressed'), 'false');
+  assert.ok(switches().every(b => b.disabled));
+  const count = calls.length; await refresh(); assert.equal(calls.length, count);
+  await act(async () => releasePatch());
+  assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
+  await act(async () => release.forEach(resolve => resolve()));
+  assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
+  held = false; await refresh(); assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
+});
+
+test('settings categories isolate personal, sensors and family content across closing', async () => {
+  bound = false; await mount(); await click('關閉');
+  await click('個人與介面');
+  let dialog = container.querySelector('[role="dialog"]');
+  assert.doesNotMatch(dialog.textContent, /目前尚未綁定家屬|相機感測|麥克風感測|健康與用藥資料/);
+  assert.match(dialog.textContent, /個人與介面/);
+  await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+  assert.equal(container.querySelector('[role="dialog"]'), null);
+  await click('感測與資料'); dialog = container.querySelector('[role="dialog"]');
+  assert.match(dialog.textContent, /相機感測/); assert.match(dialog.textContent, /麥克風感測/); assert.match(dialog.textContent, /近期存取紀錄/);
+  assert.doesNotMatch(dialog.textContent, /目前尚未綁定家屬|健康與用藥資料|個人與介面/);
+  await click('關閉'); await click('家屬分享授權'); dialog = container.querySelector('[role="dialog"]');
+  assert.match(dialog.textContent, /目前尚未綁定家屬/);
+  assert.doesNotMatch(dialog.textContent, /相機感測|麥克風感測|個人與介面/);
+  await click('前往帳號與登入');
+  assert.equal(container.querySelector('[role="dialog"]'), null);
+  const account = container.querySelector('.account-menu');
+  assert.equal(account.open, true); assert.equal(account.querySelector('details').open, true);
+  assert.ok(document.activeElement === account.querySelector('details').querySelector('summary'), 'invitation summary receives focus');
+});

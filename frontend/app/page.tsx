@@ -73,6 +73,8 @@ import {
 type Screen = "face" | "system" | "family";
 type SectionId = "overview" | "schedule" | "health" | "companion" | "safety" | "family" | "device" | "settings";
 type FamilySectionId = "family-overview" | "family-alerts" | "family-health" | "family-message" | "family-device" | "family-access";
+type SettingsSection = "personal" | "sensors" | "family";
+const settingsTitles: Record<SettingsSection, string> = { personal: "個人與介面", sensors: "感測與資料", family: "家屬分享授權" };
 type ToolId = "schedule" | "medicine" | "health" | "life" | "companion" | "safety" | "family" | "device" | "privacy";
 type Overlay = "voice" | "tool" | "call-select" | "help" | "medication-setup" | "medication-reminder" | null;
 type WakeStatus = "off" | "requesting" | "standby" | "awake" | "denied" | "unsupported";
@@ -252,7 +254,7 @@ const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home }[
   { id: "family-access", label: "授權與紀錄", icon: LockKeyhole },
 ];
 
-const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; title: string; intro: string; tools: { id: ToolId; title: string; copy: string; icon: typeof Activity; tone: string; meta: string }[] }> = {
+const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; title: string; intro: string; tools: { id: ToolId; settingsSection?: SettingsSection; title: string; copy: string; icon: typeof Activity; tone: string; meta: string }[] }> = {
   schedule: { eyebrow: "PLAN & REMIND", title: "行程與提醒", intro: "把生活、回診、領藥與重要約定整理在同一處，並以清楚的方式逐項提醒。", tools: [
     { id: "schedule", title: "生活與回診行程", copy: "新增、延後或完成回診、外出與重要約定。", icon: CalendarClock, tone: "violet", meta: "可由本人或家屬協助" },
     { id: "life", title: "日常生活提醒", copy: "喝水、吃飯、休息、起身與作息提醒。", icon: Bell, tone: "sand", meta: "長者照護核心" },
@@ -284,9 +286,9 @@ const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; tit
     { id: "device", title: "離線與同步", copy: "斷網暫存事件，恢復連線後再同步。", icon: Wifi, tone: "sand", meta: "本地求助保留" },
   ] },
   settings: { eyebrow: "CONTROL & PRIVACY", title: "設定與隱私", intro: "所有感測、提醒與分享範圍都能個別調整，重要變更會再次確認。", tools: [
-    { id: "privacy", title: "個人與介面", copy: "稱呼、語言、音量、字體、勿擾與功能開關。", icon: UserRound, tone: "violet", meta: "長者友善設定" },
-    { id: "privacy", title: "感測與資料", copy: "相機、麥克風、保存期限、記憶與存取紀錄。", icon: LockKeyhole, tone: "mint", meta: "本人可控制" },
-    { id: "privacy", title: "家屬分享授權", copy: "指定可分享的摘要、警報與用藥紀錄。", icon: Users, tone: "sand", meta: "預設不分享" },
+    { id: "privacy", settingsSection: "personal", title: "個人與介面", copy: "稱呼、語言、音量、字體、勿擾與功能開關。", icon: UserRound, tone: "violet", meta: "長者友善設定" },
+    { id: "privacy", settingsSection: "sensors", title: "感測與資料", copy: "相機、麥克風、保存期限、記憶與存取紀錄。", icon: LockKeyhole, tone: "mint", meta: "本人可控制" },
+    { id: "privacy", settingsSection: "family", title: "家屬分享授權", copy: "指定可分享的摘要、警報與用藥紀錄。", icon: Users, tone: "sand", meta: "預設不分享" },
   ] },
 };
 
@@ -335,6 +337,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [section, setSection] = useState<SectionId>("overview");
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
   const [overlay, setOverlay] = useState<Overlay>(null);
+  const [settingsSection, setSettingsSection] = useState<SettingsSection | null>(null);
+  const accountEntryRequested = useRef(false);
   const [activeTool, setActiveTool] = useState<ToolId | null>(null);
   const [toast, setToast] = useState("");
   const [voiceState, setVoiceState] = useState<"idle" | "listening" | "thinking" | "reply">("idle");
@@ -367,6 +371,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [seniorSettings, setSeniorSettings] = useState<ApiSeniorSettings | null>(null);
   const [familyPermissions, setFamilyPermissions] = useState<ApiFamilyLink | null>(null);
   const [accessLogs, setAccessLogs] = useState<ApiDataAccessLog[]>([]);
+  const permissionWrite = useRef(false);
+  const [permissionError, setPermissionError] = useState("");
   const [savingPermission, setSavingPermission] = useState<FamilyPermissionField | null>(null);
   const [familyMessage, setFamilyMessage] = useState("");
   const [helpStep, setHelpStep] = useState<"choose" | "assess">("choose");
@@ -428,6 +434,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [deviceStatus, setDeviceStatus] = useState<DeviceStatusRecord | null>(null);
   const syncGeneration = useRef(0);
   const syncSharedData = useCallback(async () => {
+    if (permissionWrite.current) return;
     const generation = ++syncGeneration.current;
     const clearSharedData = () => {
       setLocations([]); setDeviceStatus(null);
@@ -719,7 +726,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     window.setTimeout(() => setToast(""), 2500);
   }
 
-  function openTool(id: ToolId) {
+  function openTool(id: ToolId, category?: SettingsSection) {
+    setSettingsSection(id === "privacy" ? category ?? "family" : null);
     setActiveTool(id);
     setOverlay("tool");
   }
@@ -750,6 +758,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function closeOverlay() {
+    setSettingsSection(null);
     setOverlay(null);
     setActiveTool(null);
     setAddingReminder(false);
@@ -962,7 +971,10 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   async function updateFamilyPermission(key: FamilyPermissionField, enabled: boolean) {
-    if (!seniorSession || !familyMemberId || !familyPermissions) return showToast("本機後端尚未連線");
+    if (!seniorSession || !familyMemberId || !familyPermissions || permissionWrite.current) return;
+    permissionWrite.current = true;
+    ++syncGeneration.current;
+    setPermissionError("");
     setSavingPermission(key);
     try {
       const updated = await vocareApi.updateFamilyLink(
@@ -971,12 +983,15 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
         familyMemberId,
         { [key]: enabled },
       );
+      ++syncGeneration.current;
       setFamilyPermissions(updated);
-      await syncSharedData();
+      if (!updated.can_view_location) setLocations([]);
+      if (!updated.can_view_device) setDeviceStatus(null);
       showToast("授權設定已儲存");
     } catch (error) {
-      showApiError(error, "授權設定儲存失敗，已保留原設定");
+      setPermissionError(`授權設定儲存失敗，已保留原設定。${error instanceof Error ? error.message : "請稍後重試"}`);
     } finally {
+      permissionWrite.current = false;
       setSavingPermission(null);
     }
   }
@@ -1271,7 +1286,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
 
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     const info = sectionInfo[id];
-    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.map(({ id: toolId, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
+    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
 
   function renderFamilyOverview() {
@@ -1407,14 +1422,29 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       case "life": { const items = [{ key: "meal", label: "今天有吃飯", icon: Utensils }, { key: "sleep", label: "昨晚睡得還可以", icon: Moon }, { key: "body", label: "身體沒有不舒服", icon: HeartHandshake }] as const; return <><p className="dialog-lead">資料以本人回答為主，不宣稱相機能精準判斷喝水量或進食量。</p><WaterIntake session={seniorSession} onAdded={() => { void refreshDailySummary().catch(() => undefined); }} /><div className="life-grid">{items.map(({ key, label, icon: Icon }) => <button aria-pressed={lifeChecks[key]} className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}><Icon /><span>{label}</span>{lifeChecks[key] && <Check />}</button>)}</div><button className="primary-wide" onClick={() => void saveLifeReport()}><Check />儲存本人回報</button></>; }
       case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>我記得你最近在準備智慧照護競賽。要聊進度、放鬆一下，還是玩個短遊戲？</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => showToast("個人記憶可由本人查看、修正或刪除")}><Bot />查看個人記憶</button></div></>;
       case "safety": return <><div className={`safe-card ${safeChecked ? "confirmed" : ""}`}><ShieldCheck /><strong>{safeChecked ? "今天已回報平安" : "今天尚未留下平安紀錄"}</strong><p>{safeChecked ? "紀錄會依分享授權出現在家屬摘要。" : "若沒有回應，系統會依固定安全規則提高警報。"}</p></div><button className="safe-button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button><button className="danger-soft" onClick={startHelpFlow}><CircleAlert />我需要幫助</button><div className="safety-rule"><strong>最近事件：沒有高風險警報</strong><small>相機視野正常・12 分鐘前有正常互動・信心 91%</small></div></>;
-      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => { setActiveTool("privacy"); setOverlay("tool"); }}>管理</button></div></>; }
+      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => openTool("privacy", "family")}>管理</button></div></>; }
       case "device": return <><div className="device-grid"><article><span><MonitorSmartphone /></span><strong>Android 手機</strong><small>已連線・電量 78%</small></article><article><span><Radio /></span><strong>移動底盤</strong><small>已連線・目前停止</small></article><article><span><Wifi /></span><strong>網路</strong><small>穩定・事件已同步</small></article><article><span><Activity /></span><strong>視野</strong><small>清楚・未遭遮擋</small></article></div><div className="info-note"><ShieldCheck /><span><strong>安全優先</strong><small>疑似跌倒時底盤會立即停止；無法確認時不會假裝已完成偵測。</small></span></div></>;
-      case "privacy": return <><p className="dialog-lead">授權狀態與設定均由 PostgreSQL 載入；後端會在每次家屬請求時重新驗證。</p><div className="setting-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <button disabled={!familyPermissions || savingPermission === item.key} aria-pressed={enabled} key={item.key} onClick={() => void updateFamilyPermission(item.key, !enabled)}><span><strong>{item.title}</strong><small>{item.copy}・{enabled ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={enabled ? "on" : ""}><b /></i></button>; })}</div><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button aria-pressed={settings[item.key]} key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}・{settings[item.key] ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>近期存取紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前沒有存取紀錄</strong><small>家屬查看或遭拒時會記錄於此</small></div></article>}</div></>;
+      case "privacy": {
+        if (settingsSection === "personal") return <><h3>目前介面</h3><p className="dialog-lead">目前使用繁體中文與長者友善大字介面。可使用瀏覽器的縮放功能調整閱讀大小。</p><p>稱呼、語言切換、音量及勿擾目前尚未提供可儲存的個人設定。</p></>;
+        if (settingsSection === "sensors") return <><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button aria-pressed={settings[item.key]} key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}・{settings[item.key] ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>近期存取紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前沒有存取紀錄</strong><small>家屬查看或遭拒時會記錄於此</small></div></article>}</div></>;
+        if (settingsSection === "family") return <>{permissionError && <p role="alert">{permissionError}</p>}{!seniorSession ? <p>家屬僅能查看授權，不能修改。</p> : !familyMemberId ? <><p role="status">目前尚未綁定家屬。請先透過「帳號與登入」建立邀請，家屬接受後重新載入綁定家屬。</p><button className="primary-wide" onClick={() => { accountEntryRequested.current = true; closeOverlay(); }}>前往帳號與登入</button></> : !familyPermissions ? <p role="status">{apiStatus === "error" ? `授權讀取失敗：${apiMessage}` : "正在讀取家屬授權…"}</p> : <div className="setting-list" data-family-permissions>{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <button disabled={savingPermission !== null} aria-pressed={enabled} key={item.key} onClick={() => void updateFamilyPermission(item.key, !enabled)}><span><strong>{item.title}</strong><small>{item.copy}・{enabled ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={enabled ? "on" : ""}><b /></i></button>; })}</div>}</>;
+        return null;
+      }
       default: return null;
     }
   }
 
-  const activeToolTitle: Record<ToolId, string> = { schedule: "生活與回診行程", medicine: "用藥提醒與家屬協作", health: "疲勞與健康狀態", life: "日常生活狀態確認", companion: "AI 陪伴與互動", safety: "平安確認與安全求助", family: "家屬與照護協作", device: "機器人與裝置狀態", privacy: "設定與資料隱私" };
+  useEffect(() => {
+    if (overlay !== null || !accountEntryRequested.current) return;
+    accountEntryRequested.current = false;
+    const account = document.querySelector<HTMLDetailsElement>(".account-menu");
+    const invitation = account?.querySelector<HTMLDetailsElement>("details");
+    if (account) account.open = true;
+    if (invitation) invitation.open = true;
+    (invitation ?? account)?.querySelector<HTMLElement>("summary")?.focus();
+  }, [overlay]);
+
+  const activeToolTitle: Record<ToolId, string> = { schedule: "生活與回診行程", medicine: "用藥提醒與家屬協作", health: "疲勞與健康狀態", life: "日常生活狀態確認", companion: "AI 陪伴與互動", safety: "平安確認與安全求助", family: "家屬與照護協作", device: "機器人與裝置狀態", privacy: settingsSection ? settingsTitles[settingsSection] : "設定與資料隱私" };
 
   return <main className="app-shell elder-mode">
     {screen === "face" ? <section className="companion-screen" aria-label="VoCare 陪伴首頁">

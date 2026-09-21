@@ -1,0 +1,58 @@
+import { randomUUID } from "node:crypto";
+import { test, expect, login, bind, value } from "./fixtures";
+
+test("telemetry permissions: location revoke clears coordinates while device remains", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family, false);
+  const captured_at = new Date().toISOString();
+  await value(`seniors/${senior.id}/locations`, senior.token, {
+    latitude: 0, longitude: 0, accuracy_m: 10, source: "manual",
+    captured_at, client_event_id: randomUUID(),
+  });
+  await value(`seniors/${senior.id}/device-status`, senior.token, {
+    battery_percent: 50, is_charging: false, network_type: "wifi", app_version: "0.1-test",
+    captured_at, client_event_id: randomUUID(),
+  });
+
+  await login(senior.page, senior);
+  await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+  await senior.page.getByRole("button", { name: /家屬分享授權/ }).click();
+  const dialog = senior.page.getByRole("dialog", { name: "家屬分享授權", exact: true });
+  for (const name of ["位置資料", "裝置狀態"]) {
+    const toggle = dialog.getByRole("button", { name: new RegExp(name) });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    const saved = senior.page.waitForResponse(response => response.url().endsWith(`/family-links/${senior.id}/${family.id}`) && response.request().method() === "PATCH" && response.ok());
+    await toggle.click();
+    await saved;
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  }
+
+  await login(family.page, family);
+  await family.page.getByRole("button", { name: "位置與裝置", exact: true }).click();
+  const location = family.page.getByRole("region", { name: "最後位置回報", exact: true });
+  const device = family.page.getByRole("region", { name: "裝置狀態", exact: true });
+  const field = (region: typeof location, label: string) => region.locator("dt").filter({ hasText: new RegExp(`^${label}$`) }).locator("+ dd");
+  await expect(field(location, "緯度")).toHaveText("0");
+  await expect(field(location, "經度")).toHaveText("0");
+  await expect(field(location, "定位精度")).toHaveText("10 公尺");
+  const verifyDevice = async () => {
+    await expect(field(device, "電量")).toHaveText("50%");
+    await expect(field(device, "充電狀態")).toHaveText("未充電");
+    await expect(field(device, "網路類型")).toHaveText("Wi-Fi");
+    await expect(field(device, "App 版本")).toHaveText("0.1-test");
+  };
+  await verifyDevice();
+
+  const locationToggle = dialog.getByRole("button", { name: /位置資料/ });
+  await locationToggle.click();
+  await expect(locationToggle).toHaveAttribute("aria-pressed", "false");
+  const permissions = await value(`family-links/${senior.id}/${family.id}`, senior.token);
+  expect(permissions.can_view_location).toBe(false);
+  expect(permissions.can_view_device).toBe(true);
+  // Observe the existing five-second authorization poll; no sleep or mocked API.
+  await expect(location.getByRole("status")).toHaveText("長者尚未授權");
+  await expect(location.locator("dd")).toHaveCount(0);
+  await verifyDevice();
+});
