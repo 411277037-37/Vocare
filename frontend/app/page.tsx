@@ -90,15 +90,15 @@ type MedicationDraft = {
 };
 
 const permissionOptions: { key: FamilyPermissionField; title: string; copy: string }[] = [
-  { key: "can_view_health", title: "健康與用藥資料", copy: "藥物、服用結果與健康趨勢" },
-  { key: "can_view_schedule", title: "行程與提醒", copy: "行程、提醒與處理結果" },
-  { key: "can_view_life_status", title: "每日生活回報", copy: "喝水、飲食、睡眠與身體狀態" },
-  { key: "can_view_safety_status", title: "平安狀態", copy: "本人平安回報與安全確認" },
-  { key: "can_receive_alerts", title: "警報與求助通知", copy: "求助警報及家屬處理狀態" },
-  { key: "can_use_messages", title: "留言與聯絡", copy: "雙向留言與聯絡內容" },
-  { key: "can_view_device", title: "裝置狀態", copy: "裝置回報的電量、充電與網路類型" },
-  { key: "can_view_location", title: "位置資料", copy: "查看位置回報、定位精度與擷取時間" },
-  { key: "can_view_daily_summary", title: "照護總覽", copy: "彙整後的每日照護摘要" },
+  { key: "can_view_health", title: "健康與用藥", copy: "讓家屬查看用藥和健康紀錄" },
+  { key: "can_view_schedule", title: "行程與提醒", copy: "讓家屬查看行程、提醒及完成情況" },
+  { key: "can_view_life_status", title: "每日生活回報", copy: "讓家屬查看飲水、飲食、睡眠與身體狀況" },
+  { key: "can_view_safety_status", title: "平安狀態", copy: "讓家屬查看平安回報與安全確認" },
+  { key: "can_receive_alerts", title: "警報與求助通知", copy: "發生求助或警報時通知家屬" },
+  { key: "can_use_messages", title: "留言與聯絡", copy: "讓你和家屬互相留言及聯絡" },
+  { key: "can_view_device", title: "裝置狀態", copy: "讓家屬查看裝置的電量、充電與網路狀態" },
+  { key: "can_view_location", title: "位置資料", copy: "讓家屬查看你分享的位置與定位時間" },
+  { key: "can_view_daily_summary", title: "照護總覽", copy: "讓家屬查看每日照護摘要" },
 ];
 
 const permissionGroups: { id: string; title: string; keys: FamilyPermissionField[] }[] = [
@@ -207,7 +207,7 @@ function mapApiReminder(reminder: ApiReminder): Reminder {
     scheduledAt: reminder.scheduled_at,
     time: formatUiTime(reminder.scheduled_at),
     title: reminder.title,
-    note: reminder.description ?? "由 VoCare 後端同步",
+    note: reminder.description ?? "由 VoCare 更新",
     location: reminder.location ?? "",
     done: reminder.status === "completed",
     kind:
@@ -293,7 +293,7 @@ const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; tit
   ] },
   settings: { eyebrow: "CONTROL & PRIVACY", title: "設定與隱私", intro: "所有感測、提醒與分享範圍都能個別調整，重要變更會再次確認。", tools: [
     { id: "privacy", settingsSection: "personal", title: "個人與介面", copy: "稱呼、語言、音量、字體、勿擾與功能開關。", icon: UserRound, tone: "violet", meta: "長者友善設定" },
-    { id: "privacy", settingsSection: "sensors", title: "感測與資料", copy: "相機、麥克風、保存期限、記憶與存取紀錄。", icon: LockKeyhole, tone: "mint", meta: "本人可控制" },
+    { id: "privacy", settingsSection: "sensors", title: "感測與資料", copy: "相機、麥克風與家屬查看紀錄。", icon: LockKeyhole, tone: "mint", meta: "本人可控制" },
     { id: "privacy", settingsSection: "family", title: "家屬分享授權", copy: "指定可分享的摘要、警報與用藥紀錄。", icon: Users, tone: "sand", meta: "預設不分享" },
   ] },
 };
@@ -362,7 +362,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [lifeChecks, setLifeChecks] = useState({ water: true, meal: false, sleep: true, body: true });
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [apiStatus, setApiStatus] = useState<"connecting" | "connected" | "error">("connecting");
-  const [apiMessage, setApiMessage] = useState("正在連接本機後端");
+  const [apiMessage, setApiMessage] = useState("正在取得最新資料…");
   const seniorSession = session.role === "senior" ? session : null;
   const familySession = session.role === "family" ? session : null;
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null);
@@ -557,7 +557,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     setWeeklyTrend(trend);
     setLastSyncedAt(new Date());
     setApiStatus("connected");
-    setApiMessage("本機後端已連線・兩端資料已同步");
+    setApiMessage("資料已更新");
   }, [session, seniorId, familyMemberId]);
 
   useEffect(() => {
@@ -617,10 +617,10 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     const refresh = async () => {
       try {
         await syncSharedData();
-      } catch (error) {
+      } catch {
         if (!active) return;
         setApiStatus("error");
-        setApiMessage(error instanceof Error ? error.message : "照顧端同步失敗");
+        setApiMessage("暫時無法更新資料，請稍後再試");
       }
     };
     void refresh();
@@ -785,13 +785,13 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       setMedicationScanWarnings([]);
       setMedicationScanState("ready");
     } catch (error) {
-      showApiError(error, "照片處理失敗");
+      showApiError(error, "暫時無法讀取照片，請重新選擇。");
     }
   }
 
   async function analyzeMedicationBag() {
     const session = medicationEditorRole === "family" ? familySession : seniorSession;
-    if (!session) return showToast("本機後端尚未連線");
+    if (!session) return showToast("請先登入");
     if (!medicationImageDataUrl) return showToast("請先拍攝或選擇藥袋照片");
     setMedicationScanState("analyzing");
     try {
@@ -811,7 +811,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       showToast("AI 辨識完成，請逐欄確認");
     } catch (error) {
       setMedicationScanState("ready");
-      showApiError(error, "藥袋辨識失敗");
+      showApiError(error, "暫時無法辨識藥袋，請重新拍攝或自行輸入。");
     }
   }
 
@@ -823,7 +823,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
 
   async function saveMedicationDrafts() {
     const session = medicationEditorRole === "family" ? familySession : seniorSession;
-    if (!session) return showToast("本機後端尚未連線");
+    if (!session) return showToast("請先登入");
     if (!medicationDrafts.length) return showToast("目前沒有可以儲存的用藥資訊");
     const normalized = medicationDrafts.map((draft) => ({
       ...draft,
@@ -847,12 +847,12 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       closeOverlay();
       showToast("用藥資訊已確認並建立提醒");
     } catch (error) {
-      showApiError(error, "用藥資訊儲存失敗");
+      showApiError(error, "暫時無法確認用藥是否已儲存，請稍後查看紀錄。");
     }
   }
 
   async function askFamilyToSetMedication() {
-    if (!seniorSession || !familyMemberId) return showToast("本機後端尚未連線");
+    if (!seniorSession || !familyMemberId) return showToast("請先登入並連結家屬，再試一次");
     try {
       await vocareApi.createMessage(seniorSession, {
         senior_id: seniorId,
@@ -864,7 +864,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       closeOverlay();
       showToast("已通知家屬協助設定用藥");
     } catch (error) {
-      showApiError(error, "通知家屬失敗");
+      showApiError(error, "暫時無法確認通知是否已送出，請直接聯絡家屬。");
     }
   }
 
@@ -891,7 +891,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       showToast("已打開行程與提醒，請再確認時間");
       return;
     }
-    if (!seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession) return showToast("請先登入長者帳號");
     setVoiceReply("");
     setVoiceState("thinking");
     try {
@@ -901,7 +901,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       speakAssistantReply(response.reply);
     } catch (error) {
       setVoiceState("idle");
-      showApiError(error, "AI 對話失敗");
+      showApiError(error, "暫時無法回應，請稍後再說一次。");
     }
   }
 
@@ -960,7 +960,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   async function sendSeniorReply() {
-    if (!seniorSession || !familyMemberId) return showToast("本機後端尚未連線");
+    if (!seniorSession || !familyMemberId) return showToast("請先登入並連結家屬，再試一次");
     try {
       await vocareApi.createMessage(seniorSession, {
         senior_id: seniorId,
@@ -969,14 +969,14 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
         content: "我很好，妳放心。",
       });
       await syncSharedData();
-      showToast("語音回覆已同步到照顧端");
+      showToast("回覆已送給家屬");
     } catch (error) {
-      showApiError(error, "回覆傳送失敗");
+      showApiError(error, "暫時無法確認回覆是否已送出，請稍後查看留言。");
     }
   }
 
   function showApiError(error: unknown, fallback: string) {
-    showToast(error instanceof Error ? error.message : fallback);
+    showToast(session.role === "senior" ? fallback : error instanceof Error ? error.message : fallback);
   }
 
   async function updateFamilyPermission(key: FamilyPermissionField, enabled: boolean) {
@@ -996,9 +996,9 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       setFamilyPermissions(updated);
       if (!updated.can_view_location) setLocations([]);
       if (!updated.can_view_device) setDeviceStatus(null);
-      showToast("授權設定已儲存");
-    } catch (error) {
-      setPermissionError(`授權設定儲存失敗，已保留原設定。${error instanceof Error ? error.message : "請稍後重試"}`);
+      showToast("分享設定已儲存");
+    } catch {
+      setPermissionError("分享設定沒有變更，請稍後再試。");
     } finally {
       permissionWrite.current = false;
       setSavingPermission(null);
@@ -1006,7 +1006,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   async function updateSensorSetting(key: "camera" | "microphone", enabled: boolean) {
-    if (!seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession) return showToast("請先登入長者帳號");
     try {
       const updated = await vocareApi.updateSeniorSettings(
         seniorSession,
@@ -1017,13 +1017,13 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       setSettings((value) => ({ ...value, [key]: enabled }));
       showToast("設定已儲存");
     } catch (error) {
-      showApiError(error, "設定儲存失敗，已保留原設定");
+      showApiError(error, "設定沒有變更，請稍後再試。");
     }
   }
 
   async function addReminder() {
     if (!newReminder.title.trim()) return showToast("請先輸入提醒內容");
-    if (!seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession) return showToast("請先登入長者帳號");
     try {
       const scheduledAt = new Date(`${localDateString()}T${newReminder.time}:00+08:00`);
       const created = await vocareApi.createReminder(seniorSession, {
@@ -1038,15 +1038,15 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       setNewReminder({ title: "", time: "14:00", location: "", note: "" });
       setAddingReminder(false);
       await refreshDailySummary();
-      showToast("已儲存到本機 PostgreSQL");
+      showToast("提醒已儲存");
     } catch (error) {
-      showApiError(error, "建立提醒失敗");
+      showApiError(error, "暫時無法確認提醒是否已儲存，請稍後查看行程。");
     }
   }
 
   async function completeReminder(reminder: Reminder) {
     if (reminder.done || !reminder.backendId) return;
-    if (!seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession) return showToast("請先登入長者帳號");
     try {
       const updated = await vocareApi.updateReminder(
         seniorSession,
@@ -1059,14 +1059,14 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
         ),
       );
       await refreshDailySummary();
-      showToast("完成狀態已寫入後端");
+      showToast("已記錄完成");
     } catch (error) {
-      showApiError(error, "更新提醒失敗");
+      showApiError(error, "暫時無法確認完成狀態，請稍後查看行程。");
     }
   }
 
   async function submitSafeCheckIn() {
-    if (!seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession) return showToast("請先登入長者帳號");
     try {
       await vocareApi.createCheckIn(seniorSession, {
         senior_id: seniorId,
@@ -1075,9 +1075,9 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       });
       setSafeChecked(true);
       await refreshDailySummary();
-      showToast("平安紀錄已寫入後端");
+      showToast("已記錄你目前平安");
     } catch (error) {
-      showApiError(error, "平安回報失敗");
+      showApiError(error, "暫時無法確認平安回報，請稍後查看紀錄。");
     }
   }
 
@@ -1086,7 +1086,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     note: string,
   ) {
     if (!seniorSession) {
-      showToast("本機後端尚未連線，求助通知未送出");
+      showToast("目前無法送出求助，請直接聯絡身邊的人");
       return false;
     }
     try {
@@ -1102,7 +1102,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       }
       return true;
     } catch (error) {
-      showApiError(error, "求助通知送出失敗");
+      showApiError(error, "暫時無法確認求助是否已送出，請直接聯絡身邊的人。");
       return false;
     }
   }
@@ -1119,7 +1119,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   async function saveLifeReport() {
-    if (!seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession) return showToast("請先登入長者帳號");
     const common = { senior_id: seniorId, recorded_at: new Date().toISOString() };
     const reports: Record<string, string | number | null>[] = [];
     if (lifeChecks.meal) reports.push({ ...common, category: "meal", meal_status: "finished", note: "本人回報已吃飯" });
@@ -1128,9 +1128,9 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     try {
       await Promise.all(reports.map((payload) => vocareApi.createLifeStatus(seniorSession, payload)));
       await refreshDailySummary();
-      showToast("生活狀態已寫入後端");
+      showToast("生活紀錄已儲存");
     } catch (error) {
-      showApiError(error, "生活狀態儲存失敗");
+      showApiError(error, "暫時無法確認生活紀錄是否已儲存，請稍後查看。");
     }
   }
 
@@ -1165,9 +1165,9 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
         ),
       );
       await refreshDailySummary();
-      showToast(status === "taken" ? "服藥紀錄已寫入後端" : status === "snoozed" ? "已設定 10 分鐘後提醒" : "已記錄本次略過");
+      showToast(status === "taken" ? "服藥紀錄已儲存" : status === "snoozed" ? "已設定 10 分鐘後提醒" : "已記錄本次略過");
     } catch (error) {
-      showApiError(error, "用藥紀錄更新失敗");
+      showApiError(error, "暫時無法確認用藥紀錄，請稍後查看。");
     }
   }
 
@@ -1175,7 +1175,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     notification: ApiReminderNotification,
     status: "snoozed" | "taken" | "skipped" | "completed",
   ) {
-    if (!seniorSession) return showToast("本機後端尚未連線");
+    if (!seniorSession) return showToast("請先登入長者帳號");
     try {
       await vocareApi.updateReminderNotification(
         seniorSession,
@@ -1185,16 +1185,16 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       setPendingNotifications((items) => items.filter((item) => item.id !== notification.id));
       closeOverlay();
       showToast(
-        status === "taken" ? "已服用，紀錄已寫入後端" :
-          status === "completed" ? "已完成，紀錄已寫入後端" :
+        status === "taken" ? "已記錄服用" :
+          status === "completed" ? "已記錄完成" :
             status === "snoozed" ? "已設定 10 分鐘後重新提醒" :
-              "已略過，紀錄已寫入後端",
+              "已記錄這次略過",
       );
       if (familySession) {
         void syncSharedData().catch(() => undefined);
       }
     } catch (error) {
-      showApiError(error, "提醒狀態更新失敗");
+      showApiError(error, "暫時無法確認提醒狀態，請稍後查看。");
     }
   }
 
@@ -1419,7 +1419,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   function renderTool() {
     switch (activeTool) {
       case "schedule": return <><p className="dialog-lead">用語音或文字新增回診、外出與重要約定；用藥提醒會由獨立模組管理。</p><button className="voice-example" onClick={() => { closeOverlay(); setOverlay("voice"); }}><Mic /><span><strong>直接說：「提醒我下週三上午九點去醫院回診。」</strong><small>資訊不足時會先追問，建立前再次確認</small></span><ChevronRight /></button><div className="mini-timeline">{reminders.filter((item) => item.kind === "schedule").map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.location ? `${item.location}・` : ""}{item.note}</small></span></article>)}</div>{addingReminder ? <div className="inline-form"><label>事項<input value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label><label>開始時間<input type="time" value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label><label>地點<input value={newReminder.location} onChange={(event) => setNewReminder((value) => ({ ...value, location: event.target.value }))} placeholder="例如：市立醫院" /></label><label>備註<input value={newReminder.note} onChange={(event) => setNewReminder((value) => ({ ...value, note: event.target.value }))} placeholder="例如：攜帶健保卡" /></label><button onClick={addReminder}><Check />確認建立</button></div> : <button className="primary-wide" onClick={() => setAddingReminder(true)}><Plus />新增行程或提醒</button>}</>;
-      case "medicine": { const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? "")); return <><div className="info-note"><CircleAlert /><span><strong>用藥提醒獨立管理</strong><small>系統會依 PostgreSQL 中的排程自動顯示提醒，不會建議補服、加倍或自行調整劑量。</small></span></div><div className="medication-manage-actions"><button onClick={() => openMedicationSetup("senior")}><Plus /><span><strong>新增用藥資訊</strong><small>自己輸入、拍藥袋或請家屬協助</small></span></button></div><div className="medicine-list">{medicines.map((medicine) => <article key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><span><Pill /></span><div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後 10 分鐘" : ""}</small></div><button className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check />已服用</> : medicine.status === "skipped" ? "已略過" : medicine.status === "missed" ? "補登服用" : "確認服用"}</button></article>)}</div><div className="three-actions"><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 />10 分鐘後提醒</button><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X />略過本次</button></div><button className="secondary-wide" onClick={() => void askFamilyToSetMedication()}><Send />請家屬協助設定用藥</button></>; }
+      case "medicine": { const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? "")); return <><div className="info-note"><CircleAlert /><span><strong>用藥提醒獨立管理</strong><small>會依已設定的時間提醒你服藥，請勿自行補服、加倍或調整劑量。</small></span></div><div className="medication-manage-actions"><button onClick={() => openMedicationSetup("senior")}><Plus /><span><strong>新增用藥資訊</strong><small>自己輸入、拍藥袋或請家屬協助</small></span></button></div><div className="medicine-list">{medicines.map((medicine) => <article key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><span><Pill /></span><div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後 10 分鐘" : ""}</small></div><button className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check />已服用</> : medicine.status === "skipped" ? "已略過" : medicine.status === "missed" ? "補登服用" : "確認服用"}</button></article>)}</div><div className="three-actions"><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 />10 分鐘後提醒</button><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X />略過本次</button></div><button className="secondary-wide" onClick={() => void askFamilyToSetMedication()}><Send />請家屬協助設定用藥</button></>; }
       case "health": return <><p className="dialog-question">你現在的精神怎麼樣？</p><div className="choice-row">{["精神很好", "有點累", "很疲倦"].map((value) => <button aria-pressed={energy === value} className={energy === value ? "selected" : ""} key={value} onClick={() => setEnergy(value)}>{value}</button>)}</div><div className="reason-card"><Activity /><div><strong>目前判斷：{energy}</strong><p>原因：連續使用 48 分鐘、眨眼次數增加、本人回報「{energy}」。</p><small>與個人平常狀態比較・信心 82%</small></div></div><button className="primary-wide" onClick={() => showToast("已安排 12 分鐘後休息與伸展")}><Coffee />安排合適的休息</button></>;
       case "life": { const items = [{ key: "meal", label: "今天有吃飯", icon: Utensils }, { key: "sleep", label: "昨晚睡得還可以", icon: Moon }, { key: "body", label: "身體沒有不舒服", icon: HeartHandshake }] as const; return <><p className="dialog-lead">資料以本人回答為主，不宣稱相機能精準判斷喝水量或進食量。</p><WaterIntake session={seniorSession} onAdded={() => { void refreshDailySummary().catch(() => undefined); }} /><div className="life-grid">{items.map(({ key, label, icon: Icon }) => <button aria-pressed={lifeChecks[key]} className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}><Icon /><span>{label}</span>{lifeChecks[key] && <Check />}</button>)}</div><button className="primary-wide" onClick={() => void saveLifeReport()}><Check />儲存本人回報</button></>; }
       case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>我記得你最近在準備智慧照護競賽。要聊進度、放鬆一下，還是玩個短遊戲？</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => showToast("個人記憶可由本人查看、修正或刪除")}><Bot />查看個人記憶</button></div></>;
@@ -1428,8 +1428,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       case "device": return <><div className="device-grid"><article><span><MonitorSmartphone /></span><strong>Android 手機</strong><small>已連線・電量 78%</small></article><article><span><Radio /></span><strong>移動底盤</strong><small>已連線・目前停止</small></article><article><span><Wifi /></span><strong>網路</strong><small>穩定・事件已同步</small></article><article><span><Activity /></span><strong>視野</strong><small>清楚・未遭遮擋</small></article></div><div className="info-note"><ShieldCheck /><span><strong>安全優先</strong><small>疑似跌倒時底盤會立即停止；無法確認時不會假裝已完成偵測。</small></span></div></>;
       case "privacy": {
         if (settingsSection === "personal") return <><h3>目前介面</h3><p className="dialog-lead">目前使用繁體中文與長者友善大字介面。可使用瀏覽器的縮放功能調整閱讀大小。</p><p>稱呼、語言切換、音量及勿擾目前尚未提供可儲存的個人設定。</p></>;
-        if (settingsSection === "sensors") return <><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button aria-pressed={settings[item.key]} key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}・{settings[item.key] ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>近期存取紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前沒有存取紀錄</strong><small>家屬查看或遭拒時會記錄於此</small></div></article>}</div></>;
-        if (settingsSection === "family") return <>{permissionError && <p role="alert">{permissionError}</p>}{!seniorSession ? <p>家屬僅能查看授權，不能修改。</p> : !familyMemberId ? <><p role="status">目前尚未綁定家屬。請先透過「帳號與登入」建立邀請，家屬接受後重新載入綁定家屬。</p><button className="primary-wide" onClick={() => { accountEntryRequested.current = true; closeOverlay(); }}>前往帳號與登入</button></> : !familyPermissions ? <p role="status">{apiStatus === "error" ? `授權讀取失敗：${apiMessage}` : "正在讀取家屬授權…"}</p> : <div data-family-permissions>{permissionGroups.map(group => {
+        if (settingsSection === "sensors") return <><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button aria-pressed={settings[item.key]} key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}・{settings[item.key] ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>家屬查看紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前還沒有查看紀錄</strong><small>家屬查看資料或未獲允許時，會記錄在這裡</small></div></article>}</div></>;
+        if (settingsSection === "family") return <>{permissionError && <p role="alert">{permissionError}</p>}{!seniorSession ? <p>家屬僅能查看授權，不能修改。</p> : !familyMemberId ? <><p role="status">目前還沒有已連結的家屬。</p><p>請到「帳號與登入」邀請家人；家人接受後，就能在這裡設定分享內容。</p><button className="primary-wide" onClick={() => { accountEntryRequested.current = true; closeOverlay(); }}>前往帳號與登入</button></> : !familyPermissions ? <p role="status">{apiStatus === "error" ? "暫時無法取得分享設定，請稍後再試。" : "正在取得分享設定…"}</p> : <div data-family-permissions>{permissionGroups.map(group => {
           const expanded = expandedPermissions.includes(group.id);
           const shared = group.keys.filter(key => familyPermissions[key]).length;
           return <section className="permission-group" key={group.id}>

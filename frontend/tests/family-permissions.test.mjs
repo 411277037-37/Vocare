@@ -25,10 +25,10 @@ function installFetch() {
     if (url.includes('/family-links/')) {
       if (options?.method === 'PATCH') {
         if (holdPatch) await new Promise(resolve => { releasePatch = resolve; });
-        if (patchStatus !== 200) return Response.json({error: {message: '授權儲存遭拒'}}, {status: patchStatus});
+        if (patchStatus !== 200) return Response.json({error: {message: 'API PostgreSQL Token private-response-payload traceback'}}, {status: patchStatus});
         permissions = {...permissions, ...JSON.parse(options.body)};
       }
-      if (options?.method !== 'PATCH' && getStatus !== 200) return Response.json({error: {message: '授權讀取遭拒'}}, {status: getStatus});
+      if (options?.method !== 'PATCH' && getStatus !== 200) return Response.json({error: {message: 'FamilyLink HTTP 403 private-response-payload'}}, {status: getStatus});
       const snapshot = {...permissions};
       if (held && options?.method !== 'PATCH') await new Promise(resolve => release.push(resolve));
       return Response.json(snapshot);
@@ -67,7 +67,7 @@ test.beforeEach(async () => {
 test.afterEach(async () => { await act(async () => root.unmount()); container.remove(); await window.happyDOM.abort(); });
 test('unbound senior sees explicit message instead of nine disabled switches', async () => {
   bound = false; await mount();
-  assert.match(container.textContent, /目前尚未綁定家屬/);
+  assert.match(container.textContent, /目前還沒有已連結的家屬/);
   assert.equal(calls.filter(c => c.url.includes('/family-links/')).length, 0);
 });
 
@@ -94,7 +94,8 @@ for (const status of [403, 404]) test(`PATCH ${status} preserves state and displ
   permissions.can_view_health = true; await mount(); patchStatus = status;
   await act(async () => switches()[0].click());
   assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
-  assert.match(container.querySelector('[role="alert"]').textContent, /授權設定儲存失敗.*已保留原設定.*授權儲存遭拒/);
+  assert.match(container.querySelector('[role="alert"]').textContent, /分享設定沒有變更，請稍後再試/);
+  assert.doesNotMatch(container.textContent, /private-response-payload|PostgreSQL|Token|traceback|API/);
 });
 test('PATCH 401 uses existing session refresh then safely expires protected UI', async () => {
   await mount(); patchStatus = 401;
@@ -110,20 +111,23 @@ test('family UI remains read only', async () => {
 test('failed family list is not confused with an empty binding', async () => {
   membersFail = true; await act(async () => root.render(createElement(AuthenticatedPage)));
   assert.match(container.textContent, /家屬綁定讀取失敗/);
-  assert.doesNotMatch(container.textContent, /目前尚未綁定家屬/);
+  assert.doesNotMatch(container.textContent, /目前還沒有已連結的家屬/);
 });
 for (const status of [403, 404]) test(`link GET ${status} is visibly explained`, async () => {
   getStatus = status; await mount();
-  assert.equal(switches().length, 0); assert.match(container.textContent, /授權讀取失敗/);
+  assert.equal(switches().length, 0); assert.match(container.textContent, /暫時無法取得分享設定，請稍後再試/);
+  assert.doesNotMatch(container.textContent, /FamilyLink|HTTP 403|private-response-payload/);
 });
 test('pre-write slow GET cannot overwrite successful PATCH and polling pauses until save completes', async () => {
   await mount(); held = true; await refresh(); assert.equal(release.length, 1);
   holdPatch = true;
   await act(async () => switches()[0].click());
   assert.equal(switches()[0].getAttribute('aria-pressed'), 'false');
+  assert.doesNotMatch(container.textContent, /分享設定已儲存/);
   assert.ok(switches().every(b => b.disabled));
   const count = calls.length; await refresh(); assert.equal(calls.length, count);
   await act(async () => releasePatch());
+  assert.match(container.textContent, /分享設定已儲存/);
   assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
   await act(async () => release.forEach(resolve => resolve()));
   assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
@@ -134,15 +138,15 @@ test('settings categories isolate personal, sensors and family content across cl
   bound = false; await mount(); await click('關閉');
   await click('個人與介面');
   let dialog = container.querySelector('[role="dialog"]');
-  assert.doesNotMatch(dialog.textContent, /目前尚未綁定家屬|相機感測|麥克風感測|健康與用藥資料/);
+  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家屬|相機感測|麥克風感測|健康與用藥/);
   assert.match(dialog.textContent, /個人與介面/);
   await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
   assert.equal(container.querySelector('[role="dialog"]'), null);
   await click('感測與資料'); dialog = container.querySelector('[role="dialog"]');
-  assert.match(dialog.textContent, /相機感測/); assert.match(dialog.textContent, /麥克風感測/); assert.match(dialog.textContent, /近期存取紀錄/);
-  assert.doesNotMatch(dialog.textContent, /目前尚未綁定家屬|健康與用藥資料|個人與介面/);
+  assert.match(dialog.textContent, /相機感測/); assert.match(dialog.textContent, /麥克風感測/); assert.match(dialog.textContent, /家屬查看紀錄/);
+  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家屬|健康與用藥|個人與介面/);
   await click('關閉'); await click('家屬分享授權'); dialog = container.querySelector('[role="dialog"]');
-  assert.match(dialog.textContent, /目前尚未綁定家屬/);
+  assert.match(dialog.textContent, /目前還沒有已連結的家屬/);
   assert.doesNotMatch(dialog.textContent, /相機感測|麥克風感測|個人與介面/);
   await click('前往帳號與登入');
   assert.equal(container.querySelector('[role="dialog"]'), null);
@@ -190,4 +194,34 @@ test('senior home has three labelled entrances and overview groups each existing
   for (const group of groups) assert.equal(group.getAttribute('aria-labelledby'), group.querySelector('h2').id);
   await click('生活狀態'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('飲水'));
   await click('關閉'); await click('行程提醒'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('新增行程'));
+});
+
+test('senior settings use plain copy and nine explanations match actual PATCH keys', async () => {
+  await mount();
+  const expected = [
+    ['can_view_health', '健康與用藥', '讓家屬查看用藥和健康紀錄'],
+    ['can_view_schedule', '行程與提醒', '讓家屬查看行程、提醒及完成情況'],
+    ['can_view_life_status', '每日生活回報', '讓家屬查看飲水、飲食、睡眠與身體狀況'],
+    ['can_view_daily_summary', '照護總覽', '讓家屬查看每日照護摘要'],
+    ['can_view_safety_status', '平安狀態', '讓家屬查看平安回報與安全確認'],
+    ['can_receive_alerts', '警報與求助通知', '發生求助或警報時通知家屬'],
+    ['can_view_device', '裝置狀態', '讓家屬查看裝置的電量、充電與網路狀態'],
+    ['can_view_location', '位置資料', '讓家屬查看你分享的位置與定位時間'],
+    ['can_use_messages', '留言與聯絡', '讓你和家屬互相留言及聯絡'],
+  ];
+  for (const [i, [key, name, copy]] of expected.entries()) {
+    assert.equal(switches()[i].querySelector('strong').textContent, name);
+    assert.equal(switches()[i].querySelector('small').textContent, copy + '・已關閉');
+    await act(async () => switches()[i].click());
+    assert.deepEqual(JSON.parse(patches().at(-1).options.body), {[key]: true});
+  }
+  const technical = /PostgreSQL|FamilyLink|Token|API|同步序號|擷取時間|裝置回報|存取紀錄|private-response-payload/;
+  assert.doesNotMatch(container.textContent, technical);
+  for (const name of ['個人與介面', '感測與資料']) {
+    await click('關閉'); await click(name);
+    assert.doesNotMatch(container.textContent, technical);
+  }
+  await click('關閉'); await click('今日總覽'); await click('今日用藥');
+  assert.doesNotMatch(container.textContent, technical);
+  assert.match(container.querySelector('[role="dialog"]').textContent, /依已設定的時間提醒你服藥/);
 });
