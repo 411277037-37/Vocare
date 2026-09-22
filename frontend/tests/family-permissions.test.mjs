@@ -43,17 +43,18 @@ function installFetch() {
     return Response.json([]);
   };
 }
-async function mount() {
+async function mount(expand = true) {
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
   await click('設定與隱私');
   await click('家屬分享授權');
+  if (expand) for (const button of container.querySelectorAll('.permission-group-toggle')) await act(async () => button.click());
 }
 async function click(label) {
   const button = [...container.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === label || b.textContent.includes(label));
   assert.ok(button, label); await act(async () => button.click());
 }
-const switches = () => [...container.querySelectorAll('[data-family-permissions] button')];
+const switches = () => [...container.querySelectorAll('[data-family-permissions] button[aria-pressed]')];
 async function refresh() { await act(async () => window.dispatchEvent(new window.Event('focus'))); }
 const patches = () => calls.filter(c => c.options?.method === 'PATCH');
 test.beforeEach(async () => {
@@ -73,7 +74,7 @@ test('unbound senior sees explicit message instead of nine disabled switches', a
 test('bound senior can save all nine permissions with correct identity, body and token', async () => {
   await mount();
   assert.equal(switches().length, 9);
-  const fields = ['can_view_health', 'can_view_schedule', 'can_view_life_status', 'can_view_safety_status', 'can_receive_alerts', 'can_use_messages', 'can_view_device', 'can_view_location', 'can_view_daily_summary'];
+  const fields = ['can_view_health', 'can_view_schedule', 'can_view_life_status', 'can_view_daily_summary', 'can_view_safety_status', 'can_receive_alerts', 'can_view_device', 'can_view_location', 'can_use_messages'];
   assert.ok(calls.some(c => c.url.endsWith('/family-members?senior_id=3')));
   assert.ok(calls.some(c => c.url.endsWith('/family-links/3/8')));
   for (let i = 0; i < fields.length; i++) {
@@ -148,4 +149,45 @@ test('settings categories isolate personal, sensors and family content across cl
   const account = container.querySelector('.account-menu');
   assert.equal(account.open, true); assert.equal(account.querySelector('details').open, true);
   assert.ok(document.activeElement === account.querySelector('details').querySelector('summary'), 'invitation summary receives focus');
+});
+
+test('permission groups start collapsed, expose unique controls and count shares', async () => {
+  permissions = {can_view_health: true, can_view_daily_summary: true, can_view_location: true, can_use_messages: true};
+  await mount(false);
+  const groups = [...container.querySelectorAll('.permission-group-toggle')];
+  assert.equal(groups.length, 3); assert.equal(switches().length, 0);
+  for (const [i, text] of ['日常照護已分享 2／4 項', '安全與裝置已分享 1／4 項', '聯絡互動已分享 1／1 項'].entries()) {
+    assert.ok(groups[i].textContent.includes(text));
+    assert.equal(groups[i].getAttribute('aria-expanded'), 'false');
+    assert.ok(document.getElementById(groups[i].getAttribute('aria-controls')).hidden);
+    await act(async () => groups[i].click());
+    assert.equal(groups[i].getAttribute('aria-expanded'), 'true');
+  }
+  assert.equal(switches().length, 9);
+  assert.equal(new Set(switches().map(b => b.querySelector('strong').textContent)).size, 9);
+  await act(async () => switches()[0].click());
+  assert.match(groups[0].textContent, /已分享 1／4 項/);
+  await act(async () => groups[0].click());
+  assert.equal(groups[0].getAttribute('aria-expanded'), 'false');
+  await click('關閉'); await click('家屬分享授權');
+  assert.ok([...container.querySelectorAll('.permission-group-toggle')].every(b => b.getAttribute('aria-expanded') === 'false'));
+});
+
+test('senior home has three labelled entrances and overview groups each existing action once', async () => {
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  const home = container.querySelector('[aria-label="主要操作"]');
+  assert.deepEqual([...home.querySelectorAll('button')].map(b => b.textContent), ['更多功能', '設定與隱私', '打電話']);
+  await click('設定與隱私');
+  assert.ok([...container.querySelectorAll('.section-card strong')].some(e => e.textContent === '個人與介面'));
+  await click('返回陪伴畫面'); await click('更多功能');
+  const groups = [...container.querySelectorAll('.senior-function-group')];
+  assert.deepEqual(groups.map(g => g.querySelector('h2').textContent), ['今日照護', '安全與關心', '聯絡家人', '其他功能']);
+  const expected = [['待完成事項', '今日用藥', '生活狀態', '行程提醒'], ['我很平安', '查看平安與風險紀錄'], ['家屬訊息', '聯絡家屬'], ['跟 VoCare 說', '陪伴活動']];
+  for (const [i, names] of expected.entries()) for (const name of names) {
+    assert.equal([...groups[i].querySelectorAll('button')].filter(b => b.textContent.includes(name)).length, 1, name);
+    assert.equal(groups.flatMap(g => [...g.querySelectorAll('button')]).filter(b => b.textContent.includes(name)).length, 1, name);
+  }
+  for (const group of groups) assert.equal(group.getAttribute('aria-labelledby'), group.querySelector('h2').id);
+  await click('生活狀態'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('飲水'));
+  await click('關閉'); await click('行程提醒'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('新增行程'));
 });

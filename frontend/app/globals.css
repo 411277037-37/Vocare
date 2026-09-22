@@ -281,3 +281,21 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-telemetry dl { display: grid; gap: .5rem; }
 .family-telemetry dt { font-weight: 700; }
 .family-telemetry dd { margin: 0 0 1rem; overflow-wrap: anywhere; }
+
+/* Senior-only grouping; preserve the existing cards and dialog behavior. */
+.senior-function-group { display: grid; gap: 1.25rem; min-width: 0; margin: 2rem 0; }
+.senior-function-group > h2 { margin: 0; }
+.senior-function-group .status-grid, .senior-function-group .quick-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.senior-function-group button, .permission-group button { max-width: 100%; height: auto; min-height: 44px; overflow-wrap: anywhere; white-space: normal; }
+.senior-function-group button > div, .permission-group button > span { min-width: 0; }
+.permission-group { margin: 1.25rem 0; }
+.permission-group h3 { margin: 0 0 .75rem; }
+.permission-group-toggle { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; width: 100%; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--violet-soft); color: var(--violet-dark); text-align: left; font: inherit; }
+.permission-group-toggle span:last-child { font-size: .9em; }
+.permission-group .setting-list[hidden] { display: none; }
+.face-preview-actions button span { position: static; display: inline-block; width: auto; height: auto; padding: .5rem; clip: auto; overflow: visible; white-space: normal; border-radius: 12px; background: var(--violet-soft); color: var(--violet-dark); font-weight: 800; }
+.face-preview-actions .settings-hotspot { top: 1rem; bottom: auto; left: 1rem; width: auto; max-width: calc(100% - 2rem); height: auto; min-height: 44px; border-radius: 12px; }
+.face-preview-actions button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
+.senior-function-group .voice-hero-button { width: 100%; }
+.senior-function-group .status-card { grid-template-columns: 43px minmax(0, 1fr) 18px; }
+.permission-group .setting-list button { flex-wrap: wrap; }

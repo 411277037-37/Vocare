@@ -145,6 +145,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   await senior.page.keyboard.press("Escape");
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
   await senior.page.getByRole("button", { name: /家屬分享授權/ }).click();
+  await senior.page.getByRole("dialog").getByRole("button", { name: /日常照護.*展開/ }).click();
   for (const name of ["每日生活回報", "照護總覽"]) {
     const toggle = senior.page.getByRole("dialog").getByRole("button", { name: new RegExp(name) });
     await expect(toggle).toHaveAttribute("aria-pressed", "false");

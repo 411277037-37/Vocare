@@ -101,6 +101,12 @@ const permissionOptions: { key: FamilyPermissionField; title: string; copy: stri
   { key: "can_view_daily_summary", title: "照護總覽", copy: "彙整後的每日照護摘要" },
 ];
 
+const permissionGroups: { id: string; title: string; keys: FamilyPermissionField[] }[] = [
+  { id: "daily", title: "日常照護", keys: ["can_view_health", "can_view_schedule", "can_view_life_status", "can_view_daily_summary"] },
+  { id: "safety", title: "安全與裝置", keys: ["can_view_safety_status", "can_receive_alerts", "can_view_device", "can_view_location"] },
+  { id: "contact", title: "聯絡互動", keys: ["can_use_messages"] },
+];
+
 const accessResourceLabels: Record<ApiDataAccessLog["resource_type"], string> = {
   daily_summary: "每日照護摘要", medications: "健康與用藥", medication_records: "服藥紀錄",
   life_statuses: "每日生活回報", check_ins: "平安狀態", weekly_trend: "健康趨勢",
@@ -337,6 +343,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [section, setSection] = useState<SectionId>("overview");
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
   const [overlay, setOverlay] = useState<Overlay>(null);
+  const [expandedPermissions, setExpandedPermissions] = useState<string[]>([]);
   const [settingsSection, setSettingsSection] = useState<SettingsSection | null>(null);
   const accountEntryRequested = useRef(false);
   const [activeTool, setActiveTool] = useState<ToolId | null>(null);
@@ -727,6 +734,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function openTool(id: ToolId, category?: SettingsSection) {
+    setExpandedPermissions([]);
     setSettingsSection(id === "privacy" ? category ?? "family" : null);
     setActiveTool(id);
     setOverlay("tool");
@@ -758,6 +766,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function closeOverlay() {
+    setExpandedPermissions([]);
     setSettingsSection(null);
     setOverlay(null);
     setActiveTool(null);
@@ -1243,43 +1252,36 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       <>
         <section className="welcome-row">
           <div><p className="eyebrow">TODAY・{localDateString()}</p><h1>午安，今天過得還好嗎？</h1><p>平安、生活、用藥與家人訊息都在這裡。</p><span className={`api-status-chip ${apiStatus}`}><i />{apiMessage}</span></div>
-          <div className={`voice-hero-button ${wakeStatus}`}>
-            <button className="voice-hero-main" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic /></span><div><strong>跟 VoCare 說</strong><small>{wakeCopy[wakeStatus]}</small></div><ChevronRight /></button>
-            <button className="wake-toggle" onClick={toggleWakeListening} aria-label={wakeEnabled ? "暫停語音喚醒" : "開啟語音喚醒"} aria-pressed={wakeEnabled}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
-          </div>
         </section>
-
-        {!safeChecked && <section className="attention-banner"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>可以現在回報，或讓 VoCare 稍後再詢問。</p></div><button onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>}
-
+        <section className="senior-function-group" aria-labelledby="care-group"><h2 id="care-group">今日照護</h2>
         <section className="status-grid" aria-label="今日狀態摘要">
           <button className="status-card violet" onClick={() => setSection("schedule")}><span><CalendarClock /></span><div><small>待完成事項</small><strong>{pendingSchedule.length} 件</strong><p>{pendingSchedule[0] ? `下一項：${pendingSchedule[0].time}` : "目前沒有待完成事項"}</p></div><ChevronRight /></button>
           <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><small>今日用藥</small><strong>{medicines.filter((item) => item.taken).length} / {medicines.length}</strong><p>{pendingMedicationCount ? `${pendingMedicationCount} 項待確認` : "目前沒有待確認項目"}</p></div><ChevronRight /></button>
           <button className="status-card mint" onClick={() => openTool("life")}><span><HeartHandshake /></span><div><small>生活狀態</small><strong>{Object.values(lifeChecks).filter(Boolean).length} / 4</strong><p>喝水、吃飯、睡眠、身體</p></div><ChevronRight /></button>
-          <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家屬訊息</small><strong>1 則未讀</strong><p>查看家屬留言</p></div><ChevronRight /></button>
-        </section>
-
-        <div className="overview-grid">
-          <section className="panel today-panel">
-            <header className="panel-head"><div><p className="eyebrow">SCHEDULE</p><h2>今天接下來</h2></div><button onClick={() => setSection("schedule")}>查看全部</button></header>
+        </section>          <section className="panel today-panel">
+            <header className="panel-head"><div><p className="eyebrow">SCHEDULE</p><h3>今天接下來</h3></div></header>
             <div className="timeline">
               {reminders.map((item) => <button className={item.done ? "done" : ""} key={item.id} onClick={() => void completeReminder(item)}><time>{item.time}</time><i /><div><strong>{item.title}</strong><small>{item.note}</small></div><span><Check /></span></button>)}
             </div>
           </section>
-          <section className="panel care-panel">
-            <header className="panel-head"><div><p className="eyebrow">AI INSIGHT</p><h2>照護狀態</h2></div><span className="live-chip"><i />持續感知中</span></header>
+<button className="quick-card violet" onClick={() => openTool("schedule")}><span><CalendarClock /></span><div><strong>行程提醒</strong><small>回診、外出與重要約定</small></div><ChevronRight /></button>
+        </section>
+        <section className="senior-function-group" aria-labelledby="safety-group"><h2 id="safety-group">安全與關心</h2>
+        {!safeChecked && <section className="attention-banner"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>可以現在回報，或讓 VoCare 稍後再詢問。</p></div><button onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>}          <section className="panel care-panel">
+            <header className="panel-head"><div><p className="eyebrow">AI INSIGHT</p><h3>照護狀態</h3></div><span className="live-chip"><i />持續感知中</span></header>
             <div className="insight-card"><span><Activity /></span><div><strong>目前沒有高風險事件</strong><p>相機視野正常，最近一次互動為 12 分鐘前。</p><small>資料來源：相機線索＋互動紀錄・信心 82%</small></div></div>
             <button className="soft-action" onClick={() => openTool("safety")}><Sparkles />查看平安與風險紀錄<ChevronRight /></button>
           </section>
-        </div>
-
-        <section className="quick-section"><header><div><p className="eyebrow">QUICK ACCESS</p><h2>常用功能</h2></div></header><div className="quick-grid">
-          {[
-            { id: "medicine" as ToolId, title: "今日用藥", copy: "確認服藥或新增藥袋", icon: Pill, tone: "rose" },
-            { id: "schedule" as ToolId, title: "行程提醒", copy: "回診、外出與重要約定", icon: CalendarClock, tone: "violet" },
-            { id: "family" as ToolId, title: "聯絡家屬", copy: "留言、回覆與直接通話", icon: Users, tone: "mint" },
-            { id: "companion" as ToolId, title: "陪伴活動", copy: "聊天、放鬆與短問答", icon: Sparkles, tone: "sand" },
-          ].map(({ id, title, copy, icon: Icon, tone }) => <button className={`quick-card ${tone}`} key={title} onClick={() => openTool(id)}><span><Icon /></span><div><strong>{title}</strong><small>{copy}</small></div><ChevronRight /></button>)}
+        </section>
+        <section className="senior-function-group" aria-labelledby="family-group"><h2 id="family-group">聯絡家人</h2><div className="quick-grid">
+          <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家屬訊息</small><strong>1 則未讀</strong><p>查看家屬留言</p></div><ChevronRight /></button><button className="quick-card mint" onClick={() => openTool("family")}><span><Users /></span><div><strong>聯絡家屬</strong><small>留言、回覆與直接通話</small></div><ChevronRight /></button>
         </div></section>
+        <section className="senior-function-group" aria-labelledby="other-group"><h2 id="other-group">其他功能</h2>
+          <div className={`voice-hero-button ${wakeStatus}`}>
+            <button className="voice-hero-main" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic /></span><div><strong>跟 VoCare 說</strong><small>{wakeCopy[wakeStatus]}</small></div><ChevronRight /></button>
+            <button className="wake-toggle" onClick={toggleWakeListening} aria-label={wakeEnabled ? "暫停語音喚醒" : "開啟語音喚醒"} aria-pressed={wakeEnabled}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
+          </div><button className="quick-card sand" onClick={() => openTool("companion")}><span><Sparkles /></span><div><strong>陪伴活動</strong><small>聊天、放鬆與短問答</small></div><ChevronRight /></button>
+        </section>
       </>
     );
   }
@@ -1427,7 +1429,19 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       case "privacy": {
         if (settingsSection === "personal") return <><h3>目前介面</h3><p className="dialog-lead">目前使用繁體中文與長者友善大字介面。可使用瀏覽器的縮放功能調整閱讀大小。</p><p>稱呼、語言切換、音量及勿擾目前尚未提供可儲存的個人設定。</p></>;
         if (settingsSection === "sensors") return <><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button aria-pressed={settings[item.key]} key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}・{settings[item.key] ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>近期存取紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前沒有存取紀錄</strong><small>家屬查看或遭拒時會記錄於此</small></div></article>}</div></>;
-        if (settingsSection === "family") return <>{permissionError && <p role="alert">{permissionError}</p>}{!seniorSession ? <p>家屬僅能查看授權，不能修改。</p> : !familyMemberId ? <><p role="status">目前尚未綁定家屬。請先透過「帳號與登入」建立邀請，家屬接受後重新載入綁定家屬。</p><button className="primary-wide" onClick={() => { accountEntryRequested.current = true; closeOverlay(); }}>前往帳號與登入</button></> : !familyPermissions ? <p role="status">{apiStatus === "error" ? `授權讀取失敗：${apiMessage}` : "正在讀取家屬授權…"}</p> : <div className="setting-list" data-family-permissions>{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <button disabled={savingPermission !== null} aria-pressed={enabled} key={item.key} onClick={() => void updateFamilyPermission(item.key, !enabled)}><span><strong>{item.title}</strong><small>{item.copy}・{enabled ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={enabled ? "on" : ""}><b /></i></button>; })}</div>}</>;
+        if (settingsSection === "family") return <>{permissionError && <p role="alert">{permissionError}</p>}{!seniorSession ? <p>家屬僅能查看授權，不能修改。</p> : !familyMemberId ? <><p role="status">目前尚未綁定家屬。請先透過「帳號與登入」建立邀請，家屬接受後重新載入綁定家屬。</p><button className="primary-wide" onClick={() => { accountEntryRequested.current = true; closeOverlay(); }}>前往帳號與登入</button></> : !familyPermissions ? <p role="status">{apiStatus === "error" ? `授權讀取失敗：${apiMessage}` : "正在讀取家屬授權…"}</p> : <div data-family-permissions>{permissionGroups.map(group => {
+          const expanded = expandedPermissions.includes(group.id);
+          const shared = group.keys.filter(key => familyPermissions[key]).length;
+          return <section className="permission-group" key={group.id}>
+            <h3><button className="permission-group-toggle" aria-expanded={expanded} aria-controls={`permission-${group.id}`} onClick={() => setExpandedPermissions(current => expanded ? current.filter(id => id !== group.id) : [...current, group.id])}>
+              <span>{group.title}</span><span>已分享 {shared}／{group.keys.length} 項・{expanded ? "收合" : "展開"}</span>
+            </button></h3>
+            <div id={`permission-${group.id}`} hidden={!expanded} className="setting-list">{expanded && group.keys.map(key => {
+              const item = permissionOptions.find(option => option.key === key)!;
+              const enabled = Boolean(familyPermissions[key]);
+              return <button disabled={savingPermission !== null} aria-pressed={enabled} key={item.key} onClick={() => void updateFamilyPermission(item.key, !enabled)}><span><strong>{item.title}</strong><small>{item.copy}・{enabled ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={enabled ? "on" : ""}><b /></i></button>; })}</div>
+          </section>;
+        })}</div>}</>;
         return null;
       }
       default: return null;
@@ -1470,6 +1484,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       </div>
       <nav className="face-preview-actions" aria-label="主要操作">
         <button className="more-hotspot" onClick={() => { setScreen("system"); setSection("overview"); }} aria-label="更多功能"><span>更多功能</span></button>
+        <button className="settings-hotspot" onClick={() => { setScreen("system"); setSection("settings"); }}><span>設定與隱私</span></button>
         <button className="phone-hotspot" onClick={startCallFlow} aria-label="打電話"><span>打電話</span></button>
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
