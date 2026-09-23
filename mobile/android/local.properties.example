@@ -1,0 +1,5 @@
+# Copy to ignored local.properties. Android Studio supplies sdk.dir locally.
+# Emulator development origin only; never put credentials in this file.
+vocare.apiBaseUrl=http://10.0.2.2:8000
+# For a physical phone, replace this value locally with your Mac's private LAN origin.
+# Do not commit real LAN addresses, SDK paths, credentials or private coordinates.

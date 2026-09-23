@@ -57,6 +57,7 @@ services:
       BACKUP_DIRECTORY: /backups
       ERROR_TRACKING_DSN: ${ERROR_TRACKING_DSN:-}
       APP_ENV: development
+      TRUSTED_HOSTS: localhost,127.0.0.1,testserver,backend,10.0.2.2
       DATABASE_URL: postgresql+psycopg://vocare_user:vocare_password@postgres:5432/vocare
       JWT_SECRET: ${JWT_SECRET:?Generate a JWT_SECRET of at least 32 characters}
       DEMO_MODE: ${DEMO_MODE:-false}
