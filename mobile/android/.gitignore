@@ -1,0 +1,15 @@
+# Local Android/IDE state; keep source, Gradle configuration and wrapper.
+.gradle/
+.kotlin/
+.idea/
+local.properties
+**/build/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
