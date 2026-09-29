@@ -49,6 +49,10 @@ test("medication and reminder status comes from backend APIs", async () => {
   assert.match(apiSource, /reminderNotifications:/);
   assert.match(apiSource, /updateReminderNotification:/);
   assert.match(pageSource, /medicationSchedule\.flatMap/);
+  assert.match(apiSource, /updateMedication:/);
+  assert.match(apiSource, /`\/medications\/\$\{medicationId\}`/);
+  assert.match(pageSource, /setMedicationPlans\(backendMedications\.filter\(plan => plan\.active\)\)/);
+  assert.match(pageSource, /過去已服用、略過與漏服紀錄會保留/);
 });
 
 test("permissions and access records come from backend APIs", async () => {

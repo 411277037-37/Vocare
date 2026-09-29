@@ -370,3 +370,53 @@ test("auth: expired access is refreshed by real backend; local role is untrusted
   await expect(user.page.getByText("正式帳號・長者", { exact: true })).toBeVisible();
   await expect(user.page.getByRole("heading", { name: "登入 VoCare" })).toHaveCount(0);
 });
+
+test("medication plans: authorized family edits and deactivates without deleting history", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  const plan = await value<{ id: number }>("medications", senior.token, {
+    senior_id: senior.id, name: "Synthetic plan", dosage: "Test dose", instruction: "Synthetic instructions",
+    reminder_times: ["08:00", "23:59"],
+  });
+  const page = family.page;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, family);
+  const healthNavigation = page.getByRole("button", { name: "健康與用藥", exact: true });
+  await healthNavigation.waitFor({ state: "visible" });
+  await expect.poll(() => healthNavigation.evaluate(button => {
+    const box = button.getBoundingClientRect();
+    return button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  }), { message: "Mobile health navigation is not covered by the account menu" }).toBe(true);
+  await page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+  const plans = page.getByRole("region", { name: "有效用藥計畫" });
+  await expect(plans.locator("article")).toHaveCount(1);
+  await expect(plans).toContainText("08:00、23:59");
+  await plans.getByRole("button", { name: "編輯用藥計畫：Synthetic plan", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "編輯用藥計畫" });
+  await dialog.getByLabel("藥品名稱", { exact: true }).fill("Updated synthetic plan");
+  await dialog.getByLabel("每次劑量", { exact: true }).fill("Updated test dose");
+  await dialog.getByLabel("提醒時間", { exact: false }).fill("09:00, 22:00");
+  await dialog.getByRole("button", { name: "儲存變更", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(plans).toContainText("Updated synthetic plan");
+  const persisted = await value<Array<{ id: number; name: string; dosage: string; reminder_times: string[] }>>(`seniors/${senior.id}/medications`, family.token);
+  expect(persisted.find(item => item.id === plan.id)).toMatchObject({ name: "Updated synthetic plan", dosage: "Updated test dose", reminder_times: ["09:00", "22:00"] });
+  await page.reload();
+  await page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+  await plans.getByRole("button", { name: "停用用藥計畫：Updated synthetic plan", exact: true }).click();
+  const confirmation = page.getByRole("dialog", { name: "停用用藥計畫" });
+  await expect(confirmation).toContainText("過去已服用、略過與漏服紀錄會保留");
+  const findings = await new AxeBuilder({ page }).analyze();
+  expect(findings.violations.filter(v => ["critical", "serious"].includes(v.impact ?? "")).map(v => v.id)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toHaveCount(0);
+  await plans.getByRole("button", { name: "停用用藥計畫：Updated synthetic plan", exact: true }).click();
+  await confirmation.getByRole("button", { name: "確認停用", exact: true }).click();
+  await expect(plans).toContainText("目前沒有有效用藥計畫");
+  const active = await value<Array<{ id: number }>>(`seniors/${senior.id}/medications`, family.token);
+  expect(active.some(item => item.id === plan.id)).toBe(false);
+  const all = await value<Array<{ id: number; active: boolean }>>(`seniors/${senior.id}/medications?active_only=false`, family.token);
+  expect(all.find(item => item.id === plan.id)?.active).toBe(false);
+});

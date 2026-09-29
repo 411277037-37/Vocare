@@ -299,3 +299,17 @@ button, summary { min-height: 44px; min-width: 44px; }
 .senior-function-group .voice-hero-button { width: 100%; }
 .senior-function-group .status-card { grid-template-columns: 43px minmax(0, 1fr) 18px; }
 .permission-group .setting-list button { flex-wrap: wrap; }
+
+/* Shared active medication plans, separate from today's dose records. */
+.medication-plans { margin: 18px 0; min-width: 0; }
+.medication-plans article { margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: #f6f2eb; overflow-wrap: anywhere; }
+.medication-plans h3 { margin: 0 0 8px; }
+.medication-plans p { line-height: 1.6; }
+.medication-plans button { min-height: 48px; white-space: normal; }
+
+@media (max-width: 920px) {
+  /* Reserve real layout space above the family's horizontal navigation. */
+  .account-menu:has(+ .app-shell .family-portal) {
+    position: relative; top: auto; left: auto; transform: none; margin: 10px auto;
+  }
+}

@@ -52,6 +52,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  VoCareApiError,
   type ApiAlert,
   type ApiCheckIn,
   type ApiDataAccessLog,
@@ -76,7 +77,7 @@ type FamilySectionId = "family-overview" | "family-alerts" | "family-health" | "
 type SettingsSection = "personal" | "sensors" | "family";
 const settingsTitles: Record<SettingsSection, string> = { personal: "個人與介面", sensors: "感測與資料", family: "家屬分享授權" };
 type ToolId = "schedule" | "medicine" | "health" | "life" | "companion" | "safety" | "family" | "device" | "privacy";
-type Overlay = "voice" | "tool" | "call-select" | "help" | "medication-setup" | "medication-reminder" | null;
+type Overlay = "voice" | "tool" | "call-select" | "help" | "medication-setup" | "medication-disable" | "medication-reminder" | null;
 type WakeStatus = "off" | "requesting" | "standby" | "awake" | "denied" | "unsupported";
 type MedicationSetupMode = "choose" | "manual" | "scan";
 type MedicationEditorRole = "senior" | "family";
@@ -361,6 +362,12 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [safeChecked, setSafeChecked] = useState(false);
   const [lifeChecks, setLifeChecks] = useState({ water: true, meal: false, sleep: true, body: true });
   const [medicines, setMedicines] = useState<Medicine[]>([]);
+  const [medicationPlans, setMedicationPlans] = useState<ApiMedication[]>([]);
+  const [editingMedication, setEditingMedication] = useState<ApiMedication | null>(null);
+  const [disablingMedication, setDisablingMedication] = useState<ApiMedication | null>(null);
+  const [medicationSaving, setMedicationSaving] = useState(false);
+  const [medicationError, setMedicationError] = useState("");
+  const medicationWrite = useRef(false);
   const [apiStatus, setApiStatus] = useState<"connecting" | "connected" | "error">("connecting");
   const [apiMessage, setApiMessage] = useState("正在取得最新資料…");
   const seniorSession = session.role === "senior" ? session : null;
@@ -440,12 +447,18 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [locations, setLocations] = useState<LocationRecord[]>([]);
   const [deviceStatus, setDeviceStatus] = useState<DeviceStatusRecord | null>(null);
   const syncGeneration = useRef(0);
+  const clearMedicationData = useCallback(() => {
+    setMedicationPlans([]); setMedicines([]);
+    setEditingMedication(null); setDisablingMedication(null);
+    setMedicationDrafts([emptyMedicationDraft()]); setMedicationError("");
+    setOverlay(current => current === "medication-setup" || current === "medication-disable" ? null : current);
+  }, []);
   const syncSharedData = useCallback(async () => {
-    if (permissionWrite.current) return;
+    if (permissionWrite.current || medicationWrite.current) return;
     const generation = ++syncGeneration.current;
     const clearSharedData = () => {
       setLocations([]); setDeviceStatus(null);
-      setFamilyPermissions(null); setReminders([]); setMedicines([]);
+      setFamilyPermissions(null); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
       setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null);
     };
@@ -464,18 +477,22 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
       can_use_messages: !!link?.can_use_messages,
     } : link!;
+    if (!permissions.can_view_health) clearMedicationData();
     const [backendSettings, backendAccessLogs, backendPendingNotifications] = await Promise.all([
       session.role === "senior" ? vocareApi.seniorSettings(session, seniorId) : Promise.resolve(null),
       session.role === "senior" ? vocareApi.accessLogs(session, seniorId, 50) : Promise.resolve([]),
       session.role === "senior" ? vocareApi.reminderNotifications(session, seniorId, { pendingOnly: true }) : Promise.resolve([]),
-    ]);
+    ]).catch(error => {
+      if (generation === syncGeneration.current) clearSharedData();
+      throw error;
+    });
     if (generation !== syncGeneration.current) return;
     setSeniorSettings(backendSettings);
     setAccessLogs(backendAccessLogs);
     setPendingNotifications(backendPendingNotifications);
-    if (backendPendingNotifications.length > 0) setOverlay("medication-reminder");
+    if (backendPendingNotifications.length > 0) setOverlay(current => current === "medication-setup" || current === "medication-disable" ? current : "medication-reminder");
     if (!permissions.can_view_schedule) { setReminders([]); setReminderNotifications([]); }
-    if (!permissions.can_view_health) setMedicines([]);
+
     if (!permissions.can_view_life_status) { setLifeStatuses([]); setDailySummary(null); setWeeklyTrend(null); }
     if (!permissions.can_view_safety_status) setCheckIns([]);
     if (!permissions.can_receive_alerts) setAlerts([]);
@@ -516,7 +533,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     ]).catch((error) => {
       if (generation !== syncGeneration.current) throw error;
       setLocations([]); setDeviceStatus(null);
-      setReminders([]); setMedicines([]); setLifeStatuses([]); setCheckIns([]);
+      setReminders([]); clearMedicationData(); setLifeStatuses([]); setCheckIns([]);
       setAlerts([]); setMessages([]); setReminderNotifications([]);
       setDailySummary(null); setWeeklyTrend(null);
       throw error;
@@ -524,6 +541,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     if (generation !== syncGeneration.current) return;
     setLocations(backendLocations);
     setDeviceStatus(backendDeviceStatus);
+    setMedicationPlans(backendMedications.filter(plan => plan.active));
     const medicationById = new Map(
       backendMedications.map((medication) => [medication.id, medication]),
     );
@@ -558,7 +576,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     setLastSyncedAt(new Date());
     setApiStatus("connected");
     setApiMessage("資料已更新");
-  }, [session, seniorId, familyMemberId]);
+  }, [session, seniorId, familyMemberId, clearMedicationData]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -756,6 +774,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function openMedicationSetup(role: MedicationEditorRole) {
+    setEditingMedication(null); setMedicationError("");
     setMedicationEditorRole(role);
     setMedicationSetupMode("choose");
     setMedicationDrafts([emptyMedicationDraft()]);
@@ -766,6 +785,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function closeOverlay() {
+    if (medicationWrite.current) return;
+    setEditingMedication(null); setDisablingMedication(null); setMedicationError("");
     setExpandedPermissions([]);
     setSettingsSection(null);
     setOverlay(null);
@@ -822,8 +843,11 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   async function saveMedicationDrafts() {
+    if (medicationWrite.current) return;
+    setMedicationError("");
     const session = medicationEditorRole === "family" ? familySession : seniorSession;
     if (!session) return showToast("請先登入");
+    if (session.role === "family" && !familyPermissions?.can_view_health) return showToast("長者尚未授權");
     if (!medicationDrafts.length) return showToast("目前沒有可以儲存的用藥資訊");
     const normalized = medicationDrafts.map((draft) => ({
       ...draft,
@@ -832,23 +856,81 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     if (normalized.some((draft) => !draft.name.trim() || !draft.dosage.trim())) {
       return showToast("請確認每一筆藥名與劑量");
     }
-    if (normalized.some((draft) => !draft.reminderTimes.length || draft.reminderTimes.some((value) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)))) {
+    if (normalized.some((draft) => !draft.reminderTimes.length || draft.reminderTimes.length > 8 || draft.reminderTimes.some((value) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)))) {
       return showToast("提醒時間請使用 08:00 格式，多個時間用逗號分隔");
     }
+    medicationWrite.current = true;
+    setMedicationSaving(true);
+    ++syncGeneration.current;
+    let saved = false;
     try {
-      await Promise.all(normalized.map((draft) => vocareApi.createMedication(session, {
+      if (editingMedication) {
+        const draft = normalized[0];
+        await vocareApi.updateMedication(session, editingMedication.id, {
+          name: draft.name.trim(), dosage: draft.dosage.trim(),
+          instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；") || null,
+          reminder_times: draft.reminderTimes,
+        });
+      } else await Promise.all(normalized.map((draft) => vocareApi.createMedication(session, {
         senior_id: seniorId,
         name: draft.name.trim(),
         dosage: draft.dosage.trim(),
         instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；") || null,
         reminder_times: draft.reminderTimes,
       })));
+      saved = true;
+      medicationWrite.current = false;
       await syncSharedData();
       closeOverlay();
-      showToast("用藥資訊已確認並建立提醒");
+      showToast(editingMedication ? "用藥計畫已更新" : "用藥資訊已確認並建立提醒");
     } catch (error) {
-      showApiError(error, "暫時無法確認用藥是否已儲存，請稍後查看紀錄。");
+      if (error instanceof VoCareApiError && (error.status === 401 || error.status === 403)) clearMedicationData();
+      const message = saved ? "設定已儲存，但暫時無法更新清單，請稍後再試。" : "暫時無法確認設定是否已儲存，請保留內容並稍後再試。";
+      setMedicationError(message);
+      showToast(message);
+    } finally {
+      medicationWrite.current = false;
+      setMedicationSaving(false);
     }
+  }
+
+  function editMedication(plan: ApiMedication) {
+    if (session.role === "family" && !familyPermissions?.can_view_health) return;
+    openMedicationSetup(session.role);
+    setEditingMedication(plan);
+    setMedicationSetupMode("manual");
+    setMedicationDrafts([{ ...emptyMedicationDraft(), name: plan.name, dosage: plan.dosage,
+      instruction: plan.instruction ?? "", timesText: plan.reminder_times.join(", ") }]);
+  }
+
+  async function deactivateMedication() {
+    if (!disablingMedication || medicationWrite.current) return;
+    if (session.role === "family" && !familyPermissions?.can_view_health) return;
+    medicationWrite.current = true; setMedicationSaving(true); setMedicationError("");
+    ++syncGeneration.current;
+    let saved = false;
+    try {
+      await vocareApi.updateMedication(session, disablingMedication.id, { active: false });
+      saved = true; medicationWrite.current = false;
+      await syncSharedData();
+      closeOverlay(); showToast("用藥計畫已停用，歷史紀錄仍保留");
+    } catch (error) {
+      if (error instanceof VoCareApiError && (error.status === 401 || error.status === 403)) clearMedicationData();
+      const message = saved ? "已停用，但暫時無法更新清單，請稍後再試。" : "暫時無法確認是否已停用，請稍後查看清單。";
+      setMedicationError(message); showToast(message);
+    } finally { medicationWrite.current = false; setMedicationSaving(false); }
+  }
+
+  function renderMedicationPlans() {
+    return <section className="medication-plans" aria-label="有效用藥計畫">
+      <h2>有效用藥計畫</h2>
+      {!medicationPlans.length ? <p>目前沒有有效用藥計畫。</p> : medicationPlans.map(plan => <article key={plan.id}>
+        <h3>{plan.name}</h3><p>每次劑量：{plan.dosage}</p>
+        <p>提醒時間：{plan.reminder_times.join("、")}</p><p>注意事項：{plan.instruction || "未填寫"}</p>
+        <div className="confirm-buttons"><button aria-label={`編輯用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => editMedication(plan)}>編輯</button>
+        <button aria-label={`停用用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => { setMedicationError(""); setDisablingMedication(plan); setOverlay("medication-disable"); }}>停用</button></div>
+      </article>)}
+    </section>;
   }
 
   async function askFamilyToSetMedication() {
@@ -1357,6 +1439,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     if (id === "family-alerts") return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>顯示長者實際送出的求助與後端警報，以及家屬已保存的處理狀態。</p></div></section><section className="family-event-list">{alerts.length ? alerts.map((alert) => <article className={alert.status === "resolved" ? "handled" : ""} key={alert.id}><span>{alert.status === "resolved" ? <ShieldCheck /> : <CircleAlert />}</span><div><small>{formatShortDateTime(alert.created_at)}・{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "注意" : "資訊"}</small><strong>{alert.title}</strong><p>{alert.message}</p><label>{alert.status === "open" ? "尚未查看" : alert.status === "acknowledged" ? `已查看${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}` : `已處理${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}`}</label></div>{alert.status === "resolved" ? <button disabled><Check />已處理</button> : <button onClick={() => void handleAlert(alert, alert.status === "open" ? "acknowledged" : "resolved")}><Check />{alert.status === "open" ? "我已查看" : "標示已處理"}</button>}</article>) : <article className="handled"><span><ShieldCheck /></span><div><strong>目前沒有待處理警報</strong><p>長者送出求助後，會自動顯示在這裡。</p></div></article>}</section></>;
     if (id === "family-health") return <>
       <section className="section-hero"><div><p className="eyebrow">HEALTH & MEDICATION</p><h1>健康、生活與用藥趨勢</h1><p>顯示 PostgreSQL 中的今日紀錄與最近七日客觀趨勢，不提供診斷或調藥建議。</p></div>{familyPermissions?.can_view_health && <button className="urgent-button family-phone" onClick={() => openMedicationSetup("family")}><Camera />新增用藥</button>}</section>
+      {familyPermissions?.can_view_health && renderMedicationPlans()}
       <section className="family-detail-grid">
         <article className="panel"><p className="eyebrow">TODAY'S MEDICATION</p><h2>今日用藥</h2>{familyPermissions?.can_view_health ? <div className="family-med-list">{medicines.length ? medicines.map((medicine) => <span key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><i className={medicine.status === "taken" ? "done" : ""}>{medicine.status === "taken" ? <Check /> : <Clock3 />}</i><b>{medicine.time}・{medicine.name} {medicine.dose}</b><small>{medicine.status === "taken" ? "本人已確認服用" : medicine.status === "snoozed" ? "本人已選擇 10 分鐘後提醒" : medicine.status === "skipped" ? "本人已略過本次" : medicine.status === "missed" ? "已標示為漏服" : "尚待本人確認"}</small></span>) : <span><i><Clock3 /></i><b>尚無紀錄</b><small>今天尚無已到期用藥紀錄。</small></span>}</div> : <p>長者尚未授權查看健康與用藥資料。</p>}</article>
         <article className="panel"><p className="eyebrow">TODAY'S LIFE STATUS</p><h2>今日生活回報</h2>{familyPermissions?.can_view_life_status ? <div className="trend-note"><HeartHandshake /><span><strong>{dailySummary?.hydration_total_ml == null ? "飲水尚無紀錄" : `飲水 ${dailySummary.hydration_total_ml} ml`}・{dailySummary?.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${dailySummary.meals_finished} 次`}</strong><small>{dailySummary?.sleep_hours == null ? "睡眠尚無紀錄" : `最新睡眠 ${dailySummary.sleep_hours} 小時`}；{dailySummary?.discomfort_max_level == null ? "身體狀態尚無紀錄" : `本人回報不適程度最高 ${dailySummary.discomfort_max_level}`}</small></span></div> : <p>長者尚未授權查看每日生活回報。</p>}</article>
@@ -1378,11 +1461,11 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   function renderMedicationDraftEditors() {
     return <div className="medication-draft-list">{medicationDrafts.map((draft, index) => <section className="medication-draft" key={index}>
       <header><strong>第 {index + 1} 筆用藥</strong>{draft.confidence != null && <small>AI 辨識信心 {Math.round(draft.confidence * 100)}%</small>}</header>
-      <label>藥品名稱<input value={draft.name} onChange={(event) => updateMedicationDraft(index, "name", event.target.value)} placeholder="請依藥袋確認" /></label>
-      <label>每次劑量<input value={draft.dosage} onChange={(event) => updateMedicationDraft(index, "dosage", event.target.value)} placeholder="例如：1 顆" /></label>
-      <label>藥袋服法<input value={draft.scheduleText} onChange={(event) => updateMedicationDraft(index, "scheduleText", event.target.value)} placeholder="例如：每日三次、飯後" /></label>
-      <label>提醒時間<input value={draft.timesText} onChange={(event) => updateMedicationDraft(index, "timesText", event.target.value)} placeholder="例如：08:00, 13:00, 19:00" /><small>多個時間以逗號分隔；請依醫師或藥師指示確認。</small></label>
-      <label>注意事項<input value={draft.instruction} onChange={(event) => updateMedicationDraft(index, "instruction", event.target.value)} placeholder="依藥袋內容填寫" /></label>
+      <label>藥品名稱<input maxLength={100} disabled={medicationSaving} value={draft.name} onChange={(event) => updateMedicationDraft(index, "name", event.target.value)} placeholder="請依藥袋確認" /></label>
+      <label>每次劑量<input maxLength={100} disabled={medicationSaving} value={draft.dosage} onChange={(event) => updateMedicationDraft(index, "dosage", event.target.value)} placeholder="例如：1 顆" /></label>
+      <label>藥袋服法<input disabled={medicationSaving} value={draft.scheduleText} onChange={(event) => updateMedicationDraft(index, "scheduleText", event.target.value)} placeholder="例如：每日三次、飯後" /></label>
+      <label>提醒時間<input disabled={medicationSaving} value={draft.timesText} onChange={(event) => updateMedicationDraft(index, "timesText", event.target.value)} placeholder="例如：08:00, 13:00, 19:00" /><small>多個時間以逗號分隔；請依醫師或藥師指示確認。</small></label>
+      <label>注意事項<input maxLength={300} disabled={medicationSaving} value={draft.instruction} onChange={(event) => updateMedicationDraft(index, "instruction", event.target.value)} placeholder="依藥袋內容填寫" /></label>
     </section>)}</div>;
   }
 
@@ -1397,9 +1480,10 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     </>;
 
     if (medicationSetupMode === "manual") return <>
+      {medicationError && <p role="alert">{medicationError}</p>}
       <div className="info-note"><ShieldCheck /><span><strong>請依藥袋或醫囑填寫</strong><small>VoCare 不會自行更改劑量或補服方式。</small></span></div>
       {renderMedicationDraftEditors()}
-      <div className="confirm-buttons"><button onClick={() => void saveMedicationDrafts()}><Check />確認並建立提醒</button><button onClick={() => setMedicationSetupMode("choose")}><ChevronLeft />返回</button></div>
+      <div className="confirm-buttons"><button disabled={medicationSaving} onClick={() => void saveMedicationDrafts()}><Check />{medicationSaving ? "正在儲存…" : editingMedication ? "儲存變更" : "確認並建立提醒"}</button><button disabled={medicationSaving} onClick={() => editingMedication ? closeOverlay() : setMedicationSetupMode("choose")}><ChevronLeft />返回</button></div>
     </>;
 
     return <>
@@ -1419,7 +1503,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   function renderTool() {
     switch (activeTool) {
       case "schedule": return <><p className="dialog-lead">用語音或文字新增回診、外出與重要約定；用藥提醒會由獨立模組管理。</p><button className="voice-example" onClick={() => { closeOverlay(); setOverlay("voice"); }}><Mic /><span><strong>直接說：「提醒我下週三上午九點去醫院回診。」</strong><small>資訊不足時會先追問，建立前再次確認</small></span><ChevronRight /></button><div className="mini-timeline">{reminders.filter((item) => item.kind === "schedule").map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.location ? `${item.location}・` : ""}{item.note}</small></span></article>)}</div>{addingReminder ? <div className="inline-form"><label>事項<input value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label><label>開始時間<input type="time" value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label><label>地點<input value={newReminder.location} onChange={(event) => setNewReminder((value) => ({ ...value, location: event.target.value }))} placeholder="例如：市立醫院" /></label><label>備註<input value={newReminder.note} onChange={(event) => setNewReminder((value) => ({ ...value, note: event.target.value }))} placeholder="例如：攜帶健保卡" /></label><button onClick={addReminder}><Check />確認建立</button></div> : <button className="primary-wide" onClick={() => setAddingReminder(true)}><Plus />新增行程或提醒</button>}</>;
-      case "medicine": { const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? "")); return <><div className="info-note"><CircleAlert /><span><strong>用藥提醒獨立管理</strong><small>會依已設定的時間提醒你服藥，請勿自行補服、加倍或調整劑量。</small></span></div><div className="medication-manage-actions"><button onClick={() => openMedicationSetup("senior")}><Plus /><span><strong>新增用藥資訊</strong><small>自己輸入、拍藥袋或請家屬協助</small></span></button></div><div className="medicine-list">{medicines.map((medicine) => <article key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><span><Pill /></span><div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後 10 分鐘" : ""}</small></div><button className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check />已服用</> : medicine.status === "skipped" ? "已略過" : medicine.status === "missed" ? "補登服用" : "確認服用"}</button></article>)}</div><div className="three-actions"><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 />10 分鐘後提醒</button><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X />略過本次</button></div><button className="secondary-wide" onClick={() => void askFamilyToSetMedication()}><Send />請家屬協助設定用藥</button></>; }
+      case "medicine": { const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? "")); return <><div className="info-note"><CircleAlert /><span><strong>用藥提醒獨立管理</strong><small>會依已設定的時間提醒你服藥，請勿自行補服、加倍或調整劑量。</small></span></div><div className="medication-manage-actions"><button onClick={() => openMedicationSetup("senior")}><Plus /><span><strong>新增用藥資訊</strong><small>自己輸入、拍藥袋或請家屬協助</small></span></button></div>{renderMedicationPlans()}<h2>今日服藥紀錄</h2><div className="medicine-list">{medicines.map((medicine) => <article key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><span><Pill /></span><div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後 10 分鐘" : ""}</small></div><button className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check />已服用</> : medicine.status === "skipped" ? "已略過" : medicine.status === "missed" ? "補登服用" : "確認服用"}</button></article>)}</div><div className="three-actions"><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 />10 分鐘後提醒</button><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X />略過本次</button></div><button className="secondary-wide" onClick={() => void askFamilyToSetMedication()}><Send />請家屬協助設定用藥</button></>; }
       case "health": return <><p className="dialog-question">你現在的精神怎麼樣？</p><div className="choice-row">{["精神很好", "有點累", "很疲倦"].map((value) => <button aria-pressed={energy === value} className={energy === value ? "selected" : ""} key={value} onClick={() => setEnergy(value)}>{value}</button>)}</div><div className="reason-card"><Activity /><div><strong>目前判斷：{energy}</strong><p>原因：連續使用 48 分鐘、眨眼次數增加、本人回報「{energy}」。</p><small>與個人平常狀態比較・信心 82%</small></div></div><button className="primary-wide" onClick={() => showToast("已安排 12 分鐘後休息與伸展")}><Coffee />安排合適的休息</button></>;
       case "life": { const items = [{ key: "meal", label: "今天有吃飯", icon: Utensils }, { key: "sleep", label: "昨晚睡得還可以", icon: Moon }, { key: "body", label: "身體沒有不舒服", icon: HeartHandshake }] as const; return <><p className="dialog-lead">資料以本人回答為主，不宣稱相機能精準判斷喝水量或進食量。</p><WaterIntake session={seniorSession} onAdded={() => { void refreshDailySummary().catch(() => undefined); }} /><div className="life-grid">{items.map(({ key, label, icon: Icon }) => <button aria-pressed={lifeChecks[key]} className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}><Icon /><span>{label}</span>{lifeChecks[key] && <Check />}</button>)}</div><button className="primary-wide" onClick={() => void saveLifeReport()}><Check />儲存本人回報</button></>; }
       case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>我記得你最近在準備智慧照護競賽。要聊進度、放鬆一下，還是玩個短遊戲？</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => showToast("個人記憶可由本人查看、修正或刪除")}><Bot />查看個人記憶</button></div></>;
@@ -1525,8 +1609,15 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
 
     {overlay === "tool" && activeTool && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label={activeToolTitle[activeTool]} onDismiss={closeOverlay} className="dialog tool-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">VOCARE FUNCTION</p><h2>{activeToolTitle[activeTool]}</h2>{renderTool()}</AccessibleDialog></div>}
 
-    {overlay === "medication-setup" && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="新增用藥資訊" onDismiss={closeOverlay} className="dialog medication-setup-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">MEDICATION SETUP</p><h2>{medicationEditorRole === "family" ? "替爸爸設定用藥" : "新增用藥資訊"}</h2>{renderMedicationSetup()}</AccessibleDialog></div>}
+    {overlay === "medication-setup" && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label={editingMedication ? "編輯用藥計畫" : "新增用藥資訊"} onDismiss={closeOverlay} className="dialog medication-setup-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">MEDICATION SETUP</p><h2>{editingMedication ? "編輯用藥計畫" : medicationEditorRole === "family" ? "替爸爸設定用藥" : "新增用藥資訊"}</h2>{renderMedicationSetup()}</AccessibleDialog></div>}
 
+    {overlay === "medication-disable" && disablingMedication && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog className="dialog" aria-labelledby="disable-medication-title" onDismiss={closeOverlay} onMouseDown={event => event.stopPropagation()}>
+      <button className="dialog-close" disabled={medicationSaving} onClick={closeOverlay} aria-label="關閉"><X /></button>
+      <h2 id="disable-medication-title">停用用藥計畫</h2><p>{disablingMedication.name}</p>
+      <p>停用後不再建立新的提醒，尚未完成的提醒會取消。過去已服用、略過與漏服紀錄會保留。</p>
+      {medicationError && <p role="alert">{medicationError}</p>}
+      <div className="confirm-buttons"><button disabled={medicationSaving} onClick={closeOverlay}>取消</button><button disabled={medicationSaving} onClick={() => void deactivateMedication()}>{medicationSaving ? "正在停用…" : "確認停用"}</button></div>
+    </AccessibleDialog></div>}
     {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="求助確認" className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol"><CircleAlert /></span><p className="eyebrow">HELP</p><h2 aria-live="assertive">{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 Demo 通話流程")) { startEmergencyDemo(); } }}><Phone /><span><strong>需要緊急協助</strong><small>通知家屬並進入 119 Demo 通話流程</small></span></button><button onClick={async () => { if (await submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況")) setHelpStep("assess"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>先通知家屬，再確認危險狀況</small></span></button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人請求家人前來協助")) { setCallRequest({ source: "emergency" }); setOverlay("call-select"); } }}><Users /><span><strong>請家人來幫我</strong><small>通知家屬並進入 Demo 通話流程</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話僅為 Demo。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助")) { startEmergencyDemo(); } }}><Phone />有，需要緊急協助</button><button onClick={async () => { if (await submitHelpRequest("family_assistance", "本人身體不適並請求家人協助")) { setCallRequest({ source: "emergency" }); setOverlay("call-select"); } }}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</AccessibleDialog></div>}
 
     {overlay === "medication-reminder" && dueNotification && <div className="overlay medication-reminder-overlay"><AccessibleDialog aria-label="到期提醒" className="dialog medication-reminder-dialog"><span className="reminder-pill">{dueNotification.source_type === "medication" ? <Pill /> : <CalendarClock />}</span><p className="eyebrow">{dueNotification.source_type === "medication" ? "MEDICATION REMINDER" : "SCHEDULE REMINDER"}</p><h2>{dueNotification.source_type === "medication" ? "吃藥時間到了" : dueNotification.title}</h2>{dueNotification.source_type === "medication" ? <><strong>{dueNotification.medication_name}・{dueNotification.dosage}</strong><p>使用方式：{dueNotification.instruction ?? "請依照藥袋或醫囑使用"}</p><p>原定時間：{formatUiTime(dueNotification.scheduled_at)}</p><p>備註：{dueNotification.note || "無"}</p></> : <><strong>{formatUiTime(dueNotification.scheduled_at)}{dueNotification.location ? `・${dueNotification.location}` : ""}</strong><p>備註：{dueNotification.description || "無"}</p></>}<button className="repeat-reminder" onClick={() => speakReminderNotification(dueNotification)}><Volume2 />再說一次</button><div className="medication-reminder-actions">{dueNotification.source_type === "medication" ? <><button onClick={() => void handleReminderNotification(dueNotification, "taken")}><Check />已服用</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button><button onClick={() => void handleReminderNotification(dueNotification, "skipped")}><X />略過</button></> : <><button onClick={() => void handleReminderNotification(dueNotification, "completed")}><Check />我知道了</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button></>}</div></AccessibleDialog></div>}

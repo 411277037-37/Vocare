@@ -22,6 +22,9 @@ export type ApiReminder = {
 
 export type ApiMedication = {
   id: number;
+  senior_id: number;
+  active: boolean;
+  created_at: string;
   name: string;
   dosage: string;
   instruction: string | null;
@@ -496,6 +499,15 @@ export const vocareApi = {
       { method: "POST", body: JSON.stringify(payload) },
       session.accessToken,
     ),
+  updateMedication: (
+    session: ApiSession,
+    medicationId: number,
+    payload: Partial<Pick<ApiMedication, "name" | "dosage" | "instruction" | "reminder_times" | "active">>,
+  ) => request<ApiMedication>(
+    `/medications/${medicationId}`,
+    { method: "PATCH", body: JSON.stringify(payload) },
+    session.accessToken,
+  ),
   analyzeMedicationImage: (
     session: ApiSession,
     seniorId: number,
