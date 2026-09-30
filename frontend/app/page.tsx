@@ -88,6 +88,9 @@ type MedicationDraft = {
   scheduleText: string;
   timesText: string;
   confidence?: number;
+  savedId?: number;
+  saveError?: string;
+  saveUncertain?: boolean;
 };
 
 const permissionOptions: { key: FamilyPermissionField; title: string; copy: string }[] = [
@@ -320,6 +323,16 @@ function emptyMedicationDraft(): MedicationDraft {
   };
 }
 
+function medicationDraftErrors(draft: MedicationDraft) {
+  const times = [...new Set(draft.timesText.split(/[，,\s]+/).filter(Boolean))].sort();
+  return {
+    name: !draft.name.trim() ? "請填寫藥品名稱" : draft.name.length > 100 ? "藥品名稱不可超過 100 字" : "",
+    dosage: !draft.dosage.trim() ? "請填寫每次劑量" : draft.dosage.length > 100 ? "劑量不可超過 100 字" : "",
+    timesText: !times.length || times.length > 8 || times.some(time => !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) ? "請填寫 1 至 8 個 HH:MM 時間，例如 08:00；重複時間只會保存一次。" : "",
+    instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；").length > 300 ? "注意事項與藥袋服法合計不可超過 300 字" : "",
+  };
+}
+
 async function optimizeMedicationImage(file: File): Promise<string> {
   if (!file.type.startsWith("image/")) throw new Error("請選擇藥袋照片");
   if (file.size > 15 * 1024 * 1024) throw new Error("照片太大，請重新拍攝");
@@ -447,12 +460,24 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [locations, setLocations] = useState<LocationRecord[]>([]);
   const [deviceStatus, setDeviceStatus] = useState<DeviceStatusRecord | null>(null);
   const syncGeneration = useRef(0);
+  const scanGeneration = useRef(0);
+  const scanBusy = useRef(false);
+  const reviewGeneration = useRef(0);
+  const [hasScanReview, setHasScanReview] = useState(false);
+  const [showDraftErrors, setShowDraftErrors] = useState(false);
+  const clearScanReview = useCallback(() => {
+    ++scanGeneration.current; ++reviewGeneration.current; scanBusy.current = false;
+    setMedicationImageDataUrl(""); setMedicationScanWarnings([]); setMedicationScanState("idle");
+    setHasScanReview(false); setShowDraftErrors(false);
+    setMedicationDrafts([emptyMedicationDraft()]);
+  }, []);
+  useEffect(() => () => { ++scanGeneration.current; ++reviewGeneration.current; }, []);
   const clearMedicationData = useCallback(() => {
     setMedicationPlans([]); setMedicines([]);
     setEditingMedication(null); setDisablingMedication(null);
-    setMedicationDrafts([emptyMedicationDraft()]); setMedicationError("");
+    clearScanReview(); setMedicationError("");
     setOverlay(current => current === "medication-setup" || current === "medication-disable" ? null : current);
-  }, []);
+  }, [clearScanReview]);
   const syncSharedData = useCallback(async () => {
     if (permissionWrite.current || medicationWrite.current) return;
     const generation = ++syncGeneration.current;
@@ -774,6 +799,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function openMedicationSetup(role: MedicationEditorRole) {
+    clearScanReview();
     setEditingMedication(null); setMedicationError("");
     setMedicationEditorRole(role);
     setMedicationSetupMode("choose");
@@ -786,6 +812,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
 
   function closeOverlay() {
     if (medicationWrite.current) return;
+    clearScanReview();
     setEditingMedication(null); setDisablingMedication(null); setMedicationError("");
     setExpandedPermissions([]);
     setSettingsSection(null);
@@ -799,66 +826,69 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   async function chooseMedicationImage(file: File | undefined) {
-    if (!file) return;
+    if (!file || medicationWrite.current || medicationDrafts.some(draft => draft.savedId || draft.saveUncertain)) return;
+    const generation = ++scanGeneration.current;
+    scanBusy.current = false;
     try {
       const optimized = await optimizeMedicationImage(file);
+      if (generation !== scanGeneration.current) return;
       setMedicationImageDataUrl(optimized);
-      setMedicationScanWarnings([]);
-      setMedicationScanState("ready");
-    } catch (error) {
-      showApiError(error, "暫時無法讀取照片，請重新選擇。");
+      setMedicationScanState("ready"); setMedicationError("");
+    } catch {
+      if (generation !== scanGeneration.current) return;
+      setMedicationError("暫時無法讀取照片，請重新選擇。原有確認內容仍保留。");
     }
   }
 
   async function analyzeMedicationBag() {
     const session = medicationEditorRole === "family" ? familySession : seniorSession;
-    if (!session) return showToast("請先登入");
+    if (!session || (session.role === "family" && !familyPermissions?.can_view_health)) return;
+    if (scanBusy.current || medicationWrite.current || medicationDrafts.some(draft => draft.savedId || draft.saveUncertain)) return;
     if (!medicationImageDataUrl) return showToast("請先拍攝或選擇藥袋照片");
-    setMedicationScanState("analyzing");
+    const generation = ++scanGeneration.current;
+    scanBusy.current = true; setMedicationScanState("analyzing"); setMedicationError("");
     try {
-      const result = await vocareApi.analyzeMedicationImage(
-        session,
-        seniorId,
-        medicationImageDataUrl,
-      );
-      setMedicationScanWarnings(result.warnings);
+      const result = await vocareApi.analyzeMedicationImage(session, seniorId, medicationImageDataUrl);
+      if (generation !== scanGeneration.current) return;
       if (!result.usable || !result.medications.length) {
-        setMedicationDrafts([]);
-        setMedicationScanState("done");
-        return showToast("照片中的藥袋資訊不足，請重新拍攝");
+        setMedicationScanState("ready");
+        setMedicationError("照片資訊不足，請重新拍攝或自行輸入。原有確認內容仍保留。");
+        return;
       }
+      setMedicationScanWarnings(result.warnings);
       setMedicationDrafts(result.medications.map(draftFromScan));
-      setMedicationScanState("done");
-      showToast("AI 辨識完成，請逐欄確認");
+      setHasScanReview(true); setShowDraftErrors(true); setMedicationScanState("done");
+      showToast("辨識完成，請確認辨識結果");
     } catch (error) {
+      if (generation !== scanGeneration.current) return;
+      if (error instanceof VoCareApiError && [401, 403].includes(error.status)) { clearMedicationData(); return; }
       setMedicationScanState("ready");
-      showApiError(error, "暫時無法辨識藥袋，請重新拍攝或自行輸入。");
-    }
+      setMedicationError("AI 辨識暫時無法使用，請稍後再試或自行輸入。原有確認內容仍保留。");
+    } finally { if (generation === scanGeneration.current) scanBusy.current = false; }
   }
 
   function updateMedicationDraft(index: number, key: keyof MedicationDraft, value: string) {
     setMedicationDrafts((items) => items.map((item, itemIndex) => (
-      itemIndex === index ? { ...item, [key]: value } : item
+      itemIndex === index && !item.savedId && !item.saveUncertain ? { ...item, [key]: value, saveError: undefined } : item
     )));
   }
 
   async function saveMedicationDrafts() {
-    if (medicationWrite.current) return;
+    if (medicationWrite.current || scanBusy.current) return;
     setMedicationError("");
+    setShowDraftErrors(true);
     const session = medicationEditorRole === "family" ? familySession : seniorSession;
     if (!session) return showToast("請先登入");
     if (session.role === "family" && !familyPermissions?.can_view_health) return showToast("長者尚未授權");
     if (!medicationDrafts.length) return showToast("目前沒有可以儲存的用藥資訊");
     const normalized = medicationDrafts.map((draft) => ({
       ...draft,
-      reminderTimes: draft.timesText.split(/[，,\s]+/).map((value) => value.trim()).filter(Boolean),
+      reminderTimes: [...new Set(draft.timesText.split(/[，,\s]+/).map((value) => value.trim()).filter(Boolean))].sort(),
     }));
-    if (normalized.some((draft) => !draft.name.trim() || !draft.dosage.trim())) {
-      return showToast("請確認每一筆藥名與劑量");
+    if (normalized.some(draft => !draft.savedId && Object.values(medicationDraftErrors(draft)).some(Boolean))) {
+      setMedicationError("尚未建立提醒，請修正標示的欄位。"); return;
     }
-    if (normalized.some((draft) => !draft.reminderTimes.length || draft.reminderTimes.length > 8 || draft.reminderTimes.some((value) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)))) {
-      return showToast("提醒時間請使用 08:00 格式，多個時間用逗號分隔");
-    }
+    const review = reviewGeneration.current;
     medicationWrite.current = true;
     setMedicationSaving(true);
     ++syncGeneration.current;
@@ -871,13 +901,37 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
           instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；") || null,
           reminder_times: draft.reminderTimes,
         });
-      } else await Promise.all(normalized.map((draft) => vocareApi.createMedication(session, {
-        senior_id: seniorId,
-        name: draft.name.trim(),
-        dosage: draft.dosage.trim(),
-        instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；") || null,
-        reminder_times: draft.reminderTimes,
-      })));
+      } else {
+        let failed = false;
+        for (const [index, draft] of normalized.entries()) {
+          if (review !== reviewGeneration.current) return;
+          if (draft.savedId) continue;
+          if (draft.saveUncertain) { failed = true; continue; }
+          try {
+            const created = await vocareApi.createMedication(session, {
+              senior_id: seniorId, name: draft.name.trim(), dosage: draft.dosage.trim(),
+              instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；") || null,
+              reminder_times: draft.reminderTimes,
+            });
+            if (review !== reviewGeneration.current) return;
+            setMedicationDrafts(items => items.map((item, i) => i === index ? { ...item, savedId: created.id, saveError: undefined } : item));
+          } catch (error) {
+            if (review !== reviewGeneration.current) return;
+            if (error instanceof VoCareApiError && [401, 403].includes(error.status)) throw error;
+            failed = true;
+            const uncertain = !(error instanceof VoCareApiError) || error.status >= 500;
+            setMedicationDrafts(items => items.map((item, i) => i === index ? { ...item,
+              saveUncertain: uncertain,
+              saveError: uncertain ? "無法確認這筆是否已儲存，已停止重送。請關閉後查看有效用藥計畫。" : "這筆尚未確認儲存成功，請稍後重試。",
+            } : item));
+          }
+        }
+        if (failed) {
+          setMedicationError("部分項目未完成，請查看各筆狀態。已成功或結果不確定的項目不會再次送出。");
+          return;
+        }
+      }
+      if (review !== reviewGeneration.current) return;
       saved = true;
       medicationWrite.current = false;
       await syncSharedData();
@@ -1459,14 +1513,30 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function renderMedicationDraftEditors() {
-    return <div className="medication-draft-list">{medicationDrafts.map((draft, index) => <section className="medication-draft" key={index}>
-      <header><strong>第 {index + 1} 筆用藥</strong>{draft.confidence != null && <small>AI 辨識信心 {Math.round(draft.confidence * 100)}%</small>}</header>
-      <label>藥品名稱<input maxLength={100} disabled={medicationSaving} value={draft.name} onChange={(event) => updateMedicationDraft(index, "name", event.target.value)} placeholder="請依藥袋確認" /></label>
-      <label>每次劑量<input maxLength={100} disabled={medicationSaving} value={draft.dosage} onChange={(event) => updateMedicationDraft(index, "dosage", event.target.value)} placeholder="例如：1 顆" /></label>
-      <label>藥袋服法<input disabled={medicationSaving} value={draft.scheduleText} onChange={(event) => updateMedicationDraft(index, "scheduleText", event.target.value)} placeholder="例如：每日三次、飯後" /></label>
-      <label>提醒時間<input disabled={medicationSaving} value={draft.timesText} onChange={(event) => updateMedicationDraft(index, "timesText", event.target.value)} placeholder="例如：08:00, 13:00, 19:00" /><small>多個時間以逗號分隔；請依醫師或藥師指示確認。</small></label>
-      <label>注意事項<input maxLength={300} disabled={medicationSaving} value={draft.instruction} onChange={(event) => updateMedicationDraft(index, "instruction", event.target.value)} placeholder="依藥袋內容填寫" /></label>
-    </section>)}</div>;
+    return <div className="medication-draft-list">{medicationDrafts.map((draft, index) => {
+      const errors = medicationDraftErrors(draft);
+      const fields = [
+        ["name", "藥品名稱", 100], ["dosage", "每次劑量", 100],
+        ["scheduleText", "藥袋服法", 200], ["timesText", "提醒時間", undefined],
+        ["instruction", "注意事項", 300],
+      ] as const;
+      return <section className="medication-draft" key={index} aria-label={`第 ${index + 1} 筆用藥`}>
+        <header><strong>第 {index + 1} 筆用藥</strong>{draft.confidence != null && <small>AI 辨識信心 {Math.round(draft.confidence * 100)}%</small>}</header>
+        {draft.savedId && <p role="status">這筆已建立提醒，不會再次送出。</p>}
+        {draft.saveError && <p role="alert">{draft.saveError}</p>}
+        {fields.map(([key, label, maxLength]) => {
+          const error = showDraftErrors && key in errors ? errors[key as keyof typeof errors] : "";
+          const id = `medication-${index}-${key}`;
+          return <div key={key}><label htmlFor={id}>{label}
+            <input id={id} maxLength={maxLength} disabled={medicationSaving || medicationScanState === "analyzing" || !!draft.savedId || !!draft.saveUncertain}
+              aria-invalid={!!error} aria-describedby={error ? `${id}-error` : key === "timesText" ? `${id}-hint` : undefined}
+              value={draft[key]} onChange={event => updateMedicationDraft(index, key, event.target.value)} /></label>
+            {key === "timesText" && <small id={`${id}-hint`}>例如 08:00, 19:00；重複時間只保存一次，請依藥袋或醫囑確認。</small>}
+            {error && <p id={`${id}-error`} role="alert">{error}</p>}
+          </div>;
+        })}
+      </section>;
+    })}</div>;
   }
 
   function renderMedicationSetup() {
@@ -1486,17 +1556,23 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       <div className="confirm-buttons"><button disabled={medicationSaving} onClick={() => void saveMedicationDrafts()}><Check />{medicationSaving ? "正在儲存…" : editingMedication ? "儲存變更" : "確認並建立提醒"}</button><button disabled={medicationSaving} onClick={() => editingMedication ? closeOverlay() : setMedicationSetupMode("choose")}><ChevronLeft />返回</button></div>
     </>;
 
+    const partiallySaved = medicationDrafts.some(draft => draft.savedId || draft.saveUncertain);
     return <>
-      <div className="scan-instruction"><Camera /><span><strong>請拍攝完整藥袋</strong><small>確認姓名、藥名、用量、服法與注意事項都清楚入鏡。照片只用於本次 AI 辨識，不存入資料庫。</small></span></div>
+      <div className="scan-instruction"><Camera /><span><strong>請拍攝完整藥袋</strong><small>照片只用於本次辨識，不存入資料庫。請依藥袋或醫囑確認內容。</small></span></div>
       <label className="medication-photo-picker">
-        <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => void chooseMedicationImage(event.target.files?.[0])} />
+        <span>選擇藥袋照片</span>
+        <input aria-label="選擇藥袋照片" disabled={medicationSaving || partiallySaved} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={event => { void chooseMedicationImage(event.target.files?.[0]); event.target.value = ""; }} />
         {medicationImageDataUrl ? <img src={medicationImageDataUrl} alt="待辨識的藥袋照片" /> : <><Camera /><strong>拍照或選擇照片</strong><small>支援 JPEG、PNG、WebP</small></>}
       </label>
-      {medicationScanState !== "done" && <button className="primary-wide" disabled={medicationScanState === "analyzing" || !medicationImageDataUrl} onClick={() => void analyzeMedicationBag()}><Camera />{medicationScanState === "analyzing" ? "AI 正在辨識，請稍候…" : "開始 AI 辨識"}</button>}
-      {medicationScanWarnings.length > 0 && <div className="scan-warnings"><CircleAlert /> <span><strong>請特別確認</strong>{medicationScanWarnings.map((warning) => <small key={warning}>{warning}</small>)}</span></div>}
-      {medicationScanState === "done" && medicationDrafts.length > 0 && <><p className="confirm-reminder">AI 只負責預填。請逐欄核對，確認後才會建立用藥提醒。</p>{renderMedicationDraftEditors()}<button className="primary-wide" onClick={() => void saveMedicationDrafts()}><Check />我已核對，建立用藥提醒</button></>}
-      <button className="secondary-wide" onClick={() => setMedicationSetupMode("choose")}><ChevronLeft />返回選擇方式</button>
+      <button className="primary-wide" disabled={medicationSaving || partiallySaved || medicationScanState === "analyzing" || !medicationImageDataUrl} onClick={() => void analyzeMedicationBag()}><Camera />{medicationScanState === "analyzing" ? "正在辨識…" : hasScanReview ? "重新辨識" : "開始 AI 辨識"}</button>
+      {medicationScanState === "analyzing" && <p role="status">正在辨識，請稍候；尚未建立提醒。</p>}
+      {medicationError && <p role="alert">{medicationError}</p>}
+      {medicationScanWarnings.length > 0 && <div className="scan-warnings"><CircleAlert /><span><strong>請特別確認</strong>{medicationScanWarnings.map((warning, index) => <small key={index}>{warning}</small>)}</span></div>}
+      {hasScanReview && <><h3>確認辨識結果</h3><p className="confirm-reminder">請逐欄核對藥袋或醫囑。按下確認後才會建立提醒。</p>{renderMedicationDraftEditors()}
+        <button className="primary-wide" disabled={medicationSaving || medicationScanState === "analyzing"} onClick={() => void saveMedicationDrafts()}><Check />{medicationSaving ? "正在建立…" : "確認並建立提醒"}</button></>}
+      <button className="secondary-wide" disabled={medicationSaving} onClick={closeOverlay}>取消</button>
     </>;
+
   }
 
   /* eslint-enable react/no-unescaped-entities */

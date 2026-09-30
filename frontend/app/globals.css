@@ -313,3 +313,8 @@ button, summary { min-height: 44px; min-width: 44px; }
     position: relative; top: auto; left: auto; transform: none; margin: 10px auto;
   }
 }
+
+.medication-draft > div { min-width: 0; }
+.medication-draft > div:nth-of-type(n+3), .medication-draft > p { grid-column: 1/-1; }
+.medication-draft [role="alert"] { margin: 6px 0; overflow-wrap: anywhere; }
+.medication-draft input[aria-invalid="true"] { border: 2px solid #943b38; }

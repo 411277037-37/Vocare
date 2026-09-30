@@ -121,7 +121,7 @@ def connect(self, address):
 socket.socket.connect = connect
 ''')
                 server_env = dict(env, PYTHONPATH=str(guard))
-                processes.append(subprocess.Popen([python, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(backend_port), "--no-access-log"], cwd=tree / "backend", env=server_env, stdout=log, stderr=log))
+                processes.append(subprocess.Popen([python, str(tree / "scripts/e2e_backend.py"), "--port", str(backend_port)], cwd=tree / "backend", env=server_env, stdout=log, stderr=log))
                 wait_ready(f"http://127.0.0.1:{backend_port}/health/ready", processes)
                 processes.append(subprocess.Popen([str(ROOT / "frontend/node_modules/.bin/vite"), "--host", "127.0.0.1", "--port", str(frontend_port), "--strictPort"], cwd=tree / "frontend", env=env, stdout=log, stderr=log))
                 wait_ready(origin, processes)
