@@ -10,10 +10,23 @@ const { default: Page } = await import(await clientModuleUrl('../app/page.tsx'))
 const auth = await import(await clientModuleUrl('../app/auth-session.ts'));
 const { vocareApi } = await import(await clientModuleUrl('../app/vocare-api.ts'));
 let root, container, plans, calls, allowed, patchStatus, getStatus, held, release, role, accountId;
+let scanResult, scanReply, createReply;
+const scanned = () => ({ usable: true, requires_confirmation: true, warnings: [], medications: [{ name: '合成辨識用藥', dosage: '測試劑量', instruction: null, schedule_text: null, reminder_times: [], confidence: 0.6 }] });
+globalThis.createImageBitmap = async () => ({ width: 10, height: 10, close() {} });
+window.HTMLCanvasElement.prototype.getContext = () => ({ drawImage() {} });
+window.HTMLCanvasElement.prototype.toDataURL = () => 'data:image/jpeg;base64,' + 'A'.repeat(100);
+
 const fixture = () => ({ id: 5, senior_id: 3, name: '合成測試用藥', dosage: '測試劑量', instruction: '合成說明', reminder_times: ['08:00', '23:59'], active: true, created_at: '2026-01-01T00:00:00Z' });
 function installFetch() {
   globalThis.fetch = async (input, options = {}) => {
     const url = String(input); calls.push({ url, options });
+    if (url.endsWith('/medications/analyze-image')) return scanReply ? scanReply() : Response.json(scanResult);
+    if (url.endsWith('/medications') && options.method === 'POST') {
+      const body = JSON.parse(options.body);
+      if (createReply) { const response = await createReply(body); if (response) return response; }
+      const created = { ...fixture(), ...body, id: 10 + plans.length };
+      plans.push(created); return Response.json(created, { status: 201 });
+    }
     if (url.endsWith('/auth/config')) return Response.json({ demo_mode: false });
     if (/\/auth\/(login|refresh)$/.test(url)) return Response.json({ access_token: 'test' });
     if (url.endsWith('/auth/me')) return Response.json({ account_id: accountId, profile_id: role === 'family' ? 8 : 3, role, email: 'test@example.com', email_verified: true });
@@ -59,6 +72,7 @@ async function input(label, value) {
 }
 const refresh = () => act(async () => window.dispatchEvent(new window.Event('focus')));
 test.beforeEach(async () => {
+  scanResult = scanned(); scanReply = createReply = null;
   accountId = 7; role = 'family'; plans = [fixture()]; calls = []; allowed = true; patchStatus = getStatus = 200; held = false; release = [];
   window.happyDOM.setURL('http://localhost:5173/'); installFetch();
   await auth.loginAccount('test@example.com', 'test-password');
@@ -148,4 +162,103 @@ test('account switch discards the previous account plans and draft', async () =>
   await act(async () => auth.loginAccount('other@example.com', 'test-password'));
   assert.doesNotMatch(container.textContent, /合成測試用藥/);
   assert.equal(container.querySelector('[aria-label="編輯用藥計畫"]'), null);
+});
+
+async function selectPhoto() {
+  const picker = container.querySelector('input[type="file"]');
+  assert.ok(picker);
+  Object.defineProperty(picker, 'files', { configurable: true, value: [new window.File(['synthetic'], 'synthetic.png', { type: 'image/png' })] });
+  await act(async () => picker.dispatchEvent(new window.Event('change', { bubbles: true })));
+}
+async function openScan() {
+  await mount(); await click('新增用藥');
+  const scan = [...container.querySelectorAll('button')].find(b => b.textContent.includes('拍藥袋辨識'));
+  await act(async () => scan.click()); await selectPhoto(); await click('開始 AI 辨識');
+}
+const creations = () => calls.filter(c => c.url.endsWith('/medications') && c.options.method === 'POST');
+test('scan enters explicit review without creating; corrected fields and unique times are submitted', async () => {
+  await openScan(); assert.match(container.textContent, /確認辨識結果/); assert.equal(creations().length, 0);
+  await input('藥品名稱', '修正的合成名稱'); await input('提醒時間', '21:00,08:00,08:00');
+  await click('確認並建立提醒');
+  const payload = JSON.parse(creations()[0].options.body);
+  assert.equal(payload.name, '修正的合成名稱'); assert.deepEqual(payload.reminder_times, ['08:00', '21:00']);
+  assert.match(container.textContent, /用藥資訊已確認並建立提醒/);
+});
+test('scan required field errors are associated with fields and block creation', async () => {
+  scanResult.medications[0].name = ''; await openScan(); await click('確認並建立提醒');
+  assert.equal(creations().length, 0);
+  for (const field of container.querySelectorAll('[aria-invalid="true"]')) assert.ok(document.getElementById(field.getAttribute('aria-describedby')));
+  await input('藥品名稱', '合成'); await input('提醒時間', '25:00'); await click('確認並建立提醒'); assert.equal(creations().length, 0);
+});
+test('cancel clears image and review, sends no create and reopening is empty', async () => {
+  await openScan(); await click('取消'); assert.equal(creations().length, 0);
+  assert.equal(container.querySelector('img[alt="待辨識的藥袋照片"]'), null);
+  await click('新增用藥'); assert.doesNotMatch(container.querySelector('[role="dialog"]').textContent, /確認辨識結果|合成辨識用藥/);
+});
+test('creation duplicate click is locked while pending', async () => {
+  await openScan(); await input('提醒時間', '08:00'); let finish;
+  createReply = () => new Promise(resolve => { finish = resolve; });
+  await click('確認並建立提醒');
+  const saving = [...container.querySelectorAll('button')].find(b => b.textContent === '正在建立…');
+  await act(async () => { saving.click(); saving.click(); }); assert.equal(creations().length, 1);
+  await act(async () => finish(null)); assert.equal(creations().length, 1);
+});
+test('partial creation failure preserves corrections and retry does not recreate successful items', async () => {
+  scanResult.medications.push({ ...scanResult.medications[0], name: '第二筆合成', reminder_times: ['09:00'] });
+  await openScan(); await input('提醒時間', '08:00');
+  createReply = body => body.name === '第二筆合成' ? Response.json({}, { status: 422 }) : null;
+  await click('確認並建立提醒'); assert.equal(creations().length, 2);
+  assert.match(container.textContent, /這筆已建立提醒/); assert.match(container.textContent, /這筆尚未確認/);
+  createReply = null; await click('確認並建立提醒');
+  assert.equal(creations().length, 3); assert.equal(JSON.parse(creations()[2].options.body).name, '第二筆合成');
+});
+test('failed reanalysis retains edited review with safe error and no raw provider content', async () => {
+  await openScan(); await input('藥品名稱', '保留修正');
+  scanReply = () => Response.json({ detail: 'private-provider-response' }, { status: 503 });
+  await selectPhoto(); await click('重新辨識');
+  assert.ok([...container.querySelectorAll('input')].some(i => i.value === '保留修正'));
+  assert.match(container.textContent, /原有確認內容仍保留/); assert.doesNotMatch(container.textContent, /private-provider-response/);
+});
+test('older scan response cannot overwrite newer image result', async () => {
+  await openScan(); let finish;
+  scanReply = () => new Promise(resolve => { finish = resolve; }); await click('重新辨識');
+  await selectPhoto(); scanReply = null; scanResult.medications[0].name = '新的合成結果'; await click('重新辨識');
+  await act(async () => finish(Response.json(scanned())));
+  assert.ok([...container.querySelectorAll('input')].some(i => i.value === '新的合成結果'));
+});
+test('revocation clears review and preview and invalidates pending scan', async () => {
+  await openScan(); let finish;
+  scanReply = () => new Promise(resolve => { finish = resolve; }); await click('重新辨識'); allowed = false; await refresh();
+  await act(async () => finish(Response.json(scanned())));
+  assert.equal(container.querySelector('img[alt="待辨識的藥袋照片"]'), null); assert.doesNotMatch(container.textContent, /合成辨識用藥/);
+  assert.equal(creations().length, 0);
+});
+for (const action of ['logout', 'switch']) test(`scan review is cleared on ${action}`, async () => {
+  await openScan();
+  await act(async () => { if (action === 'logout') return auth.logoutAccount(); accountId = 99; return auth.loginAccount('other@example.com', 'test-password'); });
+  assert.equal(container.querySelector('img[alt="待辨識的藥袋照片"]'), null); assert.doesNotMatch(container.textContent, /合成辨識用藥/);
+});
+
+test('uncertain network outcome cannot blindly create a duplicate on retry', async () => {
+  await openScan(); await input('提醒時間', '08:00');
+  createReply = () => { throw new TypeError('private-network-detail'); };
+  await click('確認並建立提醒'); await click('確認並建立提醒');
+  assert.equal(creations().length, 1);
+  assert.match(container.textContent, /已停止重送/); assert.doesNotMatch(container.textContent, /private-network-detail/);
+});
+test('double scan click invokes recognition only once', async () => {
+  await openScan(); let finish;
+  scanReply = () => new Promise(resolve => { finish = resolve; });
+  const button = [...container.querySelectorAll('button')].find(b => b.textContent === '重新辨識');
+  await act(async () => { button.click(); button.click(); });
+  assert.equal(calls.filter(c => c.url.endsWith('/analyze-image')).length, 2);
+  await act(async () => finish(Response.json(scanned())));
+});
+test('missing confidence is not fabricated; unusable rescan keeps existing edits', async () => {
+  delete scanResult.medications[0].confidence; await openScan();
+  assert.doesNotMatch(container.textContent, /AI 辨識信心/);
+  await input('藥品名稱', '保留內容'); scanResult = { ...scanned(), usable: false, medications: [] };
+  await click('重新辨識');
+  assert.ok([...container.querySelectorAll('input')].some(i => i.value === '保留內容'));
+  assert.match(container.textContent, /照片資訊不足/);
 });

@@ -420,3 +420,45 @@ test("medication plans: authorized family edits and deactivates without deleting
   const all = await value<Array<{ id: number; active: boolean }>>(`seniors/${senior.id}/medications?active_only=false`, family.token);
   expect(all.find(item => item.id === plan.id)?.active).toBe(false);
 });
+
+test("medication scan: mobile review corrects synthetic AI output before real creation", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  const page = family.page;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await login(page, family);
+  await page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+  const add = page.getByRole("button", { name: "新增用藥", exact: true });
+  await add.click();
+  await page.getByRole("button", { name: /拍藥袋辨識/ }).click();
+  const dialog = page.getByRole("dialog", { name: "新增用藥資訊" });
+  const image = await page.evaluate(() => {
+    const canvas = document.createElement("canvas"); canvas.width = canvas.height = 64;
+    const context = canvas.getContext("2d")!; context.fillStyle = "white"; context.fillRect(0, 0, 64, 64);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  await dialog.getByLabel("選擇藥袋照片", { exact: true }).setInputFiles({ name: "synthetic.png", mimeType: "image/png", buffer: Buffer.from(image, "base64") });
+  await dialog.getByRole("button", { name: "開始 AI 辨識", exact: true }).click();
+  await expect(dialog.getByRole("heading", { name: "確認辨識結果" })).toBeVisible();
+  expect(await value<unknown[]>(`seniors/${senior.id}/medications`, family.token)).toHaveLength(0);
+  await dialog.getByRole("button", { name: "確認並建立提醒", exact: true }).click();
+  await expect(dialog.getByLabel("提醒時間", { exact: true })).toHaveAttribute("aria-invalid", "true");
+  expect(await value<unknown[]>(`seniors/${senior.id}/medications`, family.token)).toHaveLength(0);
+  await dialog.getByLabel("藥品名稱", { exact: true }).fill("Corrected synthetic scan");
+  await dialog.getByLabel("每次劑量", { exact: true }).fill("Corrected synthetic dose");
+  await dialog.getByLabel("提醒時間", { exact: true }).fill("08:00, 20:00, 08:00");
+  await dialog.getByLabel("注意事項", { exact: true }).fill("Synthetic review only");
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  const findings = await new AxeBuilder({ page }).analyze();
+  expect(findings.violations.filter(v => ["critical", "serious"].includes(v.impact ?? "")).map(v => v.id)).toEqual([]);
+  const confirm = dialog.getByRole("button", { name: "確認並建立提醒", exact: true });
+  await confirm.focus(); await page.keyboard.press("Enter");
+  await expect(dialog).toHaveCount(0);
+  await expect(add).toBeFocused();
+  const rows = await value<Array<{ name: string; dosage: string; reminder_times: string[]; instruction: string }>>(`seniors/${senior.id}/medications`, family.token);
+  expect(rows).toHaveLength(1);
+  expect(rows[0]).toMatchObject({ name: "Corrected synthetic scan", dosage: "Corrected synthetic dose", reminder_times: ["08:00", "20:00"], instruction: "Synthetic review only" });
+});
