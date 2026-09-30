@@ -50,6 +50,8 @@ import {
   Wifi,
   X,
 } from "lucide-react";
+import { HealthSettingsForm, type HealthMeasurements } from "./health-settings-form";
+import { ElderlyCareVisualSummary } from "./elderly-care-visual-summary";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   VoCareApiError,
@@ -399,6 +401,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [familyPermissions, setFamilyPermissions] = useState<ApiFamilyLink | null>(null);
   const [accessLogs, setAccessLogs] = useState<ApiDataAccessLog[]>([]);
   const permissionWrite = useRef(false);
+  const seniorSettingsWrite = useRef(false);
   const [permissionError, setPermissionError] = useState("");
   const [savingPermission, setSavingPermission] = useState<FamilyPermissionField | null>(null);
   const [familyMessage, setFamilyMessage] = useState("");
@@ -479,9 +482,10 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     setOverlay(current => current === "medication-setup" || current === "medication-disable" ? null : current);
   }, [clearScanReview]);
   const syncSharedData = useCallback(async () => {
-    if (permissionWrite.current || medicationWrite.current) return;
+    if (permissionWrite.current || medicationWrite.current || seniorSettingsWrite.current) return;
     const generation = ++syncGeneration.current;
     const clearSharedData = () => {
+      setSeniorSettings(null);
       setLocations([]); setDeviceStatus(null);
       setFamilyPermissions(null); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
@@ -1141,15 +1145,28 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     }
   }
 
+  async function persistSeniorSettings(values: Partial<ApiSeniorSettings>) {
+    if (!seniorSession || seniorSettingsWrite.current) throw new Error("settings unavailable");
+    seniorSettingsWrite.current = true;
+    ++syncGeneration.current;
+    try {
+      const updated = await vocareApi.updateSeniorSettings(seniorSession, seniorId, values);
+      ++syncGeneration.current;
+      setSeniorSettings(updated);
+      return updated;
+    } finally {
+      seniorSettingsWrite.current = false;
+    }
+  }
+
+  async function saveHealthMeasurements(values: HealthMeasurements) {
+    await persistSeniorSettings(values);
+  }
+
   async function updateSensorSetting(key: "camera" | "microphone", enabled: boolean) {
     if (!seniorSession) return showToast("請先登入長者帳號");
     try {
-      const updated = await vocareApi.updateSeniorSettings(
-        seniorSession,
-        seniorId,
-        { [key === "camera" ? "camera_enabled" : "microphone_enabled"]: enabled },
-      );
-      setSeniorSettings(updated);
+      await persistSeniorSettings({ [key === "camera" ? "camera_enabled" : "microphone_enabled"]: enabled });
       setSettings((value) => ({ ...value, [key]: enabled }));
       showToast("設定已儲存");
     } catch (error) {
@@ -1390,6 +1407,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
           <div><p className="eyebrow">TODAY・{localDateString()}</p><h1>午安，今天過得還好嗎？</h1><p>平安、生活、用藥與家人訊息都在這裡。</p><span className={`api-status-chip ${apiStatus}`}><i />{apiMessage}</span></div>
         </section>
         <section className="senior-function-group" aria-labelledby="care-group"><h2 id="care-group">今日照護</h2>
+        <ElderlyCareVisualSummary status={apiStatus} summary={dailySummary} trend={weeklyTrend} plans={medicationPlans} records={medicines} weightKg={seniorSettings?.weight_kg} onSettings={() => openTool("privacy", "personal")} />
         <section className="status-grid" aria-label="今日狀態摘要">
           <button className="status-card violet" onClick={() => setSection("schedule")}><span><CalendarClock /></span><div><small>待完成事項</small><strong>{pendingSchedule.length} 件</strong><p>{pendingSchedule[0] ? `下一項：${pendingSchedule[0].time}` : "目前沒有待完成事項"}</p></div><ChevronRight /></button>
           <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><small>今日用藥</small><strong>{medicines.filter((item) => item.taken).length} / {medicines.length}</strong><p>{pendingMedicationCount ? `${pendingMedicationCount} 項待確認` : "目前沒有待確認項目"}</p></div><ChevronRight /></button>
@@ -1587,7 +1605,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => openTool("privacy", "family")}>管理</button></div></>; }
       case "device": return <><div className="device-grid"><article><span><MonitorSmartphone /></span><strong>Android 手機</strong><small>已連線・電量 78%</small></article><article><span><Radio /></span><strong>移動底盤</strong><small>已連線・目前停止</small></article><article><span><Wifi /></span><strong>網路</strong><small>穩定・事件已同步</small></article><article><span><Activity /></span><strong>視野</strong><small>清楚・未遭遮擋</small></article></div><div className="info-note"><ShieldCheck /><span><strong>安全優先</strong><small>疑似跌倒時底盤會立即停止；無法確認時不會假裝已完成偵測。</small></span></div></>;
       case "privacy": {
-        if (settingsSection === "personal") return <><h3>目前介面</h3><p className="dialog-lead">目前使用繁體中文與長者友善大字介面。可使用瀏覽器的縮放功能調整閱讀大小。</p><p>稱呼、語言切換、音量及勿擾目前尚未提供可儲存的個人設定。</p></>;
+        if (settingsSection === "personal") return <>{seniorSession && <HealthSettingsForm settings={seniorSettings} onSave={saveHealthMeasurements} />}<h3>目前介面</h3><p className="dialog-lead">目前使用繁體中文與長者友善大字介面。可使用瀏覽器的縮放功能調整閱讀大小。</p><p>稱呼、語言切換、音量及勿擾目前尚未提供可儲存的個人設定。</p></>;
         if (settingsSection === "sensors") return <><h3>裝置感測設定</h3><div className="setting-list">{([{ key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" }, { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" }] as const).map((item) => <button aria-pressed={settings[item.key]} key={item.key} onClick={() => void updateSensorSetting(item.key, !settings[item.key])}><span><strong>{item.title}</strong><small>{item.copy}・{settings[item.key] ? "已開啟" : "已關閉"}</small></span><i aria-hidden="true" className={settings[item.key] ? "on" : ""}><b /></i></button>)}</div><p className="dialog-lead">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : "讀取中"}</p><h3>家屬查看紀錄</h3><div className="access-log">{accessLogs.length ? accessLogs.map((log) => <article key={log.id}><span>{log.actor_name.slice(0, 1)}</span><div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div></article>) : <article><span>—</span><div><strong>目前還沒有查看紀錄</strong><small>家屬查看資料或未獲允許時，會記錄在這裡</small></div></article>}</div></>;
         if (settingsSection === "family") return <>{permissionError && <p role="alert">{permissionError}</p>}{!seniorSession ? <p>家屬僅能查看授權，不能修改。</p> : !familyMemberId ? <><p role="status">目前還沒有已連結的家屬。</p><p>請到「帳號與登入」邀請家人；家人接受後，就能在這裡設定分享內容。</p><button className="primary-wide" onClick={() => { accountEntryRequested.current = true; closeOverlay(); }}>前往帳號與登入</button></> : !familyPermissions ? <p role="status">{apiStatus === "error" ? "暫時無法取得分享設定，請稍後再試。" : "正在取得分享設定…"}</p> : <div data-family-permissions>{permissionGroups.map(group => {
           const expanded = expandedPermissions.includes(group.id);

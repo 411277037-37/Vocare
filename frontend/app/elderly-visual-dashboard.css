@@ -1,0 +1,30 @@
+/* Isolated cards only: no sidebar, shell, outer grid or viewport breakpoints. */
+.elder-visual-summary { min-width: 0; container-type: inline-size; margin-block: 1rem; }
+.elder-visual-summary .elder-visual-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@container (min-width: 42rem) {
+  .elder-visual-summary .elder-visual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.elder-visual-summary .elder-visual-card { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow-wrap: anywhere; font-size: 1rem; }
+.elder-visual-summary h3 { margin: 0 0 1rem; font-size: 1.25rem; }
+.elder-visual-summary p { margin: .6rem 0; }
+.elder-visual-summary .elder-visual-number { font-size: 2rem; font-weight: 800; line-height: 1.3; }
+.elder-visual-summary .elder-visual-number span { font-size: 1rem; }
+.elder-visual-summary .elder-visual-water-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.elder-visual-summary .elder-visual-orb { position: relative; flex: 0 1 8rem; width: 8rem; max-width: 100%; aspect-ratio: 1; border: 3px solid var(--violet); border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+.elder-visual-summary .elder-visual-orb > svg { width: 2.5rem; height: 2.5rem; position: relative; color: var(--violet-dark); }
+.elder-visual-summary .elder-visual-water-level { position: absolute; inset: auto 0 0; height: var(--water-level); background: #78BCE8; transition: height .2s ease; }
+.elder-visual-summary .elder-visual-symbol { width: 3rem; height: 3rem; color: var(--violet-dark); }
+.elder-visual-summary .elder-visual-doses { padding: 0; list-style: none; }
+.elder-visual-summary .elder-visual-doses li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding-block: .6rem; border-bottom: 1px solid var(--line); }
+.elder-visual-summary .elder-visual-doses time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.elder-visual-summary .elder-visual-doses strong { display: inline-flex; align-items: center; gap: .4rem; }
+.elder-visual-summary .elder-visual-doses svg { width: 1.4rem; height: 1.4rem; flex-shrink: 0; }
+.elder-visual-summary .elder-visual-sleep { display: block; width: 100%; height: auto; color: var(--violet-dark); }
+.elder-visual-summary .elder-visual-sleep polyline { fill: none; stroke: currentColor; stroke-width: 3; }
+.elder-visual-summary .elder-visual-sleep circle { fill: currentColor; }
+.elder-visual-summary .elder-visual-sleep-values { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 0; list-style: none; }
+@media (prefers-reduced-motion: reduce) {
+  .elder-visual-summary .elder-visual-water-level { transition: none; }
+}
+
+.elder-visual-summary button { min-height: 44px; padding: .6rem; border: 1px solid var(--violet); border-radius: 12px; background: var(--surface); white-space: normal; }

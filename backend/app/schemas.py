@@ -258,6 +258,17 @@ class FamilyInvitationRedeem(ApiModel):
 
 
 class SeniorSettingsUpdate(ApiModel):
+    height_cm: float | None = Field(default=None, ge=50, le=250, allow_inf_nan=False)
+    weight_kg: float | None = Field(default=None, ge=10, le=400, allow_inf_nan=False)
+
+    @field_validator("height_cm", "weight_kg", mode="before")
+    @classmethod
+    def validate_measurement(cls, value):
+        # Omission preserves old values; explicit null/string/bool is not a measurement.
+        if type(value) not in (int, float):
+            raise ValueError("請提供有效的數值")
+        return value
+
     interface_language: str | None = Field(default=None, min_length=2, max_length=20)
     timezone: str | None = Field(default=None, min_length=1, max_length=50)
     font_scale: float | None = Field(default=None, ge=0.8, le=2.0)
@@ -292,6 +303,8 @@ class SeniorSettingsUpdate(ApiModel):
 
 
 class SeniorSettingsOut(ApiModel):
+    height_cm: float | None
+    weight_kg: float | None
     senior_id: int
     interface_language: str
     timezone: str

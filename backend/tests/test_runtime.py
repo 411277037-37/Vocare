@@ -71,7 +71,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "script_location", str(project_root / "alembic")
         )
         heads = ScriptDirectory.from_config(alembic_config).get_heads()
-        self.assertEqual(heads, ["20260916_0012"])
+        self.assertEqual(heads, ["20260930_0013"])
 
     def test_valid_production_settings_pass(self) -> None:
         from tests.production_fixtures import production_settings

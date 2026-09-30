@@ -242,6 +242,8 @@ export type FamilyPermissionField =
   | "can_view_location";
 
 export type ApiSeniorSettings = {
+  height_cm: number | null;
+  weight_kg: number | null;
   senior_id: number;
   interface_language: string;
   timezone: string;

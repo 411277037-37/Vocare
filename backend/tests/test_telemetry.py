@@ -55,11 +55,13 @@ def test_device_invalid(field, value):
 @pytest.mark.parametrize("schema,payload", [(LocationCreate, location), (DeviceStatusCreate, device)])
 @pytest.mark.parametrize("changes", [
     {"captured_at": "2026-01-01T10:00:00"}, {"captured_at": 12345678},
-    {"captured_at": (datetime.now(timezone.utc) + timedelta(minutes=6)).isoformat()},
+    lambda: {"captured_at": (datetime.now(timezone.utc) + timedelta(minutes=6)).isoformat()},
     {"client_event_id": ""}, {"client_event_id": "not-an-uuid"},
     {"senior_id": 999}, {"actor_account_id": 999}, {"received_at": "2026-01-01T00:00:00Z"},
 ])
 def test_telemetry_rejects_time_identity_and_extra_fields(schema, payload, changes):
+    # Evaluate relative time at execution, not collection before a long regression.
+    changes = changes() if callable(changes) else changes
     with pytest.raises(ValidationError):
         schema(**payload(**changes))
 

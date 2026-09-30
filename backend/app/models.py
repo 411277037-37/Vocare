@@ -142,7 +142,11 @@ class PasswordResetToken(Base):
 
 class SeniorSettings(Base):
     __tablename__ = "senior_settings"
+    height_cm: Mapped[float | None] = mapped_column(Float)
+    weight_kg: Mapped[float | None] = mapped_column(Float)
     __table_args__ = (
+        CheckConstraint("height_cm BETWEEN 50 AND 250", name="ck_senior_settings_height"),
+        CheckConstraint("weight_kg BETWEEN 10 AND 400", name="ck_senior_settings_weight"),
         CheckConstraint(
             "font_scale BETWEEN 0.8 AND 2.0", name="ck_senior_settings_font_scale"
         ),

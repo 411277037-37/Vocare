@@ -11,6 +11,7 @@ const auth = await import(await clientModuleUrl('../app/auth-session.ts'));
 
 const location = { id: 1, senior_id: 3, latitude: 23.45678, longitude: 121.23456, accuracy_m: 18, captured_at: '2026-09-16T01:02:03Z', received_at: '2026-09-16T01:03:00Z', source: 'network', client_event_id: 'test-location' };
 const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, network_type: 'cellular', app_version: '2.3.4', captured_at: location.captured_at, received_at: location.received_at, client_event_id: 'test-device' };
+let healthSettings, holdSettings, oldSettingsResponses;
 let root, container, permissions, calls, empty, forbidden, held, release, accountId;
 let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch;
 function installFetch() {
@@ -39,7 +40,12 @@ function installFetch() {
       return Response.json(url.includes('/locations?') ? (empty ? [] : [location]) : (empty ? null : device));
     }
     if (/daily-summary|weekly-trend/.test(url)) return Response.json(null);
-    if (url.endsWith('/settings')) return Response.json({camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'});
+    if (url.endsWith('/settings')) {
+      if (options?.method === 'PATCH') healthSettings = {...healthSettings, ...JSON.parse(options.body)};
+      const snapshot = {...healthSettings};
+      if (holdSettings && options?.method !== 'PATCH') await new Promise(resolve => oldSettingsResponses.push(resolve));
+      return Response.json(snapshot);
+    }
     return Response.json([]);
   };
 }
@@ -58,6 +64,8 @@ const switches = () => [...container.querySelectorAll('[data-family-permissions]
 async function refresh() { await act(async () => window.dispatchEvent(new window.Event('focus'))); }
 const patches = () => calls.filter(c => c.options?.method === 'PATCH');
 test.beforeEach(async () => {
+  healthSettings = {height_cm: 170, weight_kg: 50, camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'};
+  holdSettings = false; oldSettingsResponses = [];
   accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = {};
@@ -233,4 +241,27 @@ test('senior settings use plain copy and nine explanations match actual PATCH ke
   await click('關閉'); await click('今日總覽'); await click('今日用藥');
   assert.doesNotMatch(container.textContent, technical);
   assert.match(container.querySelector('[role="dialog"]').textContent, /依已設定的時間提醒你服藥/);
+});
+
+test('slow pre-save settings GET cannot replace the newly saved weight', async () => {
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能'); await click('設定與隱私'); await click('個人與介面');
+  const form = () => container.querySelector('.health-settings-form');
+  assert.equal(form().querySelectorAll('input')[1].value, '50');
+  holdSettings = true; await refresh(); assert.ok(oldSettingsResponses.length > 0);
+  await act(async () => {
+    const field = form().querySelectorAll('input')[1];
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(field, '65');
+    field.dispatchEvent(new window.Event('input', {bubbles:true}));
+  });
+  await act(async () => form().dispatchEvent(new window.Event('submit', {bubbles:true,cancelable:true})));
+  assert.equal(healthSettings.weight_kg, 65);
+  const request = patches().find(call => call.url.endsWith('/seniors/3/settings'));
+  assert.ok(request); assert.deepEqual(JSON.parse(request.options.body), {height_cm:170,weight_kg:65});
+  assert.match(request.options.headers.Authorization, /^Bearer /);
+  await act(async () => { holdSettings = false; oldSettingsResponses.forEach(resolve => resolve()); });
+  // Remount the form to assert the parent state, not only its protected local draft.
+  await act(async () => window.dispatchEvent(new window.KeyboardEvent('keydown', {key:'Escape',bubbles:true})));
+  await click('個人與介面');
+  assert.equal(form().querySelectorAll('input')[1].value, '65');
 });

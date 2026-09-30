@@ -92,7 +92,7 @@ jobs:
       - name: Release and rollback plans only
         run: |
           python backend/scripts/release_plan.py release --image vocare-ci:${{ github.sha }} --dry-run
-          python backend/scripts/release_plan.py rollback --image vocare-ci:${{ github.sha }} --previous-revision 20260916_0012 --dry-run
+          python backend/scripts/release_plan.py rollback --image vocare-ci:${{ github.sha }} --previous-revision 20260930_0013 --dry-run
       - name: Always clean isolated test data (no backup artifacts)
         if: always()
         run: |
