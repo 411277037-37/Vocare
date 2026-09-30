@@ -105,6 +105,8 @@ test('PATCH 401 uses existing session refresh then safely expires protected UI',
 });
 test('family UI remains read only', async () => {
   role = 'family'; await act(async () => root.render(createElement(AuthenticatedPage)));
+  assert.ok(container.querySelector('.family-portal'));
+  assert.match(container.textContent, /家屬照護中心/);
   await click('授權與紀錄');
   assert.equal(switches().length, 0); assert.equal(patches().length, 0);
 });
@@ -177,10 +179,17 @@ test('permission groups start collapsed, expose unique controls and count shares
   assert.ok([...container.querySelectorAll('.permission-group-toggle')].every(b => b.getAttribute('aria-expanded') === 'false'));
 });
 
-test('senior home has three labelled entrances and overview groups each existing action once', async () => {
+test('senior home retains two named actions without duplicate labels; settings remain in more features', async () => {
   await act(async () => root.render(createElement(AuthenticatedPage)));
   const home = container.querySelector('[aria-label="主要操作"]');
-  assert.deepEqual([...home.querySelectorAll('button')].map(b => b.textContent), ['更多功能', '設定與隱私', '打電話']);
+  assert.deepEqual([...home.querySelectorAll('button')].map(b => b.getAttribute('aria-label')), ['更多功能', '打電話']);
+  assert.equal(home.querySelectorAll('span').length, 0);
+  assert.equal(container.querySelectorAll('.account-menu > summary').length, 1);
+  assert.equal(container.querySelector('.family-entry'), null);
+  assert.doesNotMatch(container.querySelector('.companion-screen').textContent, /家屬端|查看照護摘要/);
+  assert.doesNotMatch(container.querySelector('.companion-screen').textContent, /設定與隱私/);
+  await click('打電話'); assert.ok(container.querySelector('[role="dialog"]'));
+  await click('關閉通話視窗'); await click('更多功能');
   await click('設定與隱私');
   assert.ok([...container.querySelectorAll('.section-card strong')].some(e => e.textContent === '個人與介面'));
   await click('返回陪伴畫面'); await click('更多功能');

@@ -462,3 +462,73 @@ test("medication scan: mobile review corrects synthetic AI output before real cr
   expect(rows).toHaveLength(1);
   expect(rows[0]).toMatchObject({ name: "Corrected synthetic scan", dosage: "Corrected synthetic dose", reminder_times: ["08:00", "20:00"], instruction: "Synthetic review only" });
 });
+
+test("senior home: two clean actions retain keyboard access and settings at mobile text zoom", async ({ world }) => {
+  const user = await world.account();
+  const page = user.page;
+  await login(page, user);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const size of ["100%", "200%"]) {
+      await page.evaluate(value => { document.documentElement.style.fontSize = value; }, size);
+      const home = page.getByRole("region", { name: "VoCare 陪伴首頁", exact: true });
+      const actions = home.getByRole("navigation", { name: "主要操作" });
+      await expect(actions.getByRole("button")).toHaveCount(2);
+      await expect(home.getByRole("button", { name: /家屬端|查看照護摘要/ })).toHaveCount(0);
+      const account = page.locator(".account-menu");
+      const entry = account.locator(":scope > summary");
+      await expect(entry).toHaveCount(1);
+      expect(await entry.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return r.x + r.width / 2 > innerWidth / 2 && r.right <= innerWidth - 10 && r.top < 60;
+      })).toBe(true);
+      await entry.click(); await expect(account).toHaveAttribute("open", "");
+      const panel = account.locator(":scope > .account-bar");
+      await expect(panel.getByRole("button", { name: "登出", exact: true })).toBeVisible();
+      expect(await panel.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return r.left >= 0 && r.right <= innerWidth && el.scrollWidth <= el.clientWidth &&
+          [...document.querySelectorAll(".face-voice-status, .face-preview-actions button, .face-help-button")].every(control => {
+            const c = control.getBoundingClientRect();
+            return r.right <= c.left || r.left >= c.right || r.bottom <= c.top || r.top >= c.bottom;
+          });
+      })).toBe(true);
+      await entry.focus(); await page.keyboard.press("Enter");
+      await expect(account).not.toHaveAttribute("open", ""); await expect(entry).toBeFocused();
+      await page.keyboard.press("Enter"); await expect(account).toHaveAttribute("open", "");
+      await page.keyboard.press("Tab");
+      await expect.poll(() => panel.evaluate(el => el.contains(document.activeElement))).toBe(true);
+      await page.keyboard.press("Shift+Tab"); await expect(entry).toBeFocused();
+      await page.keyboard.press("Enter"); await expect(account).not.toHaveAttribute("open", "");
+
+      await expect(home.getByText("設定與隱私", { exact: true })).toHaveCount(0);
+      // The unchanged illustration contains each large title once; no overlay label remains.
+      await expect(home.locator(".face-preview-art")).toHaveAttribute("src", "/vocare-first-screen-mouth.png");
+      await expect(actions.locator("span")).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      for (const name of ["更多功能", "打電話"]) {
+        const button = actions.getByRole("button", { name, exact: true });
+        await expect(button).toHaveAccessibleName(name);
+        await expect(button).toBeVisible();
+        expect(await button.evaluate(el => {
+          const r = el.getBoundingClientRect();
+          return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth &&
+            el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        })).toBe(true);
+      }
+      const phone = actions.getByRole("button", { name: "打電話", exact: true });
+      await phone.focus(); await page.keyboard.press("Enter");
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.keyboard.press("Escape"); await expect(phone).toBeFocused();
+      await actions.getByRole("button", { name: "更多功能", exact: true }).focus();
+      await page.keyboard.press("Enter");
+      await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+      await expect(page.getByRole("button", { name: /個人與介面/ })).toBeVisible();
+      await page.getByRole("button", { name: /個人與介面/ }).click();
+      await expect(page.getByRole("dialog", { name: "個人與介面", exact: true })).toBeVisible();
+      await page.keyboard.press("Escape");
+      // Desktop and mobile each expose a return control; use the visible one.
+      await page.getByRole("button", { name: "返回陪伴畫面", exact: true }).filter({ visible: true }).click();
+    }
+  }
+});

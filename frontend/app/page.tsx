@@ -1637,15 +1637,13 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
           </span>
         </div>
       </div>
-      <button className="family-entry" onClick={() => { setScreen("family"); setFamilySection("family-overview"); }}><Users /><span><strong>家屬端</strong><small>查看照護摘要</small></span><ChevronRight /></button>
       <div className={`face-voice-status ${wakeStatus}`}>
         <button onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><Mic /><span><strong>隨時跟我說話</strong><small>{wakeEnabled ? "正在等你說「嗨 VoCare」" : "點這裡說話，或開啟語音喚醒"}</small></span></button>
         <button className="face-wake-toggle" onClick={() => void toggleWakeListening()} aria-label={wakeEnabled ? "關閉語音喚醒" : "開啟語音喚醒"}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
       </div>
       <nav className="face-preview-actions" aria-label="主要操作">
-        <button className="more-hotspot" onClick={() => { setScreen("system"); setSection("overview"); }} aria-label="更多功能"><span>更多功能</span></button>
-        <button className="settings-hotspot" onClick={() => { setScreen("system"); setSection("settings"); }}><span>設定與隱私</span></button>
-        <button className="phone-hotspot" onClick={startCallFlow} aria-label="打電話"><span>打電話</span></button>
+        <button className="more-hotspot" onClick={() => { setScreen("system"); setSection("overview"); }} aria-label="更多功能" />
+        <button className="phone-hotspot" onClick={startCallFlow} aria-label="打電話" />
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
