@@ -17,7 +17,7 @@ test('one target formula validates actual weight and rounds decimals', () => {
 test('owner form loads, validates, preserves failed input, blocks duplicate submits and permits retry', async () => {
   const container = document.createElement('div'); document.body.append(container); const root = createRoot(container);
   let calls = 0, rejectSave, resolveSave;
-  const onSave = values => { calls++; assert.deepEqual(values, { height_cm: 170.5, weight_kg: 65.5 }); return new Promise((resolve,reject) => { resolveSave=resolve; rejectSave=reject; }); };
+  const onSave = values => { calls++; assert.deepEqual(values, { height_cm: 170.5, weight_kg: 65.5, water_cup_ml: 200 }); return new Promise((resolve,reject) => { resolveSave=resolve; rejectSave=reject; }); };
   const settings = { height_cm: 170.5, weight_kg: 65.5 };
   try {
     await act(async () => root.render(createElement(HealthSettingsForm, { settings, onSave })));
@@ -44,7 +44,7 @@ test('empty measurements cannot submit and errors are linked to fields', async (
 test('invalid edited values never reach API; valid decimals use exact entered values', async () => {
   const container=document.createElement('div'); document.body.append(container); const root=createRoot(container); let calls=0;
   try {
-    await act(async()=>root.render(createElement(HealthSettingsForm,{settings:{height_cm:170,weight_kg:65},onSave:async values=>{calls++;assert.deepEqual(values,{height_cm:170,weight_kg:65.555});}})));
+    await act(async()=>root.render(createElement(HealthSettingsForm,{settings:{height_cm:170,weight_kg:65},onSave:async values=>{calls++;assert.deepEqual(values,{height_cm:170,weight_kg:65.555,water_cup_ml:200});}})));
     const weight=container.querySelectorAll('input')[1];
     for (const value of ['', '0', '-1', 'abc', '401', '9']) {
       await act(async()=>{ Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(weight,value); weight.dispatchEvent(new window.Event('input',{bubbles:true})); });
@@ -55,4 +55,18 @@ test('invalid edited values never reach API; valid decimals use exact entered va
     await act(async()=>container.querySelector('form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
     assert.equal(calls,1);
   } finally { await act(async()=>root.unmount()); container.remove(); }
+});
+test('cup choice saves without weight, persists on reload and rejects unsupported selection', async () => {
+ const host=document.createElement('div');document.body.append(host);const root=createRoot(host);let saved={height_cm:null,weight_kg:null,water_cup_ml:200},calls=0;
+ const render=key=>root.render(createElement(HealthSettingsForm,{key,settings:saved,onSave:async v=>{calls++;assert.deepEqual(Object.keys(v),['water_cup_ml']);saved={...saved,...v};}}));
+ try {
+  await act(async()=>render('a'));
+  const select=host.querySelector('select');assert.equal(select.value,'200');assert.deepEqual([...select.options].map(o=>o.value),['150','200','240','250','300']);
+  await act(async()=>{select.value='250';select.dispatchEvent(new window.Event('change',{bubbles:true}));});
+  await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='儲存水杯容量').click());
+  assert.equal(calls,1);assert.equal(saved.water_cup_ml,250);
+  await act(async()=>render('b'));assert.equal(host.querySelector('select').value,'250');
+  await act(async()=>{host.querySelector('select').value='999';host.querySelector('select').dispatchEvent(new window.Event('change',{bubbles:true}));});
+  await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='儲存水杯容量').click());assert.equal(calls,1);
+ } finally {await act(async()=>root.unmount());host.remove();}
 });

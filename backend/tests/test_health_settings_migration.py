@@ -30,7 +30,7 @@ def test_health_settings_migration_preserves_existing_data():
             with engine.begin() as db:
                 sid = db.scalar(text("INSERT INTO seniors (name) VALUES ('synthetic migration fixture') RETURNING id"))
                 db.execute(text("INSERT INTO senior_settings (senior_id, font_scale) VALUES (:id, 1.4)"), {"id": sid})
-            migrate("upgrade", "head")
+            migrate("upgrade", "20260930_0013")
             with engine.begin() as db:
                 row = db.execute(text("SELECT height_cm, weight_kg, font_scale FROM senior_settings WHERE senior_id=:id"), {"id": sid}).one()
                 assert row.height_cm is None and row.weight_kg is None and float(row.font_scale) == 1.4
@@ -41,7 +41,7 @@ def test_health_settings_migration_preserves_existing_data():
             assert "weight_kg" not in {column["name"] for column in inspect(engine).get_columns("senior_settings")}
             with engine.connect() as db:
                 assert float(db.scalar(text("SELECT font_scale FROM senior_settings WHERE senior_id=:id"), {"id": sid})) == 1.4
-            migrate("upgrade", "head")
+            migrate("upgrade", "20260930_0013")
             with engine.connect() as db:
                 assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20260930_0013"
         finally:

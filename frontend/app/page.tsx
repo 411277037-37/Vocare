@@ -51,6 +51,7 @@ import {
   X,
 } from "lucide-react";
 import { HealthSettingsForm, type HealthMeasurements } from "./health-settings-form";
+import { DailyCheckin } from "./daily-checkin";
 import { ElderlyCareVisualSummary } from "./elderly-care-visual-summary";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -248,12 +249,10 @@ function mapMedication(
 
 const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: "overview", label: "今日總覽", icon: Home },
-  { id: "health", label: "用藥與健康", icon: Activity },
   { id: "schedule", label: "行程與提醒", icon: CalendarClock },
   { id: "family", label: "家屬協作", icon: Users },
   { id: "companion", label: "陪伴與活動", icon: Sparkles },
   { id: "safety", label: "安全與求助", icon: ShieldCheck },
-  { id: "device", label: "機器人與裝置", icon: Radio },
   { id: "settings", label: "設定與隱私", icon: Settings2 },
 ];
 
@@ -301,6 +300,7 @@ const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; tit
     { id: "privacy", settingsSection: "personal", title: "個人與介面", copy: "稱呼、語言、音量、字體、勿擾與功能開關。", icon: UserRound, tone: "violet", meta: "長者友善設定" },
     { id: "privacy", settingsSection: "sensors", title: "感測與資料", copy: "相機、麥克風與家屬查看紀錄。", icon: LockKeyhole, tone: "mint", meta: "本人可控制" },
     { id: "privacy", settingsSection: "family", title: "家屬分享授權", copy: "指定可分享的摘要、警報與用藥紀錄。", icon: Users, tone: "sand", meta: "預設不分享" },
+    { id: "device", title: "機器人與裝置", copy: "管理機器人連線、裝置狀態與相關設定", icon: Radio, tone: "violet", meta: "裝置管理" },
   ] },
 };
 
@@ -357,6 +357,8 @@ export default function AuthenticatedPage() {
 function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession; seniorId: number; familyMemberId: number }) {
   const [screen, setScreen] = useState<Screen>(session.role === "family" ? "family" : "face");
   const [section, setSection] = useState<SectionId>("overview");
+  const visibleSection = section === "health" ? "overview" : section;
+  const activeNavSection = visibleSection === "device" ? "settings" : visibleSection;
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [expandedPermissions, setExpandedPermissions] = useState<string[]>([]);
@@ -1159,7 +1161,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     }
   }
 
-  async function saveHealthMeasurements(values: HealthMeasurements) {
+  async function saveHealthMeasurements(values: HealthMeasurements | { water_cup_ml: number }) {
     await persistSeniorSettings(values);
   }
 
@@ -1398,28 +1400,25 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     const pendingSchedule = reminders
       .filter((item) => !item.done && !["missed", "cancelled"].includes(item.backendStatus ?? ""))
       .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
-    const pendingMedicationCount = medicines.filter((item) =>
-      !["taken", "skipped", "missed"].includes(item.status ?? ""),
-    ).length;
     return (
       <>
         <section className="welcome-row">
           <div><p className="eyebrow">TODAY・{localDateString()}</p><h1>午安，今天過得還好嗎？</h1><p>平安、生活、用藥與家人訊息都在這裡。</p><span className={`api-status-chip ${apiStatus}`}><i />{apiMessage}</span></div>
         </section>
-        <section className="senior-function-group" aria-labelledby="care-group"><h2 id="care-group">今日照護</h2>
-        <ElderlyCareVisualSummary status={apiStatus} summary={dailySummary} trend={weeklyTrend} plans={medicationPlans} records={medicines} weightKg={seniorSettings?.weight_kg} onSettings={() => openTool("privacy", "personal")} />
-        <section className="status-grid" aria-label="今日狀態摘要">
-          <button className="status-card violet" onClick={() => setSection("schedule")}><span><CalendarClock /></span><div><small>待完成事項</small><strong>{pendingSchedule.length} 件</strong><p>{pendingSchedule[0] ? `下一項：${pendingSchedule[0].time}` : "目前沒有待完成事項"}</p></div><ChevronRight /></button>
-          <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><small>今日用藥</small><strong>{medicines.filter((item) => item.taken).length} / {medicines.length}</strong><p>{pendingMedicationCount ? `${pendingMedicationCount} 項待確認` : "目前沒有待確認項目"}</p></div><ChevronRight /></button>
-          <button className="status-card mint" onClick={() => openTool("life")}><span><HeartHandshake /></span><div><small>生活狀態</small><strong>{Object.values(lifeChecks).filter(Boolean).length} / 4</strong><p>喝水、吃飯、睡眠、身體</p></div><ChevronRight /></button>
-        </section>          <section className="panel today-panel">
-            <header className="panel-head"><div><p className="eyebrow">SCHEDULE</p><h3>今天接下來</h3></div></header>
-            <div className="timeline">
-              {reminders.map((item) => <button className={item.done ? "done" : ""} key={item.id} onClick={() => void completeReminder(item)}><time>{item.time}</time><i /><div><strong>{item.title}</strong><small>{item.note}</small></div><span><Check /></span></button>)}
-            </div>
-          </section>
-<button className="quick-card violet" onClick={() => openTool("schedule")}><span><CalendarClock /></span><div><strong>行程提醒</strong><small>回診、外出與重要約定</small></div><ChevronRight /></button>
+        <section className="senior-function-group daily-checkin-layout" aria-labelledby="care-group"><h2 id="care-group">今日照護</h2>
+        <section className="panel today-panel daily-checkin-reminders" aria-label="今日提醒">
+          <header className="panel-head"><h3>今日提醒</h3><button type="button" onClick={() => setSection("schedule")}>查看全部</button></header>
+          {pendingSchedule.length ? <div className="timeline">{pendingSchedule.slice(0, 3).map(item => <button key={item.id} onClick={() => void completeReminder(item)}><time>{item.time}</time><i /><div><strong>{item.title}</strong><small>{item.note}</small></div><span><Check /></span></button>)}</div> : <p>今天沒有待完成的提醒。</p>}
         </section>
+        <div className="daily-checkin-columns"><div className="daily-checkin-care">
+        <ElderlyCareVisualSummary session={seniorSession} waterCupMl={seniorSettings?.water_cup_ml} status={apiStatus} summary={dailySummary} trend={weeklyTrend} plans={medicationPlans} records={medicines} weightKg={seniorSettings?.weight_kg} onSettings={() => openTool("privacy", "personal")} />
+        <section className="status-grid" aria-label="照護設定入口">
+          <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><strong>用藥設定</strong><p>新增或修改藥物與服藥時間</p></div><ChevronRight /></button>
+          <button className="status-card violet" onClick={() => openTool("schedule")}><span><CalendarClock /></span><div><strong>提醒設定</strong><p>新增或修改提醒事項</p></div><ChevronRight /></button>
+        </section>
+        </div>
+        {seniorSession && <DailyCheckin key={`${seniorSession.profileId}:${seniorId}`} session={seniorSession} seniorId={seniorId} />}
+        </div></section>
         <section className="senior-function-group" aria-labelledby="safety-group"><h2 id="safety-group">安全與關心</h2>
         {!safeChecked && <section className="attention-banner"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>可以現在回報，或讓 VoCare 稍後再詢問。</p></div><button onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>}          <section className="panel care-panel">
             <header className="panel-head"><div><p className="eyebrow">AI INSIGHT</p><h3>照護狀態</h3></div><span className="live-chip"><i />持續感知中</span></header>
@@ -1442,7 +1441,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
 
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     const info = sectionInfo[id];
-    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
+    return <>{id === "device" && <button type="button" className="secondary-wide" onClick={() => setSection("settings")}><ChevronLeft />返回設定與隱私</button>}<section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => id === "settings" && toolId === "device" ? setSection("device") : openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
 
   function renderFamilyOverview() {
@@ -1665,8 +1664,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
-      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={section === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span>{id === "family" && <i>1</i>}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "family" ? setScreen("family") : showToast("請登出後以家屬帳號登入；展示模式可使用上方切換展示身分")}><Users />前往家屬端</button><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
-      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{section === "overview" ? renderOverview() : renderSectionPage(section)}</div></div>
+      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span>{id === "family" && <i>1</i>}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "family" ? setScreen("family") : showToast("請登出後以家屬帳號登入；展示模式可使用上方切換展示身分")}><Users />前往家屬端</button><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
+      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{visibleSection === "overview" ? renderOverview() : renderSectionPage(visibleSection)}</div></div>
     </section>}
 
     {overlay === "voice" && <div className="overlay" onMouseDown={closeOverlay}>

@@ -14,7 +14,7 @@ function render(Component, props) {
 const plan = { id: 1, active: true, name: 'Synthetic medication', reminder_times: ['20:00', '08:00', '12:00', '15:00', '18:00'] };
 test('no target: true ml, no invented percent, progressbar or water level', () => {
   const el = render(ui.WaterSummaryOrb, { amount: 300 });
-  assert.match(el.textContent, /今天已喝 300 ml/); assert.match(el.textContent, /填寫體重/);
+  assert.match(el.textContent, /今天已喝 1.5 杯/); assert.match(el.textContent, /300 ml/); assert.match(el.textContent, /填寫體重/);
   assert.doesNotMatch(el.textContent, /%|2000|2,000/); assert.equal(el.querySelector('[role=progressbar]'), null);
   assert.equal(el.querySelector('.elder-visual-water-level'), null);
 });
@@ -98,4 +98,12 @@ test('known target with missing drink data remains visible without invented prog
   assert.match(el.textContent,/尚無飲水回報/);
   assert.doesNotMatch(el.textContent,/填寫體重/);
   assert.equal(el.querySelector('[role=progressbar]'),null);
+});
+test('today overview keeps real water and medication cards but removes activity and sleep-hour cards', () => {
+  const el=render(ui.ElderlyCareVisualSummary,{status:'connected',summary:{hydration_total_ml:300},trend:{days:[{date:'2026-10-01',sleep_hours:7.5}]},plans:[],records:[]});
+  assert.ok(el.querySelector('[aria-label="今日飲水摘要"]'));
+  assert.ok(el.querySelector('[aria-label="今日用藥時序"]'));
+  assert.equal(el.querySelector('[aria-label="活動量摘要"]'),null);
+  assert.equal(el.querySelector('[aria-label="本人回報睡眠摘要"]'),null);
+  assert.doesNotMatch(el.textContent,/7.5|尚無活動資料|本人回報睡眠/);
 });

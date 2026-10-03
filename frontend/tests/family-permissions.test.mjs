@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { Window } from 'happy-dom';
 import { clientModuleUrl } from './client-modules.mjs';
 const window = new Window();
@@ -203,14 +204,14 @@ test('senior home retains two named actions without duplicate labels; settings r
   await click('返回陪伴畫面'); await click('更多功能');
   const groups = [...container.querySelectorAll('.senior-function-group')];
   assert.deepEqual(groups.map(g => g.querySelector('h2').textContent), ['今日照護', '安全與關心', '聯絡家人', '其他功能']);
-  const expected = [['待完成事項', '今日用藥', '生活狀態', '行程提醒'], ['我很平安', '查看平安與風險紀錄'], ['家屬訊息', '聯絡家屬'], ['跟 VoCare 說', '陪伴活動']];
+  const expected = [['查看全部', '用藥設定', '提醒設定'], ['我很平安', '查看平安與風險紀錄'], ['家屬訊息', '聯絡家屬'], ['跟 VoCare 說', '陪伴活動']];
   for (const [i, names] of expected.entries()) for (const name of names) {
     assert.equal([...groups[i].querySelectorAll('button')].filter(b => b.textContent.includes(name)).length, 1, name);
     assert.equal(groups.flatMap(g => [...g.querySelectorAll('button')]).filter(b => b.textContent.includes(name)).length, 1, name);
   }
   for (const group of groups) assert.equal(group.getAttribute('aria-labelledby'), group.querySelector('h2').id);
-  await click('生活狀態'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('飲水'));
-  await click('關閉'); await click('行程提醒'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('新增行程'));
+  assert.equal(groups[0].querySelector('.status-card.mint'), null);
+  await click('提醒設定'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('新增行程'));
 });
 
 test('senior settings use plain copy and nine explanations match actual PATCH keys', async () => {
@@ -238,7 +239,7 @@ test('senior settings use plain copy and nine explanations match actual PATCH ke
     await click('關閉'); await click(name);
     assert.doesNotMatch(container.textContent, technical);
   }
-  await click('關閉'); await click('今日總覽'); await click('今日用藥');
+  await click('關閉'); await click('今日總覽'); await click('用藥設定');
   assert.doesNotMatch(container.textContent, technical);
   assert.match(container.querySelector('[role="dialog"]').textContent, /依已設定的時間提醒你服藥/);
 });
@@ -257,11 +258,64 @@ test('slow pre-save settings GET cannot replace the newly saved weight', async (
   await act(async () => form().dispatchEvent(new window.Event('submit', {bubbles:true,cancelable:true})));
   assert.equal(healthSettings.weight_kg, 65);
   const request = patches().find(call => call.url.endsWith('/seniors/3/settings'));
-  assert.ok(request); assert.deepEqual(JSON.parse(request.options.body), {height_cm:170,weight_kg:65});
+  assert.ok(request); assert.deepEqual(JSON.parse(request.options.body), {height_cm:170,weight_kg:65,water_cup_ml:200});
   assert.match(request.options.headers.Authorization, /^Bearer /);
   await act(async () => { holdSettings = false; oldSettingsResponses.forEach(resolve => resolve()); });
   // Remount the form to assert the parent state, not only its protected local draft.
   await act(async () => window.dispatchEvent(new window.KeyboardEvent('keydown', {key:'Escape',bubbles:true})));
   await click('個人與介面');
   assert.equal(form().querySelectorAll('input')[1].value, '65');
+});
+
+
+test('senior sidebar removes health only, preserves navigation order and custom water access', async () => {
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  const nav = () => [...container.querySelectorAll('.sidebar nav > button')];
+  assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '行程與提醒', '家屬協作', '陪伴與活動', '安全與求助', '設定與隱私']);
+  assert.equal(nav().filter(b => b.classList.contains('active')).length, 1);
+  assert.equal(nav()[0].classList.contains('active'), true);
+  assert.ok(container.querySelector('[aria-label="今日照護圖形摘要"]'));
+  for (const b of nav()) {
+    assert.equal(b.disabled, false); assert.equal(b.tabIndex, 0);
+    b.focus(); assert.equal(document.activeElement, b);
+  }
+  await click('行程與提醒');
+  assert.equal(nav()[1].classList.contains('active'), true);
+  await click('日常生活提醒');
+  assert.ok(container.querySelector('[role="dialog"] input[aria-describedby="water-help water-message"]'));
+  await click('關閉'); await click('今日總覽');
+  assert.equal(nav()[0].classList.contains('active'), true);
+  assert.ok(container.querySelector('[aria-label="今日照護圖形摘要"]'));
+});
+
+test('retired health state resolves both active navigation and content to overview without deleting the old tool', async () => {
+  const source = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.match(source, /const visibleSection = section === "health" \? "overview" : section;/);
+  assert.match(source, /className=\{activeNavSection === id \? "active" : ""\}/);
+  assert.match(source, /visibleSection === "overview" \? renderOverview\(\) : renderSectionPage\(visibleSection\)/);
+  assert.match(source, /case "health": return/);
+  assert.match(source, /case "life":/);
+  assert.match(source, /id: "life", title: "日常生活提醒"/);
+});
+
+test('device settings reuse all original tools and return with settings active', async () => {
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能'); await click('設定與隱私');
+  assert.equal(container.querySelector('.sidebar nav [aria-label="機器人與裝置"]'), null);
+  await click('機器人與裝置');
+  assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'設定與隱私');
+  assert.deepEqual([...container.querySelectorAll('.section-card strong')].map(e=>e.textContent),['裝置狀態','移動與視野','離線與同步']);
+  for(const label of ['裝置狀態','移動與視野','離線與同步']) {
+    await click(label);
+    const dialog=container.querySelector('[role="dialog"]');
+    for(const content of ['Android 手機','移動底盤','網路','視野','安全優先']) assert.ok(dialog.textContent.includes(content));
+    await click('關閉');
+  }
+  await click('返回設定與隱私');
+  assert.equal(container.querySelector('.section-hero h1').textContent,'設定與隱私');
+  assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'設定與隱私');
+  await click('感測與資料');
+  assert.match(container.querySelector('[role="dialog"]').textContent,/相機/);
+  assert.match(container.querySelector('[role="dialog"]').textContent,/麥克風/);
 });

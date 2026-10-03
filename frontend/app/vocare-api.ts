@@ -241,7 +241,20 @@ export type FamilyPermissionField =
   | "can_view_device"
   | "can_view_location";
 
+export type DailySelfReport = {
+  senior_id: number;
+  report_date: string;
+  day_ends_at: string;
+  sleep_status: "good" | "normal" | "poor" | null;
+  physical_status: "good" | "normal" | "poor" | null;
+  has_eaten: boolean | null;
+};
+export type DailySelfReportChanges = Partial<Pick<DailySelfReport, "sleep_status" | "physical_status" | "has_eaten">>;
+
+export type WaterIntakeState = { senior_id: number; report_date: string; day_ends_at: string; total_ml: number; undo_id: number | null };
+
 export type ApiSeniorSettings = {
+  water_cup_ml: number;
   height_cm: number | null;
   weight_kg: number | null;
   senior_id: number;
@@ -381,6 +394,10 @@ export const vocareApi = {
     { method: "PATCH", body: JSON.stringify(changes) },
     session.accessToken,
   ),
+  dailySelfReport: (session: ApiSession, seniorId: number) =>
+    request<DailySelfReport>(`/seniors/${seniorId}/daily-self-report`, {}, session.accessToken),
+  updateDailySelfReport: (session: ApiSession, seniorId: number, changes: DailySelfReportChanges) =>
+    request<DailySelfReport>(`/seniors/${seniorId}/daily-self-report`, { method: "PATCH", body: JSON.stringify(changes) }, session.accessToken),
   seniorSettings: (session: ApiSession, seniorId: number) =>
     request<ApiSeniorSettings>(
       `/seniors/${seniorId}/settings`,
@@ -552,6 +569,10 @@ export const vocareApi = {
       {},
       session.accessToken,
     ),
+  waterIntake: (session: ApiSession, seniorId: number) =>
+    request<WaterIntakeState>(`/seniors/${seniorId}/water-intake`, {}, session.accessToken),
+  undoWaterIntake: (session: ApiSession, seniorId: number, recordId: number) =>
+    request<WaterIntakeState>(`/seniors/${seniorId}/water-intake/${recordId}`, { method: "DELETE" }, session.accessToken),
   createLifeStatus: (
     session: ApiSession,
     payload: Record<string, string | number | null>,

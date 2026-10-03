@@ -28,3 +28,8 @@
 }
 
 .elder-visual-summary button { min-height: 44px; padding: .6rem; border: 1px solid var(--violet); border-radius: 12px; background: var(--surface); white-space: normal; }
+
+.quick-water-controls { min-width: 0; margin-top: 1rem; }
+.quick-water-controls > div { display: flex; flex-wrap: wrap; gap: .65rem; }
+.quick-water-controls button { min-height: 48px; max-width: 100%; padding: .65rem 1rem; white-space: normal; overflow-wrap: anywhere; }
+.quick-water-detail { font-size: .9em; }

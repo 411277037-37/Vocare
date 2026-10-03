@@ -23,6 +23,7 @@ from app.models import (
     FamilyInvitation,
     FamilyMember,
     LifeStatus,
+    DailySelfReport,
     LocationRecord,
     DeviceStatusRecord,
     Medication,
@@ -1233,11 +1234,41 @@ class VoCareService:
             session.flush()
             return self._notification_dict(session, notification)
 
+    def daily_self_report(self, user: AuthUser, senior_id: int, changes: dict[str, Any] | None = None) -> dict[str, Any]:
+        self.authorize_family_link(user, senior_id)  # Existing owner-only guard.
+        zone = ZoneInfo(settings.app_timezone)
+        today = utc_now().astimezone(zone).date()
+        ends = datetime.combine(today + timedelta(days=1), time.min, tzinfo=zone)
+        with transaction(self.session_factory) as session:
+            self._require(session, Senior, senior_id)
+            if changes is not None:
+                # Only supplied columns participate in the atomic update. Independent rows
+                # may save concurrently without replacing one another's answers.
+                stmt = pg_insert(DailySelfReport).values(senior_id=senior_id, report_date=today, **changes)
+                session.execute(stmt.on_conflict_do_update(
+                    index_elements=["senior_id", "report_date"],
+                    set_={key: getattr(stmt.excluded, key) for key in changes},
+                ))
+            row = session.get(DailySelfReport, (senior_id, today))
+            result = model_dict(row) if row else dict(senior_id=senior_id, report_date=today, sleep_status=None, physical_status=None, has_eaten=None)
+            return {**result, "day_ends_at": ends}
+
     def create_life_status(self, payload: dict[str, Any]) -> dict[str, Any]:
         values = dict(payload)
         values["recorded_at"] = values.get("recorded_at") or utc_now()
         with transaction(self.session_factory) as session:
-            self._require(session, Senior, values["senior_id"])
+            # Serialize additions and undo for this owner, including legacy additions.
+            senior = session.scalar(select(Senior).where(Senior.id == values["senior_id"]).with_for_update())
+            if senior is None:
+                raise NotFoundError("找不到長者")
+            if values.get("quick_event_id") is not None:
+                values["quick_event_id"] = str(values["quick_event_id"])
+                existing = session.scalar(select(LifeStatus).where(LifeStatus.senior_id == senior.id, LifeStatus.quick_event_id == values["quick_event_id"]))
+                if existing:
+                    if existing.amount_ml != values["amount_ml"]:
+                        raise ConflictError("重送內容不一致")
+                    return model_dict(existing)
+                values["recorded_at"] = utc_now()
             life_status = LifeStatus(**values)
             session.add(life_status)
             session.flush()
@@ -1245,6 +1276,24 @@ class VoCareService:
             if result["sleep_hours"] is not None:
                 result["sleep_hours"] = float(result["sleep_hours"])
             return result
+
+    def water_intake(self, user: AuthUser, senior_id: int, undo_id: int | None = None) -> dict[str, Any]:
+        self.authorize_family_link(user, senior_id)
+        now = utc_now().astimezone(ZoneInfo(settings.app_timezone))
+        start = datetime.combine(now.date(), time.min, tzinfo=now.tzinfo)
+        ends = start + timedelta(days=1)
+        with transaction(self.session_factory) as session:
+            session.scalar(select(Senior).where(Senior.id == senior_id).with_for_update())
+            query = select(LifeStatus).where(LifeStatus.senior_id == senior_id, LifeStatus.category == "hydration", LifeStatus.recorded_at >= start, LifeStatus.recorded_at < ends)
+            rows = list(session.scalars(query.order_by(LifeStatus.recorded_at.desc(), LifeStatus.id.desc())))
+            if undo_id is not None:
+                if not rows or rows[0].id != undo_id or rows[0].quick_event_id is None:
+                    raise ConflictError("這筆紀錄目前無法撤銷")
+                session.delete(rows.pop(0))
+                session.flush()
+            return {"senior_id": senior_id, "report_date": now.date(), "day_ends_at": ends,
+                    "total_ml": sum(row.amount_ml for row in rows),
+                    "undo_id": rows[0].id if rows and rows[0].quick_event_id else None}
 
     def list_life_statuses(
         self,

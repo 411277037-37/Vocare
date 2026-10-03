@@ -71,7 +71,7 @@ class ObservabilityTest(unittest.TestCase):
         try:
             with self.assertRaises(RuntimeError): check_schema_revision(self.engine)
             with self.engine.begin() as db:
-                db.execute(text("UPDATE alembic_version SET version_num='20260930_0013'"))
+                db.execute(text("UPDATE alembic_version SET version_num='20261002_0015'"))
             check_schema_revision(self.engine)
         finally:
             with self.engine.begin() as db: db.execute(text("DROP TABLE alembic_version"))

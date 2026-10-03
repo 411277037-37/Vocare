@@ -258,6 +258,15 @@ class FamilyInvitationRedeem(ApiModel):
 
 
 class SeniorSettingsUpdate(ApiModel):
+    water_cup_ml: int = Field(default=200, strict=True)
+
+    @field_validator("water_cup_ml")
+    @classmethod
+    def validate_water_cup(cls, value):
+        if value not in (150, 200, 240, 250, 300):
+            raise ValueError("請選擇支援的水杯容量")
+        return value
+
     height_cm: float | None = Field(default=None, ge=50, le=250, allow_inf_nan=False)
     weight_kg: float | None = Field(default=None, ge=10, le=400, allow_inf_nan=False)
 
@@ -303,6 +312,7 @@ class SeniorSettingsUpdate(ApiModel):
 
 
 class SeniorSettingsOut(ApiModel):
+    water_cup_ml: int
     height_cm: float | None
     weight_kg: float | None
     senior_id: int
@@ -523,7 +533,29 @@ class ReminderNotificationOut(ApiModel):
     note: str | None
 
 
+class DailySelfReportUpdate(ApiModel):
+    sleep_status: Literal["good", "normal", "poor"] | None = None
+    physical_status: Literal["good", "normal", "poor"] | None = None
+    has_eaten: bool | None = Field(default=None, strict=True)
+
+    @model_validator(mode="after")
+    def require_changes(self):
+        if not self.model_fields_set:
+            raise ValueError("請提供要更新的回報欄位")
+        return self
+
+
+class DailySelfReportOut(ApiModel):
+    senior_id: int
+    report_date: date
+    day_ends_at: datetime
+    sleep_status: Literal["good", "normal", "poor"] | None
+    physical_status: Literal["good", "normal", "poor"] | None
+    has_eaten: bool | None
+
+
 class LifeStatusCreate(ApiModel):
+    quick_event_id: UUID | None = None
     senior_id: int = Field(gt=0)
     category: Literal["hydration", "meal", "sleep", "discomfort"]
     amount_ml: int | None = Field(default=None, strict=True, ge=1, le=2000)
@@ -535,6 +567,8 @@ class LifeStatusCreate(ApiModel):
 
     @model_validator(mode="after")
     def validate_category_value(self):
+        if self.quick_event_id is not None and self.category != "hydration":
+            raise ValueError("快速紀錄僅適用飲水")
         supplied = {
             "hydration": self.amount_ml,
             "meal": self.meal_status,

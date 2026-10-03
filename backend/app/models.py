@@ -142,9 +142,11 @@ class PasswordResetToken(Base):
 
 class SeniorSettings(Base):
     __tablename__ = "senior_settings"
+    water_cup_ml: Mapped[int] = mapped_column(Integer, nullable=False, server_default="200")
     height_cm: Mapped[float | None] = mapped_column(Float)
     weight_kg: Mapped[float | None] = mapped_column(Float)
     __table_args__ = (
+        CheckConstraint("water_cup_ml IN (150, 200, 240, 250, 300)", name="ck_senior_settings_water_cup"),
         CheckConstraint("height_cm BETWEEN 50 AND 250", name="ck_senior_settings_height"),
         CheckConstraint("weight_kg BETWEEN 10 AND 400", name="ck_senior_settings_weight"),
         CheckConstraint(
@@ -458,7 +460,21 @@ class ReminderNotification(Base):
     )
 
 
+class DailySelfReport(Base):
+    __tablename__ = "daily_self_reports"
+    __table_args__ = (
+        CheckConstraint("sleep_status IN ('good', 'normal', 'poor')", name="ck_daily_report_sleep"),
+        CheckConstraint("physical_status IN ('good', 'normal', 'poor')", name="ck_daily_report_physical"),
+    )
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), primary_key=True)
+    report_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    sleep_status: Mapped[str | None] = mapped_column(String(10))
+    physical_status: Mapped[str | None] = mapped_column(String(10))
+    has_eaten: Mapped[bool | None] = mapped_column(Boolean)
+
+
 class LifeStatus(Base):
+    quick_event_id: Mapped[str | None] = mapped_column(String(36))
     __tablename__ = "life_statuses"
     __table_args__ = (
         CheckConstraint(
@@ -492,6 +508,7 @@ class LifeStatus(Base):
             "AND sleep_hours IS NULL AND discomfort_level IS NOT NULL)",
             name="ck_life_statuses_value_for_category",
         ),
+        UniqueConstraint("senior_id", "quick_event_id", name="uq_life_quick_event"),
         Index("idx_life_statuses_senior_time", "senior_id", "recorded_at"),
     )
 
