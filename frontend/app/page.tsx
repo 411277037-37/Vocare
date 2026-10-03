@@ -250,8 +250,7 @@ function mapMedication(
 const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: "overview", label: "今日總覽", icon: Home },
   { id: "schedule", label: "行程與提醒", icon: CalendarClock },
-  { id: "family", label: "家屬協作", icon: Users },
-  { id: "companion", label: "陪伴與活動", icon: Sparkles },
+  { id: "family", label: "家人聯絡", icon: Users },
   { id: "safety", label: "安全與求助", icon: ShieldCheck },
   { id: "settings", label: "設定與隱私", icon: Settings2 },
 ];
@@ -286,8 +285,8 @@ const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; tit
     { id: "safety", title: "風險事件紀錄", copy: "查看事件線索、判斷原因、信心與處理狀態。", icon: CircleAlert, tone: "rose", meta: "不只顯示分數" },
     { id: "device", title: "離線求助", copy: "斷網時仍保留本地語音、聲光與求助功能。", icon: Radio, tone: "sand", meta: "基本安全備援" },
   ] },
-  family: { eyebrow: "FAMILY CARE", title: "家屬與照護協作", intro: "只有本人授權的摘要與警報會分享給指定家屬。", tools: [
-    { id: "family", title: "家屬訊息", copy: "播放留言、以語音回覆，或直接發起通話。", icon: Users, tone: "violet", meta: "1 則未讀" },
+  family: { eyebrow: "FAMILY CARE", title: "家人聯絡", intro: "只有本人授權的摘要與警報會分享給指定家屬。", tools: [
+    { id: "family", title: "家人留言", copy: "查看家人的留言，並以文字回覆。", icon: Users, tone: "violet", meta: "留言與回覆" },
     { id: "family", title: "每日生活摘要", copy: "查看情緒、活動、疲勞、睡眠與風險趨勢。", icon: HeartHandshake, tone: "mint", meta: "摘要優先" },
     { id: "medicine", title: "用藥協作", copy: "漏服追蹤與家屬協助，不另建第二套系統。", icon: Pill, tone: "rose", meta: "需本人授權" },
   ] },
@@ -357,7 +356,7 @@ export default function AuthenticatedPage() {
 function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession; seniorId: number; familyMemberId: number }) {
   const [screen, setScreen] = useState<Screen>(session.role === "family" ? "family" : "face");
   const [section, setSection] = useState<SectionId>("overview");
-  const visibleSection = section === "health" ? "overview" : section;
+  const visibleSection = section === "health" || section === "companion" ? "overview" : section;
   const activeNavSection = visibleSection === "device" ? "settings" : visibleSection;
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -1427,13 +1426,13 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
           </section>
         </section>
         <section className="senior-function-group" aria-labelledby="family-group"><h2 id="family-group">聯絡家人</h2><div className="quick-grid">
-          <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家屬訊息</small><strong>1 則未讀</strong><p>查看家屬留言</p></div><ChevronRight /></button><button className="quick-card mint" onClick={() => openTool("family")}><span><Users /></span><div><strong>聯絡家屬</strong><small>留言、回覆與直接通話</small></div><ChevronRight /></button>
+          <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家人聯絡</small><strong>家人留言</strong><p>查看家人留言</p></div><ChevronRight /></button><button className="quick-card mint" onClick={() => openTool("family")}><span><Users /></span><div><strong>聯絡家屬</strong><small>查看留言與文字回覆</small></div><ChevronRight /></button>
         </div></section>
         <section className="senior-function-group" aria-labelledby="other-group"><h2 id="other-group">其他功能</h2>
           <div className={`voice-hero-button ${wakeStatus}`}>
             <button className="voice-hero-main" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic /></span><div><strong>跟 VoCare 說</strong><small>{wakeCopy[wakeStatus]}</small></div><ChevronRight /></button>
             <button className="wake-toggle" onClick={toggleWakeListening} aria-label={wakeEnabled ? "暫停語音喚醒" : "開啟語音喚醒"} aria-pressed={wakeEnabled}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
-          </div><button className="quick-card sand" onClick={() => openTool("companion")}><span><Sparkles /></span><div><strong>陪伴活動</strong><small>聊天、放鬆與短問答</small></div><ChevronRight /></button>
+          </div>
         </section>
       </>
     );
@@ -1441,7 +1440,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
 
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     const info = sectionInfo[id];
-    return <>{id === "device" && <button type="button" className="secondary-wide" onClick={() => setSection("settings")}><ChevronLeft />返回設定與隱私</button>}<section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => id === "settings" && toolId === "device" ? setSection("device") : openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
+    return <>{id === "device" && <button type="button" className="secondary-wide" onClick={() => setSection("settings")}><ChevronLeft />返回設定與隱私</button>}<section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => id === "settings" && toolId === "device" ? setSection("device") : openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
 
   function renderFamilyOverview() {
@@ -1601,7 +1600,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       case "life": { const items = [{ key: "meal", label: "今天有吃飯", icon: Utensils }, { key: "sleep", label: "昨晚睡得還可以", icon: Moon }, { key: "body", label: "身體沒有不舒服", icon: HeartHandshake }] as const; return <><p className="dialog-lead">資料以本人回答為主，不宣稱相機能精準判斷喝水量或進食量。</p><WaterIntake session={seniorSession} onAdded={() => { void refreshDailySummary().catch(() => undefined); }} /><div className="life-grid">{items.map(({ key, label, icon: Icon }) => <button aria-pressed={lifeChecks[key]} className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}><Icon /><span>{label}</span>{lifeChecks[key] && <Check />}</button>)}</div><button className="primary-wide" onClick={() => void saveLifeReport()}><Check />儲存本人回報</button></>; }
       case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>我記得你最近在準備智慧照護競賽。要聊進度、放鬆一下，還是玩個短遊戲？</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => showToast("個人記憶可由本人查看、修正或刪除")}><Bot />查看個人記憶</button></div></>;
       case "safety": return <><div className={`safe-card ${safeChecked ? "confirmed" : ""}`}><ShieldCheck /><strong>{safeChecked ? "今天已回報平安" : "今天尚未留下平安紀錄"}</strong><p>{safeChecked ? "紀錄會依分享授權出現在家屬摘要。" : "若沒有回應，系統會依固定安全規則提高警報。"}</p></div><button className="safe-button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button><button className="danger-soft" onClick={startHelpFlow}><CircleAlert />我需要幫助</button><div className="safety-rule"><strong>最近事件：沒有高風險警報</strong><small>相機視野正常・12 分鐘前有正常互動・信心 91%</small></div></>;
-      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => openTool("privacy", "family")}>管理</button></div></>; }
+      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>美</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Send />文字回覆：我很好，妳放心。</button>{false && <><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></>}</div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => openTool("privacy", "family")}>管理</button></div></>; }
       case "device": return <><div className="device-grid"><article><span><MonitorSmartphone /></span><strong>Android 手機</strong><small>已連線・電量 78%</small></article><article><span><Radio /></span><strong>移動底盤</strong><small>已連線・目前停止</small></article><article><span><Wifi /></span><strong>網路</strong><small>穩定・事件已同步</small></article><article><span><Activity /></span><strong>視野</strong><small>清楚・未遭遮擋</small></article></div><div className="info-note"><ShieldCheck /><span><strong>安全優先</strong><small>疑似跌倒時底盤會立即停止；無法確認時不會假裝已完成偵測。</small></span></div></>;
       case "privacy": {
         if (settingsSection === "personal") return <>{seniorSession && <HealthSettingsForm settings={seniorSettings} onSave={saveHealthMeasurements} />}<h3>目前介面</h3><p className="dialog-lead">目前使用繁體中文與長者友善大字介面。可使用瀏覽器的縮放功能調整閱讀大小。</p><p>稱呼、語言切換、音量及勿擾目前尚未提供可儲存的個人設定。</p></>;
@@ -1635,7 +1634,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     (invitation ?? account)?.querySelector<HTMLElement>("summary")?.focus();
   }, [overlay]);
 
-  const activeToolTitle: Record<ToolId, string> = { schedule: "生活與回診行程", medicine: "用藥提醒與家屬協作", health: "疲勞與健康狀態", life: "日常生活狀態確認", companion: "AI 陪伴與互動", safety: "平安確認與安全求助", family: "家屬與照護協作", device: "機器人與裝置狀態", privacy: settingsSection ? settingsTitles[settingsSection] : "設定與資料隱私" };
+  const activeToolTitle: Record<ToolId, string> = { schedule: "生活與回診行程", medicine: "用藥提醒與家屬協作", health: "疲勞與健康狀態", life: "日常生活狀態確認", companion: "AI 陪伴與互動", safety: "平安確認與安全求助", family: "家人聯絡", device: "機器人與裝置狀態", privacy: settingsSection ? settingsTitles[settingsSection] : "設定與資料隱私" };
 
   return <main className="app-shell elder-mode">
     {screen === "face" ? <section className="companion-screen" aria-label="VoCare 陪伴首頁">
@@ -1664,7 +1663,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
-      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span>{id === "family" && <i>1</i>}</button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "family" ? setScreen("family") : showToast("請登出後以家屬帳號登入；展示模式可使用上方切換展示身分")}><Users />前往家屬端</button><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
+      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>吳</span><div><strong>午安，子昂</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span></button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{visibleSection === "overview" ? renderOverview() : renderSectionPage(visibleSection)}</div></div>
     </section>}
 
