@@ -51,6 +51,8 @@ from app.schemas import (
     LocationOut,
     DeviceStatusCreate,
     DeviceStatusOut,
+    DailySelfReportUpdate,
+    DailySelfReportOut,
     LifeStatusCreate,
     LifeStatusOut,
     MedicationCreate,
@@ -491,6 +493,16 @@ def redeem_family_invitation(
     )
 
 
+@app.get("/api/v1/seniors/{senior_id}/daily-self-report", response_model=DailySelfReportOut, tags=["Daily reports"])
+def get_daily_self_report(senior_id: int, current_user: CurrentUser):
+    return service.daily_self_report(current_user, senior_id)
+
+
+@app.patch("/api/v1/seniors/{senior_id}/daily-self-report", response_model=DailySelfReportOut, tags=["Daily reports"])
+def update_daily_self_report(senior_id: int, payload: DailySelfReportUpdate, current_user: CurrentUser):
+    return service.daily_self_report(current_user, senior_id, payload.model_dump(exclude_unset=True))
+
+
 @app.get(
     "/api/v1/seniors/{senior_id}/settings",
     response_model=SeniorSettingsOut,
@@ -759,6 +771,16 @@ def create_life_status(payload: LifeStatusCreate, current_user: CurrentUser):
     if current_user.role != "senior" or current_user.profile_id != payload.senior_id:
         raise AuthorizationError("生活狀態只能由長者本人回報")
     return service.create_life_status(payload.model_dump())
+
+
+@app.get("/api/v1/seniors/{senior_id}/water-intake", tags=["Life Status"])
+def get_water_intake(senior_id: int, current_user: CurrentUser):
+    return service.water_intake(current_user, senior_id)
+
+
+@app.delete("/api/v1/seniors/{senior_id}/water-intake/{record_id}", tags=["Life Status"])
+def undo_water_intake(senior_id: int, record_id: int, current_user: CurrentUser):
+    return service.water_intake(current_user, senior_id, record_id)
 
 
 @app.get(

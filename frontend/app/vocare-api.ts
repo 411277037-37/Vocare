@@ -214,6 +214,7 @@ export type WeeklyTrendSummary = {
 };
 
 export type ApiFamilyLink = {
+  emergency_priority: 1 | 2 | null;
   senior_id: number;
   family_member_id: number;
   can_view_health: boolean;
@@ -241,7 +242,22 @@ export type FamilyPermissionField =
   | "can_view_device"
   | "can_view_location";
 
+export type DailySelfReport = {
+  senior_id: number;
+  report_date: string;
+  day_ends_at: string;
+  sleep_status: "good" | "normal" | "poor" | null;
+  physical_status: "good" | "normal" | "poor" | null;
+  has_eaten: boolean | null;
+};
+export type DailySelfReportChanges = Partial<Pick<DailySelfReport, "sleep_status" | "physical_status" | "has_eaten">>;
+
+export type WaterIntakeState = { senior_id: number; report_date: string; day_ends_at: string; total_ml: number; undo_id: number | null };
+
 export type ApiSeniorSettings = {
+  water_cup_ml: number;
+  height_cm: number | null;
+  weight_kg: number | null;
   senior_id: number;
   interface_language: string;
   timezone: string;
@@ -350,7 +366,7 @@ export const vocareApi = {
   locations: (session: ApiSession, seniorId: number, limit = 20) => request<LocationRecord[]>(`/seniors/${seniorId}/locations?limit=${limit}`, {}, session.accessToken),
   latestDeviceStatus: (session: ApiSession, seniorId: number) => request<DeviceStatusRecord | null>(`/seniors/${seniorId}/device-status/latest`, {}, session.accessToken),
   accessibleSeniors: (session: ApiSession) => request<{ id: number; name: string }[]>("/seniors", {}, session.accessToken),
-  familyMembers: (session: ApiSession, seniorId: number) => request<{ id: number; name: string }[]>(`/family-members?senior_id=${seniorId}`, {}, session.accessToken),
+  familyMembers: (session: ApiSession, seniorId: number) => request<{ id: number; name: string; relationship_label?: string }[]>(`/family-members?senior_id=${seniorId}`, {}, session.accessToken),
   createInvitation: (session: ApiSession, seniorId: number) => request<{ invitation_code: string }>(`/seniors/${seniorId}/family-invitations`, { method: "POST", body: JSON.stringify({ expires_in_hours: 1 }) }, session.accessToken),
   acceptInvitation: (session: ApiSession, code: string) => request<unknown>("/family-invitations/redeem", { method: "POST", body: JSON.stringify({ invitation_code: code }) }, session.accessToken),
   contacts: (session: ApiSession, seniorId: number) => request<ApiContact[]>(`/seniors/${seniorId}/contacts`, {}, session.accessToken),
@@ -373,12 +389,16 @@ export const vocareApi = {
     session: ApiSession,
     seniorId: number,
     familyMemberId: number,
-    changes: Partial<Pick<ApiFamilyLink, FamilyPermissionField>>,
+    changes: Partial<Pick<ApiFamilyLink, FamilyPermissionField | "emergency_priority">>,
   ) => request<ApiFamilyLink>(
     `/family-links/${seniorId}/${familyMemberId}`,
     { method: "PATCH", body: JSON.stringify(changes) },
     session.accessToken,
   ),
+  dailySelfReport: (session: ApiSession, seniorId: number) =>
+    request<DailySelfReport>(`/seniors/${seniorId}/daily-self-report`, {}, session.accessToken),
+  updateDailySelfReport: (session: ApiSession, seniorId: number, changes: DailySelfReportChanges) =>
+    request<DailySelfReport>(`/seniors/${seniorId}/daily-self-report`, { method: "PATCH", body: JSON.stringify(changes) }, session.accessToken),
   seniorSettings: (session: ApiSession, seniorId: number) =>
     request<ApiSeniorSettings>(
       `/seniors/${seniorId}/settings`,
@@ -550,6 +570,10 @@ export const vocareApi = {
       {},
       session.accessToken,
     ),
+  waterIntake: (session: ApiSession, seniorId: number) =>
+    request<WaterIntakeState>(`/seniors/${seniorId}/water-intake`, {}, session.accessToken),
+  undoWaterIntake: (session: ApiSession, seniorId: number, recordId: number) =>
+    request<WaterIntakeState>(`/seniors/${seniorId}/water-intake/${recordId}`, { method: "DELETE" }, session.accessToken),
   createLifeStatus: (
     session: ApiSession,
     payload: Record<string, string | number | null>,

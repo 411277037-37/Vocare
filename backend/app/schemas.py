@@ -198,12 +198,14 @@ class FamilyLinkCreate(ApiModel):
 
 
 class FamilyLinkOut(FamilyLinkCreate):
+    emergency_priority: int | None = None
     created_at: datetime
     updated_at: datetime
     updated_by_account_id: int | None
 
 
 class FamilyLinkUpdate(ApiModel):
+    emergency_priority: int | None = Field(default=None, strict=True, ge=1, le=2)
     can_view_health: bool | None = None
     can_receive_alerts: bool | None = None
     can_view_schedule: bool | None = None
@@ -227,7 +229,9 @@ class FamilyLinkUpdate(ApiModel):
             "can_view_device",
             "can_view_location",
         )
-        if not any(getattr(self, field) is not None for field in permission_fields):
+        if any(field in self.model_fields_set and getattr(self, field) is None for field in permission_fields):
+            raise ValueError("分享設定不可為空值")
+        if "emergency_priority" not in self.model_fields_set and not any(getattr(self, field) is not None for field in permission_fields):
             raise ValueError("至少要提供一個家屬授權欄位")
         return self
 
@@ -258,6 +262,26 @@ class FamilyInvitationRedeem(ApiModel):
 
 
 class SeniorSettingsUpdate(ApiModel):
+    water_cup_ml: int = Field(default=200, strict=True)
+
+    @field_validator("water_cup_ml")
+    @classmethod
+    def validate_water_cup(cls, value):
+        if value not in (150, 200, 240, 250, 300):
+            raise ValueError("請選擇支援的水杯容量")
+        return value
+
+    height_cm: float | None = Field(default=None, ge=50, le=250, allow_inf_nan=False)
+    weight_kg: float | None = Field(default=None, ge=10, le=400, allow_inf_nan=False)
+
+    @field_validator("height_cm", "weight_kg", mode="before")
+    @classmethod
+    def validate_measurement(cls, value):
+        # Omission preserves old values; explicit null/string/bool is not a measurement.
+        if type(value) not in (int, float):
+            raise ValueError("請提供有效的數值")
+        return value
+
     interface_language: str | None = Field(default=None, min_length=2, max_length=20)
     timezone: str | None = Field(default=None, min_length=1, max_length=50)
     font_scale: float | None = Field(default=None, ge=0.8, le=2.0)
@@ -292,6 +316,9 @@ class SeniorSettingsUpdate(ApiModel):
 
 
 class SeniorSettingsOut(ApiModel):
+    water_cup_ml: int
+    height_cm: float | None
+    weight_kg: float | None
     senior_id: int
     interface_language: str
     timezone: str
@@ -510,7 +537,29 @@ class ReminderNotificationOut(ApiModel):
     note: str | None
 
 
+class DailySelfReportUpdate(ApiModel):
+    sleep_status: Literal["good", "normal", "poor"] | None = None
+    physical_status: Literal["good", "normal", "poor"] | None = None
+    has_eaten: bool | None = Field(default=None, strict=True)
+
+    @model_validator(mode="after")
+    def require_changes(self):
+        if not self.model_fields_set:
+            raise ValueError("請提供要更新的回報欄位")
+        return self
+
+
+class DailySelfReportOut(ApiModel):
+    senior_id: int
+    report_date: date
+    day_ends_at: datetime
+    sleep_status: Literal["good", "normal", "poor"] | None
+    physical_status: Literal["good", "normal", "poor"] | None
+    has_eaten: bool | None
+
+
 class LifeStatusCreate(ApiModel):
+    quick_event_id: UUID | None = None
     senior_id: int = Field(gt=0)
     category: Literal["hydration", "meal", "sleep", "discomfort"]
     amount_ml: int | None = Field(default=None, strict=True, ge=1, le=2000)
@@ -522,6 +571,8 @@ class LifeStatusCreate(ApiModel):
 
     @model_validator(mode="after")
     def validate_category_value(self):
+        if self.quick_event_id is not None and self.category != "hydration":
+            raise ValueError("快速紀錄僅適用飲水")
         supplied = {
             "hydration": self.amount_ml,
             "meal": self.meal_status,

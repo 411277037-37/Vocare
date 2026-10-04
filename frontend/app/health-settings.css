@@ -1,0 +1,6 @@
+.health-settings-form { min-width: 0; overflow-wrap: anywhere; }
+.health-settings-form label { display: block; font-weight: 700; margin-block: 1rem .4rem; }
+.health-settings-form input { display: block; width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--muted); border-radius: 12px; padding: .6rem; background: var(--surface); }
+.health-settings-form input:focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }
+.health-settings-form button { white-space: normal; min-height: 44px; }
+.health-settings-form select { min-height: 48px; max-width: 100%; font: inherit; padding: .5rem; }

@@ -36,7 +36,7 @@ def test_telemetry_upgrade_downgrade_upgrade_preserves_existing_tables():
             old_tables = set(inspect(engine).get_table_names())
             with engine.begin() as db:
                 sid = db.scalar(text("INSERT INTO seniors (name) VALUES ('preserved telemetry fixture') RETURNING id"))
-            migrate("head")
+            migrate("20260916_0012")
             inspector = inspect(engine)
             assert set(inspector.get_table_names()) == old_tables | {"location_records", "device_status_records"}
             for model, constraint, values in [
@@ -60,13 +60,13 @@ def test_telemetry_upgrade_downgrade_upgrade_preserves_existing_tables():
             with engine.connect() as db:
                 assert db.scalar(text("SELECT name FROM seniors WHERE id=:id"), {"id": sid}) == "preserved telemetry fixture"
                 assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20260913_0011"
-            migrate("head")
+            migrate("20260916_0012")
             with engine.connect() as db:
                 assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20260916_0012"
                 assert db.scalar(text("SELECT count(*) FROM location_records")) == 0
                 assert db.scalar(text("SELECT count(*) FROM device_status_records")) == 0
             heads = subprocess.run([sys.executable, "-m", "alembic", "heads"], cwd=backend, env=env, capture_output=True, text=True)
-            assert heads.returncode == 0 and heads.stdout.strip() == "20260916_0012 (head)"
+            assert heads.returncode == 0 and heads.stdout.strip() == "20261004_0016 (head)"
         finally:
             if engine is not None:
                 engine.dispose()

@@ -24,8 +24,8 @@ class AuthMigrationTest(unittest.TestCase):
         with engine.begin() as db:
             sid = db.scalar(text("INSERT INTO seniors (name) VALUES ('保留長者') RETURNING id"))
             aid = db.scalar(text("INSERT INTO user_accounts (email,password_hash,role,senior_id) VALUES ('preserved@example.com','existing-hash','senior',:sid) RETURNING id"), {"sid": sid})
-        # This test isolates the auth revision; telemetry has its own head drill.
-        run("-m", "alembic", "upgrade", "20260913_0011")
+        # Current seed uses current models; run it only against the complete schema.
+        run("-m", "alembic", "upgrade", "head")
         run("scripts/ensure_demo.py")
         run("scripts/ensure_demo.py")
         run("scripts/seed_demo.py")
@@ -34,7 +34,8 @@ class AuthMigrationTest(unittest.TestCase):
             self.assertEqual(db.scalar(text("SELECT count(*) FROM user_accounts")), 3)
             self.assertFalse(db.scalar(text("SELECT email_verification_required FROM user_accounts WHERE id=:id"), {"id": aid}))
             self.assertFalse(db.scalar(text("SELECT email_verified FROM user_accounts WHERE id=:id"), {"id": aid}))
-        run("-m", "alembic", "downgrade", "-1")
+        # Explicit auth boundary, independent of later migrations.
+        run("-m", "alembic", "downgrade", "20260913_0010")
         self.assertNotIn("purpose", [column["name"] for column in inspect(engine).get_columns("password_reset_tokens")])
         self.assertIn("call_records", inspect(engine).get_table_names())
         run("-m", "alembic", "upgrade", "20260913_0011")
