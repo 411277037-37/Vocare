@@ -203,8 +203,8 @@ test('senior home retains two named actions without duplicate labels; settings r
   assert.ok([...container.querySelectorAll('.section-card strong')].some(e => e.textContent === '個人與介面'));
   await click('返回陪伴畫面'); await click('更多功能');
   const groups = [...container.querySelectorAll('.senior-function-group')];
-  assert.deepEqual(groups.map(g => g.querySelector('h2').textContent), ['今日照護', '安全與關心', '聯絡家人', '其他功能']);
-  const expected = [['查看全部', '用藥設定', '提醒設定'], ['我很平安', '查看平安與風險紀錄'], ['家人留言', '聯絡家屬'], ['跟 VoCare 說']];
+  assert.deepEqual(groups.map(g => g.querySelector('h2').textContent), ['今日照護', '安全與關心', '其他功能']);
+  const expected = [['查看全部', '用藥設定', '提醒設定'], ['我很平安', '查看平安與風險紀錄'], ['跟 VoCare 說']];
   for (const [i, names] of expected.entries()) for (const name of names) {
     assert.equal([...groups[i].querySelectorAll('button')].filter(b => b.textContent.includes(name)).length, 1, name);
     assert.equal(groups.flatMap(g => [...g.querySelectorAll('button')]).filter(b => b.textContent.includes(name)).length, 1, name);
@@ -272,7 +272,7 @@ test('senior sidebar omits retired entries, preserves navigation order and custo
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
   const nav = () => [...container.querySelectorAll('.sidebar nav > button')];
-  assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '行程與提醒', '家人聯絡', '安全與求助', '設定與隱私']);
+  assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '家人聯絡', '行程與提醒', '安全與求助', '設定與隱私']);
   assert.equal(nav().filter(b => b.classList.contains('active')).length, 1);
   assert.equal(nav()[0].classList.contains('active'), true);
   assert.ok(container.querySelector('[aria-label="今日照護圖形摘要"]'));
@@ -281,7 +281,7 @@ test('senior sidebar omits retired entries, preserves navigation order and custo
     b.focus(); assert.equal(document.activeElement, b);
   }
   await click('行程與提醒');
-  assert.equal(nav()[1].classList.contains('active'), true);
+  assert.equal(nav()[2].classList.contains('active'), true);
   await click('日常生活提醒');
   assert.ok(container.querySelector('[role="dialog"] input[aria-describedby="water-help water-message"]'));
   await click('關閉'); await click('今日總覽');
@@ -343,30 +343,18 @@ test('overview hides companion preview while return retains the real home contro
 });
 
 
-test('family contact retains real reply and medication tools without misleading entrances', async () => {
-  permissions.can_use_messages = true;
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = async (url, options) => {
-    if (String(url).includes('/messages') && (!options?.method || options.method === 'GET')) return Response.json([{id:1,sender_role:'family',content:'合成家人留言',created_at:'2026-10-01T00:00:00Z'}]);
-    return originalFetch(url, options);
-  };
+test('family messaging replaces old cards and keeps overview medication and sharing settings', async () => {
   await act(async () => root.render(createElement(AuthenticatedPage)));
-  await click('更多功能'); await click('家人聯絡');
-  assert.equal(container.querySelector('.section-hero h1').textContent, '家人聯絡');
+  await click('更多功能');
+  assert.equal(container.querySelector('#family-group'), null);
+  assert.match(container.querySelector('.content-inner').textContent, /用藥設定/);
+  await click('家人聯絡');
+  assert.equal(container.querySelector('h1').textContent, '家人聯絡');
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '家人聯絡');
-  assert.deepEqual([...container.querySelectorAll('.section-card strong')].map(e => e.textContent), ['家人留言', '用藥協作']);
-  assert.doesNotMatch(container.textContent, /前往家屬端|1 則未讀/);
-  assert.equal(container.querySelector('.sidebar nav i'), null);
-  await click('家人留言');
-  const dialog = container.querySelector('[role="dialog"]');
-  assert.match(dialog.textContent, /合成家人留言/);
-  assert.doesNotMatch(dialog.textContent, /語音回覆|直接打電話|Demo/);
-  await click('文字回覆：我很好，妳放心。');
-  const sent = calls.find(c => c.url.endsWith('/messages') && c.options?.method === 'POST');
-  assert.ok(sent);
-  assert.deepEqual(JSON.parse(sent.options.body), {senior_id:3,family_member_id:8,sender_role:'senior',content:'我很好，妳放心。'});
-  assert.equal(sent.options.headers.Authorization, 'Bearer test');
-  await click('管理'); assert.ok(container.querySelector('[data-family-permissions]'));
-  await click('關閉'); await click('用藥協作');
-  assert.match(container.querySelector('[role="dialog"]').textContent, /有效用藥計畫/);
+  assert.equal(container.querySelector('.section-card'), null);
+  assert.match(container.textContent, /目前沒有已連結且開啟留言分享的家人/);
+  await click('前往帳號與登入');
+  assert.equal(container.querySelector('.account-menu').open, true);
+  await click('設定與隱私'); await click('家屬分享授權');
+  assert.ok(container.querySelector('[data-family-permissions]'));
 });

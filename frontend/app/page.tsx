@@ -1,5 +1,7 @@
 "use client";
 
+import { FamilyMessaging } from "./family-messaging";
+
 import { FamilyTelemetry } from "./family-telemetry";
 import type { LocationRecord, DeviceStatusRecord } from "./vocare-api";
 
@@ -249,8 +251,8 @@ function mapMedication(
 
 const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: "overview", label: "今日總覽", icon: Home },
-  { id: "schedule", label: "行程與提醒", icon: CalendarClock },
   { id: "family", label: "家人聯絡", icon: Users },
+  { id: "schedule", label: "行程與提醒", icon: CalendarClock },
   { id: "safety", label: "安全與求助", icon: ShieldCheck },
   { id: "settings", label: "設定與隱私", icon: Settings2 },
 ];
@@ -1425,9 +1427,6 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
             <button className="soft-action" onClick={() => openTool("safety")}><Sparkles />查看平安與風險紀錄<ChevronRight /></button>
           </section>
         </section>
-        <section className="senior-function-group" aria-labelledby="family-group"><h2 id="family-group">聯絡家人</h2><div className="quick-grid">
-          <button className="status-card sand" onClick={() => setSection("family")}><span><Users /></span><div><small>家人聯絡</small><strong>家人留言</strong><p>查看家人留言</p></div><ChevronRight /></button><button className="quick-card mint" onClick={() => openTool("family")}><span><Users /></span><div><strong>聯絡家屬</strong><small>查看留言與文字回覆</small></div><ChevronRight /></button>
-        </div></section>
         <section className="senior-function-group" aria-labelledby="other-group"><h2 id="other-group">其他功能</h2>
           <div className={`voice-hero-button ${wakeStatus}`}>
             <button className="voice-hero-main" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic /></span><div><strong>跟 VoCare 說</strong><small>{wakeCopy[wakeStatus]}</small></div><ChevronRight /></button>
@@ -1439,6 +1438,10 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   }
 
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
+    if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={() => {
+      const account = document.querySelector<HTMLDetailsElement>(".account-menu");
+      if (account) { account.open = true; const invitation = account.querySelector<HTMLDetailsElement>("details"); if (invitation) invitation.open = true; (invitation ?? account).querySelector<HTMLElement>("summary")?.focus(); }
+    }} />;
     const info = sectionInfo[id];
     return <>{id === "device" && <button type="button" className="secondary-wide" onClick={() => setSection("settings")}><ChevronLeft />返回設定與隱私</button>}<section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => id === "settings" && toolId === "device" ? setSection("device") : openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
