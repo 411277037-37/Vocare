@@ -263,6 +263,11 @@ class DataAccessLog(Base):
 
 class SeniorFamilyLink(Base):
     __tablename__ = "senior_family_links"
+    __table_args__ = (
+        UniqueConstraint("senior_id", "emergency_priority", name="uq_family_emergency_priority"),
+        CheckConstraint("emergency_priority IN (1, 2)", name="ck_family_emergency_priority"),
+    )
+    emergency_priority: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     senior_id: Mapped[int] = mapped_column(
         ForeignKey("seniors.id", ondelete="CASCADE"), primary_key=True

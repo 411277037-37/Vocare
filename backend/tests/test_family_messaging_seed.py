@@ -62,3 +62,15 @@ class FamilyMessagingSeedTest(unittest.TestCase):
     def test_remote_database_is_rejected(self):
         with patch.object(seed,'settings',replace(seed.settings,app_env='development',demo_mode=True,database_url='postgresql://example.com/demo')):
             with self.assertRaises(RuntimeError):seed.ensure_family_messaging(lambda: self.fail('Database must not be opened'))
+
+    def test_rerun_preserves_permissions_and_emergency_rank(self):
+        main_module.service.register_senior(dict(name='Synthetic senior',email='senior@vocare.demo',password='SyntheticTesting123!'))
+        self.run_seed()
+        with transaction(self.session_factory) as db:
+            link=db.scalar(select(SeniorFamilyLink).order_by(SeniorFamilyLink.family_member_id))
+            identity=(link.senior_id,link.family_member_id)
+            link.can_use_messages=False;link.can_view_health=False;link.emergency_priority=1
+        self.run_seed()
+        with transaction(self.session_factory) as db:
+            link=db.get(SeniorFamilyLink,identity)
+            self.assertFalse(link.can_use_messages);self.assertFalse(link.can_view_health);self.assertEqual(link.emergency_priority,1)

@@ -30,7 +30,7 @@ def test_water_cup_migration_preserves_existing_data():
             with engine.begin() as db:
                 sid = db.scalar(text("INSERT INTO seniors (name) VALUES ('synthetic daily fixture') RETURNING id"))
                 db.execute(text("INSERT INTO senior_settings (senior_id, weight_kg) VALUES (:id, 65)"), {"id": sid})
-            migrate("upgrade", "head")
+            migrate("upgrade", "20261002_0015")
             with engine.begin() as db:
                 assert db.scalar(text("SELECT water_cup_ml FROM senior_settings WHERE senior_id=:id"), {"id": sid}) == 200
                 with pytest.raises(IntegrityError), db.begin_nested():
@@ -39,7 +39,7 @@ def test_water_cup_migration_preserves_existing_data():
             assert "water_cup_ml" not in {c["name"] for c in inspect(engine).get_columns("senior_settings")}
             with engine.connect() as db:
                 assert db.scalar(text("SELECT weight_kg FROM senior_settings WHERE senior_id=:id"), {"id": sid}) == 65
-            migrate("upgrade", "head")
+            migrate("upgrade", "20261002_0015")
             with engine.connect() as db:
                 assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261002_0015"
         finally:

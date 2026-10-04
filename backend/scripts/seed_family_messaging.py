@@ -50,9 +50,9 @@ def ensure_family_messaging(session_factory=None) -> int:
             link = session.get(SeniorFamilyLink, (senior.senior_id, member.id))
             if link is None:
                 link = SeniorFamilyLink(senior_id=senior.senior_id, family_member_id=member.id)
+                link.can_use_messages = True
                 session.add(link)
-            # Only messaging is enabled for the explicitly requested Demo conversation.
-            link.can_use_messages = True
+            # Existing user choices, including revoked messaging and ranks, remain untouched.
             content = f"合成展示留言：這是{name}的一對一聊天室。"
             exists = session.scalar(select(Message.id).where(
                 Message.senior_id == senior.senior_id, Message.family_member_id == member.id,

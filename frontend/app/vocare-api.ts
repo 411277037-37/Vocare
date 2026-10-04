@@ -214,6 +214,7 @@ export type WeeklyTrendSummary = {
 };
 
 export type ApiFamilyLink = {
+  emergency_priority: 1 | 2 | null;
   senior_id: number;
   family_member_id: number;
   can_view_health: boolean;
@@ -388,7 +389,7 @@ export const vocareApi = {
     session: ApiSession,
     seniorId: number,
     familyMemberId: number,
-    changes: Partial<Pick<ApiFamilyLink, FamilyPermissionField>>,
+    changes: Partial<Pick<ApiFamilyLink, FamilyPermissionField | "emergency_priority">>,
   ) => request<ApiFamilyLink>(
     `/family-links/${seniorId}/${familyMemberId}`,
     { method: "PATCH", body: JSON.stringify(changes) },

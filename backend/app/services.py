@@ -520,44 +520,35 @@ class VoCareService:
     ) -> dict[str, Any]:
         self.authorize_family_link(user, senior_id)
         with transaction(self.session_factory) as session:
-            link = session.scalar(
-                select(SeniorFamilyLink)
-                .where(
-                    SeniorFamilyLink.senior_id == senior_id,
-                    SeniorFamilyLink.family_member_id == family_member_id,
-                )
-                .with_for_update()
-            )
+            # Serialize every rank change for one senior, including conflicting links.
+            session.scalar(select(Senior).where(Senior.id == senior_id).with_for_update())
+            links = list(session.scalars(select(SeniorFamilyLink).where(SeniorFamilyLink.senior_id == senior_id).with_for_update()))
+            link = next((row for row in links if row.family_member_id == family_member_id), None)
             if link is None:
-                raise NotFoundError("找不到家屬綁定")
-            before = {
-                field: getattr(link, field)
-                for field in self.FAMILY_PERMISSION_FIELDS.values()
-            }
+                raise NotFoundError("找不到已連結家人")
+            fields = [*self.FAMILY_PERMISSION_FIELDS.values(), "emergency_priority"]
+            before = {row.family_member_id: {field: getattr(row, field) for field in fields} for row in links}
+            rank = payload.get("emergency_priority")
+            if rank is not None:
+                for row in links:
+                    if row.family_member_id != family_member_id and row.emergency_priority == rank:
+                        row.emergency_priority = None
+                session.flush()  # Release the unique rank before assigning its new owner.
             for field, value in payload.items():
                 setattr(link, field, value)
-            after = {
-                field: getattr(link, field)
-                for field in self.FAMILY_PERMISSION_FIELDS.values()
-            }
-            if before == after:
-                return model_dict(link)
-            link.updated_by_account_id = user.account_id
-            link.updated_at = utc_now()
-            session.add(
-                DataAccessLog(
-                    senior_id=senior_id,
-                    actor_account_id=user.account_id,
-                    actor_role=user.role,
-                    resource_type="permissions",
-                    action="update",
-                    result="allowed",
-                    resource_identifier=f"family-link:{family_member_id}",
-                    before_value=before,
-                    after_value=after,
-                    accessed_at=utc_now(),
-                )
-            )
+            for row in links:
+                after = {field: getattr(row, field) for field in fields}
+                previous = before[row.family_member_id]
+                if previous == after:
+                    continue
+                row.updated_by_account_id = user.account_id
+                row.updated_at = utc_now()
+                session.add(DataAccessLog(
+                    senior_id=senior_id, actor_account_id=user.account_id, actor_role=user.role,
+                    resource_type="permissions", action="update", result="allowed",
+                    resource_identifier=f"family-link:{row.family_member_id}",
+                    before_value=previous, after_value=after, accessed_at=utc_now(),
+                ))
             session.flush()
             return model_dict(link)
 
@@ -584,6 +575,7 @@ class VoCareService:
 
     def delete_family_link(self, senior_id: int, family_member_id: int) -> None:
         with transaction(self.session_factory) as session:
+            session.scalar(select(Senior).where(Senior.id == senior_id).with_for_update())
             link = self._require_link(session, senior_id, family_member_id)
             session.delete(link)
             session.flush()

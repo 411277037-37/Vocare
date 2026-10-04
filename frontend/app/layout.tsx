@@ -5,6 +5,7 @@ import "./elderly-visual-dashboard.css";
 import "./health-settings.css";
 import "./daily-checkin.css";
 import "./family-messaging.css";
+import "./family-contact-settings.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

@@ -198,12 +198,14 @@ class FamilyLinkCreate(ApiModel):
 
 
 class FamilyLinkOut(FamilyLinkCreate):
+    emergency_priority: int | None = None
     created_at: datetime
     updated_at: datetime
     updated_by_account_id: int | None
 
 
 class FamilyLinkUpdate(ApiModel):
+    emergency_priority: int | None = Field(default=None, strict=True, ge=1, le=2)
     can_view_health: bool | None = None
     can_receive_alerts: bool | None = None
     can_view_schedule: bool | None = None
@@ -227,7 +229,9 @@ class FamilyLinkUpdate(ApiModel):
             "can_view_device",
             "can_view_location",
         )
-        if not any(getattr(self, field) is not None for field in permission_fields):
+        if any(field in self.model_fields_set and getattr(self, field) is None for field in permission_fields):
+            raise ValueError("分享設定不可為空值")
+        if "emergency_priority" not in self.model_fields_set and not any(getattr(self, field) is not None for field in permission_fields):
             raise ValueError("至少要提供一個家屬授權欄位")
         return self
 

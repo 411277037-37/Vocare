@@ -54,7 +54,7 @@ async function mount(expand = true) {
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
   await click('設定與隱私');
-  await click('家屬分享授權');
+  await click('家人與分享設定');
   if (expand) for (const button of container.querySelectorAll('.permission-group-toggle')) await act(async () => button.click());
 }
 async function click(label) {
@@ -76,7 +76,7 @@ test.beforeEach(async () => {
 test.afterEach(async () => { await act(async () => root.unmount()); container.remove(); await window.happyDOM.abort(); });
 test('unbound senior sees explicit message instead of nine disabled switches', async () => {
   bound = false; await mount();
-  assert.match(container.textContent, /目前還沒有已連結的家屬/);
+  assert.match(container.textContent, /目前還沒有已連結的家人/);
   assert.equal(calls.filter(c => c.url.includes('/family-links/')).length, 0);
 });
 
@@ -122,7 +122,7 @@ test('family UI remains read only', async () => {
 test('failed family list is not confused with an empty binding', async () => {
   membersFail = true; await act(async () => root.render(createElement(AuthenticatedPage)));
   assert.match(container.textContent, /家屬綁定讀取失敗/);
-  assert.doesNotMatch(container.textContent, /目前還沒有已連結的家屬/);
+  assert.doesNotMatch(container.textContent, /目前還沒有已連結的家人/);
 });
 for (const status of [403, 404]) test(`link GET ${status} is visibly explained`, async () => {
   getStatus = status; await mount();
@@ -130,7 +130,7 @@ for (const status of [403, 404]) test(`link GET ${status} is visibly explained`,
   assert.doesNotMatch(container.textContent, /FamilyLink|HTTP 403|private-response-payload/);
 });
 test('pre-write slow GET cannot overwrite successful PATCH and polling pauses until save completes', async () => {
-  await mount(); held = true; await refresh(); assert.equal(release.length, 1);
+  await mount(); held = true; await refresh(); assert.equal(release.length, 2);
   holdPatch = true;
   await act(async () => switches()[0].click());
   assert.equal(switches()[0].getAttribute('aria-pressed'), 'false');
@@ -149,15 +149,15 @@ test('settings categories isolate personal, sensors and family content across cl
   bound = false; await mount(); await click('關閉');
   await click('個人與介面');
   let dialog = container.querySelector('[role="dialog"]');
-  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家屬|相機感測|麥克風感測|健康與用藥/);
+  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家人|相機感測|麥克風感測|健康與用藥/);
   assert.match(dialog.textContent, /個人與介面/);
   await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
   assert.equal(container.querySelector('[role="dialog"]'), null);
   await click('感測與資料'); dialog = container.querySelector('[role="dialog"]');
   assert.match(dialog.textContent, /相機感測/); assert.match(dialog.textContent, /麥克風感測/); assert.match(dialog.textContent, /家屬查看紀錄/);
-  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家屬|健康與用藥|個人與介面/);
-  await click('關閉'); await click('家屬分享授權'); dialog = container.querySelector('[role="dialog"]');
-  assert.match(dialog.textContent, /目前還沒有已連結的家屬/);
+  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家人|健康與用藥|個人與介面/);
+  await click('關閉'); await click('家人與分享設定'); dialog = container.querySelector('[role="dialog"]');
+  assert.match(dialog.textContent, /目前還沒有已連結的家人/);
   assert.doesNotMatch(dialog.textContent, /相機感測|麥克風感測|個人與介面/);
   await click('前往帳號與登入');
   assert.equal(container.querySelector('[role="dialog"]'), null);
@@ -184,7 +184,7 @@ test('permission groups start collapsed, expose unique controls and count shares
   assert.match(groups[0].textContent, /已分享 1／4 項/);
   await act(async () => groups[0].click());
   assert.equal(groups[0].getAttribute('aria-expanded'), 'false');
-  await click('關閉'); await click('家屬分享授權');
+  await click('關閉'); await click('家人與分享設定');
   assert.ok([...container.querySelectorAll('.permission-group-toggle')].every(b => b.getAttribute('aria-expanded') === 'false'));
 });
 
@@ -217,15 +217,15 @@ test('senior home retains two named actions without duplicate labels; settings r
 test('senior settings use plain copy and nine explanations match actual PATCH keys', async () => {
   await mount();
   const expected = [
-    ['can_view_health', '健康與用藥', '讓家屬查看用藥和健康紀錄'],
-    ['can_view_schedule', '行程與提醒', '讓家屬查看行程、提醒及完成情況'],
-    ['can_view_life_status', '每日生活回報', '讓家屬查看飲水、飲食、睡眠與身體狀況'],
-    ['can_view_daily_summary', '照護總覽', '讓家屬查看每日照護摘要'],
-    ['can_view_safety_status', '平安狀態', '讓家屬查看平安回報與安全確認'],
-    ['can_receive_alerts', '警報與求助通知', '發生求助或警報時通知家屬'],
-    ['can_view_device', '裝置狀態', '讓家屬查看裝置的電量、充電與網路狀態'],
-    ['can_view_location', '位置資料', '讓家屬查看你分享的位置與定位時間'],
-    ['can_use_messages', '留言與聯絡', '讓你和家屬互相留言及聯絡'],
+    ['can_view_health', '健康與用藥', '讓家人查看用藥和健康紀錄'],
+    ['can_view_schedule', '行程與提醒', '讓家人查看行程、提醒及完成情況'],
+    ['can_view_life_status', '每日生活回報', '讓家人查看飲水、飲食、睡眠與身體狀況'],
+    ['can_view_daily_summary', '照護總覽', '讓家人查看每日照護摘要'],
+    ['can_view_safety_status', '平安狀態', '讓家人查看平安回報與安全確認'],
+    ['can_receive_alerts', '警報與求助通知', '發生求助或警報時通知家人'],
+    ['can_view_device', '裝置狀態', '讓家人查看裝置的電量、充電與網路狀態'],
+    ['can_view_location', '位置資料', '讓家人查看你分享的位置與定位時間'],
+    ['can_use_messages', '留言與聯絡', '讓你和家人互相留言及聯絡'],
   ];
   for (const [i, [key, name, copy]] of expected.entries()) {
     assert.equal(switches()[i].querySelector('strong').textContent, name);
@@ -355,6 +355,6 @@ test('family messaging replaces old cards and keeps overview medication and shar
   assert.match(container.textContent, /目前沒有已連結且開啟留言分享的家人/);
   await click('前往帳號與登入');
   assert.equal(container.querySelector('.account-menu').open, true);
-  await click('設定與隱私'); await click('家屬分享授權');
+  await click('設定與隱私'); await click('家人與分享設定');
   assert.ok(container.querySelector('[data-family-permissions]'));
 });

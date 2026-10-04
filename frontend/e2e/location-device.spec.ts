@@ -18,8 +18,8 @@ test("telemetry permissions: location revoke clears coordinates while device rem
   await login(senior.page, senior);
   await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-  await senior.page.getByRole("button", { name: /家屬分享授權/ }).click();
-  const dialog = senior.page.getByRole("dialog", { name: "家屬分享授權", exact: true });
+  await senior.page.getByRole("button", { name: /家人與分享設定/ }).click();
+  const dialog = senior.page.getByRole("dialog", { name: "家人與分享設定", exact: true });
   await dialog.getByRole("button", { name: /安全與裝置.*展開/ }).click();
   for (const name of ["位置資料", "裝置狀態"]) {
     const toggle = dialog.getByRole("button", { name: new RegExp(name) });

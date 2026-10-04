@@ -1,0 +1,10 @@
+.family-settings { min-width: 0; color: #2e3a44; overflow-wrap: anywhere; }
+.family-settings-person { padding: 1rem; margin-block: 1rem; border: 1px solid #ead6c4; background: #fff7ef; border-radius: 1rem; }
+.family-settings label { display: grid; gap: .5rem; }
+.family-settings select { box-sizing: border-box; max-width: 100%; min-width: 0; width: 100%; min-height: 48px; font: inherit; background: #fffaf5; color: #2e3a44; border: 1px solid #68776d; border-radius: .5rem; padding: .5rem; }
+.family-settings button { min-height: 48px; white-space: normal; overflow-wrap: anywhere; }
+.family-settings button:focus-visible, .family-settings select:focus-visible { outline: 3px solid #2e3a44; outline-offset: 2px; }
+.family-settings .permission-group-toggle { flex-wrap: wrap; }
+.family-settings .setting-list button { min-width: 0; }
+.family-settings .setting-list button > span { min-width: 0; }
+.family-settings .setting-list i { flex-shrink: 0; }
