@@ -7,11 +7,21 @@
 ## 需要先安裝
 
 - Docker Desktop
-- macOS、Linux，或可執行 Docker Compose 的環境
+- Git
+- macOS、Linux，或 Windows 的 WSL／Git Bash
+
+## 取得專案
+
+```bash
+git clone https://github.com/411277037-37/Vocare.git
+cd Vocare
+```
+
+私人 repository 需先取得存取權限。組員應從預設的 `main` 開始，不要直接從舊 feature branch 開發。
 
 ## 啟動
 
-第一次使用先建立 AI 設定檔：
+第一次使用先建立本機設定檔：
 
 ```bash
 cp .env.example .env
@@ -23,13 +33,20 @@ cp .env.example .env
 OPENAI_API_KEY=你的_API_Key
 ```
 
-API Key 只由本機 FastAPI 後端讀取，不會放入前端。若暫時不設定，其他功能仍可使用，只有藥袋 AI 辨識會顯示未設定。
+`.env.example` 已包含只供本機展示使用的 `JWT_SECRET`、`DEMO_MODE=true` 與台北時區。API Key 只由本機 FastAPI 後端讀取，不會放入前端；若暫時不設定，除 AI 對話與藥袋辨識外的功能仍可使用。
 
 接著在終端機進入此資料夾後執行：
 
 ```bash
 chmod +x start-local.sh stop-local.sh verify-local.sh reset-demo.sh
 ./start-local.sh
+```
+
+若尚未建立 `.env`，`start-local.sh` 會自動由 `.env.example` 複製。Windows PowerShell 可使用：
+
+```powershell
+Copy-Item .env.example .env
+docker compose -f compose.local.yaml up --build
 ```
 
 第一次啟動需要下載映像與安裝前端套件，會比之後久。看到前端與後端都完成啟動後，開啟：
@@ -42,7 +59,7 @@ chmod +x start-local.sh stop-local.sh verify-local.sh reset-demo.sh
 
 ## 展示帳號
 
-前端會自動使用展示帳號登入：
+開啟 `DEMO_MODE=true` 後，登入畫面會顯示長者與家屬的「進入展示模式」按鈕：
 
 | 身分 | Email | 密碼 |
 |---|---|---|
@@ -60,7 +77,7 @@ chmod +x start-local.sh stop-local.sh verify-local.sh reset-demo.sh
 - AI 陪伴對話不會寫入 VoCare 資料庫；對話與藥袋影像都會透過本機後端送到已設定的 OpenAI API
 - 到點時顯示大型用藥提醒，同時以語音念出，可選擇已服用、30 分鐘後提醒或略過
 - 「我需要幫助」可分流到 119、身體不適確認、聯絡家人或取消
-- 「更多功能」內依「今日總覽→用藥與健康→行程與提醒→家屬協作→陪伴→安全→裝置→設定」排列
+- 長者側邊選單依「今日總覽→家人聯絡→行程與提醒→安全與求助→機器人與裝置→設定與隱私」排列
 - 讀取、新增與完成提醒
 - 讀取今日用藥，確認服用、稍後提醒與略過
 - 儲存喝水、吃飯、睡眠與身體狀態
@@ -107,7 +124,7 @@ chmod +x start-local.sh stop-local.sh verify-local.sh reset-demo.sh
 
 參閱 [完整維運文件](backend/docs/OPERATIONS_OBSERVABILITY.md)：手動 PostgreSQL custom-format 備份、manifest/checksum、隔離還原演練、opt-in 自動備份、保留政策 dry-run、Request ID、live/ready、受保護 metrics 與安全暫存清理。
 
-沒有新增業務稽核或 Session 系統；DataAccessLog 與照護資料不會自動清除。最新 migration head 仍為 `20260913_0011`。
+沒有新增業務稽核或 Session 系統；DataAccessLog 與照護資料不會自動清除。目前唯一 migration head 為 `20261004_0016`。
 
 ## 第九階段：正式環境準備
 
