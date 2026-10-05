@@ -30,6 +30,53 @@ class RuntimeConfigurationTest(unittest.TestCase):
         self.assertIn("JWT_SECRET: ${JWT_SECRET:?", compose)
         self.assertIn("DEMO_MODE: ${DEMO_MODE:-false}", compose)
 
+    def test_public_example_secret_is_local_only(self) -> None:
+        from tests.production_fixtures import production_settings
+        root = Path(__file__).resolve().parents[2]
+        example = next(line.split("=", 1)[1] for line in
+                       (root / ".env.example").read_text().splitlines()
+                       if line.startswith("JWT_SECRET="))
+        # A valid production candidate must pass before changing only its secret.
+        candidate = production_settings()
+        validate_security_settings(candidate)
+        for secret in (example, "development-only-change-before-deployment-2026",
+                       "example-only-change-before-deployment-2026", "changeme"):
+            with self.subTest(kind="public/default secret"):
+                with self.assertRaisesRegex(RuntimeError, "JWT_SECRET"):
+                    validate_security_settings(replace(candidate, jwt_secret=secret))
+        local = replace(settings, app_env="development", jwt_secret=example,
+                        demo_mode=True, database_url="postgresql+psycopg://localhost/synthetic",
+                        allowed_origins=("http://localhost:5173",), allowed_hosts=("localhost",))
+        validate_security_settings(local)
+
+    def test_fresh_start_script_creates_example_once_without_overwriting(self) -> None:
+        import os
+        import shutil
+        import subprocess
+        import tempfile
+        root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory(prefix="vocare-onboarding-test-") as directory:
+            local = Path(directory)
+            shutil.copyfile(root / "start-local.sh", local / "start-local.sh")
+            shutil.copyfile(root / ".env.example", local / ".env.example")
+            bin_dir = local / "bin"
+            bin_dir.mkdir()
+            docker = bin_dir / "docker"
+            docker.write_text('#!/bin/sh\n[ "$*" = "compose -f compose.local.yaml up --build" ]\n')
+            docker.chmod(0o700)
+            # Stub only Docker invocation; never start or modify the real local stack.
+            env = {"PATH": str(bin_dir) + os.pathsep + os.defpath}
+            def start():
+                result = subprocess.run(["bash", "start-local.sh"], cwd=local,
+                                        env=env, capture_output=True)
+                self.assertEqual(result.returncode, 0)
+            start()
+            self.assertEqual((local / ".env").read_bytes(), (local / ".env.example").read_bytes())
+            preserved = (local / ".env").read_text() + "\n# synthetic existing configuration\n"
+            (local / ".env").write_text(preserved)
+            start()
+            self.assertEqual((local / ".env").read_text(), preserved)
+
     def test_local_compose_accepts_only_explicit_development_hosts(self) -> None:
         from fastapi import FastAPI
         from fastapi.testclient import TestClient

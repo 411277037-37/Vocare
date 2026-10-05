@@ -33,7 +33,7 @@ cp .env.example .env
 OPENAI_API_KEY=你的_API_Key
 ```
 
-`.env.example` 已包含只供本機展示使用的 `JWT_SECRET`、`DEMO_MODE=true` 與台北時區。API Key 只由本機 FastAPI 後端讀取，不會放入前端；若暫時不設定，除 AI 對話與藥袋辨識外的功能仍可使用。
+`.env.example` 已包含只供本機展示使用的 `JWT_SECRET`、`DEMO_MODE=true` 與台北時區。公開範例密鑰僅供 loopback 與合成資料展示，production 會拒絕此值；即使關閉 Demo 也不可沿用。共享環境或真實資料請使用獨立隨機密鑰；正式部署依 `.env.production.example` 與 production 文件使用 Secret file，不要提交密鑰或真實 `.env`。API Key 只由本機 FastAPI 後端讀取，不會放入前端；若暫時不設定，除 AI 對話與藥袋辨識外的功能仍可使用。
 
 接著在終端機進入此資料夾後執行：
 

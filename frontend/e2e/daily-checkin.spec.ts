@@ -72,14 +72,24 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   for (const scale of [1, 2]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(factor => { document.documentElement.style.fontSize = `${factor * 100}%`; }, scale);
-    const entry = page.getByRole("button", { name: /裝置狀態.*手機/ });
-    await entry.focus(); await page.keyboard.press("Enter");
     await expect(page.locator('.sidebar nav .active')).toHaveAttribute('aria-label', '機器人與裝置');
     await expect(page.locator('.section-card')).toHaveCount(3);
     expect(await page.locator('.content-inner').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-    await expect(page.getByRole('dialog')).toContainText('Android 手機');
-    await page.keyboard.press('Escape');
-    await expect(entry).toBeVisible();
+    for (const title of ['裝置狀態', '移動與視野', '離線與同步']) {
+      const entry = page.locator('.section-card').filter({has: page.getByText(title, {exact:true})});
+      // Pointer activation must work too; keyboard focus cannot hide an overlay bug.
+      await entry.click();
+      const dialog = page.getByRole('dialog', {name:'機器人與裝置狀態',exact:true});
+      for (const content of ['Android 手機','移動底盤','網路','視野','安全優先']) await expect(dialog).toContainText(content);
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
+      await expect(entry).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(dialog).toBeVisible();
+      await page.getByRole('button',{name:'關閉',exact:true}).click();
+      await expect(dialog).toHaveCount(0);
+      await expect(entry).toBeFocused();
+    }
   }
   await page.evaluate(() => { document.documentElement.style.fontSize = '100%'; });
   const account = page.locator(".account-menu"); await account.locator(":scope > summary").click();

@@ -294,6 +294,19 @@ test('device is a standalone sidebar page and retains the existing device cards'
   await click('機器人與裝置');
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'機器人與裝置');
   assert.deepEqual([...container.querySelectorAll('.section-card strong')].map(e=>e.textContent),['裝置狀態','移動與視野','離線與同步']);
+  for (const label of ['裝置狀態', '移動與視野', '離線與同步']) {
+    const entry = [...container.querySelectorAll('.section-card')].find(button => button.querySelector('strong').textContent === label);
+    entry.focus();
+    await act(async () => entry.click());
+    const dialog = container.querySelector('[role="dialog"]');
+    assert.ok(dialog, `${label} opens the existing device dialog`);
+    assert.equal(dialog.getAttribute('aria-label'), '機器人與裝置狀態');
+    for (const content of ['Android 手機', '移動底盤', '網路', '視野', '安全優先']) assert.ok(dialog.textContent.includes(content), content);
+    await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', {key:'Escape', bubbles:true})));
+    assert.equal(container.querySelector('[role="dialog"]'), null);
+    assert.ok(document.activeElement === entry, 'focus returns to the activated device card');
+    assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '機器人與裝置');
+  }
   await click('設定與隱私');
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'設定與隱私');
   assert.match(container.querySelector('.settings-page-stack').textContent,/相機/);
