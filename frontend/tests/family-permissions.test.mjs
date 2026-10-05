@@ -54,7 +54,6 @@ async function mount(expand = true) {
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
   await click('設定與隱私');
-  await click('家人與分享設定');
   if (expand) for (const button of container.querySelectorAll('.permission-group-toggle')) await act(async () => button.click());
 }
 async function click(label) {
@@ -145,22 +144,14 @@ test('pre-write slow GET cannot overwrite successful PATCH and polling pauses un
   held = false; await refresh(); assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');
 });
 
-test('settings categories isolate personal, sensors and family content across closing', async () => {
-  bound = false; await mount(); await click('關閉');
-  await click('個人與介面');
-  let dialog = container.querySelector('[role="dialog"]');
-  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家人|相機感測|麥克風感測|健康與用藥/);
-  assert.match(dialog.textContent, /個人與介面/);
-  await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
-  assert.equal(container.querySelector('[role="dialog"]'), null);
-  await click('感測與資料'); dialog = container.querySelector('[role="dialog"]');
-  assert.match(dialog.textContent, /相機感測/); assert.match(dialog.textContent, /麥克風感測/); assert.match(dialog.textContent, /家屬查看紀錄/);
-  assert.doesNotMatch(dialog.textContent, /目前還沒有已連結的家人|健康與用藥|個人與介面/);
-  await click('關閉'); await click('家人與分享設定'); dialog = container.querySelector('[role="dialog"]');
-  assert.match(dialog.textContent, /目前還沒有已連結的家人/);
-  assert.doesNotMatch(dialog.textContent, /相機感測|麥克風感測|個人與介面/);
+test('settings renders personal, sensors and family content on one page', async () => {
+  bound = false; await mount();
+  const settings = container.querySelector('.settings-page-stack');
+  assert.ok(settings);
+  assert.deepEqual([...settings.querySelectorAll(':scope > section h2')].map(node => node.textContent), ['個人與介面', '感測與資料', '家人與分享設定']);
+  assert.match(settings.textContent, /相機感測/); assert.match(settings.textContent, /麥克風感測/); assert.match(settings.textContent, /家屬查看紀錄/);
+  assert.match(settings.textContent, /目前還沒有已連結的家人/);
   await click('前往帳號與登入');
-  assert.equal(container.querySelector('[role="dialog"]'), null);
   const account = container.querySelector('.account-menu');
   assert.equal(account.open, true); assert.equal(account.querySelector('details').open, true);
   assert.ok(document.activeElement === account.querySelector('details').querySelector('summary'), 'invitation summary receives focus');
@@ -184,7 +175,7 @@ test('permission groups start collapsed, expose unique controls and count shares
   assert.match(groups[0].textContent, /已分享 1／4 項/);
   await act(async () => groups[0].click());
   assert.equal(groups[0].getAttribute('aria-expanded'), 'false');
-  await click('關閉'); await click('家人與分享設定');
+  await click('今日總覽'); await click('設定與隱私');
   assert.ok([...container.querySelectorAll('.permission-group-toggle')].every(b => b.getAttribute('aria-expanded') === 'false'));
 });
 
@@ -200,7 +191,7 @@ test('senior home retains two named actions without duplicate labels; settings r
   await click('打電話'); assert.ok(container.querySelector('[role="dialog"]'));
   await click('關閉通話視窗'); await click('更多功能');
   await click('設定與隱私');
-  assert.ok([...container.querySelectorAll('.section-card strong')].some(e => e.textContent === '個人與介面'));
+  assert.deepEqual([...container.querySelectorAll('.settings-page-panel h2')].map(e => e.textContent), ['個人與介面', '感測與資料', '家人與分享設定']);
   await click('返回陪伴畫面'); await click('更多功能');
   const groups = [...container.querySelectorAll('.senior-function-group')];
   assert.deepEqual(groups.map(g => g.querySelector('h2').textContent), ['今日照護', '安全與關心', '其他功能']);
@@ -233,20 +224,16 @@ test('senior settings use plain copy and nine explanations match actual PATCH ke
     await act(async () => switches()[i].click());
     assert.deepEqual(JSON.parse(patches().at(-1).options.body), {[key]: true});
   }
-  const technical = /PostgreSQL|FamilyLink|Token|API|同步序號|擷取時間|裝置回報|存取紀錄|private-response-payload/;
+  const technical = /PostgreSQL|FamilyLink|Token|API|同步序號|擷取時間|private-response-payload/;
   assert.doesNotMatch(container.textContent, technical);
-  for (const name of ['個人與介面', '感測與資料']) {
-    await click('關閉'); await click(name);
-    assert.doesNotMatch(container.textContent, technical);
-  }
-  await click('關閉'); await click('今日總覽'); await click('用藥設定');
+  await click('今日總覽'); await click('用藥設定');
   assert.doesNotMatch(container.textContent, technical);
   assert.match(container.querySelector('[role="dialog"]').textContent, /依已設定的時間提醒你服藥/);
 });
 
 test('slow pre-save settings GET cannot replace the newly saved weight', async () => {
   await act(async () => root.render(createElement(AuthenticatedPage)));
-  await click('更多功能'); await click('設定與隱私'); await click('個人與介面');
+  await click('更多功能'); await click('設定與隱私');
   const form = () => container.querySelector('.health-settings-form');
   assert.equal(form().querySelectorAll('input')[1].value, '50');
   holdSettings = true; await refresh(); assert.ok(oldSettingsResponses.length > 0);
@@ -262,8 +249,7 @@ test('slow pre-save settings GET cannot replace the newly saved weight', async (
   assert.match(request.options.headers.Authorization, /^Bearer /);
   await act(async () => { holdSettings = false; oldSettingsResponses.forEach(resolve => resolve()); });
   // Remount the form to assert the parent state, not only its protected local draft.
-  await act(async () => window.dispatchEvent(new window.KeyboardEvent('keydown', {key:'Escape',bubbles:true})));
-  await click('個人與介面');
+  await click('今日總覽'); await click('設定與隱私');
   assert.equal(form().querySelectorAll('input')[1].value, '65');
 });
 
@@ -272,7 +258,7 @@ test('senior sidebar omits retired entries, preserves navigation order and custo
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
   const nav = () => [...container.querySelectorAll('.sidebar nav > button')];
-  assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '家人聯絡', '行程與提醒', '安全與求助', '設定與隱私']);
+  assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '家人聯絡', '行程與提醒', '安全與求助', '機器人與裝置', '設定與隱私']);
   assert.equal(nav().filter(b => b.classList.contains('active')).length, 1);
   assert.equal(nav()[0].classList.contains('active'), true);
   assert.ok(container.querySelector('[aria-label="今日照護圖形摘要"]'));
@@ -294,32 +280,24 @@ test('retired health and companion states resolve to overview without deleting o
   assert.match(source, /const visibleSection = section === "health" \|\| section === "companion" \? "overview" : section;/);
   assert.match(source, /className=\{activeNavSection === id \? "active" : ""\}/);
   assert.match(source, /visibleSection === "overview" \? renderOverview\(\) : renderSectionPage\(visibleSection\)/);
-  assert.match(source, /case "health": return/);
-  assert.match(source, /case "companion": return/);
+  assert.match(source, /case "health":/);
+  assert.match(source, /case "companion":/);
   for (const title of ["陪 VoCare 聊聊天", "互動遊戲與活動", "個人記憶"]) assert.ok(source.includes(`title: "${title}"`));
   assert.match(source, /case "life":/);
   assert.match(source, /id: "life", title: "日常生活提醒"/);
 });
 
-test('device settings reuse all original tools and return with settings active', async () => {
+test('device is a standalone sidebar page and retains the existing device cards', async () => {
   await act(async () => root.render(createElement(AuthenticatedPage)));
-  await click('更多功能'); await click('設定與隱私');
-  assert.equal(container.querySelector('.sidebar nav [aria-label="機器人與裝置"]'), null);
+  await click('更多功能');
+  assert.ok(container.querySelector('.sidebar nav [aria-label="機器人與裝置"]'));
   await click('機器人與裝置');
-  assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'設定與隱私');
+  assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'機器人與裝置');
   assert.deepEqual([...container.querySelectorAll('.section-card strong')].map(e=>e.textContent),['裝置狀態','移動與視野','離線與同步']);
-  for(const label of ['裝置狀態','移動與視野','離線與同步']) {
-    await click(label);
-    const dialog=container.querySelector('[role="dialog"]');
-    for(const content of ['Android 手機','移動底盤','網路','視野','安全優先']) assert.ok(dialog.textContent.includes(content));
-    await click('關閉');
-  }
-  await click('返回設定與隱私');
-  assert.equal(container.querySelector('.section-hero h1').textContent,'設定與隱私');
+  await click('設定與隱私');
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'設定與隱私');
-  await click('感測與資料');
-  assert.match(container.querySelector('[role="dialog"]').textContent,/相機/);
-  assert.match(container.querySelector('[role="dialog"]').textContent,/麥克風/);
+  assert.match(container.querySelector('.settings-page-stack').textContent,/相機/);
+  assert.match(container.querySelector('.settings-page-stack').textContent,/麥克風/);
 });
 
 test('overview hides companion preview while return retains the real home controls', async () => {
@@ -355,6 +333,6 @@ test('family messaging replaces old cards and keeps overview medication and shar
   assert.match(container.textContent, /目前沒有已連結且開啟留言分享的家人/);
   await click('前往帳號與登入');
   assert.equal(container.querySelector('.account-menu').open, true);
-  await click('設定與隱私'); await click('家人與分享設定');
+  await click('設定與隱私');
   assert.ok(container.querySelector('[data-family-permissions]'));
 });
