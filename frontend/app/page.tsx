@@ -107,7 +107,7 @@ const permissionOptions: { key: FamilyPermissionField; title: string; copy: stri
   { key: "can_view_schedule", title: "行程與提醒", copy: "讓家人查看行程、提醒及完成情況" },
   { key: "can_view_life_status", title: "每日生活回報", copy: "讓家人查看飲水、飲食、睡眠與身體狀況" },
   { key: "can_view_safety_status", title: "平安狀態", copy: "讓家人查看平安回報與安全確認" },
-  { key: "can_receive_alerts", title: "警報與求助通知", copy: "發生求助或警報時通知家人" },
+  { key: "can_receive_alerts", title: "警報與求助紀錄", copy: "讓家人查看警報與求助紀錄，不代表推播或簡訊" },
   { key: "can_use_messages", title: "留言與聯絡", copy: "讓你和家人互相留言及聯絡" },
   { key: "can_view_device", title: "裝置狀態", copy: "讓家人查看裝置的電量、充電與網路狀態" },
   { key: "can_view_location", title: "位置資料", copy: "讓家人查看你分享的位置與定位時間" },
@@ -372,6 +372,9 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [settingsSection, setSettingsSection] = useState<SettingsSection | null>(null);
   const accountEntryRequested = useRef(false);
+  const pageAlive = useRef(true);
+  const helpWrite = useRef(false);
+  useEffect(() => { pageAlive.current = true; return () => { pageAlive.current = false; }; }, []);
   const [activeTool, setActiveTool] = useState<ToolId | null>(null);
   const [toast, setToast] = useState("");
   const [voiceState, setVoiceState] = useState<"idle" | "listening" | "thinking" | "reply">("idle");
@@ -1133,6 +1136,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     ++syncGeneration.current;
     try {
       const updated = await vocareApi.updateFamilyLink(seniorSession, seniorId, memberId, changes);
+      if (!pageAlive.current) throw new Error("登入狀態已變更");
       ++syncGeneration.current;
       if (memberId === familyMemberId) {
         setFamilyPermissions(updated);
@@ -1240,6 +1244,8 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       showToast("目前無法送出求助，請直接聯絡身邊的人");
       return false;
     }
+    if (helpWrite.current) return false;
+    helpWrite.current = true;
     try {
       await vocareApi.createCheckIn(seniorSession, {
         senior_id: seniorId,
@@ -1247,15 +1253,16 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
         help_type: helpType,
         note,
       });
+      if (!pageAlive.current) return false;
       showToast("求助已記錄；若有危險，請立即聯絡身邊的人或撥打 119");
       if (familySession) {
         void syncSharedData().catch(() => undefined);
       }
       return true;
     } catch (error) {
-      showApiError(error, "暫時無法確認求助是否已送出，請直接聯絡身邊的人。");
+      if (pageAlive.current) showApiError(error, "暫時無法確認求助是否已送出，請直接聯絡身邊的人。");
       return false;
-    }
+    } finally { helpWrite.current = false; }
   }
 
   async function handleAlert(alert: ApiAlert, status: "acknowledged" | "resolved") {
@@ -1564,7 +1571,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
               <div>
                 <p className="eyebrow">SENSORS & DATA</p>
                 <h2>感測與資料</h2>
-                <p>控制裝置感測功能，並查看家屬資料存取紀錄。</p>
+                <p>控制裝置感測功能，並查看家人的查看紀錄。</p>
               </div>
             </header>
 
@@ -2134,6 +2141,14 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     }
   }
 
+  function openAccountInvitation() {
+    const account = document.querySelector<HTMLDetailsElement>(".account-menu");
+    const invitation = account?.querySelector<HTMLDetailsElement>("details");
+    if (account) account.open = true;
+    if (invitation) invitation.open = true;
+    (invitation ?? account)?.querySelector<HTMLElement>("summary")?.focus();
+  }
+
   useEffect(() => {
     if (overlay !== null || !accountEntryRequested.current) return;
     accountEntryRequested.current = false;
@@ -2218,7 +2233,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       {medicationError && <p role="alert">{medicationError}</p>}
       <div className="confirm-buttons"><button disabled={medicationSaving} onClick={closeOverlay}>取消</button><button disabled={medicationSaving} onClick={() => void deactivateMedication()}>{medicationSaving ? "正在停用…" : "確認停用"}</button></div>
     </AccessibleDialog></div>}
-    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="求助確認" className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol"><CircleAlert /></span><p className="eyebrow">HELP</p><h2 aria-live="assertive">{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : helpStep === "family" ? "確認通知的家人" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 Demo 通話流程")) { startEmergencyDemo(); } }}><Phone /><span><strong>需要緊急協助</strong><small>通知家屬並進入 119 Demo 通話流程</small></span></button><button onClick={async () => { if (await submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況")) setHelpStep("assess"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>先通知家屬，再確認危險狀況</small></span></button><button onClick={() => setHelpStep("family")}><Users /><span><strong>請家人來幫我</strong><small>確認要通知的家人</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : helpStep === "family" && seniorSession ? <FamilyHelpRequest key={seniorId} session={seniorSession} seniorId={seniorId} onBack={() => setHelpStep("choose")} /> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話僅為 Demo。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { if (await submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助")) { startEmergencyDemo(); } }}><Phone />有，需要緊急協助</button><button onClick={() => setHelpStep("family")}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</AccessibleDialog></div>}
+    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="求助確認" className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol"><CircleAlert /></span><p className="eyebrow">HELP</p><h2 aria-live="assertive">{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : helpStep === "family" ? "確認通知的家人" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 Demo 通話流程"); }}><Phone /><span><strong>需要緊急協助</strong><small>立即查看 119 求助指引（通話僅為 Demo）</small></span></button><button onClick={async () => { setHelpStep("assess"); void submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>立即確認危險狀況，並嘗試記錄求助</small></span></button><button onClick={() => setHelpStep("family")}><Users /><span><strong>請家人來幫我</strong><small>確認要通知的家人</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : helpStep === "family" && seniorSession ? <FamilyHelpRequest key={seniorId} session={seniorSession} seniorId={seniorId} onBack={() => setHelpStep("choose")} /> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話僅為 Demo。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助"); }}><Phone />有，需要緊急協助</button><button onClick={() => setHelpStep("family")}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</AccessibleDialog></div>}
 
     {overlay === "medication-reminder" && dueNotification && <div className="overlay medication-reminder-overlay"><AccessibleDialog aria-label="到期提醒" className="dialog medication-reminder-dialog"><span className="reminder-pill">{dueNotification.source_type === "medication" ? <Pill /> : <CalendarClock />}</span><p className="eyebrow">{dueNotification.source_type === "medication" ? "MEDICATION REMINDER" : "SCHEDULE REMINDER"}</p><h2>{dueNotification.source_type === "medication" ? "吃藥時間到了" : dueNotification.title}</h2>{dueNotification.source_type === "medication" ? <><strong>{dueNotification.medication_name}・{dueNotification.dosage}</strong><p>使用方式：{dueNotification.instruction ?? "請依照藥袋或醫囑使用"}</p><p>原定時間：{formatUiTime(dueNotification.scheduled_at)}</p><p>備註：{dueNotification.note || "無"}</p></> : <><strong>{formatUiTime(dueNotification.scheduled_at)}{dueNotification.location ? `・${dueNotification.location}` : ""}</strong><p>備註：{dueNotification.description || "無"}</p></>}<button className="repeat-reminder" onClick={() => speakReminderNotification(dueNotification)}><Volume2 />再說一次</button><div className="medication-reminder-actions">{dueNotification.source_type === "medication" ? <><button onClick={() => void handleReminderNotification(dueNotification, "taken")}><Check />已服用</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button><button onClick={() => void handleReminderNotification(dueNotification, "skipped")}><X />略過</button></> : <><button onClick={() => void handleReminderNotification(dueNotification, "completed")}><Check />我知道了</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button></>}</div></AccessibleDialog></div>}
 

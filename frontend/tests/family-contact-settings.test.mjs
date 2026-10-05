@@ -49,7 +49,7 @@ test('primary selection sends one safety record and only its specified message a
  links[9].emergency_priority=1;links[8].emergency_priority=2;await help();assert.equal(host.querySelector('select').value,'9');assert.equal(posts().length,0);assert.match(host.textContent,/主要緊急聯絡人：合成乙（女兒）/);
  held=true;await click('確認通知家人');await click('確認通知家人');assert.doesNotMatch(host.textContent,/已通知/);
  await act(async()=>{held=false;release();});
- assert.equal(posts().length,2);assert.equal(JSON.parse(posts()[1].options.body).family_member_id,9);assert.match(host.textContent,/已通知合成乙/);
+ assert.equal(posts().length,2);assert.equal(JSON.parse(posts()[1].options.body).family_member_id,9);assert.match(host.textContent,/已記錄求助，並已傳送訊息給合成乙/);
 });
 test('backup alone is explicit and no priority never defaults to first family',async()=>{
  links[10].emergency_priority=2;await help();assert.equal(host.querySelector('select').value,'10');assert.match(host.textContent,/備用緊急聯絡人/);
@@ -59,7 +59,33 @@ test('backup alone is explicit and no priority never defaults to first family',a
 test('partial failure never claims notified and does not repeat successful safety record',async()=>{
  links[8].emergency_priority=1;messageFail=true;await help();await click('確認通知家人');assert.match(host.textContent,/求助已記錄，但無法確認家人是否收到，請直接聯絡身邊的人/);assert.doesNotMatch(host.textContent,/已通知/);await click('確認通知家人');assert.equal(posts().length,2);
 });
-test('safety failure prevents message; revoked messaging prevents any request',async()=>{
- links[8].emergency_priority=1;recordFail=true;await help();await click('確認通知家人');assert.equal(posts().length,1);assert.doesNotMatch(host.textContent,/已通知/);
- await act(async()=>root.render(null));recordFail=false;links[8].can_use_messages=false;calls=[];await help();await click('確認通知家人');assert.equal(posts().length,0);assert.match(host.textContent,/尚未開啟/);
+test('safety and message results are independent; denied messaging still records safety',async()=>{
+ links[8].emergency_priority=1;recordFail=true;await help();await click('確認通知家人');assert.equal(posts().length,2);assert.match(host.textContent,/訊息已傳送.*無法確認求助紀錄/);
+ await act(async()=>root.render(null));recordFail=false;links[8].can_use_messages=false;calls=[];await help();await click('確認通知家人');assert.equal(posts().length,1);assert.ok(posts()[0].url.endsWith('/check-ins'));assert.match(host.textContent,/求助已記錄，但目前無法傳送訊息給合成甲/);
+});
+
+test('unmount during safety write prevents later message and stale success', async()=>{
+ links[8].emergency_priority=1;
+ const original=globalThis.fetch;let finish;
+ globalThis.fetch=async(url,options)=>{if(url.endsWith('/check-ins')){calls.push({url,options});await new Promise(resolve=>finish=resolve);return Response.json({id:1});}return original(url,options);};
+ await help();await click('確認通知家人');assert.ok(finish);
+ await act(async()=>root.render(null));
+ await act(async()=>finish());
+ assert.equal(posts().length,1);assert.equal(host.textContent,'');
+});
+
+test('old family load cannot replace a different senior session',async()=>{
+ const original=globalThis.fetch;let finish;
+ globalThis.fetch=async(url,options)=>{if(url.includes('family-members?senior_id=3')){await new Promise(resolve=>finish=resolve);return Response.json(members);}if(url.includes('family-members?senior_id=4'))return Response.json([]);return original(url,options);};
+ await help();
+ await act(async()=>root.render(createElement(FamilyHelpRequest,{session:{...session,profileId:4},seniorId:4,onBack:()=>{}})));
+ await act(async()=>finish());
+ assert.match(host.textContent,/目前沒有已連結的家人/);assert.doesNotMatch(host.textContent,/合成甲|合成乙|合成丙/);
+});
+
+test('failed permission lookup cannot prevent safety recording',async()=>{
+ links[8].emergency_priority=1;await help();const original=globalThis.fetch;
+ globalThis.fetch=async(url,options)=>url.includes('family-links/')?Response.json({}, {status:403}):original(url,options);
+ await click('確認通知家人');assert.equal(posts().length,1);assert.ok(posts()[0].url.endsWith('/check-ins'));
+ assert.match(host.textContent,/求助已記錄，但無法確認家人是否收到/);
 });

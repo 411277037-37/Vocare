@@ -401,13 +401,37 @@ class VoCareService:
         )
 
     def authorize_message_participant(
-        self, user: AuthUser, senior_id: int, family_member_id: int
-    ) -> None:
-        if user.role == "senior" and user.profile_id != senior_id:
-            raise AuthorizationError("只能以自己的長者身分收發留言")
-        if user.role == "family" and user.profile_id != family_member_id:
-            raise AuthorizationError("只能以自己的家屬身分收發留言")
-        self.authorize_senior_access(user, senior_id, "messages", "messages")
+            self, user: AuthUser, senior_id: int, family_member_id: int
+        ) -> None:
+            if user.role == "senior":
+                if user.profile_id != senior_id:
+                    raise AuthorizationError("只能以自己的長者身分收發留言")
+
+                with transaction(self.session_factory) as session:
+                    link = self._require_link(
+                        session,
+                        senior_id,
+                        family_member_id,
+                    )
+                    if not link.can_use_messages:
+                        raise AuthorizationError(
+                            "尚未開啟與這位家人的留言分享"
+                        )
+                return
+
+            if user.role == "family":
+                if user.profile_id != family_member_id:
+                    raise AuthorizationError("只能以自己的家屬身分收發留言")
+
+                self.authorize_senior_access(
+                    user,
+                    senior_id,
+                    "messages",
+                    "messages",
+                )
+                return
+
+            raise AuthorizationError("目前登入身分無法使用留言功能")
 
     def list_accessible_seniors(self, user: AuthUser) -> list[dict[str, Any]]:
         with transaction(self.session_factory) as session:
