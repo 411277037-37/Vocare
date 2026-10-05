@@ -42,7 +42,7 @@ test("visual care: real water updates, focused cards, responsive cards and uncha
   await page.reload();
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-  await page.getByRole("button", { name: /個人與介面/ }).click();
+  await expect(page.getByRole("heading", { name: "個人與介面", exact: true })).toBeVisible();
   await expect(form.getByLabel("身高（cm）")).toHaveValue("170.5");
   await expect(form.getByLabel("體重（kg）")).toHaveValue("65");
   await expect(form.getByLabel("常用水杯容量")).toHaveValue("200");

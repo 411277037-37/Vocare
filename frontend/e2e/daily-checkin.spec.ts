@@ -66,20 +66,17 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   const axe = await new AxeBuilder({ page }).include(".daily-checkin").analyze();
   expect(axe.violations.filter(v => ["critical", "serious"].includes(v.impact ?? "")).map(v => v.id)).toEqual([]);
   await page.evaluate(() => { document.documentElement.style.fontSize = "100%"; });
-  await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+  await page.getByRole("button", { name: "機器人與裝置", exact: true }).click();
   for (const scale of [1, 2]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(factor => { document.documentElement.style.fontSize = `${factor * 100}%`; }, scale);
-    const entry = page.getByRole("button", { name: /装置管理|裝置管理/ });
+    const entry = page.getByRole("button", { name: /裝置狀態.*手機/ });
     await entry.focus(); await page.keyboard.press("Enter");
-    await expect(page.locator('.sidebar nav .active')).toHaveAttribute('aria-label', '設定與隱私');
+    await expect(page.locator('.sidebar nav .active')).toHaveAttribute('aria-label', '機器人與裝置');
     await expect(page.locator('.section-card')).toHaveCount(3);
     expect(await page.locator('.content-inner').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-    await page.getByRole('button', { name: /裝置狀態.*手機/ }).click();
     await expect(page.getByRole('dialog')).toContainText('Android 手機');
     await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: '返回設定與隱私', exact: true }).focus();
-    await page.keyboard.press('Enter');
     await expect(entry).toBeVisible();
   }
   await page.evaluate(() => { document.documentElement.style.fontSize = '100%'; });
