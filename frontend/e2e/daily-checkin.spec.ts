@@ -66,7 +66,9 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   const axe = await new AxeBuilder({ page }).include(".daily-checkin").analyze();
   expect(axe.violations.filter(v => ["critical", "serious"].includes(v.impact ?? "")).map(v => v.id)).toEqual([]);
   await page.evaluate(() => { document.documentElement.style.fontSize = "100%"; });
-  await page.getByRole("button", { name: "機器人與裝置", exact: true }).click();
+  const deviceEntry = page.locator('.sidebar nav button[aria-label="機器人與裝置"]');
+  await deviceEntry.focus();
+  await page.keyboard.press("Enter");
   for (const scale of [1, 2]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(factor => { document.documentElement.style.fontSize = `${factor * 100}%`; }, scale);

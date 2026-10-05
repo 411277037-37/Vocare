@@ -521,7 +521,9 @@ test("senior home: two clean actions retain keyboard access and settings at mobi
       await page.keyboard.press("Escape"); await expect(phone).toBeFocused();
       await actions.getByRole("button", { name: "更多功能", exact: true }).focus();
       await page.keyboard.press("Enter");
-      await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+      const settingsEntry = page.locator('.sidebar nav button[aria-label="設定與隱私"]');
+      await settingsEntry.focus();
+      await page.keyboard.press("Enter");
       await expect(page.getByRole("heading", { name: "個人與介面", exact: true })).toBeVisible();
       await expect(page.getByRole("form", { name: "健康基本資料" })).toBeVisible();
       // Desktop and mobile each expose a return control; use the visible one.
