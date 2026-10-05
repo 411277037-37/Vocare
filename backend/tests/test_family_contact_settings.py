@@ -60,3 +60,22 @@ class FamilyContactSettingsTest(unittest.TestCase):
             self.assertEqual(client.delete(url,headers=owner).status_code,204)
             self.assertEqual(client.patch(url,headers=owner,json={'emergency_priority':1}).status_code,404)
             self.assertEqual(client.patch(f'/api/v1/family-links/{sid}/999999',headers=owner,json={'emergency_priority':1}).status_code,404)
+
+    def test_help_record_survives_denied_message_and_private_target_isolated(self):
+        with TestClient(main.app) as client:
+            sid,owner,_,families=self.accounts(client)
+            target,family=families[0]
+            record=client.post('/api/v1/check-ins',headers=owner,json={'senior_id':sid,'status':'need_help','help_type':'family_assistance'})
+            self.assertEqual(record.status_code,201)
+            payload={'senior_id':sid,'family_member_id':target,'sender_role':'senior','content':'Synthetic assistance request'}
+            self.assertEqual(client.post('/api/v1/messages',headers=owner,json=payload).status_code,403)
+            records=client.get(f'/api/v1/seniors/{sid}/check-ins',headers=owner).json()
+            self.assertIn(record.json()['id'],[r['id'] for r in records])
+            client.patch(f'/api/v1/family-links/{sid}/{target}',headers=owner,json={'can_use_messages':True})
+            self.assertEqual(client.post('/api/v1/messages',headers=owner,json=payload).status_code,201)
+            own=client.get('/api/v1/messages',headers=family,params={'senior_id':sid,'family_member_id':target})
+            self.assertEqual(len(own.json()),1)
+            for other,headers in families[1:]:
+                client.patch(f'/api/v1/family-links/{sid}/{other}',headers=owner,json={'can_use_messages':True})
+                self.assertEqual(client.get('/api/v1/messages',headers=headers,params={'senior_id':sid,'family_member_id':other}).json(),[])
+                self.assertEqual(client.get('/api/v1/messages',headers=headers,params={'senior_id':sid,'family_member_id':target}).status_code,403)

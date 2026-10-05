@@ -367,7 +367,7 @@ export const vocareApi = {
   latestDeviceStatus: (session: ApiSession, seniorId: number) => request<DeviceStatusRecord | null>(`/seniors/${seniorId}/device-status/latest`, {}, session.accessToken),
   accessibleSeniors: (session: ApiSession) => request<{ id: number; name: string }[]>("/seniors", {}, session.accessToken),
   familyMembers: (session: ApiSession, seniorId: number) => request<{ id: number; name: string; relationship_label?: string }[]>(`/family-members?senior_id=${seniorId}`, {}, session.accessToken),
-  createInvitation: (session: ApiSession, seniorId: number) => request<{ invitation_code: string }>(`/seniors/${seniorId}/family-invitations`, { method: "POST", body: JSON.stringify({ expires_in_hours: 1 }) }, session.accessToken),
+  createInvitation: (session: ApiSession, seniorId: number) => request<{ invitation_code: string; expires_at: string }>(`/seniors/${seniorId}/family-invitations`, { method: "POST", body: JSON.stringify({ expires_in_hours: 1 }) }, session.accessToken),
   acceptInvitation: (session: ApiSession, code: string) => request<unknown>("/family-invitations/redeem", { method: "POST", body: JSON.stringify({ invitation_code: code }) }, session.accessToken),
   contacts: (session: ApiSession, seniorId: number) => request<ApiContact[]>(`/seniors/${seniorId}/contacts`, {}, session.accessToken),
   createContact: (session: ApiSession, seniorId: number, payload: ContactInput) => request<ApiContact>(`/seniors/${seniorId}/contacts`, { method: "POST", body: JSON.stringify(payload) }, session.accessToken),
