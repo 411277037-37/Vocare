@@ -14,6 +14,22 @@ from app.security import validate_security_settings
 
 
 class RuntimeConfigurationTest(unittest.TestCase):
+    def test_local_onboarding_example_contains_required_demo_settings(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        env_lines = {
+            key: value
+            for line in (root / ".env.example").read_text().splitlines()
+            if line and not line.startswith("#") and "=" in line
+            for key, value in [line.split("=", 1)]
+        }
+        self.assertGreaterEqual(len(env_lines["JWT_SECRET"]), 32)
+        self.assertEqual(env_lines["DEMO_MODE"], "true")
+        self.assertEqual(env_lines["APP_TIMEZONE"], "Asia/Taipei")
+
+        compose = (root / "compose.local.yaml").read_text()
+        self.assertIn("JWT_SECRET: ${JWT_SECRET:?", compose)
+        self.assertIn("DEMO_MODE: ${DEMO_MODE:-false}", compose)
+
     def test_local_compose_accepts_only_explicit_development_hosts(self) -> None:
         from fastapi import FastAPI
         from fastapi.testclient import TestClient
