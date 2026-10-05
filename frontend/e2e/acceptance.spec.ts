@@ -85,14 +85,13 @@ test("accessibility: core care screens, forms, emergency dialog and enlarged tex
   await login(senior.page, senior);
   await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
   await audit(senior.page, "senior-overview");
-  await senior.page.getByRole("button", { name: "用藥與健康", exact: true }).click();
-  await senior.page.getByRole("button", { name: /生活狀態確認/ }).click();
+  await senior.page.getByRole("button", { name: "行程與提醒", exact: true }).click();
+  await senior.page.getByRole("button", { name: /日常生活提醒/ }).click();
   await audit(senior.page, "water");
   await senior.page.keyboard.press("Escape");
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-  await senior.page.getByRole("button", { name: /家人與分享設定/ }).click();
-  await audit(senior.page, "permissions");
-  await senior.page.keyboard.press("Escape");
+  await expect(senior.page.getByRole("heading", { name: "家人與分享設定", exact: true })).toBeVisible();
+  await audit(senior.page, "settings");
   await senior.page.getByRole("button", { name: "返回陪伴畫面", exact: true }).first().click();
   await senior.page.getByRole("button", { name: /我需要幫助/ }).click();
   await audit(senior.page, "help");
@@ -125,8 +124,8 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   await expect(family.page.getByText("長者尚未授權照護總覽", { exact: true })).toBeVisible();
   await login(senior.page, senior);
   await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
-  await senior.page.getByRole("button", { name: "用藥與健康", exact: true }).click();
-  await senior.page.getByRole("button", { name: /生活狀態確認/ }).click();
+  await senior.page.getByRole("button", { name: "行程與提醒", exact: true }).click();
+  await senior.page.getByRole("button", { name: /日常生活提醒/ }).click();
   const water = senior.page.getByRole("dialog");
   await water.getByLabel("自訂飲水量").fill("200");
   await water.getByRole("button", { name: "新增飲水紀錄", exact: true }).click();
@@ -144,10 +143,10 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   }
   await senior.page.keyboard.press("Escape");
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-  await senior.page.getByRole("button", { name: /家人與分享設定/ }).click();
-  await senior.page.getByRole("dialog").getByRole("button", { name: /日常照護.*展開/ }).click();
+  const permissions = senior.page.locator("[data-family-permissions]");
+  await permissions.getByRole("button", { name: /日常照護.*展開/ }).click();
   for (const name of ["每日生活回報", "照護總覽"]) {
-    const toggle = senior.page.getByRole("dialog").getByRole("button", { name: new RegExp(name) });
+    const toggle = permissions.getByRole("button", { name: new RegExp(name) });
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
@@ -522,11 +521,11 @@ test("senior home: two clean actions retain keyboard access and settings at mobi
       await page.keyboard.press("Escape"); await expect(phone).toBeFocused();
       await actions.getByRole("button", { name: "更多功能", exact: true }).focus();
       await page.keyboard.press("Enter");
-      await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-      await expect(page.getByRole("button", { name: /個人與介面/ })).toBeVisible();
-      await page.getByRole("button", { name: /個人與介面/ }).click();
-      await expect(page.getByRole("dialog", { name: "個人與介面", exact: true })).toBeVisible();
-      await page.keyboard.press("Escape");
+      const settingsEntry = page.locator('.sidebar nav button[aria-label="設定與隱私"]');
+      await settingsEntry.focus();
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("heading", { name: "個人與介面", exact: true })).toBeVisible();
+      await expect(page.getByRole("form", { name: "健康基本資料" })).toBeVisible();
       // Desktop and mobile each expose a return control; use the visible one.
       await page.getByRole("button", { name: "返回陪伴畫面", exact: true }).filter({ visible: true }).click();
     }

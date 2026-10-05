@@ -35,7 +35,18 @@ function Settings({session, seniorId, options, groups, onSave, onInvite}: Props)
     } catch { if (alive.current && generation === sequence.current) { setFamilies([]); setError("暫時無法取得分享設定，請稍後再試。"); } }
     finally { if (alive.current && generation === sequence.current) setLoaded(true); }
   }, [session, seniorId]);
-  useEffect(() => { alive.current = true; void load(); const timer = window.setInterval(() => void load(), 5000); const focus = () => void load(); window.addEventListener("focus", focus); return () => { alive.current = false; window.clearInterval(timer); window.removeEventListener("focus", focus); }; }, [load]);
+  useEffect(() => {
+    alive.current = true;
+    const refresh = () => void load();
+    queueMicrotask(refresh);
+    const timer = window.setInterval(refresh, 5000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      alive.current = false;
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [load]);
   async function save(id: number, changes: FamilyLinkChanges) {
     if (lock.current) return;
     lock.current = true; ++sequence.current; setBusy(true); setStatus(current => ({...current,[id]:"儲存中…"}));

@@ -18,11 +18,10 @@ test("telemetry permissions: location revoke clears coordinates while device rem
   await login(senior.page, senior);
   await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-  await senior.page.getByRole("button", { name: /家人與分享設定/ }).click();
-  const dialog = senior.page.getByRole("dialog", { name: "家人與分享設定", exact: true });
-  await dialog.getByRole("button", { name: /安全與裝置.*展開/ }).click();
+  const permissionsPanel = senior.page.locator("[data-family-permissions]");
+  await permissionsPanel.getByRole("button", { name: /安全與裝置.*展開/ }).click();
   for (const name of ["位置資料", "裝置狀態"]) {
-    const toggle = dialog.getByRole("button", { name: new RegExp(name) });
+    const toggle = permissionsPanel.getByRole("button", { name: new RegExp(name) });
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     const saved = senior.page.waitForResponse(response => response.url().endsWith(`/family-links/${senior.id}/${family.id}`) && response.request().method() === "PATCH" && response.ok());
     await toggle.click();
@@ -46,7 +45,7 @@ test("telemetry permissions: location revoke clears coordinates while device rem
   };
   await verifyDevice();
 
-  const locationToggle = dialog.getByRole("button", { name: /位置資料/ });
+  const locationToggle = permissionsPanel.getByRole("button", { name: /位置資料/ });
   await locationToggle.click();
   await expect(locationToggle).toHaveAttribute("aria-pressed", "false");
   const permissions = await value(`family-links/${senior.id}/${family.id}`, senior.token);

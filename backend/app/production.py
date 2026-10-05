@@ -8,7 +8,7 @@ from sqlalchemy.engine import make_url
 
 def weak_secret(value, minimum=32):
     return (len(value) < minimum or len(set(value)) < 10 or bool(re.fullmatch(r"(.{1,16})\1+", value)) or
-            any(word in value.lower() for word in ("changeme", "secret", "development", "password", "example", "vocare_password")))
+            any(word in value.lower() for word in ("changeme", "secret", "development", "password", "example", "vocare_password", "local-demo-only-")))
 
 
 def https_origin(value):

@@ -1491,6 +1491,14 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
       </>
     );
   }
+  function openAccountInvite() {
+    const account = document.querySelector<HTMLDetailsElement>(".account-menu");
+    if (!account) return;
+    account.open = true;
+    const invitation = account.querySelector<HTMLDetailsElement>("details");
+    if (invitation) invitation.open = true;
+    (invitation ?? account).querySelector<HTMLElement>("summary")?.focus();
+  }
   function renderSettingsPage() {
     const visibleAccessLogs = showAllAccessLogs
       ? accessLogs
@@ -1712,10 +1720,7 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
                   options={permissionOptions}
                   groups={permissionGroups}
                   onSave={updateFamilyPermission}
-                  onInvite={() => {
-                    accountEntryRequested.current = true;
-                    closeOverlay();
-                  }}
+                  onInvite={openAccountInvite}
                 />
               ) : (
                 <p>家人只能查看自己的分享設定，不能修改。</p>
@@ -1730,12 +1735,9 @@ function HomePage({ session, seniorId, familyMemberId }: { session: LoginSession
     if (id === "settings") {
       return renderSettingsPage();
     }
-    if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={() => {
-      const account = document.querySelector<HTMLDetailsElement>(".account-menu");
-      if (account) { account.open = true; const invitation = account.querySelector<HTMLDetailsElement>("details"); if (invitation) invitation.open = true; (invitation ?? account).querySelector<HTMLElement>("summary")?.focus(); }
-    }} />;
+    if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} />;
     const info = sectionInfo[id];
-    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} ><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
+    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
 
   function renderFamilyOverview() {
