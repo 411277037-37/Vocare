@@ -59,17 +59,27 @@ docker compose -f compose.local.yaml up --build
 
 ## 團隊共用 development database（選用）
 
-本機 Docker PostgreSQL 仍是預設且最安全的開發方式。需要共用開發資料時，先向專案負責人取得 **shared-dev 專用**的資料庫角色、連線字串與 JWT secret；不要使用 production 憑證，也不要把任何 connection string 貼到 issue、聊天、log 或 Git。
+本機 Docker PostgreSQL 仍是預設且最安全的開發方式。需要共用開發資料時，向專案負責人取得 `vocare_app` 使用的 **Neon runtime pooled `DATABASE_URL`**。`vocare_app` 是 backend 連 PostgreSQL 的帳號，不是 VoCare 網頁登入帳號；一般組員不應取得 `neondb_owner` 或 migration URL。
 
-在 `backend/.env` 設定 `APP_ENV=shared-dev`、`DATABASE_URL` 與必要的後端 Secret。該檔案已被 Git 忽略。Neon runtime URL 可使用 pooled endpoint；只有獲授權執行 migration 的維護者才設定 direct/unpooled `MIGRATION_DATABASE_URL`。未設定後者時 Alembic維持沿用 `DATABASE_URL` 的相容行為。
-
-在 `backend` 目錄執行下列唯讀檢查；它只做連線、`SELECT 1`、Alembic revision 與必要資料表檢查，不會 seed 或修改資料：
+新組員使用下列流程；設定程式會隱藏輸入、產生每台電腦自己的安全 `JWT_SECRET`，並保留既有 OpenAI、SMTP 等本機設定：
 
 ```bash
-python scripts/verify_shared_database.py
+git switch main
+git fetch origin
+git pull --ff-only origin main
+git status
+git switch -c feature/功能名稱
+./setup-shared-dev.sh
+./start-shared-dev.sh
 ```
 
-shared-dev 禁止 `seed_demo.py`、`ensure_demo.py`、`reset-demo` 與 `verify_local_stack.py` 等會建立、清除或寫入展示資料的工具。測試仍只能指向名稱以 `_test` 結尾的隔離資料庫。
+`setup-shared-dev.sh` 只建立或更新被 Git 忽略的 `backend/.env`，不執行 migration、seed 或 reset。`start-shared-dev.sh` 不啟動本機 PostgreSQL，會先執行唯讀的連線與 schema 驗證，再啟動 frontend 與 backend。結束時執行 `./stop-shared-dev.sh`。
+
+必要 Secret 只有專案負責人提供的 runtime `DATABASE_URL`；JWT 由每台電腦自行產生。若要測試 AI 或寄信功能，再個別向負責人取得開發用 `OPENAI_API_KEY` 或 SMTP 憑證並填入 `backend/.env`，不可共用 production Secret。
+
+所有組員連到同一個 Neon shared-dev，因此 A 電腦建立的 VoCare 測試帳號可在 B 電腦登入。每台電腦可以有不同的 `JWT_SECRET`；這會使其他電腦簽發的既有登入 Token 失效，但不影響資料庫帳號。shared-dev 只放測試或合成資料，禁止放真人個資或醫療資料。
+
+絕對不要把 `DATABASE_URL`、JWT、API Key、`.env` 貼到 issue、聊天、log 或 GitHub。只有 migration 維護者才可在 `backend/.env` 手動保留 direct/unpooled `MIGRATION_DATABASE_URL`；一般組員的設定程式不會建立它。shared-dev 也禁止 `seed_demo.py`、`ensure_demo.py`、`reset-demo` 與 `verify_local_stack.py` 等寫入式工具。測試仍只能指向名稱以 `_test` 結尾的隔離資料庫。
 
 ## 展示帳號
 
