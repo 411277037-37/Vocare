@@ -59,6 +59,7 @@ import {
 import { HealthSettingsForm, type HealthMeasurements } from "./health-settings-form";
 import { DailyCheckin } from "./daily-checkin";
 import { ElderlyCareVisualSummary } from "./elderly-care-visual-summary";
+import { useTaipeiGreeting } from "./taipei-greeting";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   VoCareApiError,
@@ -366,6 +367,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   // 之後只要把 API 結果映射成同一個 shape，UI 不必重寫。
   const safetySensor = EMPTY_SAFETY_SENSOR_SNAPSHOT;
   const sensorHasData = safetySensor.source !== "unavailable";
+  const greeting = useTaipeiGreeting();
 
   const [screen, setScreen] = useState<Screen>(session.role === "family" ? "family" : "face");
   const [showAllAccessLogs, setShowAllAccessLogs] = useState(false);
@@ -1410,7 +1412,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     return (
       <>
         <section className="welcome-row">
-          <div><p className="eyebrow">TODAY・{localDateString()}</p><h1>午安，今天過得還好嗎？</h1><p>平安、生活、用藥與家人訊息都在這裡。</p><span className={`api-status-chip ${apiStatus}`}><i />{apiMessage}</span></div>
+          <div><p className="eyebrow">TODAY・{localDateString()}</p><h1>{greeting}，今天過得還好嗎？</h1><p>平安、生活、用藥與家人訊息都在這裡。</p><span className={`api-status-chip ${apiStatus}`}><i />{apiMessage}</span></div>
         </section>
         <section className="senior-function-group daily-checkin-layout" aria-labelledby="care-group"><h2 id="care-group">今日照護</h2>
         <section className="panel today-panel daily-checkin-reminders" aria-label="今日提醒">
@@ -2192,7 +2194,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
-      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>{profileInitial(session.name, "長")}</span><div><strong>午安，{session.name}</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span></button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
+      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>{profileInitial(session.name, "長")}</span><div><strong>{greeting}，{session.name}</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span></button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{visibleSection === "overview" ? renderOverview() : renderSectionPage(visibleSection)}</div></div>
     </section>}
 

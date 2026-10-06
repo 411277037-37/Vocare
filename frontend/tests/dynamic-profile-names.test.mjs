@@ -106,7 +106,7 @@ test('senior sidebar displays the authenticated profile name and initial', async
   const profile = container.querySelector('.dashboard-shell:not(.family-portal) .profile-chip');
   assert.ok(profile);
   assert.equal(profile.querySelector('span').textContent, '林');
-  assert.equal(profile.querySelector('strong').textContent, '午安，林奶奶');
+  assert.match(profile.querySelector('strong').textContent, /^(早安|午安|晚安)，林奶奶$/);
   assert.doesNotMatch(container.textContent, /午安，子昂|吳爸爸/);
 });
 
