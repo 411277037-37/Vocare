@@ -17,7 +17,7 @@ function installFetch() {
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });
     if (url.endsWith('/auth/config')) return Response.json({ demo_mode: false });
-    if (url.endsWith('/auth/me')) return Response.json({ account_id: accountId, profile_id: 8, role: 'family', email: 'test@example.com', email_verified: true, is_demo: false });
+    if (url.endsWith('/auth/me')) return Response.json({ account_id: accountId, profile_id: 8, role: 'family', email: 'test@example.com', name: '測試家屬', email_verified: true, is_demo: false });
     if (url.endsWith('/auth/logout')) return new Response(null, { status: 204 });
     if (url.endsWith('/auth/refresh') || url.endsWith('/auth/login')) return Response.json({ access_token: 'test' });
     if (url.endsWith('/seniors')) return Response.json([{ id: 3, name: '測試長者' }]);

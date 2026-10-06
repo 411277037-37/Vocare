@@ -51,7 +51,7 @@ def main() -> None:
 
     service = VoCareService()
     with transaction() as session:
-        accounts = {row.email: service._account_dict(row) for row in session.scalars(
+        accounts = {row.email: service._account_dict(row, session) for row in session.scalars(
             select(UserAccount).where(UserAccount.email.in_(["senior@vocare.demo", "family@vocare.demo"]))
         )}
     if len(accounts) == 2:

@@ -8,7 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.database import transaction
 from app.config import settings
-from app.models import AuthSession, UserAccount
+from app.models import AuthSession, FamilyMember, Senior, UserAccount
 from app.schemas import AuthUser
 from app.security import InvalidTokenError, decode_access_token
 
@@ -43,8 +43,14 @@ def get_current_user(
             account.senior_id if account and account.role == "senior"
             else account.family_member_id if account else None
         )
+        profile = (
+            session.get(Senior if account.role == "senior" else FamilyMember, expected_profile_id)
+            if account is not None and expected_profile_id is not None
+            else None
+        )
         if (
             account is None
+            or profile is None
             or not account.is_active
             or account.role != claims["role"]
             or expected_profile_id != claims["profile_id"]
@@ -61,6 +67,7 @@ def get_current_user(
             )
         return AuthUser(
             account_id=account.id,
+            name=profile.name,
             email_verified=account.email_verified,
             is_demo=auth_session.is_demo,
             email=account.email,

@@ -123,13 +123,20 @@ class VoCareService:
         return link
 
     @staticmethod
-    def _account_dict(account: UserAccount) -> dict[str, Any]:
+    def _account_dict(account: UserAccount, session: Session) -> dict[str, Any]:
         profile_id = (
             account.senior_id if account.role == "senior" else account.family_member_id
         )
+        profile = session.get(
+            Senior if account.role == "senior" else FamilyMember,
+            profile_id,
+        )
+        if profile is None:
+            raise NotFoundError("找不到帳號對應的個人資料")
         return {
             "account_id": account.id,
             "email": account.email,
+            "name": profile.name,
             "role": account.role,
             "profile_id": profile_id,
             "is_active": account.is_active,
@@ -170,7 +177,7 @@ class VoCareService:
                 session.flush()
             except IntegrityError as exc:
                 raise ConflictError("這個 Email 已經註冊") from None
-            return self._account_dict(account)
+            return self._account_dict(account, session)
 
     def register_family(self, payload: dict[str, Any]) -> dict[str, Any]:
         values = dict(payload)
@@ -195,7 +202,7 @@ class VoCareService:
                 session.flush()
             except IntegrityError as exc:
                 raise ConflictError("這個 Email 已經註冊") from None
-            return self._account_dict(account)
+            return self._account_dict(account, session)
 
     def authenticate(self, email: str, password: str, source: str = "internal") -> dict[str, Any]:
         from app.auth_sessions import authenticate

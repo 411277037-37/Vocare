@@ -18,7 +18,7 @@ function installFetch() {
     requests.push({ url: String(url), ...options });
     if (url.endsWith('/auth/config')) return Response.json({ demo_mode: demo });
     if (fail || (refreshFail && url.endsWith('/auth/refresh'))) return Response.json({ error: { message: '登入失敗' } }, { status: 401 });
-    if (url.endsWith('/auth/me')) return Response.json({ account_id: 1, profile_id: 1, role, email: 'test@example.com', is_demo: false, email_verified: false });
+    if (url.endsWith('/auth/me')) return Response.json({ account_id: 1, profile_id: 1, role, email: 'test@example.com', name: role === 'senior' ? '測試長者' : '測試家屬', is_demo: false, email_verified: false });
     if (url.endsWith('/auth/logout') || url.endsWith('/auth/logout-all')) return new Response(null, { status: 204 });
     if (url.includes('/confirm')) return new Response(null, { status: 204 });
     if (url.includes('/request') || url.endsWith('/register')) return Response.json({ message: '驗證信已寄出；若 Email 符合條件，請查看信箱。' });
@@ -38,6 +38,7 @@ test('login success takes role from me and sends only credentials', async () => 
   role = 'family';
   await auth.loginAccount('test@example.com', 'TestingPassword123!');
   assert.equal(auth.getAuth().role, 'family');
+  assert.equal(auth.getAuth().name, '測試家屬');
   assert.ok(requests.some(r => r.url.endsWith('/auth/me')));
   assert.equal(requests[0].credentials, 'include');
   assert.equal(requests[0].headers['X-VoCare-CSRF'], '1');

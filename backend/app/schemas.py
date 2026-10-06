@@ -112,6 +112,7 @@ class AuthUser(ApiModel):
     email_verified: bool = False
     account_id: int
     email: EmailStr
+    name: str = Field(min_length=1, max_length=80)
     role: Literal["senior", "family"]
     profile_id: int
     is_active: bool
