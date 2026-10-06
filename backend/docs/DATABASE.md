@@ -20,16 +20,29 @@
 | 測試 | `test` | 只接受名稱以 `_test` 結尾的隔離 DB | 只使用隔離 migration DB | 可由測試建立及清除自己的資料 |
 | 正式 | `production` | 由 production secret manager 注入 | 未另設時沿用 runtime URL | 禁止 Demo 工具 |
 
-FastAPI runtime 永遠使用 `DATABASE_URL`。Alembic 與 release migration runner 優先使用 `MIGRATION_DATABASE_URL`，未設定時回退 `DATABASE_URL`。在 Neon 上，runtime 可使用 pooled endpoint 與低權限 application role；migration URL 應使用 direct/unpooled endpoint 與受控 owner role。兩者都必須使用 TLS，且不得提交到 repository。
+FastAPI runtime 永遠使用 `DATABASE_URL`。Alembic 與 release migration runner 優先使用 `MIGRATION_DATABASE_URL`，未設定時回退 `DATABASE_URL`。在 Neon 上，runtime 使用 pooled endpoint 與 `vocare_app` 低權限 role；`vocare_app` 是 PostgreSQL 帳號，不是 VoCare 登入帳號。migration URL 使用 direct/unpooled endpoint 與受控 owner role，且一般組員不可取得 `neondb_owner`。兩種 URL 都必須使用 TLS，且不得提交到 repository。
 
-shared-dev 只可執行唯讀驗證：
+## Shared-dev onboarding
+
+從 repository 根目錄執行：
 
 ```bash
-cd backend
-python scripts/verify_shared_database.py
+git switch main
+git fetch origin
+git pull --ff-only origin main
+git status
+git switch -c feature/功能名稱
+./setup-shared-dev.sh
+./start-shared-dev.sh
 ```
 
-成功代表連線、`SELECT 1`、唯一 Alembic head 與必要資料表均正常。工具不會顯示連線字串或 driver 原始錯誤，也不會自動執行 migration。migration 應由指定維護者先審核再單獨執行。
+設定時只輸入專案負責人提供的 `vocare_app` Neon pooled runtime `DATABASE_URL`。程式會拒絕本機、`_test`、非 TLS、direct endpoint、保留資料庫與 owner role，將 `APP_ENV=shared-dev`、`DEMO_MODE=false`、`PASSWORD_RESET_EXPOSE_TOKEN=false` 寫入未追蹤的 `backend/.env`，並在需要時產生不顯示於終端機的本機 JWT secret。既有 OpenAI、SMTP 與手動設定的 `MIGRATION_DATABASE_URL` 會保留；一般組員不會被自動加入 migration URL。
+
+必須向負責人取得的 Secret 只有 runtime `DATABASE_URL`。JWT 每台電腦自行產生；OpenAI API Key 與 SMTP 憑證只有測試對應功能時才索取開發環境專用值。任何情況都不可使用或分享 production Secret。
+
+啟動流程使用 `compose.shared-dev.yaml`，不建立本機 PostgreSQL，也不執行 Alembic、seed 或 reset。啟動前會自動執行 `verify_shared_database.py`；成功代表連線、`SELECT 1`、唯一 Alembic head 與必要資料表均正常。工具不顯示 connection string 或 driver 原始錯誤，也不修改資料。migration 必須由指定維護者另行審核與執行。
+
+所有組員連到相同 Neon，所以一台電腦建立的 VoCare 合成帳號可由另一台登入。各電腦可使用不同 `JWT_SECRET`，但換電腦後需重新登入。shared-dev 僅放測試與合成資料；不可放真人個資或醫療資料。不得將 `DATABASE_URL`、JWT、API Key 或 `.env` 上傳 GitHub。停止本機 frontend/backend 使用 `./stop-shared-dev.sh`，不會刪除 Neon 資料。
 
 ## 資料表
 

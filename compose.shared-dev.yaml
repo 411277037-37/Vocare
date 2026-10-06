@@ -1,0 +1,53 @@
+name: vocare-shared-dev
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+  backend:
+    image: vocare-backend-shared-dev
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      MIGRATION_DATABASE_URL: ""
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_TLS: "false"
+      TRUSTED_HOSTS: localhost,127.0.0.1,testserver,backend
+      ALLOWED_HOSTS: localhost,127.0.0.1,testserver,backend
+      ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      API_DOCS_ENABLED: "true"
+      HSTS_ENABLED: "false"
+      LOG_FORMAT: text
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  verify-shared:
+    image: vocare-backend-shared-dev
+    build: ./backend
+    profiles: ["tools"]
+    env_file:
+      - ./backend/.env
+    environment:
+      MIGRATION_DATABASE_URL: ""
+    entrypoint: ["python", "scripts/verify_shared_database.py"]
+
+  frontend:
+    image: vocare-frontend-shared-dev
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.local
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VOCARE_BACKEND_PROXY_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"

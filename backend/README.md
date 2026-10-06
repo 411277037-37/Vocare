@@ -76,7 +76,11 @@ docker compose up -d postgres
 alembic upgrade head
 ```
 
-本機預設仍使用 Docker PostgreSQL。需要團隊共用 development DB 時，依 [資料庫文件](docs/DATABASE.md) 在未追蹤的 `backend/.env` 設定 `APP_ENV=shared-dev` 與 `DATABASE_URL`，並先執行唯讀的 `python scripts/verify_shared_database.py`。不要在 shared-dev 執行 seed/reset；只有指定維護者才使用 `MIGRATION_DATABASE_URL` 執行 migration。目前唯一 head 為 `20261004_0016`。
+本機預設仍使用 Docker PostgreSQL。團隊 shared-dev 請從 repository 根目錄執行 `./setup-shared-dev.sh`，只輸入負責人提供的 `vocare_app` Neon pooled runtime URL，再執行 `./start-shared-dev.sh`。前者安全更新未追蹤的 `backend/.env`，後者先跑唯讀 database/schema 驗證，且不啟動 PostgreSQL、不跑 migration、seed 或 reset。停止時執行 `./stop-shared-dev.sh`。
+
+`vocare_app` 是 backend 的 PostgreSQL runtime role，不是 VoCare 登入帳號。所有組員共用同一個 Neon 資料庫，所以一台電腦註冊的合成 VoCare 帳號可由另一台登入；每台電腦則可保有自己的 `JWT_SECRET`。一般組員不可取得 `neondb_owner`。只有指定 migration 維護者才可在 `backend/.env` 手動保留 direct/unpooled `MIGRATION_DATABASE_URL`。shared-dev 只允許測試或合成資料，且 `DATABASE_URL`、JWT、API Key 與 `.env` 絕不可提交至 GitHub。完整流程見 [資料庫文件](docs/DATABASE.md)。目前唯一 head 為 `20261004_0016`。
+
+一般組員必須向負責人取得的 Secret 只有 shared-dev runtime `DATABASE_URL`；JWT 由設定工具在本機產生。只有需要驗證 AI 或郵件功能時，才另外索取開發用 OpenAI／SMTP 憑證，且不得使用 production 憑證。
 
 ## 3. 建立比賽展示資料
 
