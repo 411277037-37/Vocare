@@ -29,7 +29,7 @@ function installFetch() {
     }
     if (url.endsWith('/auth/config')) return Response.json({ demo_mode: false });
     if (/\/auth\/(login|refresh)$/.test(url)) return Response.json({ access_token: 'test' });
-    if (url.endsWith('/auth/me')) return Response.json({ account_id: accountId, profile_id: role === 'family' ? 8 : 3, role, email: 'test@example.com', email_verified: true });
+    if (url.endsWith('/auth/me')) return Response.json({ account_id: accountId, profile_id: role === 'family' ? 8 : 3, role, email: 'test@example.com', name: role === 'family' ? '測試家屬' : '測試長者', email_verified: true });
     if (url.endsWith('/auth/logout')) return new Response(null, { status: 204 });
     if (url.endsWith('/seniors')) return Response.json([{ id: 3, name: '測試長者' }]);
     if (url.includes('/family-members?')) return Response.json([{ id: 8, name: '測試家屬' }]);

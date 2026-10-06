@@ -368,6 +368,7 @@ class VoCareServiceTest(unittest.TestCase):
         user = AuthUser(
             account_id=999,
             email="other@example.com",
+            name="未綁定家屬",
             role="family",
             profile_id=other_family["id"],
             is_active=True,
@@ -392,6 +393,7 @@ class VoCareServiceTest(unittest.TestCase):
         user = AuthUser(
             account_id=1,
             email="family@example.com",
+            name="測試家屬",
             role="family",
             profile_id=self.family["id"],
             is_active=True,
@@ -560,6 +562,7 @@ class VoCareServiceTest(unittest.TestCase):
         family_user = AuthUser(
             account_id=1,
             email="family@example.com",
+            name="測試家屬",
             role="family",
             profile_id=self.family["id"],
             is_active=True,
@@ -672,6 +675,7 @@ class VoCareServiceTest(unittest.TestCase):
         family_user = AuthUser(
             account_id=1,
             email="family@example.com",
+            name="測試家屬",
             role="family",
             profile_id=self.family["id"],
             is_active=True,
@@ -680,6 +684,7 @@ class VoCareServiceTest(unittest.TestCase):
         senior_user = AuthUser(
             account_id=2,
             email="senior@example.com",
+            name="測試長者",
             role="senior",
             profile_id=self.senior["id"],
             is_active=True,

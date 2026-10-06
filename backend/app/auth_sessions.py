@@ -56,7 +56,7 @@ def authenticate(service, email, password, source):
             account.login_failure_window_started_at = None
             account.locked_until = None
             account.last_login_at = now
-            result = service._account_dict(account)
+            result = service._account_dict(account, session)
         elif not blocked:
             bucket.count += 1
             if account:
@@ -93,7 +93,7 @@ def refresh(service, raw):
                 session.add(UsedRefreshToken(token_hash=digest, session_id=row.id, used_at=now))
                 row.refresh_token_hash = hash_refresh_token(replacement)
                 row.last_used_at = now
-                result = {"account": service._account_dict(account), "session_id": row.id, "refresh_token": replacement, "refresh_expires_in": max(0, int((row.expires_at - now).total_seconds()))}
+                result = {"account": service._account_dict(account, session), "session_id": row.id, "refresh_token": replacement, "refresh_expires_in": max(0, int((row.expires_at - now).total_seconds()))}
     if result is None:
         raise AuthenticationError("登入已失效，請重新登入")
     return result

@@ -1,7 +1,7 @@
 import type { ApiSession } from "./vocare-api";
 
 const base = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "/api/v1";
-export type LoginSession = ApiSession & { accountId: number; email: string; isDemo: boolean; emailVerified: boolean };
+export type LoginSession = ApiSession & { accountId: number; email: string; name: string; isDemo: boolean; emailVerified: boolean };
 let current: LoginSession | null = null;
 let generation = 0;
 let managed = false;
@@ -29,11 +29,11 @@ async function authFetch<T = unknown>(path: string, body?: unknown, token?: stri
 async function establish(path: string, body?: unknown) {
   const epoch = generation;
   const token = await authFetch<{ access_token: string }>(path, body);
-  const me = await authFetch<{ account_id: number; profile_id: number; role: "senior" | "family"; email: string; is_demo: boolean; email_verified: boolean }>("me", undefined, token.access_token);
+  const me = await authFetch<{ account_id: number; profile_id: number; role: "senior" | "family"; email: string; name: string; is_demo: boolean; email_verified: boolean }>("me", undefined, token.access_token);
   if (epoch !== generation) throw new Error("登入狀態已變更");
   if (!["senior", "family"].includes(me.role)) throw new Error("不支援此登入角色");
   managed = true;
-  const session: LoginSession = { accessToken: token.access_token, accountId: me.account_id, profileId: me.profile_id, role: me.role, email: me.email, isDemo: me.is_demo, emailVerified: me.email_verified };
+  const session: LoginSession = { accessToken: token.access_token, accountId: me.account_id, profileId: me.profile_id, role: me.role, email: me.email, name: me.name, isDemo: me.is_demo, emailVerified: me.email_verified };
   publish(session);
   return session;
 }

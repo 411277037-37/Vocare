@@ -5,7 +5,7 @@ import { RecoveryForm, readRecoveryLink } from "./account-recovery";
 import { accountAction } from "./auth-session";
 import { vocareApi } from "./vocare-api";
 
-export function AuthGate({ children }: { children: (session: LoginSession, seniorId: number, familyId: number) => ReactNode }) {
+export function AuthGate({ children }: { children: (session: LoginSession, seniorId: number, familyId: number, seniorName: string, familyName: string) => ReactNode }) {
   const session = useSyncExternalStore(subscribeAuth, getAuth, getServerAuth);
   const [recovery, setRecovery] = useState<ReturnType<typeof readRecoveryLink>>(null);
   const [loading, setLoading] = useState(true);
@@ -68,7 +68,7 @@ export function LoginForm({ demo, externalError = "" }: { demo: boolean; externa
   </section></main>;
 }
 
-function AccountWorkspace({ session, demo, children, onError }: { session: LoginSession; demo: boolean; children: (session: LoginSession, seniorId: number, familyId: number) => ReactNode; onError: (message: string) => void }) {
+function AccountWorkspace({ session, demo, children, onError }: { session: LoginSession; demo: boolean; children: (session: LoginSession, seniorId: number, familyId: number, seniorName: string, familyName: string) => ReactNode; onError: (message: string) => void }) {
   const [seniors, setSeniors] = useState<{ id: number; name: string }[]>([]);
   const [family, setFamily] = useState<{ id: number; name: string }[]>([]);
   const [selected, setSelected] = useState(session.role === "senior" ? session.profileId : 0);
@@ -83,6 +83,8 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
   const [reload, setReload] = useState(0);
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
+  const selectedSeniorName = seniors.find(row => row.id === selected)?.name ?? (session.role === "senior" && selected === session.profileId ? session.name : "長者");
+  const selectedFamilyName = family.find(row => row.id === familyId)?.name ?? (session.role === "family" && familyId === session.profileId ? session.name : "家人");
   useEffect(() => {
     let active = true;
     vocareApi.accessibleSeniors(session).then(rows => { if (active) { setSeniors(rows); setSelected(value => rows.some(r => r.id === value) ? value : rows[0]?.id ?? 0); } }).catch(() => { if (active) { setSeniors([]); setSelected(0); setError("無法載入可存取的長者，請重試"); } });
@@ -107,5 +109,5 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
     {demo && session.isDemo && <button disabled={busy} onClick={() => void action(async () => { await logoutAccount(); await enterDemo(session.role === "senior" ? "family" : "senior"); })}>切換展示身分</button>}
     <details><summary>家屬邀請與綁定</summary>{session.role === "senior" ? <><button disabled={busy} onClick={() => void action(async () => { const epoch = actionGeneration.current; const result = await vocareApi.createInvitation(session, selected); if (epoch === actionGeneration.current) setNewCode(result); })}>建立一小時有效的一次性邀請碼</button>{newCode && <p role="status">邀請碼：{newCode.invitation_code}・有效期限：{new Date(newCode.expires_at).toLocaleString("zh-TW", {timeZone:"Asia/Taipei"})}（台北時間）</p>}<button onClick={() => setReload(n => n + 1)}>重新載入綁定家屬</button><p>家屬接受後，請在既有設定與隱私頁逐項授權。</p></> : <form onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label>長者邀請碼<input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button disabled={busy}>接受邀請</button></form>}</details>
     {error && <p role="alert">{error}</p>}
-  </header></details>{familyLoadError ? <main className="auth-screen"><p role="alert">家屬綁定讀取失敗，請重新載入。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main> : !familyLoaded ? <main className="auth-screen"><p role="status">正在確認家屬綁定…</p></main> : selected ? children(session, selected, familyId) : <main className="auth-screen"><p>尚無已綁定的長者。請接受長者邀請；綁定後仍需長者逐項授權。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main>}</>;
+  </header></details>{familyLoadError ? <main className="auth-screen"><p role="alert">家屬綁定讀取失敗，請重新載入。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main> : !familyLoaded ? <main className="auth-screen"><p role="status">正在確認家屬綁定…</p></main> : selected ? children(session, selected, familyId, selectedSeniorName, selectedFamilyName) : <main className="auth-screen"><p>尚無已綁定的長者。請接受長者邀請；綁定後仍需長者逐項授權。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main>}</>;
 }

@@ -46,6 +46,28 @@ class AuthSecurityTest(unittest.TestCase):
         for change in [{"role": "admin"}, {"user_id": 999}, {"password": "short"}, {"password": "a" * 129}]:
             self.assertEqual(self.client.post("/api/v1/auth/register", json={**self.credentials, "name": "無效", "role": "family", **change}).status_code, 422)
 
+    def test_auth_me_returns_the_current_profile_name_for_each_role(self):
+        senior = self.client.get("/api/v1/auth/me", headers=self.headers)
+        self.assertEqual(senior.status_code, 200)
+        self.assertEqual(senior.json()["name"], "正式長者")
+
+        family = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "profile-family@example.com",
+                "password": "TestingPassword123!",
+                "name": "林家屬",
+                "role": "family",
+            },
+        )
+        self.assertEqual(family.status_code, 201)
+        family_me = self.client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {family.json()['access_token']}"},
+        )
+        self.assertEqual(family_me.status_code, 200)
+        self.assertEqual(family_me.json()["name"], "林家屬")
+
     def test_cookie_csrf_and_uniform_login_errors(self):
         response = self.client.post("/api/v1/auth/login", json=self.credentials)
         self.assertEqual(response.status_code, 200)

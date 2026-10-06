@@ -1009,7 +1009,7 @@ def demo_login(payload: DemoLoginRequest, request: Request, response: Response):
         account = db.scalar(select(UserAccount).where(UserAccount.email == f"{payload.role}@vocare.demo", UserAccount.is_active.is_(True)))
         if not account:
             raise AuthenticationError("展示帳號尚未完成 setup")
-        identity = service._account_dict(account)
+        identity = service._account_dict(account, db)
     return _token_response(identity, response, service.create_auth_session(identity["account_id"], is_demo=True))
 
 
