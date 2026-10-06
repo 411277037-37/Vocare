@@ -57,6 +57,20 @@ docker compose -f compose.local.yaml up --build
 
 畫面進入「更多功能」後會顯示「本機後端已連線・兩端資料已同步」。
 
+## 團隊共用 development database（選用）
+
+本機 Docker PostgreSQL 仍是預設且最安全的開發方式。需要共用開發資料時，先向專案負責人取得 **shared-dev 專用**的資料庫角色、連線字串與 JWT secret；不要使用 production 憑證，也不要把任何 connection string 貼到 issue、聊天、log 或 Git。
+
+在 `backend/.env` 設定 `APP_ENV=shared-dev`、`DATABASE_URL` 與必要的後端 Secret。該檔案已被 Git 忽略。Neon runtime URL 可使用 pooled endpoint；只有獲授權執行 migration 的維護者才設定 direct/unpooled `MIGRATION_DATABASE_URL`。未設定後者時 Alembic維持沿用 `DATABASE_URL` 的相容行為。
+
+在 `backend` 目錄執行下列唯讀檢查；它只做連線、`SELECT 1`、Alembic revision 與必要資料表檢查，不會 seed 或修改資料：
+
+```bash
+python scripts/verify_shared_database.py
+```
+
+shared-dev 禁止 `seed_demo.py`、`ensure_demo.py`、`reset-demo` 與 `verify_local_stack.py` 等會建立、清除或寫入展示資料的工具。測試仍只能指向名稱以 `_test` 結尾的隔離資料庫。
+
 ## 展示帳號
 
 開啟 `DEMO_MODE=true` 後，登入畫面會顯示長者與家屬的「進入展示模式」按鈕：

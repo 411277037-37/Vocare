@@ -5,8 +5,9 @@ from app.config import settings
 
 
 def production_settings(**overrides):
+    database_url = 'postgresql+psycopg://release_user:' + token_urlsafe(32) + '@db.example.com/vocare?sslmode=require'
     values = dict(app_env='production', jwt_secret=token_urlsafe(48),
-        database_url='postgresql+psycopg://release_user:' + token_urlsafe(32) + '@db.example.com/vocare?sslmode=require',
+        database_url=database_url, migration_database_url=database_url,
         public_frontend_url='https://app.example.com', public_api_url='https://api.example.com',
         allowed_origins=('https://app.example.com',), allowed_hosts=('api.example.com',),
         forwarded_allow_ips='127.0.0.1', smtp_host='smtp.example.com', smtp_port=587,

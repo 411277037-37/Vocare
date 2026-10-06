@@ -8,6 +8,8 @@
 
 正式 Compose 不承載第二套前端，也不建立另一個 PostgreSQL 或 Mailpit。資料持久化／備援由外部資料庫平台管理；備份 volume 明確命名為 `vocare-production-backups`。既有 `compose.local.yaml`、5433／8000／5173／8025 流程完全保留。
 
+團隊 `APP_ENV=shared-dev` 是另一個明確環境，不是 production 的替代名稱，必須使用不同 database、role、JWT 與其他 Secret。shared-dev 禁止 Demo seed/reset；production policy、備份與發布流程不會因 shared-dev 支援而放寬。
+
 API 容器只綁主機 loopback 8000；TLS proxy 是平台責任。防火牆禁止外部直連該 port。不要把 proxy 放到未限制來源的公開網路，也不要信任 `*` 或 `0.0.0.0/0`。確認實際 proxy peer IP，填入 `FORWARDED_ALLOW_IPS`；Uvicorn 只接受指定 IP／CIDR 的 forwarded headers。TLS 終結、憑證更新、DNS、出口限制與監控告警仍由管理者配置。
 
 ## 設定與 Secret
@@ -56,6 +58,8 @@ Cookie 預設 host-only、path `/api/v1/auth`，可選 `/api/v1`；不允許 `/`
 ## Database、migration 與 Docker
 
 外部 PostgreSQL 需獨立 production DB 與強憑證，使用 `sslmode=verify-full` 加受信 CA 是建議設定；最低允許 `require`。不允許以 URL query 覆寫已驗證 host。連線 pool size、max overflow、pool timeout、connect timeout 分別由同名設定控制；總連線预算須乘以 worker 數，再預留 migration／backup 連線。
+
+Runtime 一律使用 `DATABASE_URL`；Alembic 與 release migration runner 若收到 `MIGRATION_DATABASE_URL` 則優先使用，否則回退 `DATABASE_URL`。兩個 production URL 都必須由同一個受控 secret manager 注入，不可沿用 shared-dev 憑證。分離 role 時，runtime 使用最低必要權限，migration owner 只提供給單一 release runner。
 
 Web entrypoint 不執行 `alembic upgrade`；只驗證設定與 schema 已到唯一 head，再啟動 Uvicorn。Web lifespan 再檢查 schema；ready 仍檢查 DB、revision、必要資料表，503 不洩漏連線字串。
 

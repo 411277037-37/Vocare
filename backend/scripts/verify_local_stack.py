@@ -91,6 +91,10 @@ def stop_api(process: subprocess.Popen[bytes]) -> None:
 
 
 def main() -> None:
+    sys.path.insert(0, str(PROJECT_ROOT))
+    from app.database import require_local_development_database
+
+    require_local_development_database("本機寫入驗證")
     local_timezone = ZoneInfo("Asia/Taipei")
     today = datetime.now(local_timezone).date().isoformat()
     marker = f"本機前後端串接驗證 {datetime.now(local_timezone).strftime('%H:%M:%S')}"

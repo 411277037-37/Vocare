@@ -5,10 +5,31 @@ from contextlib import contextmanager
 from typing import Iterator
 
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import settings
+
+
+LOCAL_DEVELOPMENT_DATABASE_HOSTS = frozenset(
+    {"localhost", "127.0.0.1", "::1", "postgres", "db"}
+)
+
+
+def require_local_development_database(action: str, candidate=None) -> None:
+    """Fail before destructive Demo tooling can reach a shared database."""
+    current = candidate or settings
+    try:
+        url = make_url(current.database_url)
+        local_database = (
+            url.get_backend_name() == "postgresql"
+            and url.host in LOCAL_DEVELOPMENT_DATABASE_HOSTS
+            and (url.database or "") not in {"", "postgres", "template0", "template1"}
+        )
+    except Exception:
+        local_database = False
+    if current.app_env != "development" or not local_database:
+        raise RuntimeError(f"{action} 只允許使用本機 development PostgreSQL")
 
 
 def create_database_engine(database_url: str | None = None) -> Engine:

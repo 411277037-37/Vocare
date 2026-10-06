@@ -55,15 +55,19 @@ def validate_production_settings(s):
         require(bool(proxies) and all(ipaddress.ip_network(x.strip(), strict=False).prefixlen > 0 for x in proxies), "FORWARDED_ALLOW_IPS")
     except ValueError:
         errors.add("FORWARDED_ALLOW_IPS")
-    try:
-        db = make_url(s.database_url)
-        require(db.drivername.startswith("postgresql") and not local_host(db.host) and bool(db.username), "DATABASE_URL")
-        require(not weak_secret(db.password or "", 20), "DATABASE_URL")
-        require(bool(db.database) and not re.search(r"(^|[_-])(test|ci|demo)([_-]|$)", db.database or "", re.I) and db.database not in {"postgres", "template0", "template1"}, "DATABASE_URL")
-        require(set(db.query).issubset({"sslmode", "sslrootcert", "sslcert", "sslkey", "channel_binding"}), "DATABASE_URL")
-        require(db.query.get("sslmode") in {"require", "verify-ca", "verify-full"}, "DATABASE_URL")
-    except Exception:
-        errors.add("DATABASE_URL")
+    for key, value in (
+        ("DATABASE_URL", s.database_url),
+        ("MIGRATION_DATABASE_URL", s.migration_database_url),
+    ):
+        try:
+            db = make_url(value)
+            require(db.drivername.startswith("postgresql") and not local_host(db.host) and bool(db.username), key)
+            require(not weak_secret(db.password or "", 20), key)
+            require(bool(db.database) and not re.search(r"(^|[_-])(test|ci|demo)([_-]|$)", db.database or "", re.I) and db.database not in {"postgres", "template0", "template1"}, key)
+            require(set(db.query).issubset({"sslmode", "sslrootcert", "sslcert", "sslkey", "channel_binding"}), key)
+            require(db.query.get("sslmode") in {"require", "verify-ca", "verify-full"}, key)
+        except Exception:
+            errors.add(key)
     require(s.database_pool_size > 0, "DATABASE_POOL_SIZE")
     require(s.database_max_overflow >= 0, "DATABASE_MAX_OVERFLOW")
     require(s.database_pool_timeout_seconds > 0, "DATABASE_POOL_TIMEOUT_SECONDS")

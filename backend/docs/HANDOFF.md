@@ -9,8 +9,8 @@
 - 本機 API 基底：`http://127.0.0.1:8000/api/v1`
 - 開發文件：`http://127.0.0.1:8000/docs`
 - 資料庫：PostgreSQL；不支援 SQLite
-- API 契約：46 條 OpenAPI 路徑、51 項操作
-- 資料庫：16 張業務資料表，Alembic head `20260807_0005`
+- API 契約：66 條 OpenAPI 路徑、77 項操作
+- 資料庫：24 張業務資料表，Alembic head `20261004_0016`
 
 前端應以 `docs/API.md` 的方法、路徑、欄位與狀態為準，不要從畫面文字反推 API。
 
@@ -28,6 +28,17 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 Windows 請改用 README 中的 PowerShell 指令。展示帳號與密碼也列在 README。
+
+## 選用 shared-dev database
+
+預設流程仍使用本機 Docker DB。需要共用 Neon development DB 時，向專案負責人取得 shared-dev 專用憑證，在被 Git 忽略的 `backend/.env` 設定 `APP_ENV=shared-dev` 與 pooled `DATABASE_URL`；不得共用 production role 或 URL。獲授權的 migration 維護者可另設 direct/unpooled `MIGRATION_DATABASE_URL`，其他成員不需要 owner credentials。
+
+```bash
+cd backend
+python scripts/verify_shared_database.py
+```
+
+這個命令只有唯讀連線與 schema/health 檢查。shared-dev 不可執行 seed、reset、Demo setup 或 `verify_local_stack.py`。所有測試必須使用名稱以 `_test` 結尾的隔離資料庫；connection string、JWT、OpenAI key 等 Secret 不得提交或貼入問題回報。
 
 ## 前端必須處理
 

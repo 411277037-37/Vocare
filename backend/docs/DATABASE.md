@@ -11,6 +11,26 @@
 
 應用程式不再支援 SQLite，也不會產生 `.db` 檔案。
 
+## 開發、共享與正式環境
+
+| 模式 | `APP_ENV` | Runtime database | Migration database | 資料工具 |
+|---|---|---|---|---|
+| 本機 Docker | `development` | `compose.local.yaml` 的本機 PostgreSQL | 預設同 runtime | 可明確執行本機 Demo 工具 |
+| 團隊共用 | `shared-dev` | 每位組員在未追蹤的 `backend/.env` 提供 `DATABASE_URL` | 維護者可另設 `MIGRATION_DATABASE_URL` | 禁止 seed、reset 與寫入式驗證 |
+| 測試 | `test` | 只接受名稱以 `_test` 結尾的隔離 DB | 只使用隔離 migration DB | 可由測試建立及清除自己的資料 |
+| 正式 | `production` | 由 production secret manager 注入 | 未另設時沿用 runtime URL | 禁止 Demo 工具 |
+
+FastAPI runtime 永遠使用 `DATABASE_URL`。Alembic 與 release migration runner 優先使用 `MIGRATION_DATABASE_URL`，未設定時回退 `DATABASE_URL`。在 Neon 上，runtime 可使用 pooled endpoint 與低權限 application role；migration URL 應使用 direct/unpooled endpoint 與受控 owner role。兩者都必須使用 TLS，且不得提交到 repository。
+
+shared-dev 只可執行唯讀驗證：
+
+```bash
+cd backend
+python scripts/verify_shared_database.py
+```
+
+成功代表連線、`SELECT 1`、唯一 Alembic head 與必要資料表均正常。工具不會顯示連線字串或 driver 原始錯誤，也不會自動執行 migration。migration 應由指定維護者先審核再單獨執行。
+
 ## 資料表
 
 | 資料表 | 用途 |
@@ -62,15 +82,7 @@ python -m unittest discover -s tests -v
 
 產生的遷移檔要先檢查內容，不能未閱讀就直接套用到正式資料庫。
 
-目前遷移順序：
-
-1. `20260807_0001`：PostgreSQL 初始 8 張表
-2. `20260807_0002`：登入帳號表
-3. `20260807_0003`：提醒、生活狀態及服藥狀態欄位
-4. `20260807_0004`：帳號工作階段、家屬邀請、長者設定與資料存取紀錄
-5. `20260807_0005`：密碼重設 Token 與七日趨勢存取紀錄類型
-
-v0.8.0 只新增部署、健康檢查、錯誤處理與備份能力；v1.0.0 進行最終驗收、安全修正與交付整理。兩版都沒有變更資料模型，因此不建立空的第六版遷移。
+目前 migration 必須形成單一路徑，唯一 head 為 `20261004_0016`。以 `alembic heads` 核對，不要手動修改 `alembic_version`，也不要修改已發布的舊 migration。
 
 ## SQLite 舊資料
 

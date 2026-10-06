@@ -42,10 +42,13 @@ def _secret(name: str, default: str = "") -> str:
     return value or default
 
 
-def _database_url() -> str:
+def _database_url(
+    name: str = "DATABASE_URL",
+    default: str = "postgresql+psycopg://vocare_user:vocare_password@127.0.0.1:5432/vocare",
+) -> str:
     value = _secret(
-        "DATABASE_URL",
-        "postgresql+psycopg://vocare_user:vocare_password@127.0.0.1:5432/vocare",
+        name,
+        default,
     )
     if value.startswith("postgres://"):
         return value.replace("postgres://", "postgresql+psycopg://", 1)
@@ -77,6 +80,7 @@ class Settings:
     app_env: str = os.getenv("APP_ENV", "development")
     app_version: str = "1.0.0"
     database_url: str = _database_url()
+    migration_database_url: str = _database_url("MIGRATION_DATABASE_URL", database_url)
     app_timezone: str = os.getenv("APP_TIMEZONE", "Asia/Taipei")
     allowed_origins: tuple[str, ...] = _env_csv(
         "ALLOWED_ORIGINS", "http://localhost:5173"

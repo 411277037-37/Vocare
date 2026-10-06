@@ -14,7 +14,7 @@ class AuthMigrationTest(unittest.TestCase):
         url = os.environ["AUTH_MIGRATION_TEST_DATABASE_URL"]
         self.assertTrue((make_url(url).database or "").endswith("_test"))
         root = Path(__file__).resolve().parent.parent
-        env = {"PATH": os.defpath, "DATABASE_URL": url, "APP_ENV": "development", "JWT_SECRET": token_urlsafe(64), "DEMO_MODE": "true"}
+        env = {"PATH": os.defpath, "DATABASE_URL": url, "APP_ENV": "development", "VOCARE_SKIP_DOTENV": "1", "JWT_SECRET": token_urlsafe(64), "DEMO_MODE": "true"}
         def run(*args):
             result = subprocess.run([sys.executable, *args], cwd=root, env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
