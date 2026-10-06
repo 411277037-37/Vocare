@@ -27,6 +27,7 @@ class ProductionPolicyTest(unittest.TestCase):
         validate_production_settings(good)
         cases = dict(jwt_secret=['', 'secret'*20, 'development-'*8, 'changeme'*8],
             demo_mode=[True], database_url=['', 'postgresql://u:password@localhost/vocare', 'postgresql://u:weak@db.example.com/vocare?sslmode=require', good.database_url.replace('/vocare?', '/vocare_ci_test?'), good.database_url.replace('require', 'disable')],
+            migration_database_url=['', 'postgresql://u:password@localhost/vocare', good.migration_database_url.replace('/vocare?', '/vocare_ci_test?'), good.migration_database_url.replace('require', 'disable')],
             allowed_origins=[('*',), ('http://app.example.com',), ()],
             public_frontend_url=['http://app.example.com', ''], public_api_url=['http://api.example.com', ''],
             allowed_hosts=[('*',), ()], forwarded_allow_ips=['*', '0.0.0.0/0', ''],
@@ -96,7 +97,7 @@ class ProductionPolicyTest(unittest.TestCase):
         from app import config
         from scripts.migrate_release import migrate
         url=os.environ['OPERATIONS_TEST_DATABASE_URL']
-        candidate=replace(config.settings,database_url=url)
+        candidate=replace(config.settings,database_url=url,migration_database_url=url)
         with patch.object(config,'settings',candidate), patch.dict(os.environ,{'DATABASE_URL':url}):
             with psycopg.connect(**connection_options(url),autocommit=True) as lock:
                 lock.execute('SELECT pg_advisory_lock(80401003)')

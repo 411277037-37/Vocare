@@ -10,7 +10,8 @@ from app.models import Base
 
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.database_url)
+migration_database_url = settings.migration_database_url
+config.set_main_option("sqlalchemy.url", migration_database_url.replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
@@ -20,7 +21,7 @@ target_metadata = Base.metadata
 
 def run_migrations_offline() -> None:
     context.configure(
-        url=settings.database_url,
+        url=migration_database_url,
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},

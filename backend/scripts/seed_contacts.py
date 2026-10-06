@@ -1,14 +1,13 @@
 """Explicit development setup only; no startup hook creates fictional contacts."""
 from sqlalchemy import func, select
 from app.config import settings
-from app.database import transaction
+from app.database import require_local_development_database, transaction
 from app.models import SeniorContact, UserAccount
 from app.contact_schemas import normalize_phone
 
 
 def ensure_demo_contacts(service):
-    if settings.app_env != "development":
-        raise RuntimeError("Demo 聯絡人只能在 development 明確建立")
+    require_local_development_database("建立 Demo 聯絡人", settings)
     with transaction(service.session_factory) as session:
         senior = session.scalar(select(UserAccount).where(UserAccount.email == "senior@vocare.demo"))
         family = session.scalar(select(UserAccount).where(UserAccount.email == "family@vocare.demo"))

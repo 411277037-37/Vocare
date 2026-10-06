@@ -76,7 +76,7 @@ docker compose up -d postgres
 alembic upgrade head
 ```
 
-若原本已使用 v0.2.0～v0.8.0，只要在新版專案執行 `alembic upgrade head`。v0.8.0 與 v1.0.0 都沒有變更資料表，因此仍以 `20260807_0005` 為最新遷移，不會建立沒有內容的遷移檔。
+本機預設仍使用 Docker PostgreSQL。需要團隊共用 development DB 時，依 [資料庫文件](docs/DATABASE.md) 在未追蹤的 `backend/.env` 設定 `APP_ENV=shared-dev` 與 `DATABASE_URL`，並先執行唯讀的 `python scripts/verify_shared_database.py`。不要在 shared-dev 執行 seed/reset；只有指定維護者才使用 `MIGRATION_DATABASE_URL` 執行 migration。目前唯一 head 為 `20261004_0016`。
 
 ## 3. 建立比賽展示資料
 
@@ -91,7 +91,7 @@ python scripts/seed_demo.py
 | 長者 | `senior@vocare.demo` | `SeniorDemo123!` |
 | 家屬 | `family@vocare.demo` | `FamilyDemo123!` |
 
-此腳本會清空開發資料庫的 VoCare 資料，只允許在 `APP_ENV=development` 執行。
+此腳本只允許連到本機主機的 `APP_ENV=development` PostgreSQL；shared-dev、production 或遠端 database 會在接觸資料前被拒絕。清空展示資料只能透過明確的本機 reset 流程執行。
 
 ## 4. 啟動 FastAPI
 
@@ -151,6 +151,7 @@ python scripts/verify_local_stack.py
 |---|---|---|
 | `APP_ENV` | 執行環境 | `development` |
 | `DATABASE_URL` | PostgreSQL 連線網址 | 見 `.env.example` |
+| `MIGRATION_DATABASE_URL` | Alembic／release migration 專用 URL；未設定時沿用 `DATABASE_URL` | 空白 |
 | `APP_TIMEZONE` | 每日摘要時區 | `Asia/Taipei` |
 | `ALLOWED_ORIGINS` | 允許連線的前端網址 | `http://localhost:5173` |
 | `ALLOWED_HOSTS` | 可接受的 HTTP Host | `localhost,127.0.0.1,testserver` |

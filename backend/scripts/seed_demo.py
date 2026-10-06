@@ -12,13 +12,18 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.config import settings  # noqa: E402
-from app.database import engine, transaction  # noqa: E402
+from app.database import (  # noqa: E402
+    engine,
+    require_local_development_database,
+    transaction,
+)
 from app.services import VoCareService  # noqa: E402
 from app.models import UserAccount  # noqa: E402
 from scripts.seed_contacts import ensure_demo_contacts  # noqa: E402
 
 
 def reset_demo_data() -> None:
+    require_local_development_database("重設展示資料", settings)
     table_names = (
         "user_accounts",
         "messages",
@@ -39,8 +44,10 @@ def reset_demo_data() -> None:
 
 
 def main() -> None:
-    if settings.app_env != "development":
-        raise SystemExit("seed_demo.py 只能在 APP_ENV=development 執行")
+    try:
+        require_local_development_database("建立展示資料", settings)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc)) from None
 
     service = VoCareService()
     with transaction() as session:

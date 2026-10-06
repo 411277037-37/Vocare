@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import jwt
 from pwdlib import PasswordHash
+from sqlalchemy.engine import make_url
 
 from app.config import settings
 
@@ -20,18 +21,42 @@ class InvalidTokenError(Exception):
 
 def validate_security_settings(candidate=None) -> None:
     current = candidate or settings
-    from app.production import validate_production_settings
+    from app.production import local_host, validate_production_settings, weak_secret
     validate_production_settings(current)
-    if current.app_env not in {"local", "development", "test", "staging", "production"}:
-        raise RuntimeError("APP_ENV 必須是 development、test、staging 或 production")
+    if current.app_env not in {"local", "development", "shared-dev", "test", "staging", "production"}:
+        raise RuntimeError("APP_ENV 必須是 development、shared-dev、test、staging 或 production")
     if not current.database_url.startswith("postgresql+"):
         raise RuntimeError("DATABASE_URL 必須使用 PostgreSQL")
     if current.jwt_algorithm != "HS256":
         raise RuntimeError("目前 JWT_ALGORITHM 只允許 HS256")
     if "*" in current.allowed_origins:
         raise RuntimeError("Cookie 登入不可使用萬用 CORS origin")
-    if current.app_env in {"staging", "production"} and current.demo_mode:
-        raise RuntimeError("正式環境不可開啟 DEMO_MODE")
+    if current.app_env in {"shared-dev", "staging", "production"} and current.demo_mode:
+        raise RuntimeError("共享或正式環境不可開啟 DEMO_MODE")
+    if current.app_env == "shared-dev" and weak_secret(current.jwt_secret):
+        raise RuntimeError("shared-dev 不可沿用範例 JWT_SECRET")
+    if current.app_env == "shared-dev":
+        for key, value in (
+            ("DATABASE_URL", current.database_url),
+            ("MIGRATION_DATABASE_URL", current.migration_database_url),
+        ):
+            try:
+                database_url = make_url(value)
+                valid = (
+                    database_url.get_backend_name() == "postgresql"
+                    and not local_host(database_url.host)
+                    and bool(database_url.username)
+                    and bool(database_url.database)
+                    and not (database_url.database or "").endswith("_test")
+                    and database_url.database
+                    not in {"postgres", "template0", "template1"}
+                    and database_url.query.get("sslmode")
+                    in {"require", "verify-ca", "verify-full"}
+                )
+            except Exception:
+                valid = False
+            if not valid:
+                raise RuntimeError(f"shared-dev {key} 必須是遠端 TLS PostgreSQL")
     if min(current.login_failure_limit, current.auth_window_minutes, current.registration_limit, current.login_request_limit) < 1:
         raise RuntimeError("登入防護設定必須大於零")
     if len(current.jwt_secret) < 32:
