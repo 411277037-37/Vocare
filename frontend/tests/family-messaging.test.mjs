@@ -8,29 +8,38 @@ const {act, createElement} = await import('react');
 const {createRoot} = await import('react-dom/client');
 const {FamilyMessaging} = await import(await clientModuleUrl('../app/family-messaging.tsx'));
 let root, host, calls, messages, allowed, fail, hold, release;
+let failParticipants, failMessageIds, holdMessageReads, messageReadReleases, pollCallback;
+const nativeSetInterval = window.setInterval.bind(window);
+const nativeClearInterval = window.clearInterval.bind(window);
 const session = {role:'senior',profileId:3,accessToken:'test'};
 async function render(id=3) { await act(async()=>root.render(createElement(FamilyMessaging,{session,seniorId:id,onInvite:()=>{}}))); }
+async function settle() { await act(async()=>{ await new Promise(resolve=>setTimeout(resolve,0)); }); }
+async function poll() { assert.ok(pollCallback); await act(async()=>{ pollCallback(); await Promise.resolve(); }); }
 async function click(name) { const b=[...host.querySelectorAll('button')].find(b=>b.textContent.includes(name));assert.ok(b);await act(async()=>b.click()); }
 async function input(text) { await act(async()=>{const el=host.querySelector('textarea');Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value').set.call(el,text);el.dispatchEvent(new window.Event('input',{bubbles:true}));}); }
 const posts=()=>calls.filter(c=>c.options?.method==='POST');
+const matchingCalls=fragment=>calls.filter(call=>String(call.url).includes(fragment));
 test.beforeEach(()=>{
-  calls=[];allowed=true;fail=false;hold=false;release=null;
+  calls=[];allowed=true;fail=false;hold=false;release=null;failParticipants=false;failMessageIds=new Set();holdMessageReads=false;messageReadReleases=[];pollCallback=null;
+  window.setInterval=(callback)=>{pollCallback=callback;return 1;};window.clearInterval=()=>{};
   messages={11:[{id:3,senior_id:3,family_member_id:11,sender_role:'family',content:'另一位兒子測試留言',created_at:'2026-10-01T03:00:00Z'}],8:[{id:1,senior_id:3,family_member_id:8,sender_role:'family',content:'兒子測試留言',created_at:'2026-10-01T01:00:00Z'}],9:[{id:2,senior_id:3,family_member_id:9,sender_role:'family',content:'女兒測試留言',created_at:'2026-10-01T02:00:00Z'}]};
   globalThis.fetch=async(url,options)=>{
     calls.push({url,options});
-    if(url.includes('/family-members?'))return Response.json([{id:8,name:'測試甲',relationship_label:'兒子'},{id:9,name:'測試乙',relationship_label:'女兒'},{id:11,name:'測試丙',relationship_label:'兒子'},{id:10,name:'未授權'}]);
-    if(url.includes('/family-links/'))return Response.json({can_use_messages:allowed&&!url.endsWith('/10')});
+    if(url.includes('/family-members?'))return failParticipants?Response.json({}, {status:503}):Response.json([{id:8,name:'測試甲',relationship_label:'兒子'},{id:9,name:'測試乙',relationship_label:'女兒'},{id:11,name:'測試丙',relationship_label:'兒子'},{id:10,name:'未授權'}]);
+    if(url.includes('/family-links/'))return failParticipants?Response.json({}, {status:503}):Response.json({can_use_messages:allowed&&!url.endsWith('/10')});
     if(options?.method==='POST'){
       if(hold)await new Promise(r=>release=r);
       if(fail)return Response.json({}, {status:503});
       const data=JSON.parse(options.body);const row={...data,id:99,created_at:'2026-10-01T03:00:00Z'};messages[data.family_member_id].push(row);return Response.json(row);
     }
-    const id=new URL(url,'http://localhost').searchParams.get('family_member_id');
+    const id=Number(new URL(url,'http://localhost').searchParams.get('family_member_id'));
+    if(holdMessageReads)await new Promise(resolve=>messageReadReleases.push(resolve));
+    if(failMessageIds.has(id))return Response.json({}, {status:503});
     return Response.json(messages[id]??[]);
   };
   host=document.createElement('div');document.body.append(host);root=createRoot(host);
 });
-test.afterEach(async()=>{await act(async()=>root.unmount());host.remove();await window.happyDOM.abort();});
+test.afterEach(async()=>{holdMessageReads=false;messageReadReleases.splice(0).forEach(resolve=>resolve());await act(async()=>root.unmount());host.remove();await window.happyDOM.abort();window.setInterval=nativeSetInterval;window.clearInterval=nativeClearInterval;});
 test('real bound authorized rooms keep names, relationships and separate histories; phone disabled',async()=>{
   await render();assert.doesNotMatch(host.textContent,/未授權|未讀/);
   assert.equal(host.querySelectorAll('.family-chat-person').length,3);
@@ -67,18 +76,36 @@ test('revocation clears thread and draft; identity remount clears previous state
   await render(4);assert.equal(host.querySelector('textarea'),null);
 });
 
-test('older slow GET cannot restore messages after a newer permission revocation', async()=>{
-  await render();await click('測試甲');
-  const originalFetch=globalThis.fetch;const pending=[];let pause=true;
-  globalThis.fetch=async(url,options)=>{
-    const response=await originalFetch(url,options);
-    if(pause&&String(url).includes('/messages?'))await new Promise(resolve=>pending.push(resolve));
-    return response;
-  };
-  await act(async()=>window.dispatchEvent(new window.Event('focus')));
-  assert.equal(pending.length,3);
-  pause=false;allowed=false;await act(async()=>window.dispatchEvent(new window.Event('focus')));
-  assert.equal(host.querySelector('textarea'),null);
-  await act(async()=>pending.forEach(resolve=>resolve()));
-  assert.equal(host.querySelector('.family-chat-person'),null);assert.doesNotMatch(host.textContent,/兒子測試留言|女兒測試留言/);
+test('an in-flight message poll prevents an overlapping interval refresh',async()=>{
+  await render();calls=[];holdMessageReads=true;
+  await poll();assert.equal(messageReadReleases.length,3);assert.equal(matchingCalls('/messages?').length,3);
+  await poll();assert.equal(messageReadReleases.length,3);assert.equal(matchingCalls('/messages?').length,3);
+  holdMessageReads=false;await act(async()=>messageReadReleases.splice(0).forEach(resolve=>resolve()));
+});
+test('five-second polling refreshes only known messages, not participants or permissions',async()=>{
+  await render();calls=[];await poll();await settle();
+  assert.equal(matchingCalls('/messages?').length,3);
+  assert.equal(matchingCalls('/family-members?').length,0);
+  assert.equal(matchingCalls('/family-links/').length,0);
+});
+test('transient message failure retains rooms and messages, then clears notice on success',async()=>{
+  await render();await click('測試甲');failMessageIds.add(8);calls=[];await poll();await settle();
+  assert.equal(host.querySelectorAll('.family-chat-person').length,3);
+  assert.match(host.querySelector('ol').textContent,/兒子測試留言/);
+  assert.match(host.textContent,/部分留言暫時無法更新/);
+  failMessageIds.clear();messages[8].push({id:5,senior_id:3,family_member_id:8,sender_role:'family',content:'重試後的新留言',created_at:'2026-10-01T04:00:00Z'});
+  await poll();await settle();
+  assert.match(host.querySelector('ol').textContent,/重試後的新留言/);
+  assert.doesNotMatch(host.textContent,/部分留言暫時無法更新/);
+});
+test('initial participant or permission failure shows the full load failure',async()=>{
+  failParticipants=true;await render();
+  assert.match(host.textContent,/暫時無法載入家人留言/);
+  assert.equal(host.querySelector('.family-chat-person'),null);
+});
+test('slow messages from an unmounted identity cannot restore the previous room data',async()=>{
+  await render();holdMessageReads=true;await poll();assert.equal(messageReadReleases.length,3);
+  holdMessageReads=false;await render(4);
+  await act(async()=>messageReadReleases.splice(0).forEach(resolve=>resolve()));await settle();
+  assert.doesNotMatch(host.textContent,/兒子測試留言|女兒測試留言|另一位兒子測試留言/);
 });

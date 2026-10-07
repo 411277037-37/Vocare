@@ -479,6 +479,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   const [locations, setLocations] = useState<LocationRecord[]>([]);
   const [deviceStatus, setDeviceStatus] = useState<DeviceStatusRecord | null>(null);
+  const [locationLoadFailed, setLocationLoadFailed] = useState(false);
+  const [deviceLoadFailed, setDeviceLoadFailed] = useState(false);
   const syncGeneration = useRef(0);
   const scanGeneration = useRef(0);
   const scanBusy = useRef(false);
@@ -502,11 +504,15 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (permissionWrite.current || medicationWrite.current || seniorSettingsWrite.current) return;
     const generation = ++syncGeneration.current;
     const clearSharedData = () => {
-      setSeniorSettings(null);
+      setSeniorSettings(null); setAccessLogs([]); setPendingNotifications([]);
+      setSettings((value) => ({ ...value, camera: false, microphone: false }));
       setLocations([]); setDeviceStatus(null);
+      setLocationLoadFailed(false); setDeviceLoadFailed(false);
       setFamilyPermissions(null); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
       setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null);
+      setLifeChecks({ water: false, meal: false, sleep: false, body: false });
+      setSafeChecked(false);
     };
     const today = localDateString();
     const link = familyMemberId ? await vocareApi.familyLink(session, seniorId, familyMemberId).catch(error => {
@@ -515,8 +521,12 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     }) : null;
     if (generation !== syncGeneration.current) return;
     setFamilyPermissions(link);
-    if (session.role === "family" && !link?.can_view_location) setLocations([]);
-    if (session.role === "family" && !link?.can_view_device) setDeviceStatus(null);
+    if (session.role === "family" && !link?.can_view_location) {
+      setLocations([]); setLocationLoadFailed(false);
+    }
+    if (session.role === "family" && !link?.can_view_device) {
+      setDeviceStatus(null); setDeviceLoadFailed(false);
+    }
     // Owners read their own data. Family categories retain the server's flags.
     const permissions = session.role === "senior" ? {
       can_view_schedule: true, can_view_health: true, can_view_life_status: true,
@@ -524,107 +534,196 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       can_use_messages: !!link?.can_use_messages,
     } : link!;
     if (!permissions.can_view_health) clearMedicationData();
-    const [backendSettings, backendAccessLogs, backendPendingNotifications] = await Promise.all([
-      session.role === "senior" ? vocareApi.seniorSettings(session, seniorId) : Promise.resolve(null),
-      session.role === "senior" ? vocareApi.accessLogs(session, seniorId, 50) : Promise.resolve([]),
-      session.role === "senior" ? vocareApi.reminderNotifications(session, seniorId, { pendingOnly: true }) : Promise.resolve([]),
-    ]).catch(error => {
-      if (generation === syncGeneration.current) clearSharedData();
-      throw error;
-    });
-    if (generation !== syncGeneration.current) return;
-    setSeniorSettings(backendSettings);
-    setAccessLogs(backendAccessLogs);
-    setPendingNotifications(backendPendingNotifications);
-    if (backendPendingNotifications.length > 0) setOverlay(current => current === "medication-setup" || current === "medication-disable" ? current : "medication-reminder");
     if (!permissions.can_view_schedule) { setReminders([]); setReminderNotifications([]); }
-
-    if (!permissions.can_view_life_status) { setLifeStatuses([]); setDailySummary(null); setWeeklyTrend(null); }
-    if (!permissions.can_view_safety_status) setCheckIns([]);
+    if (!permissions.can_view_life_status) {
+      setLifeStatuses([]); setDailySummary(null); setWeeklyTrend(null);
+      setLifeChecks({ water: false, meal: false, sleep: false, body: false });
+    }
+    if (!permissions.can_view_safety_status) { setCheckIns([]); setSafeChecked(false); }
     if (!permissions.can_receive_alerts) setAlerts([]);
     if (!permissions.can_use_messages) setMessages([]);
     if (!permissions.can_view_daily_summary) { setDailySummary(null); setWeeklyTrend(null); }
-    setSettings((value) => ({
-      ...value,
-      camera: backendSettings?.camera_enabled ?? false,
-      microphone: backendSettings?.microphone_enabled ?? false,
-    }));
 
-    const [
-      backendReminders,
-      backendMedications,
-      medicationSchedule,
-      backendLifeStatuses,
-      backendCheckIns,
-      backendAlerts,
-      summary,
-      trend,
-      backendMessages,
-      backendNotificationHistory,
-      backendLocations,
-      backendDeviceStatus,
-    ] = await Promise.all([
-      permissions.can_view_schedule ? vocareApi.reminders(session, seniorId) : Promise.resolve([]),
-      permissions.can_view_health ? vocareApi.medications(session, seniorId) : Promise.resolve([]),
-      permissions.can_view_health ? vocareApi.medicationSchedule(session, seniorId, today) : Promise.resolve([]),
-      permissions.can_view_life_status ? vocareApi.lifeStatuses(session, seniorId, today) : Promise.resolve([]),
-      permissions.can_view_safety_status ? vocareApi.checkIns(session, seniorId, today) : Promise.resolve([]),
-      permissions.can_receive_alerts ? vocareApi.alerts(session, seniorId) : Promise.resolve([]),
-      permissions.can_view_daily_summary ? vocareApi.dailySummary(session, seniorId, today) : Promise.resolve(null),
-      permissions.can_view_daily_summary ? vocareApi.weeklyTrend(session, seniorId, today) : Promise.resolve(null),
-      permissions.can_use_messages ? vocareApi.messages(session, seniorId, familyMemberId) : Promise.resolve([]),
-      permissions.can_view_schedule ? vocareApi.reminderNotifications(session, seniorId, { date: today }) : Promise.resolve([]),
-      session.role === "family" && link?.can_view_location ? vocareApi.locations(session, seniorId, 1) : Promise.resolve([]),
-      session.role === "senior" || Boolean(link?.can_view_device)
-        ? vocareApi.latestDeviceStatus(session, seniorId)
-        : Promise.resolve(null),
-    ]).catch((error) => {
-      if (generation !== syncGeneration.current) throw error;
-      setLocations([]); setDeviceStatus(null);
-      setReminders([]); clearMedicationData(); setLifeStatuses([]); setCheckIns([]);
-      setAlerts([]); setMessages([]); setReminderNotifications([]);
-      setDailySummary(null); setWeeklyTrend(null);
-      throw error;
-    });
+    let coreExpected = 0;
+    let coreSucceeded = false;
+    const markCoreSuccess = () => {
+      if (generation !== syncGeneration.current) return;
+      coreSucceeded = true;
+      setLastSyncedAt(new Date());
+      setApiStatus("connected");
+      setApiMessage("已顯示可用資料，其他資料同步中…");
+    };
+    async function loadGroup<T>(
+      load: () => Promise<T>,
+      apply: (value: T) => void,
+      clear: () => void,
+      core = true,
+    ) {
+      if (core) coreExpected += 1;
+      try {
+        const value = await load();
+        if (generation !== syncGeneration.current) return;
+        apply(value);
+        if (core) markCoreSuccess();
+      } catch (error) {
+        if (generation === syncGeneration.current) clear();
+        throw error;
+      }
+    }
+
+    const requests: Promise<void>[] = [];
+    if (session.role === "senior") {
+      requests.push(loadGroup(
+        () => vocareApi.seniorSettings(session, seniorId),
+        (backendSettings) => {
+          setSeniorSettings(backendSettings);
+          setSettings((value) => ({
+            ...value,
+            camera: backendSettings.camera_enabled,
+            microphone: backendSettings.microphone_enabled,
+          }));
+        },
+        () => {
+          setSeniorSettings(null);
+          setSettings((value) => ({ ...value, camera: false, microphone: false }));
+        },
+      ));
+      requests.push(loadGroup(
+        () => vocareApi.accessLogs(session, seniorId, 50),
+        setAccessLogs,
+        () => setAccessLogs([]),
+        false,
+      ));
+      requests.push(loadGroup(
+        () => vocareApi.reminderNotifications(session, seniorId, { pendingOnly: true }),
+        (notifications) => {
+          setPendingNotifications(notifications);
+          if (notifications.length > 0) setOverlay(current => current === "medication-setup" || current === "medication-disable" ? current : "medication-reminder");
+        },
+        () => setPendingNotifications([]),
+        false,
+      ));
+    }
+    if (permissions.can_view_schedule) {
+      requests.push(loadGroup(
+        () => Promise.all([
+          vocareApi.reminders(session, seniorId),
+          vocareApi.reminderNotifications(session, seniorId, { date: today }),
+        ]),
+        ([backendReminders, notificationHistory]) => {
+          setReminders(backendReminders.map(mapApiReminder));
+          setReminderNotifications(notificationHistory);
+        },
+        () => { setReminders([]); setReminderNotifications([]); },
+      ));
+    }
+    if (permissions.can_view_health) {
+      requests.push(loadGroup(
+        () => Promise.all([
+          vocareApi.medications(session, seniorId),
+          vocareApi.medicationSchedule(session, seniorId, today),
+        ]),
+        ([backendMedications, medicationSchedule]) => {
+          setMedicationPlans(backendMedications.filter(plan => plan.active));
+          const medicationById = new Map(backendMedications.map((medication) => [medication.id, medication]));
+          setMedicines(medicationSchedule.flatMap((record) => {
+            const medication = medicationById.get(record.medication_id);
+            return medication ? [mapMedication(medication, record)] : [];
+          }));
+        },
+        clearMedicationData,
+      ));
+    }
+    if (permissions.can_view_life_status) {
+      requests.push(loadGroup(
+        () => vocareApi.lifeStatuses(session, seniorId, today),
+        (backendLifeStatuses) => {
+          setLifeStatuses(backendLifeStatuses);
+          const reportedCategories = new Set(backendLifeStatuses.map((item) => item.category));
+          const discomfort = backendLifeStatuses.filter((item) => item.category === "discomfort").at(-1)?.discomfort_level;
+          setLifeChecks({
+            water: reportedCategories.has("hydration"),
+            meal: reportedCategories.has("meal"),
+            sleep: reportedCategories.has("sleep"),
+            body: reportedCategories.has("discomfort") && discomfort === 0,
+          });
+        },
+        () => {
+          setLifeStatuses([]);
+          setLifeChecks({ water: false, meal: false, sleep: false, body: false });
+        },
+      ));
+    }
+    if (permissions.can_view_safety_status) {
+      requests.push(loadGroup(
+        () => vocareApi.checkIns(session, seniorId, today),
+        (backendCheckIns) => {
+          setCheckIns(backendCheckIns);
+          setSafeChecked(backendCheckIns.some((item) => item.status === "safe"));
+        },
+        () => { setCheckIns([]); setSafeChecked(false); },
+      ));
+    }
+    if (permissions.can_receive_alerts) {
+      requests.push(loadGroup(
+        () => vocareApi.alerts(session, seniorId),
+        setAlerts,
+        () => setAlerts([]),
+      ));
+    }
+    if (permissions.can_view_daily_summary) {
+      requests.push(loadGroup(
+        () => vocareApi.dailySummary(session, seniorId, today),
+        setDailySummary,
+        () => setDailySummary(null),
+      ));
+      requests.push(loadGroup(
+        () => vocareApi.weeklyTrend(session, seniorId, today),
+        setWeeklyTrend,
+        () => setWeeklyTrend(null),
+        false,
+      ));
+    }
+    if (permissions.can_use_messages && !(session.role === "senior" && screen === "system" && section === "family")) {
+      requests.push(loadGroup(
+        () => vocareApi.messages(session, seniorId, familyMemberId),
+        setMessages,
+        () => setMessages([]),
+      ));
+    }
+    if (session.role === "family" && link?.can_view_location) {
+      requests.push(loadGroup(
+        () => vocareApi.locations(session, seniorId, 1),
+        (records) => { setLocations(records); setLocationLoadFailed(false); },
+        () => { setLocations([]); setLocationLoadFailed(true); },
+        false,
+      ));
+    }
+    if (session.role === "senior" || Boolean(link?.can_view_device)) {
+      requests.push(loadGroup(
+        () => vocareApi.latestDeviceStatus(session, seniorId),
+        (status) => { setDeviceStatus(status); setDeviceLoadFailed(false); },
+        () => { setDeviceStatus(null); setDeviceLoadFailed(true); },
+        false,
+      ));
+    }
+
+    if (coreExpected === 0) markCoreSuccess();
+    const results = await Promise.allSettled(requests);
     if (generation !== syncGeneration.current) return;
-    setLocations(backendLocations);
-    setDeviceStatus(backendDeviceStatus);
-    setMedicationPlans(backendMedications.filter(plan => plan.active));
-    const medicationById = new Map(
-      backendMedications.map((medication) => [medication.id, medication]),
+    const authFailure = results.find(
+      (result): result is PromiseRejectedResult => result.status === "rejected" && result.reason instanceof VoCareApiError && result.reason.status === 401,
     );
-    const reportedCategories = new Set(
-      backendLifeStatuses.map((item) => item.category),
-    );
-    const discomfort = backendLifeStatuses
-      .filter((item) => item.category === "discomfort")
-      .at(-1)?.discomfort_level;
-
-    setReminders(backendReminders.map(mapApiReminder));
-    setMedicines(
-      medicationSchedule.flatMap((record) => {
-        const medication = medicationById.get(record.medication_id);
-        return medication ? [mapMedication(medication, record)] : [];
-      }),
-    );
-    setLifeStatuses(backendLifeStatuses);
-    setCheckIns(backendCheckIns);
-    setAlerts(backendAlerts);
-    setReminderNotifications(backendNotificationHistory);
-    setMessages(backendMessages);
-    setLifeChecks({
-      water: reportedCategories.has("hydration"),
-      meal: reportedCategories.has("meal"),
-      sleep: reportedCategories.has("sleep"),
-      body: reportedCategories.has("discomfort") && discomfort === 0,
-    });
-    setSafeChecked(backendCheckIns.some((item) => item.status === "safe"));
-    setDailySummary(summary);
-    setWeeklyTrend(trend);
-    setLastSyncedAt(new Date());
+    if (authFailure) throw authFailure.reason;
+    const failed = results.some((result) => result.status === "rejected");
+    if (!coreSucceeded && coreExpected > 0) {
+      setApiStatus("error");
+      setApiMessage("暫時無法更新重要資料，請稍後再試");
+      return;
+    }
     setApiStatus("connected");
-    setApiMessage("資料已更新");
-  }, [session, seniorId, familyMemberId, clearMedicationData]);
+    setApiMessage(failed ? "部分資料暫時無法更新" : "資料已更新");
+  }, [session, seniorId, familyMemberId, screen, section, clearMedicationData]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1988,7 +2087,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       {renderWeeklyTrend()}
     </>;
     if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以查看 Demo 通話紀錄。</p></div><button className="urgent-button family-phone" onClick={() => { startCallFlow(); }}><Phone />Demo 通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><label htmlFor="family-message">留言內容</label><textarea id="family-message" className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder={`例如：${seniorName}，記得吃午餐，晚上我再打電話給你。`} /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給{seniorName}</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "家屬" : "長者"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div><FamilyContactHistory session={familySession} seniorId={seniorId} allowed={!!familyPermissions?.can_use_messages} /></>;
-    if (id === "family-device") return <FamilyTelemetry permissions={familyPermissions} location={locations[0] ?? null} device={deviceStatus} failed={apiStatus === "error"} />;
+    if (id === "family-device") return <FamilyTelemetry permissions={familyPermissions} location={locations[0] ?? null} device={deviceStatus} locationFailed={locationLoadFailed} deviceFailed={deviceLoadFailed} />;
     return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
   }
 
