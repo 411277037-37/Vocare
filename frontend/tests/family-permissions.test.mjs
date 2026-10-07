@@ -324,7 +324,7 @@ test('retired health and companion states resolve to overview without deleting o
   assert.match(source, /id: "life", title: "日常生活提醒"/);
 });
 
-test('device sidebar remains above settings and all original tools open', async () => {
+test('device sidebar opens the complete management center with real and honest states', async () => {
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
 
@@ -334,20 +334,27 @@ test('device sidebar remains above settings and all original tools open', async 
 
   await click('機器人與裝置');
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'機器人與裝置');
-  assert.deepEqual([...container.querySelectorAll('.section-card strong')].map(e=>e.textContent),['裝置狀態','移動與視野','離線與同步']);
-  for (const label of ['裝置狀態', '移動與視野', '離線與同步']) {
-    const entry = [...container.querySelectorAll('.section-card')].find(button => button.querySelector('strong').textContent === label);
-    entry.focus();
-    await act(async () => entry.click());
-    const dialog = container.querySelector('[role="dialog"]');
-    assert.ok(dialog, `${label} opens the existing device dialog`);
-    assert.equal(dialog.getAttribute('aria-label'), '機器人與裝置狀態');
-    for (const content of ['Android 手機', '移動底盤', '網路', '視野', '安全優先']) assert.ok(dialog.textContent.includes(content), content);
-    await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', {key:'Escape', bubbles:true})));
-    assert.equal(container.querySelector('[role="dialog"]'), null);
-    assert.ok(document.activeElement === entry, 'focus returns to the activated device card');
-    assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '機器人與裝置');
-  }
+  const center = container.querySelector('[aria-label="裝置管理中心"]');
+  assert.ok(center);
+  assert.equal(center.querySelectorAll(':scope > section').length, 3);
+  assert.deepEqual([...center.querySelectorAll('.device-management-head h2')].map(e => e.textContent), ['裝置狀態', '移動與視野', '離線與同步']);
+  assert.equal(container.querySelectorAll('.section-card').length, 0);
+  assert.match(center.textContent, /Android 手機/);
+  assert.match(center.textContent, /電量 37%・充電中/);
+  assert.match(center.textContent, /行動網路/);
+  assert.match(center.textContent, /最後回報/);
+  assert.match(center.textContent, /移動底盤尚未串接/);
+  assert.equal(center.querySelectorAll('.device-direction-pad button').length, 5);
+  for (const button of center.querySelectorAll('.device-direction-pad button')) assert.equal(button.disabled, true);
+  assert.equal(center.querySelectorAll('.device-vision-list article').length, 2);
+  assert.match(center.textContent, /待同步事件尚未提供同步佇列回報/);
+  assert.doesNotMatch(center.textContent, /0 件待同步|同步完成/);
+  assert.match(container.textContent, /安全與離線原則/);
+
+  const source = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.match(source, /case "device":/);
+  assert.match(source, /device: "機器人與裝置狀態"/);
+
   await click('設定與隱私');
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'),'設定與隱私');
   assert.equal(container.querySelector('[role="dialog"]'), null);
@@ -357,6 +364,27 @@ test('device sidebar remains above settings and all original tools open', async 
 
   assert.match(settings.textContent, /相機感測/);
   assert.match(settings.textContent, /麥克風感測/);
+});
+
+test('device management center does not invent hardware or sync states without reports', async () => {
+  empty = true;
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('機器人與裝置');
+
+  const center = container.querySelector('[aria-label="裝置管理中心"]');
+  assert.ok(center);
+  assert.match(center.textContent, /尚無裝置回報/);
+  assert.match(center.textContent, /尚無網路回報/);
+  assert.match(center.textContent, /尚未串接・等待硬體回報/);
+  const camera = [...center.querySelectorAll('.device-status-cards article')].find(article => article.textContent.includes('視野／相機'));
+  assert.ok(camera);
+  assert.match(camera.textContent, /尚未串接・等待感測資料/);
+  assert.doesNotMatch(camera.textContent, /正常/);
+  assert.match(center.textContent, /感測設定：已關閉/);
+  assert.doesNotMatch(center.textContent, /麥克風正常/);
+  assert.match(center.textContent, /待同步事件尚未提供同步佇列回報/);
+  assert.doesNotMatch(center.textContent, /0 件待同步/);
 });
 
 test('overview hides companion preview while return retains the real home controls', async () => {

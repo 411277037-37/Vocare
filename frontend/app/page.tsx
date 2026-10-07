@@ -1744,11 +1744,172 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       </>
     );
   }
+
+  function renderDevicePage() {
+    const networkLabel = deviceStatus
+      ? (
+          {
+            wifi: "Wi-Fi",
+            cellular: "行動網路",
+            offline: "離線",
+            unknown: "未知",
+          } as const
+        )[deviceStatus.network_type]
+      : "尚無網路回報";
+    const cameraLabel = (
+      {
+        normal: "正常",
+        blocked: "可能遮擋",
+        offline: "離線",
+        unknown: "未知",
+      } as const
+    )[safetySensor.cameraStatus];
+
+    return (
+      <>
+        <section className="section-hero">
+          <div>
+            <p className="eyebrow">DEVICE</p>
+            <h1>機器人與裝置</h1>
+            <p>清楚顯示看得到、聽得到與連線狀態；無法確認時不假裝完成。</p>
+          </div>
+        </section>
+
+        <div className="device-management" aria-label="裝置管理中心">
+          <section className="device-management-panel device-status-panel">
+            <header className="device-management-head">
+              <div>
+                <p className="eyebrow">DEVICE STATUS</p>
+                <h2>裝置狀態</h2>
+                <p>查看目前手機、底盤、網路與感測器的最後回報。</p>
+              </div>
+            </header>
+
+            <div className="device-status-cards">
+              <article>
+                <span><MonitorSmartphone /></span>
+                <div>
+                  <strong>Android 手機</strong>
+                  {deviceStatus ? (
+                    <>
+                      <p>電量 {deviceStatus.battery_percent}%・{deviceStatus.is_charging ? "充電中" : "未充電"}</p>
+                      <small>最後回報 {formatShortDateTime(deviceStatus.captured_at)}</small>
+                    </>
+                  ) : <p>尚無裝置回報</p>}
+                </div>
+              </article>
+
+              <article>
+                <span><Radio /></span>
+                <div>
+                  <strong>移動底盤</strong>
+                  <p>尚未串接・等待硬體回報</p>
+                </div>
+              </article>
+
+              <article>
+                <span><Wifi /></span>
+                <div>
+                  <strong>網路</strong>
+                  <p>{networkLabel}</p>
+                  {deviceStatus && <small>依最後一次裝置回報顯示</small>}
+                </div>
+              </article>
+
+              <article>
+                <span><Camera /></span>
+                <div>
+                  <strong>視野／相機</strong>
+                  <p>{sensorHasData ? `${safetySensor.source === "mock" ? "Demo 感測資料・" : ""}${cameraLabel}` : "尚未串接・等待感測資料"}</p>
+                  {sensorHasData && safetySensor.updatedAt && <small>最後回報 {formatShortDateTime(safetySensor.updatedAt)}</small>}
+                </div>
+              </article>
+
+              <article>
+                <span><Mic /></span>
+                <div>
+                  <strong>麥克風</strong>
+                  <p>感測設定：{settings.microphone ? "已開啟" : "已關閉"}</p>
+                  <small>尚無硬體健康回報</small>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section className="device-management-panel">
+            <header className="device-management-head">
+              <div>
+                <p className="eyebrow">MOVEMENT & VISION</p>
+                <h2>移動與視野</h2>
+                <p>控制機器人移動方向與查看鏡頭；尚未串接的功能不會假裝執行。</p>
+              </div>
+            </header>
+
+            <div className="device-control-layout">
+              <div className="device-movement-card">
+                <div>
+                  <h3>方向控制</h3>
+                  <p>移動底盤尚未串接，完成硬體連線後即可啟用控制。</p>
+                </div>
+                <div className="device-direction-pad" aria-label="移動方向控制（尚未串接）">
+                  <button className="move-up" disabled aria-label="前進，尚未串接"><span aria-hidden="true">↑</span><small>前進</small></button>
+                  <button className="move-left" disabled aria-label="左轉，尚未串接"><span aria-hidden="true">←</span><small>左轉</small></button>
+                  <button className="move-stop" disabled aria-label="停止，尚未串接"><span aria-hidden="true">■</span><small>停止</small></button>
+                  <button className="move-right" disabled aria-label="右轉，尚未串接"><span aria-hidden="true">→</span><small>右轉</small></button>
+                  <button className="move-down" disabled aria-label="後退，尚未串接"><span aria-hidden="true">↓</span><small>後退</small></button>
+                </div>
+              </div>
+
+              <div className="device-vision-card">
+                <h3>視野</h3>
+                <div className="device-vision-list">
+                  <article>
+                    <Camera />
+                    <div><strong>主鏡頭</strong><small>尚未串接・等待影像來源</small></div>
+                  </article>
+                  <article>
+                    <Camera />
+                    <div><strong>第二視角</strong><small>尚未串接・等待影像來源</small></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="device-management-panel">
+            <header className="device-management-head">
+              <div>
+                <p className="eyebrow">OFFLINE & SYNC</p>
+                <h2>離線與同步</h2>
+                <p>查看目前連線與資料同步狀態。</p>
+              </div>
+            </header>
+            <div className="device-sync-grid">
+              <article><Wifi /><div><strong>網路狀態</strong><p>{networkLabel}</p></div></article>
+              <article><Clock3 /><div><strong>最後裝置回報</strong><p>{deviceStatus ? formatShortDateTime(deviceStatus.captured_at) : "尚無回報"}</p></div></article>
+              <article><Activity /><div><strong>待同步事件</strong><p>尚未提供同步佇列回報</p></div></article>
+            </div>
+          </section>
+        </div>
+
+        <section className="explain-panel device-safety-principles">
+          <span><ShieldCheck /></span>
+          <div>
+            <p className="eyebrow">SAFETY &amp; OFFLINE</p>
+            <h2>安全與離線原則</h2>
+            <p>網路中斷時保留本地求助能力；移動控制遇到風險時以停止為優先。尚未取得硬體回報的狀態不會顯示為正常。</p>
+          </div>
+        </section>
+      </>
+    );
+  }
+
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     if (id === "settings") {
       return renderSettingsPage();
     }
     if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} />;
+    if (id === "device") return renderDevicePage();
     const info = sectionInfo[id];
     return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
