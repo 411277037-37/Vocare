@@ -410,7 +410,7 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .account-bar summary { cursor: pointer; min-height: 44px; padding: 10px; }
 .auth-screen :focus-visible, .account-bar :focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }
 
-.account-menu { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 26; max-width: calc(100% - 24px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.account-menu { position: fixed; top: 16px; right: 24px; left: auto; transform: none; z-index: 26; max-width: calc(100% - 24px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
 .account-menu > summary { min-height: 44px; padding: 12px 18px; cursor: pointer; }
 .account-menu[open] { width: min(720px, calc(100% - 24px)); max-height: 80svh; overflow-y: auto; }
 
@@ -461,10 +461,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 .medication-plans button { min-height: 48px; white-space: normal; }
 
 @media (max-width: 920px) {
-  /* Reserve real layout space above the family's horizontal navigation. */
-  .account-menu:has(+ .app-shell .family-portal) {
-    position: relative; top: auto; left: auto; transform: none; margin: 10px auto;
-  }
+  .account-menu { top: 8px; right: 12px; }
 }
 
 .medication-draft > div { min-width: 0; }
@@ -472,21 +469,18 @@ button, summary { min-height: 44px; min-width: 44px; }
 .medication-draft [role="alert"] { margin: 6px 0; overflow-wrap: anywhere; }
 .medication-draft input[aria-invalid="true"] { border: 2px solid #943b38; }
 
-/* Only the companion home relocates the existing account entry. */
-.account-menu:has(+ .app-shell .companion-screen) {
-  top: clamp(22px, 3.4vw, 50px); right: clamp(22px, 4vw, 64px); left: auto; transform: none;
-}
+/* Keep the companion home's expanded panel anchored below the right-aligned entry. */
 .account-menu:has(+ .app-shell .companion-screen)[open] {
   width: max-content; max-height: none; overflow: visible;
 }
 .account-menu:has(+ .app-shell .companion-screen) > .account-bar {
   position: absolute; top: calc(100% + 8px); right: 0;
-  width: min(600px, calc(100vw - 128px)); max-height: 40svh; overflow-y: auto; border-radius: 16px;
+  width: min(720px, calc(100vw - 48px)); max-height: 40svh; overflow-y: auto; border-radius: 16px;
 }
 @media (max-width: 680px) {
-  .account-menu:has(+ .app-shell .companion-screen) { top: 13px; right: 13px; }
+  .account-menu:has(+ .app-shell .companion-screen) { top: 8px; right: 12px; }
   .account-menu:has(+ .app-shell .companion-screen) > summary { padding: 4px 12px; line-height: 1.2; }
   .account-menu:has(+ .app-shell .companion-screen) > .account-bar {
-    top: calc(100% + 104px); width: calc(100vw - 26px); max-height: max(100px, calc(60svh - 180px));
+    top: calc(100% + 104px); width: calc(100vw - 24px); max-height: max(100px, calc(60svh - 180px));
   }
 }
