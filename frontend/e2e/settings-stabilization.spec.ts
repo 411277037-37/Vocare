@@ -10,9 +10,10 @@ test("settings stabilization: inline settings device access and independent safe
   await page.getByRole("button", {name:"更多功能", exact:true}).click();
   await page.getByRole("button", {name:"機器人與裝置", exact:true}).click();
   await expect(page.locator('.sidebar nav .active')).toHaveAttribute('aria-label','機器人與裝置');
-  await page.getByRole("button", {name:/硬體連線狀態|Android 手機|裝置狀態/}).first().click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button',{name:'關閉',exact:true}).click();
+  const deviceCenter = page.locator('[aria-label="裝置管理中心"]');
+  await expect(deviceCenter).toBeVisible();
+  await expect(deviceCenter.getByRole('heading', {name:'裝置狀態', exact:true})).toBeVisible();
+  await expect(deviceCenter.getByText('Android 手機', {exact:true})).toBeVisible();
   await page.getByRole('button',{name:'設定與隱私',exact:true}).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.settings-page-panel')).toHaveCount(3);
