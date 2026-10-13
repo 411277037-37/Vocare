@@ -27,8 +27,8 @@ COPY scripts ./scripts
 COPY docker/entrypoint.sh /usr/local/bin/vocare-entrypoint
 
 RUN chmod 755 /usr/local/bin/vocare-entrypoint \
-    && mkdir -p /backups \
-    && chown -R vocare:vocare /app /backups
+    && mkdir -p /backups /memory-data \
+    && chown -R vocare:vocare /app /backups /memory-data
 
 USER vocare
 EXPOSE 8000

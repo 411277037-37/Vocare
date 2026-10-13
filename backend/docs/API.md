@@ -530,6 +530,19 @@ GET /seniors/1/check-ins?date=2026-08-07&limit=100
 - AI 模型與語音服務
 - 手機推播、簡訊與電話通知
 - WebSocket 即時更新
-- 照片、影音等檔案上傳
+- 影音等其他檔案上傳
 
 以上功能需在核心流程穩定後逐步加入，避免前端在 API 尚未固定前反覆修改。
+
+## 回憶時光（Memory Moments）
+
+相簿 metadata 儲存在 PostgreSQL；圖片本體位於私有 local 或 S3-compatible object storage，不會存成 BYTEA、Base64，也不會回傳 bucket 或檔案系統路徑。
+
+- `GET /seniors/{senior_id}/memory-moments?limit=50`：本人或已連結家人列出已完成圖片的回憶，依回憶日期由新到舊排序。
+- `POST /seniors/{senior_id}/memory-moments`：建立 `pending` metadata。Storage disabled 時回 `503`。
+- `PUT /memory-moments/{id}/image`：以 raw request body 上傳 JPEG、PNG 或 WEBP；必須設定相符的 `Content-Type`，輸入上限預設 15 MiB。伺服器會驗證內容、修正 EXIF orientation、縮至最長邊 2560、移除 EXIF/GPS 後才存放。
+- `GET /memory-moments/{id}/image`：需 Bearer 認證，回應含 `Cache-Control: private`。
+- `PATCH /memory-moments/{id}`：修改標題、描述或日期。
+- `DELETE /memory-moments/{id}`：刪除 metadata，並 best-effort 清理 object。
+
+長者只能存取自己的相簿，並可管理其中所有回憶。已連結家人可瀏覽與建立，但只能修改、刪除或上傳自己建立的回憶；這是獨立相簿政策，不借用 health、schedule 或 messages 權限。

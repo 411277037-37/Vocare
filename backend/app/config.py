@@ -152,6 +152,19 @@ class Settings:
     openai_vision_model: str = os.getenv("OPENAI_VISION_MODEL", "gpt-6-astra")
     openai_chat_model: str = os.getenv("OPENAI_CHAT_MODEL", "gpt-6-astra")
     medication_scan_max_image_bytes: int = _env_int("MEDICATION_SCAN_MAX_IMAGE_BYTES", str(5 * 1024 * 1024))
+    memory_storage_backend: str = os.getenv(
+        "MEMORY_STORAGE_BACKEND",
+        "local" if os.getenv("APP_ENV", "development") in {"development", "test"} else "disabled",
+    ).strip().lower()
+    memory_storage_local_dir: str = os.getenv("MEMORY_STORAGE_LOCAL_DIR", str(PROJECT_ROOT / ".memory-data"))
+    memory_image_max_bytes: int = _env_int("MEMORY_IMAGE_MAX_BYTES", "15728640")
+    memory_image_max_pixels: int = _env_int("MEMORY_IMAGE_MAX_PIXELS", "25000000")
+    memory_image_max_dimension: int = _env_int("MEMORY_IMAGE_MAX_DIMENSION", "2560")
+    memory_s3_bucket: str = os.getenv("MEMORY_S3_BUCKET", "").strip()
+    memory_s3_region: str = os.getenv("MEMORY_S3_REGION", "").strip()
+    memory_s3_endpoint_url: str = os.getenv("MEMORY_S3_ENDPOINT_URL", "").strip()
+    memory_s3_access_key_id: str = _secret("MEMORY_S3_ACCESS_KEY_ID")
+    memory_s3_secret_access_key: str = _secret("MEMORY_S3_SECRET_ACCESS_KEY")
 
 
 settings = Settings()
