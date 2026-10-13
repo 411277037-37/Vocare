@@ -3,6 +3,8 @@
 import { FamilyContactSettings, type FamilyLinkChanges } from "./family-contact-settings";
 import { FamilyHelpRequest } from "./family-help-request";
 import { FamilyMessaging } from "./family-messaging";
+import { MemoryMoments } from "./memory-moments";
+import { useMemoryMomentsSession } from "./memory-session";
 
 import { FamilyTelemetry } from "./family-telemetry";
 import { EMPTY_SAFETY_SENSOR_SNAPSHOT } from "./safety-sensor-data";
@@ -35,6 +37,7 @@ import {
   Gamepad2,
   HeartHandshake,
   Home,
+  Images,
   LockKeyhole,
   MessageCircle,
   Mic,
@@ -82,8 +85,8 @@ import {
 } from "./vocare-api";
 
 type Screen = "face" | "system" | "family";
-type SectionId = "overview" | "schedule" | "health" | "companion" | "safety" | "family" | "device" | "settings";
-type FamilySectionId = "family-overview" | "family-alerts" | "family-health" | "family-message" | "family-device" | "family-access";
+type SectionId = "overview" | "family" | "memories" | "schedule" | "health" | "companion" | "safety" | "device" | "settings";
+type FamilySectionId = "family-overview" | "family-memories" | "family-alerts" | "family-health" | "family-message" | "family-device" | "family-access";
 type SettingsSection = "personal" | "sensors" | "family";
 const settingsTitles: Record<SettingsSection, string> = { personal: "個人與介面", sensors: "感測與資料", family: "家人與分享設定" };
 type ToolId = "schedule" | "medicine" | "health" | "life" | "companion" | "safety" | "family" | "device" | "privacy";
@@ -261,6 +264,7 @@ function mapMedication(
 const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: "overview", label: "今日總覽", icon: Home },
   { id: "family", label: "家人聯絡", icon: Users },
+  { id: "memories", label: "回憶時光", icon: Images },
   { id: "schedule", label: "行程與提醒", icon: CalendarClock },
   { id: "safety", label: "安全與求助", icon: ShieldCheck },
   { id: "device", label: "機器人與裝置", icon: MonitorSmartphone },
@@ -269,6 +273,7 @@ const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
 
 const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home }[] = [
   { id: "family-overview", label: "照護總覽", icon: Home },
+  { id: "family-memories", label: "回憶時光", icon: Images },
   { id: "family-alerts", label: "警報與事件", icon: CircleAlert },
   { id: "family-health", label: "健康與用藥", icon: Activity },
   { id: "family-message", label: "留言與聯絡", icon: MessageCircle },
@@ -276,7 +281,7 @@ const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home }[
   { id: "family-access", label: "授權與紀錄", icon: LockKeyhole },
 ];
 
-const sectionInfo: Record<Exclude<SectionId, "overview">, { eyebrow: string; title: string; intro: string; tools: { id: ToolId; settingsSection?: SettingsSection; title: string; copy: string; icon: typeof Activity; tone: string; meta: string }[] }> = {
+const sectionInfo: Record<Exclude<SectionId, "overview" | "memories">, { eyebrow: string; title: string; intro: string; tools: { id: ToolId; settingsSection?: SettingsSection; title: string; copy: string; icon: typeof Activity; tone: string; meta: string }[] }> = {
   schedule: { eyebrow: "PLAN & REMIND", title: "行程與提醒", intro: "把生活、回診、領藥與重要約定整理在同一處，並以清楚的方式逐項提醒。", tools: [
     { id: "schedule", title: "生活與回診行程", copy: "新增、延後或完成回診、外出與重要約定。", icon: CalendarClock, tone: "violet", meta: "可由本人或家屬協助" },
     { id: "life", title: "日常生活提醒", copy: "喝水、吃飯、休息、起身與作息提醒。", icon: Bell, tone: "sand", meta: "長者照護核心" },
@@ -368,6 +373,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const safetySensor = EMPTY_SAFETY_SENSOR_SNAPSHOT;
   const sensorHasData = safetySensor.source !== "unavailable";
   const greeting = useTaipeiGreeting();
+  const memorySession = useMemoryMomentsSession();
 
   const [screen, setScreen] = useState<Screen>(session.role === "family" ? "family" : "face");
   const [showAllAccessLogs, setShowAllAccessLogs] = useState(false);
@@ -2008,6 +2014,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       return renderSettingsPage();
     }
     if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} />;
+    if (id === "memories") return <MemoryMoments seniorId={seniorId} viewerName={session.name} viewerRole={session.role} memorySession={memorySession} />;
     if (id === "device") return renderDevicePage();
     const info = sectionInfo[id];
     return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
@@ -2074,6 +2081,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
+    if (id === "family-memories") return <MemoryMoments seniorId={seniorId} viewerName={session.name} viewerRole={session.role} memorySession={memorySession} />;
     if (id === "family-alerts" && !familyPermissions?.can_receive_alerts) return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>長者尚未授權查看警報與求助通知。</p></div></section></>;
     if (id === "family-message" && !familyPermissions?.can_use_messages) return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>長者尚未授權查看留言與聯絡資料。</p></div></section></>;
     if (id === "family-alerts") return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>顯示長者實際送出的求助與後端警報，以及家屬已保存的處理狀態。</p></div></section><section className="family-event-list">{alerts.length ? alerts.map((alert) => <article className={alert.status === "resolved" ? "handled" : ""} key={alert.id}><span>{alert.status === "resolved" ? <ShieldCheck /> : <CircleAlert />}</span><div><small>{formatShortDateTime(alert.created_at)}・{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "注意" : "資訊"}</small><strong>{alert.title}</strong><p>{alert.message}</p><label>{alert.status === "open" ? "尚未查看" : alert.status === "acknowledged" ? `已查看${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}` : `已處理${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}`}</label></div>{alert.status === "resolved" ? <button disabled><Check />已處理</button> : <button onClick={() => void handleAlert(alert, alert.status === "open" ? "acknowledged" : "resolved")}><Check />{alert.status === "open" ? "我已查看" : "標示已處理"}</button>}</article>) : <article className="handled"><span><ShieldCheck /></span><div><strong>目前沒有待處理警報</strong><p>長者送出求助後，會自動顯示在這裡。</p></div></article>}</section></>;

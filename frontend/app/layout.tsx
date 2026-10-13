@@ -6,6 +6,7 @@ import "./health-settings.css";
 import "./daily-checkin.css";
 import "./family-messaging.css";
 import "./family-contact-settings.css";
+import "./memory-moments.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
