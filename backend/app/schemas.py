@@ -237,6 +237,55 @@ class FamilyLinkUpdate(ApiModel):
         return self
 
 
+class MemoryMomentCreate(ApiModel):
+    title: str = Field(min_length=1, max_length=120)
+    description: str = Field(default="", max_length=500)
+    memory_date: date
+
+    @field_validator("title", "description", mode="before")
+    @classmethod
+    def trim_text(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+
+class MemoryMomentUpdate(ApiModel):
+    title: str | None = Field(default=None, min_length=1, max_length=120)
+    description: str | None = Field(default=None, max_length=500)
+    memory_date: date | None = None
+
+    @field_validator("title", "description", mode="before")
+    @classmethod
+    def trim_text(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+    @model_validator(mode="after")
+    def require_change(self):
+        if not self.model_fields_set:
+            raise ValueError("至少要提供一個回憶欄位")
+        if any(getattr(self, field) is None for field in self.model_fields_set):
+            raise ValueError("回憶欄位不可為空值")
+        return self
+
+
+class MemoryMomentRead(ApiModel):
+    id: int
+    senior_id: int
+    title: str
+    description: str
+    memory_date: date
+    created_by_account_id: int | None
+    created_by_role: Literal["senior", "family"]
+    created_by_name: str
+    image_status: Literal["pending", "ready"]
+    image_mime_type: str | None
+    image_size_bytes: int | None
+    image_width: int | None
+    image_height: int | None
+    created_at: datetime
+    updated_at: datetime
+    image_url: str
+
+
 class FamilyInvitationCreate(ApiModel):
     can_view_health: bool = False
     can_receive_alerts: bool = False

@@ -43,6 +43,21 @@ class ProductionPolicyTest(unittest.TestCase):
         validate_production_settings(replace(good, app_env='local', jwt_secret=''))
         validate_production_settings(replace(good, metrics_enabled=False, metrics_token=''))
 
+
+    def test_memory_storage_production_policy(self):
+        good = production_settings()
+        validate_production_settings(good)
+        validate_production_settings(replace(good, memory_storage_backend="disabled"))
+        validate_production_settings(replace(good, memory_storage_backend="s3", memory_s3_bucket="private-memories"))
+        for candidate in (
+            replace(good, memory_storage_backend="local"),
+            replace(good, memory_storage_backend="s3", memory_s3_bucket=""),
+            replace(good, memory_storage_backend="s3", memory_s3_bucket="private", memory_s3_endpoint_url="http://objects.example.com"),
+            replace(good, memory_storage_backend="s3", memory_s3_bucket="private", memory_s3_access_key_id="only-one"),
+        ):
+            with self.assertRaises(RuntimeError):
+                validate_production_settings(candidate)
+
     def test_missing_production_settings_fail_before_application_import(self):
         result = subprocess.run([sys.executable, '-c', 'import app.config'], env={'PATH':os.defpath, 'APP_ENV':'production'}, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)

@@ -10,7 +10,7 @@
 - 開發文件：`http://127.0.0.1:8000/docs`
 - 資料庫：PostgreSQL；不支援 SQLite
 - API 契約：66 條 OpenAPI 路徑、77 項操作
-- 資料庫：24 張業務資料表，Alembic head `20261004_0016`
+- 資料庫：25 張業務資料表，Alembic head `20261013_0017`
 
 前端應以 `docs/API.md` 的方法、路徑、欄位與狀態為準，不要從畫面文字反推 API。
 

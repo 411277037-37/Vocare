@@ -623,6 +623,38 @@ class Message(Base):
     )
 
 
+class MemoryMoment(Base):
+    __tablename__ = "memory_moments"
+    __table_args__ = (
+        CheckConstraint("created_by_role IN ('senior', 'family')", name="ck_memory_moments_creator_role"),
+        CheckConstraint("image_status IN ('pending', 'ready')", name="ck_memory_moments_image_status"),
+        CheckConstraint("image_size_bytes IS NULL OR image_size_bytes >= 0", name="ck_memory_moments_image_size"),
+        CheckConstraint("image_width IS NULL OR image_width > 0", name="ck_memory_moments_image_width"),
+        CheckConstraint("image_height IS NULL OR image_height > 0", name="ck_memory_moments_image_height"),
+        CheckConstraint("(image_status = 'pending' AND storage_key IS NULL) OR (image_status = 'ready' AND storage_key IS NOT NULL)", name="ck_memory_moments_image_state"),
+        UniqueConstraint("storage_key", name="uq_memory_moments_storage_key"),
+        Index("idx_memory_moments_senior_date", "senior_id", "memory_date"),
+        Index("idx_memory_moments_creator", "created_by_account_id"),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    title: Mapped[str] = mapped_column(String(120), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    memory_date: Mapped[date] = mapped_column(Date, nullable=False)
+    created_by_account_id: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+    created_by_role: Mapped[str] = mapped_column(String(20), nullable=False)
+    created_by_name: Mapped[str] = mapped_column(String(80), nullable=False)
+    image_status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="pending")
+    storage_key: Mapped[str | None] = mapped_column(String(500))
+    image_mime_type: Mapped[str | None] = mapped_column(String(30))
+    image_size_bytes: Mapped[int | None] = mapped_column(Integer)
+    image_width: Mapped[int | None] = mapped_column(Integer)
+    image_height: Mapped[int | None] = mapped_column(Integer)
+    image_sha256: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+
+
 def model_dict(instance: Base) -> dict[str, Any]:
     return {
         column.name: getattr(instance, column.name)

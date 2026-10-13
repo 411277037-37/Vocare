@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import os
 import unittest
+import io
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier, Lock
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 
 from tests.http_client import TestClient
 from sqlalchemy import create_engine
@@ -12,7 +17,10 @@ from sqlalchemy.orm import sessionmaker
 
 import app.main as main_module
 from app.models import Base
-from app.services import VoCareService
+from app.schemas import AuthUser
+from app.services import NotFoundError, VoCareService
+from app.memory_storage import DisabledMemoryStorage, LocalMemoryStorage
+from PIL import Image
 
 
 TEST_DATABASE_URL = os.getenv(
@@ -50,6 +58,132 @@ class VoCareApiTest(unittest.TestCase):
         Base.metadata.drop_all(self.engine)
         Base.metadata.create_all(self.engine)
         main_module.service = VoCareService(self.session_factory)
+
+
+    def test_memory_moments_api_storage_and_permissions(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, patch.object(main_module, "memory_storage", LocalMemoryStorage(directory)), TestClient(main_module.app) as client:
+            senior = client.post("/api/v1/auth/register/senior", json={
+                "name":"相簿長者", "birth_date":None, "email":"memory-api-senior@example.com", "password":"SeniorPassword123!",
+            }).json()
+            family = client.post("/api/v1/auth/register/family", json={
+                "name":"相簿家人", "relationship_label":"女兒", "email":"memory-api-family@example.com", "password":"FamilyPassword123!",
+            }).json()
+            stranger = client.post("/api/v1/auth/register/family", json={
+                "name":"其他家人", "relationship_label":"家人", "email":"memory-api-stranger@example.com", "password":"FamilyPassword123!",
+            }).json()
+            sid, fid = senior["user"]["profile_id"], family["user"]["profile_id"]
+            sh={"Authorization":"Bearer "+senior["access_token"]}; fh={"Authorization":"Bearer "+family["access_token"]}; xh={"Authorization":"Bearer "+stranger["access_token"]}
+            client.post("/api/v1/family-links", headers=sh, json={"senior_id":sid,"family_member_id":fid})
+            base=f"/api/v1/seniors/{sid}/memory-moments"
+            assert client.get(base,headers=xh).status_code == 403
+            assert client.post(base,headers=sh,json={"title":"   ","description":"","memory_date":"2026-01-01"}).status_code == 422
+            created=client.post(base,headers=sh,json={"title":" 海邊 ","description":" 合照 ","memory_date":"2026-01-01"})
+            assert created.status_code == 201 and created.json()["title"] == "海邊" and created.json()["image_status"] == "pending"
+            mid=created.json()["id"]
+            assert client.get(base,headers=sh).json() == []
+            assert client.patch(f"/api/v1/memory-moments/{mid}",headers=fh,json={"title":"不允許"}).status_code == 403
+            assert client.delete(f"/api/v1/memory-moments/{mid}",headers=fh).status_code == 403
+            assert client.get(f"/api/v1/memory-moments/{mid}/image",headers=sh).status_code == 404
+            image=io.BytesIO(); Image.new("RGB",(40,20),"blue").save(image,"JPEG",exif=Image.Exif())
+            upload=client.put(f"/api/v1/memory-moments/{mid}/image",headers={**sh,"Content-Type":"image/jpeg"},content=iter([image.getvalue()]))
+            assert upload.status_code == 200
+            assert upload.json()["image_width"] == 40 and upload.json()["image_height"] == 20
+            assert client.put(f"/api/v1/memory-moments/{mid}/image",headers={**sh,"Content-Type":"image/jpeg"},content=image.getvalue()).status_code == 409
+            downloaded=client.get(f"/api/v1/memory-moments/{mid}/image",headers=fh)
+            assert downloaded.status_code == 200 and downloaded.headers["content-type"] == "image/jpeg" and downloaded.headers["cache-control"] == "private"
+            assert client.get(f"/api/v1/memory-moments/{mid}/image",headers=xh).status_code == 403
+            assert len(client.get(base,headers=fh).json()) == 1
+            own=client.post(base,headers=fh,json={"title":"家人回憶","description":"","memory_date":"2026-01-02"}).json()
+            assert client.patch(f"/api/v1/memory-moments/{own['id']}",headers=fh,json={"title":"家人更新"}).status_code == 200
+            assert client.delete(f"/api/v1/memory-moments/{own['id']}",headers=fh).status_code == 204
+            assert client.delete(f"/api/v1/memory-moments/{mid}",headers=sh).status_code == 204
+            assert client.get(f"/api/v1/memory-moments/{mid}/image",headers=sh).status_code == 404
+
+    def test_memory_storage_disabled_and_upload_compensation(self) -> None:
+        with TestClient(main_module.app) as client:
+            senior=client.post("/api/v1/auth/register/senior",json={"name":"停用相簿","birth_date":None,"email":"memory-disabled@example.com","password":"SeniorPassword123!"}).json()
+            sid=senior["user"]["profile_id"]; headers={"Authorization":"Bearer "+senior["access_token"]}
+            base=f"/api/v1/seniors/{sid}/memory-moments"
+            with patch.object(main_module,"memory_storage",DisabledMemoryStorage()):
+                assert client.get(base,headers=headers).status_code == 200
+                assert client.post(base,headers=headers,json={"title":"x","description":"","memory_date":"2026-01-01"}).status_code == 503
+            storage=Mock(available=True)
+            storage.put_file.return_value=None
+            storage.delete.return_value=None
+            pending=main_module.service.create_memory(AuthUser(**senior["user"]), sid, {"title":"rollback","description":"","memory_date":date(2026,1,1)})
+            image=io.BytesIO(); Image.new("RGB",(2,2)).save(image,"PNG")
+            with patch.object(main_module,"memory_storage",storage), patch.object(main_module.service,"mark_memory_image_ready",side_effect=RuntimeError("database failure")):
+                assert client.put(f"/api/v1/memory-moments/{pending['id']}/image",headers={**headers,"Content-Type":"image/png"},content=image.getvalue()).status_code == 500
+            storage.delete.assert_called_once()
+            limited = main_module.service.create_memory(AuthUser(**senior["user"]), sid, {"title":"limit","description":"","memory_date":date(2026,1,2)})
+            candidate = replace(main_module.settings, memory_image_max_bytes=10)
+            with patch.object(main_module,"memory_storage",storage), patch.object(main_module,"settings",candidate), patch("app.http_controls.settings",candidate):
+                response = client.put(f"/api/v1/memory-moments/{limited['id']}/image", headers={**headers,"Content-Type":"image/png"}, content=iter([b"x" * 11]))
+                assert response.status_code == 413
+
+    def test_concurrent_memory_upload_keeps_winner_and_cleans_loser(self) -> None:
+        class RacingStorage(LocalMemoryStorage):
+            def __init__(self, root):
+                super().__init__(root)
+                self.barrier = Barrier(2)
+                self.guard = Lock()
+                self.written: set[str] = set()
+                self.deleted: set[str] = set()
+
+            def put_file(self, key, source, content_type):
+                super().put_file(key, source, content_type)
+                with self.guard:
+                    self.written.add(key)
+                self.barrier.wait(timeout=10)
+
+            def delete(self, key):
+                super().delete(key)
+                with self.guard:
+                    self.deleted.add(key)
+
+        with tempfile.TemporaryDirectory() as directory:
+            storage = RacingStorage(directory)
+            with patch.object(main_module, "memory_storage", storage), TestClient(main_module.app) as client:
+                senior = client.post("/api/v1/auth/register/senior", json={
+                    "name":"競態長者", "birth_date":None, "email":"memory-race@example.com", "password":"SeniorPassword123!",
+                }).json()
+                user = AuthUser(**senior["user"]); headers = {"Authorization":"Bearer " + senior["access_token"], "Content-Type":"image/png"}
+                memory = main_module.service.create_memory(user, user.profile_id, {"title":"競態","description":"","memory_date":date(2026,1,3)})
+                image = io.BytesIO(); Image.new("RGB", (4, 4), "purple").save(image, "PNG"); payload = image.getvalue()
+                endpoint = f"/api/v1/memory-moments/{memory['id']}/image"
+                with ThreadPoolExecutor(max_workers=2) as executor:
+                    responses = list(executor.map(lambda _: client.put(endpoint, headers=headers, content=payload), range(2)))
+                assert sorted(response.status_code for response in responses) == [200, 409]
+                stored = main_module.service.get_memory(user, memory["id"])
+                assert stored["image_status"] == "ready"
+                assert stored["storage_key"] in storage.written
+                assert stored["storage_key"] not in storage.deleted
+                assert len(storage.written) == 2 and len(storage.deleted) == 1
+                assert storage.written - storage.deleted == {stored["storage_key"]}
+                files = [path for path in storage.root.rglob("*") if path.is_file()]
+                assert files == [storage._path(stored["storage_key"])]
+
+    def test_delete_during_upload_compensates_new_object(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, TestClient(main_module.app) as client:
+            senior = client.post("/api/v1/auth/register/senior", json={
+                "name":"刪除競態長者", "birth_date":None, "email":"memory-delete-race@example.com", "password":"SeniorPassword123!",
+            }).json()
+            user = AuthUser(**senior["user"]); headers = {"Authorization":"Bearer " + senior["access_token"], "Content-Type":"image/png"}
+            memory = main_module.service.create_memory(user, user.profile_id, {"title":"刪除競態","description":"","memory_date":date(2026,1,4)})
+
+            class DeleteDuringPutStorage(LocalMemoryStorage):
+                def put_file(self, key, source, content_type):
+                    super().put_file(key, source, content_type)
+                    main_module.service.delete_memory(user, memory["id"])
+
+            storage = DeleteDuringPutStorage(directory)
+            image = io.BytesIO(); Image.new("RGB", (4, 4), "orange").save(image, "PNG")
+            with patch.object(main_module, "memory_storage", storage):
+                response = client.put(f"/api/v1/memory-moments/{memory['id']}/image", headers=headers, content=image.getvalue())
+            assert response.status_code == 404
+            with self.assertRaises(NotFoundError):
+                main_module.service.get_memory(user, memory["id"])
+            assert not any(path.is_file() for path in storage.root.rglob("*"))
 
     def test_water_intake_validation_totals_and_permissions(self) -> None:
         with TestClient(main_module.app) as client:

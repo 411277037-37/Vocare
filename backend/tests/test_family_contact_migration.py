@@ -38,14 +38,14 @@ def test_family_rank_migration_preserves_existing_data():
                 with pytest.raises(IntegrityError), db.begin_nested():
                     db.execute(text("UPDATE senior_family_links SET emergency_priority=3"))
                 db.execute(text("UPDATE senior_family_links SET emergency_priority=1"))
-            migrate("downgrade", "-1")
+            migrate("downgrade", "20261002_0015")
             assert "emergency_priority" not in {c["name"] for c in inspect(engine).get_columns("senior_family_links")}
             with engine.connect() as db:
                 assert db.scalar(text("SELECT can_use_messages FROM senior_family_links")) is False
                 assert db.scalar(text("SELECT count(*) FROM seniors")) == 1
             migrate("upgrade", "head")
             with engine.connect() as db:
-                assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261004_0016"
+                assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261013_0017"
                 assert db.scalar(text("SELECT emergency_priority FROM senior_family_links")) is None
         finally:
             if engine is not None: engine.dispose()

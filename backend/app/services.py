@@ -28,6 +28,7 @@ from app.models import (
     DeviceStatusRecord,
     Medication,
     MedicationRecord,
+    MemoryMoment,
     Message,
     PasswordResetToken,
     Reminder,
@@ -106,6 +107,7 @@ class VoCareService:
                 CheckIn: "平安回報",
                 Alert: "警報",
                 Message: "留言",
+                MemoryMoment: "回憶",
                 FamilyInvitation: "家屬邀請",
                 PasswordResetToken: "密碼重設",
                 UserAccount: "帳號",
@@ -1589,6 +1591,85 @@ class VoCareService:
             alert.handled_at = utc_now()
             session.flush()
             return model_dict(alert)
+
+    @staticmethod
+    def _memory_result(memory: MemoryMoment) -> dict[str, Any]:
+        return {**model_dict(memory), "image_url": f"/api/v1/memory-moments/{memory.id}/image"}
+
+    def _authorize_memory_album_in_session(self, session: Session, user: AuthUser, senior_id: int) -> None:
+        self._require(session, Senior, senior_id)
+        if user.role == "senior":
+            if user.profile_id != senior_id:
+                raise AuthorizationError("無權查看或操作其他長者的回憶")
+            return
+        if session.get(SeniorFamilyLink, (senior_id, user.profile_id)) is None:
+            raise AuthorizationError("這個帳號未與該長者連結")
+
+    def _authorize_memory_manage_in_session(self, session: Session, user: AuthUser, memory: MemoryMoment) -> None:
+        self._authorize_memory_album_in_session(session, user, memory.senior_id)
+        if user.role == "family" and memory.created_by_account_id != user.account_id:
+            raise AuthorizationError("家人只能管理自己建立的回憶")
+
+    def list_memories(self, user: AuthUser, senior_id: int, limit: int) -> list[dict[str, Any]]:
+        with transaction(self.session_factory) as session:
+            self._authorize_memory_album_in_session(session, user, senior_id)
+            rows = session.scalars(
+                select(MemoryMoment).where(
+                    MemoryMoment.senior_id == senior_id,
+                    MemoryMoment.image_status == "ready",
+                ).order_by(MemoryMoment.memory_date.desc(), MemoryMoment.created_at.desc(), MemoryMoment.id.desc()).limit(limit)
+            ).all()
+            return [self._memory_result(row) for row in rows]
+
+    def create_memory(self, user: AuthUser, senior_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        with transaction(self.session_factory) as session:
+            self._authorize_memory_album_in_session(session, user, senior_id)
+            memory = MemoryMoment(
+                **payload,
+                senior_id=senior_id,
+                created_by_account_id=user.account_id,
+                created_by_role=user.role,
+                created_by_name=user.name,
+                image_status="pending",
+            )
+            session.add(memory); session.flush()
+            return self._memory_result(memory)
+
+    def get_memory(self, user: AuthUser, memory_id: int, *, manage: bool = False) -> dict[str, Any]:
+        with transaction(self.session_factory) as session:
+            memory = self._require(session, MemoryMoment, memory_id)
+            if manage:
+                self._authorize_memory_manage_in_session(session, user, memory)
+            else:
+                self._authorize_memory_album_in_session(session, user, memory.senior_id)
+            return self._memory_result(memory)
+
+    def update_memory(self, user: AuthUser, memory_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        with transaction(self.session_factory) as session:
+            memory = self._require(session, MemoryMoment, memory_id)
+            self._authorize_memory_manage_in_session(session, user, memory)
+            for field, value in payload.items(): setattr(memory, field, value)
+            session.flush()
+            return self._memory_result(memory)
+
+    def mark_memory_image_ready(self, user: AuthUser, memory_id: int, metadata: dict[str, Any]) -> dict[str, Any]:
+        with transaction(self.session_factory) as session:
+            memory = session.scalar(select(MemoryMoment).where(MemoryMoment.id == memory_id).with_for_update())
+            if memory is None: raise NotFoundError("找不到指定的回憶資料")
+            self._authorize_memory_manage_in_session(session, user, memory)
+            if memory.image_status != "pending": raise ConflictError("回憶圖片已完成上傳")
+            for field, value in metadata.items(): setattr(memory, field, value)
+            memory.image_status = "ready"
+            session.flush()
+            return self._memory_result(memory)
+
+    def delete_memory(self, user: AuthUser, memory_id: int) -> dict[str, Any]:
+        with transaction(self.session_factory) as session:
+            memory = self._require(session, MemoryMoment, memory_id)
+            self._authorize_memory_manage_in_session(session, user, memory)
+            result = self._memory_result(memory)
+            session.delete(memory)
+            return result
 
     def create_message(self, payload: dict[str, Any]) -> dict[str, Any]:
         with transaction(self.session_factory) as session:

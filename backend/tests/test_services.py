@@ -1197,5 +1197,52 @@ class VoCareServiceTest(unittest.TestCase):
         self.assertEqual(today["alerts_created"], 1)
 
 
+    def test_memory_authorization_creator_snapshot_and_ready_listing(self) -> None:
+        senior_account = self.service.register_senior({
+            "name": "相簿長者", "birth_date": None, "phone": None,
+            "preferred_language": "zh-TW", "email": "album-senior@example.com", "password": "safe-password-123",
+        })
+        family_a = self.service.register_family({
+            "name": "家人甲", "relationship_label": "女兒", "phone": None,
+            "email": "album-family-a@example.com", "password": "safe-password-123",
+        })
+        family_b = self.service.register_family({
+            "name": "家人乙", "relationship_label": "兒子", "phone": None,
+            "email": "album-family-b@example.com", "password": "safe-password-123",
+        })
+        unlinked = self.service.register_family({
+            "name": "未連結家人", "relationship_label": "家人", "phone": None,
+            "email": "album-unlinked@example.com", "password": "safe-password-123",
+        })
+        for family in (family_a, family_b):
+            self.service.link_family({"senior_id": senior_account["profile_id"], "family_member_id": family["profile_id"]})
+        senior_user, user_a, user_b, unlinked_user = map(AuthUser.model_validate, (senior_account, family_a, family_b, unlinked))
+        payload = {"title": "  家庭旅行  ", "description": "海邊", "memory_date": date(2026, 1, 2)}
+        created = self.service.create_memory(senior_user, senior_user.profile_id, payload)
+        self.assertEqual(created["created_by_name"], "相簿長者")
+        self.assertEqual(created["created_by_account_id"], senior_user.account_id)
+        self.assertEqual(created["image_status"], "pending")
+        self.assertEqual(self.service.list_memories(senior_user, senior_user.profile_id, 10), [])
+        with self.assertRaises(AuthorizationError):
+            self.service.list_memories(unlinked_user, senior_user.profile_id, 10)
+        with self.assertRaises(AuthorizationError):
+            self.service.update_memory(user_a, created["id"], {"title": "不允許"})
+        family_memory = self.service.create_memory(user_a, senior_user.profile_id, {**payload, "title": "家人建立"})
+        self.assertEqual(self.service.update_memory(user_a, family_memory["id"], {"description": "已更新"})["description"], "已更新")
+        with self.assertRaises(AuthorizationError):
+            self.service.delete_memory(user_b, family_memory["id"])
+        self.assertEqual(self.service.update_memory(senior_user, family_memory["id"], {"title": "長者可管理"})["title"], "長者可管理")
+        ready = self.service.mark_memory_image_ready(senior_user, created["id"], {
+            "storage_key": "memory-moments/1/synthetic.jpg", "image_mime_type": "image/jpeg",
+            "image_size_bytes": 10, "image_width": 2, "image_height": 2, "image_sha256": "a" * 64,
+        })
+        self.assertEqual(ready["image_status"], "ready")
+        with self.assertRaises(ConflictError):
+            self.service.mark_memory_image_ready(senior_user, created["id"], {})
+        self.assertEqual([item["id"] for item in self.service.list_memories(user_b, senior_user.profile_id, 10)], [created["id"]])
+        self.service.delete_memory(senior_user, family_memory["id"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

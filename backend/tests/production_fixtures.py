@@ -14,6 +14,8 @@ def production_settings(**overrides):
         smtp_username='fixture', smtp_password=token_urlsafe(32), smtp_from='delivery@mailer.example.com',
         smtp_tls=True, openai_api_key=token_urlsafe(32), metrics_enabled=True, metrics_token=token_urlsafe(48),
         refresh_cookie_secure=True, refresh_cookie_samesite='none', hsts_enabled=True,
-        demo_mode=False, password_reset_expose_token=False, api_docs_enabled=False)
+        demo_mode=False, password_reset_expose_token=False, api_docs_enabled=False,
+        memory_storage_backend='disabled', memory_s3_bucket='', memory_s3_endpoint_url='',
+        memory_s3_access_key_id='', memory_s3_secret_access_key='')
     values.update(overrides)
     return replace(settings, **values)

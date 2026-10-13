@@ -90,6 +90,16 @@ def validate_production_settings(s):
     require(bool(re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", s.smtp_from)) and not re.search(r"(^test@|@example\.|\.(test|invalid|localhost)$)", s.smtp_from, re.I), "SMTP_FROM")
     require(bool(s.openai_api_key), "OPENAI_API_KEY")
     require(s.hsts_enabled, "HSTS_ENABLED")
+    require(s.memory_storage_backend in {"disabled", "s3"}, "MEMORY_STORAGE_BACKEND")
+    if s.memory_storage_backend == "s3":
+        require(bool(s.memory_s3_bucket), "MEMORY_S3_BUCKET")
+        if s.memory_s3_endpoint_url:
+            try:
+                endpoint = urlsplit(s.memory_s3_endpoint_url)
+                require(endpoint.scheme == "https" and bool(endpoint.hostname), "MEMORY_S3_ENDPOINT_URL")
+            except ValueError:
+                errors.add("MEMORY_S3_ENDPOINT_URL")
+        require(bool(s.memory_s3_access_key_id) == bool(s.memory_s3_secret_access_key), "MEMORY_S3_ACCESS_KEY_ID/MEMORY_S3_SECRET_ACCESS_KEY")
     if s.sentry_dsn:
         try:
             sentry_endpoint(s.sentry_dsn)

@@ -5,6 +5,10 @@ from app.schemas import EmailVerificationConfirm
 
 import asyncio
 import logging
+import os
+import tempfile
+from pathlib import Path
+from uuid import uuid4
 from contextlib import asynccontextmanager, suppress
 from datetime import date
 from typing import Annotated, Literal
@@ -12,6 +16,7 @@ from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.concurrency import run_in_threadpool
 
 from app.config import settings
 from app.database import check_database, check_schema_revision
@@ -63,6 +68,9 @@ from app.schemas import (
     MedicationScanRequest,
     MedicationScanResult,
     MedicationUpdate,
+    MemoryMomentCreate,
+    MemoryMomentRead,
+    MemoryMomentUpdate,
     MessageCreate,
     MessageOut,
     ReminderAction,
@@ -85,6 +93,8 @@ from app.schemas import (
 from app.assistant_ai import AssistantAIError, respond_to_senior
 from app.security import create_access_token, validate_security_settings
 from app.medication_ai import MedicationAIError, analyze_medication_image
+from app.memory_images import InvalidMemoryImage, MemoryImageTooLarge, normalize_memory_image
+from app.memory_storage import StorageObjectNotFound, StorageUnavailableError, create_memory_storage
 from app.services import (
     AuthenticationError,
     AuthorizationError,
@@ -100,6 +110,7 @@ from app.database import transaction
 from sqlalchemy import select
 
 service = VoCareService()
+memory_storage = create_memory_storage(settings)
 CurrentUser = Annotated[AuthUser, Depends(get_current_user)]
 logger = logging.getLogger("vocare.runtime")
 configure_logging()
@@ -897,6 +908,118 @@ def list_messages(
 )
 def mark_message_read(message_id: int, current_user: CurrentUser):
     return service.mark_message_read(current_user, message_id)
+
+
+
+def _memory_storage_required() -> None:
+    if not memory_storage.available:
+        raise HTTPException(503, "回憶圖片儲存服務目前未啟用")
+
+
+@app.get("/api/v1/seniors/{senior_id}/memory-moments", response_model=list[MemoryMomentRead], tags=["Memory Moments"])
+def list_memory_moments(senior_id: int, current_user: CurrentUser, limit: int = Query(default=50, ge=1, le=100)):
+    return service.list_memories(current_user, senior_id, limit)
+
+
+@app.post("/api/v1/seniors/{senior_id}/memory-moments", response_model=MemoryMomentRead, status_code=201, tags=["Memory Moments"])
+def create_memory_moment(senior_id: int, payload: MemoryMomentCreate, current_user: CurrentUser):
+    _memory_storage_required()
+    return service.create_memory(current_user, senior_id, payload.model_dump())
+
+
+@app.patch("/api/v1/memory-moments/{memory_id}", response_model=MemoryMomentRead, tags=["Memory Moments"])
+def update_memory_moment(memory_id: int, payload: MemoryMomentUpdate, current_user: CurrentUser):
+    return service.update_memory(current_user, memory_id, payload.model_dump(exclude_unset=True))
+
+
+@app.put("/api/v1/memory-moments/{memory_id}/image", response_model=MemoryMomentRead, tags=["Memory Moments"])
+async def upload_memory_image(memory_id: int, request: Request, current_user: CurrentUser):
+    _memory_storage_required()
+    memory = service.get_memory(current_user, memory_id, manage=True)
+    if memory["image_status"] != "pending":
+        raise HTTPException(409, "回憶圖片已完成上傳")
+    declared_mime = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    if declared_mime not in {"image/jpeg", "image/png", "image/webp"}:
+        raise HTTPException(415, "僅支援 JPEG、PNG 或 WEBP 圖片")
+    descriptor, input_name = tempfile.mkstemp(prefix="vocare-memory-input-")
+    os.close(descriptor)
+    input_path = Path(input_name)
+    normalized = None
+    try:
+        received = 0
+        with input_path.open("wb") as output:
+            async for chunk in request.stream():
+                received += len(chunk)
+                if received > settings.memory_image_max_bytes:
+                    raise MemoryImageTooLarge("圖片超過允許大小")
+                output.write(chunk)
+        if received == 0:
+            raise InvalidMemoryImage("圖片內容不可為空")
+        normalized = await run_in_threadpool(
+            normalize_memory_image,
+            input_path,
+            declared_mime,
+            max_pixels=settings.memory_image_max_pixels,
+            max_dimension=settings.memory_image_max_dimension,
+        )
+        key = f"memory-moments/{memory['senior_id']}/{uuid4()}.{normalized.extension}"
+        try:
+            await run_in_threadpool(memory_storage.put_file, key, normalized.path, normalized.mime_type)
+        except Exception as exc:
+            logger.warning("memory_storage_write_failed")
+            raise HTTPException(503, "回憶圖片目前無法儲存") from exc
+        try:
+            return service.mark_memory_image_ready(current_user, memory_id, {
+                "storage_key": key,
+                "image_mime_type": normalized.mime_type,
+                "image_size_bytes": normalized.size_bytes,
+                "image_width": normalized.width,
+                "image_height": normalized.height,
+                "image_sha256": normalized.sha256,
+            })
+        except Exception:
+            try:
+                await run_in_threadpool(memory_storage.delete, key)
+            except Exception:
+                logger.warning("memory_storage_compensation_failed")
+            raise
+    except MemoryImageTooLarge as exc:
+        raise HTTPException(413, str(exc)) from exc
+    except InvalidMemoryImage as exc:
+        raise HTTPException(422, str(exc)) from exc
+    finally:
+        input_path.unlink(missing_ok=True)
+        if normalized is not None:
+            normalized.path.unlink(missing_ok=True)
+
+
+@app.get("/api/v1/memory-moments/{memory_id}/image", tags=["Memory Moments"])
+async def read_memory_image(memory_id: int, current_user: CurrentUser):
+    _memory_storage_required()
+    memory = service.get_memory(current_user, memory_id)
+    if memory["image_status"] != "ready" or not memory["storage_key"]:
+        raise HTTPException(404, "回憶圖片尚未提供")
+    try:
+        content = await run_in_threadpool(memory_storage.read_bytes, memory["storage_key"])
+    except StorageObjectNotFound as exc:
+        raise HTTPException(404, "回憶圖片不存在") from exc
+    except StorageUnavailableError as exc:
+        raise HTTPException(503, "回憶圖片儲存服務目前未啟用") from exc
+    except Exception as exc:
+        logger.warning("memory_storage_read_failed")
+        raise HTTPException(503, "回憶圖片目前無法讀取") from exc
+    return Response(content=content, media_type=memory["image_mime_type"], headers={"Cache-Control": "private"})
+
+
+@app.delete("/api/v1/memory-moments/{memory_id}", status_code=204, tags=["Memory Moments"])
+async def delete_memory_moment(memory_id: int, current_user: CurrentUser):
+    memory = service.delete_memory(current_user, memory_id)
+    if memory.get("storage_key"):
+        try:
+            await run_in_threadpool(memory_storage.delete, memory["storage_key"])
+        except Exception:
+            logger.warning("memory_storage_delete_failed")
+    return Response(status_code=204)
 
 
 @app.get(

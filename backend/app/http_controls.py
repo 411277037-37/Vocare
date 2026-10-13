@@ -25,6 +25,7 @@ from app.services import (
 
 logger = logging.getLogger("vocare.http")
 REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
+MEMORY_IMAGE_UPLOAD_PATTERN = re.compile(r"^/api/v1/memory-moments/[0-9]+/image$")
 
 
 class JsonFormatter(logging.Formatter):
@@ -143,7 +144,14 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
     async def _dispatch(self, request: Request, call_next):
         request.state.request_id = _request_id(request)
         started_at = time.perf_counter()
-        if await _request_body_exceeds_limit(request):
+        is_memory_upload = request.method == "PUT" and bool(MEMORY_IMAGE_UPLOAD_PATTERN.fullmatch(request.url.path))
+        memory_length_exceeded = False
+        if is_memory_upload and request.headers.get("content-length"):
+            try:
+                memory_length_exceeded = int(request.headers["content-length"]) > settings.memory_image_max_bytes
+            except ValueError:
+                memory_length_exceeded = True
+        if memory_length_exceeded or (not is_memory_upload and await _request_body_exceeds_limit(request)):
             response = error_response(
                 request,
                 status_code=413,
