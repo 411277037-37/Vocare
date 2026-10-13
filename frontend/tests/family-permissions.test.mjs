@@ -295,7 +295,7 @@ test('senior sidebar omits retired entries, preserves navigation order and custo
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
   const nav = () => [...container.querySelectorAll('.sidebar nav > button')];
-  assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '家人聯絡', '行程與提醒', '安全與求助', '機器人與裝置', '設定與隱私']);
+  assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '家人聯絡', '回憶時光', '行程與提醒', '安全與求助', '機器人與裝置', '設定與隱私']);
   assert.equal(nav().filter(b => b.classList.contains('active')).length, 1);
   assert.equal(nav()[0].classList.contains('active'), true);
   assert.ok(container.querySelector('[aria-label="今日照護圖形摘要"]'));
@@ -304,7 +304,7 @@ test('senior sidebar omits retired entries, preserves navigation order and custo
     b.focus(); assert.equal(document.activeElement, b);
   }
   await click('行程與提醒');
-  assert.equal(nav()[2].classList.contains('active'), true);
+  assert.equal(nav()[3].classList.contains('active'), true);
   await click('日常生活提醒');
   assert.ok(container.querySelector('[role="dialog"] input[aria-describedby="water-help water-message"]'));
   await click('關閉'); await click('今日總覽');

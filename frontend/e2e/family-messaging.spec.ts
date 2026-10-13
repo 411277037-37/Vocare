@@ -21,7 +21,7 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await expect(page.locator("#family-group")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /用藥設定/ })).toBeVisible();
-  await expect(page.locator(".sidebar nav button")).toHaveText(["今日總覽", "家人聯絡", "行程與提醒", "安全與求助", "機器人與裝置", "設定與隱私"]);
+  await expect(page.locator(".sidebar nav button")).toHaveText(["今日總覽", "家人聯絡", "回憶時光", "行程與提醒", "安全與求助", "機器人與裝置", "設定與隱私"]);
   await page.getByRole("button", { name: "家人聯絡", exact: true }).click();
   const chat = page.getByRole("region", { name: "家人聊天室", exact: true });
   await expect(chat.getByText("合成未授權")).toHaveCount(0);
