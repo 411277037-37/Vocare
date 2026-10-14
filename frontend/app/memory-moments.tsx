@@ -1,130 +1,184 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- temporary object URLs cannot use the optimized image pipeline. */
+/* eslint-disable @next/next/no-img-element -- authenticated Memory Moments images use short-lived browser object URLs. */
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Images, Pencil, Plus, Settings2, Trash2, X } from "lucide-react";
 import { MemoryCarousel } from "./memory-carousel";
-import { formatMemoryDate, type MemoryCreatorRole, type MemoryMoment } from "./memory-data";
+import { formatMemoryDate, type MemoryCreatorRole, type MemoryMoment, type MemoryMomentDraft } from "./memory-data";
 import type { MemoryMomentsSession } from "./memory-session";
+import { VoCareApiError } from "./vocare-api";
 
 type Mode = "browse" | "add" | "manage";
 const MAX_IMAGE_SIZE = 15 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const todayInTaipei = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-function MemoryAdd({ creatorName, creatorRole, onAdd, onCancel }: {
-  creatorName: string;
-  creatorRole: MemoryCreatorRole;
-  onAdd: (memory: MemoryMoment, objectUrl: string) => void;
+function mutationError(error: unknown) {
+  if (error instanceof VoCareApiError && error.status === 503) return "回憶照片儲存服務目前尚未啟用，暫時無法新增照片。";
+  if (error instanceof VoCareApiError && error.status === 403) return "你沒有權限管理這筆回憶。";
+  if (error instanceof VoCareApiError && error.status === 401) return "登入已失效，請重新登入。";
+  return "儲存失敗，請再試一次。";
+}
+
+function MemoryAdd({ onAdd, onCancel }: {
+  onAdd: (draft: MemoryMomentDraft, file: File) => Promise<void>;
   onCancel: () => void;
 }) {
   const [previewUrl, setPreviewUrl] = useState("");
   const previewRef = useRef("");
+  const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState("");
   const [memoryDate, setMemoryDate] = useState(todayInTaipei);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
   useEffect(() => {
     const preview = previewRef;
     return () => { if (preview.current) URL.revokeObjectURL(preview.current); };
   }, []);
-  function chooseFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    setError("");
-    if (!file) return;
-    if (!file.type.startsWith("image/")) { setError("請選擇照片檔案。"); event.target.value = ""; return; }
-    if (file.size > MAX_IMAGE_SIZE) { setError("照片大小不可超過 15 MB。"); event.target.value = ""; return; }
+  function clearFileSelection(input?: HTMLInputElement) {
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
-    const url = URL.createObjectURL(file);
-    previewRef.current = url; setPreviewUrl(url); setFileName(file.name);
-  }
-  function submit(event: FormEvent) {
-    event.preventDefault(); setError("");
-    if (!previewUrl) { setError("請先選擇一張照片。"); return; }
-    if (!memoryDate || !title.trim() || !description.trim()) { setError("請填寫日期、標題與一句描述。"); return; }
-    const objectUrl = previewUrl;
     previewRef.current = "";
-    onAdd({
-      id: `temporary-${Date.now()}`,
-      imageUrl: objectUrl,
-      altText: title.trim(),
-      title: title.trim(),
-      description: description.trim(),
-      memoryDate,
-      createdBy: creatorName,
-      createdByRole: creatorRole,
-      temporary: true,
-    }, objectUrl);
+    setPreviewUrl("");
+    setFile(null);
+    setFileName("");
+    if (input) input.value = "";
+  }
+  function chooseFile(event: ChangeEvent<HTMLInputElement>) {
+    const selected = event.target.files?.[0];
+    setError("");
+    if (!selected) return;
+    if (!ALLOWED_IMAGE_TYPES.has(selected.type)) {
+      clearFileSelection(event.target);
+      setError("僅支援 JPEG、PNG 或 WEBP 照片。");
+      return;
+    }
+    if (selected.size > MAX_IMAGE_SIZE) {
+      clearFileSelection(event.target);
+      setError("照片大小不可超過 15 MB。");
+      return;
+    }
+    clearFileSelection();
+    const url = URL.createObjectURL(selected);
+    previewRef.current = url;
+    setPreviewUrl(url);
+    setFile(selected);
+    setFileName(selected.name);
+  }
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (saving) return;
+    setError("");
+    if (!file || !previewUrl) { setError("請先選擇一張照片。"); return; }
+    if (!memoryDate || !title.trim()) { setError("請填寫日期與標題。"); return; }
+    setSaving(true);
+    try {
+      await onAdd({ title: title.trim(), description: description.trim(), memoryDate }, file);
+    } catch (failure) {
+      setError(mutationError(failure));
+      setSaving(false);
+    }
   }
   function cancel() {
-    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
-    previewRef.current = ""; onCancel();
+    if (saving) return;
+    clearFileSelection();
+    onCancel();
   }
   return <section className="memory-add" aria-labelledby="memory-add-title">
-    <header><div><p className="eyebrow">TEMPORARY PREVIEW</p><h2 id="memory-add-title">新增回憶</h2></div><button type="button" onClick={cancel} aria-label="取消新增回憶"><X aria-hidden="true" /></button></header>
-    <p className="memory-prototype-note" role="note">目前為介面預覽，照片不會上傳，重新載入後不會保留。</p>
-    <form onSubmit={submit}>
-      <fieldset><legend><b>1</b> 選照片</legend><label className="memory-file-picker">選擇照片<input type="file" accept="image/*" onChange={chooseFile} aria-describedby="memory-file-help" /></label><small id="memory-file-help">僅在本頁預覽，照片上限 15 MB。</small>{fileName && <p>已選擇：{fileName}</p>}</fieldset>
-      <fieldset><legend><b>2</b> 填寫回憶</legend><label>日期<input type="date" required value={memoryDate} onChange={event => setMemoryDate(event.target.value)} /></label><label>標題<input required maxLength={80} value={title} onChange={event => setTitle(event.target.value)} /></label><label>一句描述<textarea required maxLength={180} value={description} onChange={event => setDescription(event.target.value)} /></label></fieldset>
-      <fieldset><legend><b>3</b> 預覽與儲存</legend>{previewUrl ? <figure><img src={previewUrl} alt="準備加入的回憶預覽" /><figcaption>{title || "尚未填寫標題"}</figcaption></figure> : <p>選擇照片後，預覽會顯示在這裡。</p>}<button className="memory-primary" type="submit">加入介面預覽</button></fieldset>
+    <header><div><p className="eyebrow">NEW MEMORY</p><h2 id="memory-add-title">新增回憶</h2></div><button type="button" onClick={cancel} disabled={saving} aria-label="取消新增回憶"><X aria-hidden="true" /></button></header>
+    <form onSubmit={submit} aria-busy={saving}>
+      <fieldset disabled={saving}><legend><b>1</b> 選照片</legend><label className="memory-file-picker">選擇照片<input type="file" accept="image/jpeg,image/png,image/webp" onChange={chooseFile} aria-describedby="memory-file-help" /></label><small id="memory-file-help">照片上限 15 MB，支援 JPEG、PNG、WEBP。</small>{fileName && <p>已選擇：{fileName}</p>}</fieldset>
+      <fieldset disabled={saving}><legend><b>2</b> 填寫回憶</legend><label>日期<input type="date" required value={memoryDate} onChange={event => setMemoryDate(event.target.value)} /></label><label>標題<input required maxLength={120} value={title} onChange={event => setTitle(event.target.value)} /></label><label>描述（可留空）<textarea maxLength={500} value={description} onChange={event => setDescription(event.target.value)} /></label></fieldset>
+      <fieldset disabled={saving}><legend><b>3</b> 預覽與儲存</legend>{previewUrl ? <figure><img src={previewUrl} alt="準備儲存的回憶預覽" /><figcaption>{title || "尚未填寫標題"}</figcaption></figure> : <p>選擇照片後，預覽會顯示在這裡。</p>}<button className="memory-primary" type="submit" disabled={saving}>{saving ? "儲存中…" : "儲存回憶"}</button></fieldset>
       {error && <p className="memory-form-error" role="alert">{error}</p>}
     </form>
   </section>;
 }
 
-function MemoryManager({ memories, onUpdate, onDelete, onBrowse }: {
+function MemoryManager({ memories, viewerRole, viewerAccountId, onUpdate, onDelete, onBrowse, onNotice }: {
   memories: MemoryMoment[];
-  onUpdate: (memory: MemoryMoment) => void;
-  onDelete: (id: string) => void;
+  viewerRole: MemoryCreatorRole;
+  viewerAccountId: number;
+  onUpdate: (id: number, draft: MemoryMomentDraft) => Promise<void>;
+  onDelete: (id: number) => Promise<void>;
   onBrowse: () => void;
+  onNotice: (notice: string) => void;
 }) {
   const [editing, setEditing] = useState<MemoryMoment | null>(null);
   const [pendingDelete, setPendingDelete] = useState<MemoryMoment | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const canManage = (memory: MemoryMoment) => viewerRole === "senior" || memory.createdByAccountId === viewerAccountId;
+  async function saveEdit(event: FormEvent) {
+    event.preventDefault();
+    if (!editing || busy) return;
+    setBusy(true); setError("");
+    try {
+      await onUpdate(editing.id, { title: editing.title.trim(), description: editing.description.trim(), memoryDate: editing.memoryDate });
+      setEditing(null); onNotice("回憶已更新。");
+    } catch (failure) { setError(mutationError(failure)); }
+    finally { setBusy(false); }
+  }
+  async function confirmDelete() {
+    if (!pendingDelete || busy) return;
+    setBusy(true); setError("");
+    try {
+      await onDelete(pendingDelete.id);
+      setPendingDelete(null); onNotice("回憶已刪除。");
+    } catch (failure) { setError(mutationError(failure)); }
+    finally { setBusy(false); }
+  }
   return <section className="memory-manager" aria-labelledby="memory-manager-title">
-    <header><div><p className="eyebrow">MEMORY MANAGER</p><h2 id="memory-manager-title">管理回憶</h2><p>這一階段的編輯與刪除只影響目前畫面。</p></div><button type="button" onClick={onBrowse}>返回瀏覽模式</button></header>
+    <header><div><p className="eyebrow">MEMORY MANAGER</p><h2 id="memory-manager-title">管理回憶</h2><p>長者可管理整本相簿；家人只能管理自己新增的回憶。</p></div><button type="button" onClick={onBrowse}>返回瀏覽模式</button></header>
+    {error && <p className="memory-form-error" role="alert">{error}</p>}
     {!memories.length ? <p role="status">目前沒有可管理的回憶。</p> : <div className="memory-thumbnail-grid">{memories.map(memory => <article key={memory.id}>
       <img src={memory.imageUrl} alt={memory.altText} />
-      <div><time dateTime={memory.memoryDate}>{formatMemoryDate(memory.memoryDate)}</time><h3>{memory.title}</h3><p>{memory.description}</p></div>
-      <footer><button type="button" onClick={() => setEditing(memory)} aria-label={`編輯回憶：${memory.title}`}><Pencil aria-hidden="true" />編輯</button><button type="button" onClick={() => setPendingDelete(memory)} aria-label={`刪除回憶：${memory.title}`}><Trash2 aria-hidden="true" />刪除</button></footer>
+      <div><time dateTime={memory.memoryDate}>{formatMemoryDate(memory.memoryDate)}</time><h3>{memory.title}</h3><p>{memory.description}</p><small>由 {memory.createdBy} 新增</small></div>
+      {canManage(memory) ? <footer><button type="button" disabled={busy} onClick={() => { setError(""); setEditing(memory); }} aria-label={`編輯回憶：${memory.title}`}><Pencil aria-hidden="true" />編輯</button><button type="button" disabled={busy} onClick={() => { setError(""); setPendingDelete(memory); }} aria-label={`刪除回憶：${memory.title}`}><Trash2 aria-hidden="true" />刪除</button></footer> : <p className="memory-manage-restricted">僅建立者可管理</p>}
     </article>)}</div>}
-    {editing && <form className="memory-edit-form" onSubmit={event => { event.preventDefault(); onUpdate(editing); setEditing(null); }}>
-      <h3>編輯回憶</h3><label>日期<input type="date" required value={editing.memoryDate} onChange={event => setEditing({ ...editing, memoryDate: event.target.value })} /></label><label>標題<input required maxLength={80} value={editing.title} onChange={event => setEditing({ ...editing, title: event.target.value, altText: event.target.value })} /></label><label>一句描述<textarea required maxLength={180} value={editing.description} onChange={event => setEditing({ ...editing, description: event.target.value })} /></label><div><button type="button" onClick={() => setEditing(null)}>取消</button><button className="memory-primary">儲存修改</button></div>
+    {editing && <form className="memory-edit-form" onSubmit={saveEdit} aria-busy={busy}>
+      <h3>編輯回憶</h3><label>日期<input type="date" required disabled={busy} value={editing.memoryDate} onChange={event => setEditing({ ...editing, memoryDate: event.target.value })} /></label><label>標題<input required maxLength={120} disabled={busy} value={editing.title} onChange={event => setEditing({ ...editing, title: event.target.value, altText: event.target.value })} /></label><label>描述（可留空）<textarea maxLength={500} disabled={busy} value={editing.description} onChange={event => setEditing({ ...editing, description: event.target.value })} /></label><div><button type="button" disabled={busy} onClick={() => setEditing(null)}>取消</button><button className="memory-primary" disabled={busy}>{busy ? "儲存中…" : "儲存修改"}</button></div>
     </form>}
-    {pendingDelete && <div className="memory-delete-confirm" role="alertdialog" aria-modal="true" aria-labelledby="memory-delete-title"><div><h3 id="memory-delete-title">要刪除「{pendingDelete.title}」嗎？</h3><p>這只會從目前的介面預覽中移除。</p><span><button type="button" onClick={() => setPendingDelete(null)}>取消</button><button type="button" className="memory-danger" onClick={() => { onDelete(pendingDelete.id); setPendingDelete(null); }}>確認刪除</button></span></div></div>}
+    {pendingDelete && <div className="memory-delete-confirm" role="alertdialog" aria-modal="true" aria-labelledby="memory-delete-title"><div><h3 id="memory-delete-title">要刪除「{pendingDelete.title}」嗎？</h3><p>刪除後將從回憶相簿移除，確定要繼續嗎？</p>{error && <p className="memory-form-error" role="alert">{error}</p>}<span><button type="button" disabled={busy} onClick={() => setPendingDelete(null)}>取消</button><button type="button" disabled={busy} className="memory-danger" onClick={confirmDelete}>{busy ? "刪除中…" : "確認刪除"}</button></span></div></div>}
   </section>;
 }
 
-export function MemoryMoments({ seniorId, viewerName, viewerRole, memorySession }: {
+export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySession }: {
   seniorId: number;
   viewerName: string;
   viewerRole: MemoryCreatorRole;
+  viewerAccountId: number;
   memorySession: MemoryMomentsSession;
 }) {
   const [mode, setMode] = useState<Mode>("browse");
   const [notice, setNotice] = useState("");
-  const { memories, currentIndex, setCurrentIndex, addMemory, updateMemory, deleteMemory } = memorySession;
-  function selectMode(next: Mode) { setMode(next); setNotice(""); }
-  function addTemporaryMemory(memory: MemoryMoment, objectUrl: string) {
-    addMemory(memory, objectUrl);
-    setMode("browse"); setNotice("已加入介面預覽；重新載入後不會保留。");
+  const { memories, currentIndex, setCurrentIndex, loading, error, refresh, addMemory, updateMemory, deleteMemory } = memorySession;
+  function selectMode(next: Mode) {
+    if (loading && next !== "browse") return;
+    setMode(next);
+    setNotice("");
   }
-  function deleteTemporaryMemory(id: string) {
-    deleteMemory(id);
-    setNotice("已從目前的介面預覽移除。");
+  async function addPersistentMemory(draft: MemoryMomentDraft, file: File) {
+    await addMemory(draft, file);
+    setMode("browse"); setNotice("回憶已儲存。");
   }
   return <section className="memory-moments" data-senior-id={seniorId} aria-labelledby="memory-title">
     <div className="memory-topbar">
       <header className="memory-hero"><div><p className="eyebrow">MEMORY MOMENTS</p><h1 id="memory-title">回憶時光</h1><p>和家人一起，重溫那些珍貴又溫暖的時光。</p></div></header>
       <nav className="memory-mode-switcher" aria-label="回憶時光功能">
         <button type="button" aria-pressed={mode === "browse"} onClick={() => selectMode("browse")}><Images aria-hidden="true" />瀏覽回憶</button>
-        <button type="button" aria-pressed={mode === "add"} onClick={() => selectMode("add")}><Plus aria-hidden="true" />新增回憶</button>
-        <button type="button" aria-pressed={mode === "manage"} onClick={() => selectMode("manage")}><Settings2 aria-hidden="true" />管理模式</button>
+        <button type="button" disabled={loading} aria-pressed={mode === "add"} onClick={() => selectMode("add")}><Plus aria-hidden="true" />新增回憶</button>
+        <button type="button" disabled={loading} aria-pressed={mode === "manage"} onClick={() => selectMode("manage")}><Settings2 aria-hidden="true" />管理模式</button>
       </nav>
     </div>
     {notice && <p className="memory-notice" role="status">{notice}</p>}
-    {mode === "browse" && <MemoryCarousel memories={memories} currentIndex={currentIndex} onIndexChange={setCurrentIndex} />}
-    {mode === "add" && <MemoryAdd creatorName={viewerName} creatorRole={viewerRole} onAdd={addTemporaryMemory} onCancel={() => setMode("browse")} />}
-    {mode === "manage" && <MemoryManager memories={memories} onUpdate={updateMemory} onDelete={deleteTemporaryMemory} onBrowse={() => setMode("browse")} />}
+    {mode === "browse" && loading && !memories.length && <section className="memory-empty" role="status"><h2>正在載入回憶…</h2></section>}
+    {mode === "browse" && !loading && error && !memories.length && <section className="memory-empty" role="alert"><h2>暫時無法載入回憶</h2><p>{error}</p><button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></section>}
+    {mode === "browse" && memories.length > 0 && <><MemoryCarousel memories={memories} currentIndex={currentIndex} onIndexChange={setCurrentIndex} />{error && <p className="memory-load-warning" role="status">{error} <button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></p>}</>}
+    {mode === "browse" && !loading && !error && !memories.length && <section className="memory-empty" role="status"><h2>目前還沒有回憶</h2><p>可以使用「新增回憶」保存第一張珍貴照片。</p></section>}
+    {mode === "add" && <MemoryAdd onAdd={addPersistentMemory} onCancel={() => setMode("browse")} />}
+    {mode === "manage" && <MemoryManager memories={memories} viewerRole={viewerRole} viewerAccountId={viewerAccountId} onUpdate={updateMemory} onDelete={deleteMemory} onBrowse={() => setMode("browse")} onNotice={setNotice} />}
   </section>;
 }

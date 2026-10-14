@@ -111,3 +111,9 @@
 @media (prefers-reduced-motion: reduce) {
   .memory-carousel-card { transform: translateX(calc(-50% + var(--memory-x) + var(--memory-drag))) scale(var(--memory-scale)); transition-duration: 1ms; }
 }
+
+.memory-load-warning { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .6rem; margin: .5rem auto 0; color: #762f38; font-weight: 800; }
+.memory-load-warning button, .memory-empty button { min-height: 44px; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: white; color: inherit; font-weight: 850; }
+.memory-manage-restricted { margin: 0 .75rem .75rem; padding: .65rem .8rem; border-radius: 12px; background: var(--memory-lilac); color: var(--muted); font-weight: 800; text-align: center; }
+.memory-add fieldset:disabled { opacity: .72; }
+.memory-primary:disabled, .memory-manager button:disabled, .memory-add button:disabled { cursor: wait; opacity: .68; }
