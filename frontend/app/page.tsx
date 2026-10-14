@@ -373,7 +373,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const safetySensor = EMPTY_SAFETY_SENSOR_SNAPSHOT;
   const sensorHasData = safetySensor.source !== "unavailable";
   const greeting = useTaipeiGreeting();
-  const memorySession = useMemoryMomentsSession();
+  const memorySession = useMemoryMomentsSession(session, seniorId);
 
   const [screen, setScreen] = useState<Screen>(session.role === "family" ? "family" : "face");
   const [showAllAccessLogs, setShowAllAccessLogs] = useState(false);
@@ -2014,7 +2014,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       return renderSettingsPage();
     }
     if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} />;
-    if (id === "memories") return <MemoryMoments seniorId={seniorId} viewerName={session.name} viewerRole={session.role} memorySession={memorySession} />;
+    if (id === "memories") return <MemoryMoments seniorId={seniorId} viewerName={session.name} viewerRole={session.role} viewerAccountId={session.accountId} memorySession={memorySession} />;
     if (id === "device") return renderDevicePage();
     const info = sectionInfo[id];
     return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
@@ -2081,7 +2081,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
-    if (id === "family-memories") return <MemoryMoments seniorId={seniorId} viewerName={session.name} viewerRole={session.role} memorySession={memorySession} />;
+    if (id === "family-memories") return <MemoryMoments seniorId={seniorId} viewerName={session.name} viewerRole={session.role} viewerAccountId={session.accountId} memorySession={memorySession} />;
     if (id === "family-alerts" && !familyPermissions?.can_receive_alerts) return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>長者尚未授權查看警報與求助通知。</p></div></section></>;
     if (id === "family-message" && !familyPermissions?.can_use_messages) return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>長者尚未授權查看留言與聯絡資料。</p></div></section></>;
     if (id === "family-alerts") return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>顯示長者實際送出的求助與後端警報，以及家屬已保存的處理狀態。</p></div></section><section className="family-event-list">{alerts.length ? alerts.map((alert) => <article className={alert.status === "resolved" ? "handled" : ""} key={alert.id}><span>{alert.status === "resolved" ? <ShieldCheck /> : <CircleAlert />}</span><div><small>{formatShortDateTime(alert.created_at)}・{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "注意" : "資訊"}</small><strong>{alert.title}</strong><p>{alert.message}</p><label>{alert.status === "open" ? "尚未查看" : alert.status === "acknowledged" ? `已查看${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}` : `已處理${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}`}</label></div>{alert.status === "resolved" ? <button disabled><Check />已處理</button> : <button onClick={() => void handleAlert(alert, alert.status === "open" ? "acknowledged" : "resolved")}><Check />{alert.status === "open" ? "我已查看" : "標示已處理"}</button>}</article>) : <article className="handled"><span><ShieldCheck /></span><div><strong>目前沒有待處理警報</strong><p>長者送出求助後，會自動顯示在這裡。</p></div></article>}</section></>;

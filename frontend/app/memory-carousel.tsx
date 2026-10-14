@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- local SVGs and temporary object URLs are intentionally rendered directly. */
+/* eslint-disable @next/next/no-img-element -- authenticated browser object URLs are intentionally rendered directly. */
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -59,7 +59,7 @@ export function MemoryCarousel({ memories, currentIndex, onIndexChange }: {
     if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
     if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
   }
-  if (!memories.length) return <section className="memory-empty" role="status"><h2>目前沒有回憶</h2><p>可以從「新增回憶」加入一張介面預覽。</p></section>;
+  if (!memories.length) return <section className="memory-empty" role="status"><h2>目前沒有回憶</h2><p>可以使用「新增回憶」保存第一張珍貴照片。</p></section>;
   const safeIndex = clampIndex(currentIndex, memories.length);
   const current = memories[safeIndex];
   return <div className="memory-browser">

@@ -10,6 +10,31 @@ export type ApiSession = {
   profileId: number;
 };
 
+export type ApiMemoryMoment = {
+  id: number;
+  senior_id: number;
+  title: string;
+  description: string;
+  memory_date: string;
+  created_by_account_id: number | null;
+  created_by_role: "senior" | "family";
+  created_by_name: string;
+  image_status: "pending" | "ready";
+  image_mime_type: string | null;
+  image_size_bytes: number | null;
+  image_width: number | null;
+  image_height: number | null;
+  created_at: string;
+  updated_at: string;
+  image_url: string;
+};
+
+export type MemoryMomentPayload = {
+  title: string;
+  description: string;
+  memory_date: string;
+};
+
 export type ApiReminder = {
   id: number;
   reminder_type: "appointment" | "hydration" | "meal" | "rest" | "other";
@@ -313,6 +338,39 @@ export class VoCareApiError extends Error {
   }
 }
 
+async function authenticatedBinaryRequest(
+  path: string,
+  options: RequestInit,
+  accessToken: string,
+): Promise<Response> {
+  const send = (token?: string) => fetch(`${API_BASE_URL}${path}`, {
+    ...options,
+    credentials: "include",
+    cache: "no-store",
+    headers: {
+      "X-VoCare-CSRF": "1",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
+  });
+  let response = await send(requestToken(accessToken));
+  if (response.status === 401) {
+    try {
+      const recovered = await recoverSession();
+      response = await send(recovered.accessToken);
+    } catch {
+      expireSession();
+      throw new VoCareApiError("登入已失效，請重新登入", 401);
+    }
+    if (response.status === 401) expireSession();
+  }
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as { error?: { message?: string }; detail?: string } | null;
+    throw new VoCareApiError(body?.error?.message ?? body?.detail ?? `後端回應 ${response.status}`, response.status);
+  }
+  return response;
+}
+
 async function request<T>(
   path: string,
   options: RequestInit = {},
@@ -363,6 +421,26 @@ export type DeviceStatusRecord = {
 };
 
 export const vocareApi = {
+  listMemoryMoments: (session: ApiSession, seniorId: number, limit = 50) =>
+    request<ApiMemoryMoment[]>(`/seniors/${seniorId}/memory-moments?limit=${limit}`, {}, session.accessToken),
+  createMemoryMoment: (session: ApiSession, seniorId: number, payload: MemoryMomentPayload) =>
+    request<ApiMemoryMoment>(`/seniors/${seniorId}/memory-moments`, { method: "POST", body: JSON.stringify(payload) }, session.accessToken),
+  uploadMemoryMomentImage: async (session: ApiSession, memoryId: number, file: Blob) => {
+    const response = await authenticatedBinaryRequest(`/memory-moments/${memoryId}/image`, {
+      method: "PUT",
+      headers: { "Content-Type": file.type },
+      body: file,
+    }, session.accessToken);
+    return await response.json() as ApiMemoryMoment;
+  },
+  fetchMemoryMomentImage: async (session: ApiSession, memoryId: number) => {
+    const response = await authenticatedBinaryRequest(`/memory-moments/${memoryId}/image`, { method: "GET" }, session.accessToken);
+    return await response.blob();
+  },
+  updateMemoryMoment: (session: ApiSession, memoryId: number, payload: Partial<MemoryMomentPayload>) =>
+    request<ApiMemoryMoment>(`/memory-moments/${memoryId}`, { method: "PATCH", body: JSON.stringify(payload) }, session.accessToken),
+  deleteMemoryMoment: (session: ApiSession, memoryId: number) =>
+    request<void>(`/memory-moments/${memoryId}`, { method: "DELETE" }, session.accessToken),
   locations: (session: ApiSession, seniorId: number, limit = 20) => request<LocationRecord[]>(`/seniors/${seniorId}/locations?limit=${limit}`, {}, session.accessToken),
   latestDeviceStatus: (session: ApiSession, seniorId: number) => request<DeviceStatusRecord | null>(`/seniors/${seniorId}/device-status/latest`, {}, session.accessToken),
   accessibleSeniors: (session: ApiSession) => request<{ id: number; name: string }[]>("/seniors", {}, session.accessToken),
