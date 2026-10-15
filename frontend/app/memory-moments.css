@@ -73,7 +73,7 @@
 .memory-thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-top: 1rem; }
 .memory-thumbnail-grid article { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fffaf4; }
 .memory-thumbnail-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.memory-thumbnail-grid article > div { flex: 1; padding: .9rem; }
+.memory-thumbnail-copy { flex: 1; padding: .9rem; }
 .memory-thumbnail-grid h3 { margin: .35rem 0; overflow-wrap: anywhere; }
 .memory-thumbnail-grid p { color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
 .memory-thumbnail-grid footer { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .75rem; }
@@ -117,3 +117,21 @@
 .memory-manage-restricted { margin: 0 .75rem .75rem; padding: .65rem .8rem; border-radius: 12px; background: var(--memory-lilac); color: var(--muted); font-weight: 800; text-align: center; }
 .memory-add fieldset:disabled { opacity: .72; }
 .memory-primary:disabled, .memory-manager button:disabled, .memory-add button:disabled { cursor: wait; opacity: .68; }
+
+.memory-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .45rem;
+  padding: 1rem;
+  background: linear-gradient(145deg, var(--memory-lilac), #fff8f0);
+  color: var(--violet-dark);
+  text-align: center;
+}
+.memory-image-placeholder span { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border: 1px solid rgba(92,84,133,.18); border-radius: 50%; background: rgba(255,255,255,.72); font-weight: 850; }
+.memory-image-placeholder p { margin: 0; color: var(--muted); font-weight: 800; }
+.memory-image-placeholder button { pointer-events: auto; min-height: 44px; padding: .55rem .8rem; border: 1px solid rgba(92,84,133,.25); border-radius: 12px; background: white; color: var(--violet-dark); font-weight: 850; }
+.memory-thumbnail-image { width: 100%; aspect-ratio: 4/3; overflow: hidden; background: var(--memory-lilac); }
+.memory-thumbnail-image > img { width: 100%; height: 100%; object-fit: cover; }

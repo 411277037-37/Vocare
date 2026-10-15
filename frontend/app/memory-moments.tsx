@@ -97,7 +97,37 @@ function MemoryAdd({ onAdd, onCancel }: {
   </section>;
 }
 
-function MemoryManager({ memories, viewerRole, viewerAccountId, onUpdate, onDelete, onBrowse, onNotice }: {
+function MemoryThumbnail({ memory, onEnsureImage }: {
+  memory: MemoryMoment;
+  onEnsureImage: (id: number) => Promise<boolean>;
+}) {
+  const target = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (memory.imageStatus !== "idle") return;
+    const element = target.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        void onEnsureImage(memory.id);
+        observer.disconnect();
+      }
+    }, { rootMargin: "120px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [memory.id, memory.imageStatus, onEnsureImage]);
+
+  return <div className="memory-thumbnail-image" ref={target} data-image-status={memory.imageStatus}>
+    {memory.imageStatus === "loaded" && memory.imageUrl
+      ? <img src={memory.imageUrl} alt={memory.altText} />
+      : <div className="memory-image-placeholder" role="status">
+        <span aria-hidden="true">照片</span>
+        <p>{memory.imageStatus === "error" ? "照片暫時無法載入" : memory.imageStatus === "loading" ? "照片載入中…" : "照片尚未載入"}</p>
+        {memory.imageStatus !== "loading" && <button type="button" onClick={() => void onEnsureImage(memory.id)}>{memory.imageStatus === "error" ? "重新載入照片" : "載入照片"}</button>}
+      </div>}
+  </div>;
+}
+
+function MemoryManager({ memories, viewerRole, viewerAccountId, onUpdate, onDelete, onBrowse, onNotice, onEnsureImage }: {
   memories: MemoryMoment[];
   viewerRole: MemoryCreatorRole;
   viewerAccountId: number;
@@ -105,6 +135,7 @@ function MemoryManager({ memories, viewerRole, viewerAccountId, onUpdate, onDele
   onDelete: (id: number) => Promise<void>;
   onBrowse: () => void;
   onNotice: (notice: string) => void;
+  onEnsureImage: (id: number) => Promise<boolean>;
 }) {
   const [editing, setEditing] = useState<MemoryMoment | null>(null);
   const [pendingDelete, setPendingDelete] = useState<MemoryMoment | null>(null);
@@ -134,8 +165,8 @@ function MemoryManager({ memories, viewerRole, viewerAccountId, onUpdate, onDele
     <header><div><p className="eyebrow">MEMORY MANAGER</p><h2 id="memory-manager-title">管理回憶</h2><p>長者可管理整本相簿；家人只能管理自己新增的回憶。</p></div><button type="button" onClick={onBrowse}>返回瀏覽模式</button></header>
     {error && <p className="memory-form-error" role="alert">{error}</p>}
     {!memories.length ? <p role="status">目前沒有可管理的回憶。</p> : <div className="memory-thumbnail-grid">{memories.map(memory => <article key={memory.id}>
-      <img src={memory.imageUrl} alt={memory.altText} />
-      <div><time dateTime={memory.memoryDate}>{formatMemoryDate(memory.memoryDate)}</time><h3>{memory.title}</h3><p>{memory.description}</p><small>由 {memory.createdBy} 新增</small></div>
+      <MemoryThumbnail memory={memory} onEnsureImage={onEnsureImage} />
+      <div className="memory-thumbnail-copy"><time dateTime={memory.memoryDate}>{formatMemoryDate(memory.memoryDate)}</time><h3>{memory.title}</h3><p>{memory.description}</p><small>由 {memory.createdBy} 新增</small></div>
       {canManage(memory) ? <footer><button type="button" disabled={busy} onClick={() => { setError(""); setEditing(memory); }} aria-label={`編輯回憶：${memory.title}`}><Pencil aria-hidden="true" />編輯</button><button type="button" disabled={busy} onClick={() => { setError(""); setPendingDelete(memory); }} aria-label={`刪除回憶：${memory.title}`}><Trash2 aria-hidden="true" />刪除</button></footer> : <p className="memory-manage-restricted">僅建立者可管理</p>}
     </article>)}</div>}
     {editing && <form className="memory-edit-form" onSubmit={saveEdit} aria-busy={busy}>
@@ -154,7 +185,16 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
 }) {
   const [mode, setMode] = useState<Mode>("browse");
   const [notice, setNotice] = useState("");
-  const { memories, currentIndex, setCurrentIndex, loading, error, refresh, addMemory, updateMemory, deleteMemory } = memorySession;
+  const { memories, currentIndex, setCurrentIndex, loading, error, refresh, ensureImage, addMemory, updateMemory, deleteMemory } = memorySession;
+  useEffect(() => {
+    if (mode !== "browse" || !memories.length) return;
+    const start = Math.max(0, currentIndex - 1);
+    const end = Math.min(memories.length - 1, currentIndex + 1);
+    for (let index = start; index <= end; index += 1) {
+      if (memories[index].imageStatus === "idle") void ensureImage(memories[index].id);
+    }
+  }, [currentIndex, ensureImage, memories, mode]);
+
   function selectMode(next: Mode) {
     if (loading && next !== "browse") return;
     setMode(next);
@@ -176,9 +216,9 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
     {notice && <p className="memory-notice" role="status">{notice}</p>}
     {mode === "browse" && loading && !memories.length && <section className="memory-empty" role="status"><h2>正在載入回憶…</h2></section>}
     {mode === "browse" && !loading && error && !memories.length && <section className="memory-empty" role="alert"><h2>暫時無法載入回憶</h2><p>{error}</p><button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></section>}
-    {mode === "browse" && memories.length > 0 && <><MemoryCarousel memories={memories} currentIndex={currentIndex} onIndexChange={setCurrentIndex} />{error && <p className="memory-load-warning" role="status">{error} <button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></p>}</>}
+    {mode === "browse" && memories.length > 0 && <><MemoryCarousel memories={memories} currentIndex={currentIndex} onIndexChange={setCurrentIndex} onEnsureImage={ensureImage} />{error && <p className="memory-load-warning" role="status">{error} <button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></p>}</>}
     {mode === "browse" && !loading && !error && !memories.length && <section className="memory-empty" role="status"><h2>目前還沒有回憶</h2><p>可以使用「新增回憶」保存第一張珍貴照片。</p></section>}
     {mode === "add" && <MemoryAdd onAdd={addPersistentMemory} onCancel={() => setMode("browse")} />}
-    {mode === "manage" && <MemoryManager memories={memories} viewerRole={viewerRole} viewerAccountId={viewerAccountId} onUpdate={updateMemory} onDelete={deleteMemory} onBrowse={() => setMode("browse")} onNotice={setNotice} />}
+    {mode === "manage" && <MemoryManager memories={memories} viewerRole={viewerRole} viewerAccountId={viewerAccountId} onUpdate={updateMemory} onDelete={deleteMemory} onBrowse={() => setMode("browse")} onNotice={setNotice} onEnsureImage={ensureImage} />}
   </section>;
 }

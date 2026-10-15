@@ -1,8 +1,10 @@
 export type MemoryCreatorRole = "senior" | "family";
+export type MemoryImageStatus = "idle" | "loading" | "loaded" | "error";
 
 export type MemoryMoment = {
   id: number;
-  imageUrl: string;
+  imageUrl: string | null;
+  imageStatus: MemoryImageStatus;
   altText: string;
   title: string;
   description: string;
