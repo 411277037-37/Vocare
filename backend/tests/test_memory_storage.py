@@ -1,6 +1,9 @@
 from dataclasses import replace
+import os
 from pathlib import Path
-from unittest.mock import Mock
+import subprocess
+import sys
+from unittest.mock import Mock, patch
 
 import pytest
 from PIL import Image, features
@@ -28,6 +31,76 @@ def test_disabled_storage_and_environment_defaults(tmp_path):
     assert create_memory_storage(replace(settings, app_env="test", memory_storage_backend="local", memory_storage_local_dir=str(tmp_path))).available is True
     with pytest.raises(RuntimeError):
         create_memory_storage(replace(settings, app_env="shared-dev", memory_storage_backend="local", memory_storage_local_dir=str(tmp_path)))
+
+
+def test_s3_path_style_defaults_to_false_without_loading_dotenv():
+    result = subprocess.run(
+        [sys.executable, "-c", "from app.config import settings; assert settings.memory_s3_force_path_style is False"],
+        cwd=Path(__file__).resolve().parents[1],
+        env={"PATH": os.defpath, "VOCARE_SKIP_DOTENV": "1"},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_s3_client_uses_path_style_only_when_requested():
+    with patch("boto3.client") as create_client:
+        S3MemoryStorage(
+            bucket="private",
+            region="ap-southeast-1",
+            endpoint_url="https://objects.example.com/storage/v1/s3",
+            force_path_style=True,
+        )
+        create_client.assert_called_once()
+        service, = create_client.call_args.args
+        assert service == "s3"
+        assert create_client.call_args.kwargs["config"].s3 == {"addressing_style": "path"}
+
+    with patch("boto3.client") as create_client:
+        S3MemoryStorage(
+            bucket="private",
+            region="ap-southeast-1",
+            endpoint_url="https://objects.example.com",
+            force_path_style=False,
+        )
+        assert "config" not in create_client.call_args.kwargs
+
+
+def test_s3_explicit_client_is_reused_without_creating_another_client():
+    explicit_client = Mock()
+    with patch("boto3.client") as create_client:
+        storage = S3MemoryStorage(
+            bucket="private",
+            force_path_style=True,
+            client=explicit_client,
+        )
+    assert storage.client is explicit_client
+    create_client.assert_not_called()
+
+
+def test_storage_factory_passes_path_style_setting():
+    candidate = replace(
+        settings,
+        memory_storage_backend="s3",
+        memory_s3_bucket="private",
+        memory_s3_region="ap-southeast-1",
+        memory_s3_endpoint_url="https://objects.example.com/storage/v1/s3",
+        memory_s3_force_path_style=True,
+        memory_s3_access_key_id="fixture-access",
+        memory_s3_secret_access_key="fixture-secret",
+    )
+    with patch("app.memory_storage.S3MemoryStorage") as storage_class:
+        result = create_memory_storage(candidate)
+    assert result is storage_class.return_value
+    storage_class.assert_called_once_with(
+        bucket="private",
+        region="ap-southeast-1",
+        endpoint_url="https://objects.example.com/storage/v1/s3",
+        force_path_style=True,
+        access_key_id="fixture-access",
+        secret_access_key="fixture-secret",
+    )
 
 
 def test_s3_adapter_uses_private_object_operations(tmp_path):

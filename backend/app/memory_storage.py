@@ -71,11 +71,24 @@ class LocalMemoryStorage:
 
 class S3MemoryStorage:
     available = True
-    def __init__(self, *, bucket: str, region: str = "", endpoint_url: str = "", access_key_id: str = "", secret_access_key: str = "", client=None):
+    def __init__(
+        self,
+        *,
+        bucket: str,
+        region: str = "",
+        endpoint_url: str = "",
+        access_key_id: str = "",
+        secret_access_key: str = "",
+        force_path_style: bool = False,
+        client=None,
+    ):
         self.bucket = bucket
         if client is None:
             import boto3
             kwargs = {"region_name": region or None, "endpoint_url": endpoint_url or None}
+            if force_path_style:
+                from botocore.config import Config
+                kwargs["config"] = Config(s3={"addressing_style": "path"})
             if access_key_id:
                 kwargs.update(aws_access_key_id=access_key_id, aws_secret_access_key=secret_access_key)
             client = boto3.client("s3", **kwargs)
@@ -115,6 +128,7 @@ def create_memory_storage(settings):
             bucket=settings.memory_s3_bucket,
             region=settings.memory_s3_region,
             endpoint_url=settings.memory_s3_endpoint_url,
+            force_path_style=settings.memory_s3_force_path_style,
             access_key_id=settings.memory_s3_access_key_id,
             secret_access_key=settings.memory_s3_secret_access_key,
         )

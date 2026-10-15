@@ -44,6 +44,12 @@ git switch -c feature/功能名稱
 
 所有組員連到相同 Neon，所以一台電腦建立的 VoCare 合成帳號可由另一台登入。各電腦可使用不同 `JWT_SECRET`，但換電腦後需重新登入。shared-dev 僅放測試與合成資料；不可放真人個資或醫療資料。不得將 `DATABASE_URL`、JWT、API Key 或 `.env` 上傳 GitHub。停止本機 frontend/backend 使用 `./stop-shared-dev.sh`，不會刪除 Neon 資料。
 
+### Shared-dev 的 Memory Moments 圖片儲存
+
+Memory Moments 的 metadata 仍儲存在 PostgreSQL/Neon；Supabase Storage 僅作為私有的 S3-compatible image bytes storage。shared-dev 不可使用只存在單機檔案系統的 `local` backend。設定放在被 Git 忽略的 `backend/.env`，使用 `MEMORY_STORAGE_BACKEND=s3`、私有 bucket、HTTPS S3 endpoint，並在 provider 需要 path-style addressing 時設 `MEMORY_S3_FORCE_PATH_STYLE=true`。Supabase 的 endpoint、region、bucket 與 credential 都由環境提供，程式不綁定特定 vendor。
+
+真實 `MEMORY_S3_ACCESS_KEY_ID` 與 `MEMORY_S3_SECRET_ACCESS_KEY` 只能存於 `backend/.env` 或核准的 Secret 管理機制，禁止提交 Git、貼入文件或輸出到 log。一般 shared-dev 啟動不會自動建立 bucket，也不會執行 migration、seed 或 reset；bucket 必須由維護者預先建立並保持 private。placeholder 範例見 `backend/.env.example`。
+
 ## 資料表
 
 | 資料表 | 用途 |
