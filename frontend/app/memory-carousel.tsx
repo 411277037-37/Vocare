@@ -15,10 +15,11 @@ export function resolveMemorySwipe(deltaX: number, elapsedMs: number) {
   return deltaX < 0 ? distance : -distance;
 }
 
-export function MemoryCarousel({ memories, currentIndex, onIndexChange }: {
+export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsureImage }: {
   memories: MemoryMoment[];
   currentIndex: number;
   onIndexChange: (index: number) => void;
+  onEnsureImage?: (id: number) => Promise<boolean>;
 }) {
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -88,7 +89,15 @@ export function MemoryCarousel({ memories, currentIndex, onIndexChange }: {
             zIndex: 20 - distance,
           } as CSSProperties;
           return <article className={`memory-carousel-card ${index === safeIndex ? "is-current" : ""}`} style={style} aria-hidden={index !== safeIndex} key={memory.id}>
-            <div className="memory-photo-frame"><img src={memory.imageUrl} alt={index === safeIndex ? memory.altText : ""} draggable={false} /></div>
+            <div className="memory-photo-frame" data-image-status={memory.imageStatus}>
+              {memory.imageStatus === "loaded" && memory.imageUrl
+                ? <img src={memory.imageUrl} alt={index === safeIndex ? memory.altText : ""} draggable={false} />
+                : <div className="memory-image-placeholder" role={index === safeIndex ? "status" : undefined}>
+                  <span aria-hidden="true">照片</span>
+                  {index === safeIndex && <p>{memory.imageStatus === "error" ? "照片暫時無法載入" : "照片載入中…"}</p>}
+                  {index === safeIndex && memory.imageStatus === "error" && onEnsureImage && <button type="button" onPointerDown={event => event.stopPropagation()} onClick={() => void onEnsureImage(memory.id)}>重新載入照片</button>}
+                </div>}
+            </div>
             {index === safeIndex && <section className="memory-card-note" aria-live="polite" aria-atomic="true">
               <time dateTime={current.memoryDate}>{formatMemoryDate(current.memoryDate)}</time>
               <h2>{current.title}</h2>

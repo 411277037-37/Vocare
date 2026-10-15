@@ -102,7 +102,7 @@ async function chooseAndSubmit({ title = '新增的持久回憶', description = 
   await flush(); return file;
 }
 
-const staticMemories = Array.from({ length: 5 }, (_, index) => ({ id: index + 1, imageUrl: `/memories/test-${index + 1}.svg`, altText: `第 ${index + 1} 張測試回憶`, title: `測試回憶 ${index + 1}`, description: `第 ${index + 1} 張回憶描述`, memoryDate: `2026-0${index + 1}-0${index + 1}`, createdBy: '合成測試者', createdByRole: index % 2 ? 'family' : 'senior', createdByAccountId: index % 2 ? 8 : 3, createdAt: `2026-0${index + 1}-01T00:00:00Z`, updatedAt: `2026-0${index + 1}-01T00:00:00Z` }));
+const staticMemories = Array.from({ length: 5 }, (_, index) => ({ id: index + 1, imageUrl: `/memories/test-${index + 1}.svg`, imageStatus: 'loaded', altText: `第 ${index + 1} 張測試回憶`, title: `測試回憶 ${index + 1}`, description: `第 ${index + 1} 張回憶描述`, memoryDate: `2026-0${index + 1}-0${index + 1}`, createdBy: '合成測試者', createdByRole: index % 2 ? 'family' : 'senior', createdByAccountId: index % 2 ? 8 : 3, createdAt: `2026-0${index + 1}-01T00:00:00Z`, updatedAt: `2026-0${index + 1}-01T00:00:00Z` }));
 
 test.beforeEach(async () => {
   requests = []; serverMemories = [apiMemory({ id: 2, memory_date: '2026-09-02', created_by_account_id: 8, created_by_role: 'family', created_by_name: '測試家屬' }), apiMemory({ id: 1, memory_date: '2026-08-01' })]; pendingMemories = new Map(); imageBlobs = new Map([[1, new Blob(['one'], { type: 'image/png' })], [2, new Blob(['two'], { type: 'image/png' })]]); nextId = 10; objectCounter = 0; revoked = []; failures = { list: 0, create: 0, create401Once: 0, upload: 0, patch: 0, delete: 0, images: new Set(), imageAttempts: new Map() }; role = 'senior';
@@ -125,9 +125,168 @@ test('initial GET loads backend records through authenticated image fetches and 
   await act(async () => root.unmount()); assert.deepEqual(new Set(revoked), new Set(['blob:memory-1', 'blob:memory-2'])); root = createRoot(container);
 });
 
-test('HomePage keeps the loaded session while navigating away and back', async () => {
-  await act(async () => root.render(createElement(AuthenticatedPage))); await flush(); await click('更多功能'); await click('回憶時光'); const listCount = requests.filter(item => item.url.includes('/memory-moments?')).length; assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
-  await click('今日總覽'); await click('回憶時光'); assert.equal(requests.filter(item => item.url.includes('/memory-moments?')).length, listCount); assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
+test('HomePage does not initialize the album until its route mounts and cleans up when leaving', async () => {
+  await act(async () => root.render(createElement(AuthenticatedPage))); await flush();
+  assert.equal(requests.filter(item => item.url.includes('/memory-moments')).length, 0);
+  await click('更多功能');
+  assert.equal(requests.filter(item => item.url.includes('/memory-moments')).length, 0);
+  await click('回憶時光');
+  assert.equal(requests.filter(item => item.url.includes('/memory-moments?')).length, 1);
+  assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
+  const loadedUrls = [...container.querySelectorAll('.memory-carousel-card img')].map(image => image.getAttribute('src'));
+  await click('今日總覽');
+  assert.ok(loadedUrls.every(url => revoked.includes(url)), 'leaving the route revokes its object URLs');
+  await click('回憶時光');
+  assert.equal(requests.filter(item => item.url.includes('/memory-moments?')).length, 2);
+  assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
+});
+
+
+test('metadata renders immediately and browse fetches only the current image window', async () => {
+  serverMemories = Array.from({ length: 10 }, (_, index) => apiMemory({
+    id: index + 1,
+    title: `十張相簿 ${index + 1}`,
+    memory_date: `2026-10-${String(10 - index).padStart(2, '0')}`,
+  }));
+  await renderMemory();
+  assert.equal(container.querySelectorAll('.memory-carousel-card').length, 10);
+  assert.match(container.textContent, /1 \/ 10/);
+  assert.equal(requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url)).length, 2, 'index zero loads only itself and its next neighbor');
+
+  await click('下一張回憶');
+  assert.equal(requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url)).length, 3, 'moving loads only the newly adjacent image');
+  await click('上一張回憶');
+  await click('下一張回憶');
+  assert.equal(requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url)).length, 3, 'loaded images are reused');
+});
+
+test('an in-flight image request is shared across repeated window requests', async () => {
+  serverMemories = [apiMemory({ id: 1 }), apiMemory({ id: 2 }), apiMemory({ id: 3 })];
+  let releaseImage;
+  const waitingImage = new Promise(resolve => { releaseImage = resolve; });
+  const baseFetch = globalThis.fetch;
+  globalThis.fetch = (input, options = {}) => String(input).endsWith('/memory-moments/2/image')
+    ? (requests.push({ url: String(input), method: options.method ?? 'GET', options }), waitingImage)
+    : baseFetch(input, options);
+  await renderMemory();
+  await click('下一張回憶');
+  await click('上一張回憶');
+  assert.equal(requests.filter(item => item.url.endsWith('/memory-moments/2/image')).length, 1);
+  releaseImage(new Response(new Blob(['two'], { type: 'image/png' })));
+  await flush();
+});
+
+test('manage thumbnails load on intersection instead of bursting on mount', async () => {
+  serverMemories = Array.from({ length: 10 }, (_, index) => apiMemory({ id: index + 1, title: `管理縮圖 ${index + 1}` }));
+  const observers = [];
+  const originalObserver = globalThis.IntersectionObserver;
+  class TestIntersectionObserver {
+    constructor(callback) { this.callback = callback; observers.push(this); }
+    observe(element) { this.element = element; }
+    disconnect() {}
+  }
+  globalThis.IntersectionObserver = TestIntersectionObserver;
+  window.IntersectionObserver = TestIntersectionObserver;
+  try {
+    await renderMemory();
+    const initialGets = requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url)).length;
+    assert.equal(initialGets, 2);
+    await click('管理模式');
+    assert.equal(container.querySelectorAll('.memory-thumbnail-grid article').length, 10);
+    assert.equal(requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url)).length, initialGets, 'mounting the grid does not fetch every thumbnail');
+    const observer = observers.find(item => item.element?.closest('article')?.textContent.includes('管理縮圖 6'));
+    assert.ok(observer);
+    await act(async () => observer.callback([{ isIntersecting: true, target: observer.element }]));
+    await flush();
+    assert.equal(requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url)).length, initialGets + 1);
+  } finally {
+    globalThis.IntersectionObserver = originalObserver;
+    window.IntersectionObserver = originalObserver;
+  }
+});
+
+
+test('a failed visible manage thumbnail waits for manual retry instead of observing again', async () => {
+  serverMemories = [apiMemory({ id: 1 }), apiMemory({ id: 2 }), apiMemory({ id: 3, title: '觀察失敗縮圖' })];
+  failures.images.add(3);
+  const originalObserver = globalThis.IntersectionObserver;
+  let automaticCallbacks = 0;
+  let observerCount = 0;
+  class TestIntersectionObserver {
+    constructor(callback) { this.callback = callback; observerCount += 1; }
+    observe(element) {
+      this.element = element;
+      if (automaticCallbacks < 2) {
+        automaticCallbacks += 1;
+        queueMicrotask(() => this.callback([{ isIntersecting: true, target: element }]));
+      }
+    }
+    disconnect() {}
+  }
+  globalThis.IntersectionObserver = TestIntersectionObserver;
+  window.IntersectionObserver = TestIntersectionObserver;
+  try {
+    await renderMemory();
+    await click('管理模式');
+    await flush();
+    await flush();
+    assert.equal(requests.filter(item => item.url.endsWith('/memory-moments/3/image')).length, 1);
+    assert.equal(observerCount, 1, 'error state must not create another automatic observer');
+    const failedCard = [...container.querySelectorAll('.memory-thumbnail-grid article')].find(item => item.textContent.includes('觀察失敗縮圖'));
+    assert.ok(failedCard);
+    const retry = [...failedCard.querySelectorAll('button')].find(item => item.textContent.includes('重新載入照片'));
+    assert.ok(retry);
+    await act(async () => retry.click());
+    await flush();
+    await flush();
+    assert.equal(requests.filter(item => item.url.endsWith('/memory-moments/3/image')).length, 2, 'only the explicit retry starts the second request');
+    assert.equal(observerCount, 1);
+  } finally {
+    globalThis.IntersectionObserver = originalObserver;
+    window.IntersectionObserver = originalObserver;
+  }
+});
+
+
+test('image scheduler limits simultaneous private blob requests to three', async () => {
+  serverMemories = Array.from({ length: 10 }, (_, index) => apiMemory({ id: index + 1, title: `併發測試 ${index + 1}` }));
+  const observers = [];
+  const originalObserver = globalThis.IntersectionObserver;
+  const baseFetch = globalThis.fetch;
+  const releases = [];
+  let active = 0;
+  let maximumActive = 0;
+  class TestIntersectionObserver {
+    constructor(callback) { this.callback = callback; observers.push(this); }
+    observe(element) { this.element = element; }
+    disconnect() {}
+  }
+  globalThis.IntersectionObserver = TestIntersectionObserver;
+  window.IntersectionObserver = TestIntersectionObserver;
+  globalThis.fetch = (input, options = {}) => {
+    const url = String(input);
+    if (!/memory-moments\/\d+\/image$/.test(url)) return baseFetch(input, options);
+    requests.push({ url, method: options.method ?? 'GET', options });
+    active += 1;
+    maximumActive = Math.max(maximumActive, active);
+    return new Promise(resolve => releases.push(() => {
+      active -= 1;
+      resolve(new Response(new Blob(['image'], { type: 'image/png' })));
+    }));
+  };
+  try {
+    await renderMemory();
+    await click('管理模式');
+    await act(async () => observers.forEach(observer => observer.callback([{ isIntersecting: true, target: observer.element }])));
+    await flush();
+    assert.equal(maximumActive, 3);
+    assert.equal(requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url)).length, 3);
+  } finally {
+    releases.splice(0).forEach(release => release());
+    await flush();
+    globalThis.IntersectionObserver = originalObserver;
+    window.IntersectionObserver = originalObserver;
+  }
 });
 
 test('create performs metadata POST, raw image PUT, authenticated GET, and displays persisted result', async () => {
@@ -239,7 +398,7 @@ test('family manages only own-created records while senior can manage all', asyn
 test('loading, empty, list error, retry, and single image failure are isolated', async () => {
   serverMemories = []; await renderMemory(); assert.match(container.textContent, /目前還沒有回憶/);
   failures.list = 500; await act(async () => root.unmount()); root = createRoot(container); await renderMemory(); assert.match(container.textContent, /暫時無法載入回憶/); failures.list = 0; await click('重新載入'); assert.match(container.textContent, /目前還沒有回憶/);
-  serverMemories = [apiMemory({ id: 1 }), apiMemory({ id: 2 })]; failures.images.add(2); await act(async () => root.unmount()); root = createRoot(container); await renderMemory(); assert.equal(container.querySelectorAll('.memory-carousel-card').length, 1); assert.match(container.textContent, /1 張照片暫時無法載入/);
+  serverMemories = [apiMemory({ id: 1 }), apiMemory({ id: 2 })]; failures.images.add(2); await act(async () => root.unmount()); root = createRoot(container); await renderMemory(); assert.equal(container.querySelectorAll('.memory-carousel-card').length, 2); await click('下一張回憶'); assert.match(container.textContent, /照片暫時無法載入/); assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
 });
 
 test('a forbidden album list shows a permission-specific message without backend details', async () => {
@@ -253,6 +412,34 @@ test('stale senior response cannot overwrite a newer senior session', async () =
   let resolveOld; const oldList = new Promise(resolve => { resolveOld = resolve; }); const baseFetch = globalThis.fetch;
   globalThis.fetch = (input, options = {}) => { const url = String(input); if (url.includes('/seniors/3/memory-moments?')) { requests.push({ url, method: options.method ?? 'GET', options }); return oldList; } if (url.includes('/seniors/4/memory-moments?')) return Response.json([apiMemory({ id: 4, senior_id: 4, title: '新照護對象回憶' })]); return baseFetch(input, options); };
   await act(async () => root.render(createElement(MemoryHarness, { activeSession: session, seniorId: 3 }))); await act(async () => root.render(createElement(MemoryHarness, { activeSession: session, seniorId: 4 }))); await flush(); assert.match(container.textContent, /新照護對象回憶/); resolveOld(Response.json([apiMemory({ id: 1, title: '舊照護對象回憶' })])); await flush(); assert.equal(container.textContent.includes('舊照護對象回憶'), false);
+});
+
+
+test('a stale image response is revoked and cannot overwrite a new album identity', async () => {
+  serverMemories = [apiMemory({ id: 1, title: '舊相簿照片' })];
+  const baseFetch = globalThis.fetch;
+  let releaseOldImage;
+  let holdFirstImage = true;
+  globalThis.fetch = (input, options = {}) => {
+    const url = String(input);
+    if (url.includes('/seniors/4/memory-moments?')) return Response.json([apiMemory({ id: 4, senior_id: 4, title: '新相簿照片' })]);
+    if (holdFirstImage && url.endsWith('/memory-moments/1/image')) {
+      holdFirstImage = false;
+      requests.push({ url, method: options.method ?? 'GET', options });
+      return new Promise(resolve => { releaseOldImage = resolve; });
+    }
+    return baseFetch(input, options);
+  };
+  await act(async () => root.render(createElement(MemoryHarness, { activeSession: session, seniorId: 3 })));
+  await flush();
+  await act(async () => root.render(createElement(MemoryHarness, { activeSession: session, seniorId: 4 })));
+  await flush();
+  assert.match(container.querySelector('.memory-card-note').textContent, /新相簿照片/);
+  releaseOldImage(new Response(new Blob(['old'], { type: 'image/png' })));
+  await flush();
+  assert.match(container.querySelector('.memory-card-note').textContent, /新相簿照片/);
+  assert.ok(revoked.includes('blob:memory-2'), 'the object URL created by the stale image response is revoked');
+  assert.equal(container.querySelector('.memory-carousel-card img')?.getAttribute('src'), 'blob:memory-1');
 });
 
 test('authenticated image request retries once after 401 without exposing token in URL', async () => {

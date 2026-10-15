@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { VoCareApiError, vocareApi, type ApiMemoryMoment, type ApiSession } from "./vocare-api";
-import type { MemoryMoment, MemoryMomentDraft } from "./memory-data";
+import type { MemoryImageStatus, MemoryMoment, MemoryMomentDraft } from "./memory-data";
 
 export type MemoryMomentsSession = {
   memories: MemoryMoment[];
@@ -12,18 +12,21 @@ export type MemoryMomentsSession = {
   error: string;
   mutating: boolean;
   refresh: () => Promise<void>;
+  ensureImage: (id: number) => Promise<boolean>;
   addMemory: (draft: MemoryMomentDraft, file: File) => Promise<void>;
   updateMemory: (id: number, draft: MemoryMomentDraft) => Promise<void>;
   deleteMemory: (id: number) => Promise<void>;
 };
 
+const MAX_CONCURRENT_IMAGE_REQUESTS = 3;
 const loadErrorMessage = "暫時無法載入回憶，請稍後再試。";
 const permissionErrorMessage = "你沒有權限查看這個回憶相簿。";
 
-function mapMemory(memory: ApiMemoryMoment, imageUrl: string): MemoryMoment {
+function mapMemory(memory: ApiMemoryMoment, imageUrl: string | null = null, imageStatus: MemoryImageStatus = "idle"): MemoryMoment {
   return {
     id: memory.id,
     imageUrl,
+    imageStatus,
     altText: memory.title,
     title: memory.title,
     description: memory.description,
@@ -43,7 +46,7 @@ function compareBackendOrder(left: MemoryMoment, right: MemoryMoment) {
 }
 
 export function useMemoryMomentsSession(session: ApiSession, seniorId: number): MemoryMomentsSession {
-  const [memories, setMemories] = useState<MemoryMoment[]>([]);
+  const [memories, setMemoriesState] = useState<MemoryMoment[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -53,15 +56,29 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
   const mutationInFlight = useRef(false);
   const refreshInFlight = useRef<Promise<void> | null>(null);
   const sessionRef = useRef(session);
+  const memoriesRef = useRef<MemoryMoment[]>([]);
+  const recordsRef = useRef(new Map<number, ApiMemoryMoment>());
   const objectUrls = useRef(new Set<string>());
+  const imageRequests = useRef(new Map<number, Promise<boolean>>());
+  const imageRequestKeys = useRef(new Map<number, symbol>());
+  const activeImageRequests = useRef(0);
+  const imageWaiters = useRef<Array<() => void>>([]);
   const albumIdentity = `${session.role}:${session.profileId}:${seniorId}`;
 
   useEffect(() => {
     sessionRef.current = session;
   }, [session]);
 
-  const revoke = useCallback((url: string) => {
-    if (objectUrls.current.delete(url)) URL.revokeObjectURL(url);
+  const setMemories = useCallback((updater: SetStateAction<MemoryMoment[]>) => {
+    const next = typeof updater === "function"
+      ? (updater as (value: MemoryMoment[]) => MemoryMoment[])(memoriesRef.current)
+      : updater;
+    memoriesRef.current = next;
+    setMemoriesState(next);
+  }, []);
+
+  const revoke = useCallback((url: string | null) => {
+    if (url && objectUrls.current.delete(url)) URL.revokeObjectURL(url);
   }, []);
 
   const revokeAll = useCallback(() => {
@@ -69,11 +86,71 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
     objectUrls.current.clear();
   }, []);
 
-  const loadImage = useCallback(async (memory: ApiMemoryMoment) => {
-    const blob = await vocareApi.fetchMemoryMomentImage(sessionRef.current, memory.id);
-    const imageUrl = URL.createObjectURL(blob);
-    return { memory: mapMemory(memory, imageUrl), imageUrl };
+  const acquireImageSlot = useCallback(() => new Promise<void>(resolve => {
+    const start = () => {
+      activeImageRequests.current += 1;
+      resolve();
+    };
+    if (activeImageRequests.current < MAX_CONCURRENT_IMAGE_REQUESTS) start();
+    else imageWaiters.current.push(start);
+  }), []);
+
+  const releaseImageSlot = useCallback(() => {
+    activeImageRequests.current = Math.max(0, activeImageRequests.current - 1);
+    imageWaiters.current.shift()?.();
   }, []);
+
+  const ensureImage = useCallback((id: number) => {
+    const current = memoriesRef.current.find(memory => memory.id === id);
+    if (!current) return Promise.resolve(false);
+    if (current.imageStatus === "loaded") return Promise.resolve(true);
+    const existing = imageRequests.current.get(id);
+    if (existing) return existing;
+
+    const requestGeneration = generation.current;
+    const requestKey = Symbol();
+    setMemories(previous => previous.map(memory => memory.id === id
+      ? { ...memory, imageStatus: "loading" }
+      : memory));
+
+    const request = (async () => {
+      let acquired = false;
+      try {
+        await acquireImageSlot();
+        acquired = true;
+        if (!mounted.current || requestGeneration !== generation.current || !recordsRef.current.has(id)) return false;
+        const blob = await vocareApi.fetchMemoryMomentImage(sessionRef.current, id);
+        const imageUrl = URL.createObjectURL(blob);
+        if (!mounted.current || requestGeneration !== generation.current || !recordsRef.current.has(id)) {
+          URL.revokeObjectURL(imageUrl);
+          return false;
+        }
+        const previousUrl = memoriesRef.current.find(memory => memory.id === id)?.imageUrl ?? null;
+        if (previousUrl && previousUrl !== imageUrl) revoke(previousUrl);
+        objectUrls.current.add(imageUrl);
+        setMemories(previous => previous.map(memory => memory.id === id
+          ? { ...memory, imageUrl, imageStatus: "loaded" }
+          : memory));
+        return true;
+      } catch {
+        if (mounted.current && requestGeneration === generation.current && recordsRef.current.has(id)) {
+          setMemories(previous => previous.map(memory => memory.id === id
+            ? { ...memory, imageStatus: "error" }
+            : memory));
+        }
+        return false;
+      } finally {
+        if (acquired) releaseImageSlot();
+        if (imageRequestKeys.current.get(id) === requestKey) {
+          imageRequests.current.delete(id);
+          imageRequestKeys.current.delete(id);
+        }
+      }
+    })();
+    imageRequests.current.set(id, request);
+    imageRequestKeys.current.set(id, requestKey);
+    return request;
+  }, [acquireImageSlot, releaseImageSlot, revoke, setMemories]);
 
   const refresh = useCallback(() => {
     if (refreshInFlight.current) return refreshInFlight.current;
@@ -83,22 +160,29 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
       setError("");
       try {
         const records = await vocareApi.listMemoryMoments(sessionRef.current, seniorId);
-        const loaded = await Promise.allSettled(records.map(loadImage));
-        const successful = loaded.flatMap(result => result.status === "fulfilled" ? [result.value] : []);
-        if (!mounted.current || requestGeneration !== generation.current) {
-          successful.forEach(({ imageUrl }) => URL.revokeObjectURL(imageUrl));
-          return;
-        }
-        const oldUrls = new Set(objectUrls.current);
-        objectUrls.current = new Set(successful.map(({ imageUrl }) => imageUrl));
-        setMemories(successful.map(({ memory }) => memory));
-        setCurrentIndex(index => Math.min(index, Math.max(0, successful.length - 1)));
-        oldUrls.forEach(url => URL.revokeObjectURL(url));
-        const failedImages = loaded.length - successful.length;
-        setError(failedImages ? `${failedImages} 張照片暫時無法載入，可稍後重新載入。` : "");
+        if (!mounted.current || requestGeneration !== generation.current) return;
+
+        const nextRecordIds = new Set(records.map(record => record.id));
+        memoriesRef.current.forEach(memory => {
+          if (!nextRecordIds.has(memory.id)) revoke(memory.imageUrl);
+        });
+        recordsRef.current = new Map(records.map(record => [record.id, record]));
+        const existingById = new Map(memoriesRef.current.map(memory => [memory.id, memory]));
+        const next = records.map(record => {
+          const existing = existingById.get(record.id);
+          if (!existing) return mapMemory(record);
+          return mapMemory(
+            record,
+            existing.imageUrl,
+            existing.imageStatus === "error" ? "idle" : existing.imageStatus,
+          );
+        });
+        setMemories(next);
+        setCurrentIndex(index => Math.min(index, Math.max(0, next.length - 1)));
       } catch (failure) {
         if (!mounted.current || requestGeneration !== generation.current) return;
         revokeAll();
+        recordsRef.current.clear();
         setMemories([]);
         setCurrentIndex(0);
         setError(failure instanceof VoCareApiError && failure.status === 403 ? permissionErrorMessage : loadErrorMessage);
@@ -111,14 +195,19 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
       if (refreshInFlight.current === request) refreshInFlight.current = null;
     });
     return request;
-  }, [loadImage, revokeAll, seniorId]);
+  }, [revoke, revokeAll, seniorId, setMemories]);
 
   useEffect(() => {
     mounted.current = true;
+    const requestsForAlbum = imageRequests.current;
+    const requestKeysForAlbum = imageRequestKeys.current;
     const effectGeneration = ++generation.current;
     queueMicrotask(() => {
       if (!mounted.current || effectGeneration !== generation.current) return;
       revokeAll();
+      recordsRef.current.clear();
+      imageRequests.current.clear();
+      imageRequestKeys.current.clear();
       setMemories([]);
       setCurrentIndex(0);
       void refresh();
@@ -127,9 +216,12 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
       mounted.current = false;
       generation.current += 1;
       refreshInFlight.current = null;
+      recordsRef.current.clear();
+      requestsForAlbum.clear();
+      requestKeysForAlbum.clear();
       revokeAll();
     };
-  }, [albumIdentity, refresh, revokeAll]);
+  }, [albumIdentity, refresh, revokeAll, setMemories]);
 
   const addMemory = useCallback(async (draft: MemoryMomentDraft, file: File) => {
     if (loading || refreshInFlight.current) throw new Error("回憶相簿正在載入中");
@@ -151,31 +243,19 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
         try { await vocareApi.deleteMemoryMoment(sessionRef.current, created.id); } catch { /* Keep the original upload failure. */ }
         throw uploadError;
       }
-      let loaded: { memory: MemoryMoment; imageUrl: string };
-      try {
-        loaded = await loadImage(ready);
-      } catch {
-        if (mounted.current && requestGeneration === generation.current) {
-          await refresh();
-        }
-        return;
-      }
-      if (!mounted.current || requestGeneration !== generation.current) {
-        URL.revokeObjectURL(loaded.imageUrl);
-        return;
-      }
-      objectUrls.current.add(loaded.imageUrl);
-      setMemories(previous => {
-        const next = [...previous, loaded.memory].sort(compareBackendOrder);
-        setCurrentIndex(next.findIndex(memory => memory.id === loaded.memory.id));
-        return next;
-      });
+      if (!mounted.current || requestGeneration !== generation.current) return;
+      recordsRef.current.set(ready.id, ready);
+      const added = mapMemory(ready);
+      const next = [...memoriesRef.current, added].sort(compareBackendOrder);
+      setMemories(next);
+      setCurrentIndex(next.findIndex(memory => memory.id === ready.id));
       setError("");
+      if (!await ensureImage(ready.id)) await ensureImage(ready.id);
     } finally {
       if (mounted.current && requestGeneration === generation.current) setMutating(false);
       mutationInFlight.current = false;
     }
-  }, [loadImage, loading, refresh, seniorId]);
+  }, [ensureImage, loading, seniorId, setMemories]);
 
   const updateMemory = useCallback(async (id: number, draft: MemoryMomentDraft) => {
     if (loading || refreshInFlight.current) throw new Error("回憶相簿正在載入中");
@@ -190,6 +270,7 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
         memory_date: draft.memoryDate,
       });
       if (!mounted.current || requestGeneration !== generation.current) return;
+      recordsRef.current.set(id, updated);
       setMemories(previous => previous.map(memory => memory.id === id
         ? { ...memory, title: updated.title, altText: updated.title, description: updated.description, memoryDate: updated.memory_date, updatedAt: updated.updated_at }
         : memory).sort(compareBackendOrder));
@@ -198,7 +279,7 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
       if (mounted.current && requestGeneration === generation.current) setMutating(false);
       mutationInFlight.current = false;
     }
-  }, [loading]);
+  }, [loading, setMemories]);
 
   const deleteMemory = useCallback(async (id: number) => {
     if (loading || refreshInFlight.current) throw new Error("回憶相簿正在載入中");
@@ -209,19 +290,18 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
     try {
       await vocareApi.deleteMemoryMoment(sessionRef.current, id);
       if (!mounted.current || requestGeneration !== generation.current) return;
-      setMemories(previous => {
-        const removed = previous.find(memory => memory.id === id);
-        if (removed) revoke(removed.imageUrl);
-        const next = previous.filter(memory => memory.id !== id);
-        setCurrentIndex(index => Math.min(index, Math.max(0, next.length - 1)));
-        return next;
-      });
+      recordsRef.current.delete(id);
+      const removed = memoriesRef.current.find(memory => memory.id === id);
+      if (removed) revoke(removed.imageUrl);
+      const next = memoriesRef.current.filter(memory => memory.id !== id);
+      setMemories(next);
+      setCurrentIndex(index => Math.min(index, Math.max(0, next.length - 1)));
       setError("");
     } finally {
       if (mounted.current && requestGeneration === generation.current) setMutating(false);
       mutationInFlight.current = false;
     }
-  }, [loading, revoke]);
+  }, [loading, revoke, setMemories]);
 
-  return { memories, currentIndex, setCurrentIndex, loading, error, mutating, refresh, addMemory, updateMemory, deleteMemory };
+  return { memories, currentIndex, setCurrentIndex, loading, error, mutating, refresh, ensureImage, addMemory, updateMemory, deleteMemory };
 }
