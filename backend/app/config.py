@@ -163,6 +163,7 @@ class Settings:
     memory_s3_bucket: str = os.getenv("MEMORY_S3_BUCKET", "").strip()
     memory_s3_region: str = os.getenv("MEMORY_S3_REGION", "").strip()
     memory_s3_endpoint_url: str = os.getenv("MEMORY_S3_ENDPOINT_URL", "").strip()
+    memory_s3_force_path_style: bool = _env_bool("MEMORY_S3_FORCE_PATH_STYLE", "false")
     memory_s3_access_key_id: str = _secret("MEMORY_S3_ACCESS_KEY_ID")
     memory_s3_secret_access_key: str = _secret("MEMORY_S3_SECRET_ACCESS_KEY")
 
