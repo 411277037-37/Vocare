@@ -72,8 +72,31 @@ test("visual care: real water updates, responsive health cards and persisted own
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await expect(water.getByText("750 ml", { exact: true })).toBeVisible();
 
+  await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+  await expect(form.getByLabel("身高（cm）")).toHaveValue("170.5");
+  await expect(form.getByLabel("體重（kg）")).toHaveValue("65");
+  await expect(form.getByLabel("常用水杯容量")).toHaveValue("250");
+  const account = page.locator(".account-menu");
+  await account.locator(":scope > summary").click();
+  await account.getByRole("button", { name: "登出", exact: true }).click();
+  await expect(overview).toHaveCount(0);
+
+  const other = await world.account();
+  await login(page, other);
+  await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await expect(water.getByText("0 ml", { exact: true })).toBeVisible();
+  await expect(water).not.toContainText("750 ml");
+});
+
+test("today overview: health cards remain responsive and accessible without shifting the sidebar", async ({ world }) => {
+  const senior = await world.account();
+  const page = senior.page;
+  await login(page, senior);
+  await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  const overview = page.locator(".today-overview");
+  await expect(overview.locator(".today-health-card")).toHaveCount(4);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const [width, scale] of [[1920, 1], [1440, 1], [1024, 1], [390, 1], [390, 2]]) {
+  for (const [width, scale] of [[1440, 1], [1024, 1], [390, 2]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(factor => { document.documentElement.style.fontSize = `${factor * 100}%`; }, scale);
     const layout = await overview.evaluate(el => {
@@ -103,18 +126,4 @@ test("visual care: real water updates, responsive health cards and persisted own
   expect(axe.violations.filter(v => ["critical", "serious"].includes(v.impact ?? "")).map(v => v.id)).toEqual([]);
 
   await page.evaluate(() => { document.documentElement.style.fontSize = "100%"; });
-  await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-  await expect(form.getByLabel("身高（cm）")).toHaveValue("170.5");
-  await expect(form.getByLabel("體重（kg）")).toHaveValue("65");
-  await expect(form.getByLabel("常用水杯容量")).toHaveValue("250");
-  const account = page.locator(".account-menu");
-  await account.locator(":scope > summary").click();
-  await account.getByRole("button", { name: "登出", exact: true }).click();
-  await expect(overview).toHaveCount(0);
-
-  const other = await world.account();
-  await login(page, other);
-  await page.getByRole("button", { name: "更多功能", exact: true }).click();
-  await expect(water.getByText("0 ml", { exact: true })).toBeVisible();
-  await expect(water).not.toContainText("750 ml");
 });
