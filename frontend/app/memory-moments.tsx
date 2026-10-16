@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- authenticated Memory Moments images use short-lived browser object URLs. */
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Images, Pencil, Plus, Settings2, Trash2, X } from "lucide-react";
 import { MemoryCarousel } from "./memory-carousel";
 import { formatMemoryDate, type MemoryCreatorRole, type MemoryMoment, type MemoryMomentDraft } from "./memory-data";
@@ -11,6 +11,7 @@ import { VoCareApiError } from "./vocare-api";
 
 type Mode = "browse" | "add" | "manage";
 const MAX_IMAGE_SIZE = 15 * 1024 * 1024;
+const SUCCESS_NOTICE_DURATION_MS = 2800;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const todayInTaipei = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
@@ -184,8 +185,27 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
   memorySession: MemoryMomentsSession;
 }) {
   const [mode, setMode] = useState<Mode>("browse");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<{ id: number; message: string } | null>(null);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const noticeSequence = useRef(0);
   const { memories, currentIndex, setCurrentIndex, loading, error, refresh, ensureImage, addMemory, updateMemory, deleteMemory } = memorySession;
+  const clearNotice = useCallback(() => {
+    if (noticeTimer.current !== null) clearTimeout(noticeTimer.current);
+    noticeTimer.current = null;
+    setNotice(null);
+  }, []);
+  const showNotice = useCallback((message: string) => {
+    if (noticeTimer.current !== null) clearTimeout(noticeTimer.current);
+    noticeSequence.current += 1;
+    setNotice({ id: noticeSequence.current, message });
+    noticeTimer.current = setTimeout(() => {
+      noticeTimer.current = null;
+      setNotice(null);
+    }, SUCCESS_NOTICE_DURATION_MS);
+  }, []);
+  useEffect(() => () => {
+    if (noticeTimer.current !== null) clearTimeout(noticeTimer.current);
+  }, []);
   useEffect(() => {
     if (mode !== "browse" || !memories.length) return;
     const start = Math.max(0, currentIndex - 1);
@@ -198,11 +218,11 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
   function selectMode(next: Mode) {
     if (loading && next !== "browse") return;
     setMode(next);
-    setNotice("");
+    clearNotice();
   }
   async function addPersistentMemory(draft: MemoryMomentDraft, file: File) {
     await addMemory(draft, file);
-    setMode("browse"); setNotice("回憶已儲存。");
+    setMode("browse"); showNotice("回憶已儲存。");
   }
   return <section className="memory-moments" data-senior-id={seniorId} aria-labelledby="memory-title">
     <div className="memory-topbar">
@@ -213,12 +233,12 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
         <button type="button" disabled={loading} aria-pressed={mode === "manage"} onClick={() => selectMode("manage")}><Settings2 aria-hidden="true" />管理模式</button>
       </nav>
     </div>
-    {notice && <p className="memory-notice" role="status">{notice}</p>}
+    {notice && <p className="memory-success-toast" role="status" aria-live="polite" key={notice.id}>{notice.message}</p>}
     {mode === "browse" && loading && !memories.length && <section className="memory-empty" role="status"><h2>正在載入回憶…</h2></section>}
     {mode === "browse" && !loading && error && !memories.length && <section className="memory-empty" role="alert"><h2>暫時無法載入回憶</h2><p>{error}</p><button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></section>}
     {mode === "browse" && memories.length > 0 && <><MemoryCarousel memories={memories} currentIndex={currentIndex} onIndexChange={setCurrentIndex} onEnsureImage={ensureImage} />{error && <p className="memory-load-warning" role="status">{error} <button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></p>}</>}
     {mode === "browse" && !loading && !error && !memories.length && <section className="memory-empty" role="status"><h2>目前還沒有回憶</h2><p>可以使用「新增回憶」保存第一張珍貴照片。</p></section>}
     {mode === "add" && <MemoryAdd onAdd={addPersistentMemory} onCancel={() => setMode("browse")} />}
-    {mode === "manage" && <MemoryManager memories={memories} viewerRole={viewerRole} viewerAccountId={viewerAccountId} onUpdate={updateMemory} onDelete={deleteMemory} onBrowse={() => setMode("browse")} onNotice={setNotice} onEnsureImage={ensureImage} />}
+    {mode === "manage" && <MemoryManager memories={memories} viewerRole={viewerRole} viewerAccountId={viewerAccountId} onUpdate={updateMemory} onDelete={deleteMemory} onBrowse={() => setMode("browse")} onNotice={showNotice} onEnsureImage={ensureImage} />}
   </section>;
 }

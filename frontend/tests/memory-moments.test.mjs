@@ -9,7 +9,7 @@ Object.assign(globalThis, { window, document: window.document, HTMLElement: wind
 const { act, createElement } = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { MemoryMoments } = await import(await clientModuleUrl('../app/memory-moments.tsx'));
-const { MemoryCarousel } = await import(await clientModuleUrl('../app/memory-carousel.tsx'));
+const { MemoryCarousel, getMemoryImageLayout } = await import(await clientModuleUrl('../app/memory-carousel.tsx'));
 const { useMemoryMomentsSession } = await import(await clientModuleUrl('../app/memory-session.ts'));
 const { vocareApi } = await import(await clientModuleUrl('../app/vocare-api.ts'));
 const { default: AuthenticatedPage } = await import(await clientModuleUrl('../app/page.tsx'));
@@ -26,7 +26,7 @@ function apiMemory(overrides = {}) {
     description: overrides.description ?? `第 ${id} 張持久化回憶`, memory_date: overrides.memory_date ?? `2026-0${id}-0${id}`,
     created_by_account_id: overrides.created_by_account_id ?? 3, created_by_role: overrides.created_by_role ?? 'senior',
     created_by_name: overrides.created_by_name ?? '測試長者', image_status: overrides.image_status ?? 'ready',
-    image_mime_type: 'image/png', image_size_bytes: 12, image_width: 4, image_height: 4,
+    image_mime_type: 'image/png', image_size_bytes: 12, image_width: 1600, image_height: 1200,
     created_at: overrides.created_at ?? `2026-0${id}-01T00:00:00Z`, updated_at: overrides.updated_at ?? `2026-0${id}-01T00:00:00Z`,
     image_url: `/api/v1/memory-moments/${id}/image`, ...overrides,
   };
@@ -60,7 +60,7 @@ function installFetch() {
     if (imageMatch && method === 'PUT') {
       const id = Number(imageMatch[1]);
       if (failures.upload) return errorResponse(failures.upload, 'upload failed');
-      const created = pendingMemories.get(id); const ready = { ...created, image_status: 'ready', image_mime_type: options.headers['Content-Type'], image_size_bytes: options.body.size, image_width: 4, image_height: 4 };
+      const created = pendingMemories.get(id); const ready = { ...created, image_status: 'ready', image_mime_type: options.headers['Content-Type'], image_size_bytes: options.body.size, image_width: 1600, image_height: 1200 };
       pendingMemories.delete(id); serverMemories = [ready, ...serverMemories]; imageBlobs.set(id, options.body); return Response.json(ready);
     }
     if (imageMatch && method === 'GET') {
@@ -93,6 +93,32 @@ async function renderMemory(props) { await act(async () => root.render(createEle
 async function click(label) { const button = [...container.querySelectorAll('button')].find(item => item.getAttribute('aria-label') === label || item.textContent.includes(label)); assert.ok(button, label); await act(async () => button.click()); await flush(); return button; }
 async function inputValue(element, value) { await act(async () => { const prototype = element.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype; Object.getOwnPropertyDescriptor(prototype, 'value').set.call(element, value); element.dispatchEvent(new window.Event('input', { bubbles: true })); }); }
 function pointerEvent(type, clientX, pointerId = 1) { const event = new window.Event(type, { bubbles: true, cancelable: true }); Object.defineProperties(event, { clientX: { value: clientX }, pointerId: { value: pointerId }, button: { value: 0 } }); return event; }
+function installFakeTimeouts() {
+  const originalSetTimeout = globalThis.setTimeout;
+  const originalClearTimeout = globalThis.clearTimeout;
+  let clock = 0;
+  let nextId = 1;
+  const timers = new Map();
+  globalThis.setTimeout = (callback, delay = 0, ...args) => {
+    const id = nextId++;
+    timers.set(id, { callback, args, dueAt: clock + Number(delay) });
+    return id;
+  };
+  globalThis.clearTimeout = id => { timers.delete(Number(id)); };
+  return {
+    advance(milliseconds) {
+      clock += milliseconds;
+      for (;;) {
+        const due = [...timers.entries()].filter(([, timer]) => timer.dueAt <= clock).sort((left, right) => left[1].dueAt - right[1].dueAt)[0];
+        if (!due) break;
+        timers.delete(due[0]);
+        due[1].callback(...due[1].args);
+      }
+    },
+    pending() { return timers.size; },
+    restore() { globalThis.setTimeout = originalSetTimeout; globalThis.clearTimeout = originalClearTimeout; },
+  };
+}
 async function chooseAndSubmit({ title = '新增的持久回憶', description = '已寫入後端。', type = 'image/png' } = {}) {
   await click('新增回憶'); const fileInput = container.querySelector('input[type="file"]'); const file = new window.File(['image-body'], 'family.png', { type });
   Object.defineProperty(fileInput, 'files', { configurable: true, value: [file] });
@@ -102,7 +128,7 @@ async function chooseAndSubmit({ title = '新增的持久回憶', description = 
   await flush(); return file;
 }
 
-const staticMemories = Array.from({ length: 5 }, (_, index) => ({ id: index + 1, imageUrl: `/memories/test-${index + 1}.svg`, imageStatus: 'loaded', altText: `第 ${index + 1} 張測試回憶`, title: `測試回憶 ${index + 1}`, description: `第 ${index + 1} 張回憶描述`, memoryDate: `2026-0${index + 1}-0${index + 1}`, createdBy: '合成測試者', createdByRole: index % 2 ? 'family' : 'senior', createdByAccountId: index % 2 ? 8 : 3, createdAt: `2026-0${index + 1}-01T00:00:00Z`, updatedAt: `2026-0${index + 1}-01T00:00:00Z` }));
+const staticMemories = Array.from({ length: 5 }, (_, index) => ({ id: index + 1, imageUrl: `/memories/test-${index + 1}.svg`, imageStatus: 'loaded', imageWidth: 1600, imageHeight: 1200, altText: `第 ${index + 1} 張測試回憶`, title: `測試回憶 ${index + 1}`, description: `第 ${index + 1} 張回憶描述`, memoryDate: `2026-0${index + 1}-0${index + 1}`, createdBy: '合成測試者', createdByRole: index % 2 ? 'family' : 'senior', createdByAccountId: index % 2 ? 8 : 3, createdAt: `2026-0${index + 1}-01T00:00:00Z`, updatedAt: `2026-0${index + 1}-01T00:00:00Z` }));
 
 test.beforeEach(async () => {
   requests = []; serverMemories = [apiMemory({ id: 2, memory_date: '2026-09-02', created_by_account_id: 8, created_by_role: 'family', created_by_name: '測試家屬' }), apiMemory({ id: 1, memory_date: '2026-08-01' })]; pendingMemories = new Map(); imageBlobs = new Map([[1, new Blob(['one'], { type: 'image/png' })], [2, new Blob(['two'], { type: 'image/png' })]]); nextId = 10; objectCounter = 0; revoked = []; failures = { list: 0, create: 0, create401Once: 0, upload: 0, patch: 0, delete: 0, images: new Set(), imageAttempts: new Map() }; role = 'senior';
@@ -113,14 +139,72 @@ test.afterEach(async () => { await act(async () => root.unmount()); container.re
 
 test('carousel retains arrows, keyboard, pointer cancel, and swipe behavior', async () => {
   let index = 2; const render = async () => act(async () => root.render(createElement(MemoryCarousel, { memories: staticMemories, currentIndex: index, onIndexChange: value => { index = value; void render(); } })));
-  await render(); assert.match(container.querySelector('.memory-card-note').textContent, /測試回憶 3/); await click('下一張回憶'); assert.equal(index, 3);
+  await render();
+  const metadata = container.querySelector('.memory-card-meta');
+  const caption = container.querySelector('.memory-card-caption');
+  assert.match(metadata.textContent, /2026 \/ 03 \/ 03/);
+  assert.match(caption.textContent, /測試回憶 3/);
+  assert.match(caption.textContent, /第 3 張回憶描述/);
+  assert.equal(container.querySelectorAll('.memory-card-meta').length, 1);
+  assert.equal(container.querySelectorAll('.memory-card-caption').length, 1);
+  assert.equal(container.querySelector('.memory-card-info'), null);
+  assert.equal(container.querySelector('.memory-photo-overlay'), null);
+  assert.ok([...container.querySelectorAll('.memory-carousel-card:not(.is-current)')].every(card => !card.querySelector('.memory-card-meta') && !card.querySelector('.memory-card-caption')));
+  assert.equal(container.querySelectorAll('.memory-position').length, 1);
+  assert.match(container.querySelector('.memory-carousel-card.is-current .memory-position').textContent, /3 \/ 5/);
+  assert.ok([...container.querySelectorAll('.memory-carousel-card:not(.is-current)')].every(card => !card.querySelector('.memory-position')));
+  await click('下一張回憶'); assert.equal(index, 3);
+  assert.match(container.querySelector('.memory-carousel-card.is-current .memory-position').textContent, /4 \/ 5/);
+  assert.equal(container.querySelectorAll('.memory-position').length, 1);
   const stage = container.querySelector('[aria-label="回憶照片輪播"]'); await act(async () => stage.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))); assert.equal(index, 2);
   const originalNow = Date.now; let now = 1000; Date.now = () => now;
   try { await act(async () => { stage.dispatchEvent(pointerEvent('pointerdown', 260)); stage.dispatchEvent(pointerEvent('pointermove', 145)); stage.dispatchEvent(pointerEvent('pointercancel', 145)); }); assert.equal(index, 2); assert.equal(stage.classList.contains('is-dragging'), false); await act(async () => { stage.dispatchEvent(pointerEvent('pointerdown', 260, 2)); now += 200; stage.dispatchEvent(pointerEvent('pointerup', 145, 2)); }); assert.equal(index, 3); } finally { Date.now = originalNow; }
 });
 
+test('carousel preserves metadata aspect ratios for images and placeholders without crop styling', async () => {
+  const ratioMemories = [
+    { ...staticMemories[0], id: 101, imageWidth: 1600, imageHeight: 900 },
+    { ...staticMemories[1], id: 102, imageUrl: null, imageStatus: 'idle', imageWidth: 900, imageHeight: 1600 },
+    { ...staticMemories[2], id: 103, imageUrl: null, imageStatus: 'idle', imageWidth: 1080, imageHeight: 5000 },
+    { ...staticMemories[3], id: 104, imageUrl: null, imageStatus: 'idle', imageWidth: null, imageHeight: null },
+  ];
+  const renderRatioCarousel = index => act(async () => root.render(createElement(MemoryCarousel, { memories: ratioMemories, currentIndex: index, onIndexChange() {} })));
+  await renderRatioCarousel(0);
+  const cards = [...container.querySelectorAll('.memory-carousel-card')];
+  const frames = cards.map(card => card.querySelector('.memory-photo-frame'));
+  const stage = container.querySelector('.memory-carousel-stage');
+  assert.equal(stage.classList.contains('has-tall-memory'), false, 'a current landscape memory uses the normal stage');
+
+  assert.ok(cards[0].classList.contains('memory-image-landscape'));
+  assert.equal(frames[0].style.aspectRatio, '1600 / 900');
+  assert.ok(cards[1].classList.contains('memory-image-portrait'));
+  assert.equal(frames[1].style.aspectRatio, '900 / 1600');
+  assert.ok(frames[1].querySelector('.memory-image-placeholder'), 'portrait placeholder uses the metadata-sized frame');
+  assert.ok(cards[2].classList.contains('memory-image-tall'));
+  assert.equal(frames[2].style.aspectRatio, '1080 / 5000');
+  assert.equal(frames[3].style.aspectRatio, '4 / 3');
+  assert.ok(cards.slice(1).every(card => card.getAttribute('aria-hidden') === 'true'), 'side cards retain their own ratio while remaining presentation-only');
+
+  await renderRatioCarousel(1);
+  assert.equal(stage.classList.contains('has-tall-memory'), true, 'a current portrait memory uses the tall stage');
+  await renderRatioCarousel(0);
+  assert.equal(stage.classList.contains('has-tall-memory'), false, 'returning to landscape restores the normal stage');
+
+  const landscape = getMemoryImageLayout(1600, 900);
+  const portrait = getMemoryImageLayout(900, 1600);
+  const tall = getMemoryImageLayout(1080, 5000);
+  assert.equal(landscape.photoWidth, 840);
+  assert.ok(portrait.photoWidth < portrait.cardWidth + 1 && portrait.photoWidth / (900 / 1600) <= 690);
+  assert.ok(tall.photoWidth / (1080 / 5000) <= 690);
+  assert.equal(getMemoryImageLayout(null, null).aspectRatio, '4 / 3');
+
+  const css = await readFile(new URL('../app/memory-moments.css', import.meta.url), 'utf8');
+  assert.match(css, /\.memory-carousel-card img[^}]*object-fit:\s*contain/s);
+  assert.match(css, /\.memory-thumbnail-image > img[^}]*object-fit:\s*cover/s);
+});
+
 test('initial GET loads backend records through authenticated image fetches and unmount revokes URLs', async () => {
-  await renderMemory(); assert.equal(container.querySelectorAll('.memory-carousel-card').length, 2); assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
+  await renderMemory(); assert.equal(container.querySelectorAll('.memory-carousel-card').length, 2); assert.match(container.querySelector('.memory-card-caption').textContent, /後端回憶 2/);
   const imageGets = requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url) && item.method === 'GET'); assert.equal(imageGets.length, 2); assert.ok(imageGets.every(item => item.options.headers.Authorization === 'Bearer senior-memory-token'));
   await act(async () => root.unmount()); assert.deepEqual(new Set(revoked), new Set(['blob:memory-1', 'blob:memory-2'])); root = createRoot(container);
 });
@@ -132,13 +216,13 @@ test('HomePage does not initialize the album until its route mounts and cleans u
   assert.equal(requests.filter(item => item.url.includes('/memory-moments')).length, 0);
   await click('回憶時光');
   assert.equal(requests.filter(item => item.url.includes('/memory-moments?')).length, 1);
-  assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
+  assert.match(container.querySelector('.memory-card-caption').textContent, /後端回憶 2/);
   const loadedUrls = [...container.querySelectorAll('.memory-carousel-card img')].map(image => image.getAttribute('src'));
   await click('今日總覽');
   assert.ok(loadedUrls.every(url => revoked.includes(url)), 'leaving the route revokes its object URLs');
   await click('回憶時光');
   assert.equal(requests.filter(item => item.url.includes('/memory-moments?')).length, 2);
-  assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
+  assert.match(container.querySelector('.memory-card-caption').textContent, /後端回憶 2/);
 });
 
 
@@ -290,8 +374,64 @@ test('image scheduler limits simultaneous private blob requests to three', async
 });
 
 test('create performs metadata POST, raw image PUT, authenticated GET, and displays persisted result', async () => {
-  await renderMemory(); const file = await chooseAndSubmit(); assert.match(container.textContent, /回憶已儲存/); assert.match(container.querySelector('.memory-card-note').textContent, /新增的持久回憶/);
+  await renderMemory(); const file = await chooseAndSubmit(); assert.match(container.textContent, /回憶已儲存/); assert.match(container.querySelector('.memory-card-caption').textContent, /新增的持久回憶/);
   const post = requests.find(item => item.method === 'POST' && item.url.endsWith('/memory-moments')); const put = requests.find(item => item.method === 'PUT'); assert.ok(post); assert.equal(put.options.body, file); assert.equal(put.options.headers['Content-Type'], 'image/png'); assert.equal(typeof put.options.body, 'object'); assert.equal(requests.filter(item => item.method === 'GET' && item.url.endsWith('/memory-moments/10/image')).length, 1); assert.ok(revoked.includes('blob:memory-3'), 'the local preview URL is revoked after switching back to browse');
+});
+
+test('success toast auto-dismisses without occupying the carousel layout', async () => {
+  await renderMemory();
+  const fakeTimeouts = installFakeTimeouts();
+  try {
+    await chooseAndSubmit({ title: 'Toast 計時回憶' });
+    const toast = container.querySelector('.memory-success-toast');
+    assert.ok(toast);
+    assert.equal(toast.getAttribute('role'), 'status');
+    assert.equal(toast.getAttribute('aria-live'), 'polite');
+    assert.match(toast.textContent, /回憶已儲存/);
+    assert.equal(container.querySelector('.memory-notice'), null);
+    await act(async () => fakeTimeouts.advance(2799));
+    assert.ok(container.querySelector('.memory-success-toast'));
+    await act(async () => fakeTimeouts.advance(1));
+    assert.equal(container.querySelector('.memory-success-toast'), null);
+  } finally {
+    fakeTimeouts.restore();
+  }
+});
+
+test('a newer success toast resets dismissal timing and unmount clears its timer', async () => {
+  await renderMemory();
+  await click('管理模式');
+  const fakeTimeouts = installFakeTimeouts();
+  async function saveTitle(title) {
+    const edit = container.querySelector('[aria-label^="編輯回憶："]');
+    assert.ok(edit);
+    await act(async () => edit.click());
+    const input = container.querySelector('.memory-edit-form input[maxlength="120"]');
+    await inputValue(input, title);
+    await act(async () => container.querySelector('.memory-edit-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
+    await flush();
+  }
+  try {
+    await saveTitle('第一次成功更新');
+    assert.match(container.querySelector('.memory-success-toast').textContent, /回憶已更新/);
+    await act(async () => fakeTimeouts.advance(2000));
+    await saveTitle('第二次成功更新');
+    assert.equal(fakeTimeouts.pending(), 1);
+    await act(async () => fakeTimeouts.advance(800));
+    assert.ok(container.querySelector('.memory-success-toast'), 'the previous timer must not dismiss the newer toast');
+    await act(async () => fakeTimeouts.advance(1999));
+    assert.ok(container.querySelector('.memory-success-toast'));
+    await act(async () => fakeTimeouts.advance(1));
+    assert.equal(container.querySelector('.memory-success-toast'), null);
+
+    await saveTitle('卸載前成功更新');
+    assert.equal(fakeTimeouts.pending(), 1);
+    await act(async () => root.unmount());
+    assert.equal(fakeTimeouts.pending(), 0);
+    root = createRoot(container);
+  } finally {
+    fakeTimeouts.restore();
+  }
 });
 
 test('a token refresh during create keeps the same album identity and applies the successful retry', async () => {
@@ -300,7 +440,7 @@ test('a token refresh during create keeps the same album identity and applies th
   const listCount = requests.filter(item => item.url.includes('/memory-moments?')).length;
   failures.create401Once = 1;
   await chooseAndSubmit({ title: '更新權杖後仍顯示' });
-  assert.match(container.querySelector('.memory-card-note').textContent, /更新權杖後仍顯示/);
+  assert.match(container.querySelector('.memory-card-caption').textContent, /更新權杖後仍顯示/);
   assert.equal(requests.filter(item => item.method === 'POST' && item.url.endsWith('/memory-moments')).length, 2);
   assert.equal(requests.filter(item => item.url.endsWith('/auth/refresh')).length, refreshCount + 1);
   assert.equal(requests.filter(item => item.url.includes('/memory-moments?')).length, listCount, 'access-token refresh must not reload the album');
@@ -329,7 +469,7 @@ test('a transient post-upload image read failure is recovered without a stale wa
   failures.imageAttempts.set(10, 1);
   await renderMemory();
   await chooseAndSubmit({ title: '重新載入後顯示照片' });
-  assert.match(container.querySelector('.memory-card-note').textContent, /重新載入後顯示照片/);
+  assert.match(container.querySelector('.memory-card-caption').textContent, /重新載入後顯示照片/);
   assert.equal(container.textContent.includes('照片暫時無法載入'), false);
   assert.equal(requests.filter(item => item.method === 'GET' && item.url.endsWith('/memory-moments/10/image')).length, 2);
   assert.equal(requests.some(item => item.method === 'DELETE' && item.url.endsWith('/memory-moments/10')), false);
@@ -398,7 +538,7 @@ test('family manages only own-created records while senior can manage all', asyn
 test('loading, empty, list error, retry, and single image failure are isolated', async () => {
   serverMemories = []; await renderMemory(); assert.match(container.textContent, /目前還沒有回憶/);
   failures.list = 500; await act(async () => root.unmount()); root = createRoot(container); await renderMemory(); assert.match(container.textContent, /暫時無法載入回憶/); failures.list = 0; await click('重新載入'); assert.match(container.textContent, /目前還沒有回憶/);
-  serverMemories = [apiMemory({ id: 1 }), apiMemory({ id: 2 })]; failures.images.add(2); await act(async () => root.unmount()); root = createRoot(container); await renderMemory(); assert.equal(container.querySelectorAll('.memory-carousel-card').length, 2); await click('下一張回憶'); assert.match(container.textContent, /照片暫時無法載入/); assert.match(container.querySelector('.memory-card-note').textContent, /後端回憶 2/);
+  serverMemories = [apiMemory({ id: 1 }), apiMemory({ id: 2 })]; failures.images.add(2); await act(async () => root.unmount()); root = createRoot(container); await renderMemory(); assert.equal(container.querySelectorAll('.memory-carousel-card').length, 2); await click('下一張回憶'); assert.match(container.textContent, /照片暫時無法載入/); assert.match(container.querySelector('.memory-card-caption').textContent, /後端回憶 2/);
 });
 
 test('a forbidden album list shows a permission-specific message without backend details', async () => {
@@ -434,10 +574,10 @@ test('a stale image response is revoked and cannot overwrite a new album identit
   await flush();
   await act(async () => root.render(createElement(MemoryHarness, { activeSession: session, seniorId: 4 })));
   await flush();
-  assert.match(container.querySelector('.memory-card-note').textContent, /新相簿照片/);
+  assert.match(container.querySelector('.memory-card-caption').textContent, /新相簿照片/);
   releaseOldImage(new Response(new Blob(['old'], { type: 'image/png' })));
   await flush();
-  assert.match(container.querySelector('.memory-card-note').textContent, /新相簿照片/);
+  assert.match(container.querySelector('.memory-card-caption').textContent, /新相簿照片/);
   assert.ok(revoked.includes('blob:memory-2'), 'the object URL created by the stale image response is revoked');
   assert.equal(container.querySelector('.memory-carousel-card img')?.getAttribute('src'), 'blob:memory-1');
 });

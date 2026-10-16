@@ -15,6 +15,38 @@ export function resolveMemorySwipe(deltaX: number, elapsedMs: number) {
   return deltaX < 0 ? distance : -distance;
 }
 
+type MemoryImageOrientation = "landscape" | "square" | "portrait" | "tall";
+
+export function getMemoryImageLayout(imageWidth: number | null, imageHeight: number | null) {
+  const hasDimensions = Number.isFinite(imageWidth) && Number.isFinite(imageHeight)
+    && Number(imageWidth) > 0 && Number(imageHeight) > 0;
+  const width = hasDimensions ? Number(imageWidth) : 4;
+  const height = hasDimensions ? Number(imageHeight) : 3;
+  const ratio = width / height;
+  const orientation: MemoryImageOrientation = ratio >= 1.1
+    ? "landscape"
+    : ratio >= .85
+      ? "square"
+      : ratio >= .55
+        ? "portrait"
+        : "tall";
+  const orientationMaxWidth = orientation === "landscape"
+    ? 840
+    : orientation === "square"
+      ? 700
+      : orientation === "portrait"
+        ? 560
+        : 480;
+  const photoWidth = Math.min(orientationMaxWidth, 690 * ratio);
+
+  return {
+    aspectRatio: `${width} / ${height}`,
+    cardWidth: Math.max(300, photoWidth),
+    photoWidth,
+    orientation,
+  };
+}
+
 export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsureImage }: {
   memories: MemoryMoment[];
   currentIndex: number;
@@ -62,10 +94,11 @@ export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsure
   }
   if (!memories.length) return <section className="memory-empty" role="status"><h2>目前沒有回憶</h2><p>可以使用「新增回憶」保存第一張珍貴照片。</p></section>;
   const safeIndex = clampIndex(currentIndex, memories.length);
-  const current = memories[safeIndex];
+  const imageLayouts = memories.map(memory => getMemoryImageLayout(memory.imageWidth, memory.imageHeight));
+  const stageNeedsTallLayout = imageLayouts[safeIndex]?.orientation !== "landscape";
   return <div className="memory-browser">
     <section
-      className={`memory-carousel-stage ${isDragging ? "is-dragging" : ""}`}
+      className={`memory-carousel-stage ${stageNeedsTallLayout ? "has-tall-memory" : ""} ${isDragging ? "is-dragging" : ""}`}
       aria-label="回憶照片輪播"
       tabIndex={0}
       onKeyDown={keyDown}
@@ -76,20 +109,34 @@ export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsure
     >
       <div className="memory-carousel-deck">
         {memories.map((memory, index) => {
+          const imageLayout = imageLayouts[index];
           const rawPosition = index - safeIndex;
           const position = Math.max(-3, Math.min(3, rawPosition));
           const distance = Math.abs(position);
           const style = {
-            "--memory-x": `${position * 18}vw`,
+            "--memory-x": `${position * 25}vw`,
             "--memory-drag": `${dragOffset}px`,
             "--memory-z": `${80 - distance * 100}px`,
             "--memory-rotate": `${position * -24}deg`,
-            "--memory-scale": String(Math.max(.68, 1 - distance * .11)),
+            "--memory-scale": String(Math.max(.58, 1 - distance * .16)),
             "--memory-opacity": String(rawPosition === position ? Math.max(.28, 1 - distance * .22) : 0),
+            "--memory-card-width": `${imageLayout.cardWidth}px`,
+            "--memory-photo-width": `${imageLayout.photoWidth}px`,
             zIndex: 20 - distance,
           } as CSSProperties;
-          return <article className={`memory-carousel-card ${index === safeIndex ? "is-current" : ""}`} style={style} aria-hidden={index !== safeIndex} key={memory.id}>
-            <div className="memory-photo-frame" data-image-status={memory.imageStatus}>
+          return <article className={`memory-carousel-card memory-image-${imageLayout.orientation} ${index === safeIndex ? "is-current" : ""}`} data-memory-id={memory.id} style={style} aria-hidden={index !== safeIndex} key={memory.id}>
+            {index === safeIndex && <>
+              <div className="memory-card-meta"><time dateTime={memory.memoryDate}>{formatMemoryDate(memory.memoryDate)}</time></div>
+              <section className="memory-card-caption">
+                <h2>{memory.title}</h2>
+                <p>{memory.description}</p>
+              </section>
+              <div className="memory-position" aria-label={`第 ${safeIndex + 1} 張，共 ${memories.length} 張`}>
+                <strong>{safeIndex + 1} / {memories.length}</strong>
+                {memories.length <= 10 && <span aria-hidden="true">{memories.map((item, dotIndex) => <i className={dotIndex === safeIndex ? "active" : ""} key={item.id} />)}</span>}
+              </div>
+            </>}
+            <div className="memory-photo-frame" data-image-status={memory.imageStatus} data-image-orientation={imageLayout.orientation} style={{ aspectRatio: imageLayout.aspectRatio }}>
               {memory.imageStatus === "loaded" && memory.imageUrl
                 ? <img src={memory.imageUrl} alt={index === safeIndex ? memory.altText : ""} draggable={false} />
                 : <div className="memory-image-placeholder" role={index === safeIndex ? "status" : undefined}>
@@ -98,20 +145,11 @@ export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsure
                   {index === safeIndex && memory.imageStatus === "error" && onEnsureImage && <button type="button" onPointerDown={event => event.stopPropagation()} onClick={() => void onEnsureImage(memory.id)}>重新載入照片</button>}
                 </div>}
             </div>
-            {index === safeIndex && <section className="memory-card-note" aria-live="polite" aria-atomic="true">
-              <time dateTime={current.memoryDate}>{formatMemoryDate(current.memoryDate)}</time>
-              <h2>{current.title}</h2>
-              <p>{current.description}</p>
-            </section>}
           </article>;
         })}
       </div>
       <button type="button" className="memory-arrow memory-arrow-previous" aria-label="上一張回憶" disabled={safeIndex === 0} onPointerDown={event => event.stopPropagation()} onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
       <button type="button" className="memory-arrow memory-arrow-next" aria-label="下一張回憶" disabled={safeIndex === memories.length - 1} onPointerDown={event => event.stopPropagation()} onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
     </section>
-    <div className="memory-position" aria-label={`第 ${safeIndex + 1} 張，共 ${memories.length} 張`}>
-      <strong>{safeIndex + 1} / {memories.length}</strong>
-      {memories.length <= 10 && <span aria-hidden="true">{memories.map((memory, index) => <i className={index === safeIndex ? "active" : ""} key={memory.id} />)}</span>}
-    </div>
   </div>;
 }
