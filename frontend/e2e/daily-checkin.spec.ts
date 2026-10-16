@@ -5,11 +5,11 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   const senior = await world.account(); const page = senior.page;
   await login(page, senior);
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
-  const toggle = page.getByRole("button", { name: "更新今日狀況", exact: true });
+  const toggle = page.getByRole("button", { name: /更新今日狀況/ });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await toggle.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "收合今日狀況", exact: true })).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: /收合今日狀況/ })).toHaveAttribute("aria-expanded", "true");
   const report = page.getByRole("region", { name: "今日狀況回報" });
   const sleep = report.getByRole("group", { name: "睡眠狀況" });
   const physical = report.getByRole("group", { name: "身體狀況" });
@@ -25,7 +25,7 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   await page.reload();
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await expect(report).toHaveCount(0);
-  await page.getByRole("button", { name: "更新今日狀況", exact: true }).click();
+  await page.getByRole("button", { name: /更新今日狀況/ }).click();
   await expect(sleep.getByRole("button", { name: "很好", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(physical.getByRole("button", { name: "舒服", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(meal.getByRole("button", { name: "有吃飯", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -96,7 +96,7 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   await account.getByRole("button", { name: "登出", exact: true }).click();
   await expect(report).toHaveCount(0);
   await login(page, senior); await page.getByRole("button", { name: "更多功能", exact: true }).click();
-  await page.getByRole("button", { name: "更新今日狀況", exact: true }).click();
+  await page.getByRole("button", { name: /更新今日狀況/ }).click();
   await expect(sleep.getByRole("button", { name: "普通", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(meal.getByRole("button", { name: "還沒吃", exact: true })).toHaveAttribute("aria-pressed", "true");
 });
