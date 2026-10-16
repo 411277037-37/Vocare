@@ -27,6 +27,8 @@ function mapMemory(memory: ApiMemoryMoment, imageUrl: string | null = null, imag
     id: memory.id,
     imageUrl,
     imageStatus,
+    imageWidth: memory.image_width,
+    imageHeight: memory.image_height,
     altText: memory.title,
     title: memory.title,
     description: memory.description,

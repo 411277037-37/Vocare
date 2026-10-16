@@ -5,6 +5,8 @@ export type MemoryMoment = {
   id: number;
   imageUrl: string | null;
   imageStatus: MemoryImageStatus;
+  imageWidth: number | null;
+  imageHeight: number | null;
   altText: string;
   title: string;
   description: string;
