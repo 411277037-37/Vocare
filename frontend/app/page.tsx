@@ -1523,7 +1523,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     const sleepHours = dailySummary?.sleep_hours;
 
     return (
-      <main className="today-overview">
+      <div className="today-overview">
         <section className="today-overview-hero" aria-labelledby="today-overview-title">
           <div className="today-overview-hero-copy">
             <div className="today-overview-meta">
@@ -1585,7 +1585,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           </button>
           {showDailyCheckin && seniorSession && <DailyCheckin key={seniorSession.profileId + ":" + seniorId} session={seniorSession} seniorId={seniorId} />}
         </section>
-      </main>
+      </div>
     );
   }
   function openAccountInvite() {
