@@ -60,7 +60,8 @@ import {
 } from "lucide-react";
 import { HealthSettingsForm, type HealthMeasurements } from "./health-settings-form";
 import { DailyCheckin } from "./daily-checkin";
-import { ElderlyCareVisualSummary } from "./elderly-care-visual-summary";
+import { QuickWater } from "./quick-water";
+import { cupSize } from "./water-cups";
 import { useTaipeiGreeting } from "./taipei-greeting";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -397,6 +398,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [newReminder, setNewReminder] = useState({ title: "", time: "14:00", location: "", note: "" });
   const [energy, setEnergy] = useState("有點累");
   const [safeChecked, setSafeChecked] = useState(false);
+  const [showDailyCheckin, setShowDailyCheckin] = useState(false);
+  const [showWaterControls, setShowWaterControls] = useState(false);
   const [lifeChecks, setLifeChecks] = useState({ water: true, meal: false, sleep: true, body: true });
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [medicationPlans, setMedicationPlans] = useState<ApiMedication[]>([]);
@@ -1500,110 +1503,89 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function renderOverview() {
-    const wakeCopy: Record<WakeStatus, string> = {
-      off: "叫一聲「嗨 VoCare」即可開始",
-      requesting: "正在請求麥克風權限…",
-      standby: "待命中・叫一聲「嗨 VoCare」",
-      awake: "我在，請問需要什麼？",
-      denied: "麥克風未允許・點此重新開啟",
-      unsupported: "此瀏覽器請點卡片手動使用",
-    };
     const pendingSchedule = reminders
       .filter((item) => !item.done && !["missed", "cancelled"].includes(item.backendStatus ?? ""))
       .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
+    const latestFamilyMessage = messages
+      .filter((message) => message.sender_role === "family")
+      .reduce<ApiMessage | null>((latest, message) => {
+        if (!latest) return message;
+        return new Date(message.created_at).getTime() > new Date(latest.created_at).getTime()
+          ? message
+          : latest;
+      }, null);
+    const unresolvedSafetyAlerts = alerts
+      .filter((alert) => alert.status !== "resolved" && ["fall", "check_in", "health", "device"].includes(alert.alert_type))
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    const hydration = dailySummary?.hydration_total_ml;
+    const medicationTaken = dailySummary?.medication_taken;
+    const medicationTotal = dailySummary?.medication_total;
+    const sleepHours = dailySummary?.sleep_hours;
+
     return (
-      <>
-        <section className="welcome-row">
-          <div><p className="eyebrow">TODAY・{localDateString()}</p><h1>{greeting}，今天過得還好嗎？</h1><p>平安、生活、用藥與家人訊息都在這裡。</p><span className={`api-status-chip ${apiStatus}`}><i />{apiMessage}</span></div>
-        </section>
-        <section className="senior-function-group daily-checkin-layout" aria-labelledby="care-group"><h2 id="care-group">今日照護</h2>
-        <section className="panel today-panel daily-checkin-reminders" aria-label="今日提醒">
-          <header className="panel-head"><h3>今日提醒</h3><button type="button" onClick={() => setSection("schedule")}>查看全部</button></header>
-          {pendingSchedule.length ? <div className="timeline">{pendingSchedule.slice(0, 3).map(item => <button key={item.id} onClick={() => void completeReminder(item)}><time>{item.time}</time><i /><div><strong>{item.title}</strong><small>{item.note}</small></div><span><Check /></span></button>)}</div> : <p>今天沒有待完成的提醒。</p>}
-        </section>
-        <div className="daily-checkin-columns"><div className="daily-checkin-care">
-        <ElderlyCareVisualSummary session={seniorSession} waterCupMl={seniorSettings?.water_cup_ml} status={apiStatus} summary={dailySummary} trend={weeklyTrend} plans={medicationPlans} records={medicines} weightKg={seniorSettings?.weight_kg} onSettings={() => openTool("privacy", "personal")} />
-        <section className="status-grid" aria-label="照護設定入口">
-          <button className="status-card rose" onClick={() => openTool("medicine")}><span><Pill /></span><div><strong>用藥設定</strong><p>新增或修改藥物與服藥時間</p></div><ChevronRight /></button>
-          <button className="status-card violet" onClick={() => openTool("schedule")}><span><CalendarClock /></span><div><strong>提醒設定</strong><p>新增或修改提醒事項</p></div><ChevronRight /></button>
-        </section>
-        </div>
-        {seniorSession && <DailyCheckin key={`${seniorSession.profileId}:${seniorId}`} session={seniorSession} seniorId={seniorId} />}
-        </div></section>
-        <section className="senior-function-group" aria-labelledby="safety-group"><h2 id="safety-group">安全與關心</h2>
-        {!safeChecked && <section className="attention-banner"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>可以現在回報，或讓 VoCare 稍後再詢問。</p></div><button onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>}          <section className="panel care-panel">
-            <header className="panel-head">
-              <div>
-                <p className="eyebrow">AI INSIGHT</p>
-                <h3>照護狀態</h3>
-              </div>
-
-              <span className="live-chip">
-                <i />
-                {safetySensor.source === "hardware"
-                  ? "持續感知中"
-                  : safetySensor.source === "mock"
-                    ? "Demo 感測資料"
-                    : "等待感測資料"}
-              </span>
-            </header>
-
-            <div className="insight-card">
-              <span><Activity /></span>
-
-              <div>
-                <strong>
-                  {alerts.some(
-                    (alert) =>
-                      alert.status !== "resolved" &&
-                      ["fall", "check_in", "health", "device"].includes(alert.alert_type),
-                  )
-                    ? "目前有未處理的安全事件"
-                    : sensorHasData
-                      ? safetySensor.fallDetected
-                        ? "偵測到可能的跌倒事件"
-                        : "目前未偵測到跌倒事件"
-                      : "感測設備尚未回報"}
-                </strong>
-
-                <p>
-                  {sensorHasData
-                    ? `相機狀態：${
-                        (
-                          {
-                            normal: "正常",
-                            blocked: "可能遮擋",
-                            offline: "離線",
-                            unknown: "未知",
-                          } as const
-                        )[safetySensor.cameraStatus]
-                      }。`
-                    : "目前僅顯示本人平安回報與後端既有警報；相機與跌倒資料待硬體串接。"}
-                </p>
-
-                <small>
-                  {sensorHasData
-                    ? `資料來源：${
-                        safetySensor.source === "mock" ? "Demo 模擬資料" : "硬體感測"
-                      }${
-                        safetySensor.confidence != null
-                          ? `・信心 ${Math.round(safetySensor.confidence * 100)}%`
-                          : ""
-                      }`
-                    : "資料來源：本人回報＋後端警報"}
-                </small>
-              </div>
+      <main className="today-overview">
+        <section className="today-overview-hero" aria-labelledby="today-overview-title">
+          <div className="today-overview-hero-copy">
+            <div className="today-overview-meta">
+              <p className="eyebrow">TODAY・{localDateString()}</p>
+              <span className={"api-status-chip " + apiStatus}><i />{apiMessage}</span>
             </div>
-            <button className="soft-action" onClick={() => openTool("safety")}><Sparkles />查看平安與風險紀錄<ChevronRight /></button>
-          </section>
+            <p className="today-overview-greeting">{greeting}，{seniorName}</p>
+            <h1 id="today-overview-title">今天過得好嗎？</h1>
+            <p>慢慢來就好，今天的重要照護與家人留言都整理在這裡。</p>
+          </div>
+          <div className="today-overview-decoration" aria-hidden="true"><i /><span /><b /></div>
         </section>
-        <section className="senior-function-group" aria-labelledby="other-group"><h2 id="other-group">其他功能</h2>
-          <div className={`voice-hero-button ${wakeStatus}`}>
-            <button className="voice-hero-main" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic /></span><div><strong>跟 VoCare 說</strong><small>{wakeCopy[wakeStatus]}</small></div><ChevronRight /></button>
-            <button className="wake-toggle" onClick={toggleWakeListening} aria-label={wakeEnabled ? "暫停語音喚醒" : "開啟語音喚醒"} aria-pressed={wakeEnabled}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
+
+        <div className={"voice-hero-button today-overview-voice " + wakeStatus}>
+          <button className="voice-hero-main" aria-label="開始語音對話" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic aria-hidden="true" /></span><strong>開始語音對話</strong></button>
+        </div>
+
+        <section className="today-overview-health" aria-labelledby="today-health-title">
+          <header><p className="eyebrow">TODAY&apos;S CARE</p><h2 id="today-health-title">健康摘要</h2></header>
+          <div className="today-health-grid">
+            {seniorSession
+              ? <QuickWater key={seniorSession.profileId} session={seniorSession} size={cupSize(seniorSettings?.water_cup_ml)} render={(amount, controls, quick) => {
+                const displayedAmount = amount ?? hydration;
+                return <article className="today-health-card today-water-card"><span><Droplets /></span><div><small>飲水</small><div className="today-water-value"><strong>{displayedAmount == null ? "尚無紀錄" : displayedAmount + " ml"}</strong><div className="today-water-actions">{quick.oneCupControl}<button type="button" className="today-water-more" aria-label={showWaterControls ? "收合飲水控制" : "展開更多飲水控制"} aria-expanded={showWaterControls} aria-controls="today-water-controls" onClick={() => setShowWaterControls(value => !value)}><ChevronDown className={showWaterControls ? "rotated" : ""} /></button></div></div><p>{displayedAmount == null ? "今天還沒有飲水紀錄" : "今日真實飲水量"}</p>{!showWaterControls && quick.message && <small className="today-water-inline-status" role="status">{quick.message}</small>}</div>{showWaterControls && <div className="today-water-details" id="today-water-controls">{controls}</div>}</article>;
+              }} />
+              : <article className="today-health-card"><span><Droplets /></span><div><small>飲水</small><strong>{hydration == null ? "尚無紀錄" : hydration + " ml"}</strong><p>{hydration == null ? "今天還沒有飲水紀錄" : "今日真實飲水量"}</p></div></article>}
+            <article className="today-health-card rose"><span><Pill /></span><div><small>今日用藥</small><strong>{medicationTaken == null || medicationTotal == null ? "尚無紀錄" : medicationTaken + " / " + medicationTotal + " 已服用"}</strong><p>{medicationTaken == null || medicationTotal == null ? "今天尚無已到期用藥資料" : "依今日用藥紀錄統計"}</p></div></article>
+            <article className="today-health-card violet"><span><Moon /></span><div><small>睡眠</small><strong>{sleepHours == null ? "尚無紀錄" : sleepHours + " 小時"}</strong><p>{sleepHours == null ? "尚未回報睡眠" : "本人回報，非裝置量測"}</p></div></article>
+            <article className="today-health-card sand"><span><Activity /></span><div><small>活動</small><strong>尚無活動資料</strong><p>等待裝置資料</p></div></article>
           </div>
         </section>
-      </>
+
+        <div className="today-overview-info-grid">
+          <section className="panel today-overview-panel" aria-label="今日提醒">
+            <header className="panel-head"><div><p className="eyebrow">REMINDERS</p><h2>今日提醒</h2></div><button type="button" onClick={() => setSection("schedule")}>查看全部</button></header>
+            {pendingSchedule.length
+              ? <div className="timeline">{pendingSchedule.slice(0, 3).map(item => <button key={item.id} onClick={() => void completeReminder(item)}><time>{item.time}</time><i /><div><strong>{item.title}</strong><small>{item.note}</small></div><span><Check /></span></button>)}</div>
+              : <p className="today-overview-empty">今天沒有待完成的提醒。</p>}
+          </section>
+
+          <section className="panel today-overview-panel today-family-message" aria-label="家人留言">
+            <header className="panel-head"><div><p className="eyebrow">FAMILY MESSAGE</p><h2>家人留言</h2></div>{dailySummary?.unread_family_messages != null && dailySummary.unread_family_messages > 0 && <span className="today-message-badge">{dailySummary.unread_family_messages} 則未讀</span>}</header>
+            {latestFamilyMessage
+              ? <article><span><MessageCircle /></span><div><time>{formatShortDateTime(latestFamilyMessage.created_at)}</time><p>{latestFamilyMessage.content}</p></div></article>
+              : <p className="today-overview-empty">目前沒有家人留言。</p>}
+            <button type="button" className="today-overview-link" onClick={() => setSection("family")}>查看留言<ChevronRight /></button>
+          </section>
+        </div>
+
+        {unresolvedSafetyAlerts.length > 0
+          ? <section className="today-safety-alert" role="status"><span><CircleAlert /></span><div><strong>目前有 {unresolvedSafetyAlerts.length} 件待處理安全事件</strong><p>{unresolvedSafetyAlerts[0].title}</p></div><button type="button" onClick={() => setSection("safety")}>查看安全紀錄</button></section>
+          : !safeChecked
+            ? <section className="today-safe-check"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>簡單回報一下，讓今天的照護更安心。</p></div><button type="button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>
+            : null}
+
+        <section className="today-checkin-entry">
+          <button type="button" className="today-checkin-toggle" aria-expanded={showDailyCheckin} onClick={() => setShowDailyCheckin(value => !value)}>
+            <span><HeartHandshake /></span><div><strong>{showDailyCheckin ? "收合今日狀況" : "更新今日狀況"}</strong><small>睡眠、身體與吃飯狀況</small></div><ChevronDown className={showDailyCheckin ? "rotated" : ""} />
+          </button>
+          {showDailyCheckin && seniorSession && <DailyCheckin key={seniorSession.profileId + ":" + seniorId} session={seniorSession} seniorId={seniorId} />}
+        </section>
+      </main>
     );
   }
   function openAccountInvite() {
@@ -2458,7 +2440,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         <button className="phone-hotspot" onClick={startCallFlow} aria-label="打電話" />
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
-    </section> : screen === "family" ? renderFamilyPortal() : <section className="dashboard-shell">
+    </section> : screen === "family" ? renderFamilyPortal() : <section className={"dashboard-shell" + (visibleSection === "overview" ? " today-overview-shell" : "")}>
       <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>{profileInitial(session.name, "長")}</span><div><strong>{greeting}，{session.name}</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span></button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{visibleSection === "overview" ? renderOverview() : renderSectionPage(visibleSection)}</div></div>
     </section>}

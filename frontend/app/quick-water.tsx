@@ -3,10 +3,16 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { VoCareApiError, vocareApi, type ApiSession, type WaterIntakeState } from "./vocare-api";
 import { cupSize } from "./water-cups";
 
+export type QuickWaterActions = {
+  oneCupControl: ReactNode;
+  saving: boolean;
+  message: string;
+};
+
 // State belongs to the authenticated owner, never to storage or a parent polling snapshot.
 export function QuickWater({ session, size, render }: {
   session: ApiSession; size: number;
-  render: (amount: number | null, controls: ReactNode) => ReactNode;
+  render: (amount: number | null, controls: ReactNode, actions: QuickWaterActions) => ReactNode;
 }) {
   const [data, setData] = useState<WaterIntakeState | null>(null);
   const [saving, setSaving] = useState(false), [message, setMessage] = useState("");
@@ -35,7 +41,7 @@ export function QuickWater({ session, size, render }: {
     window.addEventListener("focus", load);
     return () => { active.current = false; ++generationRef.current; pendingRef.current = null; window.clearInterval(timer); window.removeEventListener("focus", load); };
   }, [load]);
-  const act = async (portion: 1 | 0.5 | "undo") => {
+  const act = useCallback(async (portion: 1 | 0.5 | "undo") => {
     if (!data || busy.current) return;
     if (end.current <= Date.now()) { pending.current = null; setHasPending(false); await load(); return; }
     busy.current = true; setSaving(true); setMessage("儲存中…");
@@ -62,7 +68,7 @@ export function QuickWater({ session, size, render }: {
       busy.current = false;
       if (active.current && version === generation.current) setSaving(false);
     }
-  };
+  }, [accept, data, load, size]);
   const disabled = saving || !data;
   return render(data?.total_ml ?? null, <div className="quick-water-controls" aria-busy={saving}>
     <div><button type="button" disabled={disabled || hasPending} onClick={() => void act(1)}>＋ 喝一杯</button>
@@ -72,5 +78,9 @@ export function QuickWater({ session, size, render }: {
     {hasPending && !saving && <button type="button" onClick={() => void act(1)}>重試上一筆</button>}
     {error && <><p>暫時無法讀取飲水紀錄。</p><button type="button" onClick={() => void load()}>重新讀取</button></>}
     <p role="status">{message}</p>
-  </div>);
+  </div>, {
+    oneCupControl: <button type="button" className="quick-water-one-cup" aria-label="快速記錄喝一杯" disabled={disabled || hasPending} onClick={(event) => { event.stopPropagation(); void act(1); }}>＋ 一杯</button>,
+    saving,
+    message,
+  });
 }

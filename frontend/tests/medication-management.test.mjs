@@ -57,7 +57,8 @@ async function mount() {
   if (role === 'family') await click('健康與用藥');
   else {
     await click('更多功能');
-    const button = [...container.querySelectorAll('button')].find(b => /用藥設定/.test(b.textContent));
+    await click('行程與提醒');
+    const button = [...container.querySelectorAll('button')].find(item => item.textContent.includes('用藥與健康提醒'));
     assert.ok(button); await act(async () => button.click());
   }
 }

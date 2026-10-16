@@ -14,6 +14,7 @@ const location = { id: 1, senior_id: 3, latitude: 23.45678, longitude: 121.23456
 const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, network_type: 'cellular', app_version: '2.3.4', captured_at: location.captured_at, received_at: location.received_at, client_event_id: 'test-device' };
 let healthSettings, holdSettings, oldSettingsResponses;
 let root, container, permissions, calls, empty, forbidden, held, release, accountId;
+let overviewSummary, overviewReminders, overviewMessages, overviewAlerts, overviewCheckIns, overviewWaterTotal, overviewWaterRows;
 let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch;
 function installFetch() {
   globalThis.fetch = async (url, options) => {
@@ -40,7 +41,25 @@ function installFetch() {
       if (forbidden) return Response.json({ error: { message: '長者尚未授權' } }, { status: 403 });
       return Response.json(url.includes('/locations?') ? (empty ? [] : [location]) : (empty ? null : device));
     }
-    if (/daily-summary|weekly-trend/.test(url)) return Response.json(null);
+    if (url.endsWith('/life-statuses') && options?.method === 'POST') {
+      const body = JSON.parse(options.body); const row = {id: overviewWaterRows.length + 1, ...body};
+      overviewWaterRows.push(row); overviewWaterTotal += body.amount_ml; return Response.json(row, {status: 201});
+    }
+    if (url.includes('/seniors/3/water-intake/') && options?.method === 'DELETE') {
+      const row = overviewWaterRows.pop(); if (row) overviewWaterTotal -= row.amount_ml;
+      return Response.json({senior_id: 3, total_ml: overviewWaterTotal, undo_id: overviewWaterRows.at(-1)?.id ?? null, report_date: '2026-10-16', day_ends_at: new Date(Date.now() + 3600000).toISOString()});
+    }
+    if (url.endsWith('/seniors/3/water-intake')) return Response.json({senior_id: 3, total_ml: overviewWaterTotal, undo_id: overviewWaterRows.at(-1)?.id ?? null, report_date: '2026-10-16', day_ends_at: new Date(Date.now() + 3600000).toISOString()});
+    if (url.includes('/daily-summary?')) return Response.json(overviewSummary);
+    if (url.includes('/weekly-trend')) return Response.json(null);
+    if (url.includes('/reminders?')) return Response.json(overviewReminders);
+    if (url.includes('/messages?')) return Response.json(overviewMessages);
+    if (url.endsWith('/seniors/3/alerts')) return Response.json(overviewAlerts);
+    if (url.includes('/seniors/3/check-ins?')) return Response.json(overviewCheckIns);
+    if (url.endsWith('/seniors/3/daily-self-report')) return Response.json({
+      senior_id: 3, report_date: '2026-10-16', day_ends_at: new Date(Date.now() + 3600000).toISOString(),
+      sleep_status: null, physical_status: null, has_eaten: null,
+    });
     if (url.endsWith('/settings')) {
       if (options?.method === 'PATCH') healthSettings = {...healthSettings, ...JSON.parse(options.body)};
       const snapshot = {...healthSettings};
@@ -69,6 +88,7 @@ test.beforeEach(async () => {
   accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = {};
+  overviewSummary = null; overviewReminders = []; overviewMessages = []; overviewAlerts = []; overviewCheckIns = []; overviewWaterTotal = 0; overviewWaterRows = [];
   calls = []; empty = false; forbidden = false; held = false; release = [];
   installFetch(); await auth.loginAccount('test@example.com', 'test-password'); calls = []; container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
@@ -206,7 +226,7 @@ test('permission groups start collapsed, expose unique controls and count shares
   assert.ok([...container.querySelectorAll('.permission-group-toggle')].every(b => b.getAttribute('aria-expanded') === 'false'));
 });
 
-test('senior home retains two named actions without duplicate labels; settings remain in more features', async () => {
+test('senior home keeps its primary actions and the redesigned overview links to existing features', async () => {
   await act(async () => root.render(createElement(AuthenticatedPage)));
   const home = container.querySelector('[aria-label="主要操作"]');
   assert.deepEqual([...home.querySelectorAll('button')].map(b => b.getAttribute('aria-label')), ['更多功能', '打電話']);
@@ -226,16 +246,106 @@ test('senior home retains two named actions without duplicate labels; settings r
   );
   assert.ok(container.querySelector('.health-settings-form'));
   await click('返回陪伴畫面'); await click('更多功能');
-  const groups = [...container.querySelectorAll('.senior-function-group')];
-  assert.deepEqual(groups.map(g => g.querySelector('h2').textContent), ['今日照護', '安全與關心', '其他功能']);
-  const expected = [['查看全部', '用藥設定', '提醒設定'], ['我很平安', '查看平安與風險紀錄'], ['跟 VoCare 說']];
-  for (const [i, names] of expected.entries()) for (const name of names) {
-    assert.equal([...groups[i].querySelectorAll('button')].filter(b => b.textContent.includes(name)).length, 1, name);
-    assert.equal(groups.flatMap(g => [...g.querySelectorAll('button')]).filter(b => b.textContent.includes(name)).length, 1, name);
-  }
-  for (const group of groups) assert.equal(group.getAttribute('aria-labelledby'), group.querySelector('h2').id);
-  assert.equal(groups[0].querySelector('.status-card.mint'), null);
-  await click('提醒設定'); assert.ok(container.querySelector('[role="dialog"]').textContent.includes('新增行程'));
+  const overview = container.querySelector('.today-overview');
+  assert.ok(overview);
+  assert.equal(overview.querySelectorAll('.today-health-card').length, 4);
+  assert.match(overview.textContent, /開始語音對話/);
+  assert.match(overview.textContent, /查看全部/);
+  assert.equal(overview.querySelector('.status-card'), null);
+  await click('查看全部');
+  assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '行程與提醒');
+});
+
+test('today overview presents real summaries, sorted reminders, latest family message and collapsed check-in', async () => {
+  permissions = {can_use_messages: true};
+  overviewWaterTotal = 450;
+  overviewSummary = {
+    hydration_total_ml: 450, medication_taken: 1, medication_total: 2,
+    sleep_hours: 7.5, unread_family_messages: 2,
+  };
+  overviewReminders = [
+    {id: 2, reminder_type: 'other', title: '較晚提醒', description: '晚一點', location: null, scheduled_at: '2026-10-16T08:00:00Z', status: 'pending'},
+    {id: 1, reminder_type: 'appointment', title: '較早提醒', description: '先完成', location: null, scheduled_at: '2026-10-16T01:00:00Z', status: 'pending'},
+  ];
+  overviewMessages = [
+    {id: 1, senior_id: 3, family_member_id: 8, sender_role: 'family', content: '較早家人留言', read_at: null, created_at: '2026-10-16T01:00:00Z'},
+    {id: 2, senior_id: 3, family_member_id: 8, sender_role: 'senior', content: '長者較新的回覆', read_at: null, created_at: '2026-10-16T03:00:00Z'},
+    {id: 3, senior_id: 3, family_member_id: 8, sender_role: 'family', content: '最新家人留言', read_at: null, created_at: '2026-10-16T02:00:00Z'},
+  ];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  const overview = container.querySelector('.today-overview');
+  assert.ok(overview);
+  assert.match(overview.textContent, /測試長者/);
+  assert.deepEqual([...overview.querySelectorAll('.today-health-card strong')].map(node => node.textContent), ['450 ml', '1 / 2 已服用', '7.5 小時', '尚無活動資料']);
+  assert.match(overview.textContent, /本人回報，非裝置量測/);
+  assert.match(overview.textContent, /等待裝置資料/);
+  assert.doesNotMatch(overview.textContent, /步|步數/);
+  assert.deepEqual([...overview.querySelectorAll('.timeline strong')].map(node => node.textContent), ['較早提醒', '較晚提醒']);
+  assert.match(overview.querySelector('.today-family-message').textContent, /最新家人留言/);
+  assert.doesNotMatch(overview.querySelector('.today-family-message').textContent, /長者較新的回覆|較早家人留言/);
+  assert.match(overview.textContent, /2 則未讀/);
+  assert.equal(overview.querySelector('.daily-checkin'), null);
+  const toggle = [...overview.querySelectorAll('button')].find(button => button.textContent.includes('更新今日狀況'));
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  await act(async () => toggle.click());
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  assert.ok(overview.querySelector('.daily-checkin'));
+  const voiceButton = [...overview.querySelectorAll('button')].find(button => button.getAttribute('aria-label') === '開始語音對話');
+  assert.equal(voiceButton.textContent.trim(), '開始語音對話');
+  assert.equal(overview.querySelector('.today-overview-voice small'), null);
+  assert.equal(overview.querySelector('.today-overview-voice .wake-toggle'), null);
+  await click('開始語音對話');
+  assert.ok(container.querySelector('[role="dialog"]'));
+});
+
+test('today overview quick water adds one cup without opening details and exposes existing full controls on demand', async () => {
+  overviewWaterTotal = 200;
+  overviewSummary = {hydration_total_ml: 200, medication_taken: null, medication_total: null, sleep_hours: null, unread_family_messages: 0};
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  const card = container.querySelector('.today-water-card');
+  assert.ok(card);
+  assert.match(card.textContent, /200 ml/);
+  assert.equal(card.querySelector('.today-water-details'), null);
+  const more = card.querySelector('[aria-label="展開更多飲水控制"]');
+  assert.equal(more.getAttribute('aria-expanded'), 'false');
+  await click('快速記錄喝一杯');
+  assert.match(card.textContent, /400 ml/);
+  assert.equal(card.querySelector('.today-water-details'), null);
+  assert.equal(more.getAttribute('aria-expanded'), 'false');
+  const post = calls.find(call => call.url.endsWith('/life-statuses') && call.options?.method === 'POST');
+  assert.equal(JSON.parse(post.options.body).amount_ml, 200);
+  await click('展開更多飲水控制');
+  const details = card.querySelector('.today-water-details');
+  assert.ok(details);
+  assert.deepEqual([...details.querySelectorAll('button')].slice(0, 3).map(button => button.textContent), ['＋ 喝一杯', '＋ 喝半杯', '撤銷上一筆']);
+  assert.equal(card.querySelector('.today-water-more').getAttribute('aria-expanded'), 'true');
+  await click('收合飲水控制');
+  assert.equal(card.querySelector('.today-water-details'), null);
+});
+
+test('today overview prioritizes unresolved safety events over the safe check prompt', async () => {
+  overviewAlerts = [{
+    id: 9, senior_id: 3, alert_type: 'fall', severity: 'critical', title: '跌倒警報待確認',
+    message: '合成測試事件', status: 'open', handled_by_family_member_id: null, handled_at: null,
+    created_at: '2026-10-16T02:00:00Z',
+  }];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  assert.match(container.querySelector('.today-safety-alert').textContent, /跌倒警報待確認/);
+  assert.equal(container.querySelector('.today-safe-check'), null);
+  await click('查看安全紀錄');
+  assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '安全與求助');
+});
+
+test('today overview hides safety prompts after a real safe check-in and keeps an honest empty message state', async () => {
+  overviewCheckIns = [{id: 4, senior_id: 3, status: 'safe', help_type: null, note: null, checked_at: '2026-10-16T02:00:00Z'}];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  assert.equal(container.querySelector('.today-safety-alert'), null);
+  assert.equal(container.querySelector('.today-safe-check'), null);
+  assert.match(container.querySelector('.today-family-message').textContent, /目前沒有家人留言/);
 });
 
 test('senior settings use plain copy and nine explanations match actual PATCH keys', async () => {
@@ -262,7 +372,7 @@ test('senior settings use plain copy and nine explanations match actual PATCH ke
   for (const panel of container.querySelectorAll('.settings-page-panel')) {
     assert.doesNotMatch(panel.textContent, technical);
   }
-  await click('今日總覽'); await click('用藥設定');
+  await click('今日總覽'); await click('行程與提醒'); await click('用藥與健康提醒');
   assert.doesNotMatch(container.textContent, technical);
   assert.match(container.querySelector('[role="dialog"]').textContent, /依已設定的時間提醒你服藥/);
 });
@@ -298,18 +408,22 @@ test('senior sidebar omits retired entries, preserves navigation order and custo
   assert.deepEqual(nav().map(b => b.getAttribute('aria-label')), ['今日總覽', '家人聯絡', '回憶時光', '行程與提醒', '安全與求助', '機器人與裝置', '設定與隱私']);
   assert.equal(nav().filter(b => b.classList.contains('active')).length, 1);
   assert.equal(nav()[0].classList.contains('active'), true);
-  assert.ok(container.querySelector('[aria-label="今日照護圖形摘要"]'));
+  assert.equal(container.querySelector('.dashboard-shell').classList.contains('today-overview-shell'), true);
+  assert.ok(container.querySelector('.today-overview'));
+  assert.equal(container.querySelectorAll('.today-health-card').length, 4);
   for (const b of nav()) {
     assert.equal(b.disabled, false); assert.equal(b.tabIndex, 0);
     b.focus(); assert.equal(document.activeElement, b);
   }
   await click('行程與提醒');
   assert.equal(nav()[3].classList.contains('active'), true);
+  assert.equal(container.querySelector('.dashboard-shell').classList.contains('today-overview-shell'), false);
   await click('日常生活提醒');
   assert.ok(container.querySelector('[role="dialog"] input[aria-describedby="water-help water-message"]'));
   await click('關閉'); await click('今日總覽');
   assert.equal(nav()[0].classList.contains('active'), true);
-  assert.ok(container.querySelector('[aria-label="今日照護圖形摘要"]'));
+  assert.equal(container.querySelector('.dashboard-shell').classList.contains('today-overview-shell'), true);
+  assert.ok(container.querySelector('.today-overview'));
 });
 
 test('retired health and companion states resolve to overview without deleting old tools', async () => {
@@ -412,7 +526,7 @@ test('family messaging replaces old cards and keeps overview medication and shar
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
   assert.equal(container.querySelector('#family-group'), null);
-  assert.match(container.querySelector('.content-inner').textContent, /用藥設定/);
+  assert.match(container.querySelector('.content-inner').textContent, /今日用藥/);
   await click('家人聯絡');
   assert.equal(container.querySelector('h1').textContent, '家人聯絡');
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '家人聯絡');
