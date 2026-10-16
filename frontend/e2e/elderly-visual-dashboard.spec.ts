@@ -72,6 +72,9 @@ test("visual care: real water updates, responsive health cards and persisted own
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await expect(water.getByText("750 ml", { exact: true })).toBeVisible();
 
+  // Return to desktop navigation after the mobile settings checks.
+  // The narrow navigation intentionally scrolls horizontally.
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
   await expect(form.getByLabel("身高（cm）")).toHaveValue("170.5");
   await expect(form.getByLabel("體重（kg）")).toHaveValue("65");
