@@ -170,7 +170,8 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .today-health-card strong { color: var(--overview-ink); font-size: clamp(1.05rem,1.4vw,1.28rem); overflow-wrap: anywhere; }
 .today-health-card p { margin: 0; font-size: .78rem; line-height: 1.35; }
 .today-health-grid { align-items: start; }
-.today-water-value { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.today-water-value { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.today-water-value strong { white-space: nowrap; }
 .today-water-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; }
 .today-water-actions .quick-water-one-cup, .today-water-more { min-height: 42px; border: 1px solid rgba(70,110,140,.15); background: #edf5f9; color: #315f7c; font-weight: 850; }
 .today-water-actions .quick-water-one-cup { padding: 0 11px; border-radius: 13px; white-space: nowrap; }
@@ -195,7 +196,7 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .today-overview-panel .timeline time { color: #315f7e; }
 .today-overview-panel .timeline i { background: #6f95ac; box-shadow: 0 0 0 5px #eaf2f6; }
 .today-overview-panel .timeline button > span { background: #edf3f6; }
-.today-overview-empty { min-height: 72px; display: grid; place-items: center; margin: 12px 0 0; border-radius: 16px; background: #f1f6f9; color: var(--overview-muted); text-align: center; }
+.today-overview-empty { min-height: 72px; display: grid; place-items: center; margin: 12px 0 0; border-radius: 16px; background: #f1f6f9; color: #455c6d; text-align: center; }
 .today-family-message { display: flex; flex-direction: column; }
 .today-family-message article { min-width: 0; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px; margin-top: 15px; padding: 14px; border-radius: 18px; background: #edf4f8; }
 .today-family-message article > span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: rgba(255,255,255,.92); color: var(--overview-accent); }
@@ -207,7 +208,7 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .today-safety-alert, .today-safe-check { min-width: 0; display: grid; grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 21px; }
 .today-safety-alert { background: #f6e5e7; color: #70434b; }.today-safe-check { background: #edf6f1; color: #456b59; }
 .today-safety-alert > span, .today-safe-check > span { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: rgba(255,255,255,.76); }
-.today-safety-alert p, .today-safe-check p { margin: 4px 0 0; color: inherit; opacity: .82; }
+.today-safety-alert p, .today-safe-check p { margin: 4px 0 0; color: inherit; opacity: 1; }
 .today-safety-alert button, .today-safe-check button { min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255,255,255,.92); color: inherit; font-weight: 850; }
 .today-checkin-entry { min-width: 0; }
 .today-checkin-toggle { width: 100%; min-height: 72px; display: grid; grid-template-columns: 45px minmax(0,1fr) 22px; align-items: center; gap: 12px; padding: 12px 17px; border: 1px solid var(--overview-line); border-radius: 21px; background: rgba(255,255,255,.9); color: var(--overview-ink); box-shadow: 0 8px 24px rgba(49,95,130,.04); text-align: left; }
