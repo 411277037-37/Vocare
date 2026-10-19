@@ -26,6 +26,7 @@ from app.services import (
 logger = logging.getLogger("vocare.http")
 REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
 MEMORY_IMAGE_UPLOAD_PATTERN = re.compile(r"^/api/v1/memory-moments/[0-9]+/image$")
+AVATAR_UPLOAD_PATH = "/api/v1/me/avatar"
 
 
 class JsonFormatter(logging.Formatter):
@@ -145,13 +146,15 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
         request.state.request_id = _request_id(request)
         started_at = time.perf_counter()
         is_memory_upload = request.method == "PUT" and bool(MEMORY_IMAGE_UPLOAD_PATTERN.fullmatch(request.url.path))
-        memory_length_exceeded = False
-        if is_memory_upload and request.headers.get("content-length"):
+        is_avatar_upload = request.method == "PUT" and request.url.path == AVATAR_UPLOAD_PATH
+        upload_limit = settings.memory_image_max_bytes if is_memory_upload else 3 * 1024 * 1024
+        upload_length_exceeded = False
+        if (is_memory_upload or is_avatar_upload) and request.headers.get("content-length"):
             try:
-                memory_length_exceeded = int(request.headers["content-length"]) > settings.memory_image_max_bytes
+                upload_length_exceeded = int(request.headers["content-length"]) > upload_limit
             except ValueError:
-                memory_length_exceeded = True
-        if memory_length_exceeded or (not is_memory_upload and await _request_body_exceeds_limit(request)):
+                upload_length_exceeded = True
+        if upload_length_exceeded or (not (is_memory_upload or is_avatar_upload) and await _request_body_exceeds_limit(request)):
             response = error_response(
                 request,
                 status_code=413,

@@ -95,6 +95,7 @@ from app.security import create_access_token, validate_security_settings
 from app.medication_ai import MedicationAIError, analyze_medication_image
 from app.memory_images import InvalidMemoryImage, MemoryImageTooLarge, normalize_memory_image
 from app.memory_storage import StorageObjectNotFound, StorageUnavailableError, create_memory_storage
+from app.profile_avatars import create_avatar_router
 from app.services import (
     AuthenticationError,
     AuthorizationError,
@@ -163,6 +164,7 @@ app.add_middleware(
 )
 app.add_middleware(RequestControlsMiddleware)
 install_exception_handlers(app)
+app.include_router(create_avatar_router(service, memory_storage))
 
 
 def _token_response(account: dict, response: Response, auth_session: dict | None = None) -> dict:
