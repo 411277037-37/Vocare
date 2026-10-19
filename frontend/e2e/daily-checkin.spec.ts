@@ -34,6 +34,12 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   await expect(physical.getByRole("button", { name: "舒服", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(meal.getByRole("button", { name: "有吃飯", exact: true })).toHaveAttribute("aria-pressed", "true");
   const health = page.locator(".today-health-grid");
+  const sidebarHelp = page.locator(".sidebar-help-card");
+  await expect(sidebarHelp).toContainText("需要幫忙時");
+  await expect(sidebarHelp).toContainText("119");
+  await expect(sidebarHelp).toContainText("安心專線 1925");
+  await expect(sidebarHelp).toContainText("24 小時都有人接聽");
+  await expect(sidebarHelp.locator("a, button")).toHaveCount(0);
   await expect(health.getByText("飲水", { exact: true })).toBeVisible();
   await expect(health.getByText("今日用藥", { exact: true })).toBeVisible();
   await expect(health.getByText("尚無活動資料", { exact: true })).toBeVisible();
@@ -63,6 +69,20 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
     expect(layout.pageFits).toBe(true);
     expect(layout.cardsFit).toBe(true);
     expect(layout.buttonsFit).toBe(true);
+    if (width === 1440 && scale === 2) {
+      const sidebarScroll = await page.locator(".sidebar").evaluate(element => {
+        const sidebar = element as HTMLElement;
+        sidebar.scrollTop = sidebar.scrollHeight;
+        const card = sidebar.querySelector<HTMLElement>(".sidebar-help-card")!;
+        const footer = sidebar.querySelector<HTMLElement>(".sidebar-footer")!;
+        return {
+          overflowY: getComputedStyle(sidebar).overflowY,
+          cardBeforeFooter: card.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top,
+          footerVisible: footer.getBoundingClientRect().bottom <= sidebar.getBoundingClientRect().bottom + 1,
+        };
+      });
+      expect(sidebarScroll).toEqual({ overflowY: "auto", cardBeforeFooter: true, footerVisible: true });
+    }
     await meal.getByRole("button", { name: "還沒吃", exact: true }).focus();
     await expect(meal.getByRole("button", { name: "還沒吃", exact: true })).toBeFocused();
   }
