@@ -45,6 +45,7 @@ import {
   Moon,
   Phone,
   Pill,
+  Pause,
   Plus,
   Radio,
   Send,
@@ -1840,7 +1841,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             unknown: "未知",
           } as const
         )[deviceStatus.network_type]
-      : "尚無網路回報";
+      : deviceLoadFailed ? "暫時無法取得" : "尚無網路回報";
     const cameraLabel = (
       {
         normal: "正常",
@@ -1849,142 +1850,135 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         unknown: "未知",
       } as const
     )[safetySensor.cameraStatus];
+    const lastDeviceReport = deviceStatus ? formatShortDateTime(deviceStatus.captured_at) : "—";
+    const environmentLabel = sensorHasData
+      ? `${safetySensor.source === "mock" ? "Demo 感測資料・" : ""}${cameraLabel}`
+      : "尚未啟用";
+    const microphoneLabel = settings.microphone ? "設定已開啟・等待硬體" : "尚未啟用";
 
     return (
       <>
-        <section className="section-hero">
+        <section className="section-hero device-page-hero">
           <div>
-            <p className="eyebrow">DEVICE</p>
+            <p className="eyebrow">DEVICE CENTER</p>
             <h1>機器人與裝置</h1>
-            <p>清楚顯示看得到、聽得到與連線狀態；無法確認時不假裝完成。</p>
+            <p>整合裝置連線、環境感知與移動狀態；尚未串接的功能會清楚標示。</p>
           </div>
         </section>
 
         <div className="device-management" aria-label="裝置管理中心">
-          <section className="device-management-panel device-status-panel">
-            <header className="device-management-head">
-              <div>
-                <p className="eyebrow">DEVICE STATUS</p>
-                <h2>裝置狀態</h2>
-                <p>查看目前手機、底盤、網路與感測器的最後回報。</p>
-              </div>
-            </header>
-
-            <div className="device-status-cards">
-              <article>
-                <span><MonitorSmartphone /></span>
-                <div>
-                  <strong>Android 手機</strong>
-                  {deviceStatus ? (
-                    <>
-                      <p>電量 {deviceStatus.battery_percent}%・{deviceStatus.is_charging ? "充電中" : "未充電"}</p>
-                      <small>最後回報 {formatShortDateTime(deviceStatus.captured_at)}</small>
-                    </>
-                  ) : <p>尚無裝置回報</p>}
+          <div className="device-dashboard-grid">
+            <div className="device-dashboard-main">
+              <section className="device-scan-card" aria-labelledby="device-scan-title">
+                <div className="device-scan-grid" aria-hidden="true" />
+                <div className="device-scan-rings" aria-hidden="true"><i /><i /><i /><i /></div>
+                <div className="device-scan-beam" aria-hidden="true" />
+                <header className="device-scan-label">
+                  <Radio aria-hidden="true" />
+                  <div><h2 id="device-scan-title">環境即時掃描</h2><p><span aria-hidden="true" />尚未連線</p></div>
+                </header>
+                <div className="device-scan-center">
+                  <span className="device-robot-mark" aria-hidden="true"><Bot /></span>
+                  <div><strong>等待連線</strong><p>尚未取得 LiDAR 掃描資料</p></div>
                 </div>
-              </article>
+                <ul className="device-scan-legend" aria-label="掃描圖例">
+                  <li><i className="scan" />環境掃描</li>
+                  <li><i className="obstacle" />障礙物</li>
+                  <li><i className="robot" />機器人</li>
+                </ul>
+              </section>
 
-              <article>
-                <span><Radio /></span>
-                <div>
-                  <strong>移動底盤</strong>
-                  <p>尚未串接・等待硬體回報</p>
-                </div>
-              </article>
+              <section className="device-summary-strip" aria-label="裝置摘要">
+                <article><Activity aria-hidden="true" /><div><span>目前活動</span><strong>尚未連線</strong></div></article>
+                <article><Clock3 aria-hidden="true" /><div><span>最近更新</span><strong>{lastDeviceReport}</strong></div></article>
+                <article><Radio aria-hidden="true" /><div><span>最近障礙物</span><strong>—</strong></div></article>
+                <article><Mic aria-hidden="true" /><div><span>最近一次呼喚</span><strong>—</strong></div></article>
+              </section>
 
-              <article>
-                <span><Wifi /></span>
-                <div>
-                  <strong>網路</strong>
-                  <p>{networkLabel}</p>
-                  {deviceStatus && <small>依最後一次裝置回報顯示</small>}
-                </div>
-              </article>
-
-              <article>
-                <span><Camera /></span>
-                <div>
-                  <strong>視野／相機</strong>
-                  <p>{sensorHasData ? `${safetySensor.source === "mock" ? "Demo 感測資料・" : ""}${cameraLabel}` : "尚未串接・等待感測資料"}</p>
-                  {sensorHasData && safetySensor.updatedAt && <small>最後回報 {formatShortDateTime(safetySensor.updatedAt)}</small>}
-                </div>
-              </article>
-
-              <article>
-                <span><Mic /></span>
-                <div>
-                  <strong>麥克風</strong>
-                  <p>感測設定：{settings.microphone ? "已開啟" : "已關閉"}</p>
-                  <small>尚無硬體健康回報</small>
-                </div>
-              </article>
+              <section className="device-safety-note">
+                <ShieldCheck aria-hidden="true" />
+                <div><strong>安全與離線原則</strong><p>尚未取得硬體回報時不顯示為正常；移動控制只有在機器人連線並能安全停止後才會啟用。</p></div>
+              </section>
             </div>
-          </section>
 
-          <section className="device-management-panel">
-            <header className="device-management-head">
-              <div>
-                <p className="eyebrow">MOVEMENT & VISION</p>
-                <h2>移動與視野</h2>
-                <p>控制機器人移動方向與查看鏡頭；尚未串接的功能不會假裝執行。</p>
-              </div>
-            </header>
+            <div className="device-dashboard-side">
+              <section className="device-side-card device-current-card" aria-labelledby="device-current-title">
+                <header className="device-card-heading"><span><Bot aria-hidden="true" /></span><h2 id="device-current-title">機器人目前狀態</h2></header>
+                <div className="device-current-activity"><span><i aria-hidden="true" />目前活動</span><strong>尚未連線</strong></div>
+                <dl className="device-data-list">
+                  <div><dt>連線狀態</dt><dd>{networkLabel}</dd></div>
+                  <div><dt>電池電量</dt><dd>{deviceStatus ? `${deviceStatus.battery_percent}%${deviceStatus.is_charging ? "・充電中" : ""}` : "—"}</dd></div>
+                  <div><dt>環境感知</dt><dd>{environmentLabel}</dd></div>
+                </dl>
+                <div className="device-report-source"><MonitorSmartphone aria-hidden="true" /><span><strong>Android 手機</strong><small>{deviceStatus ? `最後回報 ${lastDeviceReport}` : "尚無裝置回報"}</small></span></div>
+                <details className="device-details">
+                  <summary>查看設備詳細資訊 <ChevronRight aria-hidden="true" /></summary>
+                  <div className="device-status-cards">
+                    <article><span><MonitorSmartphone /></span><div><strong>Android 手機</strong><p>{deviceStatus ? `電量 ${deviceStatus.battery_percent}%・${deviceStatus.is_charging ? "充電中" : "未充電"}` : "尚無裝置回報"}</p>{deviceStatus && <small>最後回報 {lastDeviceReport}</small>}</div></article>
+                    <article><span><Radio /></span><div><strong>移動底盤</strong><p>尚未串接・等待硬體回報</p></div></article>
+                    <article><span><Wifi /></span><div><strong>網路</strong><p>{networkLabel}</p>{deviceStatus && <small>依最後一次裝置回報顯示</small>}</div></article>
+                    <article><span><Camera /></span><div><strong>視野／相機</strong><p>{sensorHasData ? environmentLabel : "尚未串接・等待感測資料"}</p>{sensorHasData && safetySensor.updatedAt && <small>最後回報 {formatShortDateTime(safetySensor.updatedAt)}</small>}</div></article>
+                    <article><span><Mic /></span><div><strong>麥克風</strong><p>感測設定：{settings.microphone ? "已開啟" : "已關閉"}</p><small>尚無硬體健康回報</small></div></article>
+                  </div>
+                  <div className="device-vision-card">
+                    <h3>視野來源</h3>
+                    <div className="device-vision-list">
+                      <article><Camera /><div><strong>主鏡頭</strong><small>尚未串接・等待影像來源</small></div></article>
+                      <article><Camera /><div><strong>第二視角</strong><small>尚未串接・等待影像來源</small></div></article>
+                    </div>
+                  </div>
+                </details>
+              </section>
 
-            <div className="device-control-layout">
-              <div className="device-movement-card">
-                <div>
-                  <h3>方向控制</h3>
-                  <p>移動底盤尚未串接，完成硬體連線後即可啟用控制。</p>
+              <section className="device-side-card device-sound-card" aria-labelledby="device-sound-title">
+                <header className="device-card-heading"><span><Mic aria-hidden="true" /></span><h2 id="device-sound-title">聲音感知</h2><small>聲源方向</small></header>
+                <div className="device-sound-layout">
+                  <div className="device-sound-compass" aria-label="尚無聲源方向資料">
+                    <span className="front">前</span><span className="right">右</span><span className="back">後</span><span className="left">左</span>
+                    <i aria-hidden="true"><b /></i>
+                  </div>
+                  <dl className="device-data-list">
+                    <div><dt>聲音狀態</dt><dd>{microphoneLabel}</dd></div>
+                    <div><dt>偵測方向</dt><dd>—</dd></div>
+                    <div><dt>最近偵測</dt><dd>—</dd></div>
+                  </dl>
                 </div>
-                <div className="device-direction-pad" aria-label="移動方向控制（尚未串接）">
-                  <button className="move-up" disabled aria-label="前進，尚未串接"><span aria-hidden="true">↑</span><small>前進</small></button>
-                  <button className="move-left" disabled aria-label="左轉，尚未串接"><span aria-hidden="true">←</span><small>左轉</small></button>
-                  <button className="move-stop" disabled aria-label="停止，尚未串接"><span aria-hidden="true">■</span><small>停止</small></button>
-                  <button className="move-right" disabled aria-label="右轉，尚未串接"><span aria-hidden="true">→</span><small>右轉</small></button>
-                  <button className="move-down" disabled aria-label="後退，尚未串接"><span aria-hidden="true">↓</span><small>後退</small></button>
-                </div>
-              </div>
+                <div className="device-development-row"><Mic aria-hidden="true" /><span>呼喚辨識</span><strong>開發中</strong></div>
+              </section>
 
-              <div className="device-vision-card">
-                <h3>視野</h3>
-                <div className="device-vision-list">
-                  <article>
-                    <Camera />
-                    <div><strong>主鏡頭</strong><small>尚未串接・等待影像來源</small></div>
-                  </article>
-                  <article>
-                    <Camera />
-                    <div><strong>第二視角</strong><small>尚未串接・等待影像來源</small></div>
-                  </article>
+              <section className="device-side-card device-autonomy-card" aria-labelledby="device-autonomy-title">
+                <header className="device-card-heading"><span><Activity aria-hidden="true" /></span><h2 id="device-autonomy-title">自主移動</h2><em>開發中</em></header>
+                <dl className="device-data-list">
+                  <div><dt>目前模式</dt><dd>尚未啟用</dd></div>
+                  <div><dt>任務狀態</dt><dd>等待連線</dd></div>
+                </dl>
+                <div className="device-autonomy-actions">
+                  <details className="device-activity-details">
+                    <summary><Clock3 aria-hidden="true" />查看活動紀錄</summary>
+                    <div className="device-sync-grid">
+                      <article><Wifi /><div><strong>網路狀態</strong><p>{networkLabel}</p></div></article>
+                      <article><Clock3 /><div><strong>最後裝置回報</strong><p>{deviceStatus ? lastDeviceReport : "尚無回報"}</p></div></article>
+                      <article><Activity /><div><strong>待同步事件</strong><p>尚未提供同步佇列回報</p></div></article>
+                    </div>
+                  </details>
+                  <button type="button" disabled aria-label="暫停自主移動，尚未串接"><Pause aria-hidden="true" />暫停自主移動</button>
                 </div>
-              </div>
+                <details className="device-manual-details">
+                  <summary>方向控制（尚未串接）</summary>
+                  <p>移動底盤尚未串接，完成硬體連線後才會啟用控制。</p>
+                  <div className="device-direction-pad" aria-label="移動方向控制（尚未串接）">
+                    <button className="move-up" disabled aria-label="前進，尚未串接"><span aria-hidden="true">↑</span><small>前進</small></button>
+                    <button className="move-left" disabled aria-label="左轉，尚未串接"><span aria-hidden="true">←</span><small>左轉</small></button>
+                    <button className="move-stop" disabled aria-label="停止，尚未串接"><span aria-hidden="true">■</span><small>停止</small></button>
+                    <button className="move-right" disabled aria-label="右轉，尚未串接"><span aria-hidden="true">→</span><small>右轉</small></button>
+                    <button className="move-down" disabled aria-label="後退，尚未串接"><span aria-hidden="true">↓</span><small>後退</small></button>
+                  </div>
+                </details>
+                <p className="device-autonomy-note">機器人連線並能安全停止後才能使用。</p>
+              </section>
             </div>
-          </section>
-
-          <section className="device-management-panel">
-            <header className="device-management-head">
-              <div>
-                <p className="eyebrow">OFFLINE & SYNC</p>
-                <h2>離線與同步</h2>
-                <p>查看目前連線與資料同步狀態。</p>
-              </div>
-            </header>
-            <div className="device-sync-grid">
-              <article><Wifi /><div><strong>網路狀態</strong><p>{networkLabel}</p></div></article>
-              <article><Clock3 /><div><strong>最後裝置回報</strong><p>{deviceStatus ? formatShortDateTime(deviceStatus.captured_at) : "尚無回報"}</p></div></article>
-              <article><Activity /><div><strong>待同步事件</strong><p>尚未提供同步佇列回報</p></div></article>
-            </div>
-          </section>
-        </div>
-
-        <section className="explain-panel device-safety-principles">
-          <span><ShieldCheck /></span>
-          <div>
-            <p className="eyebrow">SAFETY &amp; OFFLINE</p>
-            <h2>安全與離線原則</h2>
-            <p>網路中斷時保留本地求助能力；移動控制遇到風險時以停止為優先。尚未取得硬體回報的狀態不會顯示為正常。</p>
           </div>
-        </section>
+        </div>
       </>
     );
   }
