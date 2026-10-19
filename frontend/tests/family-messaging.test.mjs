@@ -27,6 +27,8 @@ test.beforeEach(()=>{
     calls.push({url,options});
     if(url.includes('/family-members?'))return failParticipants?Response.json({}, {status:503}):Response.json([{id:8,name:'測試甲',relationship_label:'兒子'},{id:9,name:'測試乙',relationship_label:'女兒'},{id:11,name:'測試丙',relationship_label:'兒子'},{id:10,name:'未授權'}]);
     if(url.includes('/family-links/'))return failParticipants?Response.json({}, {status:503}):Response.json({can_use_messages:allowed&&!url.endsWith('/10')});
+    if(url.endsWith('/seniors/3/family-avatars'))return Response.json([{family_member_id:8,has_avatar:true}]);
+    if(url.includes('/seniors/3/family-avatars/8/image'))return new Response(new Blob(['synthetic-avatar'],{type:'image/png'}),{headers:{'Content-Type':'image/png'}});
     if(options?.method==='POST'){
       if(hold)await new Promise(r=>release=r);
       if(fail)return Response.json({}, {status:503});
@@ -41,8 +43,11 @@ test.beforeEach(()=>{
 });
 test.afterEach(async()=>{holdMessageReads=false;messageReadReleases.splice(0).forEach(resolve=>resolve());await act(async()=>root.unmount());host.remove();await window.happyDOM.abort();window.setInterval=nativeSetInterval;window.clearInterval=nativeClearInterval;});
 test('real bound authorized rooms keep names, relationships and separate histories; phone disabled',async()=>{
-  await render();assert.doesNotMatch(host.textContent,/未授權|未讀/);
+  await render();await settle();assert.doesNotMatch(host.textContent,/未授權|未讀/);
   assert.equal(host.querySelectorAll('.family-chat-person').length,3);
+  assert.equal(host.querySelectorAll('.family-chat-quick-person').length,3);
+  assert.match(host.querySelector('.family-chat-intro').textContent,/已連結 3 位家人|家人聯絡/);
+  assert.ok(host.querySelector('.family-chat-quick-person img'));
   const phone=host.querySelector('button[aria-label="打電話給兒子測試甲，通話功能尚未連線"]');assert.equal(phone.disabled,true);
   await act(async()=>phone.click());assert.equal(host.querySelector('textarea'),null);
   await click('測試甲');assert.match(host.querySelector('ol').textContent,/兒子測試留言/);assert.doesNotMatch(host.querySelector('ol').textContent,/女兒測試留言/);

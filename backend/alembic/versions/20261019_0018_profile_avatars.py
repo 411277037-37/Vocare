@@ -15,7 +15,7 @@ def upgrade():
     op.create_table(
         "profile_avatars",
         sa.Column("account_id", sa.Integer(), sa.ForeignKey("user_accounts.id", ondelete="CASCADE"), primary_key=True),
-        sa.Column("storage_key", sa.String(500), nullable=False, unique=True),
+        sa.Column("storage_key", sa.String(500), nullable=False),
         sa.Column("mime_type", sa.String(30), nullable=False),
         sa.Column("size_bytes", sa.Integer(), nullable=False),
         sa.Column("width", sa.Integer(), nullable=False),
@@ -24,6 +24,7 @@ def upgrade():
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
         sa.CheckConstraint("size_bytes > 0", name="ck_profile_avatar_size"),
         sa.CheckConstraint("width > 0 AND height > 0", name="ck_profile_avatar_dimensions"),
+        sa.UniqueConstraint("storage_key", name="uq_profile_avatars_storage_key"),
     )
 
 def downgrade():

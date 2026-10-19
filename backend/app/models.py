@@ -98,11 +98,16 @@ class UserAccount(Base):
 class ProfileAvatar(Base):
     """Each account manages one private photograph; bytes remain outside PostgreSQL."""
     __tablename__ = "profile_avatars"
+    __table_args__ = (
+        UniqueConstraint("storage_key", name="uq_profile_avatars_storage_key"),
+        CheckConstraint("size_bytes > 0", name="ck_profile_avatar_size"),
+        CheckConstraint("width > 0 AND height > 0", name="ck_profile_avatar_dimensions"),
+    )
 
     account_id: Mapped[int] = mapped_column(
         ForeignKey("user_accounts.id", ondelete="CASCADE"), primary_key=True
     )
-    storage_key: Mapped[str] = mapped_column(String(500), nullable=False, unique=True)
+    storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
     mime_type: Mapped[str] = mapped_column(String(30), nullable=False)
     size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
     width: Mapped[int] = mapped_column(Integer, nullable=False)

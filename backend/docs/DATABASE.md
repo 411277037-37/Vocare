@@ -101,7 +101,7 @@ python -m unittest discover -s tests -v
 
 產生的遷移檔要先檢查內容，不能未閱讀就直接套用到正式資料庫。
 
-目前 migration 必須形成單一路徑，唯一 head 為 `20261013_0017`。以 `alembic heads` 核對，不要手動修改 `alembic_version`，也不要修改已發布的舊 migration。
+目前 migration 必須形成單一路徑，唯一 head 為 `20261019_0018`。以 `alembic heads` 核對，不要手動修改 `alembic_version`，也不要修改已發布的舊 migration。
 
 ## SQLite 舊資料
 

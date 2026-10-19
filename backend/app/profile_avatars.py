@@ -6,7 +6,7 @@ import os
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Callable
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -27,11 +27,17 @@ CurrentUser = Annotated[AuthUser, Depends(get_current_user)]
 MAX_AVATAR_BYTES = 3 * 1024 * 1024
 
 
-def create_avatar_router(service, storage) -> APIRouter:
+def create_avatar_router(service_provider: Callable, storage_provider: Callable) -> APIRouter:
     router = APIRouter(tags=["Profile avatars"])
 
+    def _service():
+        return service_provider()
+
+    def _storage():
+        return storage_provider()
+
     def _record(account_id: int) -> dict | None:
-        with transaction(service.session_factory) as db:
+        with transaction(_service().session_factory) as db:
             row = db.get(ProfileAvatar, account_id)
             if row is None:
                 return None
@@ -48,7 +54,7 @@ def create_avatar_router(service, storage) -> APIRouter:
         }
 
     def _require_storage():
-        if not storage.available:
+        if not _storage().available:
             raise HTTPException(503, "頭貼圖片儲存服務尚未啟用")
 
     async def _send_image(account_id: int) -> Response:
@@ -57,7 +63,7 @@ def create_avatar_router(service, storage) -> APIRouter:
             raise HTTPException(404, "尚未設定頭貼")
         _require_storage()
         try:
-            image = await run_in_threadpool(storage.read_bytes, row["storage_key"])
+            image = await run_in_threadpool(_storage().read_bytes, row["storage_key"])
         except StorageObjectNotFound as exc:
             raise HTTPException(404, "頭貼圖片不存在") from exc
         except StorageUnavailableError as exc:
@@ -108,13 +114,13 @@ def create_avatar_router(service, storage) -> APIRouter:
             )
             key = f"profile-avatars/{user.account_id}/{uuid4()}.{normalized.extension}"
             try:
-                await run_in_threadpool(storage.put_file, key, normalized.path, normalized.mime_type)
+                await run_in_threadpool(_storage().put_file, key, normalized.path, normalized.mime_type)
             except Exception as exc:
                 log.warning("avatar_storage_write_failed")
                 raise HTTPException(503, "頭貼暫時無法儲存") from exc
 
             try:
-                with transaction(service.session_factory) as db:
+                with transaction(_service().session_factory) as db:
                     account = db.scalar(
                         select(UserAccount).where(
                             UserAccount.id == user.account_id, UserAccount.is_active.is_(True)
@@ -138,14 +144,14 @@ def create_avatar_router(service, storage) -> APIRouter:
                     result = _response({"updated_at": old.updated_at})
             except Exception:
                 try:
-                    await run_in_threadpool(storage.delete, key)
+                    await run_in_threadpool(_storage().delete, key)
                 except Exception:
                     log.warning("avatar_upload_rollback_cleanup_failed")
                 raise
 
             if old_key and old_key != key:
                 try:
-                    await run_in_threadpool(storage.delete, old_key)
+                    await run_in_threadpool(_storage().delete, old_key)
                 except Exception:
                     log.warning("avatar_old_image_cleanup_failed")
             return result
@@ -160,21 +166,22 @@ def create_avatar_router(service, storage) -> APIRouter:
 
     @router.delete("/api/v1/me/avatar", status_code=204)
     async def delete_my_avatar(user: CurrentUser):
-        with transaction(service.session_factory) as db:
+        with transaction(_service().session_factory) as db:
             db.scalar(select(UserAccount).where(UserAccount.id == user.account_id).with_for_update())
             row = db.get(ProfileAvatar, user.account_id)
             key = row.storage_key if row else None
             if row:
                 db.delete(row)
-        if key and storage.available:
+        if key and _storage().available:
             try:
-                await run_in_threadpool(storage.delete, key)
+                await run_in_threadpool(_storage().delete, key)
             except Exception:
                 log.warning("avatar_delete_cleanup_failed")
         return Response(status_code=204)
 
     @router.get("/api/v1/seniors/{senior_id}/family-avatars")
     def list_family_avatars(senior_id: int, user: CurrentUser):
+        service = _service()
         service.authorize_family_link(user, senior_id)
         with transaction(service.session_factory) as db:
             rows = db.execute(
@@ -197,6 +204,7 @@ def create_avatar_router(service, storage) -> APIRouter:
 
     @router.get("/api/v1/seniors/{senior_id}/family-avatars/{family_member_id}/image")
     async def read_family_avatar(senior_id: int, family_member_id: int, user: CurrentUser):
+        service = _service()
         service.authorize_message_participant(user, senior_id, family_member_id)
         if user.role != "senior":
             raise HTTPException(403, "只有長者本人可以查看家人頭貼")
@@ -213,6 +221,7 @@ def create_avatar_router(service, storage) -> APIRouter:
 
     @router.get("/api/v1/seniors/{senior_id}/avatar/image")
     async def read_senior_avatar(senior_id: int, user: CurrentUser):
+        service = _service()
         service.authorize_senior_access(user, senior_id, "messages")
         with transaction(service.session_factory) as db:
             account = db.scalar(select(UserAccount).where(

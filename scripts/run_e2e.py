@@ -67,6 +67,8 @@ def main():
     try:
         with tempfile.TemporaryDirectory(prefix="vocare-e2e-") as temp:
             tree = Path(temp)
+            avatar_storage = tree / "e2e-private-image-storage"
+            avatar_storage.mkdir()
             inventory = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT).decode().split("\0")
             for name in filter(None, inventory):
                 path = Path(name)
@@ -98,6 +100,7 @@ def main():
             origin = f"http://127.0.0.1:{frontend_port}"
             env.update(DATABASE_URL=f"postgresql+psycopg://postgres@127.0.0.1:{dbport}/{database}",
                        SMTP_HOST="127.0.0.1", SMTP_PORT=smtpport, PUBLIC_FRONTEND_URL=origin,
+                       MEMORY_STORAGE_BACKEND="local", MEMORY_STORAGE_LOCAL_DIR=str(avatar_storage),
                        ALLOWED_ORIGINS=origin, VOCARE_E2E_ORIGIN=origin, VOCARE_E2E_DATABASE=database,
                        VOCARE_E2E_MAILPIT=f"http://127.0.0.1:{mailport}", VOCARE_E2E_PYTHON=python,
                        VOCARE_BACKEND_PROXY_TARGET=f"http://127.0.0.1:{backend_port}",

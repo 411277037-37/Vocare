@@ -6,6 +6,7 @@
   --family-blue: #426e8b;
   --family-peach: #fde6da;
   min-width: 0;
+  container-type: inline-size;
   display: grid;
   gap: 18px;
   color: var(--family-ink);
@@ -68,7 +69,7 @@
 .family-chat-contact-copy { display: block; flex: 1; min-width: 0; }
 .family-chat-contact-top { min-width: 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
 .family-chat-contact-top strong { overflow-wrap: anywhere; font-size: .91rem; }
-.family-chat-contact-top time { font-size: .67rem; color: #607887; white-space: nowrap; }
+.family-chat-contact-top time { font-size: .67rem; color: #465d6c; white-space: nowrap; }
 .family-chat-relationship, .family-chat-preview { display: block; font-size: .76rem; color: var(--family-muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .family-chat-relationship { color: #49718a; font-weight: 750; }
 .family-chat button.family-chat-phone { flex: 0 0 auto; width: 44px; padding: 9px; display: grid; place-items: center; border-radius: 12px; color: #76828b; background: #edf1f3; border: 1px solid #dce4e8; }
@@ -85,6 +86,7 @@
   display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto;
   list-style: none; padding: 16px 6px; margin: 0; overscroll-behavior: contain;
 }
+.family-chat-messages:focus-visible { outline: 3px solid #315b80; outline-offset: -3px; border-radius: 10px; }
 .family-chat-messages li { max-width: min(88%, 29rem); padding: 11px 14px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .family-chat-messages li strong { display: block; font-size: .78rem; margin-bottom: 6px; }
 .family-chat-messages li p { margin: 0; line-height: 1.55; }

@@ -1,6 +1,26 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect, login, bind, value, grant } from "./fixtures";
+import { test, expect, login, bind, value, grant, origin } from "./fixtures";
+
+const avatarPng = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+  "base64",
+);
+
+async function uploadSyntheticAvatar(token: string) {
+  const response = await fetch(`${origin}/api/v1/me/avatar`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "image/png",
+      Origin: origin,
+      "X-VoCare-CSRF": "1",
+    },
+    body: avatarPng,
+  });
+  expect(response.status).toBe(200);
+}
+
 
 test("family messaging: real separate rooms, persisted replies and accessible responsive layout", async ({ world }) => {
   const senior = await world.account();
@@ -15,10 +35,16 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   for (const [account, content] of [[son, "合成兒子留言"], [daughter, "合成女兒留言"], [secondSon, "合成另一位兒子留言"]] as const) {
     await value("messages", account.token, { senior_id: senior.id, family_member_id: account.id, sender_role: "family", content });
   }
+  for (let index = 1; index <= 14; index += 1) {
+    await value("messages", son.token, { senior_id: senior.id, family_member_id: son.id, sender_role: "family", content: `合成歷史留言 ${index}` });
+  }
+  await uploadSyntheticAvatar(senior.token);
+  await uploadSyntheticAvatar(son.token);
   const page = senior.page;
   await page.setViewportSize({ width: 1440, height: 900 });
   await login(page, senior);
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await expect(page.locator(".profile-chip .profile-avatar img")).toBeVisible();
   await expect(page.locator("#family-group")).toHaveCount(0);
   await expect(page.locator(".today-health-grid")).toContainText("今日用藥");
   await expect(page.locator(".today-family-message")).toContainText(/合成.*留言/);
@@ -31,10 +57,14 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   const daughterRoom = chat.locator(".family-chat-person").filter({ hasText: "合成家人乙" });
   await expect(chat.locator(".family-chat-person")).toHaveCount(3);
   await expect(sonRoom).toBeVisible(); await expect(daughterRoom).toBeVisible();
+  await expect(chat.getByRole("region", { name: "快速選擇家人" }).getByRole("button", { name: "查看與合成家人甲的對話" }).locator("img")).toBeVisible();
   await expect(chat.getByRole("button", { name: "打電話給兒子合成家人甲，通話功能尚未連線" })).toBeDisabled();
   await sonRoom.focus(); await page.keyboard.press("Enter");
   await expect(chat.getByRole("heading", { level: 2 })).toHaveText("合成家人甲（兒子）");
   await expect(chat.getByRole("list", { name: "歷史訊息" })).toHaveText(/合成兒子留言/);
+  await expect(chat.locator(".family-chat-thread")).toHaveCSS("overflow", "hidden");
+  await expect.poll(() => chat.locator(".family-chat-thread").evaluate(element => element.getBoundingClientRect().height <= 660)).toBe(true);
+  await expect.poll(() => chat.locator(".family-chat-messages").evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
   await expect(chat.getByRole("button", { name: "傳送", exact: true })).toBeDisabled();
   await chat.getByLabel("留言內容").fill("合成長者回覆甲");
   await chat.getByRole("button", { name: "傳送", exact: true }).click();
@@ -57,9 +87,11 @@ test("family messaging: real separate rooms, persisted replies and accessible re
       mkdirSync("e2e-artifacts", {recursive:true});
       writeFileSync(`e2e-artifacts/axe-family-${width}-${scale}.json`, JSON.stringify(findings.map(v => ({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))));
       expect(findings.map(v => v.id)).toEqual([]);
-      await chat.getByRole('button', { name: '返回家人列表' }).click();
-      await expect(sonRoom).toBeVisible();
-      await sonRoom.focus(); await page.keyboard.press('Enter');
+      if (width === 390) {
+        await chat.getByRole('button', { name: '返回家人列表' }).click();
+        await expect(sonRoom).toBeVisible();
+        await sonRoom.focus(); await page.keyboard.press('Enter');
+      }
       await expect(chat.getByLabel('留言內容')).toBeVisible();
     }
   }

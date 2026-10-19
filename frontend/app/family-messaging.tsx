@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Phone, UserRound } from "lucide-react";
 import { VoCareApiError, vocareApi, type ApiMessage, type ApiSession } from "./vocare-api";
+import { ProfileAvatar } from "./profile-avatar";
 
-type Room = { id: number; name: string; relationship_label?: string; messages: ApiMessage[] };
+type Room = { id: number; name: string; relationship_label?: string; messages: ApiMessage[]; hasAvatar: boolean };
 type MessageRefreshOptions = { waitForCurrent?: boolean; allowDuringSend?: boolean; allowDuringParticipantLoad?: boolean };
 const timestamp = (value: string) => new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
 const sortedMessages = (messages: ApiMessage[], seniorId: number, familyMemberId: number) => messages
@@ -12,10 +13,6 @@ const sortedMessages = (messages: ApiMessage[], seniorId: number, familyMemberId
   .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id - b.id);
 
 
-function FamilyAvatar({ name, large = false }: { name: string; large?: boolean }) {
-  const initial = Array.from(name.trim())[0] ?? "家";
-  return <span className={`family-avatar ${large ? "family-avatar-large" : ""}`} aria-hidden="true">{initial}</span>;
-}
 
 export function FamilyMessaging({ session, seniorId, onInvite }: { session: ApiSession; seniorId: number; onInvite: () => void }) {
   return <Messaging key={`${session.role}:${session.profileId}:${seniorId}`} session={session} seniorId={seniorId} onInvite={onInvite} />;
@@ -94,11 +91,15 @@ function Messaging({ session, seniorId, onInvite }: { session: ApiSession; senio
     try {
       const client = currentSession.current;
       const members = await vocareApi.familyMembers(client, seniorId);
-      const permissions = await Promise.all(members.map(member => vocareApi.familyLink(client, seniorId, member.id)));
+      const [permissions, avatarRows] = await Promise.all([
+        Promise.all(members.map(member => vocareApi.familyLink(client, seniorId, member.id))),
+        vocareApi.familyAvatars(client, seniorId).catch(() => []),
+      ]);
       if (!alive.current || generation !== sequence.current) return;
       const previous = new Map(roomsSnapshot.current.map(room => [room.id, room.messages]));
+      const avatars = new Map(avatarRows.map(row => [row.family_member_id, row.has_avatar]));
       const available = members.flatMap((member, index) => permissions[index].can_use_messages
-        ? [{ ...member, messages: previous.get(member.id) ?? [] }]
+        ? [{ ...member, messages: previous.get(member.id) ?? [], hasAvatar: avatars.get(member.id) === true }]
         : []);
       commitRooms(available); setFailed(false); setMessageRefreshFailed(false); setLoading(false);
       if (selection.current !== null && !available.some(room => room.id === selection.current)) clearSelection();
@@ -180,7 +181,7 @@ function Messaging({ session, seniorId, onInvite }: { session: ApiSession; senio
       <div className="family-chat-section-label"><h3>我的家人</h3><span>點選頭像開始對話</span></div>
       <div className="family-chat-quick-list">
         {rooms.map(item => <button key={item.id} type="button" className={selected === item.id ? "family-chat-quick-person selected" : "family-chat-quick-person"} onClick={() => choose(item.id)} aria-label={`查看與${item.name}的對話`} aria-pressed={selected === item.id}>
-          <FamilyAvatar name={item.name} large />
+          <ProfileAvatar session={session} name={item.name} source={{ kind: "family", seniorId, familyMemberId: item.id }} hasAvatar={item.hasAvatar} className="family-avatar family-avatar-large" />
           <strong>{item.name}</strong>
           <small>{item.relationship_label || "家人"}</small>
         </button>)}
@@ -195,7 +196,7 @@ function Messaging({ session, seniorId, onInvite }: { session: ApiSession; senio
             const latest = item.messages.at(-1);
             return <article key={item.id} className={selected === item.id ? "family-chat-contact-active" : ""}>
               <button className="family-chat-person" aria-pressed={selected === item.id} onClick={() => choose(item.id)}>
-                <FamilyAvatar name={item.name} />
+                <ProfileAvatar session={session} name={item.name} source={{ kind: "family", seniorId, familyMemberId: item.id }} hasAvatar={item.hasAvatar} className="family-avatar" />
                 <span className="family-chat-contact-copy">
                   <span className="family-chat-contact-top"><strong>{item.name}</strong>{latest && <time dateTime={latest.created_at}>{timestamp(latest.created_at)}</time>}</span>
                   <span className="family-chat-relationship">{item.relationship_label || "家人"}</span>
@@ -214,11 +215,11 @@ function Messaging({ session, seniorId, onInvite }: { session: ApiSession; senio
           <div className="family-chat-thread-header">
             <button type="button" className="family-chat-back" onClick={() => choose(null)}>返回家人列表</button>
             <div className="family-chat-thread-identity">
-              <FamilyAvatar name={room.name} />
+              <ProfileAvatar session={session} name={room.name} source={{ kind: "family", seniorId, familyMemberId: room.id }} hasAvatar={room.hasAvatar} className="family-avatar" />
               <div><h2 ref={heading} tabIndex={-1}>{room.name}{room.relationship_label ? `（${room.relationship_label}）` : ""}</h2><p role="status" aria-live="polite">共 {room.messages.length} 則留言</p></div>
             </div>
           </div>
-          <ol aria-label="歷史訊息" className="family-chat-messages">{room.messages.map(message => <li key={message.id} className={message.sender_role === "senior" ? "family-chat-own" : "family-chat-incoming"}><strong>{message.sender_role === "senior" ? "我" : room.name}</strong><p>{message.content}</p><time dateTime={message.created_at}>{timestamp(message.created_at)}</time></li>)}</ol>
+          <ol aria-label="歷史訊息" className="family-chat-messages" tabIndex={0}>{room.messages.map(message => <li key={message.id} className={message.sender_role === "senior" ? "family-chat-own" : "family-chat-incoming"}><strong>{message.sender_role === "senior" ? "我" : room.name}</strong><p>{message.content}</p><time dateTime={message.created_at}>{timestamp(message.created_at)}</time></li>)}</ol>
           {!room.messages.length && <p className="family-chat-no-messages">尚無留言，可以傳送第一則訊息。</p>}
           <form className="family-chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
             <label htmlFor="senior-family-message">留言內容</label>
@@ -234,32 +235,6 @@ function Messaging({ session, seniorId, onInvite }: { session: ApiSession; senio
           <strong>打開一段溫暖的對話</strong>
           <p>從左側最近對話，或上方的家人頭像選擇聯絡人。</p>
         </div>}
-      </section>
-    </div>
-  </section>;
-}
-
-  return <section className="family-chat" aria-label="家人聊天室">
-    <h1>家人聯絡</h1><p>可到「設定與隱私」管理與家人分享的資料。</p>
-    {loading ? <p role="status">正在載入家人留言…</p> : failed ? <div role="alert">暫時無法載入家人留言。<button onClick={() => void loadRooms()}>重新嘗試</button></div> : !rooms.length ? <div><p>目前沒有已連結且開啟留言分享的家人。</p><button onClick={onInvite}>前往帳號與登入</button></div> : null}
-    {messageRefreshFailed && !failed && <p role="status">部分留言暫時無法更新，稍後會自動重試。</p>}
-    <div className={`family-chat-grid ${room ? "family-chat-selected" : ""}`}>
-      <section ref={list} className="family-chat-list" aria-label="家人列表">
-        {rooms.map(item => { const latest = item.messages.at(-1); return <article key={item.id}>
-          <button className="family-chat-person" aria-pressed={selected === item.id} onClick={() => choose(item.id)}>
-            <UserRound aria-hidden="true" /><span><strong>{item.name}</strong>{item.relationship_label && <span>{item.relationship_label}</span>}<span>{latest ? (latest.content.length > 60 ? `${latest.content.slice(0, 60)}…` : latest.content) : "尚無留言"}</span>{latest && <time dateTime={latest.created_at}>{timestamp(latest.created_at)}</time>}</span>
-          </button>
-          <button disabled aria-label={`打電話給${item.relationship_label ?? ""}${item.name}，通話功能尚未連線`}><Phone aria-hidden="true" /></button>
-        </article>; })}
-        {!!rooms.length && <p>通話功能尚未連線</p>}
-      </section>
-      <section className="family-chat-thread" aria-label="聊天內容">
-        {room ? <><button className="family-chat-back" onClick={() => choose(null)}>返回家人列表</button><h2 ref={heading} tabIndex={-1}><UserRound aria-hidden="true" /><span>{room.name}{room.relationship_label ? `（${room.relationship_label}）` : ""}</span></h2>
-          <p role="status" aria-live="polite">共 {room.messages.length} 則留言</p><ol aria-label="歷史訊息">{room.messages.map(message => <li key={message.id} className={message.sender_role === "senior" ? "family-chat-own" : "family-chat-incoming"}><strong>{message.sender_role === "senior" ? "我" : room.name}</strong><p>{message.content}</p><time dateTime={message.created_at}>{timestamp(message.created_at)}</time></li>)}</ol>
-          {!room.messages.length && <p>尚無留言，可以傳送第一則訊息。</p>}
-          <form onSubmit={event => { event.preventDefault(); void send(); }}><label htmlFor="senior-family-message">留言內容</label><textarea id="senior-family-message" maxLength={1000} value={draft} disabled={busy} onChange={event => setDraft(event.target.value)} /><button disabled={busy || !draft.trim()}>傳送</button></form>
-          <p role="status" aria-live="polite">{notice}</p>
-        </> : <p>請選擇一位家人查看留言。</p>}
       </section>
     </div>
   </section>;

@@ -126,7 +126,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
     def test_v1_release_identity_schema_and_migration_head(self) -> None:
         self.assertEqual(settings.app_version, "1.0.0")
         self.assertEqual(app.version, "1.0.0")
-        self.assertEqual(len(Base.metadata.tables), 25)
+        self.assertEqual(len(Base.metadata.tables), 26)
 
         project_root = Path(__file__).resolve().parent.parent
         alembic_config = Config(project_root / "alembic.ini")
@@ -134,7 +134,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "script_location", str(project_root / "alembic")
         )
         heads = ScriptDirectory.from_config(alembic_config).get_heads()
-        self.assertEqual(heads, ["20261013_0017"])
+        self.assertEqual(heads, ["20261019_0018"])
 
     def test_valid_production_settings_pass(self) -> None:
         from tests.production_fixtures import production_settings
@@ -160,8 +160,8 @@ class RuntimeConfigurationTest(unittest.TestCase):
             for method, operation in path.items()
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
-        self.assertEqual(len(schema["paths"]), 69)
-        self.assertEqual(len(operations), 83)
+        self.assertEqual(len(schema["paths"]), 74)
+        self.assertEqual(len(operations), 90)
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
         telemetry_operations = {
             "/api/v1/seniors/{senior_id}/water-intake": ("get",),

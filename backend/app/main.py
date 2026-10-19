@@ -164,7 +164,7 @@ app.add_middleware(
 )
 app.add_middleware(RequestControlsMiddleware)
 install_exception_handlers(app)
-app.include_router(create_avatar_router(service, memory_storage))
+app.include_router(create_avatar_router(lambda: service, lambda: memory_storage))
 
 
 def _token_response(account: dict, response: Response, auth_session: dict | None = None) -> dict:
