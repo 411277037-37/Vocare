@@ -508,6 +508,13 @@ test('overview hides companion preview while return retains the real home contro
   assert.doesNotMatch(container.querySelector('.sidebar nav').textContent, /陪伴與活動/);
   assert.doesNotMatch(container.querySelector('.content-inner').textContent, /陪伴活動|聊天、放鬆與短問答/);
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '今日總覽');
+  const helpCard = container.querySelector('.sidebar-help-card');
+  assert.ok(helpCard);
+  assert.match(helpCard.textContent, /需要幫忙時.*119.*安心專線.*1925.*24 小時都有人接聽/s);
+  assert.ok(helpCard.querySelector('svg'));
+  assert.equal(helpCard.querySelector('a, button'), null);
+  assert.equal(helpCard.parentElement.classList.contains('senior-sidebar-bottom'), true);
+  assert.equal(helpCard.nextElementSibling.classList.contains('sidebar-footer'), true);
   const back = [...container.querySelectorAll('.sidebar-footer button')].find(b => b.textContent === '返回陪伴畫面');
   assert.ok(back); assert.ok(back.querySelector('svg')); assert.equal(back.tabIndex, 0);
   back.focus(); assert.equal(document.activeElement, back);
