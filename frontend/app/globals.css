@@ -97,7 +97,7 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .sidebar-help-card h2 { margin: 1px 0 9px; font-size: .9rem; line-height: 1.25; color: #33434d; }
 .sidebar-help-card p { margin: 0 0 7px; font-size: .73rem; line-height: 1.5; overflow-wrap: anywhere; }
 .sidebar-help-card strong { color: #294f67; font-size: 1.08em; font-weight: 950; letter-spacing: .025em; }
-.sidebar-help-card small { display: block; color: #63727c; font-size: .68rem; line-height: 1.45; }
+.sidebar-help-card small { display: block; color: #52616b; font-size: .68rem; line-height: 1.45; }
 .senior-sidebar-bottom .sidebar-footer { margin-top: 0; padding-top: 10px; }
 .back-face { width: 100%; min-height: 44px; margin-top: 7px; border: 0; border-radius: 13px; display: flex; align-items: center; justify-content: center; gap: 7px; background: transparent; color: var(--violet-dark); font-weight: 800; }
 .dashboard-content { min-width: 0; }.content-inner { width: min(1420px,100%); margin: 0 auto; padding: 40px clamp(28px,4vw,60px) 70px; }
