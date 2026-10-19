@@ -5,6 +5,7 @@ import "./elderly-visual-dashboard.css";
 import "./health-settings.css";
 import "./daily-checkin.css";
 import "./family-messaging.css";
+import "./profile-avatar.css";
 import "./family-contact-settings.css";
 import "./memory-moments.css";
 

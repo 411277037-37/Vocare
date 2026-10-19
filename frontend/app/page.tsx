@@ -63,6 +63,7 @@ import { DailyCheckin } from "./daily-checkin";
 import { QuickWater } from "./quick-water";
 import { cupSize } from "./water-cups";
 import { useTaipeiGreeting } from "./taipei-greeting";
+import { ProfileAvatar } from "./profile-avatar";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   VoCareApiError,
@@ -2014,7 +2015,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       </section>
 
       <section className="care-person-card">
-        <span className="care-avatar">{profileInitial(seniorName, "長")}</span><div><small>目前照護對象</small><strong>{seniorName}</strong><p><i /> {!familyPermissions?.can_view_daily_summary ? "長者尚未授權照護總覽" : dailySummary?.latest_activity_at ? `最近活動或回報：${formatShortDateTime(dailySummary.latest_activity_at)}` : "最近活動：尚無紀錄"}</p></div><span className="care-status"><ShieldCheck />授權已同步</span>
+        <ProfileAvatar session={session} name={seniorName} source={{ kind: "senior", seniorId }} className="care-avatar" /><div><small>目前照護對象</small><strong>{seniorName}</strong><p><i /> {!familyPermissions?.can_view_daily_summary ? "長者尚未授權照護總覽" : dailySummary?.latest_activity_at ? `最近活動或回報：${formatShortDateTime(dailySummary.latest_activity_at)}` : "最近活動：尚無紀錄"}</p></div><span className="care-status"><ShieldCheck />授權已同步</span>
       </section>
 
       <section className="family-stat-grid" aria-label="長者今日照護摘要">
@@ -2080,7 +2081,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   function renderFamilyPortal() {
     return <section className="dashboard-shell family-portal">
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><span>{profileInitial(session.name, "家")}</span><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i>{pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i>{pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand"><span className="brand-dot" />VoCare 家屬端</div><button aria-label="返回長者端" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
   }
@@ -2441,7 +2442,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className={"dashboard-shell" + (visibleSection === "overview" ? " today-overview-shell" : "")}>
-      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><span>{profileInitial(session.name, "長")}</span><div><strong>{greeting}，{session.name}</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span></button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
+      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{greeting}，{session.name}</strong><small>長者智慧照護</small></div></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span></button>)}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{visibleSection === "overview" ? renderOverview() : renderSectionPage(visibleSection)}</div></div>
     </section>}
 

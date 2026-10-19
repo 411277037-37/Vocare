@@ -10,6 +10,11 @@ export type ApiSession = {
   profileId: number;
 };
 
+export type ApiProfileAvatar = {
+  has_avatar: boolean;
+  updated_at: string | null;
+};
+
 export type ApiMemoryMoment = {
   id: number;
   senior_id: number;
@@ -421,6 +426,32 @@ export type DeviceStatusRecord = {
 };
 
 export const vocareApi = {
+  myAvatar: (session: ApiSession) =>
+    request<ApiProfileAvatar>("/me/avatar", {}, session.accessToken),
+  uploadMyAvatar: async (session: ApiSession, file: Blob) => {
+    const response = await authenticatedBinaryRequest("/me/avatar", {
+      method: "PUT",
+      headers: { "Content-Type": file.type },
+      body: file,
+    }, session.accessToken);
+    return await response.json() as ApiProfileAvatar;
+  },
+  deleteMyAvatar: (session: ApiSession) =>
+    request<void>("/me/avatar", { method: "DELETE" }, session.accessToken),
+  fetchMyAvatar: async (session: ApiSession) => {
+    const response = await authenticatedBinaryRequest("/me/avatar/image", { method: "GET" }, session.accessToken);
+    return await response.blob();
+  },
+  familyAvatars: (session: ApiSession, seniorId: number) =>
+    request<{ family_member_id: number; has_avatar: boolean }[]>(`/seniors/${seniorId}/family-avatars`, {}, session.accessToken),
+  fetchFamilyAvatar: async (session: ApiSession, seniorId: number, familyMemberId: number) => {
+    const response = await authenticatedBinaryRequest(`/seniors/${seniorId}/family-avatars/${familyMemberId}/image`, { method: "GET" }, session.accessToken);
+    return await response.blob();
+  },
+  fetchSeniorAvatar: async (session: ApiSession, seniorId: number) => {
+    const response = await authenticatedBinaryRequest(`/seniors/${seniorId}/avatar/image`, { method: "GET" }, session.accessToken);
+    return await response.blob();
+  },
   listMemoryMoments: (session: ApiSession, seniorId: number, limit = 50) =>
     request<ApiMemoryMoment[]>(`/seniors/${seniorId}/memory-moments?limit=${limit}`, {}, session.accessToken),
   createMemoryMoment: (session: ApiSession, seniorId: number, payload: MemoryMomentPayload) =>

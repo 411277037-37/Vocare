@@ -4,6 +4,7 @@ import { enterDemo, expireSession, getAuth, getServerAuth, loginAccount, logoutA
 import { RecoveryForm, readRecoveryLink } from "./account-recovery";
 import { accountAction } from "./auth-session";
 import { vocareApi } from "./vocare-api";
+import { ProfileAvatarEditor } from "./profile-avatar";
 
 export function AuthGate({ children }: { children: (session: LoginSession, seniorId: number, familyId: number, seniorName: string, familyName: string) => ReactNode }) {
   const session = useSyncExternalStore(subscribeAuth, getAuth, getServerAuth);
@@ -103,6 +104,7 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
     finally { lock.current = false; if (epoch === actionGeneration.current) setBusy(false); }
   }
   return <><details className="account-menu"><summary>帳號與登入</summary><header className="account-bar"><strong>{session.isDemo ? "展示模式" : "正式帳號"}・{session.role === "senior" ? "長者" : "家屬"}</strong><span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
+    <ProfileAvatarEditor session={session} name={session.name} />
     {session.role === "family" && seniors.length > 0 && <label>照護對象<select value={selected} onChange={e => setSelected(Number(e.target.value))}>{seniors.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
     {session.role === "senior" && family.length > 0 && <label>聯絡／授權家屬<select value={familyId} onChange={e => setFamilyId(Number(e.target.value))}>{family.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
     <button disabled={busy} onClick={() => void action(() => logoutAccount())}>登出</button><button disabled={busy} onClick={() => void action(() => logoutAccount(true))}>登出所有裝置</button>

@@ -1,0 +1,25 @@
+.profile-avatar { flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #dcecf4; color: #315f7c; font-weight: 850; }
+.profile-avatar > img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.profile-avatar > span { display: grid; place-items: center; width: 100%; height: 100%; }
+.profile-avatar-settings { width: min(100%, 31rem); margin-top: 10px; }
+.profile-avatar-settings-toggle { width: 100%; min-height: 64px; display: grid; grid-template-columns: 46px minmax(0,1fr); align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid #dbe7ee; border-radius: 15px; background: #f7fafc; color: #24394b; text-align: left; }
+.profile-avatar-settings-toggle .profile-avatar { width: 46px; height: 46px; font-size: 1rem; }
+.profile-avatar-settings-toggle > span { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.profile-avatar-settings-toggle small { color: #607381; line-height: 1.35; }
+.profile-avatar-settings-panel { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 9px; margin-top: 8px; padding: 12px; border: 1px solid #dbe7ee; border-radius: 15px; background: #fff; }
+.profile-avatar-settings-panel > p { grid-column: 1 / -1; margin: 0; color: #586c7a; line-height: 1.5; }
+.profile-avatar-upload { position: relative; min-height: 44px; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: #416f8e; color: white; font-weight: 800; cursor: pointer; }
+.profile-avatar-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.profile-avatar-upload:focus-within { outline: 3px solid #315b80; outline-offset: 3px; }
+.profile-avatar-remove { min-height: 44px; padding: 8px 13px; border: 1px solid #d6e1e7; border-radius: 12px; background: #edf3f6; color: #334e61; font-weight: 800; }
+.profile-avatar-remove:disabled, .profile-avatar-upload:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.profile-avatar-notice { min-height: 1.4em; }
+.profile-chip .profile-avatar { width: 46px; height: 46px; background: #8077a3; color: white; }
+.care-avatar.profile-avatar { width: 54px; height: 54px; }
+.family-avatar.profile-avatar { width: 44px; height: 44px; border: 1px solid #c8dce7; font-size: 1.12rem; }
+.family-avatar-large.profile-avatar { width: 52px; height: 52px; font-size: 1.35rem; }
+@media (max-width: 480px) {
+  .profile-avatar-settings-panel { grid-template-columns: 1fr; }
+  .profile-avatar-settings-panel > p { grid-column: auto; }
+  .profile-avatar-upload, .profile-avatar-remove { width: 100%; }
+}
