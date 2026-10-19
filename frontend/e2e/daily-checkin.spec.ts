@@ -5,6 +5,11 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   const senior = await world.account(); const page = senior.page;
   await login(page, senior);
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  const toggle = page.getByRole("button", { name: /更新今日狀況/ });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: /收合今日狀況/ })).toHaveAttribute("aria-expanded", "true");
   const report = page.getByRole("region", { name: "今日狀況回報" });
   const sleep = report.getByRole("group", { name: "睡眠狀況" });
   const physical = report.getByRole("group", { name: "身體狀況" });
@@ -19,6 +24,8 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   await expect(report.locator('[aria-pressed="true"]')).toHaveCount(3);
   await page.reload();
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await expect(report).toHaveCount(0);
+  await page.getByRole("button", { name: /更新今日狀況/ }).click();
   await expect(sleep.getByRole("button", { name: "很好", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(physical.getByRole("button", { name: "舒服", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(meal.getByRole("button", { name: "有吃飯", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -26,11 +33,11 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   await expect(sleep.getByRole("button", { name: "普通", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(physical.getByRole("button", { name: "舒服", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(meal.getByRole("button", { name: "有吃飯", exact: true })).toHaveAttribute("aria-pressed", "true");
-  const summary = page.getByRole("region", { name: "今日照護圖形摘要" });
-  await expect(summary.getByRole("article", { name: "今日飲水摘要" })).toBeVisible();
-  await expect(summary.getByRole("article", { name: "今日用藥時序" })).toBeVisible();
-  await expect(summary.getByRole("article", { name: "活動量摘要" })).toHaveCount(0);
-  await expect(summary.getByRole("article", { name: "本人回報睡眠摘要" })).toHaveCount(0);
+  const health = page.locator(".today-health-grid");
+  await expect(health.getByText("飲水", { exact: true })).toBeVisible();
+  await expect(health.getByText("今日用藥", { exact: true })).toBeVisible();
+  await expect(health.getByText("尚無活動資料", { exact: true })).toBeVisible();
+  await expect(health.getByRole("progressbar")).toHaveCount(0);
   for (const [width, scale] of [[1920, 1], [1440, 1], [1280, 1], [1440, 2], [390, 1], [390, 2]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(factor => { document.documentElement.style.fontSize = `${factor * 100}%`; }, scale);
@@ -40,24 +47,22 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
       (el as HTMLElement).style.display = "none";
       const after = sidebar.getBoundingClientRect().width;
       (el as HTMLElement).style.display = "";
-      const columns = el.closest(".daily-checkin-columns")!;
-      const care = columns.querySelector(".daily-checkin-care")!;
-      const orb = care.querySelector(".elder-visual-orb")!.getBoundingClientRect();
-      const left = care.getBoundingClientRect(), right = el.getBoundingClientRect();
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const wide = columns.getBoundingClientRect().width >= 64 * rem;
-      return { before, after, fits: el.scrollWidth <= el.clientWidth,
-        wide, columns: getComputedStyle(columns).gridTemplateColumns.split(" ").length,
-        aligned: wide ? Math.abs(left.top - right.top) <= 1 && right.left >= left.right : right.top >= left.bottom,
-        careFits: care.scrollWidth <= care.clientWidth,
-        circle: Math.abs(orb.width - orb.height) <= 1,
-        reportWidth: right.width, rem,
-        buttonsFit: [...el.querySelectorAll("button")].every(button => button.scrollWidth <= button.clientWidth && button.getBoundingClientRect().height >= 44) };
+      const entry = el.closest(".today-checkin-entry")!;
+      const cards = [...document.querySelectorAll<HTMLElement>(".today-health-card")];
+      const grid = document.querySelector<HTMLElement>(".today-health-grid")!;
+      return {
+        before, after,
+        fits: el.scrollWidth <= el.clientWidth && entry.scrollWidth <= entry.clientWidth,
+        pageFits: document.documentElement.scrollWidth <= window.innerWidth,
+        cardsFit: cards.every(card => card.scrollWidth <= card.clientWidth && card.getBoundingClientRect().right <= grid.getBoundingClientRect().right + 1),
+        buttonsFit: [...el.querySelectorAll("button")].every(button => button.scrollWidth <= button.clientWidth && button.getBoundingClientRect().height >= 44),
+      };
     });
-    expect(layout.before).toBe(layout.after); expect(layout.fits).toBe(true); expect(layout.buttonsFit).toBe(true);
-    expect(layout.columns).toBe(layout.wide ? 2 : 1);
-    expect(layout.aligned).toBe(true); expect(layout.careFits).toBe(true); expect(layout.circle).toBe(true);
-    if (layout.wide) expect(layout.reportWidth).toBeLessThanOrEqual(26 * layout.rem + 1);
+    expect(layout.before).toBe(layout.after);
+    expect(layout.fits).toBe(true);
+    expect(layout.pageFits).toBe(true);
+    expect(layout.cardsFit).toBe(true);
+    expect(layout.buttonsFit).toBe(true);
     await meal.getByRole("button", { name: "還沒吃", exact: true }).focus();
     await expect(meal.getByRole("button", { name: "還沒吃", exact: true })).toBeFocused();
   }
@@ -91,6 +96,7 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   await account.getByRole("button", { name: "登出", exact: true }).click();
   await expect(report).toHaveCount(0);
   await login(page, senior); await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await page.getByRole("button", { name: /更新今日狀況/ }).click();
   await expect(sleep.getByRole("button", { name: "普通", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(meal.getByRole("button", { name: "還沒吃", exact: true })).toHaveAttribute("aria-pressed", "true");
 });
