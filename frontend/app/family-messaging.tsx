@@ -11,6 +11,12 @@ const sortedMessages = (messages: ApiMessage[], seniorId: number, familyMemberId
   .filter(message => message.senior_id === seniorId && message.family_member_id === familyMemberId)
   .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id - b.id);
 
+
+function FamilyAvatar({ name, large = false }: { name: string; large?: boolean }) {
+  const initial = Array.from(name.trim())[0] ?? "家";
+  return <span className={`family-avatar ${large ? "family-avatar-large" : ""}`} aria-hidden="true">{initial}</span>;
+}
+
 export function FamilyMessaging({ session, seniorId, onInvite }: { session: ApiSession; seniorId: number; onInvite: () => void }) {
   return <Messaging key={`${session.role}:${session.profileId}:${seniorId}`} session={session} seniorId={seniorId} onInvite={onInvite} />;
 }
@@ -148,7 +154,91 @@ function Messaging({ session, seniorId, onInvite }: { session: ApiSession; senio
       if (alive.current && generation === sequence.current && selection.current === id) setNotice("無法確認是否送出，請先查看訊息，再重新嘗試。");
     } finally { lock.current = false; if (alive.current && generation === sequence.current) setBusy(false); }
   }
+
   const room = rooms.find(item => item.id === selected);
+  const connectedCount = rooms.length;
+  return <section className="family-chat" aria-label="家人聊天室">
+    <header className="family-chat-intro">
+      <div className="family-chat-intro-copy">
+        <p className="family-chat-kicker">STAY CLOSE · FAMILY</p>
+        <h1>家人聯絡</h1>
+        <p>家人的消息與關心，隨時都在這裡。選擇家人，就能接著聊天。</p>
+      </div>
+      <div className="family-chat-intro-actions">
+        <span className="family-chat-connected">{loading ? "正在載入家人" : `已連結 ${connectedCount} 位家人`}</span>
+        <button type="button" className="family-chat-invite" onClick={onInvite}>邀請家人</button>
+      </div>
+    </header>
+
+    {loading ? <p role="status" className="family-chat-state">正在載入家人留言…</p>
+      : failed ? <div role="alert" className="family-chat-state">暫時無法載入家人留言。<button type="button" onClick={() => void loadRooms()}>重新嘗試</button></div>
+      : !rooms.length ? <div className="family-chat-state"><p>目前沒有已連結且開啟留言分享的家人。</p><button type="button" onClick={onInvite}>前往帳號與登入</button></div>
+      : null}
+    {messageRefreshFailed && !failed && <p role="status" className="family-chat-state">部分留言暫時無法更新，稍後會自動重試。</p>}
+
+    {rooms.length > 0 && <section className="family-chat-quick" aria-label="快速選擇家人">
+      <div className="family-chat-section-label"><h3>我的家人</h3><span>點選頭像開始對話</span></div>
+      <div className="family-chat-quick-list">
+        {rooms.map(item => <button key={item.id} type="button" className={selected === item.id ? "family-chat-quick-person selected" : "family-chat-quick-person"} onClick={() => choose(item.id)} aria-label={`查看與${item.name}的對話`} aria-pressed={selected === item.id}>
+          <FamilyAvatar name={item.name} large />
+          <strong>{item.name}</strong>
+          <small>{item.relationship_label || "家人"}</small>
+        </button>)}
+      </div>
+    </section>}
+
+    <div className={`family-chat-grid ${room ? "family-chat-selected" : ""}`}>
+      <section ref={list} className="family-chat-list" aria-label="家人列表">
+        <div className="family-chat-panel-heading"><div><h3>最近對話</h3><p>選擇聯絡人查看完整留言</p></div><span>{connectedCount} 位</span></div>
+        <div className="family-chat-contacts">
+          {rooms.map(item => {
+            const latest = item.messages.at(-1);
+            return <article key={item.id} className={selected === item.id ? "family-chat-contact-active" : ""}>
+              <button className="family-chat-person" aria-pressed={selected === item.id} onClick={() => choose(item.id)}>
+                <FamilyAvatar name={item.name} />
+                <span className="family-chat-contact-copy">
+                  <span className="family-chat-contact-top"><strong>{item.name}</strong>{latest && <time dateTime={latest.created_at}>{timestamp(latest.created_at)}</time>}</span>
+                  <span className="family-chat-relationship">{item.relationship_label || "家人"}</span>
+                  <span className="family-chat-preview">{latest ? (latest.content.length > 60 ? `${latest.content.slice(0, 60)}…` : latest.content) : "尚無留言，說聲你好吧"}</span>
+                </span>
+              </button>
+              <button type="button" className="family-chat-phone" disabled aria-label={`打電話給${item.relationship_label ?? ""}${item.name}，通話功能尚未連線`}><Phone aria-hidden="true" /></button>
+            </article>;
+          })}
+        </div>
+        {!!rooms.length && <p className="family-chat-call-note">通話功能尚未連線，目前可透過文字保持聯繫。</p>}
+      </section>
+
+      <section className="family-chat-thread" aria-label="聊天內容">
+        {room ? <>
+          <div className="family-chat-thread-header">
+            <button type="button" className="family-chat-back" onClick={() => choose(null)}>返回家人列表</button>
+            <div className="family-chat-thread-identity">
+              <FamilyAvatar name={room.name} />
+              <div><h2 ref={heading} tabIndex={-1}>{room.name}{room.relationship_label ? `（${room.relationship_label}）` : ""}</h2><p role="status" aria-live="polite">共 {room.messages.length} 則留言</p></div>
+            </div>
+          </div>
+          <ol aria-label="歷史訊息" className="family-chat-messages">{room.messages.map(message => <li key={message.id} className={message.sender_role === "senior" ? "family-chat-own" : "family-chat-incoming"}><strong>{message.sender_role === "senior" ? "我" : room.name}</strong><p>{message.content}</p><time dateTime={message.created_at}>{timestamp(message.created_at)}</time></li>)}</ol>
+          {!room.messages.length && <p className="family-chat-no-messages">尚無留言，可以傳送第一則訊息。</p>}
+          <form className="family-chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
+            <label htmlFor="senior-family-message">留言內容</label>
+            <div className="family-chat-compose-row">
+              <textarea id="senior-family-message" maxLength={1000} rows={2} placeholder="寫下想對家人說的話…" value={draft} disabled={busy} onChange={event => setDraft(event.target.value)} />
+              <button type="submit" disabled={busy || !draft.trim()}>傳送</button>
+            </div>
+            <p className="family-chat-composer-count">{draft.length} / 1000</p>
+          </form>
+          <p role="status" aria-live="polite" className="family-chat-send-notice">{notice}</p>
+        </> : <div className="family-chat-placeholder">
+          <span className="family-chat-placeholder-art" aria-hidden="true"><UserRound /></span>
+          <strong>打開一段溫暖的對話</strong>
+          <p>從左側最近對話，或上方的家人頭像選擇聯絡人。</p>
+        </div>}
+      </section>
+    </div>
+  </section>;
+}
+
   return <section className="family-chat" aria-label="家人聊天室">
     <h1>家人聯絡</h1><p>可到「設定與隱私」管理與家人分享的資料。</p>
     {loading ? <p role="status">正在載入家人留言…</p> : failed ? <div role="alert">暫時無法載入家人留言。<button onClick={() => void loadRooms()}>重新嘗試</button></div> : !rooms.length ? <div><p>目前沒有已連結且開啟留言分享的家人。</p><button onClick={onInvite}>前往帳號與登入</button></div> : null}
