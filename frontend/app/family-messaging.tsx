@@ -177,38 +177,40 @@ function Messaging({ session, seniorId, onInvite }: { session: ApiSession; senio
       : null}
     {messageRefreshFailed && !failed && <p role="status" className="family-chat-state">部分留言暫時無法更新，稍後會自動重試。</p>}
 
-    {rooms.length > 0 && <section className="family-chat-quick" aria-label="快速選擇家人">
-      <div className="family-chat-section-label"><h3>我的家人</h3><span>點選頭像開始對話</span></div>
-      <div className="family-chat-quick-list">
-        {rooms.map(item => <button key={item.id} type="button" className={selected === item.id ? "family-chat-quick-person selected" : "family-chat-quick-person"} onClick={() => choose(item.id)} aria-label={`查看與${item.name}的對話`} aria-pressed={selected === item.id}>
-          <ProfileAvatar session={session} name={item.name} source={{ kind: "family", seniorId, familyMemberId: item.id }} hasAvatar={item.hasAvatar} className="family-avatar family-avatar-large" />
-          <strong>{item.name}</strong>
-          <small>{item.relationship_label || "家人"}</small>
-        </button>)}
-      </div>
-    </section>}
-
     <div className={`family-chat-grid ${room ? "family-chat-selected" : ""}`}>
-      <section ref={list} className="family-chat-list" aria-label="家人列表">
-        <div className="family-chat-panel-heading"><div><h3>最近對話</h3><p>選擇聯絡人查看完整留言</p></div><span>{connectedCount} 位</span></div>
-        <div className="family-chat-contacts">
-          {rooms.map(item => {
-            const latest = item.messages.at(-1);
-            return <article key={item.id} className={selected === item.id ? "family-chat-contact-active" : ""}>
-              <button className="family-chat-person" aria-pressed={selected === item.id} onClick={() => choose(item.id)}>
-                <ProfileAvatar session={session} name={item.name} source={{ kind: "family", seniorId, familyMemberId: item.id }} hasAvatar={item.hasAvatar} className="family-avatar" />
-                <span className="family-chat-contact-copy">
-                  <span className="family-chat-contact-top"><strong>{item.name}</strong>{latest && <time dateTime={latest.created_at}>{timestamp(latest.created_at)}</time>}</span>
-                  <span className="family-chat-relationship">{item.relationship_label || "家人"}</span>
-                  <span className="family-chat-preview">{latest ? (latest.content.length > 60 ? `${latest.content.slice(0, 60)}…` : latest.content) : "尚無留言，說聲你好吧"}</span>
-                </span>
-              </button>
-              <button type="button" className="family-chat-phone" disabled aria-label={`打電話給${item.relationship_label ?? ""}${item.name}，通話功能尚未連線`}><Phone aria-hidden="true" /></button>
-            </article>;
-          })}
-        </div>
-        {!!rooms.length && <p className="family-chat-call-note">通話功能尚未連線，目前可透過文字保持聯繫。</p>}
-      </section>
+      <div className="family-chat-left">
+        {rooms.length > 0 && <section className="family-chat-quick" aria-label="快速選擇家人">
+          <div className="family-chat-section-label"><h3>我的家人</h3><span>點選頭像開始對話</span></div>
+          <div className="family-chat-quick-list">
+            {rooms.map(item => <button key={item.id} type="button" className={selected === item.id ? "family-chat-quick-person selected" : "family-chat-quick-person"} onClick={() => choose(item.id)} aria-label={`查看與${item.name}的對話`} aria-pressed={selected === item.id}>
+              <ProfileAvatar session={session} name={item.name} source={{ kind: "family", seniorId, familyMemberId: item.id }} hasAvatar={item.hasAvatar} className="family-avatar family-avatar-large" />
+              <strong>{item.name}</strong>
+              <small>{item.relationship_label || "家人"}</small>
+            </button>)}
+          </div>
+        </section>}
+
+        <section ref={list} className="family-chat-list" aria-label="家人列表">
+          <div className="family-chat-panel-heading"><div><h3>最近對話</h3><p>選擇聯絡人查看完整留言</p></div><span>{connectedCount} 位</span></div>
+          <div className="family-chat-contacts">
+            {rooms.map(item => {
+              const latest = item.messages.at(-1);
+              return <article key={item.id} className={selected === item.id ? "family-chat-contact-active" : ""}>
+                <button className="family-chat-person" aria-pressed={selected === item.id} onClick={() => choose(item.id)}>
+                  <ProfileAvatar session={session} name={item.name} source={{ kind: "family", seniorId, familyMemberId: item.id }} hasAvatar={item.hasAvatar} className="family-avatar" />
+                  <span className="family-chat-contact-copy">
+                    <span className="family-chat-contact-top"><strong>{item.name}</strong>{latest && <time dateTime={latest.created_at}>{timestamp(latest.created_at)}</time>}</span>
+                    <span className="family-chat-relationship">{item.relationship_label || "家人"}</span>
+                    <span className="family-chat-preview">{latest ? (latest.content.length > 60 ? `${latest.content.slice(0, 60)}…` : latest.content) : "尚無留言，說聲你好吧"}</span>
+                  </span>
+                </button>
+                <button type="button" className="family-chat-phone" disabled aria-label={`打電話給${item.relationship_label ?? ""}${item.name}，通話功能尚未連線`}><Phone aria-hidden="true" /></button>
+              </article>;
+            })}
+          </div>
+          {!!rooms.length && <p className="family-chat-call-note">通話功能尚未連線，目前可透過文字保持聯繫。</p>}
+        </section>
+      </div>
 
       <section className="family-chat-thread" aria-label="聊天內容">
         {room ? <>

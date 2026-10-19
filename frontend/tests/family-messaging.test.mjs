@@ -46,6 +46,10 @@ test('real bound authorized rooms keep names, relationships and separate histori
   await render();await settle();assert.doesNotMatch(host.textContent,/未授權|未讀/);
   assert.equal(host.querySelectorAll('.family-chat-person').length,3);
   assert.equal(host.querySelectorAll('.family-chat-quick-person').length,3);
+  const leftColumn=host.querySelector('.family-chat-left');
+  assert.ok(leftColumn.querySelector('.family-chat-quick'));
+  assert.ok(leftColumn.querySelector('.family-chat-list'));
+  assert.equal(host.querySelector('.family-chat-grid').lastElementChild.classList.contains('family-chat-thread'),true);
   assert.match(host.querySelector('.family-chat-intro').textContent,/已連結 3 位家人|家人聯絡/);
   assert.ok(host.querySelector('.family-chat-quick-person img'));
   const phone=host.querySelector('button[aria-label="打電話給兒子測試甲，通話功能尚未連線"]');assert.equal(phone.disabled,true);

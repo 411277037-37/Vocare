@@ -62,6 +62,18 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await sonRoom.focus(); await page.keyboard.press("Enter");
   await expect(chat.getByRole("heading", { level: 2 })).toHaveText("合成家人甲（兒子）");
   await expect(chat.getByRole("list", { name: "歷史訊息" })).toHaveText(/合成兒子留言/);
+  await expect(chat.locator(".family-chat-quick-list")).toHaveCSS("flex-wrap", "nowrap");
+  await expect.poll(async () => {
+    const [quick, thread] = await Promise.all([
+      chat.locator(".family-chat-quick").boundingBox(),
+      chat.locator(".family-chat-thread").boundingBox(),
+    ]);
+    return quick !== null && thread !== null && Math.abs(quick.y - thread.y) <= 1;
+  }).toBe(true);
+  await expect.poll(async () => {
+    const composer = await chat.locator(".family-chat-composer").boundingBox();
+    return composer !== null && composer.y + composer.height <= 900;
+  }).toBe(true);
   await expect(chat.locator(".family-chat-thread")).toHaveCSS("overflow", "hidden");
   await expect.poll(() => chat.locator(".family-chat-thread").evaluate(element => element.getBoundingClientRect().height <= 660)).toBe(true);
   await expect.poll(() => chat.locator(".family-chat-messages").evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
