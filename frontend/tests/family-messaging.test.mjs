@@ -9,18 +9,19 @@ const {createRoot} = await import('react-dom/client');
 const {FamilyMessaging} = await import(await clientModuleUrl('../app/family-messaging.tsx'));
 let root, host, calls, messages, allowed, fail, hold, release;
 let failParticipants, failMessageIds, holdMessageReads, messageReadReleases, pollCallback;
+let invites, manages, callsStarted;
 const nativeSetInterval = window.setInterval.bind(window);
 const nativeClearInterval = window.clearInterval.bind(window);
 const session = {role:'senior',profileId:3,accessToken:'test'};
-async function render(id=3) { await act(async()=>root.render(createElement(FamilyMessaging,{session,seniorId:id,onInvite:()=>{}}))); }
+async function render(id=3) { await act(async()=>root.render(createElement(FamilyMessaging,{session,seniorId:id,onInvite:()=>{invites++;},onManageContacts:()=>{manages++;},onCall:()=>{callsStarted++;}}))); }
 async function settle() { await act(async()=>{ await new Promise(resolve=>setTimeout(resolve,0)); }); }
 async function poll() { assert.ok(pollCallback); await act(async()=>{ pollCallback(); await Promise.resolve(); }); }
-async function click(name) { const b=[...host.querySelectorAll('button')].find(b=>b.textContent.includes(name));assert.ok(b);await act(async()=>b.click()); }
+async function click(name) { const buttons=[...host.querySelectorAll('button')];const b=buttons.find(b=>b.textContent.trim()===name)??buttons.find(b=>b.textContent.includes(name));assert.ok(b);await act(async()=>b.click()); }
 async function input(text) { await act(async()=>{const el=host.querySelector('textarea');Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value').set.call(el,text);el.dispatchEvent(new window.Event('input',{bubbles:true}));}); }
 const posts=()=>calls.filter(c=>c.options?.method==='POST');
 const matchingCalls=fragment=>calls.filter(call=>String(call.url).includes(fragment));
 test.beforeEach(()=>{
-  calls=[];allowed=true;fail=false;hold=false;release=null;failParticipants=false;failMessageIds=new Set();holdMessageReads=false;messageReadReleases=[];pollCallback=null;
+  calls=[];allowed=true;fail=false;hold=false;release=null;failParticipants=false;failMessageIds=new Set();holdMessageReads=false;messageReadReleases=[];pollCallback=null;invites=0;manages=0;callsStarted=0;
   window.setInterval=(callback)=>{pollCallback=callback;return 1;};window.clearInterval=()=>{};
   messages={11:[{id:3,senior_id:3,family_member_id:11,sender_role:'family',content:'另一位兒子測試留言',created_at:'2026-10-01T03:00:00Z'}],8:[{id:1,senior_id:3,family_member_id:8,sender_role:'family',content:'兒子測試留言',created_at:'2026-10-01T01:00:00Z'}],9:[{id:2,senior_id:3,family_member_id:9,sender_role:'family',content:'女兒測試留言',created_at:'2026-10-01T02:00:00Z'}]};
   globalThis.fetch=async(url,options)=>{
@@ -46,17 +47,18 @@ test('real bound authorized rooms keep names, relationships and separate histori
   await render();await settle();assert.doesNotMatch(host.textContent,/未授權|未讀/);
   assert.equal(host.querySelectorAll('.family-chat-person').length,3);
   assert.equal(host.querySelectorAll('.family-chat-quick-person').length,3);
-  const leftColumn=host.querySelector('.family-chat-left');
-  assert.ok(leftColumn.querySelector('.family-chat-quick'));
-  assert.ok(leftColumn.querySelector('.family-chat-list'));
-  assert.equal(host.querySelector('.family-chat-grid').lastElementChild.classList.contains('family-chat-thread'),true);
+  assert.ok(host.querySelector('.family-family-card'));
+  assert.ok(host.querySelector('.family-quick-actions'));
+  assert.ok(host.querySelector('.family-chat-list'));
+  assert.ok(host.querySelector('.family-chat-stage'));
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人動態|尚未串接/);
   assert.match(host.querySelector('.family-chat-intro').textContent,/已連結 3 位家人|家人聯絡/);
   assert.ok(host.querySelector('.family-chat-quick-person img'));
   const phone=host.querySelector('button[aria-label="打電話給兒子測試甲，通話功能尚未連線"]');assert.equal(phone.disabled,true);
   await act(async()=>phone.click());assert.equal(host.querySelector('textarea'),null);
   await click('測試甲');assert.match(host.querySelector('ol').textContent,/兒子測試留言/);assert.doesNotMatch(host.querySelector('ol').textContent,/女兒測試留言/);
   await click('測試乙');assert.match(host.querySelector('ol').textContent,/女兒測試留言/);
-  assert.equal(host.querySelector('h2'),document.activeElement);
+  assert.equal(host.querySelector('.family-chat-thread h2'),document.activeElement);
   await click('測試丙');assert.match(host.querySelector('ol').textContent,/另一位兒子測試留言/);assert.doesNotMatch(host.querySelector('ol').textContent,/女兒測試留言/);
 });
 test('empty message blocked; reply uses selected identity and persists after reload',async()=>{
@@ -76,7 +78,7 @@ test('failed send preserves text and allows retry without false success',async()
 test('duplicate lock and switching rooms cannot send or apply replies to wrong family',async()=>{
   await render();await click('測試甲');await input('甲的回覆');hold=true;await click('傳送');await click('傳送');assert.equal(posts().length,1);
   await click('測試乙');await act(async()=>{hold=false;release();});
-  assert.match(host.querySelector('h2').textContent,/測試乙/);assert.doesNotMatch(host.querySelector('ol').textContent,/甲的回覆/);assert.equal(host.querySelector('textarea').value,'');
+  assert.match(host.querySelector('.family-chat-thread h2').textContent,/測試乙/);assert.doesNotMatch(host.querySelector('ol').textContent,/甲的回覆/);assert.equal(host.querySelector('textarea').value,'');
 });
 test('revocation clears thread and draft; identity remount clears previous state',async()=>{
   await render();await click('測試甲');await input('未送出草稿');allowed=false;
@@ -117,4 +119,26 @@ test('slow messages from an unmounted identity cannot restore the previous room 
   holdMessageReads=false;await render(4);
   await act(async()=>messageReadReleases.splice(0).forEach(resolve=>resolve()));await settle();
   assert.doesNotMatch(host.textContent,/兒子測試留言|女兒測試留言|另一位兒子測試留言/);
+});
+
+test('four dashboard sections keep family invitation, contact management and honest unavailable modes distinct',async()=>{
+  await render();
+  assert.ok(host.querySelector('.family-family-card'));
+  assert.ok(host.querySelector('.family-quick-actions'));
+  assert.ok(host.querySelector('.family-chat-list'));
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人動態.*尚未串接/s);
+  await click('邀請家人');assert.equal(invites,1);assert.equal(manages,0);
+  await act(async()=>host.querySelector('.family-chat-add-contact').click());assert.equal(manages,1);assert.equal(invites,1);
+  await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('撥打電話')).click());
+  assert.equal(callsStarted,1);
+  await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('視訊通話')).click());
+  assert.match(host.querySelector('.family-contact-guidance').textContent,/視訊通話尚未開放.*不會顯示假的接通狀態/s);
+  await act(async()=>host.querySelector('.family-chat-quick-person').click());
+  assert.match(host.querySelector('.family-contact-guidance').textContent,/測試甲的視訊通話尚未開放/);
+  assert.equal(host.querySelector('textarea'),null);
+  await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('傳送訊息')).click());
+  await act(async()=>host.querySelector('.family-chat-quick-person').click());
+  assert.ok(host.querySelector('textarea'));
+  await click('返回家人動態');
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人動態.*尚未串接/s);
 });

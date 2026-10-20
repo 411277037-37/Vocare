@@ -1986,7 +1986,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (id === "settings") {
       return renderSettingsPage();
     }
-    if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} />;
+    if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} onManageContacts={startCallFlow} onCall={startCallFlow} />;
     if (id === "memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
     if (id === "device") return renderDevicePage();
     const info = sectionInfo[id];
