@@ -44,7 +44,7 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await page.setViewportSize({ width: 1440, height: 900 });
   await login(page, senior);
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
-  await expect(page.locator(".profile-chip .profile-avatar img")).toBeVisible();
+  await expect(page.locator(".account-menu-summary .account-menu-avatar img")).toBeVisible();
   await expect(page.locator("#family-group")).toHaveCount(0);
   await expect(page.locator(".today-health-grid")).toContainText("今日用藥");
   await expect(page.locator(".today-family-message")).toContainText(/合成.*留言/);
