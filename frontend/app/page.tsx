@@ -1536,7 +1536,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             <h1 id="today-overview-title">今天過得好嗎？</h1>
             <p>慢慢來就好，今天的重要照護與家人留言都整理在這裡。</p>
           </div>
-          <div className="today-overview-decoration" aria-hidden="true" />
         </section>
 
         <div className={"voice-hero-button today-overview-voice " + wakeStatus}>
