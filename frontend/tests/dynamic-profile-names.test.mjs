@@ -100,13 +100,17 @@ test.afterEach(async () => {
   await window.happyDOM.abort();
 });
 
-test('senior sidebar displays the authenticated profile name and initial', async () => {
+test('senior account menu displays the authenticated profile name and initial outside the sidebar', async () => {
   await mount();
   await clickByLabel('更多功能');
-  const profile = container.querySelector('.dashboard-shell:not(.family-portal) .profile-chip');
-  assert.ok(profile);
-  assert.equal(profile.querySelector('span').textContent, '林');
-  assert.match(profile.querySelector('strong').textContent, /^(早安|午安|晚安)，林奶奶$/);
+  const sidebar = container.querySelector('.senior-dashboard > .sidebar');
+  const account = container.querySelector('.account-menu-summary');
+  assert.ok(sidebar);
+  assert.equal(sidebar.querySelector('.profile-chip'), null);
+  assert.ok(account);
+  assert.equal(account.querySelector('.account-menu-avatar > span').textContent, '林');
+  assert.match(account.querySelector('strong').textContent, /^(早安|午安|晚安)，林奶奶$/);
+  assert.equal(account.querySelector('small').textContent, '帳號與登入');
   assert.doesNotMatch(container.textContent, /午安，子昂|吳爸爸/);
 });
 
@@ -117,6 +121,8 @@ test('family identity and selected senior name update from real profile lists', 
   await mount();
 
   const familyProfile = container.querySelector('.family-sidebar .profile-chip');
+  assert.equal(container.querySelector('.account-menu-summary'), null);
+  assert.equal(container.querySelector('.account-menu > summary').textContent, '帳號與登入');
   assert.equal(familyProfile.querySelector('span').textContent, '陳');
   assert.equal(familyProfile.querySelector('strong').textContent, '陳美玲');
   assert.equal(familyProfile.querySelector('small').textContent, '林奶奶 的主要家屬');
