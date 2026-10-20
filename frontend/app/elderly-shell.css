@@ -1,0 +1,216 @@
+/* Shared elderly navigation shell and authenticated account entry. */
+.account-menu:has(> .account-menu-summary) {
+  border-color: #dbe4e9;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 10px 28px rgba(42, 65, 82, .11);
+  backdrop-filter: blur(14px);
+}
+.account-menu > .account-menu-summary {
+  min-width: min(15.5rem, calc(100vw - 24px));
+  min-height: 64px;
+  padding: 7px 10px;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  color: #293f50;
+  cursor: pointer;
+}
+.account-menu > .account-menu-summary::-webkit-details-marker { display: none; }
+.account-menu-avatar.profile-avatar {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #c8dce7;
+  background: #dcecf4;
+  color: #315f7c;
+  font-size: 1.05rem;
+}
+.account-menu-identity {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  text-align: left;
+}
+.account-menu-identity strong,
+.account-menu-identity small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.account-menu-identity strong { font-size: .88rem; line-height: 1.3; }
+.account-menu-identity small { color: #5b6f7d; font-size: .7rem; font-weight: 750; }
+.account-menu-chevron {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef3f6;
+  color: #527087;
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: transform .18s ease;
+}
+.account-menu[open] > .account-menu-summary {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid #dce5ea;
+  background: #fff;
+}
+.account-menu[open] .account-menu-chevron { transform: rotate(180deg); }
+.account-menu:has(> .account-menu-summary)[open] > .account-bar { background: #f4f8fa; }
+
+@media (min-width: 921px) {
+  .senior-dashboard {
+    min-height: 100svh;
+    padding: 18px;
+    grid-template-columns: clamp(250px, 17vw, 286px) minmax(0, 1fr);
+    gap: clamp(16px, 1.5vw, 24px);
+    background: #f2f5f6;
+  }
+  .senior-dashboard > .sidebar {
+    position: sticky;
+    top: 18px;
+    height: calc(100svh - 36px);
+    min-height: 0;
+    padding: 24px 17px 17px;
+    border: 1px solid #dce5ea;
+    border-radius: 30px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(41, 64, 80, .1);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .senior-dashboard > .sidebar .sidebar-brand {
+    position: relative;
+    min-width: 0;
+    margin: 0 3px 13px;
+    padding: 4px 9px 22px;
+    gap: 12px;
+    border-bottom: 1px solid #e2e9ed;
+    color: #293f50;
+  }
+  .senior-dashboard > .sidebar .brand-logo {
+    width: 48px;
+    height: 48px;
+  }
+  .senior-dashboard > .sidebar .sidebar-brand-copy {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .senior-dashboard > .sidebar .sidebar-brand-copy strong {
+    font-size: 1.42rem;
+    line-height: 1;
+    letter-spacing: -.035em;
+  }
+  .senior-dashboard > .sidebar .sidebar-brand-copy small {
+    color: #667985;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+  }
+  .senior-dashboard > .sidebar nav {
+    min-width: 0;
+    gap: 5px;
+  }
+  .senior-dashboard > .sidebar nav button {
+    min-height: 52px;
+    height: auto;
+    padding: 10px 13px;
+    border-radius: 17px;
+    color: #4e6a7d;
+    line-height: 1.3;
+  }
+  .senior-dashboard > .sidebar nav button:hover { background: #f0f4f6; }
+  .senior-dashboard > .sidebar nav button.active {
+    color: #315f7c;
+    background: #e8f0f5;
+  }
+  .senior-dashboard > .sidebar nav button.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 4px;
+    height: 28px;
+    border-radius: 999px;
+    background: #426f8b;
+  }
+  .senior-dashboard > .sidebar nav svg {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 auto;
+  }
+  .senior-dashboard > .sidebar .senior-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 22px;
+    gap: 9px;
+  }
+  .senior-dashboard > .sidebar .sidebar-help-card {
+    padding: 15px 13px;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 9px;
+    border-color: #dce4e8;
+    border-radius: 20px;
+    background: #f0f2f3;
+  }
+  .senior-dashboard > .sidebar .sidebar-help-icon {
+    width: 34px;
+    height: 34px;
+    background: #dce8ed;
+    color: #52758b;
+  }
+  .senior-dashboard > .sidebar .sidebar-help-card h2 { margin-bottom: 10px; }
+  .senior-dashboard > .sidebar .sidebar-help-card p { margin-bottom: 8px; }
+  .senior-dashboard > .sidebar .sidebar-footer {
+    padding-top: 9px;
+    border-color: #e1e8ec;
+  }
+  .senior-dashboard > .sidebar .back-face {
+    min-height: 48px;
+    margin-top: 0;
+    border-radius: 15px;
+    color: #315f7c;
+  }
+  .senior-dashboard > .sidebar .back-face:hover { background: #eef3f6; }
+  .senior-dashboard > .dashboard-content {
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .account-menu:has(+ .app-shell .senior-dashboard) { top: 20px; right: 24px; }
+
+  @container (max-width: 50rem) {
+    .today-health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+
+@media (max-width: 920px) {
+  .account-menu > .account-menu-summary {
+    min-width: min(14rem, calc(100vw - 24px));
+    min-height: 56px;
+    grid-template-columns: 40px minmax(0, 1fr) 24px;
+    gap: 8px;
+    padding: 7px 9px;
+  }
+  .account-menu-avatar.profile-avatar { width: 40px; height: 40px; font-size: .92rem; }
+  .account-menu-identity strong { font-size: .8rem; }
+  .account-menu-identity small { font-size: .66rem; }
+  .account-menu-chevron { width: 24px; height: 24px; }
+}
+
+@media (max-width: 480px) {
+  .account-menu > .account-menu-summary {
+    min-width: min(12.5rem, calc(100vw - 24px));
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+  .account-menu-avatar.profile-avatar { width: 38px; height: 38px; }
+  .account-menu-chevron { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-menu-chevron { transition: none; }
+}

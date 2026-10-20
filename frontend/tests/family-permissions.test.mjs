@@ -512,7 +512,10 @@ test('device dashboard never invents scan, sound, movement or sync data without 
 test('overview hides companion preview while return retains the real home controls', async () => {
   await act(async () => root.render(createElement(AuthenticatedPage)));
   await click('更多功能');
-  assert.ok(container.querySelector('.dashboard-shell'));
+  const seniorShell = container.querySelector('.dashboard-shell.senior-dashboard');
+  assert.ok(seniorShell);
+  assert.equal(seniorShell.querySelector('.sidebar .profile-chip'), null);
+  assert.match(container.querySelector('.account-menu-summary').textContent, /測試長者.*帳號與登入/s);
   assert.doesNotMatch(container.querySelector('.sidebar nav').textContent, /陪伴與活動/);
   assert.doesNotMatch(container.querySelector('.content-inner').textContent, /陪伴活動|聊天、放鬆與短問答/);
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '今日總覽');
