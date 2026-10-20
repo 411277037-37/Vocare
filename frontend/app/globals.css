@@ -163,7 +163,7 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
   right: 0;
   width: min(82%, 1160px);
   height: clamp(560px, 72vh, 760px);
-  background: url("/today-overview-window-light.jpg") 60% 66% / cover no-repeat;
+  background: url("/today-overview-window-light.jpg") 60% 70% / cover no-repeat;
   filter: saturate(.82) contrast(.94) brightness(1.03);
   opacity: .86;
   -webkit-mask-image: radial-gradient(ellipse 88% 82% at 88% 16%, #000 0 42%, rgba(0,0,0,.78) 57%, transparent 82%);
@@ -176,7 +176,7 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .today-overview .eyebrow { color: #53738b; }
 .today-overview-hero { position: relative; min-width: 0; min-height: 230px; display: grid; grid-template-columns: minmax(0,1fr); align-items: center; padding: clamp(28px,3.5vw,48px) clamp(8px,1vw,16px) 30px; }
 .today-overview-hero-copy { position: relative; z-index: 2; width: min(760px, 100%); min-width: 0; }
-.today-overview-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.today-overview-meta { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 10px; }
 .today-overview-meta .eyebrow { margin: 0; }
 .today-overview-meta .api-status-chip { margin: 0; opacity: .76; font-size: .72rem; background: rgba(232,240,245,.8); color: #587287; }
 .today-overview-meta .api-status-chip i { background: #7896aa; }
@@ -254,6 +254,9 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .today-checkin-entry .daily-checkin button[aria-pressed="true"] { border-color: #527a96; background: #e3eef5; }
 .today-checkin-entry .daily-checkin button:focus-visible { outline-color: #315c7a; }
 
+@media (min-width: 921px) {
+  .today-overview-shell .content-inner { padding-top: 10px; }
+}
 @media (max-width: 1100px) {
   .today-health-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
@@ -266,7 +269,7 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
   .today-overview-shell .dashboard-content::before {
     width: 100%;
     height: 430px;
-    background-position: 66% 62%;
+    background-position: 66% 66%;
     opacity: .38;
     -webkit-mask-image: radial-gradient(ellipse 82% 72% at 100% 0%, #000 0 34%, rgba(0,0,0,.62) 54%, transparent 82%);
     mask-image: radial-gradient(ellipse 82% 72% at 100% 0%, #000 0 34%, rgba(0,0,0,.62) 54%, transparent 82%);
