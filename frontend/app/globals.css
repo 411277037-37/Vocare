@@ -146,12 +146,36 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .today-overview-shell > .sidebar nav button { color: #526878; }
 .today-overview-shell > .sidebar nav button:hover { background: #edf4f8; color: #315c7a; }
 .today-overview-shell > .sidebar nav button.active { background: #e3eef5; color: #315c7a; }
-.today-overview-shell, .today-overview-shell .dashboard-content { background: #f4f8fb; }
-.today-overview-shell .dashboard-content { background-image: radial-gradient(circle at 92% 4%,rgba(202,224,236,.38),transparent 28rem); }
+.today-overview-shell { background: #f2f5f6; }
+.today-overview-shell .dashboard-content {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(circle at 16% 4%, rgba(255,255,255,.82), transparent 31rem),
+    linear-gradient(145deg, #f9f7f2 0%, #f6f3ec 54%, #f0f3f2 100%);
+}
+.today-overview-shell .dashboard-content::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: min(82%, 1160px);
+  height: clamp(560px, 72vh, 760px);
+  background: url("/today-overview-window-light.jpg") 60% 66% / cover no-repeat;
+  filter: saturate(.82) contrast(.94) brightness(1.03);
+  opacity: .86;
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 88% 16%, #000 0 42%, rgba(0,0,0,.78) 57%, transparent 82%);
+  mask-image: radial-gradient(ellipse 88% 82% at 88% 16%, #000 0 42%, rgba(0,0,0,.78) 57%, transparent 82%);
+  pointer-events: none;
+}
+.today-overview-shell .dashboard-content > .mobile-header,
+.today-overview-shell .dashboard-content > .content-inner { position: relative; z-index: 1; }
 .today-overview { --overview-ink:#20384c; --overview-muted:#637786; --overview-accent:#527a96; --overview-line:rgba(90,125,150,.12); min-width: 0; display: grid; gap: 16px; color: var(--overview-ink); }
 .today-overview .eyebrow { color: #53738b; }
-.today-overview-hero { position: relative; isolation: isolate; min-width: 0; min-height: 210px; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) minmax(190px,28%); align-items: center; gap: 24px; padding: clamp(24px,3vw,36px); border: 1px solid rgba(104,142,166,.09); border-radius: 28px; background: linear-gradient(120deg,rgba(255,255,255,.98),rgba(232,243,249,.94)); box-shadow: 0 14px 40px rgba(49,95,130,.07); }
-.today-overview-hero-copy { position: relative; z-index: 2; min-width: 0; }
+.today-overview-hero { position: relative; min-width: 0; min-height: 230px; display: grid; grid-template-columns: minmax(0,1fr); align-items: center; padding: clamp(28px,3.5vw,48px) clamp(8px,1vw,16px) 30px; }
+.today-overview-hero-copy { position: relative; z-index: 2; width: min(760px, 100%); min-width: 0; }
 .today-overview-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .today-overview-meta .eyebrow { margin: 0; }
 .today-overview-meta .api-status-chip { margin: 0; opacity: .76; font-size: .72rem; background: rgba(232,240,245,.8); color: #587287; }
@@ -163,25 +187,6 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .today-overview-greeting { margin: 20px 0 5px; color: #315c7a; font-size: clamp(1rem,1.4vw,1.2rem); font-weight: 850; }
 .today-overview-hero h1 { margin: 0; color: #18334a; font-size: clamp(2.25rem,4.4vw,4rem); font-weight: 850; line-height: 1.02; letter-spacing: -.055em; }
 .today-overview-hero-copy > p:last-child { max-width: 650px; margin: 12px 0 0; color: var(--overview-muted); line-height: 1.55; }
-.today-overview-decoration {
-  position: absolute;
-  z-index: 0;
-  inset: -1px -1px -1px auto;
-  width: min(52%, 620px);
-  min-height: 0;
-  border-radius: 0 28px 28px 0;
-  background-image:
-    linear-gradient(90deg, #f7fbfd 0%, rgba(247,251,253,.91) 17%, rgba(247,251,253,.42) 46%, rgba(247,251,253,.08) 76%),
-    linear-gradient(180deg, rgba(236,245,249,.16), rgba(217,233,240,.28)),
-    url("/today-overview-window-light.jpg");
-  background-position: center, center, 58% 69%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  box-shadow: inset 24px 0 36px rgba(244,249,251,.35);
-  filter: saturate(.72) contrast(.92);
-  opacity: .74;
-  pointer-events: none;
-}
 .today-overview .today-overview-voice, .today-overview .today-overview-voice.standby, .today-overview .today-overview-voice.awake, .today-overview .today-overview-voice.denied, .today-overview .today-overview-voice.unsupported { width: min(360px,100%); min-height: 64px; display: block; justify-self: start; padding: 6px; background: linear-gradient(135deg,#315f82,#527f9e); color: white; box-shadow: 0 15px 35px rgba(49,95,130,.2); }
 .today-overview .today-overview-voice .voice-hero-main { width: 100%; min-height: 52px; grid-template-columns: 42px minmax(0,1fr); gap: 9px; padding: 5px 10px; }
 .today-overview .today-overview-voice .voice-hero-main > span { width: 42px; height: 42px; border-radius: 15px; }
@@ -253,20 +258,20 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
   .today-health-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 920px) {
-  .today-overview-hero { grid-template-columns: minmax(0,1fr) 170px; }
+  .today-overview-hero { grid-template-columns: minmax(0,1fr); }
   .today-overview-info-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .today-overview { gap: 13px; }
-  .today-overview-hero { min-height: 0; grid-template-columns: 1fr; padding: 21px 18px; border-radius: 24px; }
-  .today-overview-decoration {
-    inset: -1px -12% -1px auto;
-    width: 68%;
-    min-height: 0;
-    border-radius: 0 24px 24px 0;
-    background-position: center, center, 60% 66%;
-    opacity: .28;
+  .today-overview-shell .dashboard-content::before {
+    width: 100%;
+    height: 430px;
+    background-position: 66% 62%;
+    opacity: .38;
+    -webkit-mask-image: radial-gradient(ellipse 82% 72% at 100% 0%, #000 0 34%, rgba(0,0,0,.62) 54%, transparent 82%);
+    mask-image: radial-gradient(ellipse 82% 72% at 100% 0%, #000 0 34%, rgba(0,0,0,.62) 54%, transparent 82%);
   }
+  .today-overview-hero { min-height: 0; grid-template-columns: 1fr; padding: 21px 8px; }
   .today-overview-hero-copy { padding-right: 12%; }
   .today-overview-meta { align-items: flex-start; flex-direction: column; }
   .today-overview-greeting { margin-top: 15px; }
