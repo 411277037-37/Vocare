@@ -8,6 +8,7 @@ import "./family-messaging.css";
 import "./profile-avatar.css";
 import "./family-contact-settings.css";
 import "./memory-moments.css";
+import "./device-management.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

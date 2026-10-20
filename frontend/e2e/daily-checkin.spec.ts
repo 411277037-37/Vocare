@@ -94,15 +94,29 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   const deviceEntry = page.locator('.sidebar nav button[aria-label="機器人與裝置"]');
   await deviceEntry.focus();
   await page.keyboard.press("Enter");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopScan = page.locator(".device-scan-card");
+  const desktopSide = page.locator(".device-dashboard-side");
+  await expect(desktopScan).toBeVisible();
+  await expect(desktopSide).toBeVisible();
+  await expect.poll(async () => {
+    const scanBox = await desktopScan.boundingBox();
+    const sideBox = await desktopSide.boundingBox();
+    return Boolean(scanBox && sideBox && Math.abs(scanBox.y - sideBox.y) <= 1 && sideBox.x > scanBox.x + scanBox.width);
+  }).toBe(true);
+  const deviceAxe = await new AxeBuilder({ page }).include('[aria-label="裝置管理中心"]').analyze();
+  expect(deviceAxe.violations.filter(violation => ['critical', 'serious'].includes(violation.impact ?? '')).map(violation => violation.id)).toEqual([]);
   for (const scale of [1, 2]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(factor => { document.documentElement.style.fontSize = `${factor * 100}%`; }, scale);
     await expect(page.locator('.sidebar nav .active')).toHaveAttribute('aria-label', '機器人與裝置');
     const deviceCenter = page.locator('[aria-label="裝置管理中心"]');
     await expect(deviceCenter).toBeVisible();
-    for (const title of ['裝置狀態', '移動與視野', '離線與同步']) {
+    for (const title of ['環境即時掃描', '機器人目前狀態', '聲音感知', '自主移動']) {
       await expect(deviceCenter.getByRole('heading', {name:title, exact:true})).toBeVisible();
     }
+    await expect(deviceCenter).toContainText('尚未取得 LiDAR 掃描資料');
+    await expect(deviceCenter).not.toContainText('正在掃描');
     await expect(page.locator('.section-card')).toHaveCount(0);
     expect(await page.locator('.content-inner').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     const movementControls = deviceCenter.locator('.device-direction-pad button');
