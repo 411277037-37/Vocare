@@ -53,6 +53,24 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await page.getByRole("button", { name: "家人聯絡", exact: true }).click();
   const chat = page.getByRole("region", { name: "家人聊天室", exact: true });
   await expect(chat.getByText("合成未授權")).toHaveCount(0);
+  await expect(chat.locator(".family-family-card")).toBeVisible();
+  await expect(chat.locator(".family-quick-actions")).toBeVisible();
+  await expect(chat.locator(".family-chat-list")).toBeVisible();
+  await expect(chat.locator(".family-chat-stage")).toContainText("家人動態");
+  await expect(chat.locator(".family-chat-stage")).toContainText("尚未串接");
+  await expect.poll(async () => {
+    const [familyCard, quickCard, recentCard, stageCard] = await Promise.all([
+      chat.locator(".family-family-card").boundingBox(),
+      chat.locator(".family-quick-actions").boundingBox(),
+      chat.locator(".family-chat-list").boundingBox(),
+      chat.locator(".family-chat-stage").boundingBox(),
+    ]);
+    return familyCard !== null && quickCard !== null && recentCard !== null && stageCard !== null
+      && Math.abs(familyCard.y - quickCard.y) <= 1
+      && recentCard.y >= familyCard.y + familyCard.height
+      && stageCard.y >= quickCard.y + quickCard.height
+      && stageCard.y < recentCard.y;
+  }).toBe(true);
   const sonRoom = chat.locator(".family-chat-person").filter({ hasText: "合成家人甲" });
   const daughterRoom = chat.locator(".family-chat-person").filter({ hasText: "合成家人乙" });
   await expect(chat.locator(".family-chat-person")).toHaveCount(3);
@@ -60,16 +78,9 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await expect(chat.getByRole("region", { name: "快速選擇家人" }).getByRole("button", { name: "查看與合成家人甲的對話" }).locator("img")).toBeVisible();
   await expect(chat.getByRole("button", { name: "打電話給兒子合成家人甲，通話功能尚未連線" })).toBeDisabled();
   await sonRoom.focus(); await page.keyboard.press("Enter");
-  await expect(chat.getByRole("heading", { level: 2 })).toHaveText("合成家人甲（兒子）");
+  await expect(chat.getByRole("heading", { name: "合成家人甲（兒子）" })).toBeVisible();
   await expect(chat.getByRole("list", { name: "歷史訊息" })).toHaveText(/合成兒子留言/);
   await expect(chat.locator(".family-chat-quick-list")).toHaveCSS("flex-wrap", "nowrap");
-  await expect.poll(async () => {
-    const [quick, thread] = await Promise.all([
-      chat.locator(".family-chat-quick").boundingBox(),
-      chat.locator(".family-chat-thread").boundingBox(),
-    ]);
-    return quick !== null && thread !== null && Math.abs(quick.y - thread.y) <= 1;
-  }).toBe(true);
   await expect.poll(async () => {
     const composer = await chat.locator(".family-chat-composer").boundingBox();
     return composer !== null && composer.y + composer.height <= 900;
@@ -100,7 +111,7 @@ test("family messaging: real separate rooms, persisted replies and accessible re
       writeFileSync(`e2e-artifacts/axe-family-${width}-${scale}.json`, JSON.stringify(findings.map(v => ({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))));
       expect(findings.map(v => v.id)).toEqual([]);
       if (width === 390) {
-        await chat.getByRole('button', { name: '返回家人列表' }).click();
+        await chat.getByRole('button', { name: '返回家人動態' }).click();
         await expect(sonRoom).toBeVisible();
         await sonRoom.focus(); await page.keyboard.press('Enter');
       }

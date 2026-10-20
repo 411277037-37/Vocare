@@ -550,7 +550,7 @@ test('family messaging replaces old cards and keeps overview medication and shar
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '家人聯絡');
   assert.equal(container.querySelector('.section-card'), null);
   assert.match(container.textContent, /目前沒有已連結且開啟留言分享的家人/);
-  await click('前往帳號與登入');
+  await click('邀請家人');
   assert.equal(container.querySelector('.account-menu').open, true);
   await click('設定與隱私');
   assert.ok(container.querySelector('[data-family-permissions]'));
