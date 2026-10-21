@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import test from "node:test";
 
 const fontPath = new URL("../public/fonts/source-han-serif/SourceHanSerifTW-VF.woff2", import.meta.url);
 const licensePath = new URL("../public/fonts/source-han-serif/LICENSE.txt", import.meta.url);
 const globalsPath = new URL("../app/globals.css", import.meta.url);
 const layoutPath = new URL("../app/layout.tsx", import.meta.url);
+const stylesPath = new URL("../app/", import.meta.url);
 
 test("ships and globally applies the Source Han Serif Taiwan webfont", async () => {
   const [font, fontStats, license, globals, layout] = await Promise.all([
@@ -21,7 +22,27 @@ test("ships and globally applies the Source Han Serif Taiwan webfont", async () 
   assert.match(license, /SIL OPEN FONT LICENSE Version 1\.1/);
   assert.match(globals, /@font-face\s*\{[\s\S]*font-family: "Source Han Serif TW";[\s\S]*font-weight: 250 900;[\s\S]*font-display: swap;/);
   assert.match(globals, /html \{ font-family: var\(--font-vocare\); \}/);
+  assert.match(globals, /--font-weight-body:\s*500;/);
+  assert.match(globals, /--font-weight-action:\s*600;/);
+  assert.match(globals, /--font-weight-title:\s*700;/);
+  assert.match(globals, /body \{ font-family: inherit; font-weight: var\(--font-weight-body\);/);
   assert.match(globals, /button, input, textarea, select \{ font: inherit;/);
   assert.doesNotMatch(layout, /next\/font|Geist/);
   assert.match(layout, /<html lang="zh-Hant-TW">/);
+});
+
+test("uses the shared readability scale instead of legacy extra-heavy weights", async () => {
+  const entries = await readdir(stylesPath);
+  const styles = (await Promise.all(
+    entries.filter((entry) => entry.endsWith(".css")).map((entry) => readFile(new URL(entry, stylesPath), "utf8")),
+  )).join("\n");
+  const smallSizes = [...styles.matchAll(/font-size:\s*\.(\d+)rem/g)]
+    .map((match) => Number(`0.${match[1]}`))
+    .filter((size) => size < 0.75);
+
+  assert.doesNotMatch(styles, /font-weight:\s*(?:720|750|800|820|850|880|900|950);/);
+  assert.deepEqual(smallSizes, [0.55]);
+  assert.match(styles, /:where\(h1,\s*h2,\s*h3\) \{ font-weight: var\(--font-weight-title\); \}/);
+  assert.match(styles, /button,\s*summary \{ font-weight:\s*var\(--font-weight-action\); \}/);
+  assert.match(styles, /small \{ min-width:\s*0; font-size:\s*max\(\.75rem,\s*\.8em\); font-weight:\s*var\(--font-weight-body\);/);
 });

@@ -39,7 +39,7 @@
   overflow-wrap: anywhere;
 }
 .account-menu-identity strong { font-size: .88rem; line-height: 1.3; }
-.account-menu-identity small { color: #5b6f7d; font-size: .7rem; font-weight: 750; }
+.account-menu-identity small { color: #5b6f7d; font-size: .75rem; font-weight: var(--font-weight-action); }
 .account-menu-chevron {
   width: 28px;
   height: 28px;
@@ -110,8 +110,8 @@
   }
   .senior-dashboard > .sidebar .sidebar-brand-copy small {
     color: #667985;
-    font-size: .72rem;
-    font-weight: 750;
+    font-size: .75rem;
+    font-weight: var(--font-weight-action);
     letter-spacing: .08em;
   }
   .senior-dashboard > .sidebar nav {
@@ -198,7 +198,7 @@
   }
   .account-menu-avatar.profile-avatar { width: 40px; height: 40px; font-size: .92rem; }
   .account-menu-identity strong { font-size: .8rem; }
-  .account-menu-identity small { font-size: .66rem; }
+  .account-menu-identity small { font-size: .75rem; }
   .account-menu-chevron { width: 24px; height: 24px; }
 }
 
