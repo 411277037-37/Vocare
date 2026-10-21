@@ -23,21 +23,20 @@
   pointer-events: none;
 }
 .family-chat::before {
-  inset: -1.5rem 0 auto 14%;
-  height: min(52rem, 82dvh);
-  background: url("/today-overview-window-light.jpg") right 38% / cover no-repeat;
-  opacity: .18;
-  filter: saturate(.4) contrast(.8) brightness(1.14) blur(5px);
-  transform: scale(1.025);
+  inset: -2rem 0 auto 18%;
+  height: min(58rem, 90dvh);
+  background: url("/today-overview-window-light.jpg") right -1.5rem top -6rem / min(52rem, 70vw) auto no-repeat;
+  opacity: .4;
+  filter: saturate(.62) contrast(.9) brightness(1.08) blur(1.5px);
   transform-origin: top right;
-  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 84% 8%, #000 0 24%, rgba(0, 0, 0, .76) 40%, rgba(0, 0, 0, .24) 62%, transparent 82%);
-  mask-image: radial-gradient(ellipse 78% 74% at 84% 8%, #000 0 24%, rgba(0, 0, 0, .76) 40%, rgba(0, 0, 0, .24) 62%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 86% 84% at 88% 4%, #000 0 34%, rgba(0, 0, 0, .85) 48%, rgba(0, 0, 0, .38) 67%, transparent 88%);
+  mask-image: radial-gradient(ellipse 86% 84% at 88% 4%, #000 0 34%, rgba(0, 0, 0, .85) 48%, rgba(0, 0, 0, .38) 67%, transparent 88%);
 }
 .family-chat::after {
   inset: -3rem 0 -3rem;
   background:
-    radial-gradient(ellipse 92% 68% at 76% 9%, rgba(255, 252, 243, .92) 0%, rgba(249, 243, 230, .58) 42%, transparent 74%),
-    radial-gradient(ellipse 72% 54% at 18% 46%, rgba(255, 255, 255, .68), transparent 72%);
+    radial-gradient(ellipse 92% 68% at 76% 9%, rgba(255, 252, 243, .38) 0%, rgba(249, 243, 230, .14) 44%, transparent 74%),
+    radial-gradient(ellipse 72% 54% at 18% 46%, rgba(255, 255, 255, .52), transparent 72%);
 }
 .family-chat * { box-sizing: border-box; }
 .family-chat button { min-height: 44px; font: inherit; cursor: pointer; }
@@ -487,16 +486,18 @@
 @container (max-width: 40rem) {
   .family-chat { padding: clamp(1.5rem, 7vw, 2.25rem) 0 0; }
   .family-chat::before {
-    inset: -1rem 0 auto 14%;
-    height: 26rem;
-    opacity: .1;
-    filter: saturate(.36) contrast(.8) brightness(1.15) blur(6px);
+    inset: -.75rem 0 auto 24%;
+    height: 28rem;
+    background-position: right -1rem top -3rem;
+    background-size: 28rem auto;
+    opacity: .16;
+    filter: saturate(.45) contrast(.84) brightness(1.12) blur(3px);
   }
   .family-chat::after {
     inset: -2rem 0 -2rem;
     background:
-      radial-gradient(ellipse 105% 58% at 78% 4%, rgba(255, 252, 244, .9), rgba(248, 242, 230, .5) 48%, transparent 78%),
-      radial-gradient(ellipse 80% 48% at 12% 38%, rgba(255, 255, 255, .72), transparent 76%);
+      radial-gradient(ellipse 105% 58% at 78% 4%, rgba(255, 252, 244, .7), rgba(248, 242, 230, .32) 48%, transparent 78%),
+      radial-gradient(ellipse 80% 48% at 12% 38%, rgba(255, 255, 255, .68), transparent 76%);
   }
   .family-family-card,
   .family-quick-actions,
