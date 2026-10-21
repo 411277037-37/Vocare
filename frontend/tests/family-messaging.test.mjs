@@ -52,7 +52,9 @@ test('real bound authorized rooms keep names, relationships and separate histori
   assert.ok(host.querySelector('.family-chat-list'));
   assert.ok(host.querySelector('.family-chat-stage'));
   assert.match(host.querySelector('.family-chat-stage').textContent,/家人動態|尚未串接/);
-  assert.match(host.querySelector('.family-chat-intro').textContent,/已連結 3 位家人|家人聯絡/);
+  assert.match(host.querySelector('.family-chat > .family-chat-intro').textContent,/已連結 3 位家人|家人聯絡/);
+  assert.equal(host.querySelector('.family-family-card .family-chat-intro'),null);
+  assert.equal(host.querySelector('.family-family-card').getAttribute('aria-labelledby'),'family-list-title');
   assert.ok(host.querySelector('.family-chat-quick-person img'));
   const phone=host.querySelector('button[aria-label="打電話給兒子測試甲，通話功能尚未連線"]');assert.equal(phone.disabled,true);
   await act(async()=>phone.click());assert.equal(host.querySelector('textarea'),null);
