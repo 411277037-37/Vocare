@@ -43,6 +43,20 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   const page = senior.page;
   await page.setViewportSize({ width: 1440, height: 900 });
   await login(page, senior);
+  const fontState = await page.evaluate(async () => {
+    await document.fonts.load('400 16px "Source Han Serif TW"', "臺灣家人聯絡");
+    const loadedFace = Array.from(document.fonts).some(font =>
+      font.family.includes("Source Han Serif TW") && font.status === "loaded",
+    );
+    return {
+      loadedFace,
+      bodyFamily: getComputedStyle(document.body).fontFamily,
+      buttonFamily: getComputedStyle(document.querySelector("button")!).fontFamily,
+    };
+  });
+  expect(fontState.loadedFace).toBe(true);
+  expect(fontState.bodyFamily).toContain("Source Han Serif TW");
+  expect(fontState.buttonFamily).toContain("Source Han Serif TW");
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await expect(page.locator(".account-menu-summary .account-menu-avatar img")).toBeVisible();
   await expect(page.locator("#family-group")).toHaveCount(0);

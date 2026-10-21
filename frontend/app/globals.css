@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Source Han Serif TW";
+  src: url("/fonts/source-han-serif/SourceHanSerifTW-VF.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 250 900;
+  font-display: swap;
+}
+
 :root {
+  --font-vocare: "Source Han Serif TW", "Noto Serif TC", "PMingLiU", serif;
   --paper: #f7f4ed;
   --surface: #fffdf8;
   --ink: #36333d;
@@ -16,9 +25,11 @@
 }
 
 * { box-sizing: border-box; }
+html { font-family: var(--font-vocare); }
 html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
-body { font-family: ui-rounded, "SF Pro Rounded", "Noto Sans TC", system-ui, sans-serif; }
-button, input { font: inherit; color: inherit; }
+body { font-family: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+code, pre, kbd, samp { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 button { cursor: pointer; }
 button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .app-shell { min-height: 100svh; }
