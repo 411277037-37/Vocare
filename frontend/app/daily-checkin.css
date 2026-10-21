@@ -1,11 +1,11 @@
 .daily-checkin { min-width: 0; margin-block: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow-wrap: anywhere; }
 .daily-checkin h2 { margin-top: 0; }
 .daily-checkin fieldset { min-width: 0; margin: 1rem 0 0; padding: .75rem; border: 1px solid var(--line); border-radius: 16px; }
-.daily-checkin legend { font-weight: 700; padding-inline: .4rem; }
+.daily-checkin legend { font-weight: var(--font-weight-action); padding-inline: .4rem; }
 .daily-checkin svg { width: 1.4em; height: 1.4em; vertical-align: middle; flex-shrink: 0; }
 .daily-checkin-options { display: flex; flex-wrap: wrap; gap: .6rem; }
 .daily-checkin button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; padding: .65rem 1rem; white-space: normal; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); font: inherit; }
-.daily-checkin button[aria-pressed="true"] { border-color: var(--violet-dark); background: var(--violet-soft); font-weight: 700; }
+.daily-checkin button[aria-pressed="true"] { border-color: var(--violet-dark); background: var(--violet-soft); font-weight: var(--font-weight-action); }
 .daily-checkin button:focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }
 .daily-checkin fieldset p { margin: .65rem 0 0; }
 

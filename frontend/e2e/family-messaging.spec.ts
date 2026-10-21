@@ -72,6 +72,32 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await expect(chat.locator(".family-chat-list")).toBeVisible();
   await expect(chat.locator(".family-chat-stage")).toContainText("家人動態");
   await expect(chat.locator(".family-chat-stage")).toContainText("尚未串接");
+  await expect(chat.locator(".family-chat-quick-person").first()).toBeVisible();
+  const typography = await chat.evaluate(() => {
+    const read = (selector: string) => {
+      const element = document.querySelector(selector);
+      if (!(element instanceof HTMLElement)) throw new Error(`Missing typography fixture: ${selector}`);
+      const style = getComputedStyle(element);
+      return { fontWeight: style.fontWeight, fontSize: Number.parseFloat(style.fontSize) };
+    };
+    return {
+      body: read("body"),
+      title: read(".family-chat-intro h1"),
+      navigation: read(".sidebar nav button"),
+      familyName: read(".family-chat-quick-person strong"),
+      invite: read(".family-chat-invite"),
+      helper: read(".family-chat-section-label span"),
+    };
+  });
+  expect({
+    body: typography.body.fontWeight,
+    title: typography.title.fontWeight,
+    navigation: typography.navigation.fontWeight,
+    familyName: typography.familyName.fontWeight,
+    invite: typography.invite.fontWeight,
+    helper: typography.helper.fontWeight,
+  }).toEqual({ body: "500", title: "700", navigation: "600", familyName: "600", invite: "600", helper: "500" });
+  expect(typography.helper.fontSize).toBeGreaterThanOrEqual(12);
   await expect.poll(async () => {
     const [familyCard, quickCard, recentCard, stageCard] = await Promise.all([
       chat.locator(".family-family-card").boundingBox(),
