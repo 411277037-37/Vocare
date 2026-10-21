@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./elderly-visual-dashboard.css";
 import "./health-settings.css";
@@ -10,16 +9,6 @@ import "./family-contact-settings.css";
 import "./memory-moments.css";
 import "./device-management.css";
 import "./elderly-shell.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   referrer: "no-referrer",
@@ -40,12 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-Hant">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="zh-Hant-TW">
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
