@@ -96,8 +96,8 @@ test("family messaging: real separate rooms, persisted replies and accessible re
     familyName: typography.familyName.fontWeight,
     invite: typography.invite.fontWeight,
     helper: typography.helper.fontWeight,
-  }).toEqual({ body: "500", title: "700", navigation: "600", familyName: "600", invite: "600", helper: "500" });
-  expect(typography.helper.fontSize).toBeGreaterThanOrEqual(12);
+  }).toEqual({ body: "650", title: "825", navigation: "750", familyName: "750", invite: "750", helper: "650" });
+  expect(typography.helper.fontSize).toBeGreaterThanOrEqual(12.8);
   await expect.poll(async () => {
     const [familyCard, quickCard, recentCard, stageCard] = await Promise.all([
       chat.locator(".family-family-card").boundingBox(),
