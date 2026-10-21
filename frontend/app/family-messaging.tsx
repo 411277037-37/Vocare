@@ -183,29 +183,29 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
   const connectedCount = rooms.length;
   const today = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", month: "long", day: "numeric", weekday: "short" }).format(new Date());
 
-  return <section className="family-chat" aria-label="家人聊天室">
-    <div className={`family-contact-layout ${room ? "family-chat-selected" : ""}`}>
-      <div className="family-contact-column family-contact-left">
-      <section className="family-family-card" aria-labelledby="family-contact-title">
-        <header className="family-chat-intro">
-          <div className="family-chat-intro-copy">
-            <p className="family-chat-date">{today}</p>
-            <h1 id="family-contact-title">家人聯絡</h1>
-            <p>與家人保持聯繫，分享生活點滴。</p>
-          </div>
-          <div className="family-chat-intro-actions">
-            <span className="family-chat-connected">{loading ? "正在載入家人" : `已連結 ${connectedCount} 位家人`}</span>
-            <button type="button" className="family-chat-invite" onClick={onInvite}>邀請家人</button>
-          </div>
-        </header>
+  return <section className={`family-chat ${room ? "family-chat-selected" : ""}`} aria-label="家人聊天室">
+    <header className="family-chat-intro">
+      <div className="family-chat-intro-copy">
+        <p className="family-chat-date">{today}</p>
+        <h1 id="family-contact-title">家人聯絡</h1>
+        <p>與家人保持聯繫，分享生活點滴。</p>
+      </div>
+      <div className="family-chat-intro-actions">
+        <span className="family-chat-connected">{loading ? "正在載入家人" : `已連結 ${connectedCount} 位家人`}</span>
+        <button type="button" className="family-chat-invite" onClick={onInvite}>邀請家人</button>
+      </div>
+    </header>
 
+    <div className="family-contact-layout">
+      <div className="family-contact-column family-contact-left">
+      <section className="family-family-card" aria-labelledby="family-list-title">
         {loading ? <p role="status" className="family-chat-state">正在載入家人留言…</p>
           : failed ? <div role="alert" className="family-chat-state">暫時無法載入家人留言。<button type="button" onClick={() => void loadRooms()}>重新嘗試</button></div>
           : !rooms.length ? <div className="family-chat-state"><p>目前沒有已連結且開啟留言分享的家人。</p><button type="button" onClick={onInvite}>邀請家人</button></div>
           : null}
         {messageRefreshFailed && !failed && <p role="status" className="family-chat-state">部分留言暫時無法更新，稍後會自動重試。</p>}
 
-        <div className="family-chat-section-label"><h2>我的家人</h2><span>選擇家人後使用下方聯絡方式</span></div>
+        <div className="family-chat-section-label"><h2 id="family-list-title">我的家人</h2><span>選擇家人後使用下方聯絡方式</span></div>
         <section className="family-chat-quick-list" aria-label="快速選擇家人">
           {rooms.map(item => <button key={item.id} type="button" className={(selected === item.id || actionTarget === item.id) ? "family-chat-quick-person selected" : "family-chat-quick-person"} onClick={() => selectFamily(item.id)} aria-label={contactMode === "message" ? `查看與${item.name}的對話` : `選擇${item.name}`} aria-pressed={selected === item.id || actionTarget === item.id}>
             <ProfileAvatar session={session} name={item.name} source={{ kind: "family", seniorId, familyMemberId: item.id }} hasAvatar={item.hasAvatar} className="family-avatar family-avatar-large" />
