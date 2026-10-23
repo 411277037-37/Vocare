@@ -187,7 +187,7 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
     <header className="family-chat-intro">
       <div className="family-chat-intro-copy">
         <p className="family-chat-date">{today}</p>
-        <h1 id="family-contact-title">家人聯絡</h1>
+        <h1 id="family-contact-title" className="senior-page-title senior-page-title-standard">家人聯絡</h1>
         <p>與家人保持聯繫，分享生活點滴。</p>
       </div>
       <div className="family-chat-intro-actions">
