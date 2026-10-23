@@ -74,8 +74,8 @@
 }
 .family-family-card { padding: clamp(20px, 2.1vw, 30px); }
 .family-quick-actions { padding: clamp(20px, 2.1vw, 28px); align-self: stretch; }
-.family-chat-list { height: clamp(21rem, 38dvh, 25rem); }
-.family-chat-thread { height: clamp(26rem, 52dvh, 34rem); }
+.family-chat-list { height: clamp(28.5rem, calc(38dvh + 7.5rem), 32.5rem); }
+.family-chat-thread { height: clamp(32.25rem, calc(52dvh + 6.25rem), 40.25rem); }
 
 .family-chat-intro {
   position: relative;
@@ -532,9 +532,10 @@
   .family-chat * { scroll-behavior: auto !important; }
 }
 
-/* Once a real thread is open, the top message hint is redundant; reclaim enough
-   vertical space to keep the composer visible in a 1440 x 900 desktop viewport. */
+/* Once a real thread is open, the top message hint is redundant. Use the freed
+   space to align the lower desktop cards while the composer stays inside the thread. */
 @container (min-width: 50.01rem) {
   .family-chat-selected .family-contact-guidance { display: none; }
-  .family-chat-selected .family-chat-thread { height: clamp(21rem, 40dvh, 26rem); }
+  .family-chat-selected .family-chat-list { height: clamp(27.875rem, calc(38dvh + 6.875rem), 31.875rem); }
+  .family-chat-selected .family-chat-thread { height: clamp(28.5rem, calc(40dvh + 7.5rem), 33.5rem); }
 }

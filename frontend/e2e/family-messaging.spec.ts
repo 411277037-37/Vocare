@@ -111,6 +111,28 @@ test("family messaging: real separate rooms, persisted replies and accessible re
       && stageCard.y >= quickCard.y + quickCard.height
       && stageCard.y < recentCard.y;
   }).toBe(true);
+  for (const viewport of [{ width: 1536, height: 1024 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    const [section, recent, stage] = await Promise.all([
+      chat.boundingBox(),
+      chat.locator(".family-chat-list").boundingBox(),
+      chat.locator(".family-chat-stage").boundingBox(),
+    ]);
+    expect(section).not.toBeNull();
+    expect(recent).not.toBeNull();
+    expect(stage).not.toBeNull();
+    if (!section || !recent || !stage) throw new Error("Missing family activity geometry");
+    const minimumRecentHeight = viewport.height === 1024 ? 500 : 450;
+    const minimumStageHeight = viewport.height === 1024 ? 625 : 565;
+    const sectionBottom = section.y + section.height;
+    const cardsBottom = Math.max(recent.y + recent.height, stage.y + stage.height);
+    expect(recent.height).toBeGreaterThanOrEqual(minimumRecentHeight);
+    expect(stage.height).toBeGreaterThanOrEqual(minimumStageHeight);
+    expect(Math.abs((recent.y + recent.height) - (stage.y + stage.height))).toBeLessThanOrEqual(16);
+    expect(sectionBottom - cardsBottom).toBeGreaterThanOrEqual(24);
+    expect(sectionBottom - cardsBottom).toBeLessThanOrEqual(40);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
   const sonRoom = chat.locator(".family-chat-person").filter({ hasText: "合成家人甲" });
   const daughterRoom = chat.locator(".family-chat-person").filter({ hasText: "合成家人乙" });
   await expect(chat.locator(".family-chat-person")).toHaveCount(3);
@@ -121,10 +143,33 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await expect(chat.getByRole("heading", { name: "合成家人甲（兒子）" })).toBeVisible();
   await expect(chat.getByRole("list", { name: "歷史訊息" })).toHaveText(/合成兒子留言/);
   await expect(chat.locator(".family-chat-quick-list")).toHaveCSS("flex-wrap", "nowrap");
-  await expect.poll(async () => {
-    const composer = await chat.locator(".family-chat-composer").boundingBox();
-    return composer !== null && composer.y + composer.height <= 900;
-  }).toBe(true);
+  for (const viewport of [{ width: 1536, height: 1024 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    const [section, recent, stage, composer] = await Promise.all([
+      chat.boundingBox(),
+      chat.locator(".family-chat-list").boundingBox(),
+      chat.locator(".family-chat-stage").boundingBox(),
+      chat.locator(".family-chat-composer").boundingBox(),
+    ]);
+    expect(section).not.toBeNull();
+    expect(recent).not.toBeNull();
+    expect(stage).not.toBeNull();
+    expect(composer).not.toBeNull();
+    if (!section || !recent || !stage || !composer) throw new Error("Missing family chat geometry");
+    const minimumRecentHeight = viewport.height === 1024 ? 490 : 445;
+    const minimumStageHeight = viewport.height === 1024 ? 520 : 475;
+    const sectionBottom = section.y + section.height;
+    const cardsBottom = Math.max(recent.y + recent.height, stage.y + stage.height);
+    expect(recent.height).toBeGreaterThanOrEqual(minimumRecentHeight);
+    expect(stage.height).toBeGreaterThanOrEqual(minimumStageHeight);
+    expect(Math.abs((recent.y + recent.height) - (stage.y + stage.height))).toBeLessThanOrEqual(16);
+    expect(composer.y + composer.height).toBeLessThanOrEqual(stage.y + stage.height);
+    expect(sectionBottom - cardsBottom).toBeGreaterThanOrEqual(24);
+    expect(sectionBottom - cardsBottom).toBeLessThanOrEqual(40);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await chat.locator(".family-chat-composer").scrollIntoViewIfNeeded();
+  await expect(chat.getByLabel("留言內容")).toBeVisible();
   await expect(chat.locator(".family-chat-thread")).toHaveCSS("overflow", "hidden");
   await expect.poll(() => chat.locator(".family-chat-thread").evaluate(element => element.getBoundingClientRect().height <= 660)).toBe(true);
   await expect.poll(() => chat.locator(".family-chat-messages").evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
