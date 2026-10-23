@@ -58,8 +58,7 @@ async function mount() {
   else {
     await click('更多功能');
     await click('行程與提醒');
-    const button = [...container.querySelectorAll('button')].find(item => item.textContent.includes('用藥與健康提醒'));
-    assert.ok(button); await act(async () => button.click());
+    assert.ok(container.querySelector('.schedule-medication-card'));
   }
 }
 async function input(label, value) {

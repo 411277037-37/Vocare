@@ -1,0 +1,585 @@
+.schedule-care-page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.75rem) 0 2.5rem;
+}
+
+.schedule-care-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -3rem auto 32%;
+  height: 32rem;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 22%, rgba(255, 247, 218, .78), transparent 30%),
+    radial-gradient(ellipse at 92% 12%, rgba(216, 229, 223, .55), transparent 42%),
+    linear-gradient(135deg, rgba(255, 252, 242, 0), rgba(245, 239, 220, .52));
+  filter: blur(10px);
+}
+
+.schedule-care-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: .4rem .25rem .7rem;
+}
+
+.schedule-care-hero h1 {
+  margin: .3rem 0 .45rem;
+  color: #20394d;
+  font-size: clamp(2.15rem, 4vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.schedule-care-hero > div > p:last-child {
+  max-width: 42rem;
+  margin: 0;
+  color: #5a6d7b;
+  line-height: 1.65;
+}
+
+.schedule-add-button,
+.schedule-plan-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem 1.1rem;
+  background: #3f708f;
+  color: white;
+  font: inherit;
+  font-weight: var(--font-weight-action);
+  box-shadow: 0 9px 22px rgba(51, 93, 119, .18);
+}
+
+.schedule-add-button {
+  flex: 0 0 auto;
+}
+
+.schedule-care-card {
+  min-width: 0;
+  border: 1px solid rgba(87, 111, 125, .15);
+  border-radius: 28px;
+  padding: clamp(1.15rem, 2vw, 1.65rem);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 15px 40px rgba(61, 79, 88, .07);
+}
+
+.schedule-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  min-width: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(87, 111, 125, .14);
+}
+
+.schedule-card-heading > div {
+  min-width: 0;
+}
+
+.schedule-card-heading h2 {
+  margin: .18rem 0 .4rem;
+  color: #243e52;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.schedule-card-heading p:last-child {
+  max-width: 46rem;
+  margin: 0;
+  color: #60727f;
+  line-height: 1.55;
+}
+
+.schedule-view-switch {
+  flex: 0 0 auto;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .25rem;
+  padding: .3rem;
+  border-radius: 14px;
+  background: #edf3f5;
+}
+
+.schedule-view-switch button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 11px;
+  padding: 0 .9rem;
+  background: transparent;
+  color: #496476;
+  font: inherit;
+  font-weight: var(--font-weight-action);
+}
+
+.schedule-view-switch button[aria-pressed="true"] {
+  background: white;
+  color: #275875;
+  box-shadow: 0 4px 12px rgba(55, 81, 96, .1);
+}
+
+.schedule-add-form {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.6fr) repeat(2, minmax(9rem, .7fr));
+  gap: .85rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(89, 118, 135, .16);
+  border-radius: 20px;
+  background: #f5f6f2;
+}
+
+.schedule-add-form h3,
+.schedule-add-note,
+.schedule-form-actions {
+  grid-column: 1 / -1;
+}
+
+.schedule-add-form h3 {
+  margin: 0;
+  color: #29485c;
+}
+
+.schedule-add-form label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .4rem;
+  color: #354f60;
+  font-weight: var(--font-weight-action);
+}
+
+.schedule-add-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid #becdd5;
+  border-radius: 12px;
+  padding: .65rem .75rem;
+  background: white;
+  color: #243b4b;
+  font: inherit;
+}
+
+.schedule-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .65rem;
+}
+
+.schedule-form-actions button {
+  min-height: 44px;
+  border: 1px solid #bfd0d8;
+  border-radius: 12px;
+  padding: .55rem 1rem;
+  background: white;
+  color: #315f7c;
+  font: inherit;
+  font-weight: var(--font-weight-action);
+}
+
+.schedule-form-actions button[type="submit"] {
+  border-color: #3f708f;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: #3f708f;
+  color: white;
+}
+
+.schedule-timeline {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  margin-top: .25rem;
+}
+
+.schedule-timeline::before {
+  position: absolute;
+  top: 1.3rem;
+  bottom: 1.3rem;
+  left: 7.15rem;
+  width: 1px;
+  content: "";
+  background: #cfdae0;
+}
+
+.schedule-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.8rem 2.65rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+  min-height: 5.8rem;
+  padding: .8rem .25rem;
+  border-bottom: 1px solid rgba(87, 111, 125, .12);
+}
+
+.schedule-timeline-item:last-child {
+  border-bottom: 0;
+}
+
+.schedule-timeline-item time {
+  display: flex;
+  flex-direction: column;
+  color: #315f7c;
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-action);
+  line-height: 1.35;
+}
+
+.schedule-timeline-item time span {
+  color: #657784;
+  font-size: var(--font-size-helper);
+}
+
+.schedule-timeline-icon {
+  z-index: 1;
+  width: 2.65rem;
+  height: 2.65rem;
+  border: 5px solid white;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #e4f0f5;
+  color: #3d728e;
+}
+
+.schedule-timeline-icon svg {
+  width: 1.12rem;
+}
+
+.schedule-timeline-item.medicine .schedule-timeline-icon {
+  background: #f3e8e3;
+  color: #8a5e58;
+}
+
+.schedule-timeline-item > div {
+  min-width: 0;
+}
+
+.schedule-timeline-item small {
+  color: #567589;
+  font-weight: var(--font-weight-action);
+}
+
+.schedule-timeline-item strong {
+  display: block;
+  margin-top: .12rem;
+  color: #263e4e;
+  font-size: 1.08rem;
+}
+
+.schedule-timeline-item p {
+  margin: .2rem 0 0;
+  color: #647580;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.schedule-timeline-item > button {
+  min-height: 42px;
+  border: 1px solid #c3d4dc;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .45rem .8rem;
+  background: #f2f7f8;
+  color: #315f7c;
+  font: inherit;
+  font-weight: var(--font-weight-action);
+}
+
+.schedule-timeline-item.completed {
+  opacity: .72;
+}
+
+.schedule-empty {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 9rem;
+  padding: 1.25rem;
+  color: #567084;
+}
+
+.schedule-empty > svg {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  padding: .75rem;
+  border-radius: 16px;
+  background: #e8f1f4;
+}
+
+.schedule-empty strong {
+  color: #2e4a5d;
+  font-size: 1.08rem;
+}
+
+.schedule-empty p {
+  margin: .3rem 0 0;
+  line-height: 1.55;
+}
+
+.schedule-medication-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin: .4rem 0 0;
+  padding: .75rem .9rem;
+  border-radius: 13px;
+  background: #f8f2e9;
+  color: #665c50;
+  line-height: 1.5;
+}
+
+.schedule-medication-note svg {
+  flex: 0 0 auto;
+  width: 1.15rem;
+}
+
+.schedule-care-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.schedule-life-card .water-intake {
+  margin: 1rem 0;
+  border-color: rgba(91, 125, 120, .17);
+  background: #eef5f0;
+}
+
+.schedule-life-card .water-presets {
+  flex-wrap: wrap;
+}
+
+.schedule-life-checks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.schedule-life-checks button {
+  min-height: 7.4rem;
+  padding: .75rem .4rem;
+  text-align: center;
+}
+
+.schedule-medication-card .schedule-card-heading {
+  align-items: center;
+}
+
+.schedule-plan-button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  box-shadow: none;
+}
+
+.schedule-medication-card .info-note {
+  margin-top: 1rem;
+  background: #f7f1e9;
+}
+
+.schedule-subheading {
+  margin: 1.25rem 0 .5rem;
+  color: #29485c;
+  font-size: 1.18rem;
+}
+
+.schedule-inline-empty {
+  margin: .4rem 0 1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #f2f5f5;
+  color: #60727f;
+}
+
+.schedule-medication-card .medication-plans {
+  margin-top: 1.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(87, 111, 125, .14);
+}
+
+.schedule-medication-card .medication-plans > h2 {
+  color: #29485c;
+  font-size: 1.25rem;
+}
+
+.schedule-medication-card .medication-plans article {
+  background: #f7f5ef;
+}
+
+.schedule-care-page button:focus-visible,
+.schedule-care-page input:focus-visible {
+  outline: 3px solid #315f7c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 70rem) {
+  .schedule-care-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-life-checks {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 52rem) {
+  .schedule-care-page {
+    padding-top: .7rem;
+  }
+
+  .schedule-care-page::before {
+    inset: -2rem -2rem auto 5%;
+    height: 24rem;
+    opacity: .68;
+  }
+
+  .schedule-care-hero,
+  .schedule-card-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .schedule-add-button,
+  .schedule-plan-button {
+    width: 100%;
+  }
+
+  .schedule-view-switch {
+    align-self: flex-start;
+  }
+
+  .schedule-add-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .schedule-add-form h3,
+  .schedule-add-form label:first-of-type,
+  .schedule-add-note,
+  .schedule-form-actions {
+    grid-column: 1 / -1;
+  }
+
+  .schedule-timeline::before {
+    left: 5.55rem;
+  }
+
+  .schedule-timeline-item {
+    grid-template-columns: 4.2rem 2.35rem minmax(0, 1fr);
+  }
+
+  .schedule-timeline-item > button {
+    grid-column: 3;
+    justify-self: start;
+  }
+
+  .schedule-timeline-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .schedule-care-page {
+    gap: .9rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .schedule-care-card {
+    border-radius: 22px;
+    padding: 1rem;
+  }
+
+  .schedule-care-hero h1 {
+    font-size: 2.05rem;
+  }
+
+  .schedule-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-add-form label,
+  .schedule-add-form h3,
+  .schedule-form-actions {
+    grid-column: 1;
+  }
+
+  .schedule-form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .schedule-view-switch {
+    width: 100%;
+  }
+
+  .schedule-timeline::before {
+    left: 1.18rem;
+  }
+
+  .schedule-timeline-item {
+    grid-template-columns: 2.35rem minmax(0, 1fr);
+    align-items: start;
+    gap: .65rem;
+    padding: .9rem 0;
+  }
+
+  .schedule-timeline-item time {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: .92rem;
+  }
+
+  .schedule-timeline-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .schedule-timeline-item > div {
+    grid-column: 2;
+  }
+
+  .schedule-timeline-item > button {
+    grid-column: 2;
+  }
+
+  .schedule-life-checks {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-life-checks button {
+    min-height: 5.5rem;
+  }
+
+  .schedule-medication-card .medicine-list article {
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+  }
+
+  .schedule-medication-card .medicine-list article button {
+    grid-column: 2;
+  }
+
+  .schedule-medication-card .three-actions {
+    grid-template-columns: 1fr;
+  }
+}

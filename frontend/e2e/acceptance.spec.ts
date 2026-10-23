@@ -86,9 +86,9 @@ test("accessibility: core care screens, forms, emergency dialog and enlarged tex
   await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
   await audit(senior.page, "senior-overview");
   await senior.page.getByRole("button", { name: "行程與提醒", exact: true }).click();
-  await senior.page.getByRole("button", { name: /日常生活提醒/ }).click();
-  await audit(senior.page, "water");
-  await senior.page.keyboard.press("Escape");
+  await expect(senior.page.getByRole("heading", { name: "今日行程與提醒", exact: true })).toBeVisible();
+  await expect(senior.page.getByLabel("自訂飲水量")).toBeVisible();
+  await audit(senior.page, "schedule-care");
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
   await expect(senior.page.getByRole("heading", { name: "家人與分享設定", exact: true })).toBeVisible();
   await audit(senior.page, "settings");
@@ -116,6 +116,62 @@ test("accessibility: core care screens, forms, emergency dialog and enlarged tex
   await expect(senior.page.getByRole("button", { name: "打電話", exact: true })).toBeFocused();
 });
 
+test("schedule care: direct real-data layout, future reminder and responsive accessibility", async ({ world }) => {
+  const senior = await world.account();
+  await login(senior.page, senior);
+  await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await senior.page.getByRole("button", { name: "行程與提醒", exact: true }).click();
+
+  const page = senior.page;
+  const schedule = page.locator(".schedule-care-page");
+  await expect(schedule.getByRole("heading", { name: "今日行程與提醒", exact: true })).toBeVisible();
+  await expect(schedule.getByRole("heading", { name: "每日生活狀態", exact: true })).toBeVisible();
+  await expect(schedule.getByRole("heading", { name: "用藥提醒與家屬協作", exact: true })).toBeVisible();
+  await expect(schedule.locator(".section-card-grid, .explain-panel")).toHaveCount(0);
+
+  const tomorrowParts = Object.fromEntries(new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date(Date.now() + 86_400_000)).map(part => [part.type, part.value]));
+  const tomorrow = `${tomorrowParts.year}-${tomorrowParts.month}-${tomorrowParts.day}`;
+  await schedule.getByRole("button", { name: "新增行程或提醒", exact: true }).click();
+  await schedule.getByLabel("事項", { exact: true }).fill("驗收未來行程");
+  await schedule.getByLabel("日期", { exact: true }).fill(tomorrow);
+  await schedule.getByLabel("開始時間", { exact: true }).fill("09:30");
+  await schedule.getByLabel("地點", { exact: true }).fill("測試地點");
+  await schedule.getByLabel("備註", { exact: true }).fill("合成驗收資料");
+  await schedule.getByRole("button", { name: "確認建立", exact: true }).click();
+  await expect(schedule.getByText("驗收未來行程", { exact: true })).toHaveCount(0);
+  await schedule.getByRole("button", { name: "接下來", exact: true }).click();
+  await expect(schedule.getByText("驗收未來行程", { exact: true })).toBeVisible();
+  await expect(schedule.getByText(/測試地點.*合成驗收資料/)).toBeVisible();
+
+  for (const viewport of [{ width: 1536, height: 1024 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await expect(schedule).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const cards = await schedule.locator(".schedule-care-card").evaluateAll(elements =>
+      elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        return { width: rect.width, left: rect.left, right: rect.right };
+      }),
+    );
+    expect(cards.every(card => card.width > 0 && card.left >= 0 && card.right <= viewport.width + 1)).toBe(true);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(schedule.getByRole("button", { name: "新增行程或提醒", exact: true })).toBeVisible();
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(schedule.getByRole("heading", { name: "接下來的行程", exact: true })).toBeVisible();
+
+  const result = await new AxeBuilder({ page }).include(".schedule-care-page").analyze();
+  const serious = result.violations.filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
+  mkdirSync("e2e-artifacts", { recursive: true });
+  writeFileSync("e2e-artifacts/axe-schedule-responsive.json", JSON.stringify(serious.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target) })), null, 2));
+  expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
+});
+
 test("permissions and water: binding, grant, 500 ml trend, revoke and user switch", async ({ world }) => {
   const senior = await world.account();
   const family = await world.account("family");
@@ -125,8 +181,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   await login(senior.page, senior);
   await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
   await senior.page.getByRole("button", { name: "行程與提醒", exact: true }).click();
-  await senior.page.getByRole("button", { name: /日常生活提醒/ }).click();
-  const water = senior.page.getByRole("dialog");
+  const water = senior.page.locator(".schedule-life-card");
   await water.getByLabel("自訂飲水量").fill("200");
   await water.getByRole("button", { name: "新增飲水紀錄", exact: true }).click();
   await expect(water.getByText("今天已回報 200 ml", { exact: true })).toBeVisible();
@@ -141,7 +196,6 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   for (const amount of [0, -1, 1.5, "300", 2001]) {
     expect((await api("life-statuses", senior.token, { senior_id: senior.id, category: "hydration", amount_ml: amount })).status).toBe(422);
   }
-  await senior.page.keyboard.press("Escape");
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
   const permissions = senior.page.locator("[data-family-permissions]");
   await permissions.getByRole("button", { name: /日常照護.*展開/ }).click();

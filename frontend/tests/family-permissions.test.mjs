@@ -372,9 +372,9 @@ test('senior settings use plain copy and nine explanations match actual PATCH ke
   for (const panel of container.querySelectorAll('.settings-page-panel')) {
     assert.doesNotMatch(panel.textContent, technical);
   }
-  await click('今日總覽'); await click('行程與提醒'); await click('用藥與健康提醒');
+  await click('今日總覽'); await click('行程與提醒');
   assert.doesNotMatch(container.textContent, technical);
-  assert.match(container.querySelector('[role="dialog"]').textContent, /依已設定的時間提醒你服藥/);
+  assert.match(container.querySelector('.schedule-medication-card').textContent, /依已設定時間提醒/);
 });
 
 test('slow pre-save settings GET cannot replace the newly saved weight', async () => {
@@ -418,12 +418,26 @@ test('senior sidebar omits retired entries, preserves navigation order and custo
   await click('行程與提醒');
   assert.equal(nav()[3].classList.contains('active'), true);
   assert.equal(container.querySelector('.dashboard-shell').classList.contains('today-overview-shell'), false);
-  await click('日常生活提醒');
-  assert.ok(container.querySelector('[role="dialog"] input[aria-describedby="water-help water-message"]'));
-  await click('關閉'); await click('今日總覽');
+  assert.ok(container.querySelector('.schedule-care-page input[aria-describedby="water-help water-message"]'));
+  assert.equal(container.querySelector('[role="dialog"]'), null);
+  await click('今日總覽');
   assert.equal(nav()[0].classList.contains('active'), true);
   assert.equal(container.querySelector('.dashboard-shell').classList.contains('today-overview-shell'), true);
   assert.ok(container.querySelector('.today-overview'));
+});
+
+
+test('schedule page exposes real care flows directly without the retired three-card launcher', async () => {
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('行程與提醒');
+  assert.ok(container.querySelector('.schedule-care-page'));
+  assert.match(container.querySelector('.schedule-today-card').textContent, /今日行程與提醒/);
+  assert.match(container.querySelector('.schedule-life-card').textContent, /飲水紀錄.*今天有吃飯.*昨晚睡得還可以/s);
+  assert.match(container.querySelector('.schedule-medication-card').textContent, /用藥提醒與家屬協作.*有效用藥計畫/s);
+  assert.equal(container.querySelector('.section-card-grid'), null);
+  assert.equal(container.querySelector('.explain-panel'), null);
+  assert.equal(container.querySelector('[role="dialog"]'), null);
 });
 
 test('retired health and companion states resolve to overview without deleting old tools', async () => {
