@@ -9,6 +9,7 @@ import "./family-contact-settings.css";
 import "./memory-moments.css";
 import "./device-management.css";
 import "./elderly-shell.css";
+import "./schedule-care.css";
 
 export const metadata: Metadata = {
   referrer: "no-referrer",

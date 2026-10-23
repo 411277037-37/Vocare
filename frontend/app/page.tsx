@@ -222,6 +222,15 @@ function formatShortDateTime(value: string) {
   }).format(new Date(value));
 }
 
+function formatScheduleDate(value: string) {
+  return new Intl.DateTimeFormat("zh-TW", {
+    timeZone: "Asia/Taipei",
+    month: "long",
+    day: "numeric",
+    weekday: "short",
+  }).format(new Date(value));
+}
+
 function mapApiReminder(reminder: ApiReminder): Reminder {
   return {
     id: reminder.id,
@@ -397,7 +406,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [callRequest, setCallRequest] = useState<{ query?: string; source: CallSource; emergency?: boolean }>({ source: "button" });
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [addingReminder, setAddingReminder] = useState(false);
-  const [newReminder, setNewReminder] = useState({ title: "", time: "14:00", location: "", note: "" });
+  const [scheduleView, setScheduleView] = useState<"today" | "upcoming">("today");
+  const [newReminder, setNewReminder] = useState({ title: "", date: localDateString(), time: "14:00", location: "", note: "" });
   const [energy, setEnergy] = useState("有點累");
   const [safeChecked, setSafeChecked] = useState(false);
   const [showDailyCheckin, setShowDailyCheckin] = useState(false);
@@ -1293,7 +1303,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (!newReminder.title.trim()) return showToast("請先輸入提醒內容");
     if (!seniorSession) return showToast("請先登入長者帳號");
     try {
-      const scheduledAt = new Date(`${localDateString()}T${newReminder.time}:00+08:00`);
+      const scheduledAt = new Date(`${newReminder.date}T${newReminder.time}:00+08:00`);
       const created = await vocareApi.createReminder(seniorSession, {
         senior_id: seniorId,
         reminder_type: "appointment",
@@ -1303,7 +1313,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         scheduled_at: scheduledAt.toISOString(),
       });
       setReminders((items) => [...items, mapApiReminder(created)]);
-      setNewReminder({ title: "", time: "14:00", location: "", note: "" });
+      setNewReminder({ title: "", date: localDateString(), time: "14:00", location: "", note: "" });
       setAddingReminder(false);
       await refreshDailySummary();
       showToast("提醒已儲存");
@@ -1982,6 +1992,157 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     );
   }
 
+  function renderSchedulePage() {
+    const todayKey = localDateString();
+    const todayLabel = new Intl.DateTimeFormat("zh-TW", {
+      timeZone: "Asia/Taipei",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      weekday: "long",
+    }).format(new Date());
+    const visibleReminders = reminders.filter((reminder) => {
+      const dateKey = localDateString(new Date(reminder.scheduledAt));
+      return scheduleView === "today" ? dateKey === todayKey : dateKey > todayKey;
+    });
+    const timelineItems: Array<{
+      key: string;
+      sortAt: number;
+      type: "reminder" | "medicine";
+      reminder?: Reminder;
+      medicine?: Medicine;
+    }> = [
+      ...visibleReminders.map((reminder) => ({
+        key: `reminder-${reminder.id}`,
+        sortAt: new Date(reminder.scheduledAt).getTime(),
+        type: "reminder" as const,
+        reminder,
+      })),
+      ...(scheduleView === "today" ? medicines.map((medicine) => ({
+        key: `medicine-${medicine.id}-${medicine.recordId ?? "plan"}`,
+        sortAt: medicine.scheduledAt ? new Date(medicine.scheduledAt).getTime() : Number.MAX_SAFE_INTEGER,
+        type: "medicine" as const,
+        medicine,
+      })) : []),
+    ].sort((a, b) => a.sortAt - b.sortAt);
+    const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? ""));
+    const lifeItems = [
+      { key: "meal", label: "今天有吃飯", icon: Utensils },
+      { key: "sleep", label: "昨晚睡得還可以", icon: Moon },
+      { key: "body", label: "身體沒有不舒服", icon: HeartHandshake },
+    ] as const;
+
+    return <section className="schedule-care-page" aria-labelledby="schedule-care-title">
+      <header className="schedule-care-hero">
+        <div>
+          <p className="eyebrow">{todayLabel}</p>
+          <h1 id="schedule-care-title">行程與提醒</h1>
+          <p>先看今天要做的事，再記錄生活狀態與用藥安排。</p>
+        </div>
+        <button type="button" className="schedule-add-button" aria-expanded={addingReminder} aria-controls="schedule-add-form" onClick={() => setAddingReminder((value) => !value)}>
+          <Plus aria-hidden="true" />新增行程或提醒
+        </button>
+      </header>
+
+      <section className="schedule-care-card schedule-today-card" aria-labelledby="today-schedule-title">
+        <header className="schedule-card-heading">
+          <div>
+            <p className="eyebrow">TODAY&apos;S PLAN</p>
+            <h2 id="today-schedule-title">{scheduleView === "today" ? "今日行程與提醒" : "接下來的行程"}</h2>
+            <p>{scheduleView === "today" ? "依時間排列今天的行程與預定用藥提醒。" : "查看今天之後已儲存的行程與提醒。"}</p>
+          </div>
+          <div className="schedule-view-switch" role="group" aria-label="行程日期範圍">
+            <button type="button" aria-pressed={scheduleView === "today"} onClick={() => setScheduleView("today")}>今天</button>
+            <button type="button" aria-pressed={scheduleView === "upcoming"} onClick={() => setScheduleView("upcoming")}>接下來</button>
+          </div>
+        </header>
+
+        {addingReminder && <form id="schedule-add-form" className="schedule-add-form" onSubmit={(event) => { event.preventDefault(); void addReminder(); }}>
+          <h3>新增行程或提醒</h3>
+          <label>事項<input required value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label>
+          <label>日期<input type="date" required value={newReminder.date} onChange={(event) => setNewReminder((value) => ({ ...value, date: event.target.value }))} /></label>
+          <label>開始時間<input type="time" required value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label>
+          <label>地點<input value={newReminder.location} onChange={(event) => setNewReminder((value) => ({ ...value, location: event.target.value }))} placeholder="例如：市立醫院" /></label>
+          <label className="schedule-add-note">備註<input value={newReminder.note} onChange={(event) => setNewReminder((value) => ({ ...value, note: event.target.value }))} placeholder="例如：攜帶健保卡" /></label>
+          <div className="schedule-form-actions">
+            <button type="button" onClick={() => setAddingReminder(false)}>取消</button>
+            <button type="submit"><Check aria-hidden="true" />確認建立</button>
+          </div>
+        </form>}
+
+        <div className="schedule-timeline" aria-live="polite">
+          {!timelineItems.length ? <div className="schedule-empty">
+            <CalendarClock aria-hidden="true" />
+            <div><strong>{scheduleView === "today" ? "今天沒有已安排的行程" : "目前沒有接下來的行程"}</strong><p>需要時可使用上方按鈕新增，儲存後會出現在這裡。</p></div>
+          </div> : timelineItems.map((item) => {
+            if (item.type === "medicine" && item.medicine) {
+              const medicine = item.medicine;
+              const status = medicine.status === "taken" ? "本人已確認服用" :
+                medicine.status === "snoozed" ? "已選擇 10 分鐘後提醒" :
+                  medicine.status === "skipped" ? "本人已略過本次" :
+                    medicine.status === "missed" ? "已標示漏服" : "預定提醒・尚未確認";
+              return <article className="schedule-timeline-item medicine" key={item.key}>
+                <time dateTime={medicine.scheduledAt}>{medicine.time}</time>
+                <span className="schedule-timeline-icon"><Pill aria-hidden="true" /></span>
+                <div><small>用藥提醒</small><strong>{medicine.name}・{medicine.dose}</strong><p>{status}{medicine.instruction ? `・${medicine.instruction}` : ""}</p></div>
+              </article>;
+            }
+            const reminder = item.reminder!;
+            const status = reminder.done ? "已完成" :
+              reminder.backendStatus === "snoozed" ? "已延後" :
+                reminder.backendStatus === "missed" ? "已逾時" :
+                  reminder.backendStatus === "cancelled" ? "已取消" : "待完成";
+            const actionable = !reminder.done && !["cancelled", "missed"].includes(reminder.backendStatus ?? "");
+            return <article className={`schedule-timeline-item ${reminder.done ? "completed" : ""}`} key={item.key}>
+              <time dateTime={reminder.scheduledAt}>{scheduleView === "upcoming" ? <><span>{formatScheduleDate(reminder.scheduledAt)}</span>{reminder.time}</> : reminder.time}</time>
+              <span className="schedule-timeline-icon"><CalendarClock aria-hidden="true" /></span>
+              <div><small>{status}</small><strong>{reminder.title}</strong><p>{[reminder.location, reminder.note].filter(Boolean).join("・")}</p></div>
+              {actionable && <button type="button" onClick={() => void completeReminder(reminder)}><Check aria-hidden="true" />完成</button>}
+            </article>;
+          })}
+        </div>
+        {scheduleView === "today" && medicines.length > 0 && <p className="schedule-medication-note"><CircleAlert aria-hidden="true" />預定時間不代表已服藥；只有本人操作後才會更新服藥紀錄。</p>}
+      </section>
+
+      <div className="schedule-care-grid">
+        <section className="schedule-care-card schedule-life-card" aria-labelledby="daily-care-title">
+          <header className="schedule-card-heading">
+            <div><p className="eyebrow">DAILY CARE</p><h2 id="daily-care-title">每日生活狀態</h2><p>以本人回報為主，快速記錄飲水與今天的身體狀況。</p></div>
+          </header>
+          <WaterIntake session={seniorSession} onAdded={() => { void refreshDailySummary().catch(() => undefined); }} />
+          <div className="life-grid schedule-life-checks">
+            {lifeItems.map(({ key, label, icon: Icon }) => <button type="button" aria-pressed={lifeChecks[key]} className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}>
+              <Icon aria-hidden="true" /><span>{label}</span>{lifeChecks[key] && <Check aria-hidden="true" />}
+            </button>)}
+          </div>
+          <button type="button" className="primary-wide" onClick={() => void saveLifeReport()}><Check aria-hidden="true" />儲存本人回報</button>
+        </section>
+
+        <section id="schedule-medication-care" className="schedule-care-card schedule-medication-card" aria-labelledby="medication-care-title">
+          <header className="schedule-card-heading">
+            <div><p className="eyebrow">MEDICATION CARE</p><h2 id="medication-care-title">用藥提醒與家屬協作</h2><p>查看真實用藥計畫與今日紀錄；不會自行判定服藥或調整劑量。</p></div>
+            <button type="button" className="schedule-plan-button" onClick={() => openMedicationSetup("senior")}><Plus aria-hidden="true" />新增用藥資訊</button>
+          </header>
+          <div className="info-note"><CircleAlert aria-hidden="true" /><span><strong>依已設定時間提醒</strong><small>請依藥袋或醫囑服用；請勿自行補服、加倍或調整劑量。</small></span></div>
+          <h3 className="schedule-subheading">今日服藥紀錄</h3>
+          <div className="medicine-list">
+            {medicines.length ? medicines.map((medicine) => <article key={`${medicine.id}-${medicine.recordId ?? "plan"}`}>
+              <span><Pill aria-hidden="true" /></span>
+              <div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後 10 分鐘" : ""}</small></div>
+              <button type="button" className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check aria-hidden="true" />已服用</> : medicine.status === "skipped" ? "已略過" : medicine.status === "missed" ? "補登服用" : "確認服用"}</button>
+            </article>) : <p className="schedule-inline-empty">今天尚無已建立的用藥提醒。</p>}
+          </div>
+          <div className="three-actions">
+            <button type="button" disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 aria-hidden="true" />10 分鐘後提醒</button>
+            <button type="button" disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X aria-hidden="true" />略過本次</button>
+          </div>
+          {renderMedicationPlans()}
+          <button type="button" className="secondary-wide" onClick={() => void askFamilyToSetMedication()}><Send aria-hidden="true" />請家屬協助設定用藥</button>
+        </section>
+      </div>
+    </section>;
+  }
+
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     if (id === "settings") {
       return renderSettingsPage();
@@ -1989,6 +2150,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} onManageContacts={startCallFlow} onCall={startCallFlow} />;
     if (id === "memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
     if (id === "device") return renderDevicePage();
+    if (id === "schedule") return renderSchedulePage();
     const info = sectionInfo[id];
     return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
