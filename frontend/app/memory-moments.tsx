@@ -226,7 +226,7 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
   }
   return <section className="memory-moments" data-senior-id={seniorId} aria-labelledby="memory-title">
     <div className="memory-topbar">
-      <header className="memory-hero"><div><p className="eyebrow">MEMORY MOMENTS</p><h1 id="memory-title">回憶時光</h1><p>和家人一起，重溫那些珍貴又溫暖的時光。</p></div></header>
+      <header className="memory-hero"><div><p className="eyebrow">MEMORY MOMENTS</p><h1 id="memory-title" className={viewerRole === "senior" ? "senior-page-title senior-page-title-standard" : undefined}>回憶時光</h1><p>和家人一起，重溫那些珍貴又溫暖的時光。</p></div></header>
       <nav className="memory-mode-switcher" aria-label="回憶時光功能">
         <button type="button" aria-pressed={mode === "browse"} onClick={() => selectMode("browse")}><Images aria-hidden="true" />瀏覽回憶</button>
         <button type="button" disabled={loading} aria-pressed={mode === "add"} onClick={() => selectMode("add")}><Plus aria-hidden="true" />新增回憶</button>

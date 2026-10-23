@@ -44,19 +44,24 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await page.setViewportSize({ width: 1440, height: 900 });
   await login(page, senior);
   const fontState = await page.evaluate(async () => {
-    await document.fonts.load('400 16px "Source Han Serif TW"', "臺灣家人聯絡");
-    const loadedFace = Array.from(document.fonts).some(font =>
-      font.family.includes("Source Han Serif TW") && font.status === "loaded",
-    );
+    await Promise.all([
+      document.fonts.load('650 16px "Source Han Sans TW"', "臺灣家人聯絡"),
+      document.fonts.load('825 40px "Source Han Serif TW"', "家人聯絡"),
+    ]);
+    const loadedFamilies = Array.from(document.fonts)
+      .filter(font => font.status === "loaded")
+      .map(font => font.family);
     return {
-      loadedFace,
+      sansLoaded: loadedFamilies.some(family => family.includes("Source Han Sans TW")),
+      serifLoaded: loadedFamilies.some(family => family.includes("Source Han Serif TW")),
       bodyFamily: getComputedStyle(document.body).fontFamily,
       buttonFamily: getComputedStyle(document.querySelector("button")!).fontFamily,
     };
   });
-  expect(fontState.loadedFace).toBe(true);
-  expect(fontState.bodyFamily).toContain("Source Han Serif TW");
-  expect(fontState.buttonFamily).toContain("Source Han Serif TW");
+  expect(fontState.sansLoaded).toBe(true);
+  expect(fontState.serifLoaded).toBe(true);
+  expect(fontState.bodyFamily).toContain("Source Han Sans TW");
+  expect(fontState.buttonFamily).toContain("Source Han Sans TW");
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await expect(page.locator(".account-menu-summary .account-menu-avatar img")).toBeVisible();
   await expect(page.locator("#family-group")).toHaveCount(0);
@@ -83,12 +88,14 @@ test("family messaging: real separate rooms, persisted replies and accessible re
     return {
       body: read("body"),
       title: read(".family-chat-intro h1"),
+      titleFamily: getComputedStyle(document.querySelector(".family-chat-intro h1")!).fontFamily,
       navigation: read(".sidebar nav button"),
       familyName: read(".family-chat-quick-person strong"),
       invite: read(".family-chat-invite"),
       helper: read(".family-chat-section-label span"),
     };
   });
+  expect(typography.titleFamily).toContain("Source Han Serif TW");
   expect({
     body: typography.body.fontWeight,
     title: typography.title.fontWeight,

@@ -1543,7 +1543,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
               <span className={"api-status-chip " + apiStatus}><i />{apiMessage}</span>
             </div>
             <p className="today-overview-greeting">{greeting}，{seniorName}</p>
-            <h1 id="today-overview-title">今天過得好嗎？</h1>
+            <h1 id="today-overview-title" className="senior-page-title">今天過得好嗎？</h1>
             <p>慢慢來就好，今天的重要照護與家人留言都整理在這裡。</p>
           </div>
         </section>
@@ -1617,7 +1617,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         <section className="section-hero">
           <div>
             <p className="eyebrow">CONTROL & PRIVACY</p>
-            <h1>設定與隱私</h1>
+            <h1 className="senior-page-title senior-page-title-standard">設定與隱私</h1>
             <p>
               在同一個畫面管理個人資料、感測設定與家人分享權限。
             </p>
@@ -1870,7 +1870,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         <section className="section-hero device-page-hero">
           <div>
             <p className="eyebrow">DEVICE CENTER</p>
-            <h1>機器人與裝置</h1>
+            <h1 className="senior-page-title senior-page-title-standard">機器人與裝置</h1>
             <p>整合裝置連線、環境感知與移動狀態；尚未串接的功能會清楚標示。</p>
           </div>
         </section>
@@ -2036,7 +2036,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       <header className="schedule-care-hero">
         <div>
           <p className="eyebrow">{todayLabel}</p>
-          <h1 id="schedule-care-title">行程與提醒</h1>
+          <h1 id="schedule-care-title" className="senior-page-title senior-page-title-standard">行程與提醒</h1>
           <p>先看今天要做的事，再記錄生活狀態與用藥安排。</p>
         </div>
         <button type="button" className="schedule-add-button" aria-expanded={addingReminder} aria-controls="schedule-add-form" onClick={() => setAddingReminder((value) => !value)}>
@@ -2152,7 +2152,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (id === "device") return renderDevicePage();
     if (id === "schedule") return renderSchedulePage();
     const info = sectionInfo[id];
-    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
+    return <><section className="section-hero"><div><p className="eyebrow">{info.eyebrow}</p><h1 className={id === "safety" ? "senior-page-title senior-page-title-standard" : undefined}>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></>;
   }
 
   function renderFamilyOverview() {

@@ -8,12 +8,23 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Source Han Sans TW";
+  src: url("/fonts/source-han-sans/SourceHanSansTW-VF.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 250 900;
+  font-display: swap;
+}
+
 :root {
-  --font-vocare: "Source Han Serif TW", "Noto Serif TC", "PMingLiU", serif;
+  --font-vocare-sans: "Source Han Sans TW", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-vocare-serif: "Source Han Serif TW", "Noto Serif TC", "PMingLiU", serif;
+  --font-vocare: var(--font-vocare-sans);
   --font-weight-body: 650;
   --font-weight-action: 750;
   --font-weight-title: 825;
   --font-size-helper: .8rem;
+  --font-size-senior-page-title: clamp(2.15rem, 4vw, 3.4rem);
   --paper: #f7f4ed;
   --surface: #fffdf8;
   --ink: #36333d;
@@ -38,6 +49,8 @@ small { min-width: 0; font-size: max(var(--font-size-helper), .8em); font-weight
 button, input, textarea, select { font: inherit; color: inherit; }
 button, summary { font-weight: var(--font-weight-action); }
 code, pre, kbd, samp { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.senior-page-title { font-family: var(--font-vocare-serif); }
+h1.senior-page-title.senior-page-title-standard { font-size: var(--font-size-senior-page-title); }
 button { cursor: pointer; }
 button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .app-shell { min-height: 100svh; }
