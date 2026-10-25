@@ -183,9 +183,9 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
   const connectedCount = rooms.length;
   const today = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", month: "long", day: "numeric", weekday: "short" }).format(new Date());
 
-  return <section className={`family-chat ${room ? "family-chat-selected" : ""}`} aria-label="家人聊天室">
-    <header className="family-chat-intro">
-      <div className="family-chat-intro-copy">
+  return <section className={`family-chat senior-standard-page ${room ? "family-chat-selected" : ""}`} aria-label="家人聊天室">
+    <header className="family-chat-intro senior-page-heading">
+      <div className="family-chat-intro-copy senior-page-heading-copy">
         <p className="family-chat-date">{today}</p>
         <h1 id="family-contact-title" className="senior-page-title senior-page-title-standard">家人聯絡</h1>
         <p>與家人保持聯繫，分享生活點滴。</p>

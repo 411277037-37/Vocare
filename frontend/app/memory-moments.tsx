@@ -224,9 +224,9 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
     await addMemory(draft, file);
     setMode("browse"); showNotice("回憶已儲存。");
   }
-  return <section className="memory-moments" data-senior-id={seniorId} aria-labelledby="memory-title">
-    <div className="memory-topbar">
-      <header className="memory-hero"><div><p className="eyebrow">MEMORY MOMENTS</p><h1 id="memory-title" className={viewerRole === "senior" ? "senior-page-title senior-page-title-standard" : undefined}>回憶時光</h1><p>和家人一起，重溫那些珍貴又溫暖的時光。</p></div></header>
+  return <section className="memory-moments senior-standard-page" data-senior-id={seniorId} aria-labelledby="memory-title">
+    <div className="memory-topbar senior-page-heading">
+      <header className="memory-hero"><div className="senior-page-heading-copy"><p className="eyebrow">MEMORY MOMENTS</p><h1 id="memory-title" className={viewerRole === "senior" ? "senior-page-title senior-page-title-standard" : undefined}>回憶時光</h1><p>和家人一起，重溫那些珍貴又溫暖的時光。</p></div></header>
       <nav className="memory-mode-switcher" aria-label="回憶時光功能">
         <button type="button" aria-pressed={mode === "browse"} onClick={() => selectMode("browse")}><Images aria-hidden="true" />瀏覽回憶</button>
         <button type="button" disabled={loading} aria-pressed={mode === "add"} onClick={() => selectMode("add")}><Plus aria-hidden="true" />新增回憶</button>
@@ -234,11 +234,13 @@ export function MemoryMoments({ seniorId, viewerRole, viewerAccountId, memorySes
       </nav>
     </div>
     {notice && <p className="memory-success-toast" role="status" aria-live="polite" key={notice.id}>{notice.message}</p>}
+    <div className="memory-page-content">
     {mode === "browse" && loading && !memories.length && <section className="memory-empty" role="status"><h2>正在載入回憶…</h2></section>}
     {mode === "browse" && !loading && error && !memories.length && <section className="memory-empty" role="alert"><h2>暫時無法載入回憶</h2><p>{error}</p><button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></section>}
     {mode === "browse" && memories.length > 0 && <><MemoryCarousel memories={memories} currentIndex={currentIndex} onIndexChange={setCurrentIndex} onEnsureImage={ensureImage} />{error && <p className="memory-load-warning" role="status">{error} <button type="button" disabled={loading} onClick={() => void refresh()}>{loading ? "重新載入中…" : "重新載入"}</button></p>}</>}
     {mode === "browse" && !loading && !error && !memories.length && <section className="memory-empty" role="status"><h2>目前還沒有回憶</h2><p>可以使用「新增回憶」保存第一張珍貴照片。</p></section>}
     {mode === "add" && <MemoryAdd onAdd={addPersistentMemory} onCancel={() => setMode("browse")} />}
     {mode === "manage" && <MemoryManager memories={memories} viewerRole={viewerRole} viewerAccountId={viewerAccountId} onUpdate={updateMemory} onDelete={deleteMemory} onBrowse={() => setMode("browse")} onNotice={showNotice} onEnsureImage={ensureImage} />}
+    </div>
   </section>;
 }

@@ -118,3 +118,55 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
   const familyMemoryStyle = await styleOf(family.page.getByRole("heading", { name: "回憶時光", exact: true }));
   expect(familyMemoryStyle.family).toContain("Source Han Sans TW");
 });
+
+test("typography: standard senior page titles share the schedule position", async ({ world }) => {
+  const senior = await world.account();
+  const page = senior.page;
+  await login(page, senior);
+  await page.getByRole("button", { name: "更多功能", exact: true }).click();
+
+  const titles = [
+    "家人聯絡",
+    "回憶時光",
+    "行程與提醒",
+    "安全與求助",
+    "機器人與裝置",
+    "設定與隱私",
+  ];
+  const viewports = [
+    { name: "1536x1024", width: 1536, height: 1024, textScale: 1, tolerance: 2 },
+    { name: "1440x900", width: 1440, height: 900, textScale: 1, tolerance: 2 },
+    { name: "390x844", width: 390, height: 844, textScale: 1, tolerance: 4 },
+    { name: "390x844 at 200% text", width: 390, height: 844, textScale: 2, tolerance: 4 },
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.evaluate((textScale) => {
+      document.documentElement.style.fontSize = textScale === 1 ? "" : `${textScale * 100}%`;
+      window.scrollTo(0, 0);
+    }, viewport.textScale);
+
+    const positions = new Map<string, { x: number; y: number }>();
+    for (const title of titles) {
+      await page.getByRole("button", { name: title, exact: true }).evaluate((button) => (button as HTMLButtonElement).click());
+      const heading = page.getByRole("heading", { name: title, exact: true }).first();
+      await expect(heading).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      const bounds = await heading.boundingBox();
+      expect(bounds, `${title} bounds at ${viewport.name}`).not.toBeNull();
+      expect(bounds!.x, `${title} left edge at ${viewport.name}`).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width, `${title} right edge at ${viewport.name}`).toBeLessThanOrEqual(viewport.width + .5);
+      positions.set(title, { x: bounds!.x, y: bounds!.y });
+    }
+
+    const reference = positions.get("行程與提醒")!;
+    for (const title of titles.filter((item) => item !== "行程與提醒")) {
+      const position = positions.get(title)!;
+      expect(Math.abs(position.x - reference.x), `${title} X vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
+      expect(Math.abs(position.y - reference.y), `${title} Y vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), `no horizontal overflow at ${viewport.name}`).toBe(true);
+  }
+});

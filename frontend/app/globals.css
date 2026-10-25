@@ -51,6 +51,41 @@ button, summary { font-weight: var(--font-weight-action); }
 code, pre, kbd, samp { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 .senior-page-title { font-family: var(--font-vocare-serif); }
 h1.senior-page-title.senior-page-title-standard { font-size: var(--font-size-senior-page-title); }
+
+/* Shared geometry for the six standard senior page headings. Schedule care is the reference. */
+.senior-dashboard .senior-standard-page {
+  padding-top: clamp(1rem, 2vw, 1.75rem);
+}
+.senior-dashboard .senior-page-heading {
+  align-items: flex-end;
+  min-width: 0;
+  min-height: 0;
+  padding: .4rem .25rem .7rem;
+}
+.senior-dashboard .senior-page-heading-copy { min-width: 0; text-align: left; }
+.senior-dashboard .senior-page-heading-copy > .eyebrow,
+.senior-dashboard .senior-page-heading-copy > .family-chat-date { margin: 0 0 8px; }
+.senior-dashboard .senior-page-heading .senior-page-title-standard {
+  margin: .3rem 0 .45rem;
+  line-height: 1.12;
+}
+.senior-dashboard .family-chat.senior-standard-page,
+.senior-dashboard .memory-moments.senior-standard-page { padding-inline: 0; }
+.senior-dashboard .family-chat.senior-standard-page .family-contact-layout {
+  margin-inline: clamp(4px, 1vw, 14px);
+}
+.senior-dashboard .memory-page-content { min-width: 0; padding-inline: clamp(.75rem, 1.4vw, 1.25rem); }
+
+@media (max-width: 52rem) {
+  .senior-dashboard .senior-standard-page { padding-top: .7rem; }
+  .senior-dashboard .senior-page-heading { align-items: stretch; }
+}
+@container (max-width: 40rem) {
+  .senior-dashboard .family-chat.senior-standard-page .family-contact-layout { margin-inline: 0; }
+}
+@media (max-width: 820px) {
+  .senior-dashboard .memory-page-content { padding-inline: .65rem; }
+}
 button { cursor: pointer; }
 button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .app-shell { min-height: 100svh; }
