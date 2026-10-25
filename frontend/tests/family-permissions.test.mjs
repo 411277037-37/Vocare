@@ -15,7 +15,7 @@ const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, ne
 let healthSettings, holdSettings, oldSettingsResponses;
 let root, container, permissions, calls, empty, forbidden, held, release, accountId;
 let overviewSummary, overviewReminders, overviewMessages, overviewAlerts, overviewCheckIns, overviewWaterTotal, overviewWaterRows;
-let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false;
+let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false, checkInGetFail = false;
 function installFetch() {
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });
@@ -62,7 +62,7 @@ function installFetch() {
       overviewCheckIns = [row, ...overviewCheckIns];
       return Response.json(row, {status: 201});
     }
-    if (url.includes('/seniors/3/check-ins?')) return Response.json(overviewCheckIns);
+    if (url.includes('/seniors/3/check-ins?')) return checkInGetFail ? Response.json({error: {message: 'synthetic read failure'}}, {status: 503}) : Response.json(overviewCheckIns);
     if (url.endsWith('/seniors/3/daily-self-report')) return Response.json({
       senior_id: 3, report_date: '2026-10-16', day_ends_at: new Date(Date.now() + 3600000).toISOString(),
       sleep_status: null, physical_status: null, has_eaten: null,
@@ -92,7 +92,7 @@ const patches = () => calls.filter(c => c.options?.method === 'PATCH');
 test.beforeEach(async () => {
   healthSettings = {height_cm: 170, weight_kg: 50, camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'};
   holdSettings = false; oldSettingsResponses = [];
-  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false;
+  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false; checkInGetFail = false;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = {};
   overviewSummary = null; overviewReminders = []; overviewMessages = []; overviewAlerts = []; overviewCheckIns = []; overviewWaterTotal = 0; overviewWaterRows = [];
@@ -378,6 +378,26 @@ test('safety center separates real check-in, alerts, emergency help and honest c
   const post = calls.find(call => call.url.endsWith('/check-ins') && call.options?.method === 'POST');
   assert.ok(post);
   assert.deepEqual(JSON.parse(post.options.body), {senior_id: 3, status: 'safe', note: '本人從 VoCare 前端回報平安'});
+
+  await click('我需要幫助');
+  assert.match(container.querySelector('[role="dialog"]').textContent, /我在這裡，您需要什麼幫助/);
+});
+
+test('a check-in read failure stays distinct while alerts, devices and the help entry remain available', async () => {
+  checkInGetFail = true;
+  overviewAlerts = [{id: 10, senior_id: 3, alert_type: 'check_in', severity: 'warning', title: '其他 API 仍正常', message: '合成單一 API 失敗事件', status: 'open', handled_by_family_member_id: null, handled_at: null, created_at: '2026-10-25T02:00:00Z'}];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('安全與求助');
+  const center = container.querySelector('.safety-center-page');
+  assert.match(center.textContent, /暫時無法取得平安紀錄/);
+  assert.doesNotMatch(center.textContent, /今天尚未回報平安/);
+  assert.match(center.textContent, /其他 API 仍正常/);
+  assert.match(center.textContent, /裝置連線回報已有裝置回報/s);
+  const capability = center.querySelector('.safety-capability-card').textContent;
+  assert.match(capability, /求助流程入口可開啟求助選項/);
+  assert.match(capability, /選擇求助類型後才會嘗試提交/);
+  assert.doesNotMatch(capability, /通知已送達|離線求助可用/);
 
   await click('我需要幫助');
   assert.match(container.querySelector('[role="dialog"]').textContent, /我在這裡，您需要什麼幫助/);

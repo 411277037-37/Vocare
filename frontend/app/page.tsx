@@ -426,6 +426,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [weeklyTrend, setWeeklyTrend] = useState<WeeklyTrendSummary | null>(null);
   const [lifeStatuses, setLifeStatuses] = useState<ApiLifeStatus[]>([]);
   const [checkIns, setCheckIns] = useState<ApiCheckIn[]>([]);
+  const [checkInsLoadState, setCheckInsLoadState] = useState<"loading" | "success" | "error">("loading");
   const [alerts, setAlerts] = useState<ApiAlert[]>([]);
   const [reminderNotifications, setReminderNotifications] = useState<ApiReminderNotification[]>([]);
   const [pendingNotifications, setPendingNotifications] = useState<ApiReminderNotification[]>([]);
@@ -526,6 +527,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setLocationLoadFailed(false); setDeviceLoadFailed(false);
       setFamilyPermissions(null); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
+      setCheckInsLoadState("loading");
       setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null);
       setLifeChecks({ water: false, meal: false, sleep: false, body: false });
       setSafeChecked(false);
@@ -555,7 +557,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setLifeStatuses([]); setDailySummary(null); setWeeklyTrend(null);
       setLifeChecks({ water: false, meal: false, sleep: false, body: false });
     }
-    if (!permissions.can_view_safety_status) { setCheckIns([]); setSafeChecked(false); }
+    if (!permissions.can_view_safety_status) { setCheckIns([]); setSafeChecked(false); setCheckInsLoadState("success"); }
     if (!permissions.can_receive_alerts) setAlerts([]);
     if (!permissions.can_use_messages) setMessages([]);
     if (!permissions.can_view_daily_summary) { setDailySummary(null); setWeeklyTrend(null); }
@@ -676,8 +678,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         (backendCheckIns) => {
           setCheckIns(backendCheckIns);
           setSafeChecked(backendCheckIns.some((item) => item.status === "safe"));
+          setCheckInsLoadState("success");
         },
-        () => { setCheckIns([]); setSafeChecked(false); },
+        () => { setCheckIns([]); setSafeChecked(false); setCheckInsLoadState("error"); },
       ));
     }
     if (permissions.can_receive_alerts) {
@@ -1355,6 +1358,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       if (!pageAlive.current) return;
       setCheckIns((items) => [created, ...items.filter((item) => item.id !== created.id)]);
       setSafeChecked(true);
+      setCheckInsLoadState("success");
       showToast("已記錄你目前平安");
       void refreshDailySummary().catch(() => undefined);
     } catch (error) {
@@ -2179,11 +2183,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         : deviceStatus.network_type === "offline"
           ? "最近回報為離線"
           : "已有裝置回報";
-    const safetyFlowStatus = apiStatus === "connected"
-      ? "可使用"
-      : apiStatus === "connecting"
-        ? "正在確認"
-        : "暫時無法確認";
     const sensorStatus = sensorHasData
       ? "已有感測回報"
       : settings.camera
@@ -2216,9 +2215,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
               <span aria-hidden="true"><ShieldCheck /></span>
               <div><p className="eyebrow">TODAY&apos;S CHECK-IN</p><h2 id="safety-check-title">今日平安確認</h2></div>
             </header>
-            <div className={`safety-check-state ${latestSafeCheckIn ? "is-safe" : "is-pending"}`}>
-              <strong>{latestSafeCheckIn ? "本人已回報平安" : "今天尚未回報平安"}</strong>
-              <p>{latestSafeCheckIn ? `最近一次本人回報：${formatShortDateTime(latestSafeCheckIn.checked_at)}` : "完成回報後，紀錄會依既有授權提供給家屬查看。"}</p>
+            <div className={`safety-check-state ${checkInsLoadState === "loading" ? "is-loading" : checkInsLoadState === "error" ? "is-error" : latestSafeCheckIn ? "is-safe" : "is-pending"}`} aria-live="polite">
+              <strong>{checkInsLoadState === "loading" ? "正在取得今日平安紀錄…" : checkInsLoadState === "error" ? "暫時無法取得平安紀錄" : latestSafeCheckIn ? "本人已回報平安" : "今天尚未回報平安"}</strong>
+              <p>{checkInsLoadState === "loading" ? "正在向系統確認今天的本人回報。" : checkInsLoadState === "error" ? "目前無法判斷今天是否已有紀錄；仍可使用下方按鈕主動回報。" : latestSafeCheckIn ? `最近一次本人回報：${formatShortDateTime(latestSafeCheckIn.checked_at)}` : "完成回報後，紀錄會依既有授權提供給家屬查看。"}</p>
             </div>
             <button type="button" className="safety-check-action" disabled={safeCheckInSaving} onClick={() => void submitSafeCheckIn()}>
               <Check aria-hidden="true" />{safeCheckInSaving ? "正在儲存…" : latestSafeCheckIn ? "再次回報平安" : "我很平安"}
@@ -2266,7 +2265,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           <div className="safety-capability-grid">
             <article><span aria-hidden="true"><Wifi /></span><div><small>裝置連線回報</small><strong>{deviceConnection}</strong>{deviceStatus && <p>最後回報 {formatShortDateTime(deviceStatus.captured_at)}</p>}</div></article>
             <article><span aria-hidden="true"><Camera /></span><div><small>相機與跌倒感測</small><strong>{sensorStatus}</strong><p>{sensorHasData ? "依實際感測回報顯示" : "目前沒有硬體感測資料"}</p></div></article>
-            <article><span aria-hidden="true"><ShieldCheck /></span><div><small>平安回報與求助流程</small><strong>{safetyFlowStatus}</strong><p>沿用本人回報、固定安全規則及後端紀錄。</p></div></article>
+            <article><span aria-hidden="true"><ShieldCheck /></span><div><small>求助流程入口</small><strong>可開啟求助選項</strong><p>選擇求助類型後才會嘗試提交；是否成功以送出後的明確結果為準。</p></div></article>
             <article><span aria-hidden="true"><Radio /></span><div><small>離線求助</small><strong>尚未提供</strong><p>網路中斷時不會宣稱已送出求助。</p></div></article>
           </div>
         </section>

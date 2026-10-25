@@ -156,6 +156,8 @@
   background: #f7f2e8;
 }
 .safety-check-state.is-safe { color: #315e53; background: #eaf4ef; }
+.safety-check-state.is-loading { color: #465f70; background: #edf3f5; }
+.safety-check-state.is-error { color: #7b4b45; background: #f8eae6; }
 .safety-check-state strong { font-size: 1.15rem; }
 .safety-check-state p { margin: 0; line-height: 1.55; }
 

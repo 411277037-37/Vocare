@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { randomUUID } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { test, expect, login, value } from "./fixtures";
 
@@ -51,6 +52,57 @@ test("safety center keeps real check-in, alert and help flows separate", async (
   await expect(page.getByRole("dialog", { name: "求助確認" })).toBeVisible();
   await expect(page.getByRole("button", { name: /跌倒或身體不舒服/ })).toBeVisible();
   await page.getByRole("button", { name: "關閉", exact: true }).click();
+});
+
+test("a check-in read failure does not become a false empty state or hide other safety data", async ({ world }) => {
+  const senior = await world.account();
+  const capturedAt = new Date().toISOString();
+  await value(`seniors/${senior.id}/device-status`, senior.token, {
+    battery_percent: 64,
+    is_charging: false,
+    network_type: "wifi",
+    app_version: "safety-test",
+    captured_at: capturedAt,
+    client_event_id: randomUUID(),
+  });
+  await value("check-ins", senior.token, {
+    senior_id: senior.id,
+    status: "need_help",
+    help_type: "family_assistance",
+    note: "單一 API 失敗時仍可讀取的安全事件",
+  });
+
+  const page = senior.page;
+  const checkInReadRoute = /\/api\/v1\/seniors\/\d+\/check-ins(?:\?.*)?$/;
+  await page.route(checkInReadRoute, async route => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "synthetic check-in read failure" } }) });
+      return;
+    }
+    await route.continue();
+  });
+  await login(page, senior);
+  await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await page.getByRole("button", { name: "安全與求助", exact: true }).click();
+
+  const center = page.locator(".safety-center-page");
+  await expect(center.getByText("暫時無法取得平安紀錄", { exact: true })).toBeVisible();
+  await expect(center.getByText("今天尚未回報平安", { exact: true })).toHaveCount(0);
+  await center.getByText("查看事件說明", { exact: true }).click();
+  await expect(center.getByText("單一 API 失敗時仍可讀取的安全事件", { exact: true })).toBeVisible();
+  await expect(center.getByText("已有裝置回報", { exact: true })).toBeVisible();
+  await expect(center.getByText("可開啟求助選項", { exact: true })).toBeVisible();
+  await expect(center.getByText("選擇求助類型後才會嘗試提交；是否成功以送出後的明確結果為準。", { exact: true })).toBeVisible();
+
+  await center.getByRole("button", { name: "我需要幫助", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "求助確認" })).toBeVisible();
+  await page.getByRole("button", { name: "關閉", exact: true }).click();
+
+  await page.unroute(checkInReadRoute);
+  const saved = page.waitForResponse(response => response.url().endsWith("/api/v1/check-ins") && response.request().method() === "POST" && response.status() === 201);
+  await center.getByRole("button", { name: "我很平安", exact: true }).click();
+  await saved;
+  await expect(center.getByText("本人已回報平安", { exact: true })).toBeVisible();
 });
 
 test("safety center remains readable and accessible across supported viewports", async ({ world }) => {
