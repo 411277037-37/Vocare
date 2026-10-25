@@ -137,6 +137,19 @@
 .memory-add fieldset:disabled { opacity: .72; }
 .memory-primary:disabled, .memory-manager button:disabled, .memory-add button:disabled { cursor: wait; opacity: .68; }
 
+@media (min-width: 921px) {
+  .senior-dashboard .memory-moments {
+    --memory-frame-expand-start: clamp(0px, calc(clamp(28px, 4vw, 60px) + clamp(16px, 1.5vw, 24px) - clamp(16px, 1.25vw, 20px) - 24px), 24px);
+    --memory-frame-expand-end: 14px;
+    width: calc(100% + var(--memory-frame-expand-start) + var(--memory-frame-expand-end));
+    margin-inline-start: calc(-1 * var(--memory-frame-expand-start));
+    margin-inline-end: calc(-1 * var(--memory-frame-expand-end));
+  }
+  .senior-dashboard .memory-moments > .memory-topbar.senior-page-heading {
+    padding-inline-start: calc(.25rem + var(--memory-frame-expand-start));
+  }
+}
+
 .memory-image-placeholder {
   width: 100%;
   height: 100%;
