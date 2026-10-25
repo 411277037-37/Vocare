@@ -73,6 +73,7 @@
   .senior-dashboard > .sidebar {
     position: sticky;
     top: 18px;
+    translate: clamp(16px, 1.25vw, 20px) 0;
     height: calc(100svh - 36px);
     min-height: 0;
     padding: 24px 17px 17px;
