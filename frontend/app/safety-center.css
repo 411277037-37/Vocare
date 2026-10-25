@@ -240,6 +240,10 @@
   background: #f3f7f7;
 }
 .safety-events-empty svg { color: #64907f; }
+.safety-events-empty.is-loading { color: #465f70; background: #edf3f5; }
+.safety-events-empty.is-loading svg { color: #52768a; }
+.safety-events-empty.is-error { color: #7b4b45; background: #f8eae6; }
+.safety-events-empty.is-error svg { color: #9b514e; }
 .safety-events-empty p { max-width: 28rem; margin: 0; line-height: 1.55; }
 
 .safety-capability-card { padding: clamp(1.2rem, 2vw, 1.65rem); }

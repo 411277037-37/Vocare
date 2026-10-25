@@ -428,6 +428,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [checkIns, setCheckIns] = useState<ApiCheckIn[]>([]);
   const [checkInsLoadState, setCheckInsLoadState] = useState<"loading" | "success" | "error">("loading");
   const [alerts, setAlerts] = useState<ApiAlert[]>([]);
+  const [alertsLoadState, setAlertsLoadState] = useState<"loading" | "success" | "error">("loading");
   const [reminderNotifications, setReminderNotifications] = useState<ApiReminderNotification[]>([]);
   const [pendingNotifications, setPendingNotifications] = useState<ApiReminderNotification[]>([]);
   const [messages, setMessages] = useState<ApiMessage[]>([]);
@@ -528,6 +529,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setFamilyPermissions(null); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
       setCheckInsLoadState("loading");
+      setAlertsLoadState("loading");
       setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null);
       setLifeChecks({ water: false, meal: false, sleep: false, body: false });
       setSafeChecked(false);
@@ -558,7 +560,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setLifeChecks({ water: false, meal: false, sleep: false, body: false });
     }
     if (!permissions.can_view_safety_status) { setCheckIns([]); setSafeChecked(false); setCheckInsLoadState("success"); }
-    if (!permissions.can_receive_alerts) setAlerts([]);
+    if (!permissions.can_receive_alerts) { setAlerts([]); setAlertsLoadState("success"); }
     if (!permissions.can_use_messages) setMessages([]);
     if (!permissions.can_view_daily_summary) { setDailySummary(null); setWeeklyTrend(null); }
 
@@ -686,8 +688,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (permissions.can_receive_alerts) {
       requests.push(loadGroup(
         () => vocareApi.alerts(session, seniorId),
-        setAlerts,
-        () => setAlerts([]),
+        (backendAlerts) => { setAlerts(backendAlerts); setAlertsLoadState("success"); },
+        () => { setAlerts([]); setAlertsLoadState("error"); },
       ));
     }
     if (permissions.can_view_daily_summary) {
@@ -2229,10 +2231,14 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             <header className="safety-card-heading">
               <span aria-hidden="true"><CircleAlert /></span>
               <div><p className="eyebrow">SAFETY EVENTS</p><h2 id="safety-events-title">安全事件紀錄</h2></div>
-              <b className={pendingAlertCount ? "has-pending" : ""}>{pendingAlertCount} 件待處理</b>
+              {alertsLoadState === "success" && <b className={pendingAlertCount ? "has-pending" : ""}>{pendingAlertCount} 件待處理</b>}
             </header>
-            <div className="safety-event-list">
-              {recentAlerts.length ? recentAlerts.map((alert) => (
+            <div className="safety-event-list" aria-live="polite">
+              {alertsLoadState === "loading" ? (
+                <div className="safety-events-empty is-loading"><Clock3 aria-hidden="true" /><strong>正在取得安全事件</strong><p>正在向系統確認最新的安全事件紀錄。</p></div>
+              ) : alertsLoadState === "error" ? (
+                <div className="safety-events-empty is-error"><CircleAlert aria-hidden="true" /><strong>暫時無法取得安全事件紀錄</strong><p>目前無法判斷是否有待處理事件，請稍後再試。</p></div>
+              ) : recentAlerts.length ? recentAlerts.map((alert) => (
                 <article className={`safety-event-row ${alert.status}`} key={alert.id}>
                   <div className="safety-event-meta">
                     <span>{alertTypeLabels[alert.alert_type]}</span>

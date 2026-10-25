@@ -105,6 +105,45 @@ test("a check-in read failure does not become a false empty state or hide other 
   await expect(center.getByText("本人已回報平安", { exact: true })).toBeVisible();
 });
 
+test("an alerts read failure does not become a false zero-event state", async ({ world }) => {
+  const senior = await world.account();
+  const capturedAt = new Date().toISOString();
+  await value(`seniors/${senior.id}/device-status`, senior.token, {
+    battery_percent: 71,
+    is_charging: true,
+    network_type: "wifi",
+    app_version: "safety-alert-test",
+    captured_at: capturedAt,
+    client_event_id: randomUUID(),
+  });
+  await value("check-ins", senior.token, {
+    senior_id: senior.id,
+    status: "safe",
+    note: "alerts API 隔離失敗測試",
+  });
+
+  const page = senior.page;
+  const alertsReadRoute = /\/api\/v1\/seniors\/\d+\/alerts(?:\?.*)?$/;
+  await page.route(alertsReadRoute, async route => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "synthetic alerts read failure" } }) });
+      return;
+    }
+    await route.continue();
+  });
+  await login(page, senior);
+  await page.getByRole("button", { name: "更多功能", exact: true }).click();
+  await page.getByRole("button", { name: "安全與求助", exact: true }).click();
+
+  const center = page.locator(".safety-center-page");
+  const events = center.locator(".safety-events-card");
+  await expect(events.getByText("暫時無法取得安全事件紀錄", { exact: true })).toBeVisible();
+  await expect(events.getByText("目前沒有安全事件紀錄", { exact: true })).toHaveCount(0);
+  await expect(events.locator("header b")).toHaveCount(0);
+  await expect(center.getByText("本人已回報平安", { exact: true })).toBeVisible();
+  await expect(center.getByText("已有裝置回報", { exact: true })).toBeVisible();
+});
+
 test("safety center remains readable and accessible across supported viewports", async ({ world }) => {
   const senior = await world.account();
   await login(senior.page, senior);

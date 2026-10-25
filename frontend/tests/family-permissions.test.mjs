@@ -15,7 +15,7 @@ const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, ne
 let healthSettings, holdSettings, oldSettingsResponses;
 let root, container, permissions, calls, empty, forbidden, held, release, accountId;
 let overviewSummary, overviewReminders, overviewMessages, overviewAlerts, overviewCheckIns, overviewWaterTotal, overviewWaterRows;
-let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false, checkInGetFail = false;
+let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false, checkInGetFail = false, alertsGetFail = false;
 function installFetch() {
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });
@@ -54,7 +54,7 @@ function installFetch() {
     if (url.includes('/weekly-trend')) return Response.json(null);
     if (url.includes('/reminders?')) return Response.json(overviewReminders);
     if (url.includes('/messages?')) return Response.json(overviewMessages);
-    if (url.endsWith('/seniors/3/alerts')) return Response.json(overviewAlerts);
+    if (url.endsWith('/seniors/3/alerts')) return alertsGetFail ? Response.json({error: {message: 'synthetic alerts read failure'}}, {status: 503}) : Response.json(overviewAlerts);
     if (url.endsWith('/check-ins') && options?.method === 'POST') {
       if (checkInPostFail) return Response.json({error: {message: 'synthetic failure'}}, {status: 503});
       const body = JSON.parse(options.body);
@@ -92,7 +92,7 @@ const patches = () => calls.filter(c => c.options?.method === 'PATCH');
 test.beforeEach(async () => {
   healthSettings = {height_cm: 170, weight_kg: 50, camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'};
   holdSettings = false; oldSettingsResponses = [];
-  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false; checkInGetFail = false;
+  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false; checkInGetFail = false; alertsGetFail = false;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = {};
   overviewSummary = null; overviewReminders = []; overviewMessages = []; overviewAlerts = []; overviewCheckIns = []; overviewWaterTotal = 0; overviewWaterRows = [];
@@ -401,6 +401,20 @@ test('a check-in read failure stays distinct while alerts, devices and the help 
 
   await click('我需要幫助');
   assert.match(container.querySelector('[role="dialog"]').textContent, /我在這裡，您需要什麼幫助/);
+});
+
+test('an alerts read failure is not shown as zero events while check-in and device data remain available', async () => {
+  alertsGetFail = true;
+  overviewCheckIns = [{id: 12, senior_id: 3, status: 'safe', help_type: null, note: null, checked_at: '2026-10-25T03:00:00Z'}];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('安全與求助');
+  const center = container.querySelector('.safety-center-page');
+  const events = center.querySelector('.safety-events-card');
+  assert.match(events.textContent, /暫時無法取得安全事件紀錄/);
+  assert.doesNotMatch(events.textContent, /目前沒有安全事件紀錄|0 件待處理/);
+  assert.match(center.textContent, /本人已回報平安/);
+  assert.match(center.textContent, /裝置連線回報已有裝置回報/s);
 });
 
 test('failed safety check-in remains pending and never shows false success', async () => {
