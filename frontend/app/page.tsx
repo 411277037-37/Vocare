@@ -308,11 +308,7 @@ const sectionInfo: Record<Exclude<SectionId, "overview" | "memories">, { eyebrow
     { id: "companion", title: "互動遊戲與活動", copy: "放鬆、問答、故事、音樂與反應遊戲。", icon: Gamepad2, tone: "mint", meta: "依疲勞調整長度" },
     { id: "companion", title: "個人記憶", copy: "查看重要人物、喜好、近期事件與未完成事項。", icon: Bot, tone: "sand", meta: "可修正與刪除" },
   ] },
-  safety: { eyebrow: "SAFETY", title: "安全與求助", intro: "跌倒、求助與無回應採固定安全規則；低信心會再次確認。", tools: [
-    { id: "safety", title: "平安確認", copy: "回報平安，或在需要時立刻尋求協助。", icon: ShieldCheck, tone: "mint", meta: "大型按鈕操作" },
-    { id: "safety", title: "風險事件紀錄", copy: "查看事件線索、判斷原因、信心與處理狀態。", icon: CircleAlert, tone: "rose", meta: "不只顯示分數" },
-    { id: "device", title: "離線求助", copy: "斷網時仍保留本地語音、聲光與求助功能。", icon: Radio, tone: "sand", meta: "基本安全備援" },
-  ] },
+  safety: { eyebrow: "SAFETY", title: "安全與求助", intro: "查看今日平安紀錄、安全事件，以及目前可使用的求助方式。", tools: [] },
   family: { eyebrow: "FAMILY CARE", title: "家人聯絡", intro: "只有本人授權的摘要與警報會分享給指定家屬。", tools: [
     { id: "family", title: "家人留言", copy: "查看家人的留言，並以文字回覆。", icon: Users, tone: "violet", meta: "留言與回覆" },
     { id: "family", title: "每日生活摘要", copy: "查看情緒、活動、疲勞、睡眠與風險趨勢。", icon: HeartHandshake, tone: "mint", meta: "摘要優先" },
@@ -410,6 +406,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [newReminder, setNewReminder] = useState({ title: "", date: localDateString(), time: "14:00", location: "", note: "" });
   const [energy, setEnergy] = useState("有點累");
   const [safeChecked, setSafeChecked] = useState(false);
+  const [safeCheckInSaving, setSafeCheckInSaving] = useState(false);
+  const safeCheckInWrite = useRef(false);
   const [showDailyCheckin, setShowDailyCheckin] = useState(false);
   const [showWaterControls, setShowWaterControls] = useState(false);
   const [lifeChecks, setLifeChecks] = useState({ water: true, meal: false, sleep: true, body: true });
@@ -1345,17 +1343,25 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   async function submitSafeCheckIn() {
     if (!seniorSession) return showToast("請先登入長者帳號");
+    if (safeCheckInWrite.current) return;
+    safeCheckInWrite.current = true;
+    setSafeCheckInSaving(true);
     try {
-      await vocareApi.createCheckIn(seniorSession, {
+      const created = await vocareApi.createCheckIn(seniorSession, {
         senior_id: seniorId,
         status: "safe",
         note: "本人從 VoCare 前端回報平安",
       });
+      if (!pageAlive.current) return;
+      setCheckIns((items) => [created, ...items.filter((item) => item.id !== created.id)]);
       setSafeChecked(true);
-      await refreshDailySummary();
       showToast("已記錄你目前平安");
+      void refreshDailySummary().catch(() => undefined);
     } catch (error) {
-      showApiError(error, "暫時無法確認平安回報，請稍後查看紀錄。");
+      if (pageAlive.current) showApiError(error, "暫時無法確認平安回報，請稍後查看紀錄。");
+    } finally {
+      safeCheckInWrite.current = false;
+      if (pageAlive.current) setSafeCheckInSaving(false);
     }
   }
 
@@ -2143,6 +2149,131 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     </section>;
   }
 
+  function renderSafetyPage() {
+    const latestSafeCheckIn = checkIns.find((item) => item.status === "safe") ?? null;
+    const recentAlerts = [...alerts]
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+      .slice(0, 4);
+    const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length;
+    const alertTypeLabels: Record<ApiAlert["alert_type"], string> = {
+      medication: "用藥事件",
+      check_in: "平安／求助事件",
+      health: "健康事件",
+      fall: "跌倒／不適事件",
+      device: "裝置事件",
+    };
+    const alertStatusLabels: Record<ApiAlert["status"], string> = {
+      open: "待家屬查看",
+      acknowledged: "家屬已查看",
+      resolved: "已處理",
+    };
+    const alertSeverityLabels: Record<ApiAlert["severity"], string> = {
+      info: "資訊",
+      warning: "注意",
+      critical: "緊急",
+    };
+    const deviceConnection = deviceLoadFailed
+      ? "暫時無法取得"
+      : !deviceStatus
+        ? "尚未連線"
+        : deviceStatus.network_type === "offline"
+          ? "最近回報為離線"
+          : "已有裝置回報";
+    const safetyFlowStatus = apiStatus === "connected"
+      ? "可使用"
+      : apiStatus === "connecting"
+        ? "正在確認"
+        : "暫時無法確認";
+    const sensorStatus = sensorHasData
+      ? "已有感測回報"
+      : settings.camera
+        ? "設定已開啟・硬體尚未串接"
+        : "尚未啟用";
+
+    return (
+      <section className="safety-center-page senior-standard-page" aria-labelledby="safety-page-title">
+        <header className="safety-center-heading senior-page-heading">
+          <div className="senior-page-heading-copy">
+            <p className="eyebrow">{sectionInfo.safety.eyebrow}</p>
+            <h1 id="safety-page-title" className="senior-page-title senior-page-title-standard">{sectionInfo.safety.title}</h1>
+            <p>{sectionInfo.safety.intro}</p>
+          </div>
+        </header>
+
+        <section className="safety-emergency-card" aria-labelledby="safety-emergency-title">
+          <span className="safety-emergency-icon" aria-hidden="true"><CircleAlert /></span>
+          <div>
+            <p className="eyebrow">EMERGENCY HELP</p>
+            <h2 id="safety-emergency-title">需要協助時，我們從這裡開始</h2>
+            <p id="safety-emergency-copy">身體不舒服、跌倒，或需要他人協助時，請使用求助流程。危急情況仍應直接請身邊的人協助或撥打 119。</p>
+          </div>
+          <button type="button" aria-describedby="safety-emergency-copy" onClick={startHelpFlow}><CircleAlert aria-hidden="true" />我需要幫助</button>
+        </section>
+
+        <div className="safety-status-grid">
+          <section className="safety-card safety-check-card" aria-labelledby="safety-check-title">
+            <header className="safety-card-heading">
+              <span aria-hidden="true"><ShieldCheck /></span>
+              <div><p className="eyebrow">TODAY&apos;S CHECK-IN</p><h2 id="safety-check-title">今日平安確認</h2></div>
+            </header>
+            <div className={`safety-check-state ${latestSafeCheckIn ? "is-safe" : "is-pending"}`}>
+              <strong>{latestSafeCheckIn ? "本人已回報平安" : "今天尚未回報平安"}</strong>
+              <p>{latestSafeCheckIn ? `最近一次本人回報：${formatShortDateTime(latestSafeCheckIn.checked_at)}` : "完成回報後，紀錄會依既有授權提供給家屬查看。"}</p>
+            </div>
+            <button type="button" className="safety-check-action" disabled={safeCheckInSaving} onClick={() => void submitSafeCheckIn()}>
+              <Check aria-hidden="true" />{safeCheckInSaving ? "正在儲存…" : latestSafeCheckIn ? "再次回報平安" : "我很平安"}
+            </button>
+            <p className="safety-truth-note">這是本人主動回報，不代表感測器已確認周遭環境安全。</p>
+          </section>
+
+          <section className="safety-card safety-events-card" aria-labelledby="safety-events-title">
+            <header className="safety-card-heading">
+              <span aria-hidden="true"><CircleAlert /></span>
+              <div><p className="eyebrow">SAFETY EVENTS</p><h2 id="safety-events-title">安全事件紀錄</h2></div>
+              <b className={pendingAlertCount ? "has-pending" : ""}>{pendingAlertCount} 件待處理</b>
+            </header>
+            <div className="safety-event-list">
+              {recentAlerts.length ? recentAlerts.map((alert) => (
+                <article className={`safety-event-row ${alert.status}`} key={alert.id}>
+                  <div className="safety-event-meta">
+                    <span>{alertTypeLabels[alert.alert_type]}</span>
+                    <time dateTime={alert.created_at}>{formatShortDateTime(alert.created_at)}</time>
+                  </div>
+                  <strong>{alert.title}</strong>
+                  <div className="safety-event-labels">
+                    <span className={`severity-${alert.severity}`}>{alertSeverityLabels[alert.severity]}</span>
+                    <span>{alertStatusLabels[alert.status]}</span>
+                  </div>
+                  <details>
+                    <summary>查看事件說明</summary>
+                    <p>{alert.message}</p>
+                    {alert.handled_at && <small>狀態更新：{formatShortDateTime(alert.handled_at)}</small>}
+                  </details>
+                </article>
+              )) : (
+                <div className="safety-events-empty"><ShieldCheck aria-hidden="true" /><strong>目前沒有安全事件紀錄</strong><p>後端收到真實警報或求助後，事件才會顯示在這裡。</p></div>
+              )}
+            </div>
+            <p className="safety-truth-note">事件狀態由已授權家屬依既有權限更新；長者端僅顯示紀錄。</p>
+          </section>
+        </div>
+
+        <section className="safety-capability-card" aria-labelledby="safety-capability-title">
+          <header>
+            <div><p className="eyebrow">DEVICE & HELP CAPABILITY</p><h2 id="safety-capability-title">裝置與求助能力</h2><p>只顯示目前系統確實能確認的狀態；尚未串接的功能不會標示為正常。</p></div>
+            <button type="button" onClick={() => setSection("device")}>查看裝置詳細狀態<ChevronRight aria-hidden="true" /></button>
+          </header>
+          <div className="safety-capability-grid">
+            <article><span aria-hidden="true"><Wifi /></span><div><small>裝置連線回報</small><strong>{deviceConnection}</strong>{deviceStatus && <p>最後回報 {formatShortDateTime(deviceStatus.captured_at)}</p>}</div></article>
+            <article><span aria-hidden="true"><Camera /></span><div><small>相機與跌倒感測</small><strong>{sensorStatus}</strong><p>{sensorHasData ? "依實際感測回報顯示" : "目前沒有硬體感測資料"}</p></div></article>
+            <article><span aria-hidden="true"><ShieldCheck /></span><div><small>平安回報與求助流程</small><strong>{safetyFlowStatus}</strong><p>沿用本人回報、固定安全規則及後端紀錄。</p></div></article>
+            <article><span aria-hidden="true"><Radio /></span><div><small>離線求助</small><strong>尚未提供</strong><p>網路中斷時不會宣稱已送出求助。</p></div></article>
+          </div>
+        </section>
+      </section>
+    );
+  }
+
   function renderSectionPage(id: Exclude<SectionId, "overview">) {
     if (id === "settings") {
       return renderSettingsPage();
@@ -2151,8 +2282,23 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (id === "memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
     if (id === "device") return renderDevicePage();
     if (id === "schedule") return renderSchedulePage();
+    if (id === "safety") return renderSafetyPage();
     const info = sectionInfo[id];
-    return <section className="senior-standard-page"><section className="section-hero senior-page-heading"><div className="senior-page-heading-copy"><p className="eyebrow">{info.eyebrow}</p><h1 id={id === "safety" ? "safety-page-title" : undefined} className={id === "safety" ? "senior-page-title senior-page-title-standard" : undefined}>{info.title}</h1><p>{info.intro}</p></div>{id === "safety" && <button className="urgent-button" onClick={startHelpFlow}><CircleAlert />我需要幫助</button>}</section><div className="section-card-grid">{info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}><span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight /></button>)}</div><section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : id === "safety" ? "相機、聲音、本人回答與固定安全規則會交叉確認；AI 不能自行降低跌倒與求助門檻。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section></section>;
+    return (
+      <section className="senior-standard-page">
+        <section className="section-hero senior-page-heading">
+          <div className="senior-page-heading-copy"><p className="eyebrow">{info.eyebrow}</p><h1>{info.title}</h1><p>{info.intro}</p></div>
+        </section>
+        <div className="section-card-grid">
+          {info.tools.filter(tool => id !== "family" || tool.title !== "每日生活摘要").map(({ id: toolId, settingsSection: category, title, copy, icon: Icon, tone, meta }, index) => (
+            <button className={`section-card ${tone}`} key={`${title}-${index}`} onClick={() => openTool(toolId, category)}>
+              <span className="section-icon"><Icon /></span><span className="section-copy"><small>{meta}</small><strong>{title}</strong><p>{copy}</p></span><ChevronRight />
+            </button>
+          ))}
+        </div>
+        <section className="explain-panel"><span><Bot /></span><div><p className="eyebrow">BACKGROUND INTELLIGENCE</p><h2>這些能力會在背景一起運作</h2><p>{id === "health" ? "多模態資料擷取、健康狀態感知、個人長期基準與分級決策會共同判斷，不依靠單一線索。" : "個人化溝通、記憶、偏好學習與資料安全規則會支援目前操作。"}</p></div></section>
+      </section>
+    );
   }
 
   function renderFamilyOverview() {

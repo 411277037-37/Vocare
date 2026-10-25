@@ -15,7 +15,7 @@ const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, ne
 let healthSettings, holdSettings, oldSettingsResponses;
 let root, container, permissions, calls, empty, forbidden, held, release, accountId;
 let overviewSummary, overviewReminders, overviewMessages, overviewAlerts, overviewCheckIns, overviewWaterTotal, overviewWaterRows;
-let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch;
+let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false;
 function installFetch() {
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });
@@ -55,6 +55,13 @@ function installFetch() {
     if (url.includes('/reminders?')) return Response.json(overviewReminders);
     if (url.includes('/messages?')) return Response.json(overviewMessages);
     if (url.endsWith('/seniors/3/alerts')) return Response.json(overviewAlerts);
+    if (url.endsWith('/check-ins') && options?.method === 'POST') {
+      if (checkInPostFail) return Response.json({error: {message: 'synthetic failure'}}, {status: 503});
+      const body = JSON.parse(options.body);
+      const row = {id: 800 + overviewCheckIns.length, ...body, checked_at: '2026-10-25T03:00:00Z'};
+      overviewCheckIns = [row, ...overviewCheckIns];
+      return Response.json(row, {status: 201});
+    }
     if (url.includes('/seniors/3/check-ins?')) return Response.json(overviewCheckIns);
     if (url.endsWith('/seniors/3/daily-self-report')) return Response.json({
       senior_id: 3, report_date: '2026-10-16', day_ends_at: new Date(Date.now() + 3600000).toISOString(),
@@ -85,7 +92,7 @@ const patches = () => calls.filter(c => c.options?.method === 'PATCH');
 test.beforeEach(async () => {
   healthSettings = {height_cm: 170, weight_kg: 50, camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'};
   holdSettings = false; oldSettingsResponses = [];
-  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined;
+  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = {};
   overviewSummary = null; overviewReminders = []; overviewMessages = []; overviewAlerts = []; overviewCheckIns = []; overviewWaterTotal = 0; overviewWaterRows = [];
@@ -346,6 +353,46 @@ test('today overview hides safety prompts after a real safe check-in and keeps a
   assert.equal(container.querySelector('.today-safety-alert'), null);
   assert.equal(container.querySelector('.today-safe-check'), null);
   assert.match(container.querySelector('.today-family-message').textContent, /目前沒有家人留言/);
+});
+
+test('safety center separates real check-in, alerts, emergency help and honest capability states', async () => {
+  overviewAlerts = [
+    {id: 9, senior_id: 3, alert_type: 'fall', severity: 'critical', title: '跌倒警報待確認', message: '合成測試事件說明', status: 'open', handled_by_family_member_id: null, handled_at: null, created_at: '2026-10-25T02:00:00Z'},
+    {id: 8, senior_id: 3, alert_type: 'device', severity: 'info', title: '裝置事件已處理', message: '合成已處理事件', status: 'resolved', handled_by_family_member_id: 8, handled_at: '2026-10-25T02:30:00Z', created_at: '2026-10-25T01:00:00Z'},
+  ];
+  empty = true;
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('安全與求助');
+  const center = container.querySelector('.safety-center-page');
+  assert.ok(center);
+  assert.equal(center.querySelector('.section-card-grid'), null);
+  assert.equal(center.querySelector('.explain-panel'), null);
+  assert.match(center.textContent, /今天尚未回報平安/);
+  assert.match(center.textContent, /1 件待處理.*跌倒警報待確認/s);
+  assert.match(center.textContent, /裝置連線回報尚未連線/s);
+  assert.match(center.textContent, /離線求助尚未提供/s);
+
+  await click('我很平安');
+  assert.match(center.textContent, /本人已回報平安/);
+  const post = calls.find(call => call.url.endsWith('/check-ins') && call.options?.method === 'POST');
+  assert.ok(post);
+  assert.deepEqual(JSON.parse(post.options.body), {senior_id: 3, status: 'safe', note: '本人從 VoCare 前端回報平安'});
+
+  await click('我需要幫助');
+  assert.match(container.querySelector('[role="dialog"]').textContent, /我在這裡，您需要什麼幫助/);
+});
+
+test('failed safety check-in remains pending and never shows false success', async () => {
+  checkInPostFail = true;
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('安全與求助');
+  await click('我很平安');
+  const center = container.querySelector('.safety-center-page');
+  assert.match(center.textContent, /今天尚未回報平安/);
+  assert.doesNotMatch(center.textContent, /本人已回報平安/);
+  assert.match(container.querySelector('[role="status"]').textContent, /暫時無法確認平安回報/);
 });
 
 test('senior settings use plain copy and nine explanations match actual PATCH keys', async () => {
