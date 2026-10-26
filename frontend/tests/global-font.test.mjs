@@ -65,7 +65,7 @@ test("keeps only the seven senior page titles on the shared serif title scale", 
     assert.match(source, new RegExp(`senior-page-title senior-page-title-standard[^>]*>${title}<`));
   }
   assert.match(memory, /viewerRole === "senior" \? "senior-page-title senior-page-title-standard" : undefined/);
-  assert.match(page, /id === "safety" \? "senior-page-title senior-page-title-standard"/);
+  assert.match(page, /id="safety-page-title" className="senior-page-title senior-page-title-standard"/);
   assert.match(page, /title: "安全與求助"/);
 });
 
