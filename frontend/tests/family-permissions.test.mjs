@@ -396,7 +396,7 @@ test('a check-in read failure stays distinct while alerts, devices and the help 
   assert.match(center.textContent, /裝置連線回報已有裝置回報/s);
   const capability = center.querySelector('.safety-capability-card').textContent;
   assert.match(capability, /求助流程入口可開啟求助選項/);
-  assert.match(capability, /選擇求助類型後才會嘗試提交/);
+  assert.match(capability, /送出後才會確認是否成功記錄/);
   assert.doesNotMatch(capability, /通知已送達|離線求助可用/);
 
   await click('我需要幫助');
@@ -415,6 +415,50 @@ test('an alerts read failure is not shown as zero events while check-in and devi
   assert.doesNotMatch(events.textContent, /目前沒有安全事件紀錄|0 件待處理/);
   assert.match(center.textContent, /本人已回報平安/);
   assert.match(center.textContent, /裝置連線回報已有裝置回報/s);
+});
+
+test('safety-event summary stays compact and the read-only browser filters and paginates all loaded events', async () => {
+  overviewAlerts = Array.from({length: 25}, (_, index) => ({
+    id: index + 1,
+    senior_id: 3,
+    alert_type: index % 4 === 0 ? 'fall' : index % 3 === 0 ? 'check_in' : 'medication',
+    severity: index === 21 ? 'critical' : index % 2 === 0 ? 'warning' : 'info',
+    title: index === 21 ? '最高優先事件' : `合成安全事件 ${index + 1}`,
+    message: `隔離事件說明 ${index + 1}`,
+    status: index % 5 === 0 ? 'resolved' : index % 4 === 0 ? 'acknowledged' : 'open',
+    handled_by_family_member_id: index % 5 === 0 ? 8 : null,
+    handled_at: index % 5 === 0 ? '2026-10-25T02:30:00Z' : null,
+    created_at: new Date(Date.UTC(2026, 9, 1 + index, 2)).toISOString(),
+  }));
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('更多功能');
+  await click('安全與求助');
+  let center = container.querySelector('.safety-center-page');
+  assert.equal(center.querySelectorAll('.safety-events-card .safety-event-row').length, 3);
+  assert.match(center.querySelector('.safety-events-card').textContent, /最高優先事件/);
+
+  await click('查看全部事件');
+  center = container.querySelector('.safety-center-page');
+  assert.match(center.textContent, /本次載入 25 筆/);
+  assert.equal(center.querySelectorAll('.safety-event-browser-list .safety-event-row').length, 10);
+  assert.match(center.textContent, /第 1 \/ 3 頁/);
+  await click('下一頁');
+  assert.match(center.textContent, /第 2 \/ 3 頁/);
+
+  await click('待處理事件');
+  assert.match(center.textContent, /「待處理」包含尚未查看與家屬已查看但尚未處理的事件/);
+  const updateCalls = calls.filter(call => call.options?.method === 'PATCH' && call.url.includes('/alerts/'));
+  assert.equal(updateCalls.length, 0);
+
+  const type = center.querySelector('.safety-event-filters select');
+  await act(async () => {
+    type.value = 'fall';
+    type.dispatchEvent(new window.Event('change', {bubbles: true}));
+  });
+  assert.match(center.textContent, /篩選後/);
+  assert.ok([...center.querySelectorAll('.safety-event-browser-list .safety-event-row')].every(row => row.textContent.includes('跌倒／不適事件')));
+  await click('返回安全中心摘要');
+  assert.ok(container.querySelector('.safety-events-card'));
 });
 
 test('failed safety check-in remains pending and never shows false success', async () => {
