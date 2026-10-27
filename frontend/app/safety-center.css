@@ -32,7 +32,8 @@
 
 .safety-emergency-card,
 .safety-card,
-.safety-capability-card {
+.safety-capability-card,
+.safety-events-browser {
   min-width: 0;
   border: 1px solid rgba(91, 111, 122, .15);
   border-radius: 28px;
@@ -106,14 +107,14 @@
 .safety-status-grid {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: stretch;
+  align-items: start;
   gap: 1.25rem;
   min-width: 0;
 }
 
 .safety-card {
   display: flex;
-  min-height: 24rem;
+  min-height: 0;
   flex-direction: column;
   padding: clamp(1.2rem, 2vw, 1.65rem);
 }
@@ -145,6 +146,32 @@
   white-space: nowrap;
 }
 .safety-card-heading b.has-pending { color: #884a47; background: #f7e6e2; }
+
+.safety-event-heading-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .55rem;
+  margin-left: auto;
+}
+.safety-event-heading-actions .has-pending { margin-left: 0; }
+.safety-event-heading-actions button,
+.safety-events-browser-heading > button,
+.safety-event-pagination button {
+  min-height: 44px;
+  border: 1px solid #c4d5dc;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  padding: .55rem .75rem;
+  color: #315f79;
+  background: #f5fafb;
+}
+.safety-event-heading-actions button:hover,
+.safety-events-browser-heading > button:hover,
+.safety-event-pagination button:hover:not(:disabled) { background: #e8f2f5; }
 
 .safety-check-state {
   display: grid;
@@ -179,7 +206,7 @@
 .safety-check-action:disabled { cursor: wait; opacity: .65; }
 
 .safety-truth-note {
-  margin: auto 0 0;
+  margin: 0;
   padding-top: 1rem;
   color: #61737e;
   font-size: .91rem;
@@ -201,6 +228,10 @@
 }
 .safety-event-row.resolved { border-left-color: #7ba493; }
 .safety-event-row.acknowledged { border-left-color: #8aa8b9; }
+
+.safety-event-row.is-compact { padding: .7rem .85rem; }
+.safety-event-row.is-compact > strong { margin: .25rem 0 .35rem; }
+.safety-event-row.is-compact details { margin-top: .45rem; }
 
 .safety-event-meta,
 .safety-event-labels {
@@ -245,6 +276,53 @@
 .safety-events-empty.is-error { color: #7b4b45; background: #f8eae6; }
 .safety-events-empty.is-error svg { color: #9b514e; }
 .safety-events-empty p { max-width: 28rem; margin: 0; line-height: 1.55; }
+
+.safety-event-preview-note,
+.safety-event-range {
+  margin: .8rem 0 0;
+  color: #5d707b;
+  font-size: .91rem;
+  line-height: 1.55;
+}
+
+.safety-events-browser { padding: clamp(1.2rem, 2vw, 1.75rem); }
+.safety-events-browser-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(88, 112, 126, .14);
+}
+.safety-events-browser-heading > div { min-width: 0; }
+.safety-events-browser-heading h2 { margin: .15rem 0 .35rem; color: #243e52; font-size: clamp(1.45rem, 2.2vw, 1.9rem); }
+.safety-events-browser-heading p:last-child { max-width: 44rem; margin: 0; color: #596c78; line-height: 1.55; }
+.safety-events-browser-heading > strong { border-radius: 999px; padding: .5rem .75rem; color: #405c6e; background: #eef3f4; white-space: nowrap; }
+
+.safety-event-filters {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.safety-event-filters [role="group"] { display: flex; flex-wrap: wrap; gap: .5rem; }
+.safety-event-filters button,
+.safety-event-filters select {
+  min-height: 44px;
+  border: 1px solid #c9d7dc;
+  border-radius: 13px;
+  padding: .55rem .75rem;
+  color: #345568;
+  background: #f7fafb;
+}
+.safety-event-filters button[aria-pressed="true"] { border-color: #3f728f; color: #fff; background: #3f728f; }
+.safety-event-filters label { display: grid; gap: .35rem; color: #506671; }
+.safety-event-browser-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.safety-event-browser-list .safety-events-empty { grid-column: 1 / -1; }
+.safety-event-pagination { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1rem; }
+.safety-event-pagination button:disabled { cursor: not-allowed; opacity: .5; }
+.safety-event-pagination span { color: #506671; }
 
 .safety-capability-card { padding: clamp(1.2rem, 2vw, 1.65rem); }
 .safety-capability-card > header {
@@ -295,8 +373,8 @@
 .safety-capability-grid small,
 .safety-capability-grid strong { display: block; }
 .safety-capability-grid small { color: #60727c; }
-.safety-capability-grid strong { margin-top: .2rem; color: #29475a; overflow-wrap: anywhere; }
-.safety-capability-grid p { margin: .3rem 0 0; color: #63757e; font-size: .86rem; line-height: 1.5; overflow-wrap: anywhere; }
+.safety-capability-grid strong { margin-top: .2rem; color: #29475a; font-size: 1.08rem; line-height: 1.35; overflow-wrap: anywhere; }
+.safety-capability-grid p { margin: .3rem 0 0; color: #63757e; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
 
 .safety-center-page button:focus-visible,
 .safety-center-page summary:focus-visible {
@@ -313,6 +391,9 @@
   .safety-emergency-card > button { grid-column: 1 / -1; width: 100%; }
   .safety-status-grid { grid-template-columns: minmax(0, 1fr); }
   .safety-card { min-height: 0; }
+  .safety-event-browser-list { grid-template-columns: minmax(0, 1fr); }
+  .safety-events-browser-heading { grid-template-columns: minmax(0, 1fr) auto; }
+  .safety-events-browser-heading > button { grid-column: 1 / -1; width: fit-content; }
 }
 
 @media (max-width: 36rem) {
@@ -324,7 +405,17 @@
   .safety-capability-card { border-radius: 22px; padding: 1rem; }
   .safety-card-heading { flex-wrap: wrap; }
   .safety-card-heading b { margin-left: 0; }
+  .safety-event-heading-actions { width: 100%; margin-left: 0; justify-content: space-between; }
+  .safety-event-heading-actions button { flex: 1; }
   .safety-event-meta { align-items: flex-start; flex-direction: column; gap: .2rem; }
+  .safety-events-browser-heading { grid-template-columns: minmax(0, 1fr); }
+  .safety-events-browser-heading > button { width: 100%; }
+  .safety-events-browser-heading > strong { width: fit-content; }
+  .safety-event-filters { align-items: stretch; flex-direction: column; }
+  .safety-event-filters label,
+  .safety-event-filters select { width: 100%; }
+  .safety-event-filters [role="group"] { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .safety-event-pagination { flex-wrap: wrap; }
   .safety-capability-card > header { flex-direction: column; }
   .safety-capability-card > header button { width: 100%; }
   .safety-capability-grid { grid-template-columns: minmax(0, 1fr); }

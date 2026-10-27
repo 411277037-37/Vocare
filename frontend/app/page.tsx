@@ -7,6 +7,15 @@ import { MemoryMomentsPage } from "./memory-moments-page";
 
 import { FamilyTelemetry } from "./family-telemetry";
 import { EMPTY_SAFETY_SENSOR_SNAPSHOT } from "./safety-sensor-data";
+import {
+  filterSafetyAlerts,
+  formatSafetyEventDateTime,
+  paginateSafetyAlerts,
+  prioritizeSafetyAlerts,
+  SAFETY_EVENT_PREVIEW_SIZE,
+  type SafetyEventStatusFilter,
+  type SafetyEventTypeFilter,
+} from "./safety-events";
 import type { LocationRecord, DeviceStatusRecord } from "./vocare-api";
 
 import { AccessibleDialog } from "./accessible-dialog";
@@ -429,6 +438,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [checkInsLoadState, setCheckInsLoadState] = useState<"loading" | "success" | "error">("loading");
   const [alerts, setAlerts] = useState<ApiAlert[]>([]);
   const [alertsLoadState, setAlertsLoadState] = useState<"loading" | "success" | "error">("loading");
+  const [showAllSafetyEvents, setShowAllSafetyEvents] = useState(false);
+  const [safetyEventStatusFilter, setSafetyEventStatusFilter] = useState<SafetyEventStatusFilter>("all");
+  const [safetyEventTypeFilter, setSafetyEventTypeFilter] = useState<SafetyEventTypeFilter>("all");
+  const [safetyEventPage, setSafetyEventPage] = useState(1);
   const [reminderNotifications, setReminderNotifications] = useState<ApiReminderNotification[]>([]);
   const [pendingNotifications, setPendingNotifications] = useState<ApiReminderNotification[]>([]);
   const [messages, setMessages] = useState<ApiMessage[]>([]);
@@ -2157,10 +2170,12 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   function renderSafetyPage() {
     const latestSafeCheckIn = checkIns.find((item) => item.status === "safe") ?? null;
-    const recentAlerts = [...alerts]
-      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-      .slice(0, 4);
+    const prioritizedAlerts = prioritizeSafetyAlerts(alerts);
+    const previewAlerts = prioritizedAlerts.slice(0, SAFETY_EVENT_PREVIEW_SIZE);
     const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length;
+    const resolvedAlertCount = alerts.length - pendingAlertCount;
+    const filteredAlerts = filterSafetyAlerts(prioritizedAlerts, safetyEventStatusFilter, safetyEventTypeFilter);
+    const pagedAlerts = paginateSafetyAlerts(filteredAlerts, safetyEventPage);
     const alertTypeLabels: Record<ApiAlert["alert_type"], string> = {
       medication: "用藥事件",
       check_in: "平安／求助事件",
@@ -2168,6 +2183,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       fall: "跌倒／不適事件",
       device: "裝置事件",
     };
+    const alertTypeOptions: { value: SafetyEventTypeFilter; label: string }[] = [
+      { value: "all", label: "全部類型" },
+      ...Object.entries(alertTypeLabels).map(([value, label]) => ({ value: value as ApiAlert["alert_type"], label })),
+    ];
     const alertStatusLabels: Record<ApiAlert["status"], string> = {
       open: "待家屬查看",
       acknowledged: "家屬已查看",
@@ -2190,16 +2209,88 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       : settings.camera
         ? "設定已開啟・硬體尚未串接"
         : "尚未啟用";
+    const pageHeading = (
+      <header className="safety-center-heading senior-page-heading">
+        <div className="senior-page-heading-copy">
+          <p className="eyebrow">{sectionInfo.safety.eyebrow}</p>
+          <h1 id="safety-page-title" className="senior-page-title senior-page-title-standard">{sectionInfo.safety.title}</h1>
+          <p>{sectionInfo.safety.intro}</p>
+        </div>
+      </header>
+    );
+    const renderAlertRows = (rows: ApiAlert[], compact = false) => rows.map((alert) => (
+      <article className={`safety-event-row ${alert.status}${compact ? " is-compact" : ""}`} key={alert.id}>
+        <div className="safety-event-meta">
+          <span>{alertTypeLabels[alert.alert_type]}</span>
+          <time dateTime={alert.created_at}>{formatSafetyEventDateTime(alert.created_at)}</time>
+        </div>
+        <strong>{alert.title}</strong>
+        <div className="safety-event-labels">
+          <span className={`severity-${alert.severity}`}>{alertSeverityLabels[alert.severity]}</span>
+          <span>{alertStatusLabels[alert.status]}</span>
+        </div>
+        <details>
+          <summary>查看事件說明</summary>
+          <p>{alert.message}</p>
+          {alert.handled_at && <small>狀態更新：{formatSafetyEventDateTime(alert.handled_at)}</small>}
+        </details>
+      </article>
+    ));
+
+    if (showAllSafetyEvents) {
+      return (
+        <section className="safety-center-page senior-standard-page" aria-labelledby="safety-page-title">
+          {pageHeading}
+          <section className="safety-events-browser" aria-labelledby="all-safety-events-title">
+            <header className="safety-events-browser-heading">
+              <button type="button" onClick={() => setShowAllSafetyEvents(false)}><ChevronLeft aria-hidden="true" />返回安全中心摘要</button>
+              <div><p className="eyebrow">ALL SAFETY EVENTS</p><h2 id="all-safety-events-title">全部安全事件</h2><p>瀏覽本次載入的真實事件；長者端僅供查看，不會變更處理狀態。</p></div>
+              {alertsLoadState === "success" && <strong>本次載入 {alerts.length} 筆</strong>}
+            </header>
+
+            {alertsLoadState === "success" && <>
+              <div className="safety-event-filters">
+                <div role="group" aria-label="事件處理狀態">
+                  {([
+                    ["all", `全部事件 ${alerts.length}`],
+                    ["pending", `待處理事件 ${pendingAlertCount}`],
+                    ["resolved", `已處理事件 ${resolvedAlertCount}`],
+                  ] as const).map(([value, label]) => (
+                    <button type="button" key={value} aria-pressed={safetyEventStatusFilter === value} onClick={() => { setSafetyEventStatusFilter(value); setSafetyEventPage(1); }}>{label}</button>
+                  ))}
+                </div>
+                <label>事件類型
+                  <select value={safetyEventTypeFilter} onChange={(event) => { setSafetyEventTypeFilter(event.target.value as SafetyEventTypeFilter); setSafetyEventPage(1); }}>
+                    {alertTypeOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                  </select>
+                </label>
+              </div>
+              <p className="safety-event-range" role="status">篩選後 {filteredAlerts.length} 筆・第 {pagedAlerts.page} / {pagedAlerts.pageCount} 頁；「待處理」包含尚未查看與家屬已查看但尚未處理的事件。</p>
+            </>}
+
+            <div className="safety-event-list safety-event-browser-list" aria-live="polite">
+              {alertsLoadState === "loading" ? (
+                <div className="safety-events-empty is-loading"><Clock3 aria-hidden="true" /><strong>正在取得安全事件</strong><p>正在向系統確認最新的安全事件紀錄。</p></div>
+              ) : alertsLoadState === "error" ? (
+                <div className="safety-events-empty is-error"><CircleAlert aria-hidden="true" /><strong>暫時無法取得安全事件紀錄</strong><p>目前無法判斷是否有待處理事件，請稍後再試。</p></div>
+              ) : pagedAlerts.items.length ? renderAlertRows(pagedAlerts.items) : (
+                <div className="safety-events-empty"><ShieldCheck aria-hidden="true" /><strong>{alerts.length ? "沒有符合篩選條件的事件" : "目前沒有安全事件紀錄"}</strong><p>{alerts.length ? "請調整處理狀態或事件類型篩選。" : "後端收到真實警報或求助後，事件才會顯示在這裡。"}</p></div>
+              )}
+            </div>
+
+            {alertsLoadState === "success" && pagedAlerts.pageCount > 1 && <nav className="safety-event-pagination" aria-label="安全事件分頁">
+              <button type="button" disabled={pagedAlerts.page === 1} onClick={() => setSafetyEventPage(pagedAlerts.page - 1)}><ChevronLeft aria-hidden="true" />上一頁</button>
+              <span>第 {pagedAlerts.page} / {pagedAlerts.pageCount} 頁</span>
+              <button type="button" disabled={pagedAlerts.page === pagedAlerts.pageCount} onClick={() => setSafetyEventPage(pagedAlerts.page + 1)}>下一頁<ChevronRight aria-hidden="true" /></button>
+            </nav>}
+          </section>
+        </section>
+      );
+    }
 
     return (
       <section className="safety-center-page senior-standard-page" aria-labelledby="safety-page-title">
-        <header className="safety-center-heading senior-page-heading">
-          <div className="senior-page-heading-copy">
-            <p className="eyebrow">{sectionInfo.safety.eyebrow}</p>
-            <h1 id="safety-page-title" className="senior-page-title senior-page-title-standard">{sectionInfo.safety.title}</h1>
-            <p>{sectionInfo.safety.intro}</p>
-          </div>
-        </header>
+        {pageHeading}
 
         <section className="safety-emergency-card" aria-labelledby="safety-emergency-title">
           <span className="safety-emergency-icon" aria-hidden="true"><CircleAlert /></span>
@@ -2231,34 +2322,21 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             <header className="safety-card-heading">
               <span aria-hidden="true"><CircleAlert /></span>
               <div><p className="eyebrow">SAFETY EVENTS</p><h2 id="safety-events-title">安全事件紀錄</h2></div>
-              {alertsLoadState === "success" && <b className={pendingAlertCount ? "has-pending" : ""}>{pendingAlertCount} 件待處理</b>}
+              {alertsLoadState === "success" && <div className="safety-event-heading-actions">
+                <b className={pendingAlertCount ? "has-pending" : ""}>{pendingAlertCount} 件待處理</b>
+                {alerts.length > 0 && <button type="button" onClick={() => { setShowAllSafetyEvents(true); setSafetyEventPage(1); }}>查看全部事件<ChevronRight aria-hidden="true" /></button>}
+              </div>}
             </header>
             <div className="safety-event-list" aria-live="polite">
               {alertsLoadState === "loading" ? (
                 <div className="safety-events-empty is-loading"><Clock3 aria-hidden="true" /><strong>正在取得安全事件</strong><p>正在向系統確認最新的安全事件紀錄。</p></div>
               ) : alertsLoadState === "error" ? (
                 <div className="safety-events-empty is-error"><CircleAlert aria-hidden="true" /><strong>暫時無法取得安全事件紀錄</strong><p>目前無法判斷是否有待處理事件，請稍後再試。</p></div>
-              ) : recentAlerts.length ? recentAlerts.map((alert) => (
-                <article className={`safety-event-row ${alert.status}`} key={alert.id}>
-                  <div className="safety-event-meta">
-                    <span>{alertTypeLabels[alert.alert_type]}</span>
-                    <time dateTime={alert.created_at}>{formatShortDateTime(alert.created_at)}</time>
-                  </div>
-                  <strong>{alert.title}</strong>
-                  <div className="safety-event-labels">
-                    <span className={`severity-${alert.severity}`}>{alertSeverityLabels[alert.severity]}</span>
-                    <span>{alertStatusLabels[alert.status]}</span>
-                  </div>
-                  <details>
-                    <summary>查看事件說明</summary>
-                    <p>{alert.message}</p>
-                    {alert.handled_at && <small>狀態更新：{formatShortDateTime(alert.handled_at)}</small>}
-                  </details>
-                </article>
-              )) : (
+              ) : previewAlerts.length ? renderAlertRows(previewAlerts, true) : (
                 <div className="safety-events-empty"><ShieldCheck aria-hidden="true" /><strong>目前沒有安全事件紀錄</strong><p>後端收到真實警報或求助後，事件才會顯示在這裡。</p></div>
               )}
             </div>
+            {alertsLoadState === "success" && alerts.length > previewAlerts.length && <p className="safety-event-preview-note">首頁依「尚未處理、後端嚴重程度、發生時間」顯示優先摘要；其餘事件可由「查看全部事件」瀏覽。</p>}
             <p className="safety-truth-note">事件狀態由已授權家屬依既有權限更新；長者端僅顯示紀錄。</p>
           </section>
         </div>
@@ -2269,10 +2347,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             <button type="button" onClick={() => setSection("device")}>查看裝置詳細狀態<ChevronRight aria-hidden="true" /></button>
           </header>
           <div className="safety-capability-grid">
-            <article><span aria-hidden="true"><Wifi /></span><div><small>裝置連線回報</small><strong>{deviceConnection}</strong>{deviceStatus && <p>最後回報 {formatShortDateTime(deviceStatus.captured_at)}</p>}</div></article>
+            <article><span aria-hidden="true"><Wifi /></span><div><small>裝置連線回報</small><strong>{deviceConnection}</strong>{deviceStatus && <p>最後回報 {formatSafetyEventDateTime(deviceStatus.captured_at)}</p>}</div></article>
             <article><span aria-hidden="true"><Camera /></span><div><small>相機與跌倒感測</small><strong>{sensorStatus}</strong><p>{sensorHasData ? "依實際感測回報顯示" : "目前沒有硬體感測資料"}</p></div></article>
-            <article><span aria-hidden="true"><ShieldCheck /></span><div><small>求助流程入口</small><strong>可開啟求助選項</strong><p>選擇求助類型後才會嘗試提交；是否成功以送出後的明確結果為準。</p></div></article>
-            <article><span aria-hidden="true"><Radio /></span><div><small>離線求助</small><strong>尚未提供</strong><p>網路中斷時不會宣稱已送出求助。</p></div></article>
+            <article><span aria-hidden="true"><ShieldCheck /></span><div><small>求助流程入口</small><strong>可開啟求助選項</strong><p>送出後才會確認是否成功記錄。</p></div></article>
+            <article><span aria-hidden="true"><Radio /></span><div><small>離線求助</small><strong>尚未提供</strong><p>網路中斷時不會宣稱已送出。</p></div></article>
           </div>
         </section>
       </section>
