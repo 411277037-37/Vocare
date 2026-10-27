@@ -203,6 +203,20 @@ test('carousel preserves metadata aspect ratios for images and placeholders with
   assert.match(css, /\.memory-thumbnail-image > img[^}]*object-fit:\s*cover/s);
 });
 
+test('memory stylesheet uses the scoped mist, blue and sage palette for every image state', async () => {
+  const css = await readFile(new URL('../app/memory-moments.css', import.meta.url), 'utf8');
+  assert.match(css, /--memory-paper:\s*#fffdf8/i);
+  assert.match(css, /--memory-mist:\s*#f0f4f5/i);
+  assert.match(css, /--memory-blue:\s*#427a99/i);
+  assert.match(css, /--memory-sage:\s*#e5efe9/i);
+  assert.match(css, /\.memory-photo-frame[^}]*background:\s*var\(--memory-mist\)/s);
+  assert.match(css, /\.memory-image-placeholder[^}]*background:\s*var\(--memory-mist\)/s);
+  assert.match(css, /\.memory-thumbnail-image[^}]*background:\s*var\(--memory-mist\)/s);
+  assert.match(css, /\.memory-carousel-card img[^}]*object-fit:\s*contain[^}]*filter:\s*none/s);
+  assert.match(css, /\.memory-thumbnail-image > img[^}]*object-fit:\s*cover[^}]*filter:\s*none/s);
+  assert.doesNotMatch(css, /(?:--memory-(?:lilac|rose)|var\(--violet|#eee8f5|#f6e6e8|rgba\(92,\s*84,\s*133)/i);
+});
+
 test('initial GET loads backend records through authenticated image fetches and unmount revokes URLs', async () => {
   await renderMemory(); assert.equal(container.querySelectorAll('.memory-carousel-card').length, 2); assert.match(container.querySelector('.memory-card-caption').textContent, /後端回憶 2/);
   const imageGets = requests.filter(item => /memory-moments\/\d+\/image$/.test(item.url) && item.method === 'GET'); assert.equal(imageGets.length, 2); assert.ok(imageGets.every(item => item.options.headers.Authorization === 'Bearer senior-memory-token'));
