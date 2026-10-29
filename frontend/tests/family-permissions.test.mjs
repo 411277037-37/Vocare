@@ -223,6 +223,51 @@ test('family sidebar keeps large real alert counts readable without changing the
   assert.equal(badge.getAttribute('aria-label'), '150 件未處理警報');
 });
 
+test('family alert center summarizes, filters and paginates a complete 158-event response', async () => {
+  role = 'family';
+  permissions = {can_receive_alerts: true};
+  const types = ['medication', 'check_in', 'health', 'fall', 'device'];
+  const severities = ['info', 'warning', 'critical'];
+  overviewAlerts = Array.from({length: 158}, (_, index) => ({
+    id: index + 1, senior_id: 3, alert_type: types[index % types.length], severity: severities[index % severities.length],
+    title: `事件 ${index + 1}`, message: `完整事件說明 ${index + 1}`,
+    status: index % 4 === 0 ? 'resolved' : index % 4 === 1 ? 'acknowledged' : 'open',
+    handled_by_family_member_id: index % 4 < 2 ? 8 : null,
+    handled_at: index % 4 < 2 ? new Date(Date.UTC(2026, 9, 20, 0, index)).toISOString() : null,
+    created_at: new Date(Date.UTC(2026, 9, 20, 0, index)).toISOString(),
+  }));
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('警報與事件');
+  const center = container.querySelector('.family-alert-center');
+  assert.ok(center);
+  assert.equal(center.querySelectorAll('.family-alert-row').length, 10);
+  assert.match(center.querySelector('.family-alert-stats .pending').textContent, /118/);
+  assert.match(center.querySelector('.family-alert-stats .acknowledged').textContent, /40/);
+  assert.match(center.querySelector('.family-alert-stats .resolved').textContent, /40/);
+  assert.match(center.querySelector('.family-alert-pagination').textContent, /第 1 頁，共 16 頁/);
+  const firstPageIds = [...center.querySelectorAll('.family-alert-row > div:nth-child(2) > small')].map(node => node.textContent);
+  await act(async () => [...center.querySelectorAll('.family-alert-pagination button')].find(button => button.textContent.includes('下一頁')).click());
+  const secondPageIds = [...center.querySelectorAll('.family-alert-row > div:nth-child(2) > small')].map(node => node.textContent);
+  assert.equal(secondPageIds.length, 10);
+  assert.ok(firstPageIds.every(id => !secondPageIds.includes(id)));
+  const resolvedFilter = center.querySelector('[data-alert-status="resolved"]');
+  await act(async () => resolvedFilter.click());
+  assert.equal(resolvedFilter.getAttribute('aria-pressed'), 'true');
+  assert.match(center.querySelector('.family-alert-results-summary').textContent, /共 40 筆符合條件/);
+  assert.match(center.querySelector('.family-alert-pagination').textContent, /第 1 頁，共 4 頁/);
+  assert.ok([...center.querySelectorAll('.family-alert-row')].every(row => row.classList.contains('status-resolved')));
+});
+
+test('family alert center keeps API failure distinct from an empty event list', async () => {
+  role = 'family'; permissions = {can_receive_alerts: true}; alertsGetFail = true;
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  await click('警報與事件');
+  const center = container.querySelector('.family-alert-center');
+  assert.match(center.textContent, /暫時無法取得警報紀錄/);
+  assert.match(center.querySelector('.family-alert-stats').textContent, /無法取得/);
+  assert.doesNotMatch(center.textContent, /目前沒有警報紀錄|0 筆/);
+});
+
 test('failed family list is not confused with an empty binding', async () => {
   membersFail = true; await act(async () => root.render(createElement(AuthenticatedPage)));
   assert.match(container.textContent, /家屬綁定讀取失敗/);

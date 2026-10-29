@@ -2,6 +2,7 @@
 
 import { FamilyContactSettings, type FamilyLinkChanges, type FamilySettingsSummary } from "./family-contact-settings";
 import { FamilyHelpRequest } from "./family-help-request";
+import { FamilyAlertCenter } from "./family-alert-center";
 import { FamilyMessaging } from "./family-messaging";
 import { MemoryMomentsPage } from "./memory-moments-page";
 
@@ -443,6 +444,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [checkInsLoadState, setCheckInsLoadState] = useState<"loading" | "success" | "error">("loading");
   const [alerts, setAlerts] = useState<ApiAlert[]>([]);
   const [alertsLoadState, setAlertsLoadState] = useState<"loading" | "success" | "error">("loading");
+  const [updatingAlertId, setUpdatingAlertId] = useState<number | null>(null);
+  const alertWrite = useRef<number | null>(null);
   const [scheduleLoadState, setScheduleLoadState] = useState<"loading" | "success" | "error">("loading");
   const [medicationLoadState, setMedicationLoadState] = useState<"loading" | "success" | "error">("loading");
   const [showAllSafetyEvents, setShowAllSafetyEvents] = useState(false);
@@ -1441,12 +1444,18 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   async function handleAlert(alert: ApiAlert, status: "acknowledged" | "resolved") {
     if (!familySession) return showToast("本機後端尚未連線");
+    if (alertWrite.current !== null) return;
+    alertWrite.current = alert.id;
+    setUpdatingAlertId(alert.id);
     try {
       await vocareApi.updateAlert(familySession, alert.id, status);
       await syncSharedData();
-      showToast(status === "acknowledged" ? "已保存查看紀錄" : "警報已處理並永久保存");
+      showToast(status === "acknowledged" ? "已保存查看紀錄；事件仍待處理" : "警報已處理並永久保存");
     } catch (error) {
       showApiError(error, "警報狀態更新失敗");
+    } finally {
+      alertWrite.current = null;
+      if (pageAlive.current) setUpdatingAlertId(null);
     }
   }
 
@@ -2600,9 +2609,15 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
     if (id === "family-memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
-    if (id === "family-alerts" && !familyPermissions?.can_receive_alerts) return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>長者尚未授權查看警報與求助通知。</p></div></section></>;
     if (id === "family-message" && !familyPermissions?.can_use_messages) return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>長者尚未授權查看留言與聯絡資料。</p></div></section></>;
-    if (id === "family-alerts") return <><section className="section-hero"><div><p className="eyebrow">ALERTS & EVENTS</p><h1>警報與事件</h1><p>顯示長者實際送出的求助與後端警報，以及家屬已保存的處理狀態。</p></div></section><section className="family-event-list">{alerts.length ? alerts.map((alert) => <article className={alert.status === "resolved" ? "handled" : ""} key={alert.id}><span>{alert.status === "resolved" ? <ShieldCheck /> : <CircleAlert />}</span><div><small>{formatShortDateTime(alert.created_at)}・{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "注意" : "資訊"}</small><strong>{alert.title}</strong><p>{alert.message}</p><label>{alert.status === "open" ? "尚未查看" : alert.status === "acknowledged" ? `已查看${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}` : `已處理${alert.handled_at ? `・${formatShortDateTime(alert.handled_at)}` : ""}`}</label></div>{alert.status === "resolved" ? <button disabled><Check />已處理</button> : <button onClick={() => void handleAlert(alert, alert.status === "open" ? "acknowledged" : "resolved")}><Check />{alert.status === "open" ? "我已查看" : "標示已處理"}</button>}</article>) : <article className="handled"><span><ShieldCheck /></span><div><strong>目前沒有待處理警報</strong><p>長者送出求助後，會自動顯示在這裡。</p></div></article>}</section></>;
+    if (id === "family-alerts") return <FamilyAlertCenter
+      alerts={alerts}
+      loadState={alertsLoadState}
+      authorized={familyPermissions ? familyPermissions.can_receive_alerts : apiStatus === "error" ? "error" : null}
+      updatingAlertId={updatingAlertId}
+      onRetry={() => { void syncSharedData(); }}
+      onUpdate={handleAlert}
+    />;
     if (id === "family-health") return <>
       <section className="section-hero"><div><p className="eyebrow">HEALTH & MEDICATION</p><h1>健康、生活與用藥趨勢</h1><p>顯示 PostgreSQL 中的今日紀錄與最近七日客觀趨勢，不提供診斷或調藥建議。</p></div>{familyPermissions?.can_view_health && <button className="urgent-button family-phone" onClick={() => openMedicationSetup("family")}><Camera />新增用藥</button>}</section>
       {familyPermissions?.can_view_health && renderMedicationPlans()}

@@ -365,10 +365,112 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   await family.page.reload();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.getByRole("button", { name: "標示已處理", exact: true }).click();
-  await expect(family.page.getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+  await expect(family.page.locator(".family-alert-row").getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
   await family.page.reload();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
-  await expect(family.page.getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+  await expect(family.page.locator(".family-alert-row").getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+});
+
+test("family alert center filters, paginates, opens details and stays responsive", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  const types = ["medication", "check_in", "health", "fall", "device"] as const;
+  const severities = ["info", "warning", "critical"] as const;
+  const created = [] as { id: number }[];
+  for (let index = 0; index < 12; index++) {
+    created.push(await value<{ id: number }>("alerts", senior.token, {
+      senior_id: senior.id,
+      alert_type: types[index % types.length],
+      severity: severities[index % severities.length],
+      title: `驗收警報 ${index + 1}`,
+      message: `這是第 ${index + 1} 筆隔離的完整事件說明，用來驗證列表與詳情。`,
+    }));
+  }
+  for (const alert of created.slice(0, 2)) await value(`alerts/${alert.id}`, family.token, { status: "acknowledged", family_member_id: family.id }, "PATCH");
+  for (const alert of created.slice(2, 4)) await value(`alerts/${alert.id}`, family.token, { status: "resolved", family_member_id: family.id }, "PATCH");
+
+  await login(family.page, family);
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
+  const center = family.page.locator(".family-alert-center");
+  await expect(center.getByRole("heading", { name: "警報與事件", exact: true })).toBeVisible();
+  await expect(center.locator(".family-alert-stats .pending")).toContainText("10");
+  await expect(center.locator(".family-alert-stats .acknowledged")).toContainText("2");
+  await expect(center.locator(".family-alert-stats .resolved")).toContainText("2");
+  await expect(center.locator(".family-alert-row")).toHaveCount(10);
+  await expect(center.getByText("第 1 頁，共 2 頁", { exact: true })).toBeVisible();
+
+  const statusTabs = center.locator(".family-alert-status-tabs");
+  await statusTabs.getByRole("button", { name: "已處理", exact: true }).click();
+  await expect(center.locator(".family-alert-row")).toHaveCount(2);
+  await expect(center.getByText("共 2 筆符合條件", { exact: false })).toBeVisible();
+  await expect(center.locator(".family-alert-row.status-resolved")).toHaveCount(2);
+
+  await center.getByRole("button", { name: "重設篩選", exact: true }).click();
+  await center.locator(".family-alert-toolbar label").filter({ hasText: "事件類型" }).locator("select").selectOption("fall");
+  await expect(center.locator(".family-alert-row")).toHaveCount(2);
+  await center.getByRole("button", { name: "重設篩選", exact: true }).click();
+  await center.locator(".family-alert-search input").fill("驗收警報 12");
+  await expect(center.locator(".family-alert-row")).toHaveCount(1);
+  await expect(center.getByText("驗收警報 12", { exact: true })).toBeVisible();
+  await center.getByRole("button", { name: "重設篩選", exact: true }).click();
+
+  // A failed legal state transition must keep the true server-backed status and action.
+  const openRow = center.locator(".family-alert-row.status-open").first();
+  await family.page.route("**/api/v1/alerts/*", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "隔離的狀態更新失敗" } }) }));
+  await openRow.getByRole("button", { name: "我已查看", exact: true }).click();
+  await expect(family.page.getByText("隔離的狀態更新失敗", { exact: true })).toBeVisible();
+  await expect(openRow.getByText("尚未查看", { exact: true })).toBeVisible();
+  await expect(openRow.getByRole("button", { name: "我已查看", exact: true })).toBeEnabled();
+  await family.page.unroute("**/api/v1/alerts/*");
+
+  await center.getByRole("button", { name: "下一頁", exact: true }).click();
+  await expect(center.locator(".family-alert-row")).toHaveCount(2);
+  await expect(center.getByText("第 2 頁，共 2 頁", { exact: true })).toBeVisible();
+
+  const detailTrigger = center.getByRole("button", { name: "查看詳情", exact: true }).first();
+  await detailTrigger.click();
+  const dialog = family.page.getByRole("dialog", { name: "事件詳情", exact: true });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("完整事件說明");
+  await expect(dialog.getByRole("button", { name: "關閉事件詳情", exact: true })).toBeFocused();
+  await family.page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(detailTrigger).toBeFocused();
+
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+    await family.page.setViewportSize(viewport);
+    expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect(center).toBeVisible();
+  }
+  await family.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const mobileAction = center.getByRole("button", { name: "查看詳情", exact: true }).first();
+  await expect(mobileAction).toBeVisible();
+  expect((await mobileAction.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const result = await new AxeBuilder({ page: family.page }).include(".family-alert-center").analyze();
+  const serious = result.violations.filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
+  mkdirSync("e2e-artifacts", { recursive: true });
+  writeFileSync("e2e-artifacts/axe-family-alert-center.json", JSON.stringify(serious.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target) })), null, 2));
+  expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
+});
+
+test("family alert center distinguishes API failure from missing permission", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  await family.page.route("**/api/v1/seniors/*/alerts", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "isolated failure" } }) }));
+  await login(family.page, family);
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
+  const center = family.page.locator(".family-alert-center");
+  await expect(center.getByText("暫時無法取得警報紀錄", { exact: true })).toBeVisible();
+  await expect(center.getByText("目前沒有警報紀錄", { exact: true })).toHaveCount(0);
+  await expect(center.locator(".family-alert-stats")).toContainText("無法取得");
+  await family.page.unroute("**/api/v1/seniors/*/alerts");
+  await grant(senior, family, false);
+  await family.page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(center.getByText("未獲授權查看警報", { exact: true })).toBeVisible();
+  await expect(center.getByRole("button", { name: /我已查看|標示已處理/ })).toHaveCount(0);
 });
 
 for (const action of ["taken", "snoozed", "skipped"] as const) {
