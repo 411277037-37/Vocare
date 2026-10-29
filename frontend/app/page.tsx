@@ -1,6 +1,6 @@
 "use client";
 
-import { FamilyContactSettings, type FamilyLinkChanges } from "./family-contact-settings";
+import { FamilyContactSettings, type FamilyLinkChanges, type FamilySettingsSummary } from "./family-contact-settings";
 import { FamilyHelpRequest } from "./family-help-request";
 import { FamilyMessaging } from "./family-messaging";
 import { MemoryMomentsPage } from "./memory-moments-page";
@@ -397,6 +397,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [settingsSection, setSettingsSection] = useState<SettingsSection | null>(null);
+  const [activeSettingsTab, setActiveSettingsTab] = useState<SettingsSection>("personal");
+  const [familySettingsSummary, setFamilySettingsSummary] = useState<FamilySettingsSummary>({
+    state: "loading", familyCount: 0, enabledPermissions: 0, totalPermissions: 0,
+  });
   const accountEntryRequested = useRef(false);
   const pageAlive = useRef(true);
   const helpWrite = useRef(false);
@@ -448,6 +452,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
   const [settings, setSettings] = useState({ camera: true, microphone: true, fatigue: true });
   const [seniorSettings, setSeniorSettings] = useState<ApiSeniorSettings | null>(null);
+  const [seniorSettingsLoadState, setSeniorSettingsLoadState] = useState<"loading" | "success" | "error">("loading");
+  const [accessLogsLoadState, setAccessLogsLoadState] = useState<"loading" | "success" | "error">("loading");
+  const [sensorSaving, setSensorSaving] = useState<"camera" | "microphone" | null>(null);
+  const [sensorSaveMessage, setSensorSaveMessage] = useState("");
   const [familyPermissions, setFamilyPermissions] = useState<ApiFamilyLink | null>(null);
   const [accessLogs, setAccessLogs] = useState<ApiDataAccessLog[]>([]);
   const permissionWrite = useRef(false);
@@ -536,6 +544,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     const generation = ++syncGeneration.current;
     const clearSharedData = () => {
       setSeniorSettings(null); setAccessLogs([]); setPendingNotifications([]);
+      setSeniorSettingsLoadState("loading"); setAccessLogsLoadState("loading");
       setSettings((value) => ({ ...value, camera: false, microphone: false }));
       setLocations([]); setDeviceStatus(null);
       setLocationLoadFailed(false); setDeviceLoadFailed(false);
@@ -610,6 +619,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         () => vocareApi.seniorSettings(session, seniorId),
         (backendSettings) => {
           setSeniorSettings(backendSettings);
+          setSeniorSettingsLoadState("success");
           setSettings((value) => ({
             ...value,
             camera: backendSettings.camera_enabled,
@@ -618,13 +628,14 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         },
         () => {
           setSeniorSettings(null);
+          setSeniorSettingsLoadState("error");
           setSettings((value) => ({ ...value, camera: false, microphone: false }));
         },
       ));
       requests.push(loadGroup(
         () => vocareApi.accessLogs(session, seniorId, 50),
-        setAccessLogs,
-        () => setAccessLogs([]),
+        (logs) => { setAccessLogs(logs); setAccessLogsLoadState("success"); },
+        () => { setAccessLogs([]); setAccessLogsLoadState("error"); },
         false,
       ));
       requests.push(loadGroup(
@@ -1294,6 +1305,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       const updated = await vocareApi.updateSeniorSettings(seniorSession, seniorId, values);
       ++syncGeneration.current;
       setSeniorSettings(updated);
+      setSeniorSettingsLoadState("success");
       return updated;
     } finally {
       seniorSettingsWrite.current = false;
@@ -1306,12 +1318,17 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   async function updateSensorSetting(key: "camera" | "microphone", enabled: boolean) {
     if (!seniorSession) return showToast("請先登入長者帳號");
+    setSensorSaving(key);
+    setSensorSaveMessage("");
     try {
       await persistSeniorSettings({ [key === "camera" ? "camera_enabled" : "microphone_enabled"]: enabled });
       setSettings((value) => ({ ...value, [key]: enabled }));
-      showToast("設定已儲存");
+      setSensorSaveMessage("感測設定已儲存。");
     } catch (error) {
+      setSensorSaveMessage("設定沒有變更，請稍後再試。");
       showApiError(error, "設定沒有變更，請稍後再試。");
+    } finally {
+      setSensorSaving(null);
     }
   }
 
@@ -1632,219 +1649,243 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (invitation) invitation.open = true;
     (invitation ?? account).querySelector<HTMLElement>("summary")?.focus();
   }
+  function selectSettingsTab(tab: SettingsSection, focusHeading = false) {
+    setActiveSettingsTab(tab);
+    if (focusHeading) {
+      window.setTimeout(() => {
+        document.getElementById(`settings-${tab}-title`)?.focus();
+      }, 0);
+    }
+  }
+
   function renderSettingsPage() {
-    const visibleAccessLogs = showAllAccessLogs
-      ? accessLogs
-      : accessLogs.slice(0, 3);
+    const visibleAccessLogs = showAllAccessLogs ? accessLogs : accessLogs.slice(0, 3);
+    const measurement = (value: number | null | undefined, unit: string) =>
+      value == null ? "尚無資料" : `${value} ${unit}`;
+    const tabLabels: Record<SettingsSection, string> = {
+      personal: "個人與介面",
+      sensors: "感測與資料",
+      family: "家人與分享",
+    };
+    const familySummaryText = familySettingsSummary.state === "loading"
+      ? "正在取得已連結家屬…"
+      : familySettingsSummary.state === "error"
+        ? "暫時無法取得家屬資料"
+        : familySettingsSummary.familyCount === 0
+          ? "目前沒有已連結家屬"
+          : `已連結 ${familySettingsSummary.familyCount} 位家屬`;
+    const familyPermissionText = familySettingsSummary.state === "success" && familySettingsSummary.familyCount > 0
+      ? `共開啟 ${familySettingsSummary.enabledPermissions}／${familySettingsSummary.totalPermissions} 項個別授權`
+      : "可逐位管理分享內容與緊急聯絡順位";
 
     return (
-      <section className="senior-standard-page">
+      <section className="senior-standard-page settings-overview-page">
         <section className="section-hero senior-page-heading">
           <div className="senior-page-heading-copy">
             <p className="eyebrow">CONTROL & PRIVACY</p>
             <h1 id="settings-page-title" className="senior-page-title senior-page-title-standard">設定與隱私</h1>
-            <p>
-              在同一個畫面管理個人資料、感測設定與家人分享權限。
-            </p>
+            <p>快速找到個人資料、感測管理與指定家屬的分享權限。</p>
           </div>
         </section>
 
-        <div className="settings-page-stack">
-          <section className="panel settings-page-panel">
-            <header className="settings-page-head">
-              <span className="settings-page-icon">
-                <UserRound />
-              </span>
+        <div className="settings-summary-grid" aria-label="設定總覽">
+          <article className="settings-summary-card">
+            <span className="settings-summary-icon"><UserRound /></span>
+            <div>
+              <p className="eyebrow">PERSONAL</p>
+              <h2>個人資料</h2>
+              {seniorSettingsLoadState === "loading" ? (
+                <p role="status">正在取得個人資料…</p>
+              ) : seniorSettingsLoadState === "error" ? (
+                <p>暫時無法取得個人資料</p>
+              ) : (
+                <dl>
+                  <div><dt>身高</dt><dd>{measurement(seniorSettings?.height_cm, "cm")}</dd></div>
+                  <div><dt>體重</dt><dd>{measurement(seniorSettings?.weight_kg, "kg")}</dd></div>
+                  <div><dt>水杯</dt><dd>{measurement(seniorSettings?.water_cup_ml, "ml")}</dd></div>
+                </dl>
+              )}
+            </div>
+            <button type="button" onClick={() => selectSettingsTab("personal", true)}>編輯設定<ChevronRight /></button>
+          </article>
 
+          <article className="settings-summary-card">
+            <span className="settings-summary-icon"><LockKeyhole /></span>
+            <div>
+              <p className="eyebrow">SENSORS & DATA</p>
+              <h2>感測與資料</h2>
+              {seniorSettingsLoadState === "loading" ? (
+                <p role="status">正在取得感測設定…</p>
+              ) : seniorSettingsLoadState === "error" ? (
+                <p>暫時無法取得感測設定</p>
+              ) : (
+                <ul>
+                  <li>相機感測<strong>{settings.camera ? "已開啟" : "已關閉"}</strong></li>
+                  <li>麥克風感測<strong>{settings.microphone ? "已開啟" : "已關閉"}</strong></li>
+                </ul>
+              )}
+            </div>
+            <button type="button" onClick={() => selectSettingsTab("sensors", true)}>管理設定<ChevronRight /></button>
+          </article>
+
+          <article className="settings-summary-card">
+            <span className="settings-summary-icon"><Users /></span>
+            <div>
+              <p className="eyebrow">FAMILY & SHARING</p>
+              <h2>家人與分享</h2>
+              <p>{familySummaryText}</p>
+              <small>{familyPermissionText}</small>
+            </div>
+            <button type="button" onClick={() => selectSettingsTab("family", true)}>管理家人權限<ChevronRight /></button>
+          </article>
+        </div>
+
+        <div className="settings-tabs" role="tablist" aria-label="設定分類">
+          {(Object.keys(tabLabels) as SettingsSection[]).map((tab) => (
+            <button
+              type="button"
+              key={tab}
+              id={`settings-${tab}-tab`}
+              role="tab"
+              aria-selected={activeSettingsTab === tab}
+              aria-controls={`settings-${tab}-panel`}
+              tabIndex={activeSettingsTab === tab ? 0 : -1}
+              onClick={() => selectSettingsTab(tab)}
+              onKeyDown={(event) => {
+                const tabs = Object.keys(tabLabels) as SettingsSection[];
+                const index = tabs.indexOf(tab);
+                const next = event.key === "ArrowRight" ? tabs[(index + 1) % tabs.length]
+                  : event.key === "ArrowLeft" ? tabs[(index - 1 + tabs.length) % tabs.length]
+                    : null;
+                if (next) {
+                  event.preventDefault();
+                  selectSettingsTab(next);
+                  window.setTimeout(() => document.getElementById(`settings-${next}-tab`)?.focus(), 0);
+                }
+              }}
+            >{tabLabels[tab]}</button>
+          ))}
+        </div>
+
+        <div className="settings-page-stack">
+          <section
+            id="settings-personal-panel"
+            className="panel settings-page-panel"
+            role="tabpanel"
+            aria-labelledby="settings-personal-tab"
+            hidden={activeSettingsTab !== "personal"}
+          >
+            <header className="settings-page-head">
+              <span className="settings-page-icon"><UserRound /></span>
               <div>
                 <p className="eyebrow">PERSONAL & INTERFACE</p>
-                <h2>個人與介面</h2>
+                <h2 id="settings-personal-title" tabIndex={-1}>個人與介面</h2>
                 <p>管理健康基本資料與目前使用的介面設定。</p>
               </div>
             </header>
-
-            <div className="settings-page-body">
-              {seniorSession ? (
-                <HealthSettingsForm
-                  settings={seniorSettings}
-                  onSave={saveHealthMeasurements}
-                />
-              ) : (
-                <p>請先登入長者帳號。</p>
-              )}
-
-              <div className="settings-subsection">
-                <h3>目前介面</h3>
-
-                <p>
-                  目前使用繁體中文與長者友善大字介面。
-                  可使用瀏覽器縮放功能調整閱讀大小。
-                </p>
-
-                <small>
-                  稱呼、語言切換、音量與勿擾功能目前尚未提供可儲存設定。
-                </small>
+            <div className="settings-page-body settings-personal-grid">
+              <div className="settings-content-card">
+                {seniorSession ? <HealthSettingsForm settings={seniorSettings} onSave={saveHealthMeasurements} /> : <p>請先登入長者帳號。</p>}
               </div>
+              <section className="settings-content-card settings-interface-card">
+                <span className="settings-content-icon"><MonitorSmartphone /></span>
+                <div>
+                  <p className="eyebrow">INTERFACE</p>
+                  <h3>目前介面</h3>
+                  <p>目前使用繁體中文與長者友善大字介面，可使用瀏覽器縮放功能調整閱讀大小。</p>
+                  <small>稱呼、語言切換、音量與勿擾功能目前尚未提供可儲存設定。</small>
+                </div>
+              </section>
             </div>
           </section>
 
-          <section className="panel settings-page-panel">
+          <section
+            id="settings-sensors-panel"
+            className="panel settings-page-panel"
+            role="tabpanel"
+            aria-labelledby="settings-sensors-tab"
+            hidden={activeSettingsTab !== "sensors"}
+          >
             <header className="settings-page-head">
-              <span className="settings-page-icon">
-                <LockKeyhole />
-              </span>
-
+              <span className="settings-page-icon"><LockKeyhole /></span>
               <div>
                 <p className="eyebrow">SENSORS & DATA</p>
-                <h2>感測與資料</h2>
+                <h2 id="settings-sensors-title" tabIndex={-1}>感測與資料</h2>
                 <p>控制裝置感測功能，並查看家人的查看紀錄。</p>
               </div>
             </header>
-
-            <div className="settings-page-body">
-              <h3>裝置感測設定</h3>
-
-              <div className="setting-list">
-                {(
-                  [
-                    {
-                      key: "camera",
-                      title: "相機感測",
-                      copy: "臉部、姿勢、活動與跌倒線索",
-                    },
-                    {
-                      key: "microphone",
-                      title: "麥克風感測",
-                      copy: "語音、呼救、撞擊聲與回應",
-                    },
-                  ] as const
-                ).map((item) => (
-                  <button
-                    aria-pressed={settings[item.key]}
-                    key={item.key}
-                    onClick={() =>
-                      void updateSensorSetting(
-                        item.key,
-                        !settings[item.key],
-                      )
-                    }
-                  >
-                    <span>
-                      <strong>{item.title}</strong>
-                      <small>
-                        {item.copy}・
-                        {settings[item.key] ? "已開啟" : "已關閉"}
-                      </small>
-                    </span>
-
-                    <i
-                      aria-hidden="true"
-                      className={settings[item.key] ? "on" : ""}
-                    >
-                      <b />
-                    </i>
-                  </button>
-                ))}
-              </div>
-
-              <p className="settings-updated">
-                最近更新：
-                {seniorSettings
-                  ? formatShortDateTime(seniorSettings.updated_at)
-                  : "讀取中"}
-              </p>
-
-              <div className="settings-subsection">
+            <div className="settings-page-body settings-sensors-grid">
+              <section className="settings-content-card">
                 <div className="settings-subsection-title">
-                  <div>
-                    <h3>家屬查看紀錄</h3>
-                    <p>顯示家屬最近查看或修改照護資料的紀錄。</p>
-                  </div>
-
-                  {accessLogs.length > 0 && (
-                    <span className="access-log-count">
-                      共 {accessLogs.length} 筆
-                    </span>
-                  )}
+                  <div><h3>感測設定</h3><p>只有目前已提供的相機與麥克風設定；不代表正在即時監測。</p></div>
                 </div>
+                {seniorSettingsLoadState === "error" && <p role="alert">暫時無法取得感測設定，開關已停用。</p>}
+                <div className="setting-list">
+                  {([
+                    { key: "camera", title: "相機感測", copy: "臉部、姿勢、活動與跌倒線索" },
+                    { key: "microphone", title: "麥克風感測", copy: "語音、呼救、撞擊聲與回應" },
+                  ] as const).map((item) => (
+                    <button
+                      type="button"
+                      aria-pressed={settings[item.key]}
+                      disabled={sensorSaving !== null || seniorSettingsLoadState !== "success"}
+                      key={item.key}
+                      onClick={() => void updateSensorSetting(item.key, !settings[item.key])}
+                    >
+                      <span><strong>{item.title}</strong><small>{item.copy}・{sensorSaving === item.key ? "儲存中…" : settings[item.key] ? "已開啟" : "已關閉"}</small></span>
+                      <i aria-hidden="true" className={settings[item.key] ? "on" : ""}><b /></i>
+                    </button>
+                  ))}
+                </div>
+                <p className="settings-updated">最近更新：{seniorSettings ? formatShortDateTime(seniorSettings.updated_at) : seniorSettingsLoadState === "error" ? "無法取得" : "讀取中"}</p>
+                <p className="settings-save-message" role="status" aria-live="polite">{sensorSaveMessage}</p>
+              </section>
 
-                <div
-                  className={`access-log settings-access-log ${
-                    showAllAccessLogs ? "expanded" : ""
-                  }`}
-                >
-                  {accessLogs.length ? (
+              <section className="settings-content-card">
+                <div className="settings-subsection-title">
+                  <div><h3>家屬查看紀錄</h3><p>顯示家屬最近查看或修改照護資料的紀錄。</p></div>
+                  {accessLogsLoadState === "success" && accessLogs.length > 0 && <span className="access-log-count">目前載入 {accessLogs.length} 筆</span>}
+                </div>
+                <div className={`access-log settings-access-log ${showAllAccessLogs ? "expanded" : ""}`}>
+                  {accessLogsLoadState === "loading" ? (
+                    <p role="status">正在取得查看紀錄…</p>
+                  ) : accessLogsLoadState === "error" ? (
+                    <p role="alert">暫時無法取得家屬查看紀錄。</p>
+                  ) : accessLogs.length ? (
                     visibleAccessLogs.map((log) => (
                       <article key={log.id}>
                         <span>{log.actor_name.slice(0, 1)}</span>
-
-                        <div>
-                          <strong>
-                            {log.actor_name}
-                            {log.action === "update" ? "修改" : "查看"}
-                            {accessResourceLabels[log.resource_type]}
-                          </strong>
-
-                          <small>
-                            {formatShortDateTime(log.accessed_at)}・
-                            {log.result === "allowed" ? "允許" : "拒絕"}
-                          </small>
-                        </div>
+                        <div><strong>{log.actor_name}{log.action === "update" ? "修改" : "查看"}{accessResourceLabels[log.resource_type]}</strong><small>{formatShortDateTime(log.accessed_at)}・{log.result === "allowed" ? "允許" : "拒絕"}</small></div>
                       </article>
                     ))
                   ) : (
-                    <article>
-                      <span>—</span>
-
-                      <div>
-                        <strong>目前還沒有查看紀錄</strong>
-
-                        <small>
-                          家屬查看資料或未獲允許時，會記錄在這裡
-                        </small>
-                      </div>
-                    </article>
+                    <article><span>—</span><div><strong>目前還沒有查看紀錄</strong><small>家屬查看資料或未獲允許時，會記錄在這裡</small></div></article>
                   )}
                 </div>
-
-                {accessLogs.length > 3 && (
-                  <button
-                    type="button"
-                    className="access-log-toggle"
-                    aria-expanded={showAllAccessLogs}
-                    onClick={() =>
-                      setShowAllAccessLogs((current) => !current)
-                    }
-                  >
-                    {showAllAccessLogs
-                      ? "收合紀錄"
-                      : `查看全部 ${accessLogs.length} 筆紀錄`}
-
-                    <ChevronDown
-                      className={showAllAccessLogs ? "rotated" : ""}
-                    />
+                {accessLogsLoadState === "success" && accessLogs.length > 3 && (
+                  <button type="button" className="access-log-toggle" aria-expanded={showAllAccessLogs} onClick={() => setShowAllAccessLogs((current) => !current)}>
+                    {showAllAccessLogs ? "收合紀錄" : `查看目前載入的 ${accessLogs.length} 筆紀錄`}<ChevronDown className={showAllAccessLogs ? "rotated" : ""} />
                   </button>
                 )}
-              </div>
+              </section>
             </div>
           </section>
 
-          <section className="panel settings-page-panel">
+          <section
+            id="settings-family-panel"
+            className="panel settings-page-panel"
+            role="tabpanel"
+            aria-labelledby="settings-family-tab"
+            hidden={activeSettingsTab !== "family"}
+          >
             <header className="settings-page-head">
-              <span className="settings-page-icon">
-                <Users />
-              </span>
-
+              <span className="settings-page-icon"><Users /></span>
               <div>
                 <p className="eyebrow">FAMILY & SHARING</p>
-                <h2>家人與分享設定</h2>
-                <p>
-                  決定每位家人可以查看哪些照護資料，
-                  並設定緊急聯絡順位。
-                </p>
+                <h2 id="settings-family-title" tabIndex={-1}>家人與分享</h2>
+                <p>選擇一位家人，管理緊急聯絡順位與個別分享權限。</p>
               </div>
             </header>
-
             <div className="settings-page-body">
               {seniorSession ? (
                 <FamilyContactSettings
@@ -1854,10 +1895,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
                   groups={permissionGroups}
                   onSave={updateFamilyPermission}
                   onInvite={openAccountInvite}
+                  onSummaryChange={setFamilySettingsSummary}
                 />
-              ) : (
-                <p>家人只能查看自己的分享設定，不能修改。</p>
-              )}
+              ) : <p>家人只能查看自己的分享設定，不能修改。</p>}
             </div>
           </section>
         </div>
