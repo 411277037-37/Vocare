@@ -173,6 +173,58 @@ test("schedule care: direct real-data layout, future reminder and responsive acc
   expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
 });
 
+test("family care overview stays readable from desktop to 200 percent mobile text", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  await login(family.page, family);
+  const overview = family.page.locator(".family-care-overview");
+  await expect(overview.getByRole("heading", { name: "家屬照護中心", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "需要關注", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "今日摘要", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "今日生活資訊", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "最近動態", exact: true })).toBeVisible();
+  await expect(overview.getByText("目前沒有需要關注的安全事件", { exact: true })).toBeVisible();
+  await expect(overview.locator(".family-stat")).toHaveCount(4);
+  await expect(overview.getByRole("button", { name: "聯絡與 Demo 通話", exact: false })).toContainText("Demo，不會實際撥號");
+
+  for (const viewport of [
+    { width: 1440, height: 1000 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ]) {
+    await family.page.setViewportSize(viewport);
+    await expect(overview).toBeVisible();
+    expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    if (viewport.width === 1440) {
+      const lowerCards = await overview.locator(".family-overview-lower").evaluate(element => {
+        const cards = [...element.querySelectorAll<HTMLElement>(":scope > .panel")];
+        return {
+          alignItems: getComputedStyle(element).alignItems,
+          gridAutoRows: getComputedStyle(element).gridAutoRows,
+          heights: cards.map(card => card.getBoundingClientRect().height),
+        };
+      });
+      expect(lowerCards.alignItems).toBe("start");
+      expect(lowerCards.gridAutoRows).toBe("max-content");
+      expect(lowerCards.heights[0]).not.toBe(lowerCards.heights[1]);
+    }
+  }
+
+  await family.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const safetySummary = overview.getByRole("button", { name: "查看今日安全詳情", exact: true });
+  await expect(safetySummary).toBeVisible();
+  await safetySummary.focus();
+  await expect(safetySummary).toBeFocused();
+  expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const axeResult = await new AxeBuilder({ page: family.page }).include(".family-care-overview").analyze();
+  const serious = axeResult.violations.filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
+  mkdirSync("e2e-artifacts", { recursive: true });
+  writeFileSync("e2e-artifacts/axe-family-overview-responsive.json", JSON.stringify(serious.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target) })), null, 2));
+  expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
+  await family.page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+});
+
 test("permissions and water: binding, grant, 500 ml trend, revoke and user switch", async ({ world }) => {
   const senior = await world.account();
   const family = await world.account("family");
@@ -270,8 +322,46 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   const rows = await value<{ id: number; status: string }[]>(`seniors/${senior.id}/alerts`, senior.token);
   expect(rows).toHaveLength(1);
   expect(rows[0].status).toBe("open");
+
+  await family.page.getByRole("button", { name: "照護總覽", exact: true }).click();
+  const preview = family.page.locator(".family-attention-item");
+  await expect(preview).toHaveCount(1);
+  await expect(preview.getByText("尚未查看", { exact: true })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "查看詳情", exact: true })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "我已查看", exact: true })).toBeVisible();
+  const compactMetrics = await preview.evaluate(element => {
+    const style = getComputedStyle(element);
+    const icon = element.querySelector<HTMLElement>(":scope > span")!;
+    const button = element.querySelector<HTMLElement>(".family-attention-actions button")!;
+    return {
+      paddingTop: parseFloat(style.paddingTop),
+      paddingBottom: parseFloat(style.paddingBottom),
+      iconHeight: icon.getBoundingClientRect().height,
+      buttonHeight: button.getBoundingClientRect().height,
+    };
+  });
+  expect(compactMetrics.paddingTop + compactMetrics.paddingBottom).toBeLessThanOrEqual(20);
+  expect(compactMetrics.iconHeight).toBe(40);
+  expect(compactMetrics.buttonHeight).toBeGreaterThanOrEqual(36);
+  for (const [viewport, minimumActionHeight] of [
+    [{ width: 768, height: 1024 }, 42],
+    [{ width: 390, height: 844 }, 44],
+  ] as const) {
+    await family.page.setViewportSize(viewport);
+    await expect(preview).toBeVisible();
+    expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await preview.getByRole("button", { name: "查看詳情", exact: true }).evaluate(button => button.getBoundingClientRect().height)).toBeGreaterThanOrEqual(minimumActionHeight);
+  }
+  await family.page.setViewportSize({ width: 1440, height: 1000 });
+
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.getByRole("button", { name: "我已查看", exact: true }).click();
   await expect(family.page.getByRole("button", { name: "標示已處理", exact: true })).toBeVisible();
+  await family.page.getByRole("button", { name: "照護總覽", exact: true }).click();
+  await expect(preview.getByText("已查看・待處理", { exact: true })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "我已查看", exact: true })).toHaveCount(0);
+  await expect(preview.getByRole("button", { name: "查看詳情", exact: true })).toBeVisible();
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.reload();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.getByRole("button", { name: "標示已處理", exact: true }).click();
