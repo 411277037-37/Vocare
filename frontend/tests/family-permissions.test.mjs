@@ -15,7 +15,7 @@ const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, ne
 let healthSettings, holdSettings, oldSettingsResponses;
 let root, container, permissions, calls, empty, forbidden, held, release, accountId;
 let overviewSummary, overviewReminders, overviewMessages, overviewAlerts, overviewCheckIns, overviewWaterTotal, overviewWaterRows;
-let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false, checkInGetFail = false, alertsGetFail = false;
+let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false, checkInGetFail = false, alertsGetFail = false, settingsGetFail = false, accessLogsGetFail = false;
 function installFetch() {
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });
@@ -67,7 +67,9 @@ function installFetch() {
       senior_id: 3, report_date: '2026-10-16', day_ends_at: new Date(Date.now() + 3600000).toISOString(),
       sleep_status: null, physical_status: null, has_eaten: null,
     });
+    if (url.includes('/access-logs?')) return accessLogsGetFail ? Response.json({error:{message:'synthetic access log failure'}},{status:503}) : Response.json([]);
     if (url.endsWith('/settings')) {
+      if (!options?.method && settingsGetFail) return Response.json({error:{message:'synthetic settings failure'}},{status:503});
       if (options?.method === 'PATCH') healthSettings = {...healthSettings, ...JSON.parse(options.body)};
       const snapshot = {...healthSettings};
       if (holdSettings && options?.method !== 'PATCH') await new Promise(resolve => oldSettingsResponses.push(resolve));
@@ -92,7 +94,7 @@ const patches = () => calls.filter(c => c.options?.method === 'PATCH');
 test.beforeEach(async () => {
   healthSettings = {height_cm: 170, weight_kg: 50, camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'};
   holdSettings = false; oldSettingsResponses = [];
-  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false; checkInGetFail = false; alertsGetFail = false;
+  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false; checkInGetFail = false; alertsGetFail = false; settingsGetFail = false; accessLogsGetFail = false;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = {};
   overviewSummary = null; overviewReminders = []; overviewMessages = []; overviewAlerts = []; overviewCheckIns = []; overviewWaterTotal = 0; overviewWaterRows = [];
@@ -183,7 +185,7 @@ test('single settings page keeps distinct sections and opens the existing invita
 
   assert.deepEqual(
     sections.map(section => section.querySelector('h2')?.textContent),
-    ['個人與介面', '感測與資料', '家人與分享設定']
+    ['個人與介面', '感測與資料', '家人與分享']
   );
 
   assert.ok(sections[0].querySelector('.health-settings-form'));
@@ -209,6 +211,43 @@ test('single settings page keeps distinct sections and opens the existing invita
   const account = container.querySelector('.account-menu');
   assert.equal(account.open, true); assert.equal(account.querySelector('details').open, true);
   assert.ok(document.activeElement === account.querySelector('details').querySelector('summary'), 'invitation summary receives focus');
+});
+
+test('settings summary uses loaded values and tab switching preserves an unfinished personal draft', async () => {
+  healthSettings.water_cup_ml = 300;
+  await mount(false);
+  const cards = [...container.querySelectorAll('.settings-summary-card')];
+  assert.equal(cards.length, 3);
+  assert.match(cards[0].textContent, /170 cm/);
+  assert.match(cards[0].textContent, /50 kg/);
+  assert.match(cards[0].textContent, /300 ml/);
+  assert.match(cards[1].textContent, /相機感測已關閉/);
+  assert.match(cards[2].textContent, /已連結 1 位家屬/);
+  const height = container.querySelector('.health-settings-form input');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(height, '177');
+    height.dispatchEvent(new window.Event('input', {bubbles:true}));
+  });
+  await click('管理設定');
+  assert.equal(container.querySelector('[role="tab"][aria-selected="true"]').textContent, '感測與資料');
+  assert.equal(container.querySelector('#settings-personal-panel').hidden, true);
+  await click('個人與介面');
+  assert.equal(container.querySelector('.health-settings-form input').value, '177');
+});
+
+test('settings read failures stay distinct from honest empty data and never enable unknown sensor controls', async () => {
+  settingsGetFail = true;
+  accessLogsGetFail = true;
+  await mount(false);
+  const cards = [...container.querySelectorAll('.settings-summary-card')];
+  assert.match(cards[0].textContent, /暫時無法取得個人資料/);
+  assert.match(cards[1].textContent, /暫時無法取得感測設定/);
+  await click('管理設定');
+  const panel = container.querySelector('#settings-sensors-panel');
+  assert.match(panel.textContent, /暫時無法取得感測設定，開關已停用/);
+  assert.match(panel.textContent, /暫時無法取得家屬查看紀錄/);
+  assert.ok([...panel.querySelectorAll('.setting-list button')].every(button => button.disabled));
+  assert.doesNotMatch(panel.textContent, /目前還沒有查看紀錄/);
 });
 
 test('permission groups start collapsed, expose unique controls and count shares', async () => {
@@ -249,7 +288,7 @@ test('senior home keeps its primary actions and the redesigned overview links to
     [...container.querySelectorAll('.settings-page-panel h2')].map(
       e => e.textContent
     ),
-    ['個人與介面', '感測與資料', '家人與分享設定']
+    ['個人與介面', '感測與資料', '家人與分享']
   );
   assert.ok(container.querySelector('.health-settings-form'));
   await click('返回陪伴畫面'); await click('更多功能');

@@ -31,15 +31,21 @@ async function select(element,value){await act(async()=>{element.value=value;ele
 async function click(name){const b=[...host.querySelectorAll('button')].find(b=>b.textContent.includes(name));assert.ok(b,name);await act(async()=>b.click());}
 async function help(){await act(async()=>root.render(createElement(FamilyHelpRequest,{session,seniorId:3,onBack:()=>{}})));}
 const posts=()=>calls.filter(c=>c.options?.method==='POST');
-test('three individual permissions persist; rank replacement clears conflicts only',async()=>{
- await renderSettings();const people=()=>[...host.querySelectorAll('.family-settings-person')];assert.equal(people().length,3);
- await act(async()=>people()[0].querySelector('.permission-group-toggle').click());
- await act(async()=>people()[0].querySelector('[aria-pressed]').click());
+test('master-detail switches families; permissions persist and rank replacement clears conflicts only',async()=>{
+ await renderSettings();
+ const detail=()=>host.querySelector('.family-settings-person');
+ const choose=async name=>{const button=[...host.querySelectorAll('.family-settings-list button')].find(item=>item.textContent.includes(name));assert.ok(button,name);await act(async()=>button.click());};
+ assert.equal(host.querySelectorAll('.family-settings-person').length,1);
+ await act(async()=>detail().querySelector('.permission-group-toggle').click());
+ await act(async()=>detail().querySelector('[aria-pressed]').click());
  assert.equal(links[8].can_view_health,true);assert.equal(links[9].can_view_health,false);assert.equal(links[10].can_view_health,false);
- await select(people()[0].querySelector('select'),'1');await select(people()[1].querySelector('select'),'2');await select(people()[2].querySelector('select'),'1');
- assert.deepEqual(people().map(p=>p.querySelector('select').value),['','2','1']);
- await select(people()[2].querySelector('select'),'2');assert.deepEqual(people().map(p=>p.querySelector('select').value),['','','2']);
- await act(async()=>root.render(null));await renderSettings();assert.equal(people()[2].querySelector('select').value,'2');
+ await select(detail().querySelector('select'),'1');
+ await choose('合成乙');await select(detail().querySelector('select'),'2');
+ await choose('合成丙');await select(detail().querySelector('select'),'1');
+ assert.deepEqual([links[8].emergency_priority,links[9].emergency_priority,links[10].emergency_priority],[null,2,1]);
+ await select(detail().querySelector('select'),'2');
+ assert.deepEqual([links[8].emergency_priority,links[9].emergency_priority,links[10].emergency_priority],[null,null,2]);
+ await act(async()=>root.render(null));await renderSettings();await choose('合成丙');assert.equal(detail().querySelector('select').value,'2');
 });
 test('failed rank save preserves saved selection and explains no change',async()=>{
  links[8].emergency_priority=1;await renderSettings();patchFail=true;

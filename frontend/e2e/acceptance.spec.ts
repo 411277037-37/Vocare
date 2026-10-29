@@ -90,7 +90,8 @@ test("accessibility: core care screens, forms, emergency dialog and enlarged tex
   await expect(senior.page.getByLabel("自訂飲水量")).toBeVisible();
   await audit(senior.page, "schedule-care");
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
-  await expect(senior.page.getByRole("heading", { name: "家人與分享設定", exact: true })).toBeVisible();
+  await senior.page.getByRole("button", { name: "管理家人權限", exact: true }).click();
+  await expect(senior.page.locator("#settings-family-panel").getByRole("heading", { name: "家人與分享", exact: true })).toBeVisible();
   await audit(senior.page, "settings");
   await senior.page.getByRole("button", { name: "返回陪伴畫面", exact: true }).first().click();
   await senior.page.getByRole("button", { name: /我需要幫助/ }).click();
@@ -197,6 +198,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
     expect((await api("life-statuses", senior.token, { senior_id: senior.id, category: "hydration", amount_ml: amount })).status).toBe(422);
   }
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
+  await senior.page.getByRole("button", { name: "管理家人權限", exact: true }).click();
   const permissions = senior.page.locator("[data-family-permissions]");
   await permissions.getByRole("button", { name: /日常照護.*展開/ }).click();
   for (const name of ["每日生活回報", "照護總覽"]) {
