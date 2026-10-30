@@ -3,6 +3,7 @@
 import { FamilyContactSettings, type FamilyLinkChanges, type FamilySettingsSummary } from "./family-contact-settings";
 import { FamilyHelpRequest } from "./family-help-request";
 import { FamilyAlertCenter } from "./family-alert-center";
+import { FamilyHealthCenter } from "./family-health-center";
 import { FamilyMessaging } from "./family-messaging";
 import { MemoryMomentsPage } from "./memory-moments-page";
 
@@ -439,6 +440,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null);
   const [dailySummaryLoadState, setDailySummaryLoadState] = useState<"loading" | "success" | "error">("loading");
   const [weeklyTrend, setWeeklyTrend] = useState<WeeklyTrendSummary | null>(null);
+  const [weeklyTrendLoadState, setWeeklyTrendLoadState] = useState<"loading" | "success" | "error">("loading");
   const [lifeStatuses, setLifeStatuses] = useState<ApiLifeStatus[]>([]);
   const [checkIns, setCheckIns] = useState<ApiCheckIn[]>([]);
   const [checkInsLoadState, setCheckInsLoadState] = useState<"loading" | "success" | "error">("loading");
@@ -560,7 +562,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setScheduleLoadState("loading"); setMedicationLoadState("loading");
       setCheckInsLoadState("loading");
       setAlertsLoadState("loading");
-      setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null);
+      setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null); setWeeklyTrendLoadState("loading");
       setLifeChecks({ water: false, meal: false, sleep: false, body: false });
       setSafeChecked(false);
     };
@@ -592,7 +594,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (!permissions.can_view_safety_status) { setCheckIns([]); setSafeChecked(false); setCheckInsLoadState("success"); }
     if (!permissions.can_receive_alerts) { setAlerts([]); setAlertsLoadState("success"); }
     if (!permissions.can_use_messages) setMessages([]);
-    if (!permissions.can_view_daily_summary) { setDailySummary(null); setWeeklyTrend(null); setDailySummaryLoadState("success"); }
+    if (!permissions.can_view_daily_summary) { setDailySummary(null); setWeeklyTrend(null); setDailySummaryLoadState("success"); setWeeklyTrendLoadState("success"); }
 
     let coreExpected = 0;
     let coreSucceeded = false;
@@ -734,8 +736,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       ));
       requests.push(loadGroup(
         () => vocareApi.weeklyTrend(session, seniorId, today),
-        setWeeklyTrend,
-        () => setWeeklyTrend(null),
+        (trend) => { setWeeklyTrend(trend); setWeeklyTrendLoadState("success"); },
+        () => { setWeeklyTrend(null); setWeeklyTrendLoadState("error"); },
         false,
       ));
     }
@@ -2588,24 +2590,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     </section>;
   }
 
-  /* eslint-disable react/no-unescaped-entities */
-  function renderWeeklyTrend() {
-    if (!familyPermissions?.can_view_daily_summary) {
-      return <section className="panel"><h2>最近七日趨勢</h2><p>長者尚未授權查看照護總覽。</p></section>;
-    }
-    if (!weeklyTrend) {
-      return <section className="panel"><h2>最近七日趨勢</h2><p>{apiStatus === "error" ? "趨勢載入失敗，請稍後再試。" : "正在載入趨勢…"}</p></section>;
-    }
-    const completedDays = weeklyTrend.days.filter((day) => day.medication_adherence_rate === 100).length;
-    return <section className="panel"><p className="eyebrow">SEVEN-DAY TREND</p><h2>最近七日趨勢</h2><p>{weeklyTrend.availability.health?.available ? `最近七天有 ${completedDays} 天已到期用藥全數完成。` : "長者尚未授權健康與用藥資料。"}</p><div className="family-med-list">{weeklyTrend.days.map((day) => {
-      const label = new Date(`${day.date}T00:00:00+08:00`).toLocaleDateString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", weekday: "short" });
-      const medication = day.availability.health?.available ? (day.availability.health.has_data ? `用藥 ${day.medication_taken}/${day.medication_total} 已服・完成率 ${day.medication_adherence_rate}%・稍後 ${day.medication_snoozed}・略過 ${day.medication_skipped}・漏服 ${day.medication_missed}` : "用藥尚無紀錄") : "用藥未授權";
-      const life = familyPermissions.can_view_life_status && day.availability.life_status?.available ? [day.hydration_total_ml == null ? "飲水尚無紀錄" : `飲水 ${day.hydration_total_ml} ml`, day.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${day.meals_finished} 次`, day.sleep_hours == null ? "睡眠尚無紀錄" : `睡眠 ${day.sleep_hours} 小時`].join("・") : "生活資料未授權";
-      const safety = day.availability.safety?.available ? (day.check_in_count ? `平安／求助回報 ${day.check_in_count} 次，其中求助 ${day.need_help_count} 次` : "平安狀態尚無紀錄") : "平安狀態未授權";
-      const alertsText = day.availability.alerts?.available ? `警報 ${day.alerts_created} 件` : "警報未授權";
-      return <span key={day.date}><i className={day.medication_adherence_rate === 100 ? "done" : ""}>{day.medication_adherence_rate === 100 ? <Check /> : <Clock3 />}</i><b>{label}</b><small>{medication}</small><small>{life}</small><small>{safety}・{alertsText}</small></span>;
-    })}</div></section>;
-  }
 
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
     if (id === "family-memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
@@ -2618,15 +2602,22 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       onRetry={() => { void syncSharedData(); }}
       onUpdate={handleAlert}
     />;
-    if (id === "family-health") return <>
-      <section className="section-hero"><div><p className="eyebrow">HEALTH & MEDICATION</p><h1>健康、生活與用藥趨勢</h1><p>顯示 PostgreSQL 中的今日紀錄與最近七日客觀趨勢，不提供診斷或調藥建議。</p></div>{familyPermissions?.can_view_health && <button className="urgent-button family-phone" onClick={() => openMedicationSetup("family")}><Camera />新增用藥</button>}</section>
-      {familyPermissions?.can_view_health && renderMedicationPlans()}
-      <section className="family-detail-grid">
-        <article className="panel"><p className="eyebrow">TODAY'S MEDICATION</p><h2>今日用藥</h2>{familyPermissions?.can_view_health ? <div className="family-med-list">{medicines.length ? medicines.map((medicine) => <span key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><i className={medicine.status === "taken" ? "done" : ""}>{medicine.status === "taken" ? <Check /> : <Clock3 />}</i><b>{medicine.time}・{medicine.name} {medicine.dose}</b><small>{medicine.status === "taken" ? "本人已確認服用" : medicine.status === "snoozed" ? "本人已選擇 10 分鐘後提醒" : medicine.status === "skipped" ? "本人已略過本次" : medicine.status === "missed" ? "已標示為漏服" : "尚待本人確認"}</small></span>) : <span><i><Clock3 /></i><b>尚無紀錄</b><small>今天尚無已到期用藥紀錄。</small></span>}</div> : <p>長者尚未授權查看健康與用藥資料。</p>}</article>
-        <article className="panel"><p className="eyebrow">TODAY'S LIFE STATUS</p><h2>今日生活回報</h2>{familyPermissions?.can_view_life_status ? <div className="trend-note"><HeartHandshake /><span><strong>{dailySummary?.hydration_total_ml == null ? "飲水尚無紀錄" : `飲水 ${dailySummary.hydration_total_ml} ml`}・{dailySummary?.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${dailySummary.meals_finished} 次`}</strong><small>{dailySummary?.sleep_hours == null ? "睡眠尚無紀錄" : `最新睡眠 ${dailySummary.sleep_hours} 小時`}；{dailySummary?.discomfort_max_level == null ? "身體狀態尚無紀錄" : `本人回報不適程度最高 ${dailySummary.discomfort_max_level}`}</small></span></div> : <p>長者尚未授權查看每日生活回報。</p>}</article>
-      </section>
-      {renderWeeklyTrend()}
-    </>;
+    if (id === "family-health") return <FamilyHealthCenter
+      permissions={familyPermissions}
+      permissionState={familyPermissions ? "ready" : apiStatus === "error" ? "error" : "loading"}
+      medicationLoadState={medicationLoadState}
+      dailySummaryLoadState={dailySummaryLoadState}
+      weeklyTrendLoadState={weeklyTrendLoadState}
+      medicines={medicines}
+      medicationPlans={medicationPlans}
+      dailySummary={dailySummary}
+      weeklyTrend={weeklyTrend}
+      medicationSaving={medicationSaving}
+      onAddMedication={() => openMedicationSetup("family")}
+      onEditMedication={editMedication}
+      onDisableMedication={(plan) => { setMedicationError(""); setDisablingMedication(plan); setOverlay("medication-disable"); }}
+      onRetry={() => { void syncSharedData(); }}
+    />;
     if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以查看 Demo 通話紀錄。</p></div><button className="urgent-button family-phone" onClick={() => { startCallFlow(); }}><Phone />Demo 通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><label htmlFor="family-message">留言內容</label><textarea id="family-message" className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder={`例如：${seniorName}，記得吃午餐，晚上我再打電話給你。`} /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給{seniorName}</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "家屬" : "長者"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div><FamilyContactHistory session={familySession} seniorId={seniorId} allowed={!!familyPermissions?.can_use_messages} /></>;
     if (id === "family-device") return <FamilyTelemetry permissions={familyPermissions} location={locations[0] ?? null} device={deviceStatus} locationFailed={locationLoadFailed} deviceFailed={deviceLoadFailed} />;
     return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
@@ -2702,7 +2693,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   }
 
-  /* eslint-enable react/no-unescaped-entities */
   function renderTool() {
     switch (activeTool) {
       case "schedule": return <><p className="dialog-lead">用語音或文字新增回診、外出與重要約定；用藥提醒會由獨立模組管理。</p><button className="voice-example" onClick={() => { closeOverlay(); setOverlay("voice"); }}><Mic /><span><strong>直接說：「提醒我下週三上午九點去醫院回診。」</strong><small>資訊不足時會先追問，建立前再次確認</small></span><ChevronRight /></button><div className="mini-timeline">{reminders.filter((item) => item.kind === "schedule").map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.location ? `${item.location}・` : ""}{item.note}</small></span></article>)}</div>{addingReminder ? <div className="inline-form"><label>事項<input value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label><label>開始時間<input type="time" value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label><label>地點<input value={newReminder.location} onChange={(event) => setNewReminder((value) => ({ ...value, location: event.target.value }))} placeholder="例如：市立醫院" /></label><label>備註<input value={newReminder.note} onChange={(event) => setNewReminder((value) => ({ ...value, note: event.target.value }))} placeholder="例如：攜帶健保卡" /></label><button onClick={addReminder}><Check />確認建立</button></div> : <button className="primary-wide" onClick={() => setAddingReminder(true)}><Plus />新增行程或提醒</button>}</>;

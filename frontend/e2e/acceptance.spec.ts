@@ -636,9 +636,26 @@ test("medication plans: authorized family edits and deactivates without deleting
     return button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
   }), { message: "Mobile health navigation is not covered by the account menu" }).toBe(true);
   await page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+  const healthCenter = page.locator(".family-health-center");
+  await expect(healthCenter.getByRole("heading", { name: "健康、生活與用藥趨勢", exact: true })).toBeVisible();
+  await expect(healthCenter.locator(".family-health-summary article")).toHaveCount(4);
+  await expect(healthCenter.getByRole("heading", { name: "今日用藥", exact: true })).toBeVisible();
+  await expect(healthCenter.getByRole("heading", { name: "今日生活回報", exact: true })).toBeVisible();
+  await expect(healthCenter.getByRole("heading", { name: "最近七日健康與用藥趨勢", exact: true })).toBeVisible();
+  await expect(healthCenter.locator(".family-health-chart article")).toHaveCount(7);
   const plans = page.getByRole("region", { name: "有效用藥計畫" });
   await expect(plans.locator("article")).toHaveCount(1);
   await expect(plans).toContainText("08:00、23:59");
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await expect(healthCenter).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(healthCenter.getByRole("button", { name: "新增用藥", exact: true }).first()).toBeVisible();
+  await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+  await page.setViewportSize({ width: 390, height: 844 });
   await plans.getByRole("button", { name: "編輯用藥計畫：Synthetic plan", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "編輯用藥計畫" });
   await dialog.getByLabel("藥品名稱", { exact: true }).fill("Updated synthetic plan");

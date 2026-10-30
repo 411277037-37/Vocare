@@ -1165,3 +1165,142 @@ button, summary { min-height: 44px; min-width: 44px; }
 @media (prefers-reduced-motion: reduce) {
   .family-alert-state.is-loading > svg { animation: none; }
 }
+
+/* Family health, life and medication center. Scoped to avoid changing senior or completed family pages. */
+.family-health-center {
+  --family-health-blue: #427a99;
+  --family-health-blue-dark: #2f5f78;
+  --family-health-mist: #eef4f6;
+  --family-health-sage: #e5efe9;
+  --family-health-cream: #fffdf8;
+  --family-health-ink: #243e52;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--family-health-ink);
+}
+.family-health-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 18px 20px 6px; }
+.family-health-heading h1 { margin: 4px 0 8px; font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.12; overflow-wrap: anywhere; }
+.family-health-heading p:not(.eyebrow) { max-width: 760px; margin: 0; color: #5b6f7d; line-height: 1.65; }
+.family-health-add, .family-health-plans > header > button, .family-health-retry {
+  min-height: 48px; border: 1px solid var(--family-health-blue); border-radius: 15px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--family-health-blue); color: white; font-weight: var(--font-weight-action); white-space: normal;
+}
+.family-health-add svg, .family-health-plans > header > button svg { width: 20px; }
+.family-health-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.family-health-summary article { min-width: 0; min-height: 164px; padding: 19px; border: 1px solid rgba(66, 122, 153, .15); border-radius: 22px; display: grid; grid-template-columns: 46px 1fr; align-content: start; gap: 5px 12px; background: rgba(255, 253, 248, .94); box-shadow: 0 13px 30px rgba(55, 76, 88, .07); }
+.family-health-summary article > span { grid-row: 1 / 4; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: #e4f0f5; color: var(--family-health-blue-dark); }
+.family-health-summary article.attention > span { background: #f6eadc; color: #8a6540; }
+.family-health-summary article.life > span { background: var(--family-health-sage); color: #4f735d; }
+.family-health-summary article.plans > span { background: #edf0e3; color: #68764a; }
+.family-health-summary small { color: #647784; }
+.family-health-summary strong { overflow-wrap: anywhere; font-size: 1.1rem; line-height: 1.35; }
+.family-health-summary p { grid-column: 2; margin: 2px 0 0; color: #71818b; font-size: .84rem; line-height: 1.45; }
+.family-health-permission-error, .family-health-state { min-width: 0; padding: 18px; border-radius: 18px; display: flex; align-items: center; gap: 13px; background: var(--family-health-mist); }
+.family-health-permission-error { border: 1px solid #d9a8a2; background: #fbefec; }
+.family-health-state.is-error { background: #fbefec; color: #73443f; }
+.family-health-permission-error > svg, .family-health-state > svg { flex: 0 0 auto; width: 38px; height: 38px; padding: 9px; border-radius: 13px; background: rgba(255,255,255,.75); color: var(--family-health-blue-dark); }
+.family-health-permission-error div, .family-health-state div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.family-health-permission-error p, .family-health-state p { margin: 0; color: #657985; line-height: 1.5; }
+.family-health-permission-error button { min-height: 44px; margin-left: auto; border: 1px solid var(--family-health-blue); border-radius: 13px; padding: 0 15px; background: white; color: var(--family-health-blue-dark); font-weight: var(--font-weight-action); }
+.family-health-today-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(310px, .82fr); align-items: start; gap: 16px; }
+.family-health-center .panel { border-color: rgba(66, 122, 153, .16); background: rgba(255, 255, 255, .93); box-shadow: 0 13px 31px rgba(55, 76, 88, .07); }
+.family-health-today-grid > section > header h2, .family-health-plans > header h2, .family-health-trend > header h2 { margin: 3px 0 5px; }
+.family-health-today-grid > section > header > p:last-child, .family-health-plans > header p, .family-health-trend > header > p { margin: 0; color: #677a86; line-height: 1.5; }
+.family-health-medication-list { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.family-health-medication-list li { min-width: 0; padding: 12px; border: 1px solid #dce5e8; border-radius: 17px; display: grid; grid-template-columns: 72px 42px minmax(0, 1fr) auto; align-items: center; gap: 11px; background: #f8faf9; }
+.family-health-medication-list li.status-taken { background: #f0f6f2; }
+.family-health-medication-list li.status-missed { border-color: #e2b6b0; background: #fbf1ef; }
+.family-health-medication-list li.status-upcoming { background: #f4f6f6; }
+.family-health-medication-list time { color: var(--family-health-blue-dark); font-variant-numeric: tabular-nums; font-weight: var(--font-weight-action); }
+.family-health-med-icon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: white; color: var(--family-health-blue); }
+.family-health-medication-list li > div { min-width: 0; }
+.family-health-medication-list strong, .family-health-medication-list p, .family-health-medication-list small { overflow-wrap: anywhere; }
+.family-health-medication-list p { margin: 2px 0; color: #4d6575; }
+.family-health-medication-list small { display: block; color: #71818b; line-height: 1.4; }
+.family-health-med-status { max-width: 170px; border-radius: 999px; padding: 7px 10px; background: #e7eff2; color: #41677c; font-size: .8rem; text-align: center; }
+.family-health-med-status.status-taken { background: #dcece2; color: #3d6b4d; }
+.family-health-med-status.status-missed { background: #f3deda; color: #824941; }
+.family-health-med-status.status-skipped { background: #eee9df; color: #6f6253; }
+.family-health-med-status.status-snoozed { background: #f6ead8; color: #805e36; }
+.family-health-life-list { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.family-health-life-list article { min-width: 0; min-height: 104px; padding: 14px; border-radius: 17px; display: flex; align-items: flex-start; gap: 11px; background: var(--family-health-mist); }
+.family-health-life-list article > span { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: white; color: var(--family-health-blue); }
+.family-health-life-list article > div { min-width: 0; }
+.family-health-life-list p { margin: 4px 0 0; color: #607582; line-height: 1.45; overflow-wrap: anywhere; }
+.family-health-plans { margin: 0; }
+.family-health-plans > header, .family-health-trend > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.family-health-plan-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 13px; }
+.family-health-plan-grid > article { min-width: 0; margin: 0; padding: 17px; border: 1px solid #dce5e8; border-radius: 19px; background: #fafbf9; }
+.family-health-plan-grid article > header { display: flex; gap: 12px; align-items: flex-start; }
+.family-health-plan-grid article > header > span { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: #e4f0f5; color: var(--family-health-blue); }
+.family-health-plan-grid h3 { margin: 2px 0 0; overflow-wrap: anywhere; font-size: 1.05rem; }
+.family-health-plan-grid header small { color: #537363; }
+.family-health-plan-grid dl { margin: 14px 0; display: grid; gap: 8px; }
+.family-health-plan-grid dl > div { min-width: 0; padding-top: 8px; border-top: 1px solid #e4eaeb; display: grid; grid-template-columns: 90px 1fr; gap: 10px; }
+.family-health-plan-grid dt { color: #70808a; }
+.family-health-plan-grid dd { margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.family-health-plan-grid footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.family-health-plan-grid footer button { min-height: 42px; border: 1px solid #abc2cd; border-radius: 13px; padding: 0 16px; background: white; color: var(--family-health-blue-dark); font-weight: var(--font-weight-action); }
+.family-health-plan-grid footer button.is-danger { border-color: #dab3ad; color: #824941; }
+.family-health-trend > header > p { max-width: 540px; text-align: right; }
+.family-health-chart { margin-top: 20px; min-height: 250px; padding: 18px 14px 12px; border-radius: 20px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; background: linear-gradient(180deg, #f2f6f6, #fbfaf6); }
+.family-health-chart article { min-width: 0; display: grid; grid-template-rows: auto 142px auto auto; justify-items: center; gap: 7px; }
+.family-health-chart article > strong { color: var(--family-health-blue-dark); font-size: .85rem; }
+.family-health-chart-track { width: min(38px, 68%); height: 142px; border-radius: 12px 12px 5px 5px; display: flex; align-items: flex-end; overflow: hidden; background: #dfe7e9; }
+.family-health-chart-track i { width: 100%; height: var(--family-health-rate); min-height: 0; border-radius: inherit; background: linear-gradient(180deg, #6d9bb3, var(--family-health-blue)); transition: height .2s ease; }
+.family-health-chart article.no-data .family-health-chart-track { background: repeating-linear-gradient(135deg, #e6ebeb, #e6ebeb 7px, #f2f4f3 7px, #f2f4f3 14px); }
+.family-health-chart time { color: #425c6d; font-size: .8rem; text-align: center; }
+.family-health-chart small { color: #70808a; font-size: var(--font-size-helper); line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+.family-health-trend-table-wrap { margin-top: 20px; overflow-x: auto; border: 1px solid #dce5e8; border-radius: 18px; }
+.family-health-trend-table { width: 100%; min-width: 920px; border-collapse: collapse; background: white; }
+.family-health-trend-table caption { padding: 15px 16px; text-align: left; font-size: 1.05rem; font-weight: var(--font-weight-title); }
+.family-health-trend-table th, .family-health-trend-table td { padding: 12px; border-top: 1px solid #e4eaeb; text-align: left; vertical-align: top; line-height: 1.45; }
+.family-health-trend-table thead th { background: #f0f4f5; color: #496372; }
+.family-health-trend-table tbody th { min-width: 105px; color: var(--family-health-blue-dark); }
+.family-health-trend-table tbody th small { display: block; color: #7b684c; }
+.family-health-trend-cards { display: none; }
+.family-health-retry { align-self: center; background: white; color: var(--family-health-blue-dark); }
+.family-health-center :where(button, summary):focus-visible { outline: 3px solid #315f78; outline-offset: 3px; }
+.family-health-center button:not(:disabled):hover { border-color: var(--family-health-blue-dark); filter: brightness(.97); }
+.family-health-center button:disabled { cursor: not-allowed; opacity: .58; }
+
+@media (max-width: 1100px) {
+  .family-health-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .family-health-today-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .family-health-chart { overflow-x: auto; grid-template-columns: repeat(7, minmax(88px, 1fr)); }
+  .family-health-trend-table-wrap { display: none; }
+  .family-health-trend-cards { margin-top: 18px; display: flex; flex-direction: column; gap: 9px; }
+  .family-health-trend-cards details { border: 1px solid #dce5e8; border-radius: 16px; background: white; }
+  .family-health-trend-cards summary { min-height: 52px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+  .family-health-trend-cards summary span { display: flex; flex-direction: column; }
+  .family-health-trend-cards summary small { color: #7b684c; }
+  .family-health-trend-cards dl { margin: 0; padding: 0 14px 14px; display: grid; gap: 7px; }
+  .family-health-trend-cards dl > div { display: grid; grid-template-columns: 100px 1fr; gap: 10px; }
+  .family-health-trend-cards dt { color: #70808a; }
+  .family-health-trend-cards dd { margin: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 680px) {
+  .family-health-center { gap: 16px; }
+  .family-health-heading { align-items: stretch; flex-direction: column; padding: 4px 2px; }
+  .family-health-heading h1 { font-size: clamp(1.8rem, 10vw, 2.55rem); }
+  .family-health-add { align-self: flex-start; }
+  .family-health-summary { grid-template-columns: 1fr; }
+  .family-health-summary article { min-height: 0; }
+  .family-health-today-grid > section, .family-health-plans, .family-health-trend { padding: 20px 16px; }
+  .family-health-medication-list li { grid-template-columns: 62px 38px minmax(0, 1fr); }
+  .family-health-med-icon { width: 38px; height: 38px; }
+  .family-health-med-status { grid-column: 2 / -1; justify-self: start; max-width: none; }
+  .family-health-life-list, .family-health-plan-grid { grid-template-columns: 1fr; }
+  .family-health-plans > header, .family-health-trend > header { flex-direction: column; }
+  .family-health-plans > header > button { width: 100%; }
+  .family-health-trend > header > p { max-width: none; text-align: left; }
+  .family-health-chart { margin-inline: -4px; }
+  .family-health-permission-error { align-items: flex-start; flex-wrap: wrap; }
+  .family-health-permission-error button { width: 100%; margin-left: 0; }
+  .family-health-plan-grid footer button { flex: 1; min-width: 104px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .family-health-chart-track i { transition: none; }
+}
