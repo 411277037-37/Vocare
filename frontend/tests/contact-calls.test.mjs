@@ -24,10 +24,10 @@ globalThis.window = window; globalThis.document = window.document; globalThis.HT
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createElement, act } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const { CallDialog, FamilyContactHistory } = await import(await clientModuleUrl('../app/contact-calls.tsx'));
+const { CallDialog, ContactEditor, FamilyContactHistory } = await import(await clientModuleUrl('../app/contact-calls.tsx'));
 
 const session = { profileId: 1, role: 'senior', accessToken: 'test' };
-let container, root, posts, changes, records, fail, allowed, contactRows;
+let container, root, posts, changes, records, fail, allowed, contactRows, deletions;
 async function mount(Component, props) {
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root.render(createElement(Component, props)));
@@ -38,11 +38,16 @@ async function click(text) {
   await act(async () => button.click());
 }
 test.beforeEach(() => {
-  posts = []; changes = []; records = []; fail = false; allowed = true; contactRows = people;
+  posts = []; changes = []; records = []; fail = false; allowed = true; contactRows = people; deletions = [];
   globalThis.fetch = async (path, options = {}) => {
     if (fail) return Response.json({ error: { message: '測試 API 失敗' } }, { status: 500 });
     if (String(path).includes('family-links')) return Response.json({ can_use_messages: allowed });
     if (!allowed) return Response.json({ error: { message: '未授權' } }, { status: 403 });
+    if (options.method === 'DELETE' && String(path).includes('/contacts/')) {
+      const id = Number(String(path).split('/').at(-1)); deletions.push(id);
+      const target = contactRows.find(row => row.id === id); contactRows = contactRows.filter(row => row.id !== id);
+      return Response.json({ ...target, is_active: false });
+    }
     if (options.method === 'POST') {
       const payload = JSON.parse(options.body); posts.push(payload);
       const target = people.find(p => p.id === payload.contact_id);
@@ -165,4 +170,72 @@ test('119 voice recognition requires the exact controlled target', () => {
   assert.equal(isEmergencyCallCommand('幫我聯絡一一九'), true);
   assert.equal(isEmergencyCallCommand('打給119123'), false);
   assert.equal(isEmergencyCallCommand('打給女兒119生日'), false);
+});
+
+
+test('contact creation and editing keep the existing fields and only close after API success', async () => {
+  let saved = 0;
+  globalThis.fetch = async (path, options = {}) => {
+    if (options.method === 'POST') { posts.push(JSON.parse(options.body)); return Response.json({ id: 7, ...posts.at(-1), initials: '新', is_active: true }); }
+    if (options.method === 'PATCH') { changes.push(JSON.parse(options.body)); return Response.json({ id: 1, ...changes.at(-1), initials: '美', is_active: true }); }
+    return Response.json([]);
+  };
+  await mount(ContactEditor, { session, seniorId: 1, onSaved() { saved++; }, onCancel() {} });
+  const inputs = [...container.querySelectorAll('input')];
+  await act(async () => {
+    for (const [input, value] of [[inputs[0], '新聯絡人'], [inputs[1], '鄰居'], [inputs[2], '0911222333'], [inputs[3], '2']]) {
+      Object.getOwnPropertyDescriptor(input.constructor.prototype, 'value').set.call(input, value);
+      input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    }
+  });
+  await click('儲存聯絡人');
+  assert.equal(saved, 1); assert.equal(posts[0].name, '新聯絡人'); assert.equal(posts[0].relationship, '鄰居');
+  await act(async () => root.unmount()); root = null; container.remove();
+
+  await mount(ContactEditor, { session, seniorId: 1, contact: { ...people[0], display_order: 0, is_favorite: false, is_emergency_contact: false }, onSaved() { saved++; }, onCancel() {} });
+  const name = container.querySelector('input');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(name, '更新姓名');
+    name.dispatchEvent(new window.Event('input', { bubbles: true }));
+  });
+  await click('儲存聯絡人');
+  assert.equal(saved, 2); assert.equal(changes[0].name, '更新姓名');
+});
+
+test('deactivation requires confirmation and does not imply unlinking or deleting history', async () => {
+  records = [{ id: 8, name_snapshot: '測試女兒', relationship_snapshot: '女兒', source: 'voice', status: 'ended', is_demo: true, duration_seconds: 19, created_at: '2026-09-11T00:00:00Z' }];
+  await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
+  await click('停用');
+  assert.equal(deletions.length, 0);
+  assert.match(container.textContent, /不會解除家屬帳號連結.*不會刪除留言或通話紀錄/s);
+  await click('確認停用');
+  assert.deepEqual(deletions, [1]);
+  await click('通話紀錄');
+  assert.match(container.textContent, /測試女兒.*19 秒/s);
+});
+
+
+test('family contact cards keep long real fields, distinct call entry points and a bounded list', async () => {
+  contactRows = Array.from({ length: 9 }, (_, index) => ({
+    ...people[index % people.length],
+    id: index + 20,
+    name: index === 0 ? '名字很長仍應完整換行顯示的聯絡人' : `聯絡人 ${index + 1}`,
+    relationship: index === 0 ? '長期照護與緊急協助聯絡人' : '家人',
+    phone: index === 0 ? '+886-912-345-678-123-456' : `09000000${String(index).padStart(2, '0')}`,
+    is_favorite: index === 0,
+    is_emergency_contact: index === 0,
+  }));
+  const requested = [];
+  await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true, onCall(query) { requested.push(query); } });
+  assert.equal(container.querySelectorAll('.family-contact-card').length, 9);
+  assert.match(container.textContent, /名字很長仍應完整換行顯示的聯絡人/);
+  assert.match(container.textContent, /\+886-912-345-678-123-456/);
+  assert.match(container.textContent, /Demo 通話，不會實際撥號/);
+
+  await click('選擇通話對象');
+  assert.deepEqual(requested, [undefined]);
+  const targeted = container.querySelector('button[aria-label="與名字很長仍應完整換行顯示的聯絡人進行 Demo 通話"]');
+  assert.ok(targeted);
+  await act(async () => targeted.click());
+  assert.deepEqual(requested, [undefined, '打給名字很長仍應完整換行顯示的聯絡人']);
 });

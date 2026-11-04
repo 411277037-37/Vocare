@@ -1,0 +1,92 @@
+.family-message-center { --family-message-blue:#427a99; --family-message-blue-dark:#2f5f78; --family-message-mist:#eef4f6; --family-message-sage:#e5efe9; --family-message-cream:#fffdf8; --family-message-ink:#243e52; display:flex; flex-direction:column; gap:18px; color:var(--family-message-ink); }
+.family-message-heading { padding:18px 20px 6px; }
+.family-message-heading h1 { margin:4px 0 8px; font-size:clamp(2rem,3.8vw,3.25rem); line-height:1.12; }
+.family-message-heading p:not(.eyebrow) { max-width:760px; margin:0; color:#5b6f7d; line-height:1.65; }
+.family-message-layout { min-width:0; display:grid; grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr); align-items:start; gap:18px; }
+.family-message-center .panel { border-color:rgba(66,122,153,.16); background:rgba(255,255,255,.94); box-shadow:0 13px 31px rgba(55,76,88,.07); }
+.family-conversation { min-width:0; min-height:min(720px,calc(100svh - 170px)); padding:0; overflow:hidden; display:grid; grid-template-rows:auto minmax(240px,1fr) auto; }
+.family-conversation-header { min-width:0; padding:20px 22px; border-bottom:1px solid #dce5e8; display:grid; grid-template-columns:48px minmax(0,1fr); gap:13px; background:linear-gradient(135deg,#fffdf8,#f2f6f5); }
+.family-conversation-header > span { width:48px; height:48px; border-radius:16px; display:grid; place-items:center; background:#e2eef3; color:var(--family-message-blue-dark); }
+.family-conversation-header h2 { margin:2px 0 5px; }
+.family-conversation-header p:last-child { margin:0; display:flex; align-items:center; gap:6px; color:#627682; line-height:1.5; }
+.family-conversation-header p svg { flex:0 0 auto; width:16px; }
+.family-message-center .family-message-history-shell { min-width:0; min-height:0; position:relative; }
+.family-message-history { min-width:0; height:clamp(340px,48vh,590px); overflow-y:auto; overscroll-behavior:contain; padding:18px 20px; background:linear-gradient(180deg,#f7faf9,#fffdf9); }
+.family-message-history:focus-visible { outline:3px solid #315f78; outline-offset:-4px; }
+.family-message-older { min-height:42px; margin:0 auto 16px; border:1px solid #b8ccd5; border-radius:13px; padding:0 15px; display:block; background:white; color:var(--family-message-blue-dark); }
+.family-message-center .family-message-latest { min-height:42px; position:absolute; right:16px; bottom:14px; z-index:2; border:1px solid #abc3ce; border-radius:999px; padding:0 14px; display:inline-flex; align-items:center; gap:7px; background:#fff; color:var(--family-message-blue-dark); box-shadow:0 7px 20px rgba(55,76,88,.16); }
+.family-message-center .family-message-latest svg { width:18px; height:18px; }
+.family-message-entry { min-width:0; }
+.family-message-date { margin:14px 0; display:flex; align-items:center; gap:10px; color:#71818b; font-size:var(--font-size-helper); }
+.family-message-date::before,.family-message-date::after { content:""; height:1px; flex:1; background:#dce5e8; }
+.family-message-bubble { width:fit-content; max-width:min(78%,680px); margin:8px 0; padding:12px 15px; border:1px solid #dce5e8; border-radius:18px 18px 18px 5px; background:white; box-shadow:0 5px 14px rgba(55,76,88,.05); }
+.family-message-bubble.is-mine { margin-left:auto; border-color:#b8d0dc; border-radius:18px 18px 5px 18px; background:#e5f0f5; }
+.family-message-bubble header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:5px 16px; color:#486575; }
+.family-message-bubble time,.family-message-bubble small { color:#6e7f89; font-size:var(--font-size-helper); }
+.family-message-bubble p { margin:6px 0 0; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+.family-message-bubble small { display:block; margin-top:5px; text-align:right; }
+.family-message-empty { min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#607582; }
+.family-message-empty svg { width:48px; height:48px; margin-bottom:12px; padding:12px; border-radius:16px; background:var(--family-message-mist); color:var(--family-message-blue); }
+.family-message-empty p { max-width:28rem; margin:7px 0 0; line-height:1.55; }
+.family-message-composer { min-width:0; padding:16px 20px 18px; border-top:1px solid #dce5e8; background:#fffdf8; }
+.family-message-composer label { display:block; margin-bottom:7px; }
+.family-message-composer textarea { width:100%; min-height:72px; max-height:152px; resize:none; overflow-y:hidden; border:1px solid #b8cbd4; border-radius:16px; padding:13px 14px; background:white; line-height:1.55; }
+.family-message-composer textarea:focus { outline:3px solid rgba(66,122,153,.22); border-color:var(--family-message-blue); }
+.family-message-composer-meta { margin-top:9px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.family-message-composer-meta small { color:#71818b; }
+.family-message-composer button { min-height:48px; border:0; border-radius:14px; padding:0 18px; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--family-message-blue); color:white; }
+.family-message-composer button:disabled { opacity:.58; cursor:not-allowed; }
+.family-message-composer > p[role="alert"] { margin:9px 0 0; color:#824941; }
+.family-message-state { min-height:260px; margin:20px; padding:20px; border-radius:18px; display:flex; align-items:center; justify-content:center; gap:13px; background:var(--family-message-mist); }
+.family-message-state.is-error,.family-message-refresh-error { background:#fbefec; color:#73443f; }
+.family-message-state > svg { flex:0 0 auto; width:42px; height:42px; padding:10px; border-radius:14px; background:white; color:var(--family-message-blue-dark); }
+.family-message-state p { margin:3px 0 0; color:#52616b; }
+.family-message-state button,.family-message-center .family-contact-notice button { min-height:40px; margin-top:9px; border:1px solid #b8ccd5; border-radius:11px; padding:0 12px; background:white; color:var(--family-message-blue-dark); }
+.family-message-center .family-contact-notice.is-error { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.family-message-center .family-contact-notice.is-error button { margin-top:0; }
+.family-message-refresh-error { margin:12px 20px 0; padding:10px 12px; border-radius:13px; display:flex; gap:8px; align-items:center; }
+.family-message-refresh-error svg { flex:0 0 auto; width:20px; }
+.family-message-side { min-width:0; }
+.family-message-center :where(button,summary):focus-visible { outline:3px solid #315f78; outline-offset:3px; }
+
+.family-message-center .family-contact-hub { min-width:0; margin:0; padding:20px; }
+.family-message-center .family-contact-hub > header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.family-message-center .family-contact-hub > header h2 { margin:3px 0 5px; }
+.family-message-center .family-contact-hub > header p:last-child { margin:0; color:#52616b; line-height:1.45; }
+.family-message-center .family-contact-demo { min-height:44px; border:1px solid #b8ccd5; border-radius:14px; padding:0 13px; display:inline-flex; align-items:center; gap:7px; background:white; color:var(--family-message-blue-dark); white-space:nowrap; }
+.family-message-center .family-contact-tabs { margin:16px 0; padding:4px; border-radius:15px; display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#edf2f3; }
+.family-message-center .family-contact-tabs button { min-height:44px; border:0; border-radius:11px; background:transparent; color:#536c7a; }
+.family-message-center .family-contact-tabs button[aria-selected="true"] { background:white; color:var(--family-message-blue-dark); box-shadow:0 4px 12px rgba(55,76,88,.08); }
+.family-message-center .family-contact-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.family-message-center .family-contact-toolbar h3 { margin:0; }
+.family-message-center .family-contact-toolbar button,.family-message-center .family-contact-action { min-height:42px; border:1px solid #b8ccd5; border-radius:12px; padding:0 12px; background:white; color:var(--family-message-blue-dark); }
+.family-message-center .family-contact-list,.family-message-center .family-call-records { min-width:0; max-height:min(56vh,510px); overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:8px; }
+.family-message-center .family-contact-list:focus-visible,.family-message-center .family-call-records:focus-visible { outline:3px solid #315f78; outline-offset:2px; }
+.family-message-center .family-contact-card { min-width:0; padding:11px; border:1px solid #dce5e8; border-radius:16px; background:#fafbf9; }
+.family-message-center .family-contact-card > header { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:start; gap:9px; }
+.family-message-center .family-contact-card > header > span { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:#e3eff4; color:var(--family-message-blue-dark); }
+.family-message-center .family-contact-card h4 { margin:0; line-height:1.35; overflow-wrap:anywhere; }
+.family-message-center .family-contact-card p { overflow-wrap:anywhere; }
+.family-message-center .family-contact-card .family-contact-relationship { margin:2px 0 0; color:#627682; }
+.family-message-center .family-contact-card .family-contact-phone { margin:2px 0 0; color:#345a70; font-variant-numeric:tabular-nums; line-height:1.35; }
+.family-message-center .family-contact-badges { margin-top:7px; display:flex; flex-wrap:wrap; gap:5px; }
+.family-message-center .family-contact-badges span { padding:4px 8px; border-radius:999px; background:var(--family-message-sage); color:#4c6b58; font-size:var(--font-size-helper); }
+.family-message-center .family-contact-badges span.is-emergency { background:#f6e8df; color:#815d48; }
+.family-message-center .family-contact-card footer { margin-top:8px; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+.family-message-center .family-contact-card footer button { min-width:78px; min-height:40px; flex:1 1 78px; border:1px solid #b8ccd5; border-radius:11px; padding:0 9px; background:white; color:var(--family-message-blue-dark); white-space:nowrap; }
+.family-message-center .family-contact-card footer button.is-danger { border-color:#d9b4ad; color:#824941; }
+.family-message-center .family-contact-confirm { margin-top:10px; padding:11px; border-radius:13px; background:#fbefec; }
+.family-message-center .family-contact-confirm p { margin:0 0 8px; color:#73443f; }
+.family-message-center .family-call-record { min-width:0; padding:12px; border:1px solid #dce5e8; border-radius:15px; background:#fafbf9; }
+.family-message-center .family-call-record header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 10px; }
+.family-message-center .family-call-record p { margin:6px 0 0; color:#607582; line-height:1.45; }
+.family-message-center .family-call-record time { color:#6e7f89; font-size:var(--font-size-helper); }
+.family-message-center .family-call-demo-tag { display:inline-block; margin-right:6px; padding:3px 7px; border-radius:999px; background:#f6eadc; color:#805e36; font-size:var(--font-size-helper); }
+.family-message-center .family-contact-notice { padding:12px; border-radius:13px; background:var(--family-message-mist); color:#586f7d; }
+.family-message-center .family-contact-notice.is-error { background:#fbefec; color:#73443f; }
+.family-message-center .family-contact-hub .contact-editor { margin:12px 0 0; padding:14px; border:1px solid #dce5e8; border-radius:16px; background:#f8faf9; }
+.family-message-center .family-contact-hub .contact-editor h3 { margin:0; }
+
+@media (max-width:1050px) { .family-message-layout { grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr); } .family-message-bubble { max-width:86%; } }
+@media (max-width:850px) { .family-message-layout { grid-template-columns:1fr; } .family-conversation { min-height:0; } .family-message-history { height:clamp(330px,52vh,560px); } .family-message-center .family-contact-list,.family-message-center .family-call-records { max-height:none; } }
+@media (max-width:560px) { .family-message-center { gap:14px; } .family-message-heading { padding:4px 2px; } .family-message-heading h1 { font-size:clamp(1.8rem,10vw,2.55rem); } .family-conversation-header { padding:16px; grid-template-columns:40px minmax(0,1fr); } .family-conversation-header > span { width:40px; height:40px; border-radius:13px; } .family-message-history { height:48vh; min-height:310px; padding:14px 12px; } .family-message-bubble { max-width:92%; } .family-message-composer { padding:14px 12px 16px; } .family-message-composer-meta { align-items:stretch; flex-direction:column; } .family-message-composer button { width:100%; min-height:50px; } .family-message-center .family-contact-hub { padding:16px; } .family-message-center .family-contact-hub > header { flex-direction:column; } .family-message-center .family-contact-demo { width:100%; justify-content:center; } }

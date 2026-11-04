@@ -24,7 +24,8 @@ import { AccessibleDialog } from "./accessible-dialog";
 import { AuthGate } from "./auth-gate";
 import type { LoginSession } from "./auth-session";
 
-import { CallDialog, FamilyContactHistory } from "./contact-calls";
+import { CallDialog } from "./contact-calls";
+import { FamilyMessageCenter } from "./family-message-center";
 import type { CallSource } from "./vocare-api";
 import { isEmergencyCallCommand } from "./contact-matching";
 
@@ -397,6 +398,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const visibleSection = section === "health" || section === "companion" ? "overview" : section;
   const activeNavSection = visibleSection;
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
+  const familySectionRef = useRef(familySection);
+  familySectionRef.current = familySection;
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [settingsSection, setSettingsSection] = useState<SettingsSection | null>(null);
   const [activeSettingsTab, setActiveSettingsTab] = useState<SettingsSection>("personal");
@@ -741,7 +744,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         false,
       ));
     }
-    if (permissions.can_use_messages && !(session.role === "senior" && screen === "system" && section === "family")) {
+    if (permissions.can_use_messages && !(
+      (session.role === "senior" && screen === "system" && section === "family")
+      || (session.role === "family" && screen === "family" && familySectionRef.current === "family-message")
+    )) {
       requests.push(loadGroup(
         () => vocareApi.messages(session, seniorId, familyMemberId),
         setMessages,
@@ -963,8 +969,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     setOverlay("tool");
   }
 
-  function startCallFlow() {
-    setCallRequest({ source: "button" });
+  function startCallFlow(query?: string) {
+    setCallRequest({ source: "button", ...(query ? { query } : {}) });
     setOverlay("call-select");
   }
 
@@ -1255,24 +1261,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     await syncSharedData();
   }
 
-  async function sendFamilyMessage() {
-    const content = familyMessage.trim();
-    if (!content) return showToast("請先輸入留言內容");
-    if (!familySession) return showToast("本機後端尚未連線");
-    try {
-      await vocareApi.createMessage(familySession, {
-        senior_id: seniorId,
-        family_member_id: familyMemberId,
-        sender_role: "family",
-        content,
-      });
-      setFamilyMessage("");
-      await syncSharedData();
-      showToast("留言已同步到老人端");
-    } catch (error) {
-      showApiError(error, "留言傳送失敗");
-    }
-  }
 
   async function sendSeniorReply() {
     if (!seniorSession || !familyMemberId) return showToast("請先登入並連結家屬，再試一次");
@@ -2618,7 +2606,20 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       onDisableMedication={(plan) => { setMedicationError(""); setDisablingMedication(plan); setOverlay("medication-disable"); }}
       onRetry={() => { void syncSharedData(); }}
     />;
-    if (id === "family-message") return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>傳送的留言會儲存在後端並同步到老人端，也可以查看 Demo 通話紀錄。</p></div><button className="urgent-button family-phone" onClick={() => { startCallFlow(); }}><Phone />Demo 通話</button></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">NEW MESSAGE</p><h2>傳送留言</h2><label htmlFor="family-message">留言內容</label><textarea id="family-message" className="family-message-input" value={familyMessage} onChange={(event) => setFamilyMessage(event.target.value)} placeholder={`例如：${seniorName}，記得吃午餐，晚上我再打電話給你。`} /><button className="primary-wide" onClick={() => void sendFamilyMessage()}><Send />傳送給{seniorName}</button></section><section className="panel"><p className="eyebrow">RECENT MESSAGES</p><h2>最近留言</h2>{messages.length ? messages.slice(-8).reverse().map((message) => <article className={`message-thread ${message.sender_role === "family" ? "mine" : ""}`} key={message.id}><small>{formatShortDateTime(message.created_at)}・{message.sender_role === "family" ? "家屬" : "長者"}</small><p>{message.content}</p></article>) : <article className="message-thread"><small>尚無留言</small><p>新留言送出後會同步顯示在兩端。</p></article>}</section></div><FamilyContactHistory session={familySession} seniorId={seniorId} allowed={!!familyPermissions?.can_use_messages} /></>;
+    if (id === "family-message" && familySession) return <FamilyMessageCenter
+      key={`${familySession.profileId}:${seniorId}:${familyMemberId}`}
+      session={familySession}
+      seniorId={seniorId}
+      familyMemberId={familyMemberId}
+      seniorName={seniorName}
+      familyName={familyName}
+      allowed={!!familyPermissions?.can_use_messages}
+      initialMessages={messages}
+      draft={familyMessage}
+      onDraftChange={setFamilyMessage}
+      onMessagesChange={setMessages}
+      onCall={startCallFlow}
+    />;
     if (id === "family-device") return <FamilyTelemetry permissions={familyPermissions} location={locations[0] ?? null} device={deviceStatus} locationFailed={locationLoadFailed} deviceFailed={deviceLoadFailed} />;
     return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
   }
@@ -2825,7 +2826,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           </>
         );
       }
-      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>{profileInitial(familyName, "家")}</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Send />文字回覆：我很好，妳放心。</button>{false && <><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={startCallFlow}><Phone />直接打電話</button></>}</div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => openTool("privacy", "family")}>管理</button></div></>; }
+      case "family": { const latestFamilyMessage = [...messages].reverse().find((message) => message.sender_role === "family"); return <><article className="family-message"><span>{profileInitial(familyName, "家")}</span><div><header><strong>家屬留言</strong><time>{latestFamilyMessage ? formatShortDateTime(latestFamilyMessage.created_at) : "尚無留言"}</time></header><p>{latestFamilyMessage?.content ?? "家屬傳送的新留言會自動出現在這裡。"}</p></div></article><div className="family-actions"><button onClick={() => void sendSeniorReply()}><Send />文字回覆：我很好，妳放心。</button>{false && <><button onClick={() => void sendSeniorReply()}><Mic />語音回覆</button><button onClick={() => startCallFlow()}><Phone />直接打電話</button></>}</div><div className="share-summary"><LockKeyhole /><span><strong>家屬分享由本人授權</strong><small>可在「設定與隱私」逐項調整資料範圍</small></span><button onClick={() => openTool("privacy", "family")}>管理</button></div></>; }
       case "device": {
         const networkLabel = deviceStatus
           ? (
@@ -2981,7 +2982,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       </div>
       <nav className="face-preview-actions" aria-label="主要操作">
         <button className="more-hotspot" onClick={() => { setScreen("system"); setSection("overview"); }} aria-label="更多功能" />
-        <button className="phone-hotspot" onClick={startCallFlow} aria-label="打電話" />
+        <button className="phone-hotspot" onClick={() => startCallFlow()} aria-label="打電話" />
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className={"dashboard-shell senior-dashboard" + (visibleSection === "overview" ? " today-overview-shell" : "")}>

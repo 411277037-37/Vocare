@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AccessibleDialog } from "./accessible-dialog";
-import { Phone, PhoneOff, X } from "lucide-react";
+import { History, Phone, PhoneOff, Plus, Users, X } from "lucide-react";
 import { vocareApi, VoCareApiError, type ApiContact, type ApiCallRecord, type ApiSession, type CallSource, type CallStatus, type ContactInput } from "./vocare-api";
 import { CALL_SOURCE_LABELS, CALL_STATUS_LABELS, matchContacts } from "./contact-matching";
 
@@ -144,17 +144,20 @@ function DemoCallDialog({ session, seniorId, request, onClose }: CallDialogProps
   </AccessibleDialog></div>;
 }
 
-export function FamilyContactHistory({ session, seniorId, allowed }: { session: ApiSession | null; seniorId: number; allowed: boolean }) {
-  if (!allowed || !session) return <section className="panel"><p>未授權查看聯絡人及通話紀錄。</p></section>;
-  return <AuthorizedFamilyContacts key={`${session.profileId}:${seniorId}`} session={session} seniorId={seniorId} />;
+export function FamilyContactHistory({ session, seniorId, allowed, onCall }: { session: ApiSession | null; seniorId: number; allowed: boolean; onCall?: (query?: string) => void }) {
+  if (!allowed || !session) return <section className="panel family-contact-hub"><div className="family-contact-notice"><p>未授權查看聯絡人及通話紀錄。</p></div></section>;
+  return <AuthorizedFamilyContacts key={`${session.profileId}:${seniorId}`} session={session} seniorId={seniorId} onCall={onCall} />;
 }
 
-function AuthorizedFamilyContacts({ session, seniorId }: { session: ApiSession; seniorId: number }) {
+function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiSession; seniorId: number; onCall?: (query?: string) => void }) {
   const [contacts, setContacts] = useState<ApiContact[]>([]);
   const [calls, setCalls] = useState<ApiCallRecord[]>([]);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<ApiContact | "new" | null>(null);
+  const [pendingDeactivate, setPendingDeactivate] = useState<ApiContact | null>(null);
+  const [tab, setTab] = useState<"contacts" | "calls">("contacts");
   const [older, setOlder] = useState<ApiCallRecord[]>([]);
   const [more, setMore] = useState(false);
   const generation = useRef(0);
@@ -163,7 +166,12 @@ function AuthorizedFamilyContacts({ session, seniorId }: { session: ApiSession; 
   const actionLock = useRef(false);
   const [busy, setBusy] = useState(false);
   const [reload, setReload] = useState(0);
-  const clear = useCallback(() => { accessVersion.current++; exhausted.current = false; setContacts([]); setCalls([]); setOlder([]); setEditing(null); setMore(false); }, []);
+  const clear = useCallback(() => {
+    accessVersion.current++; exhausted.current = false;
+    setContacts([]); setCalls([]); setOlder([]); setEditing(null);
+    setPendingDeactivate(null); setMore(false);
+  }, []);
+
   useEffect(() => {
     const current = ++generation.current;
     let active = true, running = false;
@@ -173,40 +181,95 @@ function AuthorizedFamilyContacts({ session, seniorId }: { session: ApiSession; 
       try {
         const permissions = await vocareApi.familyLink(session, seniorId, session.profileId);
         if (!active || current !== generation.current) return;
-        if (!permissions.can_use_messages) { clear(); setError("未授權查看聯絡人及通話紀錄"); return; }
+        if (!permissions.can_use_messages) {
+          clear(); setError("未授權查看聯絡人及通話紀錄"); return;
+        }
         const [people, records] = await Promise.all([vocareApi.contacts(session, seniorId), vocareApi.callRecords(session, seniorId)]);
         if (!active || current !== generation.current) return;
-        setContacts(people); setCalls(records); setError(""); setMore(records.length === 20 && !exhausted.current);
-      } catch (error) { if (active && current === generation.current) { clear(); setError(errorText(error)); } }
-      finally { running = false; if (active) setLoading(false); }
+        setContacts(people); setCalls(records); setError("");
+        setMore(records.length === 20 && !exhausted.current);
+      } catch (error) {
+        if (active && current === generation.current) { clear(); setError(errorText(error)); }
+      } finally {
+        running = false;
+        if (active) setLoading(false);
+      }
     }
-    void refresh(); const timer = window.setInterval(() => void refresh(), 5000);
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 5000);
     return () => { active = false; window.clearInterval(timer); };
   }, [session, seniorId, clear, reload]);
+
   async function action(task: () => Promise<void>) {
     if (actionLock.current) return;
-    actionLock.current = true; setBusy(true);
+    actionLock.current = true; setBusy(true); setActionError("");
     try { await task(); }
-    catch (error) { clear(); setError(errorText(error)); }
+    catch (error) { setActionError(errorText(error)); }
     finally { actionLock.current = false; setBusy(false); }
   }
+
   const rows = [...calls, ...older].filter((row, index, all) => all.findIndex(item => item.id === row.id) === index);
-  return <section className="panel contact-history"><h2>聯絡人與最近通話</h2><p>{demoNotice}；紀錄不代表家屬真的接聽。</p>
-    {loading && <p role="status">正在載入聯絡資料…</p>}{error && <p role="alert">{error}</p>}
-    <button className="secondary-wide" onClick={() => setEditing("new")}>新增聯絡人</button>
-    {editing && <ContactEditor key={editing === "new" ? "new" : editing.id} session={session} seniorId={seniorId} contact={editing === "new" ? undefined : editing} onSaved={() => { setEditing(null); setReload(n => n + 1); }} onCancel={() => setEditing(null)} />}
-    {!loading && !error && !contacts.length && <p>尚無聯絡人</p>}
-    {contacts.map(contact => <article className="contact-history-row" key={contact.id}><strong>{contact.name}・{contact.relationship}</strong><span>{contact.phone}{contact.is_favorite ? "・常用" : ""}</span><button onClick={() => setEditing(contact)}>編輯 {contact.name}</button><button disabled={busy} onClick={() => void action(async () => { await vocareApi.deleteContact(session, contact.id); setReload(n => n + 1); })}>停用 {contact.name}</button></article>)}
-    <h3>最近通話紀錄</h3>
-    {!loading && !error && !rows.length && <p>尚無通話紀錄</p>}
-    {rows.map(record => <article className="contact-history-row" key={record.id}><strong>{record.relationship_snapshot}{record.name_snapshot}</strong><span>{CALL_SOURCE_LABELS[record.source]}・{CALL_STATUS_LABELS[record.status]}・{record.is_demo ? "Demo" : ""}</span><time>{new Date(record.ringing_at ?? record.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false })}（台北時間）</time><span>通話 {record.duration_seconds} 秒</span></article>)}
-    {more && rows.length > 0 && <button className="secondary-wide" disabled={busy} onClick={() => void action(async () => {
-      const current = generation.current;
-      const access = accessVersion.current;
-      const records = await vocareApi.callRecords(session, seniorId, rows.at(-1)!.id);
-      if (current !== generation.current || access !== accessVersion.current) return;
-      exhausted.current = records.length < 20;
-      setOlder(items => [...items, ...records]); setMore(records.length === 20 && !exhausted.current);
-    })}>載入較早紀錄</button>}
+  const callTime = (record: ApiCallRecord) => new Date(record.ringing_at ?? record.created_at).toLocaleString("zh-TW", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false,
+  });
+
+  return <section className="panel family-contact-hub" aria-labelledby="family-contact-hub-title">
+    <header>
+      <div><p className="eyebrow">CONTACT &amp; DEMO CALL</p><h2 id="family-contact-hub-title">聯絡管理</h2><p>{demoNotice}，紀錄不代表對方真的接聽。</p></div>
+      {onCall && <button type="button" className="family-contact-demo" onClick={() => onCall()}><Phone aria-hidden="true" />選擇通話對象</button>}
+    </header>
+    <div className="family-contact-tabs" role="tablist" aria-label="聯絡管理內容">
+      <button type="button" role="tab" aria-selected={tab === "contacts"} aria-controls="family-contact-panel" onClick={() => setTab("contacts")}><Users aria-hidden="true" />聯絡人</button>
+      <button type="button" role="tab" aria-selected={tab === "calls"} aria-controls="family-call-panel" onClick={() => setTab("calls")}><History aria-hidden="true" />通話紀錄</button>
+    </div>
+    {loading && <div className="family-contact-notice" role="status">正在載入聯絡資料…</div>}
+    {error && <div className="family-contact-notice is-error" role="alert"><span>{error}</span><button type="button" onClick={() => { setError(""); setLoading(true); setReload(value => value + 1); }}>重新載入</button></div>}
+    {actionError && <div className="family-contact-notice is-error" role="alert">{actionError}</div>}
+    <div id="family-contact-panel" role="tabpanel" hidden={tab !== "contacts"}>
+      <div className="family-contact-toolbar"><h3>聯絡人</h3><button type="button" onClick={() => { setEditing("new"); setPendingDeactivate(null); }}><Plus aria-hidden="true" />新增</button></div>
+      {editing && <ContactEditor key={editing === "new" ? "new" : editing.id} session={session} seniorId={seniorId} contact={editing === "new" ? undefined : editing} onSaved={() => { setEditing(null); setReload(n => n + 1); }} onCancel={() => setEditing(null)} />}
+      {!loading && !error && !contacts.length && <div className="family-contact-notice">尚無聯絡人</div>}
+      <div className="family-contact-list" role="region" tabIndex={0} aria-label="聯絡人清單">
+        {contacts.map(contact => <article className="family-contact-card" key={contact.id}>
+          <header><span>{contact.initials}</span><div><h4>{contact.name}</h4><p className="family-contact-relationship">{contact.relationship}</p><p className="family-contact-phone">{contact.phone}</p></div></header>
+          <div className="family-contact-badges">
+            {contact.is_favorite && <span>常用</span>}
+            {contact.is_emergency_contact && <span className="is-emergency">緊急聯絡人（非 119）</span>}
+            <span>使用中</span>
+          </div>
+          <footer>
+            {onCall && <button type="button" aria-label={`與${contact.name}進行 Demo 通話`} onClick={() => onCall(`打給${contact.name}`)}><Phone aria-hidden="true" />Demo 通話</button>}
+            <button type="button" onClick={() => { setEditing(contact); setPendingDeactivate(null); }}>編輯</button>
+            <button type="button" className="is-danger" disabled={busy} onClick={() => { setPendingDeactivate(contact); setEditing(null); }}>停用</button>
+          </footer>
+          {pendingDeactivate?.id === contact.id && <div className="family-contact-confirm">
+            <p><strong>確認停用{contact.name}？</strong><br />這不會解除家屬帳號連結，也不會刪除留言或通話紀錄。</p>
+            <div className="confirm-buttons"><button type="button" disabled={busy} onClick={() => setPendingDeactivate(null)}>取消</button><button type="button" disabled={busy} onClick={() => void action(async () => {
+              await vocareApi.deleteContact(session, contact.id);
+              setPendingDeactivate(null); setReload(n => n + 1);
+            })}>{busy ? "正在停用…" : "確認停用"}</button></div>
+          </div>}
+        </article>)}
+      </div>
+    </div>
+    <div id="family-call-panel" role="tabpanel" hidden={tab !== "calls"}>
+      <div className="family-contact-toolbar"><h3>最近通話紀錄</h3><small>每次載入最多 20 筆</small></div>
+      {!loading && !error && !rows.length && <div className="family-contact-notice">尚無通話紀錄</div>}
+      <div className="family-call-records" role="region" tabIndex={0} aria-label="Demo 通話紀錄清單">
+        {rows.map(record => <article className="family-call-record" key={record.id}>
+          <header><strong>{record.relationship_snapshot}{record.name_snapshot}</strong><time dateTime={record.ringing_at ?? record.created_at}>{callTime(record)}（台北時間）</time></header>
+          <p>{record.is_demo && <span className="family-call-demo-tag">Demo</span>}{CALL_SOURCE_LABELS[record.source]}・{CALL_STATUS_LABELS[record.status]}・{record.duration_seconds} 秒</p>
+        </article>)}
+      </div>
+      {more && rows.length > 0 && <button type="button" className="family-contact-action" disabled={busy} onClick={() => void action(async () => {
+        const current = generation.current;
+        const access = accessVersion.current;
+        const records = await vocareApi.callRecords(session, seniorId, rows.at(-1)!.id);
+        if (current !== generation.current || access !== accessVersion.current) return;
+        exhausted.current = records.length < 20;
+        setOlder(items => [...items, ...records]);
+        setMore(records.length === 20 && !exhausted.current);
+      })}>載入較早紀錄</button>}
+    </div>
   </section>;
 }
