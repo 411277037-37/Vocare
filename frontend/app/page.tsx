@@ -8,6 +8,7 @@ import { FamilyMessaging } from "./family-messaging";
 import { MemoryMomentsPage } from "./memory-moments-page";
 
 import { FamilyTelemetry } from "./family-telemetry";
+import { FamilyAccessCenter, type FamilyPermissionLoadState } from "./family-access-center";
 import { EMPTY_SAFETY_SENSOR_SNAPSHOT } from "./safety-sensor-data";
 import {
   filterSafetyAlerts,
@@ -468,6 +469,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [sensorSaving, setSensorSaving] = useState<"camera" | "microphone" | null>(null);
   const [sensorSaveMessage, setSensorSaveMessage] = useState("");
   const [familyPermissions, setFamilyPermissions] = useState<ApiFamilyLink | null>(null);
+  const [familyPermissionsLoadState, setFamilyPermissionsLoadState] = useState<FamilyPermissionLoadState>("loading");
   const [accessLogs, setAccessLogs] = useState<ApiDataAccessLog[]>([]);
   const permissionWrite = useRef(false);
   const seniorSettingsWrite = useRef(false);
@@ -559,7 +561,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setSettings((value) => ({ ...value, camera: false, microphone: false }));
       setLocations([]); setDeviceStatus(null);
       setLocationLoadState("loading"); setDeviceLoadState("loading");
-      setFamilyPermissions(null); setReminders([]); clearMedicationData();
+      setFamilyPermissions(null); setFamilyPermissionsLoadState("loading"); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
       setScheduleLoadState("loading"); setMedicationLoadState("loading");
       setCheckInsLoadState("loading");
@@ -570,11 +572,15 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     };
     const today = localDateString();
     const link = familyMemberId ? await vocareApi.familyLink(session, seniorId, familyMemberId).catch(error => {
-      if (generation === syncGeneration.current) clearSharedData();
+      if (generation === syncGeneration.current) {
+        clearSharedData();
+        setFamilyPermissionsLoadState("error");
+      }
       throw error;
     }) : null;
     if (generation !== syncGeneration.current) return;
     setFamilyPermissions(link);
+    setFamilyPermissionsLoadState("success");
     if (session.role === "family" && !link?.can_view_location) {
       setLocations([]); setLocationLoadState("success");
     }
@@ -2627,7 +2633,15 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       deviceLoadState={deviceLoadState}
       onRetry={() => { void syncSharedData(); }}
     />;
-    return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
+    return <FamilyAccessCenter
+      permissions={familyPermissions}
+      permissionState={familyPermissionsLoadState}
+      options={permissionOptions}
+      onRetry={() => {
+        setFamilyPermissionsLoadState("loading");
+        void syncSharedData();
+      }}
+    />;
   }
 
   function renderFamilyPortal() {

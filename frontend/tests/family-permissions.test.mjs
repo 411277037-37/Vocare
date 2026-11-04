@@ -140,13 +140,99 @@ test('PATCH 401 uses existing session refresh then safely expires protected UI',
   assert.match(container.textContent, /登入 VoCare/);
   assert.equal(container.querySelector('[data-family-permissions]'), null);
 });
-test('family UI remains read only', async () => {
-  role = 'family'; await act(async () => root.render(createElement(AuthenticatedPage)));
+const familyPermissionFields = [
+  'can_view_health', 'can_view_schedule', 'can_view_life_status',
+  'can_view_safety_status', 'can_receive_alerts', 'can_use_messages',
+  'can_view_device', 'can_view_location', 'can_view_daily_summary',
+];
+const completeFamilyPermissions = enabled => Object.fromEntries(familyPermissionFields.map(field => [field, enabled]));
+async function openFamilyAccess() {
+  role = 'family';
+  await act(async () => root.render(createElement(AuthenticatedPage)));
   assert.ok(container.querySelector('.family-portal'));
   assert.match(container.textContent, /家屬照護中心/);
   await click('授權與紀錄');
-  assert.equal(switches().length, 0); assert.equal(patches().length, 0);
+  return container.querySelector('.family-access-center');
+}
+
+test('family access center is read only and groups all nine real permission fields', async () => {
+  permissions = {
+    ...completeFamilyPermissions(false),
+    can_view_health: true,
+    can_view_schedule: true,
+    can_view_safety_status: true,
+    can_use_messages: true,
+  };
+  const center = await openFamilyAccess();
+  assert.ok(center);
+  assert.match(center.textContent, /已授權 4 \/ 9 項/);
+  assert.deepEqual([...center.querySelectorAll('.family-access-group h3')].map(node => node.textContent), [
+    '健康與日常照護', '安全與裝置', '家庭互動與總覽',
+  ]);
+  assert.equal(center.querySelectorAll('.family-access-status').length, 9);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 4);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="未授權"]').length, 5);
+  assert.equal(center.querySelectorAll('button[aria-pressed], input[type="checkbox"]').length, 0);
+  assert.equal(switches().length, 0);
+  assert.equal(patches().length, 0);
+  assert.equal(calls.filter(call => call.url.includes('/access-logs')).length, 0);
 });
+
+test('family access center calculates fully granted and fully denied states from API data', async () => {
+  permissions = completeFamilyPermissions(true);
+  let center = await openFamilyAccess();
+  assert.match(center.textContent, /已授權 9 \/ 9 項/);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 9);
+
+  permissions = completeFamilyPermissions(false);
+  await refresh();
+  center = container.querySelector('.family-access-center');
+  assert.match(center.textContent, /已授權 0 \/ 9 項/);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="未授權"]').length, 9);
+});
+
+test('family access API failure clears stale permissions and retry restores only current values', async () => {
+  permissions = completeFamilyPermissions(true);
+  let center = await openFamilyAccess();
+  assert.match(center.textContent, /已授權 9 \/ 9 項/);
+
+  getStatus = 503;
+  await refresh();
+  center = container.querySelector('.family-access-center');
+  assert.match(center.textContent, /目前無法取得授權資訊/);
+  assert.doesNotMatch(center.textContent, /已授權 [0-9]+ \/ 9 項/);
+  assert.equal(center.querySelectorAll('.family-access-status').length, 0);
+
+  permissions = {...completeFamilyPermissions(false), can_view_location: true};
+  getStatus = 200;
+  await click('重新讀取');
+  center = container.querySelector('.family-access-center');
+  assert.match(center.textContent, /已授權 1 \/ 9 項/);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 1);
+});
+test('stale permission response cannot overwrite a newly authenticated family identity', async () => {
+  permissions = completeFamilyPermissions(true);
+  let center = await openFamilyAccess();
+  assert.match(center.textContent, /已授權 9 \/ 9 項/);
+
+  held = true;
+  await refresh();
+  assert.ok(release.length >= 1);
+
+  held = false;
+  permissions = completeFamilyPermissions(false);
+  accountId = 9;
+  await act(async () => auth.loginAccount('other-family@example.com', 'test-password'));
+  await click('授權與紀錄');
+  center = container.querySelector('.family-access-center');
+  assert.match(center.textContent, /已授權 0 \/ 9 項/);
+
+  await act(async () => release.splice(0).forEach(resolve => resolve()));
+  center = container.querySelector('.family-access-center');
+  assert.match(center.textContent, /已授權 0 \/ 9 項/);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 0);
+});
+
 test('family care overview follows the care, attention, summary and daily context order with real states', async () => {
   role = 'family';
   permissions = {
