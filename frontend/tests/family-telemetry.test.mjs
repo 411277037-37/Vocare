@@ -7,12 +7,13 @@ Object.assign(globalThis, { window, document: window.document, HTMLElement: wind
 const { act, createElement } = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { default: AuthenticatedPage } = await import(await clientModuleUrl('../app/page.tsx'));
+const { FamilyTelemetry } = await import(await clientModuleUrl('../app/family-telemetry.tsx'));
 const { vocareApi } = await import(await clientModuleUrl('../app/vocare-api.ts'));
 const auth = await import(await clientModuleUrl('../app/auth-session.ts'));
 const session = { accessToken: 'test', accountId: 7, profileId: 8, role: 'family', email: 'test@example.com', emailVerified: true, isDemo: false };
 const location = { id: 1, senior_id: 3, latitude: 23.45678, longitude: 121.23456, accuracy_m: 18, captured_at: '2026-09-16T01:02:03Z', received_at: '2026-09-16T01:03:00Z', source: 'network', client_event_id: 'test-location' };
 const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, network_type: 'cellular', app_version: '2.3.4', captured_at: location.captured_at, received_at: location.received_at, client_event_id: 'test-device' };
-let root, container, permissions, calls, empty, forbidden, held, release, accountId;
+let root, container, permissions, calls, empty, forbidden, locationFailure, deviceFailure, held, release, accountId;
 function installFetch() {
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });
@@ -25,6 +26,8 @@ function installFetch() {
     if (/locations\?|device-status/.test(url)) {
       if (held) await new Promise(resolve => release.push(resolve));
       if (forbidden) return Response.json({ error: { message: '長者尚未授權' } }, { status: 403 });
+      if (url.includes('/locations?') && locationFailure) return Response.json({ error: { message: '位置服務暫時無法使用' } }, { status: 503 });
+      if (url.includes('/device-status') && deviceFailure) return Response.json({ error: { message: '裝置服務暫時無法使用' } }, { status: 503 });
       return Response.json(url.includes('/locations?') ? (empty ? [] : [location]) : (empty ? null : device));
     }
     throw new Error(`Unexpected API ${url}`);
@@ -40,7 +43,7 @@ test.beforeEach(async () => {
   accountId = 7;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = { can_view_location: true, can_view_device: true };
-  calls = []; empty = false; forbidden = false; held = false; release = [];
+  calls = []; empty = false; forbidden = false; locationFailure = false; deviceFailure = false; held = false; release = [];
   installFetch(); await auth.loginAccount('test@example.com', 'test-password'); calls = []; container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
 test.afterEach(async () => { await act(async () => root.unmount()); container.remove(); await window.happyDOM.abort(); });
@@ -53,11 +56,52 @@ test('API paths, authentication and records', async () => {
 test('real supplied values and Taipei time without fabricated online status', async () => {
   await mount();
   for (const value of ['23.45678', '121.23456', '18 公尺', '09:02:03', '網路定位', '37%', '充電中', '行動網路', '2.3.4']) assert.ok(container.textContent.includes(value), value);
-  assert.doesNotMatch(container.querySelector('.family-telemetry').textContent, /在線|正常|Demo|台北市/);
+  assert.doesNotMatch(container.querySelector('.family-location-device').textContent, /目前位置為|目前位置：|一切正常|Demo|台北市/);
   assert.equal(window.localStorage.length, 0); assert.equal(window.sessionStorage.length, 0);
 });
 test('empty responses', async () => {
   empty = true; await mount(); assert.match(container.textContent, /尚無位置回報/); assert.match(container.textContent, /尚無裝置回報/);
+});
+
+test('loading, empty and failure states are explicit and independent', async () => {
+  await act(async () => root.render(createElement(FamilyTelemetry, {
+    permissions,
+    location: null,
+    device: null,
+    locationLoadState: 'loading',
+    deviceLoadState: 'loading',
+  })));
+  assert.match(container.textContent, /正在取得位置資料/);
+  assert.match(container.textContent, /正在取得裝置資料/);
+
+  locationFailure = true;
+  await mount();
+  const locationRegion = container.querySelector('[aria-labelledby="location-heading"]');
+  const deviceRegion = container.querySelector('[aria-labelledby="device-heading"]');
+  assert.match(locationRegion.textContent, /位置讀取失敗/);
+  assert.doesNotMatch(locationRegion.textContent, /尚無位置回報/);
+  assert.match(deviceRegion.textContent, /37%/);
+
+  locationFailure = false;
+  deviceFailure = true;
+  await refresh();
+  assert.match(container.querySelector('[aria-labelledby="location-heading"]').textContent, /23\.45678/);
+  assert.match(container.querySelector('[aria-labelledby="device-heading"]').textContent, /裝置讀取失敗/);
+  assert.doesNotMatch(container.querySelector('[aria-labelledby="device-heading"]').textContent, /尚無裝置回報/);
+});
+
+test('invalid coordinates are not presented as a usable last location', async () => {
+  await act(async () => root.render(createElement(FamilyTelemetry, {
+    permissions,
+    location: { ...location, latitude: 91 },
+    device,
+    locationLoadState: 'success',
+    deviceLoadState: 'success',
+  })));
+  const locationRegion = container.querySelector('[aria-labelledby="location-heading"]');
+  assert.match(locationRegion.textContent, /沒有有效座標/);
+  assert.doesNotMatch(locationRegion.textContent, /最後回報座標/);
+  assert.match(container.textContent, /最近一次裝置快照，不代表即時在線/);
 });
 test('independent permission gates and revocation clearing', async () => {
   permissions.can_view_device = false; await mount();

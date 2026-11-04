@@ -60,6 +60,10 @@ test("permissions and access records come from backend APIs", async () => {
     new URL("../app/page.tsx", import.meta.url),
     "utf8",
   );
+  const familyHealthSource = await readFile(
+    new URL("../app/family-health-center.tsx", import.meta.url),
+    "utf8",
+  );
   const apiSource = await readFile(
     new URL("../app/vocare-api.ts", import.meta.url),
     "utf8",
@@ -70,7 +74,9 @@ test("permissions and access records come from backend APIs", async () => {
   assert.match(apiSource, /accessLogs:/);
   assert.match(apiSource, /weeklyTrend:/);
   assert.match(pageSource, /permissions\.can_view_health/);
-  assert.match(pageSource, /weeklyTrend\.days\.map/);
+  assert.match(pageSource, /<FamilyHealthCenter/);
+  assert.match(pageSource, /weeklyTrend=\{weeklyTrend\}/);
+  assert.match(familyHealthSource, /trend\.days\.map/);
   assert.match(pageSource, /飲水尚無紀錄/);
   assert.match(pageSource, /setMedicines\(/);
   assert.doesNotMatch(pageSource, /小美查看今日摘要/);

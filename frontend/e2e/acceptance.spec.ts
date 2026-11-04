@@ -173,6 +173,58 @@ test("schedule care: direct real-data layout, future reminder and responsive acc
   expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
 });
 
+test("family care overview stays readable from desktop to 200 percent mobile text", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  await login(family.page, family);
+  const overview = family.page.locator(".family-care-overview");
+  await expect(overview.getByRole("heading", { name: "家屬照護中心", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "需要關注", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "今日摘要", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "今日生活資訊", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "最近動態", exact: true })).toBeVisible();
+  await expect(overview.getByText("目前沒有需要關注的安全事件", { exact: true })).toBeVisible();
+  await expect(overview.locator(".family-stat")).toHaveCount(4);
+  await expect(overview.getByRole("button", { name: "聯絡與 Demo 通話", exact: false })).toContainText("Demo，不會實際撥號");
+
+  for (const viewport of [
+    { width: 1440, height: 1000 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ]) {
+    await family.page.setViewportSize(viewport);
+    await expect(overview).toBeVisible();
+    expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    if (viewport.width === 1440) {
+      const lowerCards = await overview.locator(".family-overview-lower").evaluate(element => {
+        const cards = [...element.querySelectorAll<HTMLElement>(":scope > .panel")];
+        return {
+          alignItems: getComputedStyle(element).alignItems,
+          gridAutoRows: getComputedStyle(element).gridAutoRows,
+          heights: cards.map(card => card.getBoundingClientRect().height),
+        };
+      });
+      expect(lowerCards.alignItems).toBe("start");
+      expect(lowerCards.gridAutoRows).toBe("max-content");
+      expect(lowerCards.heights[0]).not.toBe(lowerCards.heights[1]);
+    }
+  }
+
+  await family.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const safetySummary = overview.getByRole("button", { name: "查看今日安全詳情", exact: true });
+  await expect(safetySummary).toBeVisible();
+  await safetySummary.focus();
+  await expect(safetySummary).toBeFocused();
+  expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const axeResult = await new AxeBuilder({ page: family.page }).include(".family-care-overview").analyze();
+  const serious = axeResult.violations.filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
+  mkdirSync("e2e-artifacts", { recursive: true });
+  writeFileSync("e2e-artifacts/axe-family-overview-responsive.json", JSON.stringify(serious.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target) })), null, 2));
+  expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
+  await family.page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+});
+
 test("permissions and water: binding, grant, 500 ml trend, revoke and user switch", async ({ world }) => {
   const senior = await world.account();
   const family = await world.account("family");
@@ -209,8 +261,8 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   }
   await expect(family.page.getByText("500 ml 飲水", { exact: true })).toBeVisible();
   await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
-  await expect(family.page.getByRole("heading", { name: "最近七日趨勢" })).toBeVisible();
-  await expect(family.page.locator(".family-med-list").filter({ hasText: "飲水 500 ml" })).toBeVisible();
+  await expect(family.page.getByRole("heading", { name: "最近七日健康與用藥趨勢", exact: true })).toBeVisible();
+  await expect(family.page.locator(".family-health-life-list article").filter({ hasText: "飲水" })).toContainText("500 ml");
   // Delay delivery of one REAL response. No endpoint or response body is mocked.
   await family.page.evaluate(() => {
     const control = window as unknown as { held: boolean; releaseResponse: () => void; staleVisible: boolean };
@@ -232,7 +284,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   await grant(senior, family, false);
   // Five-second polling plus bounded response/render time; no forced reload.
   await expect(family.page.getByText(/飲水 500 ml/)).toHaveCount(0, { timeout: 7000 });
-  await expect(family.page.getByText("長者尚未授權查看健康與用藥資料。", { exact: true })).toBeVisible();
+  await expect(family.page.locator(".family-health-today-medication").getByText("未獲授權查看健康與用藥", { exact: true })).toBeVisible();
   await family.page.evaluate(() => {
     const control = window as unknown as { releaseResponse: () => void; staleVisible: boolean };
     control.staleVisible = false;
@@ -270,15 +322,155 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   const rows = await value<{ id: number; status: string }[]>(`seniors/${senior.id}/alerts`, senior.token);
   expect(rows).toHaveLength(1);
   expect(rows[0].status).toBe("open");
+
+  await family.page.getByRole("button", { name: "照護總覽", exact: true }).click();
+  const preview = family.page.locator(".family-attention-item");
+  await expect(preview).toHaveCount(1);
+  await expect(preview.getByText("尚未查看", { exact: true })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "查看詳情", exact: true })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "我已查看", exact: true })).toBeVisible();
+  const compactMetrics = await preview.evaluate(element => {
+    const style = getComputedStyle(element);
+    const icon = element.querySelector<HTMLElement>(":scope > span")!;
+    const button = element.querySelector<HTMLElement>(".family-attention-actions button")!;
+    return {
+      paddingTop: parseFloat(style.paddingTop),
+      paddingBottom: parseFloat(style.paddingBottom),
+      iconHeight: icon.getBoundingClientRect().height,
+      buttonHeight: button.getBoundingClientRect().height,
+    };
+  });
+  expect(compactMetrics.paddingTop + compactMetrics.paddingBottom).toBeLessThanOrEqual(20);
+  expect(compactMetrics.iconHeight).toBe(40);
+  expect(compactMetrics.buttonHeight).toBeGreaterThanOrEqual(36);
+  for (const [viewport, minimumActionHeight] of [
+    [{ width: 768, height: 1024 }, 42],
+    [{ width: 390, height: 844 }, 44],
+  ] as const) {
+    await family.page.setViewportSize(viewport);
+    await expect(preview).toBeVisible();
+    expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await preview.getByRole("button", { name: "查看詳情", exact: true }).evaluate(button => button.getBoundingClientRect().height)).toBeGreaterThanOrEqual(minimumActionHeight);
+  }
+  await family.page.setViewportSize({ width: 1440, height: 1000 });
+
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.getByRole("button", { name: "我已查看", exact: true }).click();
   await expect(family.page.getByRole("button", { name: "標示已處理", exact: true })).toBeVisible();
+  await family.page.getByRole("button", { name: "照護總覽", exact: true }).click();
+  await expect(preview.getByText("已查看・待處理", { exact: true })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "我已查看", exact: true })).toHaveCount(0);
+  await expect(preview.getByRole("button", { name: "查看詳情", exact: true })).toBeVisible();
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.reload();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.getByRole("button", { name: "標示已處理", exact: true }).click();
-  await expect(family.page.getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+  await expect(family.page.locator(".family-alert-row").getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
   await family.page.reload();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
-  await expect(family.page.getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+  await expect(family.page.locator(".family-alert-row").getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
+});
+
+test("family alert center filters, paginates, opens details and stays responsive", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  const types = ["medication", "check_in", "health", "fall", "device"] as const;
+  const severities = ["info", "warning", "critical"] as const;
+  const created = [] as { id: number }[];
+  for (let index = 0; index < 12; index++) {
+    created.push(await value<{ id: number }>("alerts", senior.token, {
+      senior_id: senior.id,
+      alert_type: types[index % types.length],
+      severity: severities[index % severities.length],
+      title: `驗收警報 ${index + 1}`,
+      message: `這是第 ${index + 1} 筆隔離的完整事件說明，用來驗證列表與詳情。`,
+    }));
+  }
+  for (const alert of created.slice(0, 2)) await value(`alerts/${alert.id}`, family.token, { status: "acknowledged", family_member_id: family.id }, "PATCH");
+  for (const alert of created.slice(2, 4)) await value(`alerts/${alert.id}`, family.token, { status: "resolved", family_member_id: family.id }, "PATCH");
+
+  await login(family.page, family);
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
+  const center = family.page.locator(".family-alert-center");
+  await expect(center.getByRole("heading", { name: "警報與事件", exact: true })).toBeVisible();
+  await expect(center.locator(".family-alert-stats .pending")).toContainText("10");
+  await expect(center.locator(".family-alert-stats .acknowledged")).toContainText("2");
+  await expect(center.locator(".family-alert-stats .resolved")).toContainText("2");
+  await expect(center.locator(".family-alert-row")).toHaveCount(10);
+  await expect(center.getByText("第 1 頁，共 2 頁", { exact: true })).toBeVisible();
+
+  const statusTabs = center.locator(".family-alert-status-tabs");
+  await statusTabs.getByRole("button", { name: "已處理", exact: true }).click();
+  await expect(center.locator(".family-alert-row")).toHaveCount(2);
+  await expect(center.getByText("共 2 筆符合條件", { exact: false })).toBeVisible();
+  await expect(center.locator(".family-alert-row.status-resolved")).toHaveCount(2);
+
+  await center.getByRole("button", { name: "重設篩選", exact: true }).click();
+  await center.locator(".family-alert-toolbar label").filter({ hasText: "事件類型" }).locator("select").selectOption("fall");
+  await expect(center.locator(".family-alert-row")).toHaveCount(2);
+  await center.getByRole("button", { name: "重設篩選", exact: true }).click();
+  await center.locator(".family-alert-search input").fill("驗收警報 12");
+  await expect(center.locator(".family-alert-row")).toHaveCount(1);
+  await expect(center.getByText("驗收警報 12", { exact: true })).toBeVisible();
+  await center.getByRole("button", { name: "重設篩選", exact: true }).click();
+
+  // A failed legal state transition must keep the true server-backed status and action.
+  const openRow = center.locator(".family-alert-row.status-open").first();
+  await family.page.route("**/api/v1/alerts/*", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "隔離的狀態更新失敗" } }) }));
+  await openRow.getByRole("button", { name: "我已查看", exact: true }).click();
+  await expect(family.page.getByText("隔離的狀態更新失敗", { exact: true })).toBeVisible();
+  await expect(openRow.getByText("尚未查看", { exact: true })).toBeVisible();
+  await expect(openRow.getByRole("button", { name: "我已查看", exact: true })).toBeEnabled();
+  await family.page.unroute("**/api/v1/alerts/*");
+
+  await center.getByRole("button", { name: "下一頁", exact: true }).click();
+  await expect(center.locator(".family-alert-row")).toHaveCount(2);
+  await expect(center.getByText("第 2 頁，共 2 頁", { exact: true })).toBeVisible();
+
+  const detailTrigger = center.getByRole("button", { name: "查看詳情", exact: true }).first();
+  await detailTrigger.click();
+  const dialog = family.page.getByRole("dialog", { name: "事件詳情", exact: true });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("完整事件說明");
+  await expect(dialog.getByRole("button", { name: "關閉事件詳情", exact: true })).toBeFocused();
+  await family.page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(detailTrigger).toBeFocused();
+
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+    await family.page.setViewportSize(viewport);
+    expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect(center).toBeVisible();
+  }
+  await family.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const mobileAction = center.getByRole("button", { name: "查看詳情", exact: true }).first();
+  await expect(mobileAction).toBeVisible();
+  expect((await mobileAction.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const result = await new AxeBuilder({ page: family.page }).include(".family-alert-center").analyze();
+  const serious = result.violations.filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
+  mkdirSync("e2e-artifacts", { recursive: true });
+  writeFileSync("e2e-artifacts/axe-family-alert-center.json", JSON.stringify(serious.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target) })), null, 2));
+  expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
+});
+
+test("family alert center distinguishes API failure from missing permission", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  await family.page.route("**/api/v1/seniors/*/alerts", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "isolated failure" } }) }));
+  await login(family.page, family);
+  await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
+  const center = family.page.locator(".family-alert-center");
+  await expect(center.getByText("暫時無法取得警報紀錄", { exact: true })).toBeVisible();
+  await expect(center.getByText("目前沒有警報紀錄", { exact: true })).toHaveCount(0);
+  await expect(center.locator(".family-alert-stats")).toContainText("無法取得");
+  await family.page.unroute("**/api/v1/seniors/*/alerts");
+  await grant(senior, family, false);
+  await family.page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(center.getByText("未獲授權查看警報", { exact: true })).toBeVisible();
+  await expect(center.getByRole("button", { name: /我已查看|標示已處理/ })).toHaveCount(0);
 });
 
 for (const action of ["taken", "snoozed", "skipped"] as const) {
@@ -298,7 +490,7 @@ for (const action of ["taken", "snoozed", "skipped"] as const) {
     await expect(dialog).toHaveCount(0);
     await login(family.page, family);
     await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
-    await expect(family.page.getByText({ taken: "本人已確認服用", snoozed: "本人已選擇 10 分鐘後提醒", skipped: "本人已略過本次" }[action], { exact: true })).toBeVisible();
+    await expect(family.page.getByText({ taken: "已服用", snoozed: "稍後提醒", skipped: "本人已略過" }[action], { exact: true })).toBeVisible();
     const path = `seniors/${senior.id}/reminder-notifications`;
     const first = await value<{ id: number; action: string; snoozed_until: string | null }[]>(path, senior.token);
     const again = await value<{ id: number; action: string }[]>(path, senior.token);
@@ -349,10 +541,108 @@ test("contacts: backend contact, explicit Demo connect hangup and family history
   await expect(senior.page.locator('a[href^="tel:"]')).toHaveCount(0);
   await login(family.page, family);
   await family.page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
-  await expect(family.page.locator(".contact-history-row").filter({ hasText: "測試聯絡人" }).filter({ hasText: "通話" })).toBeVisible();
+  await family.page.getByRole("tab", { name: "通話紀錄", exact: true }).click();
+  await expect(family.page.locator(".family-call-record").filter({ hasText: "測試聯絡人" }).filter({ hasText: "已結束" })).toBeVisible();
   const calls = await value<{ status: string }[]>(`seniors/${senior.id}/call-records`, family.token);
   expect(calls).toHaveLength(1);
   expect(calls[0].status).toBe("ended");
+});
+
+test("family message center: scoped conversation, retry, contact management and responsive accessibility", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  await value("messages", senior.token, { senior_id: senior.id, family_member_id: family.id, sender_role: "senior", content: "長者端真實留言" });
+  await value("messages", family.token, { senior_id: senior.id, family_member_id: family.id, sender_role: "family", content: "家屬端真實留言" });
+  for (let index = 1; index <= 12; index += 1) {
+    await value("messages", index % 2 ? senior.token : family.token, {
+      senior_id: senior.id, family_member_id: family.id,
+      sender_role: index % 2 ? "senior" : "family", content: `捲動驗收留言 ${index}`,
+    });
+  }
+  const longContactName = "驗收聯絡人名字很長仍需完整顯示";
+  await value(`seniors/${senior.id}/contacts`, senior.token, { name: longContactName, relationship: "鄰居與照護協助", phone: "0911222333" });
+  for (let index = 1; index <= 7; index += 1) {
+    await value(`seniors/${senior.id}/contacts`, senior.token, { name: `驗收聯絡人 ${index}`, relationship: "家人", phone: `09000000${String(index).padStart(2, "0")}` });
+  }
+
+  const page = family.page;
+  await login(page, family);
+  await page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
+  const center = page.locator(".family-message-center");
+  await expect(center.getByRole("heading", { name: "留言與聯絡", exact: true })).toBeVisible();
+  await expect(center.getByText(/只包含您與.*其他家屬有各自獨立的留言串/)).toBeVisible();
+  await expect(center.locator(".family-message-bubble.is-senior").filter({ hasText: "長者端真實留言" })).toBeVisible();
+  await expect(center.locator(".family-message-bubble.is-mine").filter({ hasText: "家屬端真實留言" })).toBeVisible();
+  await expect.poll(async () => {
+    const rows = await value<{ content: string; read_at: string | null }[]>(`messages?senior_id=${senior.id}&family_member_id=${family.id}`, family.token);
+    return rows.find(row => row.content === "長者端真實留言")?.read_at ?? null;
+  }).not.toBeNull();
+
+  const history = center.locator(".family-message-history");
+  await expect.poll(() => history.evaluate(element => element.scrollHeight - element.scrollTop - element.clientHeight)).toBeLessThan(48);
+  await history.evaluate(element => { element.scrollTop = 0; element.dispatchEvent(new Event("scroll")); });
+  await expect(center.getByRole("button", { name: "回到最新訊息", exact: true })).toBeVisible();
+  await value("messages", senior.token, { senior_id: senior.id, family_member_id: family.id, sender_role: "senior", content: "輪詢期間收到的新留言" });
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(center.locator(".family-message-bubble").filter({ hasText: "輪詢期間收到的新留言" })).toBeVisible();
+  await expect.poll(() => history.evaluate(element => element.scrollHeight - element.scrollTop - element.clientHeight)).toBeGreaterThan(96);
+  await expect(center.getByRole("button", { name: "回到最新訊息", exact: true })).toBeVisible();
+  await center.getByRole("button", { name: "回到最新訊息", exact: true }).click();
+  await expect(center.getByRole("button", { name: "回到最新訊息", exact: true })).toHaveCount(0);
+  await expect.poll(() => history.evaluate(element => element.scrollHeight - element.scrollTop - element.clientHeight)).toBeLessThan(48);
+
+  const composer = center.getByLabel("留言內容", { exact: true });
+  const compactComposerHeight = await composer.evaluate(element => element.getBoundingClientRect().height);
+  expect(compactComposerHeight).toBeLessThanOrEqual(80);
+  await composer.fill("第一行\n第二行\n第三行\n第四行\n第五行\n第六行");
+  await expect.poll(() => composer.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThan(compactComposerHeight);
+  expect(await composer.evaluate(element => element.getBoundingClientRect().height)).toBeLessThanOrEqual(153);
+  await expect(composer).toHaveCSS("overflow-y", "auto");
+  let failNextPost = true;
+  await page.route("**/api/v1/messages", async route => {
+    if (route.request().method() === "POST" && failNextPost) {
+      failNextPost = false;
+      await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "synthetic send failure" } }) });
+    } else await route.continue();
+  });
+  await composer.fill("失敗後保留的草稿");
+  await center.getByRole("button", { name: "傳送留言", exact: true }).click();
+  await expect(center.getByRole("alert").filter({ hasText: "內容已保留" })).toBeVisible();
+  await expect(composer).toHaveValue("失敗後保留的草稿");
+  await page.unroute("**/api/v1/messages");
+  await center.getByRole("button", { name: "傳送留言", exact: true }).click();
+  await expect(center.locator(".family-message-bubble.is-mine").filter({ hasText: "失敗後保留的草稿" })).toBeVisible();
+  await expect(composer).toHaveValue("");
+
+  await center.getByRole("button", { name: "選擇通話對象", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "你想打給誰？", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "關閉通話視窗", exact: true }).click();
+
+  const contactList = center.getByLabel("聯絡人清單", { exact: true });
+  await expect(contactList.locator(".family-contact-card")).toHaveCount(8);
+  expect(await contactList.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
+  const contactCard = center.locator(".family-contact-card").filter({ hasText: longContactName });
+  await expect(contactCard.locator(".family-contact-phone")).toContainText("911222333");
+  await contactCard.getByRole("button", { name: `與${longContactName}進行 Demo 通話`, exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("heading")).toContainText(longContactName);
+  await page.getByRole("button", { name: "取消", exact: true }).click();
+  await contactCard.getByRole("button", { name: "停用", exact: true }).click();
+  await expect(contactCard).toContainText("不會解除家屬帳號連結，也不會刪除留言或通話紀錄");
+  await contactCard.getByRole("button", { name: "取消", exact: true }).click();
+
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await expect(center).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  await expect(composer).toBeVisible();
+  await composer.focus();
+  await expect(composer).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const axe = await new AxeBuilder({ page }).include(".family-message-center").analyze();
+  expect(axe.violations.filter(item => ["critical", "serious"].includes(item.impact ?? "")).map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) }))).toEqual([]);
 });
 
 test("recovery: Mailpit verify and reset links are single use; old sessions invalid", async ({ world }) => {
@@ -444,9 +734,26 @@ test("medication plans: authorized family edits and deactivates without deleting
     return button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
   }), { message: "Mobile health navigation is not covered by the account menu" }).toBe(true);
   await page.getByRole("button", { name: "健康與用藥", exact: true }).click();
+  const healthCenter = page.locator(".family-health-center");
+  await expect(healthCenter.getByRole("heading", { name: "健康、生活與用藥趨勢", exact: true })).toBeVisible();
+  await expect(healthCenter.locator(".family-health-summary article")).toHaveCount(4);
+  await expect(healthCenter.getByRole("heading", { name: "今日用藥", exact: true })).toBeVisible();
+  await expect(healthCenter.getByRole("heading", { name: "今日生活回報", exact: true })).toBeVisible();
+  await expect(healthCenter.getByRole("heading", { name: "最近七日健康與用藥趨勢", exact: true })).toBeVisible();
+  await expect(healthCenter.locator(".family-health-chart article")).toHaveCount(7);
   const plans = page.getByRole("region", { name: "有效用藥計畫" });
   await expect(plans.locator("article")).toHaveCount(1);
   await expect(plans).toContainText("08:00、23:59");
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await expect(healthCenter).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(healthCenter.getByRole("button", { name: "新增用藥", exact: true }).first()).toBeVisible();
+  await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+  await page.setViewportSize({ width: 390, height: 844 });
   await plans.getByRole("button", { name: "編輯用藥計畫：Synthetic plan", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "編輯用藥計畫" });
   await dialog.getByLabel("藥品名稱", { exact: true }).fill("Updated synthetic plan");

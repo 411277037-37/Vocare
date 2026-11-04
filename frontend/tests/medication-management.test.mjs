@@ -115,7 +115,8 @@ test('deactivation requires confirmation and removes only active display after P
 test('revocation clears plans and an open editor; unauthorized family does not request plans', async () => {
   await mount(); await click('編輯用藥計畫：合成測試用藥'); allowed = false; calls = [];
   await refresh();
-  assert.equal(container.querySelector('.medication-plans'), null);
+  assert.equal(container.querySelectorAll('.medication-plans article').length, 0);
+  assert.match(container.querySelector('.medication-plans').textContent, /未獲授權管理用藥計畫/);
   assert.equal(container.querySelector('[role="dialog"]'), null);
   assert.doesNotMatch(container.textContent, /合成測試用藥/);
   assert.equal(calls.filter(c => c.url.endsWith('/medications')).length, 0);

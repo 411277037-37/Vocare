@@ -770,4 +770,10 @@ export const vocareApi = {
       { method: "POST", body: JSON.stringify(payload) },
       session.accessToken,
     ),
+  markMessageRead: (session: ApiSession, messageId: number) =>
+    request<ApiMessage>(
+      `/messages/${messageId}/read`,
+      { method: "PATCH" },
+      session.accessToken,
+    ),
 };

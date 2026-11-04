@@ -2,6 +2,7 @@ import type { ApiAlert } from "./vocare-api";
 
 export type SafetyEventStatusFilter = "all" | "pending" | "resolved";
 export type SafetyEventTypeFilter = "all" | ApiAlert["alert_type"];
+export type SafetyEventSort = "priority" | "newest" | "oldest";
 export const SAFETY_EVENT_PREVIEW_SIZE = 3;
 export const SAFETY_EVENT_PAGE_SIZE = 10;
 
@@ -39,14 +40,29 @@ export function formatSafetyEventDateTime(value: string, now = new Date()) {
   return `${parts.year}/${parts.month}/${parts.day} ${time}`;
 }
 
-export function prioritizeSafetyAlerts(alerts: ApiAlert[]) {
+export function sortSafetyAlerts(alerts: ApiAlert[], sort: SafetyEventSort = "priority") {
   return [...alerts].sort((a, b) => {
+    const timeDifference = new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    if (sort === "newest") return timeDifference;
+    if (sort === "oldest") return -timeDifference;
     const pendingDifference = Number(a.status === "resolved") - Number(b.status === "resolved");
     if (pendingDifference) return pendingDifference;
     const severityDifference = severityRank[b.severity] - severityRank[a.severity];
     if (severityDifference) return severityDifference;
-    return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    return timeDifference;
   });
+}
+
+export function prioritizeSafetyAlerts(alerts: ApiAlert[]) {
+  return sortSafetyAlerts(alerts, "priority");
+}
+
+export function searchSafetyAlerts(alerts: ApiAlert[], query: string) {
+  const normalized = query.trim().toLocaleLowerCase("zh-TW");
+  if (!normalized) return alerts;
+  return alerts.filter((alert) => [alert.title, alert.message].some((value) =>
+    value.toLocaleLowerCase("zh-TW").includes(normalized),
+  ));
 }
 
 export function filterSafetyAlerts(
