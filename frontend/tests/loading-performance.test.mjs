@@ -87,6 +87,7 @@ function installFetch() {
     if (url.endsWith('/seniors/3/medications')) return Response.json([plan]);
     if (url.includes('/seniors/3/medication-schedule?')) return Response.json([record]);
     if (url.includes('/messages?')) return Response.json([message]);
+    if (/\/messages\/\d+\/read$/.test(url) && options.method === 'PATCH') return Response.json({ ...message, read_at: '2026-10-07T02:00:00Z' });
     if (url.includes('/device-status/latest') && deviceFailure) return Response.json({ error: { message: 'synthetic secondary failure' } }, { status: 503 });
     return Response.json([]);
   };
