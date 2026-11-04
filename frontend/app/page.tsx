@@ -529,8 +529,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   const [locations, setLocations] = useState<LocationRecord[]>([]);
   const [deviceStatus, setDeviceStatus] = useState<DeviceStatusRecord | null>(null);
-  const [locationLoadFailed, setLocationLoadFailed] = useState(false);
-  const [deviceLoadFailed, setDeviceLoadFailed] = useState(false);
+  const [locationLoadState, setLocationLoadState] = useState<"loading" | "success" | "error">("loading");
   const [deviceLoadState, setDeviceLoadState] = useState<"loading" | "success" | "error">("loading");
   const syncGeneration = useRef(0);
   const scanGeneration = useRef(0);
@@ -559,7 +558,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setSeniorSettingsLoadState("loading"); setAccessLogsLoadState("loading");
       setSettings((value) => ({ ...value, camera: false, microphone: false }));
       setLocations([]); setDeviceStatus(null);
-      setLocationLoadFailed(false); setDeviceLoadFailed(false); setDeviceLoadState("loading");
+      setLocationLoadState("loading"); setDeviceLoadState("loading");
       setFamilyPermissions(null); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
       setScheduleLoadState("loading"); setMedicationLoadState("loading");
@@ -577,10 +576,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (generation !== syncGeneration.current) return;
     setFamilyPermissions(link);
     if (session.role === "family" && !link?.can_view_location) {
-      setLocations([]); setLocationLoadFailed(false);
+      setLocations([]); setLocationLoadState("success");
     }
     if (session.role === "family" && !link?.can_view_device) {
-      setDeviceStatus(null); setDeviceLoadFailed(false);
+      setDeviceStatus(null); setDeviceLoadState("success");
     }
     // Owners read their own data. Family categories retain the server's flags.
     const permissions = session.role === "senior" ? {
@@ -757,16 +756,16 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (session.role === "family" && link?.can_view_location) {
       requests.push(loadGroup(
         () => vocareApi.locations(session, seniorId, 1),
-        (records) => { setLocations(records); setLocationLoadFailed(false); },
-        () => { setLocations([]); setLocationLoadFailed(true); },
+        (records) => { setLocations(records); setLocationLoadState("success"); },
+        () => { setLocations([]); setLocationLoadState("error"); },
         false,
       ));
     }
     if (session.role === "senior" || Boolean(link?.can_view_device)) {
       requests.push(loadGroup(
         () => vocareApi.latestDeviceStatus(session, seniorId),
-        (status) => { setDeviceStatus(status); setDeviceLoadFailed(false); setDeviceLoadState("success"); },
-        () => { setDeviceStatus(null); setDeviceLoadFailed(true); setDeviceLoadState("error"); },
+        (status) => { setDeviceStatus(status); setDeviceLoadState("success"); },
+        () => { setDeviceStatus(null); setDeviceLoadState("error"); },
         false,
       ));
     } else {
@@ -1923,7 +1922,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             unknown: "未知",
           } as const
         )[deviceStatus.network_type]
-      : deviceLoadFailed ? "暫時無法取得" : "尚無網路回報";
+      : deviceLoadState === "error" ? "暫時無法取得" : "尚無網路回報";
     const cameraLabel = (
       {
         normal: "正常",
@@ -2245,7 +2244,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       warning: "注意",
       critical: "緊急",
     };
-    const deviceConnection = deviceLoadFailed
+    const deviceConnection = deviceLoadState === "error"
       ? "暫時無法取得"
       : !deviceStatus
         ? "尚未連線"
@@ -2620,7 +2619,14 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       onMessagesChange={setMessages}
       onCall={startCallFlow}
     />;
-    if (id === "family-device") return <FamilyTelemetry permissions={familyPermissions} location={locations[0] ?? null} device={deviceStatus} locationFailed={locationLoadFailed} deviceFailed={deviceLoadFailed} />;
+    if (id === "family-device") return <FamilyTelemetry
+      permissions={familyPermissions}
+      location={locations[0] ?? null}
+      device={deviceStatus}
+      locationLoadState={locationLoadState}
+      deviceLoadState={deviceLoadState}
+      onRetry={() => { void syncSharedData(); }}
+    />;
     return <><section className="section-hero"><div><p className="eyebrow">ACCESS & PRIVACY</p><h1>授權與紀錄</h1><p>以下狀態由 PostgreSQL 即時載入；家屬只能查看，不能修改。</p></div></section><div className="family-detail-grid"><section className="panel"><p className="eyebrow">SHARING SCOPE</p><h2>目前授權範圍</h2><div className="permission-list">{permissionOptions.map((item) => { const enabled = Boolean(familyPermissions?.[item.key]); return <span className={enabled ? "" : "off"} key={item.key}>{enabled ? <Check /> : <X />}<div><strong>{item.title}</strong><small>{enabled ? item.copy : `長者尚未授權・${item.copy}`}</small></div></span>; })}</div></section><section className="panel"><p className="eyebrow">PRIVACY</p><h2>存取紀錄由長者本人管理</h2><p>為保護其他家屬隱私，家屬端不提供完整稽核紀錄。請由長者端「設定與隱私」查看。</p></section></div></>;
   }
 

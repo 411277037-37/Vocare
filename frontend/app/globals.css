@@ -672,11 +672,6 @@ button, summary { min-height: 44px; min-width: 44px; }
 .attention-banner button { background: #496e54; }
 .contact-editor label:has(input[type="checkbox"]) { min-height: 44px; align-items: center; }
 
-.family-telemetry { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
-.family-telemetry .panel { min-width: 0; }
-.family-telemetry dl { display: grid; gap: .5rem; }
-.family-telemetry dt { font-weight: var(--font-weight-action); }
-.family-telemetry dd { margin: 0 0 1rem; overflow-wrap: anywhere; }
 
 /* Senior-only grouping; preserve the existing cards and dialog behavior. */
 .senior-function-group { display: grid; gap: 1.25rem; min-width: 0; margin: 2rem 0; }

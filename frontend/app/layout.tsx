@@ -12,6 +12,7 @@ import "./elderly-shell.css";
 import "./schedule-care.css";
 import "./safety-center.css";
 import "./family-message-center.css";
+import "./family-telemetry.css";
 
 export const metadata: Metadata = {
   referrer: "no-referrer",
