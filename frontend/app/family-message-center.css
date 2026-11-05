@@ -33,7 +33,7 @@
 .family-message-composer textarea { width:100%; min-height:72px; max-height:152px; resize:none; overflow-y:hidden; border:1px solid #b8cbd4; border-radius:16px; padding:13px 14px; background:white; line-height:1.55; }
 .family-message-composer textarea:focus { outline:3px solid rgba(66,122,153,.22); border-color:var(--family-message-blue); }
 .family-message-composer-meta { margin-top:9px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.family-message-composer-meta small { color:#71818b; }
+.family-message-composer-meta small { color:#52616b; }
 .family-message-composer button { min-height:48px; border:0; border-radius:14px; padding:0 18px; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--family-message-blue); color:white; }
 .family-message-composer button:disabled { opacity:.58; cursor:not-allowed; }
 .family-message-composer > p[role="alert"] { margin:9px 0 0; color:#824941; }
