@@ -1,0 +1,23 @@
+.ui-sound-preference { min-width: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px 14px; padding: 18px; border: 1px solid #d7e2e7; border-radius: 18px; background: #f7faf9; color: #243e52; }
+.ui-sound-preference-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: #e6f0f4; color: #427a99; }
+.ui-sound-preference-icon svg { width: 23px; height: 23px; }
+.ui-sound-preference-copy { min-width: 0; }
+.ui-sound-preference-copy h3 { margin: 0; font-size: 1.05rem; }
+.ui-sound-preference-copy p { margin: 4px 0 0; color: #526775; line-height: 1.5; }
+.ui-sound-preference button { min-height: 44px; border: 1px solid #b8cbd4; border-radius: 999px; padding: 8px 14px; background: #fffdf9; color: #294d63; font: inherit; font-weight: var(--font-weight-action); }
+.ui-sound-preference button:focus-visible { outline: 3px solid #427a99; outline-offset: 3px; }
+.ui-sound-switch { display: inline-flex; align-items: center; gap: 8px; }
+.ui-sound-switch span { width: 34px; height: 20px; padding: 2px; border-radius: 999px; background: #aab8bf; }
+.ui-sound-switch span::after { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: white; transition: transform .16s ease; }
+.ui-sound-switch[aria-checked="true"] span { background: #427a99; }
+.ui-sound-switch[aria-checked="true"] span::after { transform: translateX(14px); }
+.ui-sound-preview { grid-column: 3; }
+.ui-sound-preference.is-compact { grid-template-columns: 40px minmax(0, 1fr); margin: 10px 0; padding: 14px; border-radius: 14px; }
+.ui-sound-preference.is-compact .ui-sound-preference-icon { width: 40px; height: 40px; border-radius: 13px; }
+.ui-sound-preference.is-compact .ui-sound-switch, .ui-sound-preference.is-compact .ui-sound-preview { grid-column: auto; width: 100%; }
+@media (max-width: 600px), (min-resolution: 1.9dppx) and (max-width: 780px) {
+  .ui-sound-preference { grid-template-columns: 44px minmax(0, 1fr); }
+  .ui-sound-preference-icon { width: 44px; height: 44px; }
+  .ui-sound-preference .ui-sound-switch, .ui-sound-preference .ui-sound-preview { grid-column: auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ui-sound-switch span::after { transition: none; } }

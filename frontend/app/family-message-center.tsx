@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, CircleAlert, Clock3, LockKeyhole, MessageCircle, Send } from "lucide-react";
 import { FamilyContactHistory } from "./contact-calls";
 import { vocareApi, VoCareApiError, type ApiMessage, type ApiSession } from "./vocare-api";
+import { playUiSound } from "./ui-sounds";
 
 type Props = {
   session: ApiSession;
@@ -180,8 +181,12 @@ export function FamilyMessageCenter({
       const next = mergeMessages(messages, [created]);
       forceBottom.current = true;
       setMessages(next); onMessagesChange(next); onDraftChange(""); setLoadState("success");
+      void playUiSound("success");
     } catch {
-      if (generation === sendGeneration.current) setSendError("暫時無法確認留言是否送出，內容已保留，請稍後重試。");
+      if (generation === sendGeneration.current) {
+        setSendError("暫時無法確認留言是否送出，內容已保留，請稍後重試。");
+        void playUiSound("error");
+      }
     } finally {
       if (generation === sendGeneration.current) {
         sendLock.current = false; setSending(false);

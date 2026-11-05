@@ -6,6 +6,8 @@ import { accountAction } from "./auth-session";
 import { vocareApi } from "./vocare-api";
 import { ProfileAvatar, ProfileAvatarEditor } from "./profile-avatar";
 import { useTaipeiGreeting } from "./taipei-greeting";
+import { UiSoundPreference } from "./ui-sound-preference";
+import { clearUiSoundIdentity, configureUiSounds } from "./ui-sounds";
 
 export function AuthGate({ children }: { children: (session: LoginSession, seniorId: number, familyId: number, seniorName: string, familyName: string) => ReactNode }) {
   const session = useSyncExternalStore(subscribeAuth, getAuth, getServerAuth);
@@ -72,6 +74,10 @@ export function LoginForm({ demo, externalError = "" }: { demo: boolean; externa
 
 function AccountWorkspace({ session, demo, children, onError }: { session: LoginSession; demo: boolean; children: (session: LoginSession, seniorId: number, familyId: number, seniorName: string, familyName: string) => ReactNode; onError: (message: string) => void }) {
   const greeting = useTaipeiGreeting();
+  useEffect(() => {
+    configureUiSounds(session);
+    return () => clearUiSoundIdentity(session);
+  }, [session]);
   const [seniors, setSeniors] = useState<{ id: number; name: string }[]>([]);
   const [family, setFamily] = useState<{ id: number; name: string }[]>([]);
   const [selected, setSelected] = useState(session.role === "senior" ? session.profileId : 0);
@@ -107,6 +113,7 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
   }
   return <><details className="account-menu">{session.role === "senior" ? <summary className="account-menu-summary" aria-label={`帳號與登入：${session.name}`}><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} className="account-menu-avatar" /><span className="account-menu-identity"><strong>{greeting}，{session.name}</strong><small>帳號與登入</small></span><span className="account-menu-chevron" aria-hidden="true">⌄</span></summary> : <summary>帳號與登入</summary>}<header className="account-bar"><strong>{session.isDemo ? "展示模式" : "正式帳號"}・{session.role === "senior" ? "長者" : "家屬"}</strong><span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
     <ProfileAvatarEditor session={session} name={session.name} />
+    {session.role === "family" && <UiSoundPreference session={session} compact />}
     {session.role === "family" && seniors.length > 0 && <label>照護對象<select value={selected} onChange={e => setSelected(Number(e.target.value))}>{seniors.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
     {session.role === "senior" && family.length > 0 && <label>聯絡／授權家屬<select value={familyId} onChange={e => setFamilyId(Number(e.target.value))}>{family.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
     <button disabled={busy} onClick={() => void action(() => logoutAccount())}>登出</button><button disabled={busy} onClick={() => void action(() => logoutAccount(true))}>登出所有裝置</button>

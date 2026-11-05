@@ -3,6 +3,7 @@ import { useRef, useState, useEffect, useId } from "react";
 import type { ApiSeniorSettings } from "./vocare-api";
 import { CUP_SIZES, cupSize, validCup } from "./water-cups";
 import { parseMeasurement } from "./health-settings-data";
+import { playUiSound } from "./ui-sounds";
 
 export type HealthMeasurements = { height_cm: number; weight_kg: number; water_cup_ml: number };
 export function HealthSettingsForm({ settings, onSave }: {
@@ -37,9 +38,9 @@ export function HealthSettingsForm({ settings, onSave }: {
     busy.current = true; setSaving(true);
     try {
       await onSave({ height_cm: values.height_cm, weight_kg: values.weight_kg, water_cup_ml: cup });
-      if (mounted.current) setMessage("健康基本資料已儲存。");
+      if (mounted.current) { setMessage("健康基本資料已儲存。"); void playUiSound("success"); }
     } catch {
-      if (mounted.current) setMessage("未能確認儲存成功，請稍後再試。你的輸入仍保留。");
+      if (mounted.current) { setMessage("未能確認儲存成功，請稍後再試。你的輸入仍保留。"); void playUiSound("error"); }
     } finally {
       busy.current = false;
       if (mounted.current) setSaving(false);
@@ -67,8 +68,8 @@ export function HealthSettingsForm({ settings, onSave }: {
     <button type="button" disabled={saving || !settings} onClick={async () => {
       if (busy.current || !settings || !validCup(cup)) return;
       busy.current = true; setSaving(true); setCupMessage("");
-      try { await onSave({ water_cup_ml: cup }); if (mounted.current) setCupMessage("水杯容量已儲存。"); }
-      catch { if (mounted.current) setCupMessage("儲存失敗，請再試一次。你的選擇仍保留。"); }
+      try { await onSave({ water_cup_ml: cup }); if (mounted.current) { setCupMessage("水杯容量已儲存。"); void playUiSound("success"); } }
+      catch { if (mounted.current) { setCupMessage("儲存失敗，請再試一次。你的選擇仍保留。"); void playUiSound("error"); } }
       finally { busy.current = false; if (mounted.current) setSaving(false); }
     }}>儲存水杯容量</button>
     <p role="status">{cupMessage}</p>
