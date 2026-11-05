@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageCircle, Phone, Plus, Sparkles, UserRound, Video } from "lucide-react";
 import { VoCareApiError, vocareApi, type ApiMessage, type ApiSession } from "./vocare-api";
 import { ProfileAvatar } from "./profile-avatar";
+import { playUiSound } from "./ui-sounds";
 
 type Room = { id: number; name: string; relationship_label?: string; messages: ApiMessage[]; hasAvatar: boolean };
 type MessageRefreshOptions = { waitForCurrent?: boolean; allowDuringSend?: boolean; allowDuringParticipantLoad?: boolean };
@@ -171,10 +172,14 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
       await vocareApi.createMessage(client, { senior_id: seniorId, family_member_id: id, sender_role: "senior", content });
       if (!alive.current || generation !== sequence.current) return;
       if (selection.current === id) { setDraft(""); setNotice("已傳送"); }
+      void playUiSound("success");
       const target = roomsSnapshot.current.find(room => room.id === id);
       if (target) await refreshMessages([target], { waitForCurrent: true, allowDuringSend: true });
     } catch {
-      if (alive.current && generation === sequence.current && selection.current === id) setNotice("無法確認是否送出，請先查看訊息，再重新嘗試。");
+      if (alive.current && generation === sequence.current && selection.current === id) {
+        setNotice("無法確認是否送出，請先查看訊息，再重新嘗試。");
+        void playUiSound("error");
+      }
     } finally { lock.current = false; if (alive.current && generation === sequence.current) setBusy(false); }
   }
 

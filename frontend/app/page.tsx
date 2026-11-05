@@ -78,6 +78,8 @@ import { QuickWater } from "./quick-water";
 import { cupSize } from "./water-cups";
 import { useTaipeiGreeting } from "./taipei-greeting";
 import { ProfileAvatar } from "./profile-avatar";
+import { UiSoundPreference } from "./ui-sound-preference";
+import { playUiSound, setUiSoundSuppressed } from "./ui-sounds";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   VoCareApiError,
@@ -484,6 +486,14 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [isBlinking, setIsBlinking] = useState(false);
 
   const dueNotification = pendingNotifications[0] ?? null;
+  const uiSoundSuppressionKey = `home-${session.role}-${session.accountId}`;
+  useEffect(() => {
+    const speakingOrListening = voiceState !== "idle" || ["requesting", "standby", "awake"].includes(wakeStatus);
+    const protectedFlowOpen = overlay === "voice" || overlay === "call-select" || overlay === "help" || overlay === "medication-reminder";
+    setUiSoundSuppressed(uiSoundSuppressionKey, speakingOrListening || protectedFlowOpen);
+    return () => setUiSoundSuppressed(uiSoundSuppressionKey, false);
+  }, [overlay, uiSoundSuppressionKey, voiceState, wakeStatus]);
+
   const familyActivities = useMemo(() => {
     const reminderItems = reminders.map((item) => ({
       id: `reminder-${item.id}`,
@@ -1118,6 +1128,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         }
         if (failed) {
           setMedicationError("部分項目未完成，請查看各筆狀態。已成功或結果不確定的項目不會再次送出。");
+          void playUiSound("error");
           return;
         }
       }
@@ -1127,7 +1138,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       await syncSharedData();
       closeOverlay();
       showToast(editingMedication ? "用藥計畫已更新" : "用藥資訊已確認並建立提醒");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound(saved ? "success" : "error");
       if (error instanceof VoCareApiError && (error.status === 401 || error.status === 403)) clearMedicationData();
       const message = saved ? "設定已儲存，但暫時無法更新清單，請稍後再試。" : "暫時無法確認設定是否已儲存，請保留內容並稍後再試。";
       setMedicationError(message);
@@ -1158,7 +1171,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       saved = true; medicationWrite.current = false;
       await syncSharedData();
       closeOverlay(); showToast("用藥計畫已停用，歷史紀錄仍保留");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound(saved ? "success" : "error");
       if (error instanceof VoCareApiError && (error.status === 401 || error.status === 403)) clearMedicationData();
       const message = saved ? "已停用，但暫時無法更新清單，請稍後再試。" : "暫時無法確認是否已停用，請稍後查看清單。";
       setMedicationError(message); showToast(message);
@@ -1189,7 +1204,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       await syncSharedData();
       closeOverlay();
       showToast("已通知家屬協助設定用藥");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound("error");
       showApiError(error, "暫時無法確認通知是否已送出，請直接聯絡家屬。");
     }
   }
@@ -1331,7 +1348,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       await persistSeniorSettings({ [key === "camera" ? "camera_enabled" : "microphone_enabled"]: enabled });
       setSettings((value) => ({ ...value, [key]: enabled }));
       setSensorSaveMessage("感測設定已儲存。");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound("error");
       setSensorSaveMessage("設定沒有變更，請稍後再試。");
       showApiError(error, "設定沒有變更，請稍後再試。");
     } finally {
@@ -1357,7 +1376,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setAddingReminder(false);
       await refreshDailySummary();
       showToast("提醒已儲存");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound("error");
       showApiError(error, "暫時無法確認提醒是否已儲存，請稍後查看行程。");
     }
   }
@@ -1378,7 +1399,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       );
       await refreshDailySummary();
       showToast("已記錄完成");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound("error");
       showApiError(error, "暫時無法確認完成狀態，請稍後查看行程。");
     }
   }
@@ -1399,9 +1422,13 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setSafeChecked(true);
       setCheckInsLoadState("success");
       showToast("已記錄你目前平安");
+      void playUiSound("success");
       void refreshDailySummary().catch(() => undefined);
     } catch (error) {
-      if (pageAlive.current) showApiError(error, "暫時無法確認平安回報，請稍後查看紀錄。");
+      if (pageAlive.current) {
+        void playUiSound("error");
+        showApiError(error, "暫時無法確認平安回報，請稍後查看紀錄。");
+      }
     } finally {
       safeCheckInWrite.current = false;
       if (pageAlive.current) setSafeCheckInSaving(false);
@@ -1446,7 +1473,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       await vocareApi.updateAlert(familySession, alert.id, status);
       await syncSharedData();
       showToast(status === "acknowledged" ? "已保存查看紀錄；事件仍待處理" : "警報已處理並永久保存");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound("error");
       showApiError(error, "警報狀態更新失敗");
     } finally {
       alertWrite.current = null;
@@ -1465,7 +1494,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       await Promise.all(reports.map((payload) => vocareApi.createLifeStatus(seniorSession, payload)));
       await refreshDailySummary();
       showToast("生活紀錄已儲存");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound("error");
       showApiError(error, "暫時無法確認生活紀錄是否已儲存，請稍後查看。");
     }
   }
@@ -1502,7 +1533,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       );
       await refreshDailySummary();
       showToast(status === "taken" ? "服藥紀錄已儲存" : status === "snoozed" ? "已設定 10 分鐘後提醒" : "已記錄本次略過");
+      void playUiSound("success");
     } catch (error) {
+      void playUiSound("error");
       showApiError(error, "暫時無法確認用藥紀錄，請稍後查看。");
     }
   }
@@ -1763,7 +1796,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
               aria-selected={activeSettingsTab === tab}
               aria-controls={`settings-${tab}-panel`}
               tabIndex={activeSettingsTab === tab ? 0 : -1}
-              onClick={() => selectSettingsTab(tab)}
+              onClick={() => { void playUiSound("click"); selectSettingsTab(tab); }}
               onKeyDown={(event) => {
                 const tabs = Object.keys(tabLabels) as SettingsSection[];
                 const index = tabs.indexOf(tab);
@@ -1809,6 +1842,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
                   <small>稱呼、語言切換、音量與勿擾功能目前尚未提供可儲存設定。</small>
                 </div>
               </section>
+              {seniorSession && <UiSoundPreference session={session} />}
             </div>
           </section>
 
@@ -2646,7 +2680,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   function renderFamilyPortal() {
     return <section className="dashboard-shell family-portal">
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setFamilySection(id)}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setFamilySection(id); }}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand"><span className="brand-dot" />VoCare 家屬端</div><button aria-label="返回長者端" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
   }
@@ -3001,12 +3035,12 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         <button className="face-wake-toggle" onClick={() => void toggleWakeListening()} aria-label={wakeEnabled ? "關閉語音喚醒" : "開啟語音喚醒"}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
       </div>
       <nav className="face-preview-actions" aria-label="主要操作">
-        <button className="more-hotspot" onClick={() => { setScreen("system"); setSection("overview"); }} aria-label="更多功能" />
+        <button className="more-hotspot" onClick={() => { void playUiSound("click"); setScreen("system"); setSection("overview"); }} aria-label="更多功能" />
         <button className="phone-hotspot" onClick={() => startCallFlow()} aria-label="打電話" />
       </nav>
       <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
     </section> : screen === "family" ? renderFamilyPortal() : <section className={"dashboard-shell senior-dashboard" + (visibleSection === "overview" ? " today-overview-shell" : "")}>
-      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>暖心陪伴</small></span></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => setSection(id)}><Icon /><span>{label}</span></button>)}</nav><div className="senior-sidebar-bottom"><section className="sidebar-help-card" aria-labelledby="senior-sidebar-help-title"><span className="sidebar-help-icon" aria-hidden="true"><ShieldCheck /></span><div><h2 id="senior-sidebar-help-title">需要幫忙時</h2><p>緊急狀況請撥 <strong>119</strong></p><p>想找人說說話，安心專線 <strong>1925</strong></p><small>24 小時都有人接聽</small></div></section><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></div></aside>
+      <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>暖心陪伴</small></span></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setSection(id); }}><Icon /><span>{label}</span></button>)}</nav><div className="senior-sidebar-bottom"><section className="sidebar-help-card" aria-labelledby="senior-sidebar-help-title"><span className="sidebar-help-icon" aria-hidden="true"><ShieldCheck /></span><div><h2 id="senior-sidebar-help-title">需要幫忙時</h2><p>緊急狀況請撥 <strong>119</strong></p><p>想找人說說話，安心專線 <strong>1925</strong></p><small>24 小時都有人接聽</small></div></section><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{visibleSection === "overview" ? renderOverview() : renderSectionPage(visibleSection)}</div></div>
     </section>}
 

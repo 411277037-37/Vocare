@@ -72,6 +72,7 @@ test("accessibility: core care screens, forms, emergency dialog and enlarged tex
   await expect(family.page.getByRole("heading", { name: /照護/ }).first()).toBeVisible();
   await audit(family.page, "family-overview");
   await family.page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
+  await expect(family.page.locator(".family-message-composer")).toBeVisible();
   await audit(family.page, "family-contacts");
   await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
   await family.page.getByRole("button", { name: "新增用藥", exact: true }).click();

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Heart, Moon, Utensils } from "lucide-react";
 import { vocareApi, type ApiSession, type DailySelfReport, type DailySelfReportChanges } from "./vocare-api";
+import { playUiSound } from "./ui-sounds";
 
 type Field = keyof DailySelfReportChanges;
 const rows = [
@@ -74,8 +75,12 @@ export function DailyCheckin({ session, seniorId }: { session: ApiSession; senio
       // A different row's older snapshot must not replace an already saved answer.
       setReport(previous => previous ? { ...previous, [key]: result[key] } : previous);
       setMessages(previous => ({ ...previous, [key]: "已記錄" }));
+      void playUiSound("success");
     } catch {
-      if (active.current && version === epoch.current) setMessages(previous => ({ ...previous, [key]: "儲存失敗，請再試一次" }));
+      if (active.current && version === epoch.current) {
+        setMessages(previous => ({ ...previous, [key]: "儲存失敗，請再試一次" }));
+        void playUiSound("error");
+      }
     } finally {
       if (active.current && version === epoch.current) {
         busy.current.delete(key); setPending(previous => ({ ...previous, [key]: false }));

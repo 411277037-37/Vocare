@@ -14,6 +14,7 @@ import "./safety-center.css";
 import "./family-message-center.css";
 import "./family-telemetry.css";
 import "./family-access-center.css";
+import "./ui-sound-preference.css";
 
 export const metadata: Metadata = {
   referrer: "no-referrer",
