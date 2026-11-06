@@ -893,9 +893,9 @@ button, summary { min-height: 44px; min-width: 44px; }
   --family-warm: #fffdf8;
   color: #243e52;
 }
-.family-overview-header { margin-bottom: 14px; }
+.family-overview-header { margin-bottom: 12px; padding-bottom: 18px; }
 .family-overview-header h1 { font-size: clamp(2rem, 3.2vw, 3.15rem); }
-.family-overview-header > div > p:last-child { margin-top: 9px; }
+.family-overview-header > div > p:last-child { max-width: 660px; margin-top: 8px; }
 .family-call-secondary { min-height: 62px; min-width: 205px; background: #eef3f1; color: #31566c; border: 1px solid #d7e1e2; box-shadow: none; }
 .family-call-secondary > svg { width: 39px; height: 39px; padding: 10px; background: #dce9ed; }
 .family-call-secondary small { color: #526872; }
@@ -911,7 +911,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-section-heading > button { min-height: 42px; padding: 0 13px; border: 1px solid #d3e0e4; border-radius: 13px; display: inline-flex; align-items: center; gap: 5px; background: var(--family-warm); color: var(--family-blue-dark); font-weight: var(--font-weight-action); white-space: nowrap; }
 .family-section-heading > button svg { width: 18px; }
 .family-section-heading.compact { margin-bottom: 12px; }
-.family-attention-section { margin-bottom: 20px; padding: 17px; border: 1px solid #e4d8d1; border-radius: 28px; background: linear-gradient(135deg,rgba(255,253,248,.98),rgba(248,240,234,.94)); box-shadow: 0 15px 38px rgba(87,67,57,.07); }
+.family-attention-section { margin-bottom: 22px; padding: 17px; border: 1px solid #e1d8d2; border-radius: 28px; background: rgba(255,253,248,.96); box-shadow: 0 13px 34px rgba(74,66,61,.065); }
 .family-attention-section .family-section-heading { margin-bottom: 10px; }
 .family-attention-list { display: grid; gap: 7px; }
 .family-attention-state { min-height: 88px; padding: 15px 17px; border: 1px solid #dce6e4; border-radius: 19px; display: grid; grid-template-columns: 43px minmax(0,1fr) auto; align-items: center; gap: 13px; background: rgba(255,255,255,.72); }
@@ -942,19 +942,23 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-care-overview button:disabled { cursor: not-allowed; opacity: .58; transform: none; }
 .family-summary-section { margin-bottom: 24px; }
 .family-care-overview .family-stat-grid { margin-bottom: 0; gap: 13px; }
-.family-care-overview .family-stat { min-height: 210px; padding: 18px; border-color: rgba(52,82,96,.1); background: #eef3f4; box-shadow: 0 10px 25px rgba(49,68,78,.05); color: #243e52; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.family-care-overview .family-stat { min-height: 224px; padding: 18px; border-color: rgba(52,82,96,.11); background: #eef3f4; box-shadow: 0 10px 25px rgba(49,68,78,.05); color: #243e52; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .family-care-overview .family-stat:hover { transform: translateY(-2px); border-color: #aac3ce; box-shadow: 0 14px 30px rgba(49,68,78,.09); }
 .family-care-overview .family-stat.mint { background: #e8f1ea; }
 .family-care-overview .family-stat.rose { background: #f4e8e4; }
 .family-care-overview .family-stat.sand { background: #f5efe2; }
-.family-care-overview .family-device-stat { background: #e8eef3; }
+.family-care-overview .family-stat-sleep { background: #e8eef3; }
 .family-care-overview .family-stat > span { color: var(--family-blue-dark); }
 .family-care-overview .family-stat small { color: #455b66; }
-.family-care-overview .family-stat strong { margin-top: 7px; font-size: 1.14rem; overflow-wrap: anywhere; }
+.family-care-overview .family-stat strong { margin-top: 7px; font-size: clamp(1.2rem,1.7vw,1.55rem); line-height: 1.18; overflow-wrap: anywhere; }
 .family-care-overview .family-stat p { margin: 9px 0 0; padding: 0; color: #455b66; line-height: 1.45; }
+.family-care-overview .family-medication-progress { width: 100%; margin-top: 11px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 9px; }
+.family-care-overview .family-medication-progress > div { height: 9px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.72); box-shadow: inset 0 0 0 1px rgba(93,79,73,.08); }
+.family-care-overview .family-medication-progress > div > span { display: block; height: 100%; border-radius: inherit; background: #a96559; transition: width .2s ease; }
+.family-care-overview .family-medication-progress > small { min-width: 3ch; color: #6f4e48; text-align: right; font-size: var(--font-size-helper); }
 .family-care-overview .family-stat em { margin-top: auto; padding-top: 13px; display: inline-flex; align-items: center; gap: 4px; color: var(--family-blue-dark); font-style: normal; font-weight: var(--font-weight-action); }
 .family-care-overview .family-stat em svg { width: 17px; }
-.family-overview-lower { align-items: start; grid-auto-rows: max-content; }
+.family-overview-lower { grid-template-columns: minmax(0,1.05fr) minmax(320px,.95fr); align-items: start; grid-auto-rows: max-content; }
 .family-overview-lower > .panel { height: auto; min-height: 0; align-self: start; }
 .family-overview-lower .panel { background: rgba(255,253,248,.94); border-color: #d9e3e4; box-shadow: 0 12px 34px rgba(48,70,82,.06); }
 .family-care-overview .panel-head button { background: var(--family-blue-soft); color: var(--family-blue-dark); }
@@ -962,10 +966,13 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-summary-icon.hydration { background: #e3f0f2; }
 .family-summary-icon.meal { background: #f5eddc; }
 .family-summary-icon.sleep { background: #e8edf3; }
+.family-summary-icon.device { background: #e7eef2; }
 .family-inline-retry { width: 100%; min-height: 42px; margin-top: 10px; border: 1px solid #cbdce2; border-radius: 13px; background: #eef5f7; color: var(--family-blue-dark); font-weight: var(--font-weight-action); }
-.family-care-overview .family-log article { grid-template-columns: 44px minmax(0,1fr); align-items: start; }
+.family-care-overview .family-log { position: relative; }
+.family-care-overview .family-log::before { content: ""; position: absolute; left: 19px; top: 26px; bottom: 26px; width: 2px; background: #dce6e8; }
+.family-care-overview .family-log article { position: relative; grid-template-columns: 44px minmax(0,1fr); align-items: start; }
 .family-care-overview .family-log article > span:last-child { gap: 3px; }
-.family-log-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--family-blue-soft); color: var(--family-blue-dark); }
+.family-log-icon { z-index: 1; width: 40px; height: 40px; border: 3px solid rgba(255,253,248,.98); border-radius: 13px; display: grid; place-items: center; background: var(--family-blue-soft); color: var(--family-blue-dark); }
 .family-log-icon svg { width: 20px; }
 .family-care-overview .family-log article.is-alert .family-log-icon { background: #f4e5df; color: #96594d; }
 .family-care-overview .family-log article.is-alert strong { color: #733f39; }
@@ -981,7 +988,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 
 @media (max-width: 1180px) {
   .family-care-overview .family-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .family-care-overview .family-stat { min-height: 188px; }
+  .family-care-overview .family-stat { min-height: 198px; }
 }
 @media (max-width: 920px) {
   .family-overview-lower { grid-template-columns: 1fr; }
@@ -1006,8 +1013,12 @@ button, summary { min-height: 44px; min-width: 44px; }
   .family-attention-item > span { width: 42px; height: 42px; }
   .family-attention-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .family-attention-actions button { min-width: 0; min-height: 44px; white-space: normal; }
-  .family-care-overview .family-stat-grid { grid-template-columns: 1fr; }
-  .family-care-overview .family-stat { min-height: 170px; }
+  .family-care-overview .family-stat-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
+  .family-care-overview .family-stat-safe,
+  .family-care-overview .family-stat-medication { grid-column: 1 / -1; }
+  .family-care-overview .family-stat { min-height: 176px; padding: 16px; }
+  .family-care-overview .family-stat-hydration strong,
+  .family-care-overview .family-stat-sleep strong { font-size: clamp(1.35rem,7vw,1.7rem); }
   .family-care-overview .panel-head { align-items: flex-start; }
   .family-care-overview .panel-head button { flex: 0 0 auto; }
   .family-care-overview .summary-list article { grid-template-columns: 40px minmax(0,1fr) 20px; gap: 9px; }
@@ -1298,4 +1309,10 @@ button, summary { min-height: 44px; min-width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .family-health-chart-track i { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-care-overview .family-stat,
+  .family-care-overview .family-medication-progress > div > span { transition: none; }
+  .family-care-overview .family-stat:hover { transform: none; }
 }

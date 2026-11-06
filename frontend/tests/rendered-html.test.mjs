@@ -77,7 +77,7 @@ test("permissions and access records come from backend APIs", async () => {
   assert.match(pageSource, /<FamilyHealthCenter/);
   assert.match(pageSource, /weeklyTrend=\{weeklyTrend\}/);
   assert.match(familyHealthSource, /trend\.days\.map/);
-  assert.match(pageSource, /飲水尚無紀錄/);
+  assert.match(pageSource, /尚無飲水紀錄/);
   assert.match(pageSource, /setMedicines\(/);
   assert.doesNotMatch(pageSource, /小美查看今日摘要/);
   assert.doesNotMatch(pageSource, /系統新增安全事件紀錄/);

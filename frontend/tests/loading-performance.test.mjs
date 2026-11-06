@@ -150,7 +150,7 @@ test('summary, medication and messages render while trend is pending and a secon
   await settle();
 
   assert.equal(trendReleases.length, 1);
-  assert.match(container.textContent, /450 ml 飲水/);
+  assert.match(container.querySelector('[aria-label="查看今日飲水詳情"]').textContent, /今日飲水450 ml.*本人今日回報/s);
   await click('健康與用藥');
   assert.match(container.querySelector('.medication-plans').textContent, /獨立載入用藥/);
   assert.match(container.textContent, /08:00/);
@@ -175,11 +175,11 @@ test('a stale summary response cannot overwrite the next authenticated account',
   accountId = 9;
   await act(async () => auth.loginAccount('other-family@example.com', 'test-password'));
   await settle();
-  assert.match(container.textContent, /999 ml 飲水/);
+  assert.match(container.querySelector('[aria-label="查看今日飲水詳情"]').textContent, /今日飲水999 ml.*本人今日回報/s);
 
   await act(async () => summaryReleases.splice(0).forEach(resolve => resolve()));
-  assert.match(container.textContent, /999 ml 飲水/);
-  assert.doesNotMatch(container.textContent, /111 ml 飲水/);
+  assert.match(container.querySelector('[aria-label="查看今日飲水詳情"]').textContent, /今日飲水999 ml.*本人今日回報/s);
+  assert.doesNotMatch(container.querySelector('[aria-label="查看今日飲水詳情"]').textContent, /111 ml/);
 });
 
 

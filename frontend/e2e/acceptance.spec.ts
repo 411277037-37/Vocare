@@ -174,6 +174,34 @@ test("schedule care: direct real-data layout, future reminder and responsive acc
   expect(serious.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
 });
 
+test("family overview uses real due medication records and opens the existing health detail", async ({ world }) => {
+  const senior = await world.account();
+  const family = await world.account("family");
+  await bind(senior, family);
+  const now = new Date();
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now).filter(part => part.type !== "literal").map(part => [part.type, part.value]));
+  const currentMinute = Number(parts.hour) * 60 + Number(parts.minute);
+  const dueMinute = Math.max(0, currentMinute - 1);
+  const dueTime = `${String(Math.floor(dueMinute / 60)).padStart(2, "0")}:${String(dueMinute % 60).padStart(2, "0")}`;
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  await value("medications", senior.token, { senior_id: senior.id, name: "早晨用藥", dosage: "一顆", reminder_times: [dueTime] });
+  await value("medications", senior.token, { senior_id: senior.id, name: "第二項用藥", dosage: "一顆", reminder_times: [dueTime] });
+  const schedule = await value<Array<{ id: number; status: string }>>(`seniors/${senior.id}/medication-schedule?date=${today}`, senior.token);
+  expect(schedule).toHaveLength(2);
+  await value(`medication-records/${schedule[0].id}`, senior.token, { status: "taken" }, "PATCH");
+
+  await login(family.page, family);
+  const overview = family.page.locator(".family-care-overview");
+  const medication = overview.getByRole("button", { name: "查看今日用藥詳情", exact: true });
+  await expect(medication).toContainText("1 / 2 已服用");
+  await expect(medication.getByRole("progressbar", { name: "今日已到期用藥完成進度" })).toHaveAttribute("aria-valuenow", "50");
+  await medication.click();
+  await expect(family.page.getByRole("heading", { name: "健康、生活與用藥趨勢", exact: true })).toBeVisible();
+});
+
 test("family care overview stays readable from desktop to 200 percent mobile text", async ({ world }) => {
   const senior = await world.account();
   const family = await world.account("family");
@@ -183,10 +211,15 @@ test("family care overview stays readable from desktop to 200 percent mobile tex
   await expect(overview.getByRole("heading", { name: "家屬照護中心", exact: true })).toBeVisible();
   await expect(overview.getByRole("heading", { name: "需要關注", exact: true })).toBeVisible();
   await expect(overview.getByRole("heading", { name: "今日摘要", exact: true })).toBeVisible();
-  await expect(overview.getByRole("heading", { name: "今日生活資訊", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "今日生活與提醒", exact: true })).toBeVisible();
   await expect(overview.getByRole("heading", { name: "最近動態", exact: true })).toBeVisible();
   await expect(overview.getByText("目前沒有需要關注的安全事件", { exact: true })).toBeVisible();
   await expect(overview.locator(".family-stat")).toHaveCount(4);
+  await expect(overview.getByRole("button", { name: "查看平安回報詳情", exact: true })).toBeVisible();
+  await expect(overview.getByRole("button", { name: "查看今日用藥詳情", exact: true })).toContainText("今日無已到期用藥");
+  await expect(overview.getByRole("progressbar", { name: "今日已到期用藥完成進度" })).toHaveCount(0);
+  await expect(overview.getByRole("button", { name: "查看今日飲水詳情", exact: true })).toBeVisible();
+  await expect(overview.getByRole("button", { name: "查看睡眠紀錄詳情", exact: true })).toBeVisible();
   await expect(overview.getByRole("button", { name: "聯絡與 Demo 通話", exact: false })).toContainText("Demo，不會實際撥號");
 
   for (const viewport of [
@@ -197,6 +230,17 @@ test("family care overview stays readable from desktop to 200 percent mobile tex
     await family.page.setViewportSize(viewport);
     await expect(overview).toBeVisible();
     expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const summaryColumns = await overview.locator(".family-stat-grid").evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length);
+    expect(summaryColumns).toBe(viewport.width === 1440 ? 4 : 2);
+    if (viewport.width === 390) {
+      const cards = await overview.locator(".family-stat").evaluateAll(elements => elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        return { top: rect.top, width: rect.width };
+      }));
+      expect(cards[0].width).toBeGreaterThan(cards[2].width * 1.8);
+      expect(cards[1].width).toBeGreaterThan(cards[3].width * 1.8);
+      expect(Math.abs(cards[2].top - cards[3].top)).toBeLessThanOrEqual(2);
+    }
     if (viewport.width === 1440) {
       const lowerCards = await overview.locator(".family-overview-lower").evaluate(element => {
         const cards = [...element.querySelectorAll<HTMLElement>(":scope > .panel")];
@@ -213,7 +257,8 @@ test("family care overview stays readable from desktop to 200 percent mobile tex
   }
 
   await family.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-  const safetySummary = overview.getByRole("button", { name: "查看今日安全詳情", exact: true });
+  await expect.poll(() => overview.locator(".family-stat-grid").evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(1);
+  const safetySummary = overview.getByRole("button", { name: "查看平安回報詳情", exact: true });
   await expect(safetySummary).toBeVisible();
   await safetySummary.focus();
   await expect(safetySummary).toBeFocused();
@@ -260,7 +305,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
   }
-  await expect(family.page.getByText("500 ml 飲水", { exact: true })).toBeVisible();
+  await expect(family.page.getByRole("button", { name: "查看今日飲水詳情", exact: true })).toContainText("500 ml");
   await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
   await expect(family.page.getByRole("heading", { name: "最近七日健康與用藥趨勢", exact: true })).toBeVisible();
   await expect(family.page.locator(".family-health-life-list article").filter({ hasText: "飲水" })).toContainText("500 ml");

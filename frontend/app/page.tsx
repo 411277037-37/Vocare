@@ -2479,7 +2479,16 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     const latestPendingReminder = [...pendingReminders].sort(
       (a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime(),
     )[0];
-    const medicationTaken = medicines.filter((medicine) => medicine.status === "taken").length;
+    const dueMedicines = medicines.filter((medicine) => {
+      if (["taken", "missed", "skipped"].includes(medicine.status ?? "")) return true;
+      if (!medicine.scheduledAt) return false;
+      const scheduledAt = new Date(medicine.scheduledAt).getTime();
+      return Number.isFinite(scheduledAt) && scheduledAt <= Date.now();
+    });
+    const medicationTaken = dueMedicines.filter((medicine) => medicine.status === "taken").length;
+    const medicationPending = dueMedicines.filter((medicine) => !medicine.status || medicine.status === "pending" || medicine.status === "snoozed").length;
+    const medicationMissed = dueMedicines.filter((medicine) => medicine.status === "missed").length;
+    const medicationProgress = dueMedicines.length ? Math.round((medicationTaken / dueMedicines.length) * 100) : null;
     const syncLabel = apiStatus === "connecting"
       ? "正在更新照護資料"
       : apiStatus === "error"
@@ -2529,10 +2538,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           ? "資料載入中"
           : medicationLoadState === "error"
             ? "資料載入失敗"
-            : medicines.length
-              ? `${medicationTaken} / ${medicines.length} 已服用`
-              : "尚無已到期紀錄";
-    const lifeHeadline = !familyPermissions
+            : dueMedicines.length
+              ? `${medicationTaken} / ${dueMedicines.length} 已服用`
+              : "今日無已到期用藥";
+    const hydrationHeadline = !familyPermissions
       ? apiStatus === "error" ? "授權讀取失敗" : "正在確認授權"
       : !familyPermissions.can_view_life_status || !familyPermissions.can_view_daily_summary
         ? "未獲授權"
@@ -2541,19 +2550,19 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           : dailySummaryLoadState === "error"
             ? "資料載入失敗"
             : dailySummary?.hydration_total_ml == null
-              ? "飲水尚無紀錄"
-              : `${dailySummary.hydration_total_ml} ml 飲水`;
-    const deviceHeadline = !familyPermissions
+              ? "尚無飲水紀錄"
+              : `${dailySummary.hydration_total_ml} ml`;
+    const sleepHeadline = !familyPermissions
       ? apiStatus === "error" ? "授權讀取失敗" : "正在確認授權"
-      : !familyPermissions.can_view_device
+      : !familyPermissions.can_view_life_status || !familyPermissions.can_view_daily_summary
         ? "未獲授權"
-        : deviceLoadState === "loading"
+        : dailySummaryLoadState === "loading"
           ? "資料載入中"
-          : deviceLoadState === "error"
+          : dailySummaryLoadState === "error"
             ? "資料載入失敗"
-            : deviceStatus
-              ? `電量 ${deviceStatus.battery_percent}%`
-              : "尚無裝置遙測";
+            : dailySummary?.sleep_hours == null
+              ? "尚無睡眠紀錄"
+              : `${dailySummary.sleep_hours} 小時`;
 
     return <section className="family-care-overview">
       <section className="family-welcome family-overview-header">
@@ -2596,20 +2605,19 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       <section className="family-summary-section" aria-labelledby="family-summary-title">
         <header className="family-section-heading compact"><div><p className="eyebrow">TODAY AT A GLANCE</p><h2 id="family-summary-title">今日摘要</h2></div></header>
         <div className="family-stat-grid" aria-label="長者今日照護摘要">
-          <button className="family-stat mint" aria-label="查看今日安全詳情" onClick={() => setFamilySection("family-alerts")}><span><ShieldCheck /></span><small>今日安全</small><strong>{safetyHeadline}</strong><p>{safetyDetail}{familyPermissions?.can_receive_alerts ? alertsLoadState === "error" ? "；警報讀取失敗" : alertsLoadState === "loading" ? "；警報載入中" : `；${pendingAlerts.length} 件待處理` : "；警報未授權"}</p><em>查看安全紀錄<ChevronRight /></em></button>
-          <button className="family-stat rose" aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><strong>{medicationHeadline}</strong><p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationLoadState === "loading" ? "正在取得今日用藥" : medicines.length ? `待確認 ${medicines.filter(item => !item.status || item.status === "pending").length}・漏服 ${medicines.filter(item => item.status === "missed").length}` : "今天尚無已到期用藥資料"}</p><em>查看健康與用藥<ChevronRight /></em></button>
-          <button className="family-stat sand" aria-label="查看生活狀態詳情" onClick={() => setFamilySection("family-health")}><span><HeartHandshake /></span><small>生活狀態</small><strong>{lifeHeadline}</strong><p>{!familyPermissions?.can_view_life_status ? "無法查看生活資料" : dailySummaryLoadState === "error" ? "暫時無法取得生活摘要" : dailySummaryLoadState === "loading" ? "正在取得今日生活摘要" : `${dailySummary?.meals_finished == null ? "用餐尚無紀錄" : `完成用餐 ${dailySummary.meals_finished} 次`}・${dailySummary?.sleep_hours == null ? "睡眠尚無紀錄" : `睡眠 ${dailySummary.sleep_hours} 小時`}`}</p><em>查看生活回報<ChevronRight /></em></button>
-          <button className="family-stat family-device-stat" aria-label="查看裝置狀態詳情" onClick={() => setFamilySection("family-device")}><span><Wifi /></span><small>裝置狀態</small><strong>{deviceHeadline}</strong><p>{!familyPermissions?.can_view_device ? "無法查看裝置資料" : deviceLoadState === "error" ? "暫時無法取得裝置回報" : deviceLoadState === "loading" ? "正在取得裝置回報" : deviceStatus ? `${deviceStatus.is_charging ? "充電中" : "未充電"}・${deviceStatus.network_type}` : "沒有資料不代表裝置正常"}</p><em>查看裝置詳情<ChevronRight /></em></button>
+          <button className="family-stat family-stat-safe mint" aria-label="查看平安回報詳情" onClick={() => setFamilySection("family-alerts")}><span><ShieldCheck /></span><small>平安回報</small><strong>{safetyHeadline}</strong><p>{safetyDetail}{familyPermissions?.can_receive_alerts ? alertsLoadState === "error" ? "；警報讀取失敗" : alertsLoadState === "loading" ? "；警報載入中" : pendingAlerts.length ? `；另有 ${pendingAlerts.length} 件待處理警報` : "；目前載入資料沒有待處理警報" : "；警報未授權"}</p><em>查看安全紀錄<ChevronRight /></em></button>
+          <button className="family-stat family-stat-medication rose" aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><strong>{medicationHeadline}</strong>{medicationProgress != null && <div className="family-medication-progress"><div role="progressbar" aria-label="今日已到期用藥完成進度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={medicationProgress}><span style={{ width: `${medicationProgress}%` }} /></div><small>{medicationProgress}%</small></div>}<p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationLoadState === "loading" ? "正在取得今日用藥" : dueMedicines.length ? `待確認 ${medicationPending}・漏服 ${medicationMissed}` : "尚未到服藥時間的計畫不列入完成率"}</p><em>查看健康與用藥<ChevronRight /></em></button>
+          <button className="family-stat family-stat-hydration sand" aria-label="查看今日飲水詳情" onClick={() => setFamilySection("family-health")}><span><Droplets /></span><small>今日飲水</small><strong>{hydrationHeadline}</strong><p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得飲水資料" : dailySummaryLoadState === "loading" ? "正在取得今日飲水" : dailySummary?.hydration_total_ml == null ? "本人今天尚無飲水回報" : "資料來自長者本人今日回報"}</p><em>查看生活回報<ChevronRight /></em></button>
+          <button className="family-stat family-stat-sleep" aria-label="查看睡眠紀錄詳情" onClick={() => setFamilySection("family-health")}><span><Moon /></span><small>睡眠紀錄</small><strong>{sleepHeadline}</strong><p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得睡眠資料" : dailySummaryLoadState === "loading" ? "正在取得睡眠紀錄" : dailySummary?.sleep_hours == null ? "本人今天尚無睡眠回報" : "資料來自長者本人回報，不代表健康判定"}</p><em>查看生活回報<ChevronRight /></em></button>
         </div>
       </section>
 
       <div className="family-overview-grid family-overview-lower">
-        <section className="panel family-summary-panel"><header className="panel-head"><div><p className="eyebrow">DAILY LIFE</p><h2>今日生活資訊</h2></div><button onClick={() => setFamilySection("family-health")}>查看詳情<ChevronRight /></button></header><div className="summary-list">
+        <section className="panel family-summary-panel"><header className="panel-head"><div><p className="eyebrow">DAILY LIFE & REMINDERS</p><h2>今日生活與提醒</h2></div></header><div className="summary-list">
           <article><span className="family-summary-icon schedule"><CalendarClock /></span><div><strong>行程與提醒</strong><small>{!familyPermissions?.can_view_schedule ? "未獲授權查看行程" : scheduleLoadState === "loading" ? "正在取得今日行程" : scheduleLoadState === "error" ? "行程資料讀取失敗" : latestPendingReminder ? `${pendingReminders.length} 件待完成・下一項：${latestPendingReminder.time} ${latestPendingReminder.title}` : "目前沒有待完成提醒"}</small></div>{scheduleLoadState === "error" ? <CircleAlert /> : familyPermissions?.can_view_schedule && pendingReminders.length ? <Clock3 /> : <Check />}</article>
-          <article><span className="family-summary-icon hydration"><Droplets /></span><div><strong>喝水</strong><small>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "未獲授權查看生活資料" : dailySummaryLoadState === "loading" ? "正在取得飲水紀錄" : dailySummaryLoadState === "error" ? "飲水資料讀取失敗" : dailySummary?.hydration_total_ml == null ? "今天尚無飲水紀錄" : `本人今日回報 ${dailySummary.hydration_total_ml} ml`}</small></div>{dailySummaryLoadState === "error" ? <CircleAlert /> : dailySummary?.hydration_total_ml != null ? <Check /> : <Clock3 />}</article>
-          <article><span className="family-summary-icon meal"><Utensils /></span><div><strong>用餐</strong><small>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "未獲授權查看生活資料" : dailySummaryLoadState === "loading" ? "正在取得用餐紀錄" : dailySummaryLoadState === "error" ? "用餐資料讀取失敗" : dailySummary?.meals_finished == null ? "今天尚無用餐紀錄" : `完成 ${dailySummary.meals_finished} 餐・部分 ${dailySummary.meals_partial} 餐・略過 ${dailySummary.meals_skipped} 餐`}</small></div>{dailySummaryLoadState === "error" ? <CircleAlert /> : dailySummary?.meals_finished != null ? <Check /> : <Clock3 />}</article>
-          <article><span className="family-summary-icon sleep"><Moon /></span><div><strong>睡眠</strong><small>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "未獲授權查看生活資料" : dailySummaryLoadState === "loading" ? "正在取得睡眠紀錄" : dailySummaryLoadState === "error" ? "睡眠資料讀取失敗" : dailySummary?.sleep_hours != null ? `最新回報 ${dailySummary.sleep_hours} 小時` : "今天尚無睡眠紀錄"}</small></div>{dailySummaryLoadState === "error" ? <CircleAlert /> : dailySummary?.sleep_hours != null ? <Check /> : <Clock3 />}</article>
-        </div>{[scheduleLoadState, dailySummaryLoadState].includes("error") && <button type="button" className="family-inline-retry" onClick={() => void syncSharedData()}>重新整理生活資訊</button>}</section>
+          <article><span className="family-summary-icon meal"><Utensils /></span><div><strong>用餐回報</strong><small>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "未獲授權查看生活資料" : dailySummaryLoadState === "loading" ? "正在取得用餐紀錄" : dailySummaryLoadState === "error" ? "用餐資料讀取失敗" : dailySummary?.meals_finished == null ? "今天尚無用餐紀錄" : `完成 ${dailySummary.meals_finished} 餐・部分 ${dailySummary.meals_partial} 餐・略過 ${dailySummary.meals_skipped} 餐`}</small></div>{dailySummaryLoadState === "error" ? <CircleAlert /> : dailySummary?.meals_finished != null ? <Check /> : <Clock3 />}</article>
+          <article><span className="family-summary-icon device"><Wifi /></span><div><strong>裝置最後回報</strong><small>{!familyPermissions?.can_view_device ? "未獲授權查看裝置資料" : deviceLoadState === "loading" ? "正在取得裝置回報" : deviceLoadState === "error" ? "裝置資料讀取失敗" : deviceStatus ? `${formatSafetyEventDateTime(deviceStatus.received_at)}・電量 ${deviceStatus.battery_percent}%・${deviceStatus.network_type}` : "尚無裝置回報，無法判定是否在線"}</small></div>{deviceLoadState === "error" ? <CircleAlert /> : deviceStatus ? <Clock3 /> : <Wifi />}</article>
+        </div>{[scheduleLoadState, dailySummaryLoadState, deviceLoadState].includes("error") && <button type="button" className="family-inline-retry" onClick={() => void syncSharedData()}>重新整理生活資訊</button>}</section>
         <section className="panel family-log-panel"><header className="panel-head"><div><p className="eyebrow">LATEST ACTIVITY</p><h2>最近動態</h2></div></header><div className="family-log">
           {familyActivities.length ? familyActivities.map((item) => <article className={item.id.startsWith("alert-") ? "is-alert" : ""} key={item.id}><span className="family-log-icon" aria-hidden="true">{item.id.startsWith("alert-") ? <CircleAlert /> : item.id.startsWith("notification-") ? <Pill /> : item.id.startsWith("reminder-") ? <CalendarClock /> : item.id.startsWith("life-") ? <HeartHandshake /> : <ShieldCheck />}</span><span><time dateTime={item.at}>{formatSafetyEventDateTime(item.at)}</time><strong>{item.title}</strong><small>{item.detail}</small></span></article>) : <div className={`family-log-empty ${apiStatus === "error" ? "is-error" : ""}`}><Activity aria-hidden="true" /><div><strong>{apiStatus === "error" ? "最近動態暫時無法完整取得" : "尚無最近動態"}</strong><small>{apiStatus === "error" ? "部分資料讀取失敗，請稍後再試。" : "長者新增或更新已授權資料後會顯示在這裡。"}</small></div></div>}
         </div></section>
