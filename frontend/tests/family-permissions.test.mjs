@@ -14,8 +14,8 @@ const location = { id: 1, senior_id: 3, latitude: 23.45678, longitude: 121.23456
 const device = { id: 2, senior_id: 3, battery_percent: 37, is_charging: true, network_type: 'cellular', app_version: '2.3.4', captured_at: location.captured_at, received_at: location.received_at, client_event_id: 'test-device' };
 let healthSettings, holdSettings, oldSettingsResponses;
 let root, container, permissions, calls, empty, forbidden, held, release, accountId;
-let overviewSummary, overviewReminders, overviewMessages, overviewAlerts, overviewCheckIns, overviewWaterTotal, overviewWaterRows;
-let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false, checkInGetFail = false, alertsGetFail = false, dailySummaryGetFail = false, settingsGetFail = false, accessLogsGetFail = false;
+let overviewSummary, overviewReminders, overviewMessages, overviewAlerts, overviewCheckIns, overviewMedications, overviewMedicationSchedule, overviewWaterTotal, overviewWaterRows;
+let bound = true, role = "senior", patchStatus = 200, getStatus = 200, membersFail = false, holdPatch = false, releasePatch, checkInPostFail = false, checkInGetFail = false, alertsGetFail = false, medicationsGetFail = false, dailySummaryGetFail = false, settingsGetFail = false, accessLogsGetFail = false;
 function installFetch() {
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });
@@ -51,6 +51,8 @@ function installFetch() {
     }
     if (url.endsWith('/seniors/3/water-intake')) return Response.json({senior_id: 3, total_ml: overviewWaterTotal, undo_id: overviewWaterRows.at(-1)?.id ?? null, report_date: '2026-10-16', day_ends_at: new Date(Date.now() + 3600000).toISOString()});
     if (url.includes('/daily-summary?')) return dailySummaryGetFail ? Response.json({error: {message: 'synthetic summary failure'}}, {status: 503}) : Response.json(overviewSummary);
+    if (url.endsWith('/seniors/3/medications')) return medicationsGetFail ? Response.json({error: {message: 'synthetic medications failure'}}, {status: 503}) : Response.json(overviewMedications);
+    if (url.includes('/seniors/3/medication-schedule?')) return medicationsGetFail ? Response.json({error: {message: 'synthetic schedule failure'}}, {status: 503}) : Response.json(overviewMedicationSchedule);
     if (url.includes('/weekly-trend')) return Response.json(null);
     if (url.includes('/reminders?')) return Response.json(overviewReminders);
     if (url.includes('/messages?')) return Response.json(overviewMessages);
@@ -94,10 +96,10 @@ const patches = () => calls.filter(c => c.options?.method === 'PATCH');
 test.beforeEach(async () => {
   healthSettings = {height_cm: 170, weight_kg: 50, camera_enabled: false, microphone_enabled: false, updated_at: '2026-09-21T00:00:00Z'};
   holdSettings = false; oldSettingsResponses = [];
-  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false; checkInGetFail = false; alertsGetFail = false; dailySummaryGetFail = false; settingsGetFail = false; accessLogsGetFail = false;
+  accountId = 7; bound = true; role = "senior"; patchStatus = 200; getStatus = 200; membersFail = false; holdPatch = false; releasePatch = undefined; checkInPostFail = false; checkInGetFail = false; alertsGetFail = false; medicationsGetFail = false; dailySummaryGetFail = false; settingsGetFail = false; accessLogsGetFail = false;
   window.happyDOM.setURL('http://localhost:5173/');
   permissions = {};
-  overviewSummary = null; overviewReminders = []; overviewMessages = []; overviewAlerts = []; overviewCheckIns = []; overviewWaterTotal = 0; overviewWaterRows = [];
+  overviewSummary = null; overviewReminders = []; overviewMessages = []; overviewAlerts = []; overviewCheckIns = []; overviewMedications = []; overviewMedicationSchedule = []; overviewWaterTotal = 0; overviewWaterRows = [];
   calls = []; empty = false; forbidden = false; held = false; release = [];
   installFetch(); await auth.loginAccount('test@example.com', 'test-password'); calls = []; container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
@@ -265,7 +267,9 @@ test('family care overview follows the care, attention, summary and daily contex
   const attentionItems = [...overview.querySelectorAll('.family-attention-item')];
   assert.equal(attentionItems.length, 3);
   assert.equal(attentionItems[0].querySelector('strong').textContent, '優先查看的安全事件');
-  assert.match(overview.textContent, /本人已回報平安.*450 ml 飲水.*電量 37%/s);
+  assert.match(overview.textContent, /本人已回報平安.*450 ml.*7.5 小時.*電量 37%/s);
+  assert.match(overview.querySelector('.family-summary-panel').textContent, /行程與提醒.*用餐回報.*裝置最後回報/s);
+  assert.doesNotMatch(overview.querySelector('.family-summary-panel').textContent, /今日飲水|睡眠紀錄/);
   assert.equal(attentionItems[0].querySelector('.family-attention-actions').querySelectorAll('button').length, 2);
   const acknowledged = attentionItems.find(item => item.textContent.includes('已查看仍待處理'));
   assert.ok(acknowledged);
@@ -274,6 +278,128 @@ test('family care overview follows the care, attention, summary and daily contex
   assert.equal(acknowledged.querySelectorAll('.family-attention-actions button').length, 1);
   assert.doesNotMatch(overview.querySelector('.family-attention-section').textContent, /已結案事件不列入關注/);
   assert.match(overview.querySelector('.family-log-panel').textContent, /收到警報/);
+});
+
+test('family overview medication progress includes only truly due schedule records', async () => {
+  role = 'family';
+  permissions = {
+    can_view_health: true, can_view_schedule: true, can_view_life_status: true,
+    can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
+    can_view_device: true, can_view_location: true, can_use_messages: true,
+  };
+  const past = new Date(Date.now() - 60_000).toISOString();
+  const future = new Date(Date.now() + 60 * 60_000).toISOString();
+  overviewMedications = [
+    {id: 11, senior_id: 3, active: true, created_at: past, name: '已服用藥物', dosage: '一顆', instruction: null, reminder_times: ['08:00']},
+    {id: 12, senior_id: 3, active: true, created_at: past, name: '待確認藥物', dosage: '一顆', instruction: null, reminder_times: ['09:00']},
+    {id: 13, senior_id: 3, active: true, created_at: past, name: '漏服藥物', dosage: '一顆', instruction: null, reminder_times: ['10:00']},
+    {id: 14, senior_id: 3, active: true, created_at: past, name: '尚未到期藥物', dosage: '一顆', instruction: null, reminder_times: ['23:00']},
+  ];
+  overviewMedicationSchedule = [
+    {id: 101, medication_id: 11, scheduled_at: past, status: 'taken', snoozed_until: null, taken_at: past, note: null},
+    {id: 102, medication_id: 12, scheduled_at: past, status: 'pending', snoozed_until: null, taken_at: null, note: null},
+    {id: 103, medication_id: 13, scheduled_at: past, status: 'missed', snoozed_until: null, taken_at: null, note: null},
+    {id: 104, medication_id: 14, scheduled_at: future, status: 'pending', snoozed_until: null, taken_at: null, note: null},
+  ];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  const medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /1 \/ 3 已服用.*33%.*待確認 1・漏服 1/s);
+  const progress = medication.querySelector('[role="progressbar"]');
+  assert.equal(progress.getAttribute('aria-valuenow'), '33');
+  assert.equal(progress.querySelector('span').style.width, '33%');
+});
+
+test('family overview never exposes a medication percentage for empty, failed or unauthorized data', async () => {
+  role = 'family';
+  permissions = {
+    can_view_health: true, can_view_schedule: true, can_view_life_status: true,
+    can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
+    can_view_device: true, can_view_location: true, can_use_messages: true,
+  };
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  let medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /今日無已到期用藥/);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /0%|100%/);
+
+  medicationsGetFail = true;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /資料載入失敗.*暫時無法取得用藥資料/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+
+  medicationsGetFail = false;
+  permissions = {...permissions, can_view_health: false};
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /未獲授權.*無法查看用藥資料/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+});
+
+test('family overview hides stale medication progress while access and data are revalidated', async () => {
+  role = 'family';
+  permissions = {
+    can_view_health: true, can_view_schedule: true, can_view_life_status: true,
+    can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
+    can_view_device: true, can_view_location: true, can_use_messages: true,
+  };
+  const past = new Date(Date.now() - 60_000).toISOString();
+  overviewMedications = [
+    {id: 11, senior_id: 3, active: true, created_at: past, name: '已服用藥物', dosage: '一顆', instruction: null, reminder_times: ['08:00']},
+  ];
+  overviewMedicationSchedule = [
+    {id: 101, medication_id: 11, scheduled_at: past, status: 'taken', snoozed_until: null, taken_at: past, note: null},
+  ];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  let medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.equal(medication.querySelector('[role="progressbar"]').getAttribute('aria-valuenow'), '100');
+
+  held = true;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /資料載入中.*正在取得今日用藥/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+
+  held = false;
+  await act(async () => {
+    release.splice(0).forEach(resolve => resolve());
+    await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+  });
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.equal(medication.querySelector('[role="progressbar"]').getAttribute('aria-valuenow'), '100');
+
+  medicationsGetFail = true;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /資料載入失敗.*暫時無法取得用藥資料/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+
+  medicationsGetFail = false;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.equal(medication.querySelector('[role="progressbar"]').getAttribute('aria-valuenow'), '100');
+
+  permissions = {...permissions, can_view_health: false};
+  held = true;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /資料載入中.*正在取得今日用藥/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+
+  held = false;
+  await act(async () => {
+    release.splice(0).forEach(resolve => resolve());
+    await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+  });
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /未獲授權.*無法查看用藥資料/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
 });
 
 test('family overview keeps partial API failures distinct from empty and authorized states', async () => {
@@ -290,8 +416,9 @@ test('family overview keeps partial API failures distinct from empty and authori
   const overview = container.querySelector('.family-care-overview');
   assert.match(overview.querySelector('.family-attention-section').textContent, /暫時無法取得關注事件/);
   assert.doesNotMatch(overview.querySelector('.family-attention-section').textContent, /目前沒有需要關注/);
-  assert.match(overview.querySelector('[aria-label="查看生活狀態詳情"]').textContent, /資料載入失敗.*暫時無法取得生活摘要/s);
-  assert.match(overview.querySelector('[aria-label="查看今日安全詳情"]').textContent, /本人已回報平安.*警報讀取失敗/s);
+  assert.match(overview.querySelector('[aria-label="查看今日飲水詳情"]').textContent, /資料載入失敗.*暫時無法取得飲水資料/s);
+  assert.match(overview.querySelector('[aria-label="查看睡眠紀錄詳情"]').textContent, /資料載入失敗.*暫時無法取得睡眠資料/s);
+  assert.match(overview.querySelector('[aria-label="查看平安回報詳情"]').textContent, /本人已回報平安.*警報讀取失敗/s);
   assert.doesNotMatch(overview.textContent, /0 件待處理/);
 });
 
