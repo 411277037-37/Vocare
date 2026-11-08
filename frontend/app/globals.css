@@ -411,9 +411,91 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 
 .elder-mode .sidebar nav button { min-height: 51px; font-size: .95rem; }.elder-mode .status-card, .elder-mode .quick-card { min-height: 146px; }.elder-mode .dialog { font-size: 1.04rem; }
 
-/* Family portal */
-.family-portal { --violet: #62698e; --violet-dark: #545b7f; --violet-soft: #e4e7f1; }
-.family-sidebar { background: #f7f7f2; }.family-sidebar .sidebar-brand { gap: 8px; }.family-sidebar .sidebar-brand small { margin-left: 4px; padding: 5px 8px; border-radius: 999px; background: var(--violet-soft); color: var(--violet-dark); font-size: var(--font-size-helper); letter-spacing: .02em; }.family-sidebar .profile-chip { background: #e9ebe7; }.family-sidebar .profile-chip > span { background: #737a9e; }
+/* Family portal: the information-dense family dashboard shares the senior portal's
+   warm, reassuring visual language without changing the senior theme itself. */
+.family-portal {
+  --family-theme-page: #f7f3ea;
+  --family-theme-surface: #fffdf8;
+  --family-theme-surface-raised: #fffefa;
+  --family-theme-surface-soft: #f2f5f3;
+  --family-theme-primary: #427a99;
+  --family-theme-primary-dark: #294f67;
+  --family-theme-primary-soft: #e7f0f4;
+  --family-theme-sage: #e5efe9;
+  --family-theme-sand: #f3ecdf;
+  --family-theme-blush: #f5e7e3;
+  --family-theme-ink: #243e52;
+  --family-theme-muted: #566d79;
+  --family-theme-line: #d9e3e4;
+  --family-theme-focus: #315f78;
+  --family-theme-shadow: 0 14px 38px rgba(48,70,82,.075);
+  --paper: var(--family-theme-page);
+  --surface: var(--family-theme-surface);
+  --ink: var(--family-theme-ink);
+  --muted: var(--family-theme-muted);
+  --line: var(--family-theme-line);
+  --shadow: 0 22px 60px rgba(48,70,82,.13);
+  --violet: var(--family-theme-primary);
+  --violet-dark: var(--family-theme-primary-dark);
+  --violet-soft: var(--family-theme-primary-soft);
+  --mint: var(--family-theme-sage);
+  --rose: var(--family-theme-blush);
+  --sand: var(--family-theme-sand);
+  background:
+    radial-gradient(circle at 92% 4%, rgba(229,239,233,.72), transparent 27rem),
+    radial-gradient(circle at 58% 0%, rgba(255,253,248,.92), transparent 35rem),
+    var(--family-theme-page);
+  color: var(--family-theme-ink);
+}
+.family-portal > .dashboard-content { min-height: 100svh; background: transparent; }
+.family-portal > .dashboard-content > .content-inner { position: relative; z-index: 0; }
+.family-portal :where(.eyebrow) { color: var(--family-theme-primary); }
+.family-portal :where(button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline-color: var(--family-theme-focus);
+}
+.family-sidebar {
+  border-right-color: rgba(66,122,153,.12);
+  background: rgba(255,253,248,.94);
+  box-shadow: 10px 0 34px rgba(48,70,82,.045);
+  backdrop-filter: blur(16px);
+}
+.family-sidebar .sidebar-brand { gap: 8px; color: var(--family-theme-primary-dark); }
+.family-sidebar .sidebar-brand small {
+  margin-left: 4px;
+  padding: 5px 8px;
+  border: 1px solid rgba(66,122,153,.1);
+  border-radius: 999px;
+  background: var(--family-theme-primary-soft);
+  color: var(--family-theme-primary-dark);
+  font-size: var(--font-size-helper);
+  letter-spacing: .02em;
+}
+.family-sidebar .profile-chip {
+  background: rgba(229,239,233,.82);
+  border: 1px solid rgba(66,122,153,.09);
+  box-shadow: 0 8px 24px rgba(48,70,82,.05);
+}
+.family-sidebar .profile-chip > span { background: #6f94a7; }
+.family-sidebar .profile-chip small { color: var(--family-theme-muted); }
+.family-sidebar nav button { color: #526a76; }
+.family-sidebar nav button:hover { background: #f0f4f2; color: var(--family-theme-primary-dark); }
+.family-sidebar nav button.active {
+  background: var(--family-theme-primary-soft);
+  color: var(--family-theme-primary-dark);
+  box-shadow: inset 3px 0 0 var(--family-theme-primary);
+}
+.family-sidebar nav i { background: #a65f58; box-shadow: 0 3px 9px rgba(132,72,67,.16); }
+.family-sidebar .sidebar-footer { border-top-color: rgba(66,122,153,.13); }
+.family-sidebar .back-face { color: var(--family-theme-primary-dark); }
+.family-sidebar .back-face:hover { background: var(--family-theme-primary-soft); }
+.family-portal .mobile-header .sidebar-brand { color: var(--family-theme-primary-dark); }
+.family-portal .mobile-header button { background: var(--family-theme-primary-soft); color: var(--family-theme-primary-dark); }
+.family-portal :where(.panel, .quick-section, .explain-panel) {
+  border-color: var(--family-theme-line);
+  background-color: rgba(255,253,248,.94);
+  box-shadow: var(--family-theme-shadow);
+}
+.family-portal .care-avatar { background: #6f94a7; }
 .family-welcome { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-bottom: 18px; }.family-welcome h1 { margin: 0; font-size: clamp(2.2rem,3.8vw,3.8rem); line-height: 1.03; letter-spacing: -.055em; }.family-welcome > div > p:last-child { margin: 12px 0 0; color: var(--muted); line-height: 1.6; }.family-call-button { min-width: 215px; min-height: 72px; border: 0; border-radius: 22px; padding: 12px 17px; display: flex; align-items: center; gap: 12px; background: #66785f; color: white; text-align: left; }.family-call-button > svg { width: 43px; height: 43px; padding: 11px; border-radius: 15px; background: rgba(255,255,255,.15); }.family-call-button span { display: flex; flex-direction: column; gap: 3px; }.family-call-button small { color: #fff; }
 .care-person-card { min-height: 88px; margin-bottom: 16px; padding: 13px 17px; border: 1px solid var(--line); border-radius: 24px; display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 14px; background: rgba(255,253,248,.86); }.care-avatar { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #848aab; color: white; font-weight: var(--font-weight-title); font-size: 1.1rem; }.care-person-card > div { display: flex; flex-direction: column; gap: 3px; }.care-person-card small { color: var(--muted); }.care-person-card p { margin: 2px 0 0; color: #657369; font-size: .8rem; }.care-person-card p i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6f9b79; }.care-status { min-height: 39px; padding: 0 12px; border-radius: 13px; display: flex; align-items: center; gap: 7px; background: var(--mint); color: #4e6b57; font-size: .8rem; font-weight: var(--font-weight-action); }.care-status svg { width: 17px; }
 .family-stat-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }.family-stat { min-height: 148px; border: 1px solid rgba(76,68,89,.05); border-radius: 23px; padding: 17px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }.family-stat > span { width: 42px; height: 42px; margin-bottom: 11px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.62); }.family-stat small { color: var(--muted); font-weight: var(--font-weight-action); }.family-stat strong { margin-top: 4px; font-size: 1.06rem; }.family-stat p { margin: auto 0 0; padding-top: 10px; color: var(--muted); font-size: var(--font-size-helper); }
@@ -886,12 +968,12 @@ button, summary { min-height: 44px; min-width: 44px; }
 
 /* Family care overview: care object, attention, summary, then daily context. */
 .family-care-overview {
-  --family-blue: #416f8a;
-  --family-blue-dark: #294f67;
-  --family-blue-soft: #e8f1f5;
-  --family-sage: #e7f0e8;
-  --family-warm: #fffdf8;
-  color: #243e52;
+  --family-blue: var(--family-theme-primary, #416f8a);
+  --family-blue-dark: var(--family-theme-primary-dark, #294f67);
+  --family-blue-soft: var(--family-theme-primary-soft, #e8f1f5);
+  --family-sage: var(--family-theme-sage, #e7f0e8);
+  --family-warm: var(--family-theme-surface, #fffdf8);
+  color: var(--family-theme-ink, #243e52);
 }
 .family-overview-header { margin-bottom: 12px; padding-bottom: 18px; }
 .family-overview-header h1 { font-size: clamp(2rem, 3.2vw, 3.15rem); }
@@ -899,7 +981,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-call-secondary { min-height: 62px; min-width: 205px; background: #eef3f1; color: #31566c; border: 1px solid #d7e1e2; box-shadow: none; }
 .family-call-secondary > svg { width: 39px; height: 39px; padding: 10px; background: #dce9ed; }
 .family-call-secondary small { color: #526872; }
-.family-care-person { min-height: 96px; margin-bottom: 20px; padding: 15px 18px; border-color: #d9e3e4; background: rgba(255,253,248,.94); box-shadow: 0 12px 34px rgba(48,70,82,.06); }
+.family-care-person { min-height: 96px; margin-bottom: 20px; padding: 15px 18px; border-color: #d9e3e4; background: rgba(255,253,248,.94); box-shadow: var(--family-theme-shadow, 0 12px 34px rgba(48,70,82,.06)); }
 .family-care-person > div > strong { font-size: 1.18rem; }
 .family-care-person p { font-size: var(--font-size-helper); }
 .family-care-person .care-status { max-width: 245px; text-align: left; background: var(--family-sage); color: #3f6650; }
@@ -911,7 +993,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-section-heading > button { min-height: 42px; padding: 0 13px; border: 1px solid #d3e0e4; border-radius: 13px; display: inline-flex; align-items: center; gap: 5px; background: var(--family-warm); color: var(--family-blue-dark); font-weight: var(--font-weight-action); white-space: nowrap; }
 .family-section-heading > button svg { width: 18px; }
 .family-section-heading.compact { margin-bottom: 12px; }
-.family-attention-section { margin-bottom: 22px; padding: 17px; border: 1px solid #e1d8d2; border-radius: 28px; background: rgba(255,253,248,.96); box-shadow: 0 13px 34px rgba(74,66,61,.065); }
+.family-attention-section { margin-bottom: 22px; padding: 17px; border: 1px solid #e1d8d2; border-radius: 28px; background: rgba(255,253,248,.96); box-shadow: var(--family-theme-shadow, 0 13px 34px rgba(74,66,61,.065)); }
 .family-attention-section .family-section-heading { margin-bottom: 10px; }
 .family-attention-list { display: grid; gap: 7px; }
 .family-attention-state { min-height: 88px; padding: 15px 17px; border: 1px solid #dce6e4; border-radius: 19px; display: grid; grid-template-columns: 43px minmax(0,1fr) auto; align-items: center; gap: 13px; background: rgba(255,255,255,.72); }
@@ -960,7 +1042,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-care-overview .family-stat em svg { width: 17px; }
 .family-overview-lower { grid-template-columns: minmax(0,1.05fr) minmax(320px,.95fr); align-items: start; grid-auto-rows: max-content; }
 .family-overview-lower > .panel { height: auto; min-height: 0; align-self: start; }
-.family-overview-lower .panel { background: rgba(255,253,248,.94); border-color: #d9e3e4; box-shadow: 0 12px 34px rgba(48,70,82,.06); }
+.family-overview-lower .panel { background: rgba(255,253,248,.94); border-color: #d9e3e4; box-shadow: var(--family-theme-shadow, 0 12px 34px rgba(48,70,82,.06)); }
 .family-care-overview .panel-head button { background: var(--family-blue-soft); color: var(--family-blue-dark); }
 .family-summary-icon { background: var(--family-blue-soft); color: var(--family-blue-dark); }
 .family-summary-icon.hydration { background: #e3f0f2; }
@@ -1026,25 +1108,25 @@ button, summary { min-height: 44px; min-width: 44px; }
 
 /* Family alert center: scoped management UI for loaded alert records. */
 .family-alert-center {
-  --family-alert-blue: #416f8a;
-  --family-alert-blue-dark: #294f67;
-  --family-alert-ink: #243e52;
-  --family-alert-muted: #526873;
-  --family-alert-line: #d8e2e4;
+  --family-alert-blue: var(--family-theme-primary, #416f8a);
+  --family-alert-blue-dark: var(--family-theme-primary-dark, #294f67);
+  --family-alert-ink: var(--family-theme-ink, #243e52);
+  --family-alert-muted: var(--family-theme-muted, #526873);
+  --family-alert-line: var(--family-theme-line, #d8e2e4);
   color: var(--family-alert-ink);
 }
 .family-alert-page-heading { padding: 9px 3px 20px; }
 .family-alert-page-heading h1 { margin: 5px 0 8px; font-size: clamp(2rem,3.2vw,3.15rem); letter-spacing: -.045em; }
 .family-alert-page-heading > div > p:last-child { margin: 0; color: var(--family-alert-muted); line-height: 1.55; }
 .family-alert-stats { margin-bottom: 16px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
-.family-alert-stats article { min-width: 0; padding: 16px 18px; border: 1px solid var(--family-alert-line); border-radius: 21px; background: rgba(255,253,248,.94); box-shadow: 0 9px 25px rgba(48,70,82,.05); }
+.family-alert-stats article { min-width: 0; padding: 16px 18px; border: 1px solid var(--family-alert-line); border-radius: 21px; background: rgba(255,253,248,.94); box-shadow: var(--family-theme-shadow, 0 9px 25px rgba(48,70,82,.05)); }
 .family-alert-stats article.pending { background: #f7ede8; border-color: #ead4cb; }
 .family-alert-stats article.acknowledged { background: #edf2f3; }
 .family-alert-stats article.resolved { background: #e8f1ea; border-color: #d5e3d8; }
 .family-alert-stats small { display: block; color: var(--family-alert-muted); }
 .family-alert-stats strong { display: block; margin-top: 4px; font-size: clamp(1.7rem,2.7vw,2.25rem); line-height: 1.05; color: var(--family-alert-ink); }
 .family-alert-stats p { margin: 5px 0 0; color: #526873; line-height: 1.4; font-size: var(--font-size-helper); }
-.family-alert-workspace { padding: 20px; border: 1px solid var(--family-alert-line); border-radius: 27px; background: rgba(255,253,248,.96); box-shadow: 0 13px 35px rgba(48,70,82,.07); }
+.family-alert-workspace { padding: 20px; border: 1px solid var(--family-alert-line); border-radius: 27px; background: rgba(255,253,248,.96); box-shadow: var(--family-theme-shadow, 0 13px 35px rgba(48,70,82,.07)); }
 .family-alert-workspace-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .family-alert-workspace-heading h2 { margin: 2px 0 0; font-size: clamp(1.45rem,2vw,1.8rem); }
 .family-alert-workspace-heading > strong { color: var(--family-alert-blue-dark); white-space: nowrap; }
@@ -1174,12 +1256,12 @@ button, summary { min-height: 44px; min-width: 44px; }
 
 /* Family health, life and medication center. Scoped to avoid changing senior or completed family pages. */
 .family-health-center {
-  --family-health-blue: #427a99;
-  --family-health-blue-dark: #2f5f78;
-  --family-health-mist: #eef4f6;
-  --family-health-sage: #e5efe9;
-  --family-health-cream: #fffdf8;
-  --family-health-ink: #243e52;
+  --family-health-blue: var(--family-theme-primary, #427a99);
+  --family-health-blue-dark: var(--family-theme-primary-dark, #2f5f78);
+  --family-health-mist: var(--family-theme-primary-soft, #eef4f6);
+  --family-health-sage: var(--family-theme-sage, #e5efe9);
+  --family-health-cream: var(--family-theme-surface, #fffdf8);
+  --family-health-ink: var(--family-theme-ink, #243e52);
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -1193,7 +1275,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 }
 .family-health-add svg, .family-health-plans > header > button svg { width: 20px; }
 .family-health-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
-.family-health-summary article { min-width: 0; min-height: 164px; padding: 19px; border: 1px solid rgba(66, 122, 153, .15); border-radius: 22px; display: grid; grid-template-columns: 46px 1fr; align-content: start; gap: 5px 12px; background: rgba(255, 253, 248, .94); box-shadow: 0 13px 30px rgba(55, 76, 88, .07); }
+.family-health-summary article { min-width: 0; min-height: 164px; padding: 19px; border: 1px solid rgba(66, 122, 153, .15); border-radius: 22px; display: grid; grid-template-columns: 46px 1fr; align-content: start; gap: 5px 12px; background: rgba(255, 253, 248, .94); box-shadow: var(--family-theme-shadow, 0 13px 30px rgba(55, 76, 88, .07)); }
 .family-health-summary article > span { grid-row: 1 / 4; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: #e4f0f5; color: var(--family-health-blue-dark); }
 .family-health-summary article.attention > span { background: #f6eadc; color: #8a6540; }
 .family-health-summary article.life > span { background: var(--family-health-sage); color: #4f735d; }
@@ -1209,7 +1291,7 @@ button, summary { min-height: 44px; min-width: 44px; }
 .family-health-permission-error p, .family-health-state p { margin: 0; color: #657985; line-height: 1.5; }
 .family-health-permission-error button { min-height: 44px; margin-left: auto; border: 1px solid var(--family-health-blue); border-radius: 13px; padding: 0 15px; background: white; color: var(--family-health-blue-dark); font-weight: var(--font-weight-action); }
 .family-health-today-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(310px, .82fr); align-items: start; gap: 16px; }
-.family-health-center .panel { border-color: rgba(66, 122, 153, .16); background: rgba(255, 255, 255, .93); box-shadow: 0 13px 31px rgba(55, 76, 88, .07); }
+.family-health-center .panel { border-color: rgba(66, 122, 153, .16); background: rgba(255, 255, 255, .93); box-shadow: var(--family-theme-shadow, 0 13px 31px rgba(55, 76, 88, .07)); }
 .family-health-today-grid > section > header h2, .family-health-plans > header h2, .family-health-trend > header h2 { margin: 3px 0 5px; }
 .family-health-today-grid > section > header > p:last-child, .family-health-plans > header p, .family-health-trend > header > p { margin: 0; color: #677a86; line-height: 1.5; }
 .family-health-medication-list { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
