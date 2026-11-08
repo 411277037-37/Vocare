@@ -1,9 +1,9 @@
-.family-message-center { --family-message-blue:#427a99; --family-message-blue-dark:#2f5f78; --family-message-mist:#eef4f6; --family-message-sage:#e5efe9; --family-message-cream:#fffdf8; --family-message-ink:#243e52; display:flex; flex-direction:column; gap:18px; color:var(--family-message-ink); }
+.family-message-center { --family-message-blue:var(--family-theme-primary,#427a99); --family-message-blue-dark:var(--family-theme-primary-dark,#2f5f78); --family-message-mist:var(--family-theme-primary-soft,#eef4f6); --family-message-sage:var(--family-theme-sage,#e5efe9); --family-message-cream:var(--family-theme-surface,#fffdf8); --family-message-ink:var(--family-theme-ink,#243e52); display:flex; flex-direction:column; gap:18px; color:var(--family-message-ink); }
 .family-message-heading { padding:18px 20px 6px; }
 .family-message-heading h1 { margin:4px 0 8px; font-size:clamp(2rem,3.8vw,3.25rem); line-height:1.12; }
 .family-message-heading p:not(.eyebrow) { max-width:760px; margin:0; color:#5b6f7d; line-height:1.65; }
 .family-message-layout { min-width:0; display:grid; grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr); align-items:start; gap:18px; }
-.family-message-center .panel { border-color:rgba(66,122,153,.16); background:rgba(255,255,255,.94); box-shadow:0 13px 31px rgba(55,76,88,.07); }
+.family-message-center .panel { border-color:var(--family-theme-line,rgba(66,122,153,.16)); background:rgba(255,253,248,.96); box-shadow:var(--family-theme-shadow,0 13px 31px rgba(55,76,88,.07)); }
 .family-conversation { min-width:0; min-height:min(720px,calc(100svh - 170px)); padding:0; overflow:hidden; display:grid; grid-template-rows:auto minmax(240px,1fr) auto; }
 .family-conversation-header { min-width:0; padding:20px 22px; border-bottom:1px solid #dce5e8; display:grid; grid-template-columns:48px minmax(0,1fr); gap:13px; background:linear-gradient(135deg,#fffdf8,#f2f6f5); }
 .family-conversation-header > span { width:48px; height:48px; border-radius:16px; display:grid; place-items:center; background:#e2eef3; color:var(--family-message-blue-dark); }

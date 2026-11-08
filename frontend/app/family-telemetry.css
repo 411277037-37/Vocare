@@ -1,13 +1,13 @@
 /* Family location and device view. Keep every selector scoped to this page. */
 .family-location-device {
-  --telemetry-ink: #243e52;
-  --telemetry-muted: #5b707d;
-  --telemetry-blue: #427a99;
-  --telemetry-blue-dark: #315d76;
-  --telemetry-blue-soft: #e7f0f4;
-  --telemetry-sage: #e5efe9;
-  --telemetry-warm: #fffdf8;
-  --telemetry-line: #d8e3e5;
+  --telemetry-ink: var(--family-theme-ink, #243e52);
+  --telemetry-muted: var(--family-theme-muted, #5b707d);
+  --telemetry-blue: var(--family-theme-primary, #427a99);
+  --telemetry-blue-dark: var(--family-theme-primary-dark, #315d76);
+  --telemetry-blue-soft: var(--family-theme-primary-soft, #e7f0f4);
+  --telemetry-sage: var(--family-theme-sage, #e5efe9);
+  --telemetry-warm: var(--family-theme-surface, #fffdf8);
+  --telemetry-line: var(--family-theme-line, #d8e3e5);
   min-width: 0;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
@@ -73,7 +73,7 @@
   border: 1px solid var(--telemetry-line);
   border-radius: 27px;
   background: rgba(255, 253, 248, .95);
-  box-shadow: 0 12px 31px rgba(48, 70, 82, .07);
+  box-shadow: var(--family-theme-shadow, 0 12px 31px rgba(48, 70, 82, .07));
 }
 .family-telemetry-summary.is-available { background: linear-gradient(135deg, rgba(255,253,248,.98), rgba(229,239,233,.8)); }
 .family-telemetry-summary.is-loading { background: linear-gradient(135deg, rgba(255,253,248,.98), rgba(231,240,244,.85)); }
@@ -103,7 +103,7 @@
   border: 1px solid var(--telemetry-line);
   border-radius: 29px;
   background: rgba(255, 253, 248, .96);
-  box-shadow: 0 14px 36px rgba(48, 70, 82, .07);
+  box-shadow: var(--family-theme-shadow, 0 14px 36px rgba(48, 70, 82, .07));
 }
 .family-telemetry-detail-card > header {
   min-width: 0;
