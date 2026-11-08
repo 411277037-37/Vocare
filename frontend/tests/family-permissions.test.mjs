@@ -327,6 +327,7 @@ test('family overview never exposes a medication percentage for empty, failed or
   medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
   assert.match(medication.textContent, /資料載入失敗.*暫時無法取得用藥資料/s);
   assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
 
   medicationsGetFail = false;
   permissions = {...permissions, can_view_health: false};
@@ -334,6 +335,71 @@ test('family overview never exposes a medication percentage for empty, failed or
   medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
   assert.match(medication.textContent, /未獲授權.*無法查看用藥資料/s);
   assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+});
+
+test('family overview hides stale medication progress while access and data are revalidated', async () => {
+  role = 'family';
+  permissions = {
+    can_view_health: true, can_view_schedule: true, can_view_life_status: true,
+    can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
+    can_view_device: true, can_view_location: true, can_use_messages: true,
+  };
+  const past = new Date(Date.now() - 60_000).toISOString();
+  overviewMedications = [
+    {id: 11, senior_id: 3, active: true, created_at: past, name: '已服用藥物', dosage: '一顆', instruction: null, reminder_times: ['08:00']},
+  ];
+  overviewMedicationSchedule = [
+    {id: 101, medication_id: 11, scheduled_at: past, status: 'taken', snoozed_until: null, taken_at: past, note: null},
+  ];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  let medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.equal(medication.querySelector('[role="progressbar"]').getAttribute('aria-valuenow'), '100');
+
+  held = true;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /資料載入中.*正在取得今日用藥/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+
+  held = false;
+  await act(async () => {
+    release.splice(0).forEach(resolve => resolve());
+    await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+  });
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.equal(medication.querySelector('[role="progressbar"]').getAttribute('aria-valuenow'), '100');
+
+  medicationsGetFail = true;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /資料載入失敗.*暫時無法取得用藥資料/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+
+  medicationsGetFail = false;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.equal(medication.querySelector('[role="progressbar"]').getAttribute('aria-valuenow'), '100');
+
+  permissions = {...permissions, can_view_health: false};
+  held = true;
+  await refresh();
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /資料載入中.*正在取得今日用藥/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
+
+  held = false;
+  await act(async () => {
+    release.splice(0).forEach(resolve => resolve());
+    await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+  });
+  medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
+  assert.match(medication.textContent, /未獲授權.*無法查看用藥資料/s);
+  assert.equal(medication.querySelector('[role="progressbar"]'), null);
+  assert.doesNotMatch(medication.textContent, /\d+%/);
 });
 
 test('family overview keeps partial API failures distinct from empty and authorized states', async () => {

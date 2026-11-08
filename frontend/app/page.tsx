@@ -456,6 +456,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const alertWrite = useRef<number | null>(null);
   const [scheduleLoadState, setScheduleLoadState] = useState<"loading" | "success" | "error">("loading");
   const [medicationLoadState, setMedicationLoadState] = useState<"loading" | "success" | "error">("loading");
+  const [medicationOverviewRevalidating, setMedicationOverviewRevalidating] = useState(true);
   const [showAllSafetyEvents, setShowAllSafetyEvents] = useState(false);
   const [safetyEventStatusFilter, setSafetyEventStatusFilter] = useState<SafetyEventStatusFilter>("all");
   const [safetyEventTypeFilter, setSafetyEventTypeFilter] = useState<SafetyEventTypeFilter>("all");
@@ -565,6 +566,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const syncSharedData = useCallback(async () => {
     if (permissionWrite.current || medicationWrite.current || seniorSettingsWrite.current) return;
     const generation = ++syncGeneration.current;
+    setMedicationOverviewRevalidating(true);
     const clearSharedData = () => {
       setSeniorSettings(null); setAccessLogs([]); setPendingNotifications([]);
       setSeniorSettingsLoadState("loading"); setAccessLogsLoadState("loading");
@@ -573,7 +575,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       setLocationLoadState("loading"); setDeviceLoadState("loading");
       setFamilyPermissions(null); setFamilyPermissionsLoadState("loading"); setReminders([]); clearMedicationData();
       setLifeStatuses([]); setCheckIns([]); setAlerts([]); setMessages([]);
-      setScheduleLoadState("loading"); setMedicationLoadState("loading");
+      setScheduleLoadState("loading"); setMedicationLoadState("loading"); setMedicationOverviewRevalidating(false);
       setCheckInsLoadState("loading");
       setAlertsLoadState("loading");
       setReminderNotifications([]); setDailySummary(null); setWeeklyTrend(null); setWeeklyTrendLoadState("loading");
@@ -603,7 +605,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
       can_use_messages: !!link?.can_use_messages,
     } : link!;
-    if (!permissions.can_view_health) { clearMedicationData(); setMedicationLoadState("success"); }
+    if (!permissions.can_view_health) { clearMedicationData(); setMedicationLoadState("success"); setMedicationOverviewRevalidating(false); }
     if (!permissions.can_view_schedule) { setReminders([]); setReminderNotifications([]); setScheduleLoadState("success"); }
     if (!permissions.can_view_life_status) {
       setLifeStatuses([]); setDailySummary(null); setWeeklyTrend(null);
@@ -704,8 +706,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             return medication ? [mapMedication(medication, record)] : [];
           }));
           setMedicationLoadState("success");
+          setMedicationOverviewRevalidating(false);
         },
-        () => { clearMedicationData(); setMedicationLoadState("error"); },
+        () => { clearMedicationData(); setMedicationLoadState("error"); setMedicationOverviewRevalidating(false); },
       ));
     }
     if (permissions.can_view_life_status) {
@@ -2489,6 +2492,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     const medicationPending = dueMedicines.filter((medicine) => !medicine.status || medicine.status === "pending" || medicine.status === "snoozed").length;
     const medicationMissed = dueMedicines.filter((medicine) => medicine.status === "missed").length;
     const medicationProgress = dueMedicines.length ? Math.round((medicationTaken / dueMedicines.length) * 100) : null;
+    const showMedicationProgress = familyPermissions?.can_view_health === true
+      && medicationLoadState === "success"
+      && !medicationOverviewRevalidating
+      && dueMedicines.length > 0;
     const syncLabel = apiStatus === "connecting"
       ? "正在更新照護資料"
       : apiStatus === "error"
@@ -2534,7 +2541,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       ? apiStatus === "error" ? "授權讀取失敗" : "正在確認授權"
       : !familyPermissions.can_view_health
         ? "未獲授權"
-        : medicationLoadState === "loading"
+        : medicationOverviewRevalidating || medicationLoadState === "loading"
           ? "資料載入中"
           : medicationLoadState === "error"
             ? "資料載入失敗"
@@ -2606,7 +2613,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         <header className="family-section-heading compact"><div><p className="eyebrow">TODAY AT A GLANCE</p><h2 id="family-summary-title">今日摘要</h2></div></header>
         <div className="family-stat-grid" aria-label="長者今日照護摘要">
           <button className="family-stat family-stat-safe mint" aria-label="查看平安回報詳情" onClick={() => setFamilySection("family-alerts")}><span><ShieldCheck /></span><small>平安回報</small><strong>{safetyHeadline}</strong><p>{safetyDetail}{familyPermissions?.can_receive_alerts ? alertsLoadState === "error" ? "；警報讀取失敗" : alertsLoadState === "loading" ? "；警報載入中" : pendingAlerts.length ? `；另有 ${pendingAlerts.length} 件待處理警報` : "；目前載入資料沒有待處理警報" : "；警報未授權"}</p><em>查看安全紀錄<ChevronRight /></em></button>
-          <button className="family-stat family-stat-medication rose" aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><strong>{medicationHeadline}</strong>{medicationProgress != null && <div className="family-medication-progress"><div role="progressbar" aria-label="今日已到期用藥完成進度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={medicationProgress}><span style={{ width: `${medicationProgress}%` }} /></div><small>{medicationProgress}%</small></div>}<p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationLoadState === "loading" ? "正在取得今日用藥" : dueMedicines.length ? `待確認 ${medicationPending}・漏服 ${medicationMissed}` : "尚未到服藥時間的計畫不列入完成率"}</p><em>查看健康與用藥<ChevronRight /></em></button>
+          <button className="family-stat family-stat-medication rose" aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><strong>{medicationHeadline}</strong>{showMedicationProgress && medicationProgress != null && <div className="family-medication-progress"><div role="progressbar" aria-label="今日已到期用藥完成進度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={medicationProgress}><span style={{ width: `${medicationProgress}%` }} /></div><small>{medicationProgress}%</small></div>}<p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationOverviewRevalidating || medicationLoadState === "loading" ? "正在取得今日用藥" : dueMedicines.length ? `待確認 ${medicationPending}・漏服 ${medicationMissed}` : "尚未到服藥時間的計畫不列入完成率"}</p><em>查看健康與用藥<ChevronRight /></em></button>
           <button className="family-stat family-stat-hydration sand" aria-label="查看今日飲水詳情" onClick={() => setFamilySection("family-health")}><span><Droplets /></span><small>今日飲水</small><strong>{hydrationHeadline}</strong><p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得飲水資料" : dailySummaryLoadState === "loading" ? "正在取得今日飲水" : dailySummary?.hydration_total_ml == null ? "本人今天尚無飲水回報" : "資料來自長者本人今日回報"}</p><em>查看生活回報<ChevronRight /></em></button>
           <button className="family-stat family-stat-sleep" aria-label="查看睡眠紀錄詳情" onClick={() => setFamilySection("family-health")}><span><Moon /></span><small>睡眠紀錄</small><strong>{sleepHeadline}</strong><p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得睡眠資料" : dailySummaryLoadState === "loading" ? "正在取得睡眠紀錄" : dailySummary?.sleep_hours == null ? "本人今天尚無睡眠回報" : "資料來自長者本人回報，不代表健康判定"}</p><em>查看生活回報<ChevronRight /></em></button>
         </div>
