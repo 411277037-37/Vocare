@@ -118,14 +118,45 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
     try { await work(); } catch { if (epoch === actionGeneration.current) { const message = "暫時無法完成操作，請稍後再試。"; setError(message); onError(message); } }
     finally { lock.current = false; if (epoch === actionGeneration.current) setBusy(false); }
   }
-  return <><details className="account-menu">{session.role === "senior" ? <summary className="account-menu-summary" aria-label={`帳號與登入：${session.name}`}><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} className="account-menu-avatar" /><span className="account-menu-identity"><strong>{greeting}，{session.name}</strong><small>帳號與登入</small></span><span className="account-menu-chevron" aria-hidden="true">⌄</span></summary> : <summary>帳號與登入</summary>}<header className="account-bar"><strong>{session.isDemo ? "展示模式" : "正式帳號"}・{session.role === "senior" ? "長者" : "家屬"}</strong><span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
-    <ProfileAvatarEditor session={session} name={session.name} />
-    {session.role === "family" && <UiSoundPreference session={session} compact />}
-    {session.role === "family" && seniors.length > 0 && <label>照護對象<select value={selected} onChange={e => setSelected(Number(e.target.value))}>{seniors.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
-    {session.role === "senior" && family.length > 0 && <label>聯絡／授權家屬<select value={familyId} onChange={e => setFamilyId(Number(e.target.value))}>{family.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
-    <button disabled={busy} onClick={() => void action(() => logoutAccount())}>登出</button><button disabled={busy} onClick={() => void action(() => logoutAccount(true))}>登出所有裝置</button>
+  const accountActions = <>
+    <button disabled={busy} onClick={() => void action(() => logoutAccount())}>登出</button>
+    <button disabled={busy} onClick={() => void action(() => logoutAccount(true))}>登出所有裝置</button>
     {demo && session.isDemo && <button disabled={busy} onClick={() => void action(async () => { await logoutAccount(); await enterDemo(session.role === "senior" ? "family" : "senior"); })}>切換展示身分</button>}
-    <details><summary>家屬邀請與綁定</summary>{session.role === "senior" ? <><button disabled={busy} onClick={() => void action(async () => { const epoch = actionGeneration.current; const result = await vocareApi.createInvitation(session, selected); if (epoch === actionGeneration.current) setNewCode(result); })}>建立一小時有效的一次性邀請碼</button>{newCode && <p role="status">邀請碼：{newCode.invitation_code}・有效期限：{new Date(newCode.expires_at).toLocaleString("zh-TW", {timeZone:"Asia/Taipei"})}（台北時間）</p>}<button onClick={() => setReload(n => n + 1)}>重新載入綁定家屬</button><p>家屬接受後，請在既有設定與隱私頁逐項授權。</p></> : <form onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label>長者邀請碼<input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button disabled={busy}>接受邀請</button></form>}</details>
-    {error && <p role="alert">{error}</p>}
-  </header></details>{familyLoadError ? <main className="auth-screen"><p role="alert">家屬綁定讀取失敗，請重新載入。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main> : !familyLoaded ? <main className="auth-screen"><p role="status">正在確認家屬綁定…</p></main> : selected ? children(session, selected, familyId, selectedSeniorName, selectedFamilyName) : <main className="auth-screen"><p>尚無已綁定的長者。請接受長者邀請；綁定後仍需長者逐項授權。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main>}</>;
+  </>;
+  const invitationSettings = <details className="account-invitation-settings"><summary>家屬邀請與綁定</summary>{session.role === "senior" ? <><button disabled={busy} onClick={() => void action(async () => { const epoch = actionGeneration.current; const result = await vocareApi.createInvitation(session, selected); if (epoch === actionGeneration.current) setNewCode(result); })}>建立一小時有效的一次性邀請碼</button>{newCode && <p role="status">邀請碼：{newCode.invitation_code}・有效期限：{new Date(newCode.expires_at).toLocaleString("zh-TW", {timeZone:"Asia/Taipei"})}（台北時間）</p>}<button onClick={() => setReload(n => n + 1)}>重新載入綁定家屬</button><p>家屬接受後，請在既有設定與隱私頁逐項授權。</p></> : <form onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label>長者邀請碼<input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button disabled={busy}>接受邀請</button></form>}</details>;
+  return <>
+    <details className={`account-menu account-menu-${session.role}`}>
+      {session.role === "senior" ? <summary className="account-menu-summary" aria-label={`帳號與登入：${session.name}`}><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} className="account-menu-avatar" /><span className="account-menu-identity"><strong>{greeting}，{session.name}</strong><small>帳號與登入</small></span><span className="account-menu-chevron" aria-hidden="true">⌄</span></summary> : <summary>帳號與登入</summary>}
+      <header className="account-bar">
+        {session.role === "family" ? <>
+          <section className="family-account-section family-account-info" aria-labelledby="family-account-info-title">
+            <h3 id="family-account-info-title">帳號資訊</h3>
+            <strong>{session.isDemo ? "展示模式" : "正式帳號"}・家屬</strong>
+            <span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
+          </section>
+          <ProfileAvatarEditor session={session} name={session.name} />
+          <UiSoundPreference session={session} compact />
+          <section className="family-account-section family-account-care" aria-labelledby="family-account-care-title">
+            <h3 id="family-account-care-title">照護對象</h3>
+            {seniors.length > 0 ? <label htmlFor="family-care-recipient"><span>目前查看</span><select id="family-care-recipient" value={selected} onChange={e => setSelected(Number(e.target.value))}>{seniors.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label> : <p>尚無可查看的照護對象。</p>}
+          </section>
+          <section className="family-account-section family-account-actions" aria-labelledby="family-account-actions-title">
+            <h3 id="family-account-actions-title">帳號操作</h3>
+            <div>{accountActions}</div>
+          </section>
+          {invitationSettings}
+        </> : <>
+          <strong>{session.isDemo ? "展示模式" : "正式帳號"}・長者</strong>
+          <span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
+          <ProfileAvatarEditor session={session} name={session.name} />
+          {family.length > 0 && <label>聯絡／授權家屬<select value={familyId} onChange={e => setFamilyId(Number(e.target.value))}>{family.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
+          {accountActions}
+          {invitationSettings}
+        </>}
+        {error && <p className="account-menu-error" role="alert">{error}</p>}
+      </header>
+    </details>
+    {familyLoadError ? <main className="auth-screen"><p role="alert">家屬綁定讀取失敗，請重新載入。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main> : !familyLoaded ? <main className="auth-screen"><p role="status">正在確認家屬綁定…</p></main> : selected ? children(session, selected, familyId, selectedSeniorName, selectedFamilyName) : <main className="auth-screen"><p>尚無已綁定的長者。請接受長者邀請；綁定後仍需長者逐項授權。</p><button onClick={() => setReload(n => n + 1)}>重新載入</button></main>}
+  </>;
+
 }

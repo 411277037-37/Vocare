@@ -20,4 +20,28 @@
   .ui-sound-preference-icon { width: 44px; height: 44px; }
   .ui-sound-preference .ui-sound-switch, .ui-sound-preference .ui-sound-preview { grid-column: auto; width: 100%; }
 }
+/* Family account menu: keep compact controls readable inside the full-width group. */
+.account-menu-family .ui-sound-preference.is-compact {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  margin: 0;
+}
+.account-menu-family .ui-sound-preference.is-compact .ui-sound-switch {
+  grid-column: 3;
+  grid-row: 1;
+  width: auto;
+  white-space: nowrap;
+}
+.account-menu-family .ui-sound-preference.is-compact .ui-sound-preview {
+  grid-column: 2 / -1;
+  width: 100%;
+}
+@media (max-width: 680px) {
+  .account-menu-family .ui-sound-preference.is-compact { grid-template-columns: 40px minmax(0, 1fr); }
+  .account-menu-family .ui-sound-preference.is-compact .ui-sound-switch,
+  .account-menu-family .ui-sound-preference.is-compact .ui-sound-preview {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+  }
+}
 @media (prefers-reduced-motion: reduce) { .ui-sound-switch span::after { transition: none; } }
