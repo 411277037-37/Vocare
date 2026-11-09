@@ -129,7 +129,8 @@ test('family identity and selected senior name update from real profile lists', 
   assert.equal(container.querySelector('.care-person-card .care-avatar').textContent, '林');
   assert.equal(container.querySelector('.care-person-card strong').textContent, '林奶奶');
 
-  const selector = [...container.querySelectorAll('label')].find(label => label.textContent.includes('照護對象')).querySelector('select');
+  const selector = container.querySelector('#family-care-recipient');
+  assert.ok(selector);
   const callsBeforeSwitch = calls.filter(call => call.url.endsWith('/seniors')).length;
   await act(async () => {
     Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value').set.call(selector, '4');
