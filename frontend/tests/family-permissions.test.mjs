@@ -139,7 +139,7 @@ for (const status of [403, 404]) test(`PATCH ${status} preserves state and displ
 test('PATCH 401 uses existing session refresh then safely expires protected UI', async () => {
   await mount(); patchStatus = 401;
   await act(async () => switches()[0].click());
-  assert.match(container.textContent, /登入 VoCare/);
+  assert.match(container.textContent, /歡迎來到 VoCare/);
   assert.equal(container.querySelector('[data-family-permissions]'), null);
 });
 const familyPermissionFields = [

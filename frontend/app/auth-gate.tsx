@@ -27,7 +27,7 @@ export function AuthGate({ children }: { children: (session: LoginSession, senio
     return () => { active = false; window.removeEventListener("pageshow", restore); };
   }, []);
   if (recovery) return <RecoveryForm link={recovery} onDone={() => setRecovery(null)} />;
-  if (loading) return <main className="auth-screen"><p role="status">正在確認登入狀態…</p></main>;
+  if (loading) return <main className="auth-screen auth-login-screen"><p className="auth-loading-status" role="status">正在確認登入狀態…</p></main>;
   if (!session) return <LoginForm demo={demo} externalError={error} />;
   return <AccountWorkspace key={session.accountId} session={session} demo={demo} onError={setError}>{children}</AccountWorkspace>;
 }
@@ -53,22 +53,29 @@ export function LoginForm({ demo, externalError = "" }: { demo: boolean; externa
     finally { lock.current = false; setBusy(false); }
   }
   if (forgot) return <RecoveryForm onDone={() => setForgot(false)} />;
-  return <main className="auth-screen"><section className="auth-card"><p className="eyebrow">VoCare</p><h1>{register ? "建立帳號" : "登入 VoCare"}</h1><p>使用 VoCare 後端帳號登入。網站平台登入與此帳號分開。</p>
-    <form onSubmit={e => { e.preventDefault(); void submit(() => register ? registerAccount({ name, email, password, role }).then(result => { setSent(true); setNotice(result.message); }) : loginAccount(email, password)); }}>
-      {register && <><label>姓名<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} /></label><label>註冊身分<select value={role} onChange={e => setRole(e.target.value as "senior" | "family")}><option value="senior">長者</option><option value="family">家屬</option></select></label></>}
-      <label>Email<input required type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label>
-      <label>密碼<input required type={visible ? "text" : "password"} minLength={register ? 10 : 1} maxLength={128} autoComplete={register ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} /></label>
-      <button type="button" className="secondary-wide" aria-label={visible ? "隱藏密碼" : "顯示密碼"} onClick={() => setVisible(!visible)}>{visible ? "隱藏密碼" : "顯示密碼"}</button>
-      {register && <p>密碼需 10–128 字元。Email 尚未驗證；家屬需接受長者邀請並獲授權。</p>}
-      {error && <p role="alert">{error}</p>}
-      <button className="primary-wide" disabled={busy}>{busy ? "處理中…" : register ? "註冊" : "登入"}</button>
+  return <main className="auth-screen auth-login-screen"><section className={"auth-card auth-login-card" + (register ? " is-register" : "")}>
+    <header className="auth-card-heading">
+      <span className="auth-brand-logo" aria-hidden="true" />
+      <p className="auth-brand-kicker">VoCare 智慧陪伴</p>
+      <h1>{register ? "建立帳號" : "歡迎來到 VoCare"}</h1>
+      <p className="auth-card-subtitle">{register ? "建立專屬帳號，開始安心的陪伴與照護。" : "智慧陪伴，讓每一份關心都更靠近。"}</p>
+    </header>
+    <form className="auth-form" onSubmit={e => { e.preventDefault(); void submit(() => register ? registerAccount({ name, email, password, role }).then(result => { setSent(true); setNotice(result.message); }) : loginAccount(email, password)); }}>
+      {register && <><label className="auth-field" htmlFor="auth-name">姓名<input id="auth-name" required maxLength={80} value={name} onChange={e => setName(e.target.value)} /></label><label className="auth-field" htmlFor="auth-role">註冊身分<select id="auth-role" value={role} onChange={e => setRole(e.target.value as "senior" | "family")}><option value="senior">長者</option><option value="family">家屬</option></select></label></>}
+      <label className="auth-field" htmlFor="auth-email">Email<input id="auth-email" required type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label>
+      <div className="auth-field"><label htmlFor="auth-password">密碼</label><div className="auth-password-control"><input id="auth-password" required type={visible ? "text" : "password"} minLength={register ? 10 : 1} maxLength={128} autoComplete={register ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} /><button type="button" className="auth-password-toggle" aria-label={visible ? "隱藏密碼" : "顯示密碼"} onClick={() => setVisible(!visible)}>{visible ? "隱藏密碼" : "顯示密碼"}</button></div></div>
+      {register && <p className="auth-form-note">密碼需 10–128 字元。Email 尚未驗證；家屬需接受長者邀請並獲授權。</p>}
+      {error && <p className="auth-feedback is-error" role="alert">{error}</p>}
+      <button className="auth-submit-button primary-wide" disabled={busy}>{busy ? "處理中…" : register ? "註冊" : "登入"}</button>
     </form>
-    {notice && <p role="status">{notice}</p>}
-    {sent && <button className="secondary-wide" disabled={busy} onClick={() => void submit(async () => { const result = await accountAction("email-verification/request", { email }); setNotice(result.message); })}>重新寄送驗證信</button>}
-    <button className="secondary-wide" disabled={busy} onClick={() => setForgot(true)}>忘記密碼</button>
-    <button className="secondary-wide" disabled={busy} onClick={() => void submit(async () => { const result = await accountAction("email-verification/request", { email }); setNotice(result.message); })}>寄送 Email 驗證信</button>
-    <button className="secondary-wide" disabled={busy} onClick={() => { setRegister(!register); setError(""); }}>{register ? "已有帳號，登入" : "建立長者／家屬帳號"}</button>
-    {demo && <div className="demo-login"><h2>展示模式</h2><button className="secondary-wide" disabled={busy} onClick={() => void submit(() => enterDemo("senior"))}>進入展示模式：長者</button><button className="secondary-wide" disabled={busy} onClick={() => void submit(() => enterDemo("family"))}>進入展示模式：家屬</button></div>}
+    {notice && <p className="auth-feedback is-success" role="status">{notice}</p>}
+    <div className="auth-secondary-actions">
+      {sent && <button className="auth-text-button" disabled={busy} onClick={() => void submit(async () => { const result = await accountAction("email-verification/request", { email }); setNotice(result.message); })}>重新寄送驗證信</button>}
+      <button className="auth-text-button" disabled={busy} onClick={() => setForgot(true)}>忘記密碼</button>
+      <button className="auth-text-button" disabled={busy} onClick={() => void submit(async () => { const result = await accountAction("email-verification/request", { email }); setNotice(result.message); })}>寄送 Email 驗證信</button>
+      <button className="auth-text-button is-emphasized" disabled={busy} onClick={() => { setRegister(!register); setError(""); }}>{register ? "已有帳號，登入" : "建立長者／家屬帳號"}</button>
+    </div>
+    {demo && <section className="demo-login" aria-labelledby="demo-login-title"><div><p className="auth-brand-kicker">DEMO</p><h2 id="demo-login-title">展示模式</h2></div><p>快速體驗介面，不會使用正式照護資料。</p><div className="demo-login-actions"><button className="auth-demo-button" disabled={busy} onClick={() => void submit(() => enterDemo("senior"))}>進入展示模式：長者</button><button className="auth-demo-button" disabled={busy} onClick={() => void submit(() => enterDemo("family"))}>進入展示模式：家屬</button></div></section>}
   </section></main>;
 }
 

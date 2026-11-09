@@ -20,15 +20,15 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
   const page = senior.page;
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "登入 VoCare", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "歡迎來到 VoCare", exact: true })).toBeVisible();
   await page.evaluate(async () => {
     await Promise.all([
-      document.fonts.load('650 16px "Source Han Sans TW"', "登入 VoCare"),
+      document.fonts.load('650 16px "Source Han Sans TW"', "歡迎來到 VoCare"),
       document.fonts.load('825 54px "Source Han Serif TW"', "今天過得好嗎？"),
     ]);
     await document.fonts.ready;
   });
-  const loginHeading = await styleOf(page.getByRole("heading", { name: "登入 VoCare", exact: true }));
+  const loginHeading = await styleOf(page.getByRole("heading", { name: "歡迎來到 VoCare", exact: true }));
   const loginButton = await styleOf(page.getByRole("button", { name: "登入", exact: true }));
   expect(loginHeading.family).toContain("Source Han Sans TW");
   expect(loginButton.family).toContain("Source Han Sans TW");

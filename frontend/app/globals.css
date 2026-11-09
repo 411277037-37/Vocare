@@ -733,6 +733,244 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .account-bar summary { cursor: pointer; min-height: 44px; padding: 10px; }
 .auth-screen :focus-visible, .account-bar :focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }
 
+
+/* Login and account-recovery surfaces stay isolated from authenticated workspaces. */
+.auth-login-screen {
+  --auth-blue: #427a99;
+  --auth-blue-dark: #2f617b;
+  --auth-blue-soft: #edf4f6;
+  --auth-ink: #243e52;
+  --auth-muted: #526a78;
+  --auth-line: rgba(66, 122, 153, .22);
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(22px, 4vw, 48px) 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--auth-ink);
+  background-color: #f7f3ea;
+  background-image:
+    linear-gradient(105deg, rgba(247, 243, 234, .34), rgba(255, 253, 248, .1)),
+    radial-gradient(circle at 42% 16%, rgba(255, 255, 255, .3), transparent 52%),
+    url("/vocare-login-floral.jpg");
+  background-repeat: no-repeat;
+  background-position: center, center, center 70%;
+  background-size: cover, cover, cover;
+}
+.auth-loading-status {
+  margin: auto;
+  padding: 14px 20px;
+  border: 1px solid rgba(66, 122, 153, .16);
+  border-radius: 16px;
+  background: rgba(255, 253, 248, .94);
+  box-shadow: 0 16px 42px rgba(46, 69, 75, .12);
+  color: var(--auth-ink);
+}
+.auth-login-card {
+  width: min(450px, 100%);
+  min-width: 0;
+  margin-block: auto;
+  padding: clamp(26px, 4vw, 38px);
+  border: 1px solid rgba(115, 140, 143, .24);
+  border-radius: 27px;
+  background: rgba(255, 253, 248, .96);
+  box-shadow: 0 28px 80px rgba(43, 62, 65, .17), 0 6px 22px rgba(66, 122, 153, .08);
+  overflow-wrap: anywhere;
+}
+.auth-login-card.is-register { width: min(470px, 100%); }
+.auth-card-heading { margin-bottom: 24px; text-align: center; }
+.auth-brand-logo {
+  display: block;
+  width: 72px;
+  height: 58px;
+  margin: 0 auto 10px;
+  background: url("/vocare-logo-transparent.png") center / contain no-repeat;
+}
+.auth-brand-kicker {
+  margin: 0 0 8px;
+  color: #3d718d;
+  font-size: var(--font-size-helper);
+  font-weight: var(--font-weight-action);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.auth-login-card .auth-card-heading h1 {
+  margin: 0;
+  color: var(--auth-ink);
+  font-size: clamp(2rem, 4vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.auth-card-subtitle {
+  margin: 12px auto 0;
+  max-width: 28rem;
+  color: var(--auth-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.auth-form { display: grid; gap: 17px; }
+.auth-login-card .auth-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: #29495d;
+  font-size: 1rem;
+  font-weight: var(--font-weight-action);
+}
+.auth-login-card .auth-field input,
+.auth-login-card .auth-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 1px solid #c8d8dd;
+  border-radius: 14px;
+  background: rgba(247, 250, 249, .96);
+  color: var(--auth-ink);
+  font-size: 1rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.auth-login-card .auth-field input:hover,
+.auth-login-card .auth-field select:hover { border-color: #91afbd; }
+.auth-login-card .auth-field input:focus,
+.auth-login-card .auth-field select:focus {
+  border-color: var(--auth-blue);
+  background: #fffefa;
+  box-shadow: 0 0 0 4px rgba(66, 122, 153, .16);
+  outline: 0;
+}
+.auth-password-control { position: relative; min-width: 0; }
+.auth-login-card .auth-password-control input { padding-right: 104px; }
+.auth-login-card .auth-password-toggle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: auto;
+  min-width: 88px;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 10px;
+  background: #e5eff2;
+  color: #315f78;
+  font-size: .9rem;
+}
+.auth-login-card .auth-password-toggle:hover { background: #d8e8ed; }
+.auth-form-note {
+  margin: -2px 0 0;
+  color: var(--auth-muted);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.auth-login-card .auth-submit-button {
+  min-height: 56px;
+  margin: 2px 0 0;
+  border: 1px solid var(--auth-blue);
+  border-radius: 15px;
+  background: var(--auth-blue);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(66, 122, 153, .22);
+  font-size: 1.05rem;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.auth-login-card .auth-submit-button:hover:not(:disabled) {
+  border-color: var(--auth-blue-dark);
+  background: var(--auth-blue-dark);
+  box-shadow: 0 12px 26px rgba(47, 97, 123, .26);
+  transform: translateY(-1px);
+}
+.auth-login-card button:disabled { opacity: .55; cursor: wait; }
+.auth-secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(66, 122, 153, .13);
+}
+.auth-login-card .auth-text-button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #3a657d;
+  font-size: .92rem;
+  line-height: 1.4;
+}
+.auth-login-card .auth-text-button:hover:not(:disabled) { background: var(--auth-blue-soft); color: #274e64; }
+.auth-login-card .auth-text-button.is-emphasized { color: #294f67; text-decoration: underline; text-underline-offset: 4px; }
+.auth-feedback {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 13px;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.auth-feedback.is-error { border: 1px solid #d9aaa3; background: #f9ece8; color: #713a34; }
+.auth-feedback.is-success { border: 1px solid #b9d2c0; background: #eaf3ed; color: #315c40; }
+.demo-login {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #cadadd;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(234, 243, 247, .86), rgba(229, 239, 233, .7));
+}
+.demo-login .auth-brand-kicker { margin-bottom: 3px; }
+.demo-login h2 { margin: 0; color: var(--auth-ink); font-size: 1.12rem; }
+.demo-login > p { margin: 0; color: var(--auth-muted); font-size: .88rem; line-height: 1.5; }
+.demo-login-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.auth-login-card .auth-demo-button,
+.auth-login-card .auth-return-button {
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #a8c2cd;
+  border-radius: 13px;
+  background: rgba(255, 253, 248, .9);
+  color: #315f78;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.auth-login-card .auth-demo-button:hover:not(:disabled),
+.auth-login-card .auth-return-button:hover:not(:disabled) { border-color: #6f9bae; background: #edf4f6; }
+.auth-recovery-card { width: min(450px, 100%); }
+.auth-login-card .auth-return-button { width: 100%; margin-top: 16px; }
+.auth-login-screen :focus-visible { outline: 3px solid #315f78; outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .auth-login-screen {
+    padding: 18px 12px;
+    align-items: flex-start;
+    background-image:
+      linear-gradient(180deg, rgba(255, 253, 248, .22), rgba(247, 243, 234, .52)),
+      url("/vocare-login-floral.jpg");
+    background-position: center, 58% 66%;
+    background-size: cover, cover;
+  }
+  .auth-login-card { margin-block: auto; padding: 26px 22px; border-radius: 24px; }
+}
+
+@media (max-width: 440px) {
+  .auth-login-card { padding: 24px 18px; border-radius: 22px; }
+  .auth-brand-logo { width: 64px; height: 52px; }
+  .auth-login-card .auth-card-heading h1 { font-size: 1.9rem; }
+  .auth-secondary-actions, .demo-login-actions { grid-template-columns: 1fr; }
+  .auth-secondary-actions { gap: 1px; }
+}
+
+@media (max-height: 720px) {
+  .auth-login-screen { align-items: flex-start; }
+}
+
 .account-menu { position: fixed; top: 16px; right: 24px; left: auto; transform: none; z-index: 26; max-width: calc(100% - 24px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
 .account-menu > summary { min-height: 44px; padding: 12px 18px; cursor: pointer; }
 .account-menu[open] { width: min(720px, calc(100% - 24px)); max-height: 80svh; overflow-y: auto; }
