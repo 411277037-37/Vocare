@@ -19,17 +19,17 @@ test("auth: wrong password, me role, reload refresh and logout", async ({ world 
   await refresh;
   await accountMenu(page);
   await page.getByRole("button", { name: "登出", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "歡迎來到 VoCare" })).toBeVisible();
   await expect(page.getByText("正式帳號・長者", { exact: true })).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "歡迎來到 VoCare" })).toBeVisible();
 });
 
 test("accessibility: login, companion, keyboard dialog and reduced motion", async ({ world }) => {
   const user = await world.account();
   const page = user.page;
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "歡迎來到 VoCare" })).toBeVisible();
   const scan = async () => {
     const result = await new AxeBuilder({ page }).analyze();
     mkdirSync("e2e-artifacts", { recursive: true });
@@ -725,11 +725,11 @@ test("logout-all: previous API session and browser refresh are rejected", async 
   await accountMenu(user.page);
   const revoked = user.page.waitForResponse(r => r.url().endsWith("/auth/logout-all") && r.status() === 204);
   await user.page.getByRole("button", { name: "登出所有裝置", exact: true }).click();
-  await expect(user.page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  await expect(user.page.getByRole("heading", { name: "歡迎來到 VoCare" })).toBeVisible();
   await revoked;
   expect((await api("auth/me", user.token)).status).toBe(401);
   await user.page.reload();
-  await expect(user.page.getByRole("heading", { name: "登入 VoCare" })).toBeVisible();
+  await expect(user.page.getByRole("heading", { name: "歡迎來到 VoCare" })).toBeVisible();
 });
 
 test("auth: expired access is refreshed by real backend; local role is untrusted", async ({ world }) => {
@@ -759,7 +759,7 @@ test("auth: expired access is refreshed by real backend; local role is untrusted
   await refreshed;
   await accountMenu(user.page);
   await expect(user.page.getByText("正式帳號・長者", { exact: true })).toBeVisible();
-  await expect(user.page.getByRole("heading", { name: "登入 VoCare" })).toHaveCount(0);
+  await expect(user.page.getByRole("heading", { name: "歡迎來到 VoCare" })).toHaveCount(0);
 });
 
 test("medication plans: authorized family edits and deactivates without deleting history", async ({ world }) => {

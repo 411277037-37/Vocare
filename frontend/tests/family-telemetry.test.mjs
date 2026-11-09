@@ -134,6 +134,6 @@ test('actual account switch and logout clear telemetry and pending responses', a
   held = true; release = []; await refresh();
   await act(async () => { await auth.logoutAccount(); });
   await act(async () => release.forEach(resolve => resolve()));
-  assert.match(container.textContent, /登入 VoCare/);
+  assert.match(container.textContent, /歡迎來到 VoCare/);
   assert.doesNotMatch(container.textContent, /37%|23\.45678/);
 });

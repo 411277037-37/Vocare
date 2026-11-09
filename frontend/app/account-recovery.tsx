@@ -43,14 +43,15 @@ export function RecoveryForm({ link, onDone }: { link?: Link; onDone: () => void
     } catch (error) { setError(error instanceof Error ? error.message : "操作失敗，請稍後重試"); }
     finally { lock.current = false; setBusy(false); }
   }
-  return <main className="auth-screen"><section className="auth-card"><h1>{title}</h1>
-    {!done && <form onSubmit={e => { e.preventDefault(); void submit(); }}>
-      {!link && <label>Email<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>}
-      {reset && <><label>新密碼（10 至 128 字元）<input type={visible ? "text" : "password"} required minLength={10} maxLength={128} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label><button type="button" className="secondary-wide" aria-label={visible ? "隱藏密碼" : "顯示密碼"} onClick={() => setVisible(!visible)}>{visible ? "隱藏密碼" : "顯示密碼"}</button></>}
-      {link && !reset && <p>請確認要驗證這封信所屬的 Email。</p>}
-      <button className="primary-wide" disabled={busy}>{busy ? "處理中…" : link ? "確認" : "寄送重設連結"}</button>
+  return <main className="auth-screen auth-login-screen"><section className="auth-card auth-login-card auth-recovery-card">
+    <header className="auth-card-heading"><span className="auth-brand-logo" aria-hidden="true" /><p className="auth-brand-kicker">VoCare 帳號安全</p><h1>{title}</h1><p className="auth-card-subtitle">依照畫面指示完成帳號驗證，繼續使用安心陪伴服務。</p></header>
+    {!done && <form className="auth-form" onSubmit={e => { e.preventDefault(); void submit(); }}>
+      {!link && <label className="auth-field" htmlFor="recovery-email">Email<input id="recovery-email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>}
+      {reset && <div className="auth-field"><label htmlFor="recovery-password">新密碼（10 至 128 字元）</label><div className="auth-password-control"><input id="recovery-password" type={visible ? "text" : "password"} required minLength={10} maxLength={128} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /><button type="button" className="auth-password-toggle" aria-label={visible ? "隱藏密碼" : "顯示密碼"} onClick={() => setVisible(!visible)}>{visible ? "隱藏密碼" : "顯示密碼"}</button></div></div>}
+      {link && !reset && <p className="auth-form-note">請確認要驗證這封信所屬的 Email。</p>}
+      <button className="auth-submit-button primary-wide" disabled={busy}>{busy ? "處理中…" : link ? "確認" : "寄送重設連結"}</button>
     </form>}
-    {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
-    <button className="secondary-wide" disabled={busy} onClick={() => { clearRecoveryLink(); onDone(); }}>返回登入</button>
+    {message && <p className="auth-feedback is-success" role="status">{message}</p>}{error && <p className="auth-feedback is-error" role="alert">{error}</p>}
+    <button className="auth-return-button" disabled={busy} onClick={() => { clearRecoveryLink(); onDone(); }}>返回登入</button>
   </section></main>;
 }

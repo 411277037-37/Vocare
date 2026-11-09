@@ -75,13 +75,13 @@ test('failed refresh clears protected UI and never tries demo', async () => {
   assert.match(container.textContent, /敏感通話紀錄/);
   refreshFail = true;
   await act(async () => { await auth.recoverSession().catch(() => {}); });
-  assert.match(container.textContent, /登入 VoCare/); assert.doesNotMatch(container.textContent, /敏感通話紀錄/);
+  assert.match(container.textContent, /歡迎來到 VoCare/); assert.doesNotMatch(container.textContent, /敏感通話紀錄/);
   assert.equal(requests.filter(r => r.url.endsWith('/demo')).length, 0);
 });
 test('logout clears all protected UI and calls the backend revoke endpoint', async () => {
   await mount(AuthGate, { children: () => createElement('p', null, '敏感聯絡電話') });
   await click('登出');
-  assert.match(container.textContent, /登入 VoCare/); assert.doesNotMatch(container.textContent, /敏感聯絡電話/);
+  assert.match(container.textContent, /歡迎來到 VoCare/); assert.doesNotMatch(container.textContent, /敏感聯絡電話/);
   assert.ok(requests.some(r => r.url.endsWith('/logout')));
 });
 test('concurrent refresh shares one request', async () => {
