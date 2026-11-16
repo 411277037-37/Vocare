@@ -36,7 +36,9 @@ type FamilyAlertCenterProps = {
   authorized: boolean | null | "error";
   updatingAlertId: number | null;
   onRetry: () => void;
-  onUpdate: (alert: ApiAlert, status: "acknowledged" | "resolved") => void | Promise<void>;
+  onUpdate: (alert: ApiAlert, status: "acknowledged" | "resolved") => boolean | Promise<boolean>;
+  requestedAlertId?: number | null;
+  onRequestedAlertHandled?: () => void;
 };
 
 const typeLabels: Record<ApiAlert["alert_type"], string> = {
@@ -59,6 +61,14 @@ const statusLabels: Record<ApiAlert["status"], string> = {
   resolved: "已處理",
 };
 
+const nextStepLabels: Record<ApiAlert["alert_type"], string> = {
+  medication: "建議先聯絡長者，確認是否已服藥及是否需要協助。請勿自行建議補服或調整劑量。",
+  check_in: "建議先聯絡長者或身邊可信任的人，確認目前是否仍需要協助。",
+  health: "建議先聯絡長者了解本人回報的狀況；若有急迫危險，請立即尋求專業協助。",
+  fall: "建議先聯絡長者或現場可信任的人，確認是否需要進一步協助。",
+  device: "建議先查看裝置最後回報時間，再聯絡長者確認設備與照護狀況。",
+};
+
 function AlertIcon({ type }: { type: ApiAlert["alert_type"] }) {
   if (type === "medication") return <Pill aria-hidden="true" />;
   if (type === "device") return <Wifi aria-hidden="true" />;
@@ -74,15 +84,20 @@ export function FamilyAlertCenter({
   updatingAlertId,
   onRetry,
   onUpdate,
+  requestedAlertId = null,
+  onRequestedAlertHandled,
 }: FamilyAlertCenterProps) {
   const [statusFilter, setStatusFilter] = useState<SafetyEventStatusFilter>("all");
   const [typeFilter, setTypeFilter] = useState<SafetyEventTypeFilter>("all");
   const [sort, setSort] = useState<SafetyEventSort>("priority");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
-  const [selectedAlertId, setSelectedAlertId] = useState<number | null>(null);
+  const [selectedAlertId, setSelectedAlertId] = useState<number | null>(requestedAlertId);
+  const [confirmResolution, setConfirmResolution] = useState(false);
+  const confirmCancelRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const detailDialogRef = useRef<HTMLElement>(null);
+  const pageHeadingRef = useRef<HTMLHeadingElement>(null);
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
 
   const presentTypes = useMemo(() => new Set(alerts.map((alert) => alert.alert_type)), [alerts]);
@@ -105,8 +120,13 @@ export function FamilyAlertCenter({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        if (confirmResolution) {
+          setConfirmResolution(false);
+          return;
+        }
         setSelectedAlertId(null);
-        queueMicrotask(() => returnFocusRef.current?.focus());
+        onRequestedAlertHandled?.();
+        queueMicrotask(() => (returnFocusRef.current?.isConnected ? returnFocusRef.current : pageHeadingRef.current)?.focus());
         return;
       }
       if (event.key !== "Tab" || !detailDialogRef.current) return;
@@ -126,7 +146,11 @@ export function FamilyAlertCenter({
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [selectedAlert]);
+  }, [confirmResolution, onRequestedAlertHandled, selectedAlert]);
+
+  useEffect(() => {
+    if (confirmResolution) confirmCancelRef.current?.focus();
+  }, [confirmResolution]);
 
   const updateStatusFilter = (value: SafetyEventStatusFilter) => {
     setStatusFilter(value);
@@ -139,13 +163,16 @@ export function FamilyAlertCenter({
     setQuery("");
     setPage(1);
   };
-  const openDetails = (alert: ApiAlert, event: ReactMouseEvent<HTMLButtonElement>) => {
+  const openDetails = (alert: ApiAlert, event: ReactMouseEvent<HTMLButtonElement>, confirmResolve = false) => {
     returnFocusRef.current = event.currentTarget;
     setSelectedAlertId(alert.id);
+    setConfirmResolution(confirmResolve);
   };
   const closeDetails = () => {
+    setConfirmResolution(false);
     setSelectedAlertId(null);
-    queueMicrotask(() => returnFocusRef.current?.focus());
+    onRequestedAlertHandled?.();
+    queueMicrotask(() => (returnFocusRef.current?.isConnected ? returnFocusRef.current : pageHeadingRef.current)?.focus());
   };
   const handleDialogClick = (event: ReactMouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) closeDetails();
@@ -168,7 +195,7 @@ export function FamilyAlertCenter({
 
   return <section className="family-alert-center" aria-labelledby="family-alert-page-title">
     <header className="family-alert-page-heading">
-      <div><p className="eyebrow">ALERTS &amp; EVENTS</p><h1 id="family-alert-page-title">警報與事件</h1><p>查看長者的照護警報、求助紀錄與事件處理狀態。</p></div>
+      <div><p className="eyebrow">ALERTS &amp; EVENTS</p><h1 ref={pageHeadingRef} id="family-alert-page-title" tabIndex={-1}>警報與事件</h1><p>查看長者的照護警報、求助紀錄與事件處理狀態。</p></div>
     </header>
 
     <section className="family-alert-stats" aria-label="警報統計摘要">
@@ -212,14 +239,13 @@ export function FamilyAlertCenter({
         <div className="family-alert-list">
           {pagedAlerts.items.length ? pagedAlerts.items.map((alert) => {
             const updating = updatingAlertId === alert.id;
-            const nextStatus = alert.status === "open" ? "acknowledged" : "resolved";
             return <article className={`family-alert-row severity-${alert.severity} status-${alert.status}`} key={alert.id}>
               <span className="family-alert-row-icon"><AlertIcon type={alert.alert_type} /></span>
               <div className="family-alert-row-content">
                 <div className="family-alert-row-meta"><span className="family-alert-type">{typeLabels[alert.alert_type]}</span><span className={`family-alert-severity severity-${alert.severity}`}>{severityLabels[alert.severity]}</span><time dateTime={alert.created_at}>{formatSafetyEventDateTime(alert.created_at)}</time><span className={`family-alert-status status-${alert.status}`} aria-label={`事件狀態：${statusLabels[alert.status]}`}>{statusLabels[alert.status]}</span></div>
                 <strong>{alert.title}</strong><p>{alert.message}</p><small>事件編號 #{alert.id}</small>
               </div>
-              <div className="family-alert-row-actions"><button type="button" onClick={(event) => openDetails(alert, event)}>查看詳情</button>{alert.status === "resolved" ? <button type="button" className="is-complete" disabled><Check aria-hidden="true" />已處理</button> : <button type="button" className="is-primary" disabled={updating} onClick={() => void onUpdate(alert, nextStatus)}>{updating ? "儲存中…" : alert.status === "open" ? "我已查看" : "標示已處理"}</button>}</div>
+              <div className="family-alert-row-actions"><button type="button" onClick={(event) => openDetails(alert, event)}>查看詳情</button>{alert.status === "resolved" ? <button type="button" className="is-complete" disabled><Check aria-hidden="true" />已處理</button> : alert.status === "open" ? <button type="button" className="is-primary" disabled={updating} onClick={() => void onUpdate(alert, "acknowledged")}>{updating ? "儲存中…" : "標記為已查看"}</button> : <button type="button" className="is-primary" disabled={updating} onClick={(event) => openDetails(alert, event, true)}>{updating ? "儲存中…" : "標記已處理"}</button>}</div>
             </article>;
           }) : <div className="family-alert-state is-empty" role="status"><ShieldCheck aria-hidden="true" /><div><strong>{alerts.length ? "目前篩選沒有符合的事件" : "目前沒有警報紀錄"}</strong><p>{alerts.length ? "請調整篩選條件或重設篩選。" : "這代表本次成功載入的完整清單目前沒有事件。"}</p></div>{filtersActive && <button type="button" onClick={resetFilters}>重設篩選</button>}</div>}
         </div>
@@ -233,8 +259,10 @@ export function FamilyAlertCenter({
         <div className="family-alert-detail-status"><span className={`family-alert-severity severity-${selectedAlert.severity}`}>{severityLabels[selectedAlert.severity]}</span><span className={`family-alert-status status-${selectedAlert.status}`}>{statusLabels[selectedAlert.status]}</span></div>
         <section><small>{typeLabels[selectedAlert.alert_type]}・事件編號 #{selectedAlert.id}</small><h3>{selectedAlert.title}</h3><p>{selectedAlert.message}</p></section>
         <dl><div><dt>發生時間</dt><dd>{formatSafetyEventDateTime(selectedAlert.created_at)}</dd></div><div><dt>目前狀態</dt><dd>{statusLabels[selectedAlert.status]}</dd></div>{selectedAlert.handled_at && <div><dt>最近狀態更新</dt><dd>{formatSafetyEventDateTime(selectedAlert.handled_at)}</dd></div>}</dl>
-        <p className="family-alert-detail-note">目前 API 僅提供最近一次狀態與更新時間，不會推測不存在的處理歷程。</p>
-        <footer><button type="button" onClick={closeDetails}>返回事件清單</button>{selectedAlert.status !== "resolved" && <button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={() => void onUpdate(selectedAlert, selectedAlert.status === "open" ? "acknowledged" : "resolved")}>{updatingAlertId === selectedAlert.id ? "儲存中…" : selectedAlert.status === "open" ? "我已查看" : "標示已處理"}</button>}</footer>
+        <div className="family-alert-next-step"><strong>建議下一步</strong><p>{nextStepLabels[selectedAlert.alert_type]}</p></div>
+        <p className="family-alert-detail-note">標記為已查看不代表事件已處理或長者已確認安全，只會保存查看紀錄。目前 API 僅提供最近一次狀態與更新時間。</p>
+        {confirmResolution && selectedAlert.status === "acknowledged" && <div className="family-alert-resolution-confirm" role="alert"><strong>確認將此事件標記為已處理？</strong><p>這會透過既有警報 API 將事件結案；請先確認已完成必要的聯絡或處置。</p><div><button ref={confirmCancelRef} type="button" onClick={() => setConfirmResolution(false)}>取消</button><button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={async () => { if (await onUpdate(selectedAlert, "resolved")) setConfirmResolution(false); }}>{updatingAlertId === selectedAlert.id ? "儲存中…" : "確認標記已處理"}</button></div></div>}
+        <footer><button type="button" onClick={closeDetails}>返回事件清單</button>{selectedAlert.status === "open" && <button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={() => void onUpdate(selectedAlert, "acknowledged")}>{updatingAlertId === selectedAlert.id ? "儲存中…" : "標記為已查看"}</button>}{selectedAlert.status === "acknowledged" && !confirmResolution && <button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={() => setConfirmResolution(true)}>{updatingAlertId === selectedAlert.id ? "儲存中…" : "標記已處理"}</button>}</footer>
       </aside>
     </div>}
   </section>;
