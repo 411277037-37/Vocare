@@ -56,6 +56,12 @@ function installFetch() {
     if (url.includes('/weekly-trend')) return Response.json(null);
     if (url.includes('/reminders?')) return Response.json(overviewReminders);
     if (url.includes('/messages?')) return Response.json(overviewMessages);
+    if (/\/alerts\/\d+$/.test(String(url)) && options?.method === 'PATCH') {
+      const id = Number(String(url).split('/').at(-1));
+      const body = JSON.parse(options.body);
+      overviewAlerts = overviewAlerts.map(alert => alert.id === id ? {...alert, status: body.status, handled_by_family_member_id: body.family_member_id, handled_at: '2026-10-25T05:00:00Z'} : alert);
+      return Response.json(overviewAlerts.find(alert => alert.id === id));
+    }
     if (url.endsWith('/seniors/3/alerts')) return alertsGetFail ? Response.json({error: {message: 'synthetic alerts read failure'}}, {status: 503}) : Response.json(overviewAlerts);
     if (url.endsWith('/check-ins') && options?.method === 'POST') {
       if (checkInPostFail) return Response.json({error: {message: 'synthetic failure'}}, {status: 503});
@@ -267,7 +273,8 @@ test('family care overview follows the care, attention, summary and daily contex
   const attentionItems = [...overview.querySelectorAll('.family-attention-item')];
   assert.equal(attentionItems.length, 3);
   assert.equal(attentionItems[0].querySelector('strong').textContent, '優先查看的安全事件');
-  assert.match(overview.textContent, /本人已回報平安.*450 ml.*7.5 小時.*電量 37%/s);
+  assert.match(overview.textContent, /累積待處理 3 件.*本人已回報平安.*450 ml.*7.5 小時.*電量 37%/s);
+  assert.match(overview.querySelector('.family-log-panel').textContent, /安全警報.*本人平安回報/s);
   assert.match(overview.querySelector('.family-summary-panel').textContent, /行程與提醒.*用餐回報.*裝置最後回報/s);
   assert.doesNotMatch(overview.querySelector('.family-summary-panel').textContent, /今日飲水|睡眠紀錄/);
   assert.equal(attentionItems[0].querySelector('.family-attention-actions').querySelectorAll('button').length, 2);
@@ -278,6 +285,35 @@ test('family care overview follows the care, attention, summary and daily contex
   assert.equal(acknowledged.querySelectorAll('.family-attention-actions button').length, 1);
   assert.doesNotMatch(overview.querySelector('.family-attention-section').textContent, /已結案事件不列入關注/);
   assert.match(overview.querySelector('.family-log-panel').textContent, /收到警報/);
+});
+
+test('family overview opens the matching alert and keeps acknowledgement separate from confirmed resolution', async () => {
+  role = 'family';
+  permissions = {...completeFamilyPermissions(true)};
+  overviewAlerts = [{
+    id: 71, senior_id: 3, alert_type: 'medication', severity: 'warning', title: '待確認用藥警報',
+    message: '真實事件內容', status: 'open', handled_by_family_member_id: null, handled_at: null,
+    created_at: '2026-10-25T04:00:00Z',
+  }];
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  const preview = container.querySelector('.family-attention-item');
+  await act(async () => [...preview.querySelectorAll('button')].find(button => button.textContent === '查看詳情').click());
+  let dialog = container.querySelector('.family-alert-detail');
+  assert.ok(dialog);
+  assert.match(dialog.textContent, /待確認用藥警報.*建議先聯絡長者.*已查看不代表事件已處理/s);
+  await act(async () => [...dialog.querySelectorAll('button')].find(button => button.textContent === '標記為已查看').click());
+  assert.equal(overviewAlerts[0].status, 'acknowledged');
+  assert.match(dialog.textContent, /已查看・待處理/);
+  await act(async () => [...dialog.querySelectorAll('button')].find(button => button.textContent === '標記已處理').click());
+  assert.match(dialog.textContent, /確認將此事件標記為已處理/);
+  await act(async () => [...dialog.querySelectorAll('button')].find(button => button.textContent === '取消').click());
+  assert.equal(overviewAlerts[0].status, 'acknowledged');
+  assert.doesNotMatch(dialog.textContent, /確認將此事件標記為已處理/);
+  await act(async () => [...dialog.querySelectorAll('button')].find(button => button.textContent === '標記已處理').click());
+  await act(async () => [...dialog.querySelectorAll('button')].find(button => button.textContent === '確認標記已處理').click());
+  assert.equal(overviewAlerts[0].status, 'resolved');
+  dialog = container.querySelector('.family-alert-detail');
+  assert.match(dialog.textContent, /已處理/);
 });
 
 test('family overview medication progress includes only truly due schedule records', async () => {
@@ -303,7 +339,7 @@ test('family overview medication progress includes only truly due schedule recor
   ];
   await act(async () => root.render(createElement(AuthenticatedPage)));
   const medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
-  assert.match(medication.textContent, /1 \/ 3 已服用.*33%.*待確認 1・漏服 1/s);
+  assert.match(medication.textContent, /漏服 1.*1 \/ 3 已服用.*33%.*逾時待確認 1・漏服 1・已延後 0/s);
   const progress = medication.querySelector('[role="progressbar"]');
   assert.equal(progress.getAttribute('aria-valuenow'), '33');
   assert.equal(progress.querySelector('span').style.width, '33%');
@@ -418,8 +454,25 @@ test('family overview keeps partial API failures distinct from empty and authori
   assert.doesNotMatch(overview.querySelector('.family-attention-section').textContent, /目前沒有需要關注/);
   assert.match(overview.querySelector('[aria-label="查看今日飲水詳情"]').textContent, /資料載入失敗.*暫時無法取得飲水資料/s);
   assert.match(overview.querySelector('[aria-label="查看睡眠紀錄詳情"]').textContent, /資料載入失敗.*暫時無法取得睡眠資料/s);
-  assert.match(overview.querySelector('[aria-label="查看平安回報詳情"]').textContent, /本人已回報平安.*警報讀取失敗/s);
+  assert.match(overview.querySelector('[aria-label="查看平安回報詳情"]').textContent, /警報讀取失敗.*本人已回報平安.*警報讀取失敗/s);
   assert.doesNotMatch(overview.textContent, /0 件待處理/);
+});
+
+
+test('family overview does not present an incomplete activity response as an empty history', async () => {
+  role = 'family';
+  permissions = {
+    can_view_health: true, can_view_schedule: true, can_view_life_status: true,
+    can_view_safety_status: true, can_receive_alerts: true, can_view_daily_summary: true,
+    can_view_device: true, can_view_location: true, can_use_messages: true,
+  };
+  alertsGetFail = true;
+  dailySummaryGetFail = true;
+  await act(async () => root.render(createElement(AuthenticatedPage)));
+  const emptyActivity = container.querySelector('.family-log-empty');
+  assert.ok(emptyActivity);
+  assert.match(emptyActivity.textContent, /最近動態暫時無法完整取得.*無法確認是否沒有新動態/s);
+  assert.doesNotMatch(emptyActivity.textContent, /尚無最近動態/);
 });
 
 test('family sidebar keeps large real alert counts readable without changing their accessible value', async () => {

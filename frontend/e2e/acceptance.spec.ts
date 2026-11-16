@@ -364,7 +364,7 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
     await expect(senior.page.getByText("請確認是否有危險狀況", { exact: true })).toBeVisible();
     await senior.page.getByRole("button", { name: "關閉", exact: true }).click();
   }
-  await expect(family.page.getByRole("button", { name: "我已查看", exact: true })).toHaveCount(1);
+  await expect(family.page.getByRole("button", { name: "標記為已查看", exact: true })).toHaveCount(1);
   const rows = await value<{ id: number; status: string }[]>(`seniors/${senior.id}/alerts`, senior.token);
   expect(rows).toHaveLength(1);
   expect(rows[0].status).toBe("open");
@@ -374,7 +374,8 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   await expect(preview).toHaveCount(1);
   await expect(preview.getByText("尚未查看", { exact: true })).toBeVisible();
   await expect(preview.getByRole("button", { name: "查看詳情", exact: true })).toBeVisible();
-  await expect(preview.getByRole("button", { name: "我已查看", exact: true })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "標記為已查看", exact: true })).toBeVisible();
+  await expect(family.page.getByRole("button", { name: "查看平安回報詳情", exact: true })).toContainText("累積待處理 1 件");
   const compactMetrics = await preview.evaluate(element => {
     const style = getComputedStyle(element);
     const icon = element.querySelector<HTMLElement>(":scope > span")!;
@@ -400,17 +401,36 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   }
   await family.page.setViewportSize({ width: 1440, height: 1000 });
 
+  await preview.getByRole("button", { name: "查看詳情", exact: true }).click();
+  const overviewDetail = family.page.getByRole("dialog", { name: "事件詳情", exact: true });
+  await expect(overviewDetail).toBeVisible();
+  await expect(overviewDetail).toContainText("已查看不代表事件已處理");
+  await expect(overviewDetail).toContainText("建議先聯絡長者");
+  await family.page.keyboard.press("Escape");
+  await expect(overviewDetail).toHaveCount(0);
+  await expect(family.page.getByRole("heading", { name: "警報與事件", exact: true })).toBeFocused();
+
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
-  await family.page.getByRole("button", { name: "我已查看", exact: true }).click();
-  await expect(family.page.getByRole("button", { name: "標示已處理", exact: true })).toBeVisible();
+  await family.page.getByRole("button", { name: "標記為已查看", exact: true }).click();
+  await expect(family.page.getByRole("button", { name: "標記已處理", exact: true })).toBeVisible();
   await family.page.getByRole("button", { name: "照護總覽", exact: true }).click();
   await expect(preview.getByText("已查看・待處理", { exact: true })).toBeVisible();
-  await expect(preview.getByRole("button", { name: "我已查看", exact: true })).toHaveCount(0);
+  await expect(family.page.getByRole("button", { name: "查看平安回報詳情", exact: true })).toContainText("累積待處理 1 件");
+  await expect(preview.getByRole("button", { name: "標記為已查看", exact: true })).toHaveCount(0);
   await expect(preview.getByRole("button", { name: "查看詳情", exact: true })).toBeVisible();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.reload();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
-  await family.page.getByRole("button", { name: "標示已處理", exact: true }).click();
+  await family.page.getByRole("button", { name: "標記已處理", exact: true }).click();
+  const resolutionDialog = family.page.getByRole("dialog", { name: "事件詳情", exact: true });
+  await expect(resolutionDialog.getByText("確認將此事件標記為已處理？", { exact: true })).toBeVisible();
+  await resolutionDialog.getByRole("button", { name: "取消", exact: true }).click();
+  expect((await value<{ status: string }[]>(`seniors/${senior.id}/alerts`, senior.token))[0].status).toBe("acknowledged");
+  await resolutionDialog.getByRole("button", { name: "標記已處理", exact: true }).click();
+  await resolutionDialog.getByRole("button", { name: "確認標記已處理", exact: true }).click();
+  await expect(resolutionDialog.locator(".family-alert-status")).toHaveText("已處理");
+  await family.page.keyboard.press("Escape");
+  await expect(resolutionDialog).toHaveCount(0);
   await expect(family.page.locator(".family-alert-row").getByRole("button", { name: "已處理", exact: true })).toBeDisabled();
   await family.page.reload();
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
@@ -464,10 +484,10 @@ test("family alert center filters, paginates, opens details and stays responsive
   // A failed legal state transition must keep the true server-backed status and action.
   const openRow = center.locator(".family-alert-row.status-open").first();
   await family.page.route("**/api/v1/alerts/*", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "隔離的狀態更新失敗" } }) }));
-  await openRow.getByRole("button", { name: "我已查看", exact: true }).click();
+  await openRow.getByRole("button", { name: "標記為已查看", exact: true }).click();
   await expect(family.page.getByText("隔離的狀態更新失敗", { exact: true })).toBeVisible();
   await expect(openRow.getByText("尚未查看", { exact: true })).toBeVisible();
-  await expect(openRow.getByRole("button", { name: "我已查看", exact: true })).toBeEnabled();
+  await expect(openRow.getByRole("button", { name: "標記為已查看", exact: true })).toBeEnabled();
   await family.page.unroute("**/api/v1/alerts/*");
 
   await center.getByRole("button", { name: "下一頁", exact: true }).click();
@@ -477,9 +497,27 @@ test("family alert center filters, paginates, opens details and stays responsive
   const detailTrigger = center.getByRole("button", { name: "查看詳情", exact: true }).first();
   await detailTrigger.click();
   const dialog = family.page.getByRole("dialog", { name: "事件詳情", exact: true });
-  await expect(dialog).toBeVisible();
+  const assertDetailLayerAndFocus = async () => {
+    await expect(dialog).toBeVisible();
+    const close = dialog.getByRole("button", { name: "關閉事件詳情", exact: true });
+    await expect(close).toBeFocused();
+    expect(await close.evaluate(button => {
+      const rect = button.getBoundingClientRect();
+      const topmost = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight
+        && (topmost === button || button.contains(topmost));
+    })).toBe(true);
+    expect(await family.page.locator(".account-menu > summary").evaluate(accountEntry => {
+      const rect = accountEntry.getBoundingClientRect();
+      return !document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)?.closest(".account-menu");
+    })).toBe(true);
+    await family.page.keyboard.press("Shift+Tab");
+    expect(await dialog.evaluate(element => element.contains(document.activeElement))).toBe(true);
+    await family.page.keyboard.press("Tab");
+    await expect(close).toBeFocused();
+  };
   await expect(dialog).toContainText("完整事件說明");
-  await expect(dialog.getByRole("button", { name: "關閉事件詳情", exact: true })).toBeFocused();
+  await assertDetailLayerAndFocus();
   await family.page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(detailTrigger).toBeFocused();
@@ -488,12 +526,23 @@ test("family alert center filters, paginates, opens details and stays responsive
     await family.page.setViewportSize(viewport);
     expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(center).toBeVisible();
+    await detailTrigger.click();
+    await assertDetailLayerAndFocus();
+    await dialog.getByRole("button", { name: "關閉事件詳情", exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(detailTrigger).toBeFocused();
   }
   await family.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const mobileAction = center.getByRole("button", { name: "查看詳情", exact: true }).first();
   await expect(mobileAction).toBeVisible();
   expect((await mobileAction.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await mobileAction.click();
+  await assertDetailLayerAndFocus();
+  expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await family.page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(mobileAction).toBeFocused();
   const result = await new AxeBuilder({ page: family.page }).include(".family-alert-center").analyze();
   const serious = result.violations.filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
   mkdirSync("e2e-artifacts", { recursive: true });
@@ -516,7 +565,7 @@ test("family alert center distinguishes API failure from missing permission", as
   await grant(senior, family, false);
   await family.page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(center.getByText("未獲授權查看警報", { exact: true })).toBeVisible();
-  await expect(center.getByRole("button", { name: /我已查看|標示已處理/ })).toHaveCount(0);
+  await expect(center.getByRole("button", { name: /標記為已查看|標記已處理/ })).toHaveCount(0);
 });
 
 for (const action of ["taken", "snoozed", "skipped"] as const) {
