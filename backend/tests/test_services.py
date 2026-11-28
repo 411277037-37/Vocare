@@ -175,8 +175,14 @@ class VoCareServiceTest(unittest.TestCase):
         refreshed = self.service.refresh_auth_session(first_session["refresh_token"])
         self.assertEqual(refreshed["session_id"], first_session["session_id"])
         self.assertNotEqual(refreshed["refresh_token"], first_session["refresh_token"])
-        with self.assertRaises(AuthenticationError):
-            self.service.refresh_auth_session(first_session["refresh_token"])
+        # Reuse within settings.refresh_reuse_grace_seconds is a tab race (test_auth_security); after it, theft.
+        # A second session, so this one stays for the password change below.
+        from app.config import settings
+        other = self.service.create_auth_session(account["account_id"])
+        self.service.refresh_auth_session(other["refresh_token"])
+        later = datetime.now(timezone.utc) + timedelta(seconds=settings.refresh_reuse_grace_seconds + 1)
+        with patch("app.services.utc_now", return_value=later), self.assertRaises(AuthenticationError):
+            self.service.refresh_auth_session(other["refresh_token"])
 
         user = AuthUser(**account, session_id=refreshed["session_id"])
         self.service.change_password(user, "old-password-123", "new-password-456")

@@ -5,7 +5,7 @@
 沿用 `user_accounts`、`seniors`、`family_members`、`senior_family_links`、`auth_sessions`、`family_invitations`，沒有第二套帳號系統。Sites 的 `frontend/app/chatgpt-auth.ts` 保留；平台身分不能取代後端 Bearer Token。
 
 - 帳號：Email 經服務正規化，資料庫另以 `lower(btrim(email))` 唯一索引防止競態；既有 Argon2id 密碼套件；新密碼 10–128 字元。新增未驗證狀態、失敗計數與時間窗、鎖定時間、密碼修改及更新時間。
-- Session：隨機 Refresh Token 只保存 SHA-256 hash，另記錄是否展示登入。`used_refresh_tokens` 保存已輪替 hash 與 session 外鍵；重用會撤銷該 session，包括它核發的 Access Token。其他裝置獨立 session 不受影響。
+- Session：隨機 Refresh Token 只保存 SHA-256 hash，另記錄是否展示登入。`used_refresh_tokens` 保存已輪替 hash 與 session 外鍵；重用會撤銷該 session，包括它核發的 Access Token。例外：被換掉不到 `REFRESH_REUSE_GRACE_SECONDS`（預設 10 秒）的 token 視為分頁或重新整理的競態，改發新 token、不撤銷（2026-11-23 兩個分頁相隔 75 ms 續登後，1.7 秒後仍帶舊 Cookie 的請求讓使用者被登出）；秒數從該 token 被換掉時起算，重送不會延長。其他裝置獨立 session 不受影響。
 - 邀請：沿用 hash、到期、單次使用限制，新增建立者與使用時間；新邀請預設一小時。接受後九類敏感權限全部關閉。舊紀錄無法還原精確使用時間，migration 以建立時間補歷史已使用紀錄。
 - `auth_attempt_buckets`：以 HMAC 後的帳號／來源識別保存計數、時間窗與鎖定時間。PostgreSQL upsert 與 row lock 支援跨 service／worker 競態；不保存原始來源或密碼。帳號與來源 15 分鐘內五次失敗鎖定，成功重設；另限制來源登入與註冊總請求。
 
@@ -44,7 +44,7 @@ python3 -c 'import secrets; print(secrets.token_urlsafe(64))'
 
 必要：`JWT_SECRET`（至少 32 字元；以上產生 64 隨機 bytes）。本機展示另設 `DEMO_MODE=true`；一般帳號使用 `DEMO_MODE=false`（預設）。保留既有 DATABASE_URL、ALLOWED_HOSTS。
 
-可選預設值：`ACCESS_TOKEN_EXPIRE_MINUTES=15`、`REFRESH_TOKEN_EXPIRE_DAYS=7`、`LOGIN_FAILURE_LIMIT=5`、`AUTH_WINDOW_MINUTES=15`、`LOGIN_REQUEST_LIMIT=60`、`REGISTRATION_LIMIT=20`、`ALLOWED_ORIGINS=http://localhost:5173`。後四項限流值可經後端環境設定覆寫。正式環境使用 `APP_ENV=production`、明確 HTTPS origin、DEMO_MODE=false；不得啟用 PASSWORD_RESET_EXPOSE_TOKEN。
+可選預設值：`ACCESS_TOKEN_EXPIRE_MINUTES=15`、`REFRESH_TOKEN_EXPIRE_DAYS=7`、`REFRESH_REUSE_GRACE_SECONDS=10`、`LOGIN_FAILURE_LIMIT=5`、`AUTH_WINDOW_MINUTES=15`、`LOGIN_REQUEST_LIMIT=60`、`REGISTRATION_LIMIT=20`、`ALLOWED_ORIGINS=http://localhost:5173`。後四項限流值可經後端環境設定覆寫。正式環境使用 `APP_ENV=production`、明確 HTTPS origin、DEMO_MODE=false；不得啟用 PASSWORD_RESET_EXPOSE_TOKEN。
 
 Docker Compose 已傳遞 JWT_SECRET、DEMO_MODE 與 Token 有效期；連接埠未變。設定後沿用目前 `docker compose -f compose.local.yaml up --build -d` 與既有 setup。ensure_demo 在 DEMO_MODE=false 時跳過；true 時 idempotent 建立既有展示帳號與聯絡人。未執行 reset-demo.sh。
 

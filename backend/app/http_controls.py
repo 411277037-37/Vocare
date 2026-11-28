@@ -13,7 +13,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from app.config import settings
+from app.config import PROFILE_AVATAR_MAX_BYTES, PROFILE_AVATAR_MAX_MIB, settings
 from app.observability import http_requests, http_latency, http_inflight, report_error, current_operation
 from app.services import (
     AuthenticationError,
@@ -105,10 +105,11 @@ def error_response(
 
 async def _request_body_exceeds_limit(request: Request) -> bool:
     """Enforce the limit even when Content-Length is absent or incorrect."""
+    body_limit = 8 * 1024 * 1024 if request.url.path == "/api/v1/assistant/transcribe" else settings.max_request_body_bytes
     content_length = request.headers.get("content-length")
     if content_length:
         try:
-            if int(content_length) > settings.max_request_body_bytes:
+            if int(content_length) > body_limit:
                 return True
         except ValueError:
             return True
@@ -117,7 +118,7 @@ async def _request_body_exceeds_limit(request: Request) -> bool:
     received = 0
     async for chunk in request.stream():
         received += len(chunk)
-        if received > settings.max_request_body_bytes:
+        if received > body_limit:
             return True
         chunks.append(chunk)
 
@@ -147,7 +148,7 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
         started_at = time.perf_counter()
         is_memory_upload = request.method == "PUT" and bool(MEMORY_IMAGE_UPLOAD_PATTERN.fullmatch(request.url.path))
         is_avatar_upload = request.method == "PUT" and request.url.path == AVATAR_UPLOAD_PATH
-        upload_limit = settings.memory_image_max_bytes if is_memory_upload else 3 * 1024 * 1024
+        upload_limit = settings.memory_image_max_bytes if is_memory_upload else PROFILE_AVATAR_MAX_BYTES
         upload_length_exceeded = False
         if (is_memory_upload or is_avatar_upload) and request.headers.get("content-length"):
             try:
@@ -159,7 +160,7 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
                 request,
                 status_code=413,
                 code="payload_too_large",
-                message="請求內容超過允許大小",
+                message=f"頭貼圖片不可超過 {PROFILE_AVATAR_MAX_MIB} MiB" if is_avatar_upload else "請求內容超過允許大小",
             )
             self._set_headers(request, response)
             logger.info(

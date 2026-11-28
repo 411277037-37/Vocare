@@ -30,3 +30,6 @@ e2e-artifacts/
 *.webm
 *.trace.zip
 *.tsbuildinfo
+
+# Native local AI integration runtime (credentials, database and logs)
+.integration/

@@ -245,7 +245,7 @@ class DataAccessLog(Base):
             "resource_type IN ('daily_summary', 'medications', 'medication_records', "
             "'life_statuses', 'check_ins', 'weekly_trend', 'reminders', "
             "'reminder_notifications', 'alerts', 'messages', 'device', 'location', "
-            "'permissions')",
+            "'permissions', 'conversation_health')",
             name="ck_access_logs_resource_type",
         ),
         CheckConstraint(
@@ -388,6 +388,17 @@ class MedicationRecord(Base):
     )
 
 
+class ReminderSeries(Base):
+    __tablename__ = "reminder_series"
+    __table_args__ = (CheckConstraint("recurrence IN ('daily','weekly')", name="ck_reminder_series_recurrence"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    title: Mapped[str] = mapped_column(String(100), nullable=False)
+    recurrence: Mapped[str] = mapped_column(String(10), nullable=False)
+    next_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+
+
 class Reminder(Base):
     __tablename__ = "reminders"
     __table_args__ = (
@@ -404,12 +415,14 @@ class Reminder(Base):
             name="ck_reminders_missed_after_minutes",
         ),
         Index("idx_reminders_senior_time", "senior_id", "scheduled_at"),
+        UniqueConstraint("series_id", "scheduled_at", name="uq_reminders_series_occurrence"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     senior_id: Mapped[int] = mapped_column(
         ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
     )
+    series_id: Mapped[int | None] = mapped_column(ForeignKey("reminder_series.id", ondelete="SET NULL"))
     reminder_type: Mapped[str] = mapped_column(String(30), nullable=False)
     title: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str | None] = mapped_column(String(500))
@@ -661,6 +674,8 @@ class MemoryMoment(Base):
     senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
     title: Mapped[str] = mapped_column(String(120), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    # An AI draft of what the photo shows that a person saved; may still be wrong (see alembic 0023).
+    visual_description: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     memory_date: Mapped[date] = mapped_column(Date, nullable=False)
     created_by_account_id: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
     created_by_role: Mapped[str] = mapped_column(String(20), nullable=False)

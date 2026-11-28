@@ -36,6 +36,9 @@ from app.schemas import (
     AssistantRequest,
     AssistantResponse,
     AuthUser,
+    AssistantSpeechRequest,
+    CompanionSessionRequest,
+    CompanionSpeechRequest,
     ChangePasswordRequest,
     CheckInCreate,
     CheckInOut,
@@ -71,6 +74,8 @@ from app.schemas import (
     MemoryMomentCreate,
     MemoryMomentRead,
     MemoryMomentUpdate,
+    MemoryVisualDescriptionDraft,
+    MemoryVisualDescriptionRequest,
     MessageCreate,
     MessageOut,
     ReminderAction,
@@ -567,11 +572,119 @@ async def assistant_respond(
 ):
     service.authorize_senior_access(current_user, payload.senior_id, "health")
     try:
+        if settings.assistant_provider == "agent":
+            _authorize_agent_owner(current_user, payload.senior_id)
+            from app.agent_client import agent_json
+            return await agent_json("/respond", payload.model_dump())
         return await respond_to_senior(payload.message)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except AssistantAIError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/assistant/requests/{request_id}", tags=["Assistant"])
+async def assistant_receipt(request_id: str, senior_id: int, current_user: CurrentUser):
+    _authorize_agent_owner(current_user, senior_id)
+    from uuid import UUID
+    try: UUID(request_id)
+    except ValueError: raise HTTPException(422, "請求識別碼不正確")
+    from app.agent_client import agent_json
+    return await agent_json(f"/receipts/{request_id}", params={"senior_id": senior_id}, method="GET")
+
+
+@app.post("/api/v1/assistant/transcribe", tags=["Assistant"])
+async def assistant_transcribe(request: Request, senior_id: int, current_user: CurrentUser):
+    _authorize_agent_owner(current_user, senior_id)
+    from app.agent_client import agent_request
+    response = await agent_request("/transcribe", content=await request.body(),
+        content_type=request.headers.get("content-type", ""))
+    return response.json()
+
+
+def _authorize_agent_owner(user, senior_id):
+    if user.role != "senior" or user.profile_id != senior_id:
+        raise HTTPException(403, "AI 對話與個人記憶僅限長者本人使用")
+    service.authorize_senior_access(user, senior_id, "health")
+
+
+@app.get("/api/v1/assistant/memories", tags=["Assistant"])
+async def assistant_memories(current_user: CurrentUser, senior_id: int = Query(gt=0), offset: int = Query(default=0,ge=0)):
+    _authorize_agent_owner(current_user, senior_id)
+    from app.agent_client import agent_json
+    return await agent_json("/memories", params={"senior_id": senior_id,"offset": offset}, method="GET")
+
+
+@app.patch("/api/v1/assistant/memories", tags=["Assistant"])
+async def assistant_manage_memory(payload: dict, current_user: CurrentUser):
+    senior_id = payload.get("senior_id")
+    if type(senior_id) is not int or senior_id < 1:
+        raise HTTPException(422, "長者識別碼不正確")
+    _authorize_agent_owner(current_user, senior_id)
+    from app.agent_client import agent_json
+    return await agent_json("/memories", payload, method="PATCH")
+
+
+@app.get("/api/v1/seniors/{senior_id}/conversation-health", tags=["Assistant"])
+async def conversation_health(senior_id: int, current_user: CurrentUser, days: int = Query(default=30, ge=1, le=90)):
+    """Body and mood the senior mentioned to VoCare, as organised by the Agent (never their own words).
+
+    Family members need the health permission; every view is in the access log the senior can read.
+    """
+    service.authorize_senior_access(current_user, senior_id, "health", "conversation_health")
+    from app.agent_client import agent_json
+    result = await agent_json("/health-observations", params={"senior_id": senior_id, "days": days}, method="GET")
+    service.record_data_access(current_user, senior_id, "conversation_health")
+    return result
+
+
+def _require_senior(user):
+    # The VoCare 陪伴員 face is part of the senior's own home screen.
+    if user.role != "senior":
+        raise HTTPException(403, "AI 陪伴形象僅限長者本人使用")
+
+
+@app.get("/api/v1/assistant/companion", tags=["Assistant"])
+async def companion_faces(current_user: CurrentUser):
+    """Whether the realistic VoCare 陪伴員 face (Anam) is available on this computer, and its faces."""
+    _require_senior(current_user)
+    from app.agent_client import agent_json
+    return await agent_json("/anam", method="GET")
+
+
+@app.post("/api/v1/assistant/companion/session", tags=["Assistant"])
+async def companion_session(payload: CompanionSessionRequest, current_user: CurrentUser):
+    """A short-lived Anam session token; the Anam key never leaves the Mac."""
+    _require_senior(current_user)
+    from app.agent_client import agent_json
+    return await agent_json("/anam/session", payload.model_dump())
+
+
+@app.get("/api/v1/assistant/companion/poster/{key}", tags=["Assistant"])
+async def companion_poster(key: str, current_user: CurrentUser):
+    _require_senior(current_user)
+    if not key.replace("-", "").replace("_", "").isalnum() or len(key) > 64:
+        raise HTTPException(422, "形象代碼不正確")
+    from app.agent_client import agent_request
+    response = await agent_request(f"/anam/poster/{key}", method="GET")
+    return Response(response.content, media_type=response.headers.get("content-type", "image/jpeg"),
+                    headers={"Cache-Control": "private, max-age=86400"})
+
+
+@app.post("/api/v1/assistant/companion/speech", tags=["Assistant"])
+async def companion_speech(payload: CompanionSpeechRequest, current_user: CurrentUser):
+    """One sentence of the senior's own delivered reply as the face's audio (16 kHz PCM16, base64)."""
+    _authorize_agent_owner(current_user, payload.senior_id)
+    from app.agent_client import agent_json
+    return await agent_json("/anam/speech", payload.model_dump(exclude_none=True))
+
+
+@app.post("/api/v1/assistant/speech", tags=["Assistant"])
+async def assistant_speech(payload: AssistantSpeechRequest, current_user: CurrentUser):
+    _authorize_agent_owner(current_user, payload.senior_id)
+    from app.agent_client import agent_request
+    response = await agent_request("/speech", json=payload.model_dump(exclude_none=True))
+    return Response(response.content, media_type="audio/wav", headers={"Cache-Control":"no-store"})
 
 
 @app.post(
@@ -1011,6 +1124,37 @@ async def read_memory_image(memory_id: int, current_user: CurrentUser):
         logger.warning("memory_storage_read_failed")
         raise HTTPException(503, "回憶圖片目前無法讀取") from exc
     return Response(content=content, media_type=memory["image_mime_type"], headers={"Cache-Control": "private"})
+
+
+@app.post("/api/v1/memory-moments/{memory_id}/visual-description", response_model=MemoryVisualDescriptionDraft, tags=["Memory Moments"])
+async def draft_memory_visual_description(memory_id: int, payload: MemoryVisualDescriptionRequest, current_user: CurrentUser):
+    """Send one stored photo, after consent, to the Agent's vision model and return an unsaved draft.
+
+    Only someone who may edit the photo can ask. Nothing is stored here: the person reads the draft,
+    may edit it, and saves it with PATCH as visual_description.
+    """
+    _memory_storage_required()
+    memory = service.get_memory(current_user, memory_id, manage=True)
+    if memory["image_status"] != "ready" or not memory["storage_key"]:
+        raise HTTPException(409, "照片還沒上傳完成，請稍後再試")
+    try:
+        content = await run_in_threadpool(memory_storage.read_bytes, memory["storage_key"])
+    except StorageObjectNotFound as exc:
+        raise HTTPException(404, "回憶圖片不存在") from exc
+    except Exception as exc:
+        logger.warning("memory_storage_read_failed")
+        raise HTTPException(503, "回憶圖片目前無法讀取") from exc
+    from app.agent_client import agent_request
+    try:
+        response = await agent_request("/photo-description", content=content, content_type=memory["image_mime_type"] or "")
+    except HTTPException as exc:
+        if exc.status_code == 422:
+            raise HTTPException(422, "這張照片暫時無法可靠描述，沒有產生草稿；可以自己填寫照片內容。") from None
+        raise HTTPException(503, "照片描述暫時無法完成，可能是連線或模型暫時無法使用；照片內容沒有改變，可以稍後再試或自己填寫。") from None
+    description = response.json().get("description")
+    if not isinstance(description, str) or not description.strip():
+        raise HTTPException(422, "這張照片暫時無法可靠描述，沒有產生草稿；可以自己填寫照片內容。")
+    return {"description": description.strip()[:1000]}
 
 
 @app.delete("/api/v1/memory-moments/{memory_id}", status_code=204, tags=["Memory Moments"])

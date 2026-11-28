@@ -1,5 +1,9 @@
 # VoCare 本機整合版 v1.3.0
 
+## 原語音系統整合（2026-11-16）
+
+已加入 Mac 本機 Agent、Whisper、Kokoro 與 PostgreSQL 整合。請依 [INTEGRATION.md](INTEGRATION.md) 執行 `bash start-integration.sh`。原本 Docker／OpenAI 啟動方式保留於下方。
+
 本版保留原有老人端、家屬端、資料同步與所有功能，重新依長者常用頻率排列，並新增常駐語音入口、大型求助流程、用藥建立與真實 AI 藥袋拍照辨識。
 
 這個資料夾包含已串接的 VoCare 前端、FastAPI 後端與 PostgreSQL。本版只在自己的電腦執行，不會把後端或資料庫公開到網路，也不會更新原本的 ChatGPT Sites 公開網址。
@@ -148,7 +152,7 @@ git switch -c feature/功能名稱
 
 參閱 [完整維運文件](backend/docs/OPERATIONS_OBSERVABILITY.md)：手動 PostgreSQL custom-format 備份、manifest/checksum、隔離還原演練、opt-in 自動備份、保留政策 dry-run、Request ID、live/ready、受保護 metrics 與安全暫存清理。
 
-沒有新增業務稽核或 Session 系統；DataAccessLog 與照護資料不會自動清除。目前唯一 migration head 為 `20261019_0018`。
+沒有新增業務稽核或 Session 系統；DataAccessLog 與照護資料不會自動清除。目前唯一 migration head 為 `20261117_0021`。
 
 ## 第九階段：正式環境準備
 

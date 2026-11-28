@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import select
 from starlette.concurrency import run_in_threadpool
 
+from app.config import PROFILE_AVATAR_MAX_BYTES, PROFILE_AVATAR_MAX_MIB
 from app.database import transaction
 from app.dependencies import get_current_user
 from app.memory_images import (
@@ -24,7 +25,6 @@ from app.schemas import AuthUser
 
 log = logging.getLogger("vocare.avatar")
 CurrentUser = Annotated[AuthUser, Depends(get_current_user)]
-MAX_AVATAR_BYTES = 3 * 1024 * 1024
 
 
 def create_avatar_router(service_provider: Callable, storage_provider: Callable) -> APIRouter:
@@ -101,15 +101,15 @@ def create_avatar_router(service_provider: Callable, storage_provider: Callable)
             with temporary.open("wb") as output:
                 async for chunk in request.stream():
                     received += len(chunk)
-                    if received > MAX_AVATAR_BYTES:
-                        raise MemoryImageTooLarge("頭貼圖片不可超過 3 MiB")
+                    if received > PROFILE_AVATAR_MAX_BYTES:
+                        raise MemoryImageTooLarge(f"頭貼圖片不可超過 {PROFILE_AVATAR_MAX_MIB} MiB")
                     output.write(chunk)
             if received == 0:
                 raise InvalidMemoryImage("圖片內容不可為空")
             normalized = await run_in_threadpool(
                 normalize_memory_image,
                 temporary, mime,
-                max_pixels=4_000_000,
+                max_pixels=16_000_000,
                 max_dimension=512,
             )
             key = f"profile-avatars/{user.account_id}/{uuid4()}.{normalized.extension}"

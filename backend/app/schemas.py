@@ -11,6 +11,7 @@ from pydantic import (
     ConfigDict,
     EmailStr,
     Field,
+    StrictBool,
     field_validator,
     model_validator,
 )
@@ -251,9 +252,11 @@ class MemoryMomentCreate(ApiModel):
 class MemoryMomentUpdate(ApiModel):
     title: str | None = Field(default=None, min_length=1, max_length=120)
     description: str | None = Field(default=None, max_length=500)
+    # What the photo shows: an AI draft the person reviewed, or their own words. Empty removes it.
+    visual_description: str | None = Field(default=None, max_length=1000)
     memory_date: date | None = None
 
-    @field_validator("title", "description", mode="before")
+    @field_validator("title", "description", "visual_description", mode="before")
     @classmethod
     def trim_text(cls, value):
         return value.strip() if isinstance(value, str) else value
@@ -272,6 +275,7 @@ class MemoryMomentRead(ApiModel):
     senior_id: int
     title: str
     description: str
+    visual_description: str
     memory_date: date
     created_by_account_id: int | None
     created_by_role: Literal["senior", "family"]
@@ -284,6 +288,15 @@ class MemoryMomentRead(ApiModel):
     created_at: datetime
     updated_at: datetime
     image_url: str
+
+
+class MemoryVisualDescriptionRequest(ApiModel):
+    # Ticked each time: this request sends the stored photo to a cloud vision model.
+    consent: Literal[True]
+
+
+class MemoryVisualDescriptionDraft(ApiModel):
+    description: str
 
 
 class FamilyInvitationCreate(ApiModel):
@@ -401,6 +414,7 @@ class DataAccessLogOut(ApiModel):
         "device",
         "location",
         "permissions",
+        "conversation_health",
     ]
     action: Literal["view", "update", "export"]
     result: Literal["allowed", "denied"]
@@ -467,11 +481,50 @@ class MedicationScanResult(ApiModel):
 
 class AssistantRequest(ApiModel):
     senior_id: int = Field(gt=0)
-    message: str = Field(min_length=1, max_length=500)
+    message: str = Field(min_length=1, max_length=4000)
+    request_id: str = Field(default_factory=lambda: str(__import__("uuid").uuid4()), pattern=r"^[a-fA-F0-9-]{32,36}$")
+    # A 回憶時光 photo the senior is looking at: the Agent answers as a chat about that photo.
+    photo_id: int | None = Field(default=None, gt=0)
+    # Said aloud and sent without being read first (the call-style voice chat): the Agent only asks before
+    # setting or moving a reminder; the page sends the same sentence again, without this, after a yes.
+    confirm_reminders: StrictBool = False
+
+
+class AssistantSource(ApiModel):
+    number: int
+    title: str
+    url: str
+    source_id: str
 
 
 class AssistantResponse(ApiModel):
-    reply: str = Field(min_length=1, max_length=800)
+    reply: str = Field(min_length=1, max_length=12000)
+    request_id: str | None = None
+    spoken_text: str | None = None
+    status: str | None = None
+    route: str | None = None
+    sources: list[AssistantSource] = Field(default_factory=list)
+
+
+class CompanionSessionRequest(ApiModel):
+    avatar: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+
+
+# The voices the senior can pick in 設定 for VoCare's replies (the Agent's app.tts.registry.REPLY_VOICES).
+ReplyVoice = Literal["zf_xiaoxiao", "zf_xiaobei", "zf_xiaoyi", "zm_yunjian", "zm_yunxi", "zm_yunxia", "zm_yunyang"]
+
+
+class CompanionSpeechRequest(ApiModel):
+    senior_id: int = Field(gt=0)
+    request_id: str = Field(pattern=r"^[a-fA-F0-9-]{32,36}$")
+    part: int = Field(default=0, ge=0, le=60)
+    voice: ReplyVoice | None = None
+
+
+class AssistantSpeechRequest(ApiModel):
+    senior_id: int = Field(gt=0)
+    request_id: str = Field(pattern=r"^[a-fA-F0-9-]{32,36}$")
+    voice: ReplyVoice | None = None
 
 
 class MedicationUpdate(ApiModel):

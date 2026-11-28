@@ -1074,6 +1074,19 @@ class VoCareService:
                 raise ConflictError("已完成或已取消的提醒不能再次變更")
             if reminder.status == "missed" and requested_status != "completed":
                 raise ConflictError("已逾時的提醒只能補登為完成")
+            if requested_status == "cancelled" and reminder.series_id is not None:
+                from app.models import ReminderSeries
+                series = session.scalar(select(ReminderSeries).where(ReminderSeries.id == reminder.series_id).with_for_update())
+                if series is not None:
+                    series.active = False
+                    siblings = session.scalars(select(Reminder).where(
+                        Reminder.series_id == reminder.series_id,
+                        Reminder.senior_id == reminder.senior_id,
+                        Reminder.id != reminder.id,
+                        Reminder.status.in_(("pending", "snoozed")),
+                    ).with_for_update()).all()
+                    for sibling in siblings:
+                        sibling.status = "cancelled"
             if requested_status == "snoozed":
                 reminder.status = "snoozed"
                 reminder.snoozed_until = now + timedelta(
@@ -1350,6 +1363,8 @@ class VoCareService:
         current_time = now or utc_now()
         local_date = current_time.astimezone(ZoneInfo(settings.app_timezone)).date()
         with transaction(self.session_factory) as session:
+            from app.recurring_reminders import materialize_recurring_reminders
+            materialize_recurring_reminders(session, current_time)
             senior_ids = session.scalars(select(Senior.id)).all()
         for senior_id in senior_ids:
             self.materialize_medication_schedule(senior_id, local_date)

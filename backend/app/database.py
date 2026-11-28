@@ -39,6 +39,8 @@ def create_database_engine(database_url: str | None = None) -> Engine:
         else {}
     )
     connect_args["connect_timeout"] = settings.database_connect_timeout_seconds
+    # Keep freshly written and reloaded timestamp representations identical.
+    connect_args["options"] = "-c timezone=UTC"
     return create_engine(
         database_url or settings.database_url,
         pool_pre_ping=True,
