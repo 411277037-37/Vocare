@@ -81,7 +81,7 @@ test("visual care: real water updates, responsive health cards and persisted own
   await expect(form.getByLabel("常用水杯容量")).toHaveValue("250");
   const account = page.locator(".account-menu");
   await account.locator(":scope > summary").click();
-  await account.getByRole("button", { name: "登出", exact: true }).click();
+  await account.getByRole("button", { name: "登出帳號", exact: true }).click();
   await expect(overview).toHaveCount(0);
 
   const other = await world.account();

@@ -488,3 +488,20 @@
 .family-care-overview .family-log article::before, .family-care-overview .family-log article:first-child::before { left: 4px; top: 15px; width: 10px; height: 10px; box-shadow: 0 0 0 3px #fff; }
 .family-care-overview .family-log article::after { content: ""; position: absolute; left: 8.5px; top: 28px; bottom: -15px; width: 1px; background: #dce4ea; }
 .family-care-overview .family-log article:last-child::after { display: none; }
+
+/* 11-29 E2E contract: inherited text uses the family portal's shared ink; the lower cards are not stretched to one height. */
+.family-care-overview { color: #243e52; }
+.family-care-overview .family-overview-lower { align-items: start; grid-auto-rows: max-content; }
+/* Compact alert rows (≤ 20px vertical padding, a 40px icon). */
+.family-care-overview .family-attention-item { padding-top: 10px; padding-bottom: 10px; }
+.family-attention-kind > span { width: 40px; height: 40px; }
+.family-care-overview .family-attention-item::before { top: 10px; bottom: 10px; }
+/* Narrow overview (phones): the two leading cards across the full width, the other two side by side; with enlarged
+ * text (the rem-based query) every card gets its own row. */
+@container family-overview (max-width: 460px) {
+  .family-care-overview .family-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .family-care-overview .family-stat-grid > .family-stat:nth-child(-n + 2) { grid-column: 1 / -1; }
+}
+@container family-overview (max-width: 18rem) {
+  .family-care-overview .family-stat-grid { grid-template-columns: minmax(0, 1fr); }
+}

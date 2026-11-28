@@ -127,7 +127,7 @@ test("daily checkin: owner choices persist, partial updates, responsive keyboard
   }
   await page.evaluate(() => { document.documentElement.style.fontSize = '100%'; });
   const account = page.locator(".account-menu"); await account.locator(":scope > summary").click();
-  await account.getByRole("button", { name: "登出", exact: true }).click();
+  await account.getByRole("button", { name: "登出帳號", exact: true }).click();
   await expect(report).toHaveCount(0);
   await login(page, senior); await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await page.getByRole("button", { name: /更新今日狀況/ }).click();

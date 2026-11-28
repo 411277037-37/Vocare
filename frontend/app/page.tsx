@@ -2806,7 +2806,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       <section className="family-welcome family-overview-header">
         <div><p className="fo-greeting">{greeting}，{session.name}</p><h1>家屬照護中心</h1><p>掌握家人的日常與健康，隨時關心、安心照護。</p></div>
         <div className="fo-header-actions">
-          <button type="button" className="fo-icon-button" onClick={() => setFamilySection("family-alerts")} aria-label={familyPermissions?.can_receive_alerts && alertsLoadState === "success" ? `警報與事件：${pendingAlertCount} 件未處理` : "警報與事件"}><Bell aria-hidden="true" />{familyPermissions?.can_receive_alerts && alertsLoadState === "success" && pendingAlertCount > 0 && <i aria-hidden="true">{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i>}</button>
+          <button type="button" className="fo-icon-button" onClick={() => setFamilySection("family-alerts")} aria-label={familyPermissions?.can_receive_alerts && alertsLoadState === "success" ? `警報與事件：${pendingAlertCount} 件未處理` : "查看警報與事件"}><Bell aria-hidden="true" />{familyPermissions?.can_receive_alerts && alertsLoadState === "success" && pendingAlertCount > 0 && <i aria-hidden="true">{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i>}</button>
           <button type="button" className="fo-icon-button" aria-label="打電話" aria-haspopup="dialog" title="打電話" onClick={() => startCallFlow()}>
             <Phone aria-hidden="true" />
           </button>

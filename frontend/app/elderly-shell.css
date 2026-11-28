@@ -98,7 +98,7 @@
     letter-spacing: -.035em;
   }
   .senior-dashboard > .sidebar .sidebar-brand-copy small {
-    color: #667985;
+    color: #526470;  /* 11-29: #667985 failed WCAG AA contrast (axe) on the sidebar */
     font-size: var(--font-size-helper);
     font-weight: var(--font-weight-action);
     letter-spacing: .08em;
@@ -286,3 +286,12 @@
 /* The older family-menu card styles (globals.css) must not box the invitation row. */
 .account-menu-family .senior-account-group.account-invitation-settings { padding: 0; border: 0; border-radius: 0; background: none; }
 .account-menu-family .senior-account-group.account-invitation-settings > summary { padding: 0 18px; color: #111318; font-weight: inherit; }
+
+/* 11-29: on the cartoon home the open account panel must not cover the voice status or the phone / more areas
+ * (E2E 「senior home」 contract), so it is shorter and scrolls inside. */
+@media (min-width: 681px) {
+  .account-menu-senior:has(+ .app-shell .companion-screen:not(.is-avatar)) > .account-bar { max-height: max(260px, calc(100svh - 500px)); overflow-y: auto; }
+}
+@media (max-width: 680px) {
+  .account-menu-senior:has(+ .app-shell .companion-screen:not(.is-avatar)) > .account-bar { position: fixed; top: 164px; max-height: max(220px, calc(100svh - 564px)); overflow-y: auto; }
+}

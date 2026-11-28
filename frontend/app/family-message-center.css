@@ -42,7 +42,7 @@
 .family-message-bubble time,.family-message-bubble small { color:var(--family-message-muted); font-size:var(--font-size-helper); }
 .family-message-bubble p { margin:6px 0 0; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
 .family-message-bubble small { display:block; margin-top:5px; text-align:right; }
-.family-message-empty { min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#607582; }
+.family-message-empty { min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#4d5f6b; }
 .family-message-empty svg { width:48px; height:48px; margin-bottom:12px; padding:12px; border-radius:16px; background:var(--family-message-mist); color:var(--family-message-blue); }
 .family-message-empty p { max-width:28rem; margin:7px 0 0; line-height:1.55; }
 .family-message-composer { min-width:0; padding:14px var(--family-message-inset) 16px; border-top:1px solid var(--family-message-line); background:#fff; }
@@ -191,3 +191,4 @@
   .family-message-center .family-message-composer-meta small { align-self:center; }
   .family-message-center .family-message-composer button[type="submit"] { grid-row:2; min-height:52px; }
 }
+.family-message-center .family-message-composer textarea { line-height:1.45; }

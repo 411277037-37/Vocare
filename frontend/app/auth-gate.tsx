@@ -140,7 +140,7 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
           {/* 11-28: the same clean list as the senior menu — photo and name, who is being looked after, rows, then sign-out. */}
           <section className="senior-account-head" aria-label="我的帳號">
             <ProfileAvatarEditor session={session} name={session.name} variant="face" />
-            <span className="senior-account-identity"><strong>{session.name}</strong><span>{session.isDemo ? "展示帳號・家屬" : "家屬帳號"}</span></span>
+            <span className="senior-account-identity"><strong>{session.name}</strong><span>{session.isDemo ? "展示帳號・家屬" : "正式帳號・家屬"}</span></span>
           </section>
           <section className="family-account-care" aria-labelledby="family-account-care-title">
             <h3 id="family-account-care-title">照護對象</h3>
@@ -170,7 +170,7 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
           {/* Tap the avatar to upload, change or remove the photo. */}
           <section className="senior-account-head" aria-label="我的帳號">
             <ProfileAvatarEditor session={session} name={session.name} variant="face" />
-            <span className="senior-account-identity"><strong>{session.name}</strong><span>{session.isDemo ? "展示帳號・長者" : "長者帳號"}</span></span>
+            <span className="senior-account-identity"><strong>{session.name}</strong><span>{session.isDemo ? "展示帳號・長者" : "正式帳號・長者"}</span></span>
           </section>
           <nav className="senior-account-list" aria-label="帳號選單">
             <button type="button" className="senior-account-row" onClick={() => openAccountPage("profile")}>{rowBody(UserRound, "我的個人資料", "身高、體重等基本資料")}</button>

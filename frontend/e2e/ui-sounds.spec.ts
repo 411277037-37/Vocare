@@ -86,6 +86,10 @@ test("button sounds are user controlled, persist per account and never replace s
   await expect(page.getByText("健康基本資料已儲存。", { exact: true })).toBeVisible();
   await expect.poll(() => soundCount(page), { message: "successful API save plays the two-tone confirmation" }).toBe(2);
 
+  // Sounds closer than the 70 ms anti-chatter interval are dropped by design; a person cannot save twice that fast, so
+  // let the success tones age past it before the failing save.
+  const afterSuccess = await page.evaluate(() => performance.now());
+  await expect.poll(() => page.evaluate(start => performance.now() - start, afterSuccess)).toBeGreaterThan(120);
   await page.route("**/api/v1/seniors/*/settings", route => {
     if (route.request().method() === "PATCH") return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { message: "unavailable" } }) });
     return route.continue();
@@ -123,7 +127,7 @@ test("button sounds are user controlled, persist per account and never replace s
   await page.getByRole("button", { name: "關閉通話視窗", exact: true }).click();
 
   await accountMenu(page);
-  await page.locator(".account-menu").getByRole("button", { name: "登出", exact: true }).click();
+  await page.locator(".account-menu").getByRole("button", { name: "登出帳號", exact: true }).click();
   await login(page, family);
   await accountMenu(page);
   await expect(page.locator(".account-menu .ui-sound-preference")).toHaveCount(0);

@@ -32,12 +32,12 @@ test("family portal shares one warm accessible theme across every family page", 
   });
 
   const activeNavigation = sidebar.locator("nav button.active");
-  await expect(activeNavigation).toHaveCSS("background-color", "rgb(231, 240, 244)");
-  await expect(activeNavigation).toHaveCSS("color", "rgb(41, 79, 103)");
-  await expect(sidebar).toHaveCSS("background-color", "rgba(255, 253, 248, 0.94)");
+  await expect(activeNavigation).toHaveCSS("background-color", "rgb(232, 240, 246)");
+  await expect(activeNavigation).toHaveCSS("color", "rgb(36, 80, 111)");
+  await expect(sidebar).toHaveCSS("background-color", "rgb(255, 255, 255)");
 
   const pages = [
-    ["照護總覽", ".family-care-overview"],
+    ["今日總覽", ".family-care-overview"],
     ["回憶時光", ".memory-moments"],
     ["警報與事件", ".family-alert-center"],
     ["健康與用藥", ".family-health-center"],
@@ -53,7 +53,7 @@ test("family portal shares one warm accessible theme across every family page", 
     await expect(root).toHaveCSS("color", "rgb(36, 62, 82)");
   }
 
-  await portal.getByRole("button", { name: "照護總覽", exact: true }).click();
+  await portal.getByRole("button", { name: "今日總覽", exact: true }).click();
   for (const viewport of [
     { width: 1440, height: 900 },
     { width: 768, height: 1024 },
