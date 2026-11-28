@@ -1,16 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MessageCircle, Phone, Plus, Sparkles, UserRound, Video } from "lucide-react";
+import { ChevronLeft, MessageCircle, MessageCircleMore, Phone, Plus, Send, Sparkles, UserRound, Video } from "lucide-react";
 import { VoCareApiError, vocareApi, type ApiMessage, type ApiSession } from "./vocare-api";
 import { ProfileAvatar } from "./profile-avatar";
 import { playUiSound } from "./ui-sounds";
+import { DemoVideoCall } from "./demo-video-call";
 
 type Room = { id: number; name: string; relationship_label?: string; messages: ApiMessage[]; hasAvatar: boolean };
 type MessageRefreshOptions = { waitForCurrent?: boolean; allowDuringSend?: boolean; allowDuringParticipantLoad?: boolean };
 type ContactMode = "message" | "voice" | "video";
 
 const timestamp = (value: string) => new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
+const threadTimestamp = new Intl.DateTimeFormat("zh-TW", {
+  timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
 const sortedMessages = (messages: ApiMessage[], seniorId: number, familyMemberId: number) => messages
   .filter(message => message.senior_id === seniorId && message.family_member_id === familyMemberId)
   .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id - b.id);
@@ -21,6 +25,8 @@ type FamilyMessagingProps = {
   onInvite: () => void;
   onManageContacts: () => void;
   onCall: () => void;
+  /** 相機感測 in settings; the Demo 視訊 opens the camera only when it is on. */
+  cameraEnabled?: boolean;
 };
 
 export function FamilyMessaging(props: FamilyMessagingProps) {
@@ -28,7 +34,7 @@ export function FamilyMessaging(props: FamilyMessagingProps) {
   return <Messaging key={`${session.role}:${session.profileId}:${seniorId}`} {...props} />;
 }
 
-function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: FamilyMessagingProps) {
+function Messaging({ session, seniorId, onInvite, onManageContacts, onCall, cameraEnabled = true }: FamilyMessagingProps) {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
@@ -39,6 +45,7 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
   const [busy, setBusy] = useState(false);
   const [contactMode, setContactMode] = useState<ContactMode>("message");
   const [actionTarget, setActionTarget] = useState<number | null>(null);
+  const [videoCallId, setVideoCallId] = useState<number | null>(null);
   const sequence = useRef(0);
   const alive = useRef(true);
   const lock = useRef(false);
@@ -185,6 +192,7 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
 
   const room = rooms.find(item => item.id === selected);
   const actionRoom = rooms.find(item => item.id === actionTarget);
+  const videoCallRoom = rooms.find(item => item.id === videoCallId);
   const connectedCount = rooms.length;
   const today = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", month: "long", day: "numeric", weekday: "short" }).format(new Date());
 
@@ -217,7 +225,7 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
             <strong>{item.name}</strong>
             <small>{item.relationship_label || "家人"}</small>
           </button>)}
-          <button type="button" className="family-chat-add-contact" onClick={onManageContacts} aria-label="新增一般電話聯絡人">
+          <button type="button" className="family-chat-add-contact" onClick={() => onManageContacts()} aria-label="新增一般電話聯絡人">
             <span aria-hidden="true"><Plus /></span><strong>新增聯絡人</strong><small>一般電話聯絡人</small>
           </button>
         </section>
@@ -229,13 +237,13 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
         </div>
         <div className="family-contact-guidance" role="status">
           {contactMode === "message" && <><MessageCircle aria-hidden="true" /><span><strong>想對家人說什麼呢？</strong><small>點選家人後，使用右下方真正的聊天室傳送。</small></span></>}
-          {contactMode === "voice" && <><Phone aria-hidden="true" /><span><strong>{actionRoom ? `已選擇${actionRoom.relationship_label || "家人"}${actionRoom.name}` : "請先選擇家人"}</strong><small>目前只有既有 Demo 通話流程，不會實際撥號。</small></span><button type="button" onClick={onCall}>開啟 Demo 聯絡人選擇</button></>}
-          {contactMode === "video" && <><Video aria-hidden="true" /><span><strong>{actionRoom ? `${actionRoom.name}的視訊通話尚未開放` : "視訊通話尚未開放"}</strong><small>此功能尚未串接，不會顯示假的接通狀態。</small></span></>}
+          {contactMode === "voice" && <><Phone aria-hidden="true" /><span><strong>{actionRoom ? `已選擇${actionRoom.relationship_label || "家人"}${actionRoom.name}` : "請先選擇家人"}</strong><small>通話是模擬流程，不會真的撥號。</small></span><button type="button" onClick={() => onCall()}>選擇聯絡人</button></>}
+          {contactMode === "video" && <><Video aria-hidden="true" /><span><strong>{actionRoom ? `已選擇${actionRoom.relationship_label || "家人"}${actionRoom.name}` : "請先選擇家人"}</strong><small>模擬視訊：會打開這台電腦的鏡頭讓你看到自己，不會真的連到家人。</small></span>{actionRoom && <button type="button" onClick={() => setVideoCallId(actionRoom.id)}>開始視訊</button>}</>}
         </div>
       </section>
 
       <section ref={list} className="family-chat-list" aria-label="家人列表">
-        <div className="family-chat-panel-heading"><div><p>RECENT CONVERSATIONS</p><h2>最近的對話</h2><small>顯示真實留言紀錄</small></div><span>{connectedCount} 位</span></div>
+        <div className="family-chat-panel-heading"><div><p>RECENT CONVERSATIONS</p><h2>最近的對話</h2></div><span>{connectedCount} 位</span></div>
         <div className="family-chat-contacts">
           {rooms.map(item => {
             const latest = item.messages.at(-1);
@@ -253,7 +261,6 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
           })}
           {!loading && !rooms.length && !failed && <p className="family-chat-empty-list">目前沒有最近對話。</p>}
         </div>
-        {!!rooms.length && <p className="family-chat-call-note">電話與視訊尚未真正連線；文字留言會依權限安全保存。</p>}
       </section>
 
       </div>
@@ -261,32 +268,34 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
       <section className="family-quick-actions" aria-labelledby="family-quick-title">
         <header><p>QUICK CONTACT</p><h2 id="family-quick-title">快速聯絡</h2></header>
         <div>
-          <button type="button" onClick={onCall}><span><Phone /></span><strong>撥打電話</strong><small>開啟 Demo 聯絡人選擇</small></button>
-          <button type="button" onClick={() => setMode("video")}><span><Video /></span><strong>視訊通話</strong><small>尚未開放</small></button>
-          <button type="button" onClick={() => setMode("message")}><span><MessageCircle /></span><strong>傳送訊息</strong><small>選擇已授權家人</small></button>
+          <button type="button" className="is-primary" onClick={() => setMode("message")}><span><MessageCircleMore /></span><strong>傳送訊息</strong><small>選擇已授權家人，家人會收到</small></button>
+          <button type="button" className="is-solid" onClick={() => onCall()}><span><Phone /></span><strong>撥打電話</strong><small>選擇聯絡人（模擬通話，不會真的撥出）</small></button>
+          <button type="button" className="is-solid" onClick={() => setMode("video")}><span><Video /></span><strong>視訊通話</strong><small>模擬視訊，不會真的連線</small></button>
         </div>
+        {/* 11-28: tiles as in the user's mockup, no note underneath (the user asked to drop it); the call and video windows
+            themselves still say the calls are simulated, and each tile's hidden hint says it for screen readers. */}
       </section>
 
-      <section className="family-chat-thread family-chat-stage" aria-label={room ? "聊天內容" : "家人動態"}>
+      <section className={`family-chat-thread family-chat-stage${room ? " is-open" : ""}`} aria-label={room ? "聊天內容" : "家人動態"}>
         {room ? <>
           <div className="family-chat-thread-header">
-            <button type="button" className="family-chat-back" onClick={() => choose(null)}>返回家人動態</button>
+            <button type="button" className="family-chat-back" aria-label="返回家人動態" title="返回家人動態" onClick={() => choose(null)}><ChevronLeft aria-hidden="true" />返回</button>
             <div className="family-chat-thread-identity">
               <ProfileAvatar session={session} name={room.name} source={{ kind: "family", seniorId, familyMemberId: room.id }} hasAvatar={room.hasAvatar} className="family-avatar" />
               <div><h2 ref={heading} tabIndex={-1}>{room.name}{room.relationship_label ? `（${room.relationship_label}）` : ""}</h2><p role="status" aria-live="polite">共 {room.messages.length} 則留言</p></div>
             </div>
           </div>
-          <ol aria-label="歷史訊息" className="family-chat-messages" tabIndex={0}>{room.messages.map(message => <li key={message.id} className={message.sender_role === "senior" ? "family-chat-own" : "family-chat-incoming"}><strong>{message.sender_role === "senior" ? "我" : room.name}</strong><p>{message.content}</p><time dateTime={message.created_at}>{timestamp(message.created_at)}</time></li>)}</ol>
+          <ol aria-label="歷史訊息" className="family-chat-messages" tabIndex={0}>{room.messages.map(message => <li key={message.id} className={message.sender_role === "senior" ? "family-chat-own" : "family-chat-incoming"}><strong>{message.sender_role === "senior" ? "我" : room.name}</strong><p>{message.content}</p><time dateTime={message.created_at}>{threadTimestamp.format(new Date(message.created_at))}</time></li>)}</ol>
           {!room.messages.length && <p className="family-chat-no-messages">尚無留言，可以傳送第一則訊息。</p>}
           <form className="family-chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
             <label htmlFor="senior-family-message">留言內容</label>
             <div className="family-chat-compose-row">
               <textarea id="senior-family-message" maxLength={1000} rows={2} placeholder="寫下想對家人說的話…" value={draft} disabled={busy} onChange={event => setDraft(event.target.value)} />
-              <button type="submit" disabled={busy || !draft.trim()}>傳送</button>
+              <button type="submit" disabled={busy || !draft.trim()}><Send aria-hidden="true" />傳送</button>
             </div>
-            <p className="family-chat-composer-count">{draft.length} / 1000</p>
           </form>
-          <p role="status" aria-live="polite" className="family-chat-send-notice">{notice}</p>
+          {/* 11-29: 「傳送中／已傳送」 only for screen readers (the user asked not to see them); a failure stays on screen. */}
+          <p role="status" aria-live="polite" className={`family-chat-send-notice${notice === "已傳送" || notice === "傳送中" ? " is-quiet" : ""}`}>{notice}</p>
         </> : <div className="family-activity-empty">
           <header><div><p>FAMILY MOMENTS</p><h2>家人動態</h2></div><span>尚未串接</span></header>
           <div className="family-activity-illustration" aria-hidden="true"><span><UserRound /></span><i /><i /><Sparkles /></div>
@@ -297,5 +306,6 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall }: Fa
       </section>
       </div>
     </div>
+    {videoCallRoom && <DemoVideoCall session={session} seniorId={seniorId} target={videoCallRoom} cameraEnabled={cameraEnabled} onClose={() => setVideoCallId(null)} />}
   </section>;
 }

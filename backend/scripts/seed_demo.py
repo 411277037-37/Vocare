@@ -80,6 +80,10 @@ def main() -> None:
     )
     senior_id = senior_account["profile_id"]
     family_member_id = family_account["profile_id"]
+    if "senior@vocare.demo" not in accounts:
+        # The demo senior can talk at once: 「直接對話」 listens without first visiting 設定.
+        # Real accounts keep the privacy default (microphone off) until the senior turns it on.
+        service.update_senior_settings(senior_id, {"microphone_enabled": True})
     service.link_family(
         {
             "senior_id": senior_id,

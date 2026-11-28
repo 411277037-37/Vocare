@@ -17,6 +17,7 @@ const auth = await import(await clientModuleUrl('../app/auth-session.ts'));
 
 const originalCreateObjectURL = URL.createObjectURL;
 const originalRevokeObjectURL = URL.revokeObjectURL;
+let companionConfigured = true;
 let root, container, requests, serverMemories, pendingMemories, imageBlobs, nextId, objectCounter, revoked, failures, session, role;
 
 function apiMemory(overrides = {}) {
@@ -46,6 +47,9 @@ function installFetch() {
     if (/daily-summary|weekly-trend|device-status\/latest/.test(url)) return Response.json(null);
     if (url.endsWith('/settings')) return Response.json({ height_cm: null, weight_kg: null, water_cup_size_ml: 200, camera_enabled: false, microphone_enabled: false, updated_at: '2026-10-01T00:00:00Z' });
 
+    if (url.endsWith('/assistant/companion')) return Response.json(companionConfigured ? { configured: true, default: 'hana', avatars: [{ key: 'hana', label: '女生・橘色毛衣' }, { key: 'mei', label: '女生・條紋襯衫' }] } : { configured: false, default: 'hana', avatars: [] });
+    if (url.includes('/assistant/companion/poster/')) return new Response(new Blob(['poster'], { type: 'image/jpeg' }), { headers: { 'Content-Type': 'image/jpeg' } });
+    if (url.endsWith('/assistant/companion/session')) return Response.json({ detail: 'offline in tests' }, { status: 503 });
     if (/\/seniors\/\d+\/memory-moments\?limit=/.test(url) && method === 'GET') {
       if (failures.list) return errorResponse(failures.list, 'list failed');
       return Response.json(serverMemories);
@@ -70,6 +74,11 @@ function installFetch() {
       if (failures.images.has(id)) return errorResponse(503, 'image unavailable');
       return new Response(imageBlobs.get(id) ?? new Blob([`image-${id}`], { type: 'image/png' }), { headers: { 'Content-Type': 'image/png' } });
     }
+    const visionMatch = url.match(/\/memory-moments\/(\d+)\/visual-description$/);
+    if (visionMatch && method === 'POST') {
+      if (failures.describe) return errorResponse(failures.describe, failures.describeMessage ?? 'describe failed');
+      return Response.json({ description: '白色建築前有寬廣的廣場和階梯。' });
+    }
     const itemMatch = url.match(/\/memory-moments\/(\d+)$/);
     if (itemMatch && method === 'PATCH') {
       if (failures.patch) return errorResponse(failures.patch, 'update failed');
@@ -84,9 +93,9 @@ function installFetch() {
   };
 }
 
-function MemoryHarness({ activeSession = session, seniorId = 3 } = {}) {
+function MemoryHarness({ activeSession = session, seniorId = 3, onChat } = {}) {
   const memorySession = useMemoryMomentsSession(activeSession, seniorId);
-  return createElement(MemoryMoments, { seniorId, viewerName: activeSession.name, viewerRole: activeSession.role, viewerAccountId: activeSession.accountId, memorySession });
+  return createElement(MemoryMoments, { seniorId, viewerName: activeSession.name, viewerRole: activeSession.role, viewerAccountId: activeSession.accountId, memorySession, onChat });
 }
 async function flush() { await act(async () => { await new Promise(resolve => setImmediate(resolve)); }); }
 async function renderMemory(props) { await act(async () => root.render(createElement(MemoryHarness, props))); await flush(); }
@@ -136,6 +145,23 @@ test.beforeEach(async () => {
   window.happyDOM.setURL('http://localhost:5173/'); container = document.createElement('div'); document.body.append(container); root = createRoot(container); auth.expireSession(); installFetch(); session = await auth.loginAccount('senior@example.com', 'password');
 });
 test.afterEach(async () => { await act(async () => root.unmount()); container.remove(); auth.expireSession(); await window.happyDOM.abort(); URL.createObjectURL = originalCreateObjectURL; URL.revokeObjectURL = originalRevokeObjectURL; });
+
+test('the senior can open a VoCare chat about the photo shown in the carousel', async () => {
+  const chats = [];
+  await renderMemory({ onChat: memory => chats.push(memory) });
+  await click('和 VoCare 聊這張照片');
+  assert.equal(chats.length, 1); assert.equal(chats[0].id, 2); assert.equal(chats[0].title, '後端回憶 2');
+  await click('下一張回憶'); await click('和 VoCare 聊這張照片');
+  assert.equal(chats[1].id, 1);
+});
+
+test('the chat entry is not offered without a handler or to a family viewer', async () => {
+  await renderMemory();
+  assert.equal([...container.querySelectorAll('button')].some(item => item.textContent.includes('和 VoCare 聊這張照片')), false);
+  await act(async () => root.render(null));
+  await renderMemory({ activeSession: { ...session, role: 'family', accountId: 8 }, onChat: () => assert.fail('family chat') });
+  assert.equal([...container.querySelectorAll('button')].some(item => item.textContent.includes('和 VoCare 聊這張照片')), false);
+});
 
 test('carousel retains arrows, keyboard, pointer cancel, and swipe behavior', async () => {
   let index = 2; const render = async () => act(async () => root.render(createElement(MemoryCarousel, { memories: staticMemories, currentIndex: index, onIndexChange: value => { index = value; void render(); } })));
@@ -239,6 +265,112 @@ test('HomePage does not initialize the album until its route mounts and cleans u
   assert.match(container.querySelector('.memory-card-caption').textContent, /後端回憶 2/);
 });
 
+
+test('a photo chat opened from the album ends with its dialog; the next general chat has no photo', async () => {
+  await act(async () => root.render(createElement(AuthenticatedPage))); await flush();
+  await click('更多功能'); await click('回憶時光');
+  await click('和 VoCare 聊這張照片');
+  assert.ok(document.querySelector('.agent-photo-context'), 'photo dialog');
+  assert.match(document.querySelector('.agent-photo-context').textContent, /後端回憶 2/);
+  await act(async () => document.querySelector('[aria-label="關閉"]').click()); await flush();
+  assert.equal(document.querySelector('.agent-photo-context'), null);
+  await click('返回陪伴畫面'); await click('隨時跟我說話');
+  assert.ok(document.querySelector('[aria-label="語音陪伴"]'), 'general dialog');
+  assert.equal(document.querySelector('.agent-photo-context'), null);
+});
+
+test('the home screen switches between the drawn face and the VoCare 陪伴員 after one explanation', async () => {
+  window.localStorage.clear(); companionConfigured = true;
+  await act(async () => root.render(createElement(AuthenticatedPage))); await flush();
+  const drawn = () => container.querySelector('.face-preview-art')?.getAttribute('src') === '/vocare-first-screen-mouth.png';
+  const scene = () => container.querySelector('.avatar-scene');
+  assert.ok(drawn()); assert.ok(container.querySelector('.blink-eyes')); assert.equal(scene(), null);
+  await click('真人陪伴');
+  assert.match(document.body.textContent, /要開啟真人陪伴嗎/);
+  assert.match(document.body.textContent, /朗讀聲音會傳到 Anam/);
+  assert.ok(drawn(), 'nothing changes before the person agrees');
+  await act(async () => [...document.querySelectorAll('button')].find(item => item.textContent === '開啟真人陪伴').click()); await flush();
+  assert.ok(scene()); assert.equal(container.querySelector('.face-preview-art'), null); assert.equal(container.querySelector('.blink-eyes'), null);
+  assert.match(container.querySelector('.avatar-scene-person img').getAttribute('alt'), /VoCare AI 形象：女生・橘色毛衣/);
+  assert.equal(container.querySelector('.avatar-greeting').textContent, '開始對話');
+  assert.match(container.querySelector('#avatar-hello-title').textContent, /，.+！/);
+  const assist = () => container.querySelector('.avatar-assist-toggle');
+  assert.equal(assist().getAttribute('aria-expanded'), 'false');
+  assert.ok(container.querySelector('#avatar-assist-list').hidden, '生活助手 starts folded');
+  await click('生活助手');
+  assert.equal(assist().getAttribute('aria-expanded'), 'true');
+  assert.equal(container.querySelector('#avatar-assist-list').hidden, false);
+  assert.deepEqual([...container.querySelectorAll('.avatar-shortcut strong')].map(item => item.textContent), ['提醒事項', '健康關懷', '回憶時光', '家人聯繫']);
+  // The bell opens 通知中心 with real family messages; 全部標為已讀 marks them read on the server.
+  const baseFetch = globalThis.fetch;
+  const familyNote = { id: 41, senior_id: 3, family_member_id: 8, sender_role: 'family', content: '今天過得好嗎？晚點打電話給您。', read_at: null, created_at: new Date().toISOString() };
+  globalThis.fetch = async (input, options = {}) => {
+    const url = String(input);
+    if (/\/messages\?senior_id=3&family_member_id=8$/.test(url)) return Response.json([familyNote]);
+    if (/\/messages\/41\/read$/.test(url)) { requests.push({ url, method: options.method, options }); return Response.json({ ...familyNote, read_at: new Date().toISOString() }); }
+    return baseFetch(input, options);
+  };
+  await click('通知：沒有新的家人留言'); await flush(); await flush();
+  const notices = () => container.querySelector('.notice-center');
+  assert.equal(container.querySelector('#notice-center-title').textContent, '通知中心');
+  assert.match(notices().textContent, /測試家屬/);
+  assert.match(notices().textContent, /今天過得好嗎？晚點打電話給您。/);
+  const unreadCount = () => notices().querySelector('[data-tab="unread"]').getAttribute('aria-label').match(/(\d+) 則/)[1];
+  assert.equal(unreadCount(), '1');
+  assert.ok(notices().querySelector('.notice-item-dot'), 'the unread message has a dot');
+  await click('全部標為已讀'); await flush();
+  assert.ok(requests.some(item => /\/messages\/41\/read$/.test(item.url) && item.method === 'PATCH'));
+  assert.equal(unreadCount(), '0');
+  assert.equal(notices().querySelector('.notice-item-dot'), null);
+  await click('關閉通知中心');
+  assert.equal(notices(), null);
+  globalThis.fetch = baseFetch;
+  assert.equal(container.querySelector('.face-help-button').getAttribute('aria-label'), '我需要幫助', 'the round help button is just the siren, named for screen readers');
+  assert.equal(container.querySelector('.face-help-button').textContent, '');
+  assert.ok(requests.some(item => item.url.endsWith('/assistant/companion/poster/hana')));
+  assert.equal(JSON.parse(window.localStorage.getItem('vocare.face.v1')).mode, 'avatar');
+  await act(async () => container.querySelector('.face-avatar-picker > summary').click()); await flush();
+  await click('女生・條紋襯衫');
+  assert.ok(requests.some(item => item.url.endsWith('/assistant/companion/poster/mei')));
+  assert.equal(JSON.parse(window.localStorage.getItem('vocare.face.v1')).avatar, 'mei');
+  await act(async () => container.querySelector('.avatar-greeting').click()); await flush();
+  assert.ok(document.querySelector('.home-companion-dialog'), 'the greeting starts a chat with the face');
+  assert.ok(container.querySelector('.companion-screen.is-talking'), 'cards and dock step aside while talking');
+  await click('結束對話');
+  assert.equal(document.querySelector('.home-companion-dialog'), null);
+  await act(async () => container.querySelector('.avatar-greeting').click()); await flush();
+  const callHelp = container.querySelector('.home-companion-dialog .avatar-help-button');
+  assert.ok(callHelp, 'the help button is available inside the active dialog');
+  assert.equal(container.querySelectorAll('.avatar-help-button').length, 1);
+  await act(async () => callHelp.click()); await flush();
+  const helpDialog = document.querySelector('[aria-label="求助確認"]');
+  assert.ok(helpDialog, 'the call help button opens the same help menu as the home screen');
+  assert.equal(document.querySelector('.home-companion-dialog'), null);
+  await act(async () => helpDialog.querySelector('[aria-label="關閉"]').click()); await flush();
+  await click('打電話');
+  assert.ok(document.body.textContent.includes('打給誰') || document.querySelector('.overlay'), 'the round phone button opens calling');
+  await act(async () => document.querySelector('[aria-label="關閉"]')?.click()); await flush();
+  await click('卡通陪伴');
+  assert.ok(drawn()); assert.equal(scene(), null);
+  await click('真人陪伴');
+  assert.ok(scene(), 'asked only once');
+  await click('更多功能');
+  assert.ok(container.querySelector('.senior-dashboard'), 'the more button in the dock opens the dashboard');
+  await click('返回陪伴畫面'); await click('回憶時光');
+  assert.ok(container.querySelector('.memory-carousel, .memory-moments-page, .senior-dashboard'), 'a shortcut card opens its page');
+  window.localStorage.clear();
+});
+
+test('without the face service the drawn face stays and says why', async () => {
+  window.localStorage.clear(); companionConfigured = false;
+  await act(async () => root.render(createElement(AuthenticatedPage))); await flush();
+  await click('真人陪伴');
+  assert.equal(container.querySelector('.face-preview-art').getAttribute('src'), '/vocare-first-screen-mouth.png');
+  assert.equal(container.querySelector('.avatar-scene'), null);
+  assert.doesNotMatch(document.body.textContent, /要開啟真人陪伴嗎/);
+  assert.match(document.body.textContent, /沒有設定真人陪伴服務/);
+  companionConfigured = true;
+});
 
 test('metadata renders immediately and browse fetches only the current image window', async () => {
   serverMemories = Array.from({ length: 10 }, (_, index) => apiMemory({
@@ -537,6 +669,51 @@ test('upload failure compensates pending metadata once and preserves preview for
 test('PATCH commits only after success and failure preserves the previous card', async () => {
   await renderMemory(); await click('管理模式'); await click('編輯回憶：後端回憶 2'); const title = container.querySelector('.memory-edit-form input[maxlength="120"]'); await inputValue(title, '更新後的回憶'); failures.patch = 500; await act(async () => container.querySelector('.memory-edit-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }))); await flush(); assert.equal(container.querySelector('.memory-thumbnail-grid h3').textContent, '後端回憶 2'); assert.equal(title.value, '更新後的回憶'); assert.match(container.querySelector('[role="alert"]').textContent, /儲存失敗/);
   failures.patch = 0; await act(async () => container.querySelector('.memory-edit-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }))); await flush(); assert.equal(container.querySelector('.memory-thumbnail-grid h3').textContent, '更新後的回憶');
+});
+
+test('an AI photo description is sent only after consent, comes back as an editable draft, and is saved with the edit', async () => {
+  await renderMemory(); await click('管理模式'); await click('編輯回憶：後端回憶 2');
+  const button = () => [...container.querySelectorAll('.memory-vision button')].find(item => item.textContent.includes('讓 AI 描述照片'));
+  const consent = () => container.querySelector('.memory-vision-consent input');
+  const visual = () => container.querySelector('.memory-vision textarea');
+  assert.equal(button().disabled, true, 'nothing can be sent before ticking consent');
+  assert.match(container.querySelector('.memory-vision').textContent, /Groq 雲端/);
+  await act(async () => consent().click()); await flush();
+  assert.equal(consent().checked, true); assert.equal(button().disabled, false);
+  await act(async () => button().click()); await flush();
+  const posts = requests.filter(item => item.method === 'POST' && item.url.endsWith('/memory-moments/2/visual-description'));
+  assert.equal(posts.length, 1); assert.deepEqual(JSON.parse(posts[0].options.body), { consent: true });
+  assert.equal(visual().value, '白色建築前有寬廣的廣場和階梯。');
+  assert.match(container.querySelector('.memory-vision-note').textContent, /AI 可能看錯/);
+  assert.equal(consent().checked, false, 'consent covers one send'); assert.equal(button().disabled, true);
+  assert.equal(requests.some(item => item.method === 'PATCH'), false, 'the draft is not saved by itself');
+  await inputValue(visual(), '白色建築前有廣場和很多階梯。');
+  await act(async () => container.querySelector('.memory-edit-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }))); await flush();
+  const patch = requests.find(item => item.method === 'PATCH' && item.url.endsWith('/memory-moments/2'));
+  assert.equal(JSON.parse(patch.options.body).visual_description, '白色建築前有廣場和很多階梯。');
+  assert.equal(container.querySelector('.memory-edit-form'), null);
+  assert.match(container.querySelector('.memory-thumbnail-grid article').textContent, /已有照片內容描述/);
+});
+
+test('a failed AI description explains why and leaves the text and the photo unchanged', async () => {
+  serverMemories = serverMemories.map(item => item.id === 2 ? { ...item, visual_description: '原本的描述' } : item);
+  failures.describe = 422; failures.describeMessage = '這張照片暫時無法可靠描述，沒有產生草稿；可以自己填寫照片內容。';
+  await renderMemory(); await click('管理模式'); await click('編輯回憶：後端回憶 2');
+  assert.equal(container.querySelector('.memory-vision textarea').value, '原本的描述');
+  await act(async () => container.querySelector('.memory-vision-consent input').click()); await flush();
+  await click('讓 AI 描述照片');
+  assert.match(container.querySelector('.memory-vision [role="alert"]').textContent, /無法可靠描述/);
+  assert.equal(container.querySelector('.memory-vision textarea').value, '原本的描述');
+  assert.equal(container.querySelector('.memory-vision-note'), null);
+  assert.equal(requests.some(item => item.method === 'PATCH'), false);
+});
+
+test('opening another photo clears the consent given for the previous one', async () => {
+  await renderMemory(); await click('管理模式'); await click('編輯回憶：後端回憶 2');
+  await act(async () => container.querySelector('.memory-vision-consent input').click()); await flush();
+  await click('取消'); await click('編輯回憶：後端回憶 1');
+  assert.equal(container.querySelector('.memory-vision-consent input').checked, false);
+  assert.equal(requests.some(item => item.url.includes('/visual-description')), false);
 });
 
 test('DELETE removes and revokes only after success while failure keeps the item visible', async () => {

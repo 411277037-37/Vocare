@@ -177,6 +177,7 @@ python scripts/verify_local_stack.py
 | `JWT_AUDIENCE` | Token 使用對象 | `vocare-frontend` |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | 登入有效分鐘數 | `60` |
 | `REFRESH_TOKEN_EXPIRE_DAYS` | Refresh Token 有效天數 | `30` |
+| `REFRESH_REUSE_GRACE_SECONDS` | 剛被換掉的 Refresh Token 幾秒內重用視為分頁競態、不撤銷登入 | `10` |
 | `PASSWORD_RESET_TOKEN_EXPIRE_MINUTES` | 密碼重設 Token 有效分鐘數 | `30` |
 | `PASSWORD_RESET_EXPOSE_TOKEN` | 開發展示時是否由 API 回傳重設 Token | `true` |
 | `MEDICATION_MISSED_AFTER_MINUTES` | 服藥時間超過幾分鐘判定漏服 | `30` |

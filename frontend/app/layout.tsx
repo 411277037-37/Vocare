@@ -15,6 +15,11 @@ import "./family-message-center.css";
 import "./family-telemetry.css";
 import "./family-access-center.css";
 import "./ui-sound-preference.css";
+import "./reply-voice-preference.css";
+import "./today-overview.css";
+import "./family-overview.css";
+import "./companion-home.css";
+import "./demo-video-call.css";
 
 export const metadata: Metadata = {
   referrer: "no-referrer",

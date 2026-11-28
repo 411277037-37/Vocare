@@ -6,6 +6,8 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROFILE_AVATAR_MAX_MIB = 8
+PROFILE_AVATAR_MAX_BYTES = PROFILE_AVATAR_MAX_MIB * 1024 * 1024
 
 
 def _load_dotenv() -> None:
@@ -131,6 +133,8 @@ class Settings:
     jwt_audience: str = os.getenv("JWT_AUDIENCE", "vocare-frontend")
     access_token_expire_minutes: int = _env_int("ACCESS_TOKEN_EXPIRE_MINUTES", "15")
     refresh_token_expire_days: int = _env_int("REFRESH_TOKEN_EXPIRE_DAYS", "7")
+    # A refresh token rotated away this recently is a race between tabs or a reload, not a stolen copy.
+    refresh_reuse_grace_seconds: int = _env_int("REFRESH_REUSE_GRACE_SECONDS", "10")
     password_reset_token_expire_minutes: int = _env_int("PASSWORD_RESET_TOKEN_EXPIRE_MINUTES", "30")
     password_reset_expose_token: bool = _env_bool(
         "PASSWORD_RESET_EXPOSE_TOKEN", "false"
@@ -147,6 +151,9 @@ class Settings:
     security_retention_days: int = _env_int("SECURITY_RETENTION_DAYS", "30")
     backup_directory: str = os.getenv("BACKUP_DIRECTORY", "backups")
     backup_retention_count: int = _env_int("BACKUP_RETENTION_COUNT", "14")
+    assistant_provider: str = os.getenv("VOCARE_ASSISTANT_PROVIDER", "openai")
+    agent_url: str = os.getenv("VOCARE_AGENT_URL", "http://127.0.0.1:5187").rstrip("/")
+    agent_token: str = _secret("VOCARE_AGENT_TOKEN")
     openai_api_key: str = _secret("OPENAI_API_KEY")
     openai_base_url: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     openai_vision_model: str = os.getenv("OPENAI_VISION_MODEL", "gpt-6-astra")

@@ -39,12 +39,11 @@ export async function login(page: Page, account: Pick<Account, "email" | "passwo
   const me = page.waitForResponse(r => r.url().endsWith("/auth/me") && r.status() === 200);
   await page.getByRole("button", { name: "登入", exact: true }).click();
   await me;
-  await expect(page.getByText("帳號與登入", { exact: true })).toBeVisible();
+  await expect(page.getByLabel(/^帳號與登入：/)).toBeVisible();
 }
 export async function accountMenu(page: Page) {
-  if (!(await page.locator(".account-menu").getAttribute("open"))) {
-    if (!(await page.locator(".account-menu").evaluate(el => (el as HTMLDetailsElement).open))) await page.getByText("帳號與登入", { exact: true }).click();
-  }
+  const menu = page.locator(".account-menu");
+  if (!(await menu.evaluate(el => (el as HTMLDetailsElement).open))) await menu.locator(":scope > summary").click();
 }
 export const permissions = ["can_view_health", "can_view_schedule", "can_view_life_status", "can_view_safety_status", "can_receive_alerts", "can_use_messages", "can_view_device", "can_view_location", "can_view_daily_summary"];
 export async function bind(senior: Account, family: Account, allowed = true) {

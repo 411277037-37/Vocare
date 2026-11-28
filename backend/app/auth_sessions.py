@@ -86,11 +86,20 @@ def refresh(service, raw):
         row = session.scalar(select(AuthSession).where(AuthSession.id == sid).with_for_update()) if sid else None
         if row:
             account = session.get(UserAccount, row.account_id)
-            if row.refresh_token_hash != digest or not account.is_active or (row.is_demo and not settings.demo_mode):
+            # Read after the row lock, so a rotation that committed while this request waited is seen.
+            used_at = (session.scalar(select(UsedRefreshToken.used_at).where(UsedRefreshToken.token_hash == digest))
+                       if row.refresh_token_hash != digest else None)
+            # A token replaced only seconds ago is a race, not theft: on 2026-11-23 two tabs refreshed 75 ms apart and
+            # a request 1.7 s later still carried an earlier cookie, which revoked the session and logged the person out.
+            # It gets a fresh token instead; later reuse still revokes the whole session.
+            in_grace = used_at is not None and now - used_at <= timedelta(seconds=settings.refresh_reuse_grace_seconds)
+            if (row.refresh_token_hash != digest and not in_grace) or not account.is_active or (row.is_demo and not settings.demo_mode):
                 row.revoked_at = now
             elif row.revoked_at is None and row.expires_at > now:
                 replacement = create_refresh_token()
-                session.add(UsedRefreshToken(token_hash=digest, session_id=row.id, used_at=now))
+                # The token being replaced is the session's current one (in the grace window not the one presented,
+                # which is already in the ledger).
+                session.add(UsedRefreshToken(token_hash=row.refresh_token_hash, session_id=row.id, used_at=now))
                 row.refresh_token_hash = hash_refresh_token(replacement)
                 row.last_used_at = now
                 result = {"account": service._account_dict(account, session), "session_id": row.id, "refresh_token": replacement, "refresh_expires_in": max(0, int((row.expires_at - now).total_seconds()))}

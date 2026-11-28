@@ -1,4 +1,5 @@
 import { requestToken, recoverSession, expireSession } from "./auth-session";
+import type { ReplyVoice } from "./reply-voice";
 
 const API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ??
@@ -20,6 +21,7 @@ export type ApiMemoryMoment = {
   senior_id: number;
   title: string;
   description: string;
+  visual_description?: string;
   memory_date: string;
   created_by_account_id: number | null;
   created_by_role: "senior" | "family";
@@ -38,6 +40,7 @@ export type MemoryMomentPayload = {
   title: string;
   description: string;
   memory_date: string;
+  visual_description?: string;
 };
 
 export type ApiReminder = {
@@ -110,8 +113,29 @@ export type MedicationScanResult = {
   requires_confirmation: true;
 };
 
+/** The realistic VoCare 陪伴員 faces (Anam); `configured` is false when this computer has no Anam key. */
+export type CompanionFaces = { configured: boolean; avatars: { key: string; label: string }[]; default: string };
+
+/** Body and mood noted in conversations with VoCare (organised wording only, never the senior's words). */
+export type ConversationHealth = {
+  days: number; total: number;
+  entries: { id: number; category: string; label: string; content: string; state: string; state_label: string; confidence: "high" | "medium" | "low"; observed_at: string }[];
+};
+
+export type AgentMemories = {
+  entries: { id: number; content: string; status: string; updated_at: string;
+    memory_category?: string; source_text?: string; source_kind?: string; confirmation_status?: string;
+    observed_at?: string | null; event_time?: string | null; created_at?: string; expires_at?: string | null }[];
+  total: number; enabled: boolean; pending_count: number; offset: number; limit: number;
+};
+
 export type AssistantResponse = {
   reply: string;
+  request_id?: string;
+  spoken_text?: string;
+  status?: string;
+  route?: string | null;
+  sources?: { number: number; title: string; url: string; source_id: string }[];
 };
 
 export type ApiLifeStatus = {
@@ -157,6 +181,7 @@ export type ApiMessage = {
 };
 
 export type DailySummary = {
+  senior?: { name: string; birth_date: string | null };
   date: string;
   start_date: string;
   end_date: string;
@@ -306,7 +331,7 @@ export type ApiDataAccessLog = {
   actor_account_id: number;
   actor_role: "senior" | "family";
   actor_name: string;
-  resource_type: "daily_summary" | "medications" | "medication_records" | "life_statuses" | "check_ins" | "weekly_trend" | "reminders" | "reminder_notifications" | "alerts" | "messages" | "device" | "location" | "permissions";
+  resource_type: "daily_summary" | "medications" | "medication_records" | "life_statuses" | "check_ins" | "weekly_trend" | "reminders" | "reminder_notifications" | "alerts" | "messages" | "device" | "location" | "permissions" | "conversation_health";
   action: "view" | "update" | "export";
   result: "allowed" | "denied";
   resource_identifier: string | null;
@@ -334,10 +359,14 @@ export type ApiCallRecord = {
   duration_seconds: number; is_demo: boolean; failure_code: string | null; provider_reference: string | null;
 };
 
+/** One field problem from the backend's 422 response (`error.details`). */
+export type ApiErrorDetail = { location: string[]; message: string; type?: string };
+
 export class VoCareApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly details: ApiErrorDetail[] = [],
   ) {
     super(message);
   }
@@ -370,8 +399,8 @@ async function authenticatedBinaryRequest(
     if (response.status === 401) expireSession();
   }
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as { error?: { message?: string }; detail?: string } | null;
-    throw new VoCareApiError(body?.error?.message ?? body?.detail ?? `後端回應 ${response.status}`, response.status);
+    const body = (await response.json().catch(() => null)) as { error?: { message?: string; details?: ApiErrorDetail[] }; detail?: string } | null;
+    throw new VoCareApiError(body?.error?.message ?? body?.detail ?? `後端回應 ${response.status}`, response.status, body?.error?.details ?? []);
   }
   return response;
 }
@@ -402,11 +431,12 @@ async function request<T>(
   }
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as
-      | { error?: { message?: string }; detail?: string }
+      | { error?: { message?: string; details?: ApiErrorDetail[] }; detail?: string }
       | null;
     throw new VoCareApiError(
       body?.error?.message ?? body?.detail ?? `後端回應 ${response.status}`,
       response.status,
+      Array.isArray(body?.error?.details) ? body.error.details : [],
     );
   }
 
@@ -470,6 +500,9 @@ export const vocareApi = {
   },
   updateMemoryMoment: (session: ApiSession, memoryId: number, payload: Partial<MemoryMomentPayload>) =>
     request<ApiMemoryMoment>(`/memory-moments/${memoryId}`, { method: "PATCH", body: JSON.stringify(payload) }, session.accessToken),
+  /** Sends the stored photo to the cloud vision model (the person ticked consent) and returns an unsaved draft. */
+  describeMemoryMoment: (session: ApiSession, memoryId: number) =>
+    request<{ description: string }>(`/memory-moments/${memoryId}/visual-description`, { method: "POST", body: JSON.stringify({ consent: true }) }, session.accessToken),
   deleteMemoryMoment: (session: ApiSession, memoryId: number) =>
     request<void>(`/memory-moments/${memoryId}`, { method: "DELETE" }, session.accessToken),
   locations: (session: ApiSession, seniorId: number, limit = 20) => request<LocationRecord[]>(`/seniors/${seniorId}/locations?limit=${limit}`, {}, session.accessToken),
@@ -533,15 +566,51 @@ export const vocareApi = {
     session: ApiSession,
     seniorId: number,
     message: string,
+    requestId?: string,
+    photoId?: number,
+    // A spoken sentence nobody read first: setting or moving a reminder only asks (status needs_confirmation).
+    confirmReminders = false,
   ) =>
     request<AssistantResponse>(
       "/assistant/respond",
       {
         method: "POST",
-        body: JSON.stringify({ senior_id: seniorId, message }),
+        body: JSON.stringify({ senior_id: seniorId, message, ...(requestId ? { request_id: requestId } : {}), ...(photoId ? { photo_id: photoId } : {}),
+          ...(confirmReminders ? { confirm_reminders: true } : {}) }),
       },
       session.accessToken,
     ),
+  agentMemories: (session: ApiSession, seniorId: number, offset = 0) =>
+    request<AgentMemories>(`/assistant/memories?senior_id=${seniorId}&offset=${offset}`, {}, session.accessToken),
+  manageAgentMemory: (session: ApiSession, seniorId: number, changes: { memory_id?: number; expected_updated_at?: string; content?: string; delete?: boolean; pause_after_delete?: boolean; enabled?: boolean }) =>
+    request<{ committed: boolean; pause_applied?: boolean }>("/assistant/memories", { method: "PATCH", body: JSON.stringify({ senior_id: seniorId, ...changes }) }, session.accessToken),
+  companionFaces: (session: ApiSession) => request<CompanionFaces>("/assistant/companion", {}, session.accessToken),
+  companionSession: (session: ApiSession, avatar: string) =>
+    request<{ session_token: string }>("/assistant/companion/session", { method: "POST", body: JSON.stringify({ avatar }) }, session.accessToken),
+  companionPoster: async (session: ApiSession, key: string) =>
+    (await authenticatedBinaryRequest(`/assistant/companion/poster/${encodeURIComponent(key)}`, {}, session.accessToken)).blob(),
+  companionSpeech: (session: ApiSession, seniorId: number, requestId: string, part: number, voice?: ReplyVoice) =>
+    request<{ audio: string; seconds: number; part: number; parts: number; text: string }>("/assistant/companion/speech", {
+      method: "POST", body: JSON.stringify({ senior_id: seniorId, request_id: requestId, part, ...(voice ? { voice } : {}) }),
+    }, session.accessToken),
+  conversationHealth: (session: ApiSession, seniorId: number, days = 30) =>
+    request<ConversationHealth>(`/seniors/${seniorId}/conversation-health?days=${days}`, {}, session.accessToken),
+  assistantReceipt: (session: ApiSession, seniorId: number, requestId: string) =>
+    request<{ state: "completed" | "processing" | "uncertain" | "missing"; result?: AssistantResponse }>(
+      `/assistant/requests/${encodeURIComponent(requestId)}?senior_id=${seniorId}`, {}, session.accessToken),
+  assistantTranscribe: async (session: ApiSession, seniorId: number, recording: Blob) => {
+    const response = await authenticatedBinaryRequest(`/assistant/transcribe?senior_id=${seniorId}`, {
+      method: "POST", headers: { "Content-Type": recording.type }, body: recording,
+    }, session.accessToken);
+    return await response.json() as { text: string };
+  },
+  assistantSpeech: async (session: ApiSession, seniorId: number, requestId: string, voice?: ReplyVoice) => {
+    const response = await authenticatedBinaryRequest("/assistant/speech", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ senior_id: seniorId, request_id: requestId, ...(voice ? { voice } : {}) }),
+    }, session.accessToken);
+    return response.blob();
+  },
   reminders: (session: ApiSession, seniorId: number) =>
     request<ApiReminder[]>(
       `/seniors/${seniorId}/reminders?limit=100`,

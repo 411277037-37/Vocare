@@ -4,9 +4,8 @@ import { enterDemo, expireSession, getAuth, getServerAuth, loginAccount, logoutA
 import { RecoveryForm, readRecoveryLink } from "./account-recovery";
 import { accountAction } from "./auth-session";
 import { vocareApi } from "./vocare-api";
+import { ChevronRight, KeyRound, LogOut, Mail, MailCheck, RefreshCw, Repeat2, ShieldCheck, SlidersHorizontal, Ticket, UserRound, Users } from "lucide-react";
 import { ProfileAvatar, ProfileAvatarEditor } from "./profile-avatar";
-import { useTaipeiGreeting } from "./taipei-greeting";
-import { UiSoundPreference } from "./ui-sound-preference";
 import { clearUiSoundIdentity, configureUiSounds } from "./ui-sounds";
 
 export function AuthGate({ children }: { children: (session: LoginSession, seniorId: number, familyId: number, seniorName: string, familyName: string) => ReactNode }) {
@@ -75,12 +74,11 @@ export function LoginForm({ demo, externalError = "" }: { demo: boolean; externa
       <button className="auth-text-button" disabled={busy} onClick={() => void submit(async () => { const result = await accountAction("email-verification/request", { email }); setNotice(result.message); })}>寄送 Email 驗證信</button>
       <button className="auth-text-button is-emphasized" disabled={busy} onClick={() => { setRegister(!register); setError(""); }}>{register ? "已有帳號，登入" : "建立長者／家屬帳號"}</button>
     </div>
-    {demo && <section className="demo-login" aria-labelledby="demo-login-title"><div><p className="auth-brand-kicker">DEMO</p><h2 id="demo-login-title">展示模式</h2></div><p>快速體驗介面，不會使用正式照護資料。</p><div className="demo-login-actions"><button className="auth-demo-button" disabled={busy} onClick={() => void submit(() => enterDemo("senior"))}>進入展示模式：長者</button><button className="auth-demo-button" disabled={busy} onClick={() => void submit(() => enterDemo("family"))}>進入展示模式：家屬</button></div></section>}
+    {demo && <section className="demo-login" aria-labelledby="demo-login-title"><div><p className="auth-brand-kicker">展示模式</p><h2 id="demo-login-title">展示模式</h2></div><p>快速體驗介面，不會使用正式照護資料。</p><div className="demo-login-actions"><button className="auth-demo-button" disabled={busy} onClick={() => void submit(() => enterDemo("senior"))}>進入展示模式：長者</button><button className="auth-demo-button" disabled={busy} onClick={() => void submit(() => enterDemo("family"))}>進入展示模式：家屬</button></div></section>}
   </section></main>;
 }
 
 function AccountWorkspace({ session, demo, children, onError }: { session: LoginSession; demo: boolean; children: (session: LoginSession, seniorId: number, familyId: number, seniorName: string, familyName: string) => ReactNode; onError: (message: string) => void }) {
-  const greeting = useTaipeiGreeting();
   useEffect(() => {
     configureUiSounds(session);
     return () => clearUiSoundIdentity(session);
@@ -118,40 +116,93 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
     try { await work(); } catch { if (epoch === actionGeneration.current) { const message = "暫時無法完成操作，請稍後再試。"; setError(message); onError(message); } }
     finally { lock.current = false; if (epoch === actionGeneration.current) setBusy(false); }
   }
-  const accountActions = <>
-    <button disabled={busy} onClick={() => void action(() => logoutAccount())}>登出</button>
-    <button disabled={busy} onClick={() => void action(() => logoutAccount(true))}>登出所有裝置</button>
-    {demo && session.isDemo && <button disabled={busy} onClick={() => void action(async () => { await logoutAccount(); await enterDemo(session.role === "senior" ? "family" : "senior"); })}>切換展示身分</button>}
+  const switchDemo = () => void action(async () => { await logoutAccount(); await enterDemo(session.role === "senior" ? "family" : "senior"); });
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const [securityNotice, setSecurityNotice] = useState("");
+  /** Rows that live on the settings page: close the menu and let the home page open it. */
+  function openAccountPage(target: "profile" | "interface") {
+    menuRef.current?.removeAttribute("open");
+    window.dispatchEvent(new CustomEvent("vocare:open-account-page", { detail: { target } }));
+  }
+  const createInvitation = () => void action(async () => { const epoch = actionGeneration.current; const result = await vocareApi.createInvitation(session, selected); if (epoch === actionGeneration.current) setNewCode(result); });
+  const rowBody = (Icon: typeof Users, title: string, hint: string) => <>
+    <span className="senior-account-row-icon" aria-hidden="true"><Icon /></span>
+    <span className="senior-account-row-copy"><strong>{title}</strong><small>{hint}</small></span>
+    <ChevronRight className="senior-account-row-chevron" aria-hidden="true" />
   </>;
-  const invitationSettings = <details className="account-invitation-settings"><summary>家屬邀請與綁定</summary>{session.role === "senior" ? <><button disabled={busy} onClick={() => void action(async () => { const epoch = actionGeneration.current; const result = await vocareApi.createInvitation(session, selected); if (epoch === actionGeneration.current) setNewCode(result); })}>建立一小時有效的一次性邀請碼</button>{newCode && <p role="status">邀請碼：{newCode.invitation_code}・有效期限：{new Date(newCode.expires_at).toLocaleString("zh-TW", {timeZone:"Asia/Taipei"})}（台北時間）</p>}<button onClick={() => setReload(n => n + 1)}>重新載入綁定家屬</button><p>家屬接受後，請在既有設定與隱私頁逐項授權。</p></> : <form onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label>長者邀請碼<input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button disabled={busy}>接受邀請</button></form>}</details>;
   return <>
-    <details className={`account-menu account-menu-${session.role}`}>
-      {session.role === "senior" ? <summary className="account-menu-summary" aria-label={`帳號與登入：${session.name}`}><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} className="account-menu-avatar" /><span className="account-menu-identity"><strong>{greeting}，{session.name}</strong><small>帳號與登入</small></span><span className="account-menu-chevron" aria-hidden="true">⌄</span></summary> : <summary>帳號與登入</summary>}
+    <details ref={menuRef} className={`account-menu account-menu-${session.role}`}>
+      <summary className="account-menu-summary" aria-label={`帳號與登入：${session.name}`}>
+        <ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} className="account-menu-avatar" />
+      </summary>
       <header className="account-bar">
         {session.role === "family" ? <>
-          <section className="family-account-section family-account-info" aria-labelledby="family-account-info-title">
-            <h3 id="family-account-info-title">帳號資訊</h3>
-            <strong>{session.isDemo ? "展示模式" : "正式帳號"}・家屬</strong>
-            <span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
+          {/* 11-28: the same clean list as the senior menu — photo and name, who is being looked after, rows, then sign-out. */}
+          <section className="senior-account-head" aria-label="我的帳號">
+            <ProfileAvatarEditor session={session} name={session.name} variant="face" />
+            <span className="senior-account-identity"><strong>{session.name}</strong><span>{session.isDemo ? "展示帳號・家屬" : "正式帳號・家屬"}</span></span>
           </section>
-          <ProfileAvatarEditor session={session} name={session.name} />
-          <UiSoundPreference session={session} compact />
-          <section className="family-account-section family-account-care" aria-labelledby="family-account-care-title">
+          <section className="family-account-care" aria-labelledby="family-account-care-title">
             <h3 id="family-account-care-title">照護對象</h3>
-            {seniors.length > 0 ? <label htmlFor="family-care-recipient"><span>目前查看</span><select id="family-care-recipient" value={selected} onChange={e => setSelected(Number(e.target.value))}>{seniors.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label> : <p>尚無可查看的照護對象。</p>}
+            {seniors.length > 0 ? <label htmlFor="family-care-recipient"><span className="fo-sr-only">目前查看</span><select id="family-care-recipient" value={selected} onChange={e => setSelected(Number(e.target.value))}>{seniors.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label> : <p>尚無可查看的照護對象。</p>}
           </section>
-          <section className="family-account-section family-account-actions" aria-labelledby="family-account-actions-title">
-            <h3 id="family-account-actions-title">帳號操作</h3>
-            <div>{accountActions}</div>
-          </section>
-          {invitationSettings}
+          <nav className="senior-account-list" aria-label="帳號選單">
+            <details className="senior-account-group account-invitation-settings">
+              <summary className="senior-account-row">{rowBody(Ticket, "接受長者邀請", "輸入長者給的邀請碼")}</summary>
+              <div className="senior-account-panel">
+                <form className="family-invite-form" onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label><span>長者邀請碼</span><input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button className="senior-account-action is-primary" disabled={busy}>接受邀請</button></form>
+                <p className="senior-account-hint">接受後，長者仍會逐項決定要分享哪些資料。</p>
+              </div>
+            </details>
+            <details className="senior-account-group">
+              <summary className="senior-account-row">{rowBody(ShieldCheck, "帳號與安全", "Email 與登入裝置")}</summary>
+              <div className="senior-account-panel">
+                <p className="senior-account-email"><Mail aria-hidden="true" /><span><strong>{session.email}</strong><em className={session.emailVerified ? "is-verified" : "is-pending"}>{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}</em></span></p>
+                <button type="button" className="senior-account-action is-danger" disabled={busy} onClick={() => void action(() => logoutAccount(true))}><LogOut aria-hidden="true" />登出所有裝置</button>
+              </div>
+            </details>
+          </nav>
+          <div className="senior-account-foot">
+            {demo && session.isDemo && <button type="button" className="senior-account-row" disabled={busy} onClick={switchDemo}>{rowBody(Repeat2, "切換使用身分", "改看長者端的展示畫面")}</button>}
+            <button type="button" className="senior-account-row senior-account-logout" disabled={busy} onClick={() => void action(() => logoutAccount())}><span className="senior-account-row-icon" aria-hidden="true"><LogOut /></span><span className="senior-account-row-copy"><strong>登出帳號</strong></span></button>
+          </div>
         </> : <>
-          <strong>{session.isDemo ? "展示模式" : "正式帳號"}・長者</strong>
-          <span>{session.email}（{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}）</span>
-          <ProfileAvatarEditor session={session} name={session.name} />
-          {family.length > 0 && <label>聯絡／授權家屬<select value={familyId} onChange={e => setFamilyId(Number(e.target.value))}>{family.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
-          {accountActions}
-          {invitationSettings}
+          {/* Tap the avatar to upload, change or remove the photo. */}
+          <section className="senior-account-head" aria-label="我的帳號">
+            <ProfileAvatarEditor session={session} name={session.name} variant="face" />
+            <span className="senior-account-identity"><strong>{session.name}</strong><span>{session.isDemo ? "展示帳號・長者" : "正式帳號・長者"}</span></span>
+          </section>
+          <nav className="senior-account-list" aria-label="帳號選單">
+            <button type="button" className="senior-account-row" onClick={() => openAccountPage("profile")}>{rowBody(UserRound, "我的個人資料", "身高、體重等基本資料")}</button>
+            <button type="button" className="senior-account-row" onClick={() => openAccountPage("interface")}>{rowBody(SlidersHorizontal, "顯示與操作設定", "按鍵音效與回覆聲音")}</button>
+            <details className="senior-account-group account-invitation-settings">
+              <summary className="senior-account-row">{rowBody(Users, "家人與邀請", "聯絡家人與邀請碼")}</summary>
+              <div className="senior-account-panel">
+                {family.length > 0 && <label className="senior-account-family"><span>聯絡／授權家屬</span><select value={familyId} onChange={e => setFamilyId(Number(e.target.value))}>{family.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>}
+                {/* 11-28: one clear main action (建立邀請碼, its limits under it), the code shown large once made, then a quiet reload. */}
+                <button type="button" className="senior-account-action is-primary" disabled={busy} onClick={createInvitation}><Ticket aria-hidden="true" />建立邀請碼</button>
+                <p className="senior-account-hint">一小時內有效，只能用一次。</p>
+                {newCode && <div className="senior-invite-code" role="status"><span>邀請碼</span><strong>{newCode.invitation_code}</strong><small>有效到 {new Date(newCode.expires_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}（台北時間）</small></div>}
+                <button type="button" className="senior-account-action" onClick={() => setReload(n => n + 1)}><RefreshCw aria-hidden="true" />重新載入綁定家屬</button>
+                <p className="senior-account-hint">家屬接受後，請在既有設定與隱私頁逐項授權。</p>
+              </div>
+            </details>
+            <details className="senior-account-group">
+              <summary className="senior-account-row">{rowBody(ShieldCheck, "帳號與安全", "Email、密碼與登入裝置")}</summary>
+              <div className="senior-account-panel">
+                <p className="senior-account-email"><Mail aria-hidden="true" /><span><strong>{session.email}</strong><em className={session.emailVerified ? "is-verified" : "is-pending"}>{session.emailVerified ? "Email 已驗證" : "Email 尚未驗證"}</em></span></p>
+                {!session.isDemo && <button type="button" className="senior-account-action" disabled={busy} onClick={() => void action(async () => { const result = await accountAction("password-reset/request", { email: session.email }); setSecurityNotice(result.message); })}><KeyRound aria-hidden="true" />寄送重設密碼信</button>}
+                {!session.isDemo && !session.emailVerified && <button type="button" className="senior-account-action" disabled={busy} onClick={() => void action(async () => { const result = await accountAction("email-verification/request", { email: session.email }); setSecurityNotice(result.message); })}><MailCheck aria-hidden="true" />寄送 Email 驗證信</button>}
+                <button type="button" className="senior-account-action is-danger" disabled={busy} onClick={() => void action(() => logoutAccount(true))}><LogOut aria-hidden="true" />登出所有裝置</button>
+                {securityNotice && <p className="senior-account-hint" role="status">{securityNotice}</p>}
+              </div>
+            </details>
+          </nav>
+          {/* Like the reference: a full-width line, then switching and signing out. */}
+          <div className="senior-account-foot">
+            {demo && session.isDemo && <button type="button" className="senior-account-row" disabled={busy} onClick={switchDemo}>{rowBody(Repeat2, "切換使用身分", "改看家屬端的展示畫面")}</button>}
+            <button type="button" className="senior-account-row senior-account-logout" disabled={busy} onClick={() => void action(() => logoutAccount())}><span className="senior-account-row-icon" aria-hidden="true"><LogOut /></span><span className="senior-account-row-copy"><strong>登出帳號</strong></span></button>
+          </div>
         </>}
         {error && <p className="account-menu-error" role="alert">{error}</p>}
       </header>

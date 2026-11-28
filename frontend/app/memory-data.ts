@@ -10,6 +10,8 @@ export type MemoryMoment = {
   altText: string;
   title: string;
   description: string;
+  /** What the photo shows: an AI draft someone checked, or their own words. VoCare uses it in photo chat. */
+  visualDescription: string;
   memoryDate: string;
   createdBy: string;
   createdByRole: MemoryCreatorRole;
@@ -22,6 +24,7 @@ export type MemoryMomentDraft = {
   title: string;
   description: string;
   memoryDate: string;
+  visualDescription?: string;
 };
 
 export function formatMemoryDate(value: string) {

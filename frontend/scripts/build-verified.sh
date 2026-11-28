@@ -3,6 +3,14 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  export SITES_PROJECT_ROOT="$(cd "${script_dir}/.." && pwd)"
+  export SITES_ENV_READY=1
+  cd "${SITES_PROJECT_ROOT}"
+  ./node_modules/.bin/vinext build
+  exec bash "${script_dir}/validate-artifact.sh"
+fi
+
 if [[ "${SITES_ENV_READY:-}" != "1" ]]; then
   exec "${script_dir}/sites-env.sh" -- "$0" "$@"
 fi

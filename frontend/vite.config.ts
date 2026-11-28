@@ -1,6 +1,7 @@
 import { productionApiUrl, productionFrameworkBases } from "./build/production-policy.mjs";
 import vinext from "vinext";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
+import { robotDevProxy } from "./build/robot-proxy";
 import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
@@ -36,7 +37,10 @@ const localBindingConfig = {
     : [],
 };
 
-export default defineConfig(async ({ command }) => {
+export default defineConfig(async ({ command, mode }) => {
+  const robotEnv = command === "serve" ? loadEnv(mode, process.cwd(), "ROBOT_API_") : {};
+  const robotTarget = process.env.ROBOT_API_BASE_URL ?? robotEnv.ROBOT_API_BASE_URL;
+  const robotSeniorId = process.env.ROBOT_API_SENIOR_ID ?? robotEnv.ROBOT_API_SENIOR_ID;
   productionApiUrl(process.env, command === "build");
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
@@ -53,6 +57,7 @@ export default defineConfig(async ({ command }) => {
       host: "0.0.0.0",
       allowedHosts: ["terminal.local", "localhost", "127.0.0.1"],
       proxy: {
+        ...(command === "serve" && robotTarget ? { "/robot-api": robotDevProxy(robotTarget, backendProxyTarget, robotSeniorId) } : {}),
         "/api/v1": {
           target: backendProxyTarget,
           changeOrigin: true,

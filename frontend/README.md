@@ -104,5 +104,7 @@ The timeout defaults can be overridden for a controlled canary with `SITES_INSTA
 
 ## Learn More
 
+Raspberry Pi／ROS 2 機器人資料串接、環境設定、權限限制與驗證指令請見 [ROBOT_TELEMETRY.md](docs/ROBOT_TELEMETRY.md)。
+
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)

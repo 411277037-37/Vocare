@@ -111,10 +111,45 @@ class AuthSecurityTest(unittest.TestCase):
             self.assertEqual(len(ledger), 1)
             self.assertNotIn(old, str(ledger[0].token_hash))
             self.assertNotEqual(db.scalars(select(AuthSession)).first().refresh_token_hash, new)
-        replay = self.client.post("/api/v1/auth/refresh", headers={"Cookie": f"vocare_refresh={old}"})
+        # Replayed after the grace window: theft, so the whole session goes.
+        later = datetime.now(timezone.utc) + timedelta(seconds=settings.refresh_reuse_grace_seconds + 1)
+        with patch("app.services.utc_now", return_value=later):
+            replay = self.client.post("/api/v1/auth/refresh", headers={"Cookie": f"vocare_refresh={old}"})
         self.assertEqual(replay.status_code, 401)
         self.assertEqual(self.client.post("/api/v1/auth/refresh", headers={"Cookie": f"vocare_refresh={new}"}).status_code, 401)
         self.assertEqual(self.client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {first.json()['access_token']}"}).status_code, 401)
+
+    def test_a_token_replaced_seconds_ago_gets_a_fresh_one_instead_of_revoking(self):
+        # 2026-11-23: two tabs refreshed 75 ms apart, a request 1.7 s later still had an earlier cookie, and the
+        # person was logged out.
+        old = self.client.cookies.get("vocare_refresh")
+        first = self.client.post("/api/v1/auth/refresh")
+        self.assertEqual(first.status_code, 200)
+        new = self.client.cookies.get("vocare_refresh")
+        raced = self.client.post("/api/v1/auth/refresh", headers={"Cookie": f"vocare_refresh={old}"})
+        self.assertEqual(raced.status_code, 200)
+        latest = raced.cookies.get("vocare_refresh")
+        self.assertNotIn(latest, {old, new, None})
+        with self.session_factory() as db:
+            session = db.scalars(select(AuthSession)).first()
+            self.assertIsNone(session.revoked_at)
+            # The current token it replaced is in the ledger too, so neither earlier token can be used for long.
+            self.assertEqual(len(db.scalars(select(UsedRefreshToken)).all()), 2)
+        self.assertEqual(self.client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {first.json()['access_token']}"}).status_code, 200)
+        self.assertEqual(self.client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {raced.json()['access_token']}"}).status_code, 200)
+        self.assertEqual(self.client.post("/api/v1/auth/refresh", headers={"Cookie": f"vocare_refresh={latest}"}).status_code, 200)
+        # The window is counted from when each token was replaced, so replaying cannot stretch it.
+        later = datetime.now(timezone.utc) + timedelta(seconds=settings.refresh_reuse_grace_seconds + 1)
+        with patch("app.services.utc_now", return_value=later):
+            self.assertEqual(self.client.post("/api/v1/auth/refresh", headers={"Cookie": f"vocare_refresh={old}"}).status_code, 401)
+        with self.session_factory() as db:
+            self.assertIsNotNone(db.scalars(select(AuthSession)).first().revoked_at)
+
+    def test_a_grace_reuse_does_not_revive_a_revoked_session(self):
+        old = self.client.cookies.get("vocare_refresh")
+        self.assertEqual(self.client.post("/api/v1/auth/refresh").status_code, 200)
+        self.assertEqual(self.client.post("/api/v1/auth/logout", headers=self.headers).status_code, 204)
+        self.assertEqual(self.client.post("/api/v1/auth/refresh", headers={"Cookie": f"vocare_refresh={old}"}).status_code, 401)
 
     def test_logout_logout_all_and_disabled_user(self):
         old_cookie = self.client.cookies.get("vocare_refresh")
@@ -163,16 +198,22 @@ class AuthSecurityTest(unittest.TestCase):
             self.assertEqual(account.failed_login_count, 4)
             self.assertIsNone(account.locked_until)
 
-    def test_concurrent_refresh_only_one_rotates_and_replay_revokes(self):
+    def test_concurrent_refresh_with_one_token_keeps_the_session_and_late_replay_revokes(self):
         token = self.client.cookies.get("vocare_refresh")
         def refresh(_):
             try: return VoCareService(self.session_factory).refresh_auth_session(token)
             except AuthenticationError: return None
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(refresh, range(2)))
+        # The row lock still orders them: the second sees the first's rotation and gets its own fresh token.
         successes = [item for item in results if item]
-        self.assertEqual(len(successes), 1)
-        with self.assertRaises(AuthenticationError): main.service.refresh_auth_session(successes[0]["refresh_token"])
+        self.assertEqual(len(successes), 2)
+        self.assertNotEqual(successes[0]["refresh_token"], successes[1]["refresh_token"])
+        later = datetime.now(timezone.utc) + timedelta(seconds=settings.refresh_reuse_grace_seconds + 1)
+        with patch("app.services.utc_now", return_value=later):
+            with self.assertRaises(AuthenticationError): main.service.refresh_auth_session(token)
+        with self.session_factory() as db:
+            self.assertIsNotNone(db.scalars(select(AuthSession)).first().revoked_at)
 
     def test_invitation_is_single_use_hashed_and_defaults_to_no_permissions(self):
         family = self.client.post("/api/v1/auth/register", json={"email": "new-family@example.com", "password": "TestingPassword123!", "name": "家屬", "role": "family"}).json()

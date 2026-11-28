@@ -18,12 +18,12 @@ from tests import test_api as fixtures
 from tests.http_client import TestClient
 
 
-def image_bytes(format_name: str = "PNG", color: str = "blue", size: tuple[int, int] = (80, 50)) -> bytes:
+def image_bytes(format_name: str = "PNG", color: str = "blue", size: tuple[int, int] = (80, 50), **save_options) -> bytes:
     content = io.BytesIO()
     image = Image.new("RGB", size, color)
     exif = Image.Exif()
     exif[0x010E] = "synthetic metadata that must not survive"
-    image.save(content, format_name, exif=exif)
+    image.save(content, format_name, exif=exif, **save_options)
     return content.getvalue()
 
 
@@ -56,20 +56,25 @@ class ProfileAvatarApiTest(unittest.TestCase):
             invalid = client.put("/api/v1/me/avatar", headers={**senior_headers, "Content-Type": "image/png"}, content=image_bytes("JPEG"))
             assert invalid.status_code == 422
             assert client.put("/api/v1/me/avatar", headers={**senior_headers, "Content-Type": "text/plain"}, content=b"not-image").status_code == 415
-            oversized_bytes = client.put(
-                "/api/v1/me/avatar",
-                headers={**senior_headers, "Content-Type": "image/png"},
-                content=b"x" * (3 * 1024 * 1024 + 1),
-            )
-            assert oversized_bytes.status_code == 413
+            oversized = b"x" * (8 * 1024 * 1024 + 1)
+            for content in (oversized, iter((oversized[:4 * 1024 * 1024], oversized[4 * 1024 * 1024:]))):
+                oversized_bytes = client.put(
+                    "/api/v1/me/avatar",
+                    headers={**senior_headers, "Content-Type": "image/png"},
+                    content=content,
+                )
+                assert oversized_bytes.status_code == 413
+                assert "8 MiB" in oversized_bytes.json()["detail"]
             oversized_pixels = client.put(
                 "/api/v1/me/avatar",
                 headers={**senior_headers, "Content-Type": "image/png"},
-                content=image_bytes("PNG", "blue", (2001, 2001)),
+                content=image_bytes("PNG", "blue", (4001, 4000)),
             )
             assert oversized_pixels.status_code == 422
 
-            first = client.put("/api/v1/me/avatar", headers={**senior_headers, "Content-Type": "image/png"}, content=image_bytes("PNG", "blue", (800, 400)))
+            larger_png = image_bytes("PNG", "blue", (2200, 1100), compress_level=0)
+            assert 3 * 1024 * 1024 < len(larger_png) < 8 * 1024 * 1024
+            first = client.put("/api/v1/me/avatar", headers={**senior_headers, "Content-Type": "image/png"}, content=larger_png)
             assert first.status_code == 200 and first.json()["has_avatar"] is True
             with transaction(self.session_factory) as db:
                 record = db.get(ProfileAvatar, senior["user"]["account_id"])
@@ -91,7 +96,7 @@ class ProfileAvatarApiTest(unittest.TestCase):
             assert second_key != first_key and not first_path.exists()
             assert main.memory_storage._path(second_key).exists()
 
-            family_upload = client.put("/api/v1/me/avatar", headers={**family_headers, "Content-Type": "image/jpeg"}, content=image_bytes("JPEG", "purple"))
+            family_upload = client.put("/api/v1/me/avatar", headers={**family_headers, "Content-Type": "image/jpeg"}, content=image_bytes("JPEG", "purple", (4032, 3024)))
             assert family_upload.status_code == 200
             listed = client.get(f"/api/v1/seniors/{sid}/family-avatars", headers=senior_headers)
             assert listed.status_code == 200

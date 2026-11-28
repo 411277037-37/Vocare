@@ -42,7 +42,7 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
   await expect(today).toBeVisible();
   const todayDesktop = await styleOf(today);
   expect(todayDesktop.family).toContain("Source Han Serif TW");
-  expect(todayDesktop.size).toBeCloseTo(63.36, 1);
+  expect(todayDesktop.size).toBeCloseTo(59.2, 1);
   const sansSamples = await page.evaluate(() =>
     [".sidebar nav button", "#today-health-title", ".today-health-card small"].map((selector) => {
       const style = getComputedStyle(document.querySelector(selector)!);
@@ -78,7 +78,7 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
   await page.getByRole("button", { name: "今日總覽", exact: true }).click();
   const todayMobile = await styleOf(page.locator("#today-overview-title"));
   expect(todayMobile.family).toContain("Source Han Serif TW");
-  expect(todayMobile.size).toBeCloseTo(42.9, 1);
+  expect(todayMobile.size).toBeCloseTo(39, 1);
 
   const mobileSizes: number[] = [];
   for (const title of standardTitles) {

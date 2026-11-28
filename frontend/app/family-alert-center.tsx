@@ -120,7 +120,9 @@ export function FamilyAlertCenter({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        if (confirmResolution) {
+        // Escape only backs out of the confirmation while it is on screen (status still 「acknowledged」); once the
+        // event is resolved — even before the background sync clears the flag — Escape closes the details.
+        if (confirmResolution && selectedAlert.status === "acknowledged") {
           setConfirmResolution(false);
           return;
         }

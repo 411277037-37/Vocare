@@ -1,0 +1,71 @@
+/* 設定 → 個人與介面: VoCare 說話的聲音. Warm white with the settings blue only for the chosen voice. */
+.reply-voice-preference {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px 14px;
+  padding: 18px;
+  border: 1px solid #d7e2e7;
+  border-radius: 18px;
+  background: #f7faf9;
+  color: #243e52;
+}
+.reply-voice-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: #e6f0f4; color: #427a99; }
+.reply-voice-icon svg { width: 23px; height: 23px; }
+.reply-voice-copy { min-width: 0; align-self: center; }
+.reply-voice-copy h3 { margin: 0; font-size: 1.05rem; }
+.reply-voice-copy p { margin: 4px 0 0; color: #526775; line-height: 1.5; }
+.reply-voice-options {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+.reply-voice-option {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 4px;
+  border: 1px solid #d7e2e7;
+  border-radius: 14px;
+  background: #fffdf9;
+}
+.reply-voice-option.is-selected { border-color: #405d78; box-shadow: inset 0 0 0 1px #405d78; background: #fff; }
+.reply-voice-option label {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 0 6px;
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-action);
+  cursor: pointer;
+}
+.reply-voice-option input { width: 22px; height: 22px; margin: 0; accent-color: #405d78; flex: none; }
+.reply-voice-option small { font-size: 1rem; font-weight: 400; color: #5d6978; }
+.reply-voice-option button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #b8cbd4;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #fffdf9;
+  color: #294d63;
+  font: inherit;
+  font-weight: var(--font-weight-action);
+  white-space: nowrap;
+}
+.reply-voice-option button svg { width: 16px; height: 16px; }
+.reply-voice-option :where(button, input):focus-visible { outline: 3px solid #427a99; outline-offset: 3px; }
+.reply-voice-status { grid-column: 1 / -1; min-height: 1.5em; margin: 0; color: #526775; }
+@media (max-width: 600px), (min-resolution: 1.9dppx) and (max-width: 780px) {
+  .reply-voice-preference { grid-template-columns: 44px minmax(0, 1fr); }
+  .reply-voice-icon { width: 44px; height: 44px; }
+}

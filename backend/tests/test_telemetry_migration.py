@@ -66,7 +66,7 @@ def test_telemetry_upgrade_downgrade_upgrade_preserves_existing_tables():
                 assert db.scalar(text("SELECT count(*) FROM location_records")) == 0
                 assert db.scalar(text("SELECT count(*) FROM device_status_records")) == 0
             heads = subprocess.run([sys.executable, "-m", "alembic", "heads"], cwd=backend, env=env, capture_output=True, text=True)
-            assert heads.returncode == 0 and heads.stdout.strip() == "20261019_0018 (head)"
+            assert heads.returncode == 0 and heads.stdout.strip() == "20261122_0023 (head)"
         finally:
             if engine is not None:
                 engine.dispose()

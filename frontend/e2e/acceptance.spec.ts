@@ -18,7 +18,7 @@ test("auth: wrong password, me role, reload refresh and logout", async ({ world 
   await page.reload();
   await refresh;
   await accountMenu(page);
-  await page.getByRole("button", { name: "登出", exact: true }).click();
+  await page.getByRole("button", { name: "登出帳號", exact: true }).click();
   await expect(page.getByRole("heading", { name: "歡迎來到 VoCare" })).toBeVisible();
   await expect(page.getByText("正式帳號・長者", { exact: true })).toHaveCount(0);
   await page.reload();
@@ -197,7 +197,7 @@ test("family overview uses real due medication records and opens the existing he
   const overview = family.page.locator(".family-care-overview");
   const medication = overview.getByRole("button", { name: "查看今日用藥詳情", exact: true });
   await expect(medication).toContainText("1 / 2 已服用");
-  await expect(medication.getByRole("progressbar", { name: "今日已到期用藥完成進度" })).toHaveAttribute("aria-valuenow", "50");
+  await expect(medication.getByRole("progressbar", { name: "今日已到期用藥完成" })).toHaveAttribute("aria-valuenow", "50");
   await medication.click();
   await expect(family.page.getByRole("heading", { name: "健康、生活與用藥趨勢", exact: true })).toBeVisible();
 });
@@ -211,16 +211,22 @@ test("family care overview stays readable from desktop to 200 percent mobile tex
   await expect(overview.getByRole("heading", { name: "家屬照護中心", exact: true })).toBeVisible();
   await expect(overview.getByRole("heading", { name: "需要關注", exact: true })).toBeVisible();
   await expect(overview.getByRole("heading", { name: "今日摘要", exact: true })).toBeVisible();
-  await expect(overview.getByRole("heading", { name: "今日生活與提醒", exact: true })).toBeVisible();
+  await expect(overview.getByRole("heading", { name: "今日提醒", exact: true })).toBeVisible();
   await expect(overview.getByRole("heading", { name: "最近動態", exact: true })).toBeVisible();
   await expect(overview.getByText("目前沒有需要關注的安全事件", { exact: true })).toBeVisible();
   await expect(overview.locator(".family-stat")).toHaveCount(4);
   await expect(overview.getByRole("button", { name: "查看平安回報詳情", exact: true })).toBeVisible();
   await expect(overview.getByRole("button", { name: "查看今日用藥詳情", exact: true })).toContainText("今日無已到期用藥");
-  await expect(overview.getByRole("progressbar", { name: "今日已到期用藥完成進度" })).toHaveCount(0);
+  await expect(overview.getByRole("progressbar", { name: "今日已到期用藥完成" })).toHaveCount(0);
   await expect(overview.getByRole("button", { name: "查看今日飲水詳情", exact: true })).toBeVisible();
   await expect(overview.getByRole("button", { name: "查看睡眠紀錄詳情", exact: true })).toBeVisible();
-  await expect(overview.getByRole("button", { name: "聯絡與 Demo 通話", exact: false })).toContainText("Demo，不會實際撥號");
+  const phone = overview.getByRole("button", { name: "打電話", exact: true });
+  await expect(phone).toHaveText("");
+  await expect(phone.locator("svg")).toBeVisible();
+  await phone.click();
+  const calls = family.page.getByRole("dialog", { name: "你想打給誰？" });
+  await expect(calls.getByText("模擬通話，不會真的撥出電話", { exact: true })).toBeVisible();
+  await calls.getByRole("button", { name: "關閉通話視窗", exact: true }).click();
 
   for (const viewport of [
     { width: 1440, height: 1000 },
@@ -346,7 +352,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   // Close the modal before switching accounts; protected workspace must unmount.
   await senior.page.keyboard.press("Escape");
   await accountMenu(senior.page);
-  await senior.page.getByRole("button", { name: "登出", exact: true }).click();
+  await senior.page.getByRole("button", { name: "登出帳號", exact: true }).click();
   await login(senior.page, family);
   await expect(senior.page.getByText(/500 ml/)).toHaveCount(0);
 });
@@ -369,7 +375,7 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   expect(rows).toHaveLength(1);
   expect(rows[0].status).toBe("open");
 
-  await family.page.getByRole("button", { name: "照護總覽", exact: true }).click();
+  await family.page.getByRole("button", { name: "今日總覽", exact: true }).click();
   const preview = family.page.locator(".family-attention-item");
   await expect(preview).toHaveCount(1);
   await expect(preview.getByText("尚未查看", { exact: true })).toBeVisible();
@@ -378,7 +384,7 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   await expect(family.page.getByRole("button", { name: "查看平安回報詳情", exact: true })).toContainText("累積待處理 1 件");
   const compactMetrics = await preview.evaluate(element => {
     const style = getComputedStyle(element);
-    const icon = element.querySelector<HTMLElement>(":scope > span")!;
+    const icon = element.querySelector<HTMLElement>(".family-attention-kind > span")!;
     const button = element.querySelector<HTMLElement>(".family-attention-actions button")!;
     return {
       paddingTop: parseFloat(style.paddingTop),
@@ -413,7 +419,7 @@ test("alerts: real help, five-minute dedup, acknowledge and resolve persist", as
   await family.page.getByRole("button", { name: "警報與事件", exact: true }).click();
   await family.page.getByRole("button", { name: "標記為已查看", exact: true }).click();
   await expect(family.page.getByRole("button", { name: "標記已處理", exact: true })).toBeVisible();
-  await family.page.getByRole("button", { name: "照護總覽", exact: true }).click();
+  await family.page.getByRole("button", { name: "今日總覽", exact: true }).click();
   await expect(preview.getByText("已查看・待處理", { exact: true })).toBeVisible();
   await expect(family.page.getByRole("button", { name: "查看平安回報詳情", exact: true })).toContainText("累積待處理 1 件");
   await expect(preview.getByRole("button", { name: "標記為已查看", exact: true })).toHaveCount(0);
@@ -620,19 +626,19 @@ for (const action of ["completed", "snoozed"] as const) {
   });
 }
 
-test("contacts: backend contact, explicit Demo connect hangup and family history", async ({ world }) => {
+test("contacts: backend contact, explicit simulated connect hangup and family history", async ({ world }) => {
   const senior = await world.account();
   const family = await world.account("family");
   await bind(senior, family);
   await value(`seniors/${senior.id}/contacts`, senior.token, { name: "測試聯絡人", relationship: "女兒", phone: "0900000000" });
   await login(senior.page, senior);
   await senior.page.getByRole("button", { name: "打電話", exact: true }).click();
-  await expect(senior.page.getByText("Demo 通話，不會實際撥號", { exact: true })).toBeVisible();
+  await expect(senior.page.getByText("模擬通話，不會真的撥出電話", { exact: true })).toBeVisible();
   await senior.page.getByRole("button", { name: "打給女兒測試聯絡人" }).click();
   await senior.page.getByRole("button", { name: "確認撥打", exact: true }).click();
-  await senior.page.getByRole("button", { name: "模擬接通 Demo", exact: true }).click();
-  await senior.page.getByRole("button", { name: "掛斷 Demo 通話", exact: true }).click();
-  await expect(senior.page.getByText("結果已儲存；Demo 不代表對方真的接聽。", { exact: true })).toBeVisible();
+  await senior.page.getByRole("button", { name: "模擬接通", exact: true }).click();
+  await senior.page.getByRole("button", { name: "掛斷通話", exact: true }).click();
+  await expect(senior.page.getByText("結果已儲存；這是模擬通話，對方沒有真的接聽。", { exact: true })).toBeVisible();
   await expect(senior.page.locator('a[href^="tel:"]')).toHaveCount(0);
   await login(family.page, family);
   await family.page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
@@ -719,7 +725,7 @@ test("family message center: scoped conversation, retry, contact management and 
   expect(await contactList.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
   const contactCard = center.locator(".family-contact-card").filter({ hasText: longContactName });
   await expect(contactCard.locator(".family-contact-phone")).toContainText("911222333");
-  await contactCard.getByRole("button", { name: `與${longContactName}進行 Demo 通話`, exact: true }).click();
+  await contactCard.getByRole("button", { name: `與${longContactName}通話`, exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("heading")).toContainText(longContactName);
   await page.getByRole("button", { name: "取消", exact: true }).click();
   await contactCard.getByRole("button", { name: "停用", exact: true }).click();
@@ -752,7 +758,7 @@ test("recovery: Mailpit verify and reset links are single use; old sessions inva
   await login(page, user);
   const old = await value<{ access_token: string }>("auth/login", "", { email: user.email, password: user.password });
   await accountMenu(page);
-  await page.getByRole("button", { name: "登出", exact: true }).click();
+  await page.getByRole("button", { name: "登出帳號", exact: true }).click();
   await page.getByRole("button", { name: "忘記密碼", exact: true }).click();
   await page.getByLabel("Email", { exact: true }).fill(user.email);
   await page.getByRole("button", { name: "寄送重設連結", exact: true }).click();
@@ -772,6 +778,8 @@ test("logout-all: previous API session and browser refresh are rejected", async 
   const user = await world.account();
   await login(user.page, user);
   await accountMenu(user.page);
+  // 「登出所有裝置」 sits inside the account menu's 「帳號與安全」 group.
+  await user.page.locator(".account-menu summary", { hasText: "帳號與安全" }).click();
   const revoked = user.page.waitForResponse(r => r.url().endsWith("/auth/logout-all") && r.status() === 204);
   await user.page.getByRole("button", { name: "登出所有裝置", exact: true }).click();
   await expect(user.page.getByRole("heading", { name: "歡迎來到 VoCare" })).toBeVisible();
@@ -941,7 +949,7 @@ test("senior home: two clean actions retain keyboard access and settings at mobi
       })).toBe(true);
       await entry.click(); await expect(account).toHaveAttribute("open", "");
       const panel = account.locator(":scope > .account-bar");
-      await expect(panel.getByRole("button", { name: "登出", exact: true })).toBeVisible();
+      await expect(panel.getByRole("button", { name: "登出帳號", exact: true })).toBeVisible();
       expect(await panel.evaluate(el => {
         const r = el.getBoundingClientRect();
         return r.left >= 0 && r.right <= innerWidth && el.scrollWidth <= el.clientWidth &&

@@ -1,10 +1,16 @@
 "use client";
 
+import { AgentMemoryDialog } from "./agent-memory-dialog";
+import { AgentVoiceDialog, type PhotoChatTarget } from "./agent-voice-dialog";
+import { readFaceSettings, saveFaceSettings, type FaceMode, type FaceSettings } from "./companion-face";
 import { FamilyContactSettings, type FamilyLinkChanges, type FamilySettingsSummary } from "./family-contact-settings";
 import { FamilyHelpRequest } from "./family-help-request";
 import { FamilyAlertCenter } from "./family-alert-center";
 import { FamilyHealthCenter } from "./family-health-center";
+import { ConversationHealthNotes } from "./conversation-health-notes";
 import { FamilyMessaging } from "./family-messaging";
+import { CompanionHelpButton } from "./companion-help-button";
+import { CompanionNotices } from "./companion-notices";
 import { MemoryMomentsPage } from "./memory-moments-page";
 
 import { FamilyTelemetry } from "./family-telemetry";
@@ -31,6 +37,7 @@ import type { CallSource } from "./vocare-api";
 import { isEmergencyCallCommand } from "./contact-matching";
 
 import { WaterIntake } from "./water-intake";
+import { RobotConnectionLabel, RobotOnlineDot, RobotScanCard, RobotStatusDetails, RobotTelemetryProvider } from "./robot/device-telemetry";
 
 import {
   Activity,
@@ -38,6 +45,7 @@ import {
   Bot,
   Camera,
   CalendarClock,
+  CalendarDays,
   Check,
   ChevronLeft,
   ChevronDown,
@@ -46,10 +54,13 @@ import {
   Clock3,
   Coffee,
   Droplets,
+  Ellipsis,
   Gamepad2,
   HeartHandshake,
+  HeartPulse,
   Home,
   Images,
+  LayoutGrid,
   LockKeyhole,
   MessageCircle,
   Mic,
@@ -64,7 +75,9 @@ import {
   Send,
   Settings2,
   ShieldCheck,
+  Siren,
   Sparkles,
+  TrendingUp,
   UserRound,
   Users,
   Utensils,
@@ -79,10 +92,14 @@ import { cupSize } from "./water-cups";
 import { useTaipeiGreeting } from "./taipei-greeting";
 import { ProfileAvatar } from "./profile-avatar";
 import { UiSoundPreference } from "./ui-sound-preference";
+import { ReplyVoicePreference } from "./reply-voice-preference";
 import { playUiSound, setUiSoundSuppressed } from "./ui-sounds";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { OverviewWeekBars, OverviewWeekStrip, overviewBars, overviewDateLabel, overviewReminderDay, shiftDateKey } from "./today-overview-parts";
+import { FamilyTrendChart, ProgressRing, ageOn, trendDayLabel } from "./family-overview-parts";
 import {
   VoCareApiError,
+  type CompanionFaces,
   type ApiAlert,
   type ApiCheckIn,
   type ApiDataAccessLog,
@@ -150,6 +167,7 @@ const accessResourceLabels: Record<ApiDataAccessLog["resource_type"], string> = 
   life_statuses: "每日生活回報", check_ins: "平安狀態", weekly_trend: "健康趨勢",
   reminders: "行程與提醒", reminder_notifications: "提醒通知", alerts: "警報與求助",
   messages: "留言與聯絡", device: "裝置狀態", location: "位置資料", permissions: "授權設定",
+  conversation_health: "對話中的身體與心情",
 };
 
 type VoiceResultEvent = Event & {
@@ -298,11 +316,11 @@ const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
 ];
 
 const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home }[] = [
-  { id: "family-overview", label: "照護總覽", icon: Home },
-  { id: "family-memories", label: "回憶時光", icon: Images },
-  { id: "family-alerts", label: "警報與事件", icon: CircleAlert },
-  { id: "family-health", label: "健康與用藥", icon: Activity },
+  { id: "family-overview", label: "今日總覽", icon: Home },
   { id: "family-message", label: "留言與聯絡", icon: MessageCircle },
+  { id: "family-memories", label: "回憶時光", icon: Images },
+  { id: "family-health", label: "健康與用藥", icon: Activity },
+  { id: "family-alerts", label: "警報與事件", icon: CircleAlert },
   { id: "family-device", label: "位置與裝置", icon: MonitorSmartphone },
   { id: "family-access", label: "授權與紀錄", icon: LockKeyhole },
 ];
@@ -417,12 +435,38 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   useEffect(() => { pageAlive.current = true; return () => { pageAlive.current = false; }; }, []);
   const [activeTool, setActiveTool] = useState<ToolId | null>(null);
   const [toast, setToast] = useState("");
+  const [agentMemoryOpen, setAgentMemoryOpen] = useState(false);
+  // Set only while the voice dialog is open for a 回憶時光 photo; any other way of opening it is general chat.
+  const [photoChat, setPhotoChat] = useState<PhotoChatTarget | null>(null);
+  const [photoChatOverlay, setPhotoChatOverlay] = useState(overlay);
+  if (photoChatOverlay !== overlay) {
+    // Leaving the voice dialog by any path ends the photo chat (React's "adjust state when a value changes").
+    setPhotoChatOverlay(overlay);
+    if (overlay !== "voice") setPhotoChat(null);
+  }
   const [voiceState, setVoiceState] = useState<"idle" | "listening" | "thinking" | "reply">("idle");
-  const [voiceText, setVoiceText] = useState("");
-  const [voiceReply, setVoiceReply] = useState("");
+  // True only while the conversation's microphone is actually recording (reported by AgentVoiceDialog).
+  const [voiceRecording, setVoiceRecording] = useState(false);
   const [wakeEnabled, setWakeEnabled] = useState(false);
+  const [assistOpen, setAssistOpen] = useState(false);
+  // 我的個人資料 / 顯示與操作設定 in the senior account menu open the personal settings tab.
+  useEffect(() => {
+    if (session.role !== "senior") return;
+    const open = (event: Event) => {
+      const target = (event as CustomEvent<{ target?: string }>).detail?.target;
+      void playUiSound("click");
+      setScreen("system"); setSection("settings"); setActiveSettingsTab("personal");
+      window.setTimeout(() => document.querySelector(target === "interface" ? ".ui-sound-preference" : ".health-settings-form")?.scrollIntoView({ block: "center" }), 120);
+    };
+    window.addEventListener("vocare:open-account-page", open);
+    return () => window.removeEventListener("vocare:open-account-page", open);
+  }, [session.role]);
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  // What the 通知中心 last counted; a fresh daily summary takes over again.
+  // The notice panel's own unread count, kept only for the daily summary it was counted against (a new summary wins).
+  const [noticeUnreadFor, setNoticeUnreadFor] = useState<{ summary: unknown; count: number } | null>(null);
   const [wakeStatus, setWakeStatus] = useState<WakeStatus>("off");
-  const [callRequest, setCallRequest] = useState<{ query?: string; source: CallSource; emergency?: boolean }>({ source: "button" });
+  const [callRequest, setCallRequest] = useState<{ query?: string; source: CallSource; emergency?: boolean; addContact?: boolean }>({ source: "button" });
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [addingReminder, setAddingReminder] = useState(false);
   const [scheduleView, setScheduleView] = useState<"today" | "upcoming">("today");
@@ -432,7 +476,24 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [safeCheckInSaving, setSafeCheckInSaving] = useState(false);
   const safeCheckInWrite = useRef(false);
   const [showDailyCheckin, setShowDailyCheckin] = useState(false);
+  // 11-28 今日提醒: the day chosen in the week strip (null = today), the week shown, and that day's real medicine records.
+  const [overviewDay, setOverviewDay] = useState<string | null>(null);
+  const [overviewWeekAnchor, setOverviewWeekAnchor] = useState<string | null>(null);
+  const [dayMedicines, setDayMedicines] = useState<{ day: string; state: "loading" | "success" | "error"; items: Medicine[] } | null>(null);
+  useEffect(() => {
+    if (!overviewDay || overviewDay === localDateString()) return;
+    let active = true;
+    Promise.all([vocareApi.medications(session, seniorId), vocareApi.medicationSchedule(session, seniorId, overviewDay)])
+      .then(([plans, records]) => {
+        if (!active) return;
+        const byId = new Map(plans.map((plan) => [plan.id, plan]));
+        setDayMedicines({ day: overviewDay, state: "success", items: records.flatMap((record) => { const plan = byId.get(record.medication_id); return plan ? [mapMedication(plan, record)] : []; }) });
+      })
+      .catch(() => { if (active) setDayMedicines({ day: overviewDay, state: "error", items: [] }); });
+    return () => { active = false; };
+  }, [overviewDay, session, seniorId]);
   const [showWaterControls, setShowWaterControls] = useState(false);
+  const [familyTrendMetric, setFamilyTrendMetric] = useState<"medication" | "hydration" | "sleep">("medication");
   const [lifeChecks, setLifeChecks] = useState({ water: true, meal: false, sleep: true, body: true });
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [medicationPlans, setMedicationPlans] = useState<ApiMedication[]>([]);
@@ -445,7 +506,73 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [apiMessage, setApiMessage] = useState("正在取得最新資料…");
   const seniorSession = session.role === "senior" ? session : null;
   const familySession = session.role === "family" ? session : null;
+  // Home screen face: the drawing, or the realistic VoCare 陪伴員 (Anam). Remembered on this browser only.
+  const [faceSettings, setFaceSettings] = useState<FaceSettings>(() => typeof window === "undefined"
+    ? { mode: "drawing", avatar: "", consented: false } : readFaceSettings());
+  const [companionFaces, setCompanionFaces] = useState<CompanionFaces | null>(null);
+  const [companionPoster, setCompanionPoster] = useState<{ key: string; url: string } | null>(null);
+  const [homeCompanionStage, setHomeCompanionStage] = useState<HTMLDivElement | null>(null);
+  const [faceConsentOpen, setFaceConsentOpen] = useState(false);
+  const companionKey = companionFaces?.configured
+    ? (companionFaces.avatars.some(item => item.key === faceSettings.avatar) ? faceSettings.avatar : companionFaces.default) || null
+    : null;
+  const avatarMode = faceSettings.mode === "avatar" && companionKey !== null;
+  const companionLabel = companionFaces?.avatars.find(item => item.key === companionKey)?.label ?? "";
+  const companionPosterUrl = companionPoster?.key === companionKey ? companionPoster.url : null;
+  useEffect(() => {
+    if (!seniorSession) return;
+    let active = true;
+    vocareApi.companionFaces(seniorSession).then(
+      faces => {
+        if (!active) return;
+        const valid = faces && typeof faces === "object" && Array.isArray(faces.avatars) && typeof faces.default === "string";
+        setCompanionFaces(valid ? faces : { configured: false, avatars: [], default: "" });
+      },
+      () => { if (active) setCompanionFaces({ configured: false, avatars: [], default: "" }); },
+    );
+    return () => { active = false; };
+  }, [seniorSession]);
+  useEffect(() => {
+    if (!avatarMode || !companionKey || !seniorSession) return;
+    let active = true, url = "";
+    vocareApi.companionPoster(seniorSession, companionKey).then(blob => {
+      if (!active) return;
+      url = URL.createObjectURL(blob);
+      setCompanionPoster({ key: companionKey, url });
+    }, () => undefined);
+    return () => { active = false; if (url) URL.revokeObjectURL(url); };
+  }, [avatarMode, companionKey, seniorSession]);
+  function updateFace(changes: Partial<FaceSettings>) {
+    const next = { ...faceSettings, ...changes };
+    setFaceSettings(next);
+    saveFaceSettings(next);
+  }
+  function chooseFaceMode(mode: FaceMode) {
+    void playUiSound("click");
+    if (mode === "avatar" && !companionFaces?.configured) {
+      showToast(companionFaces ? "這台電腦沒有設定真人陪伴服務，先使用卡通陪伴。" : "正在確認真人陪伴服務，請稍候再試。");
+      return;
+    }
+    if (mode === "avatar" && !faceSettings.consented) { setFaceConsentOpen(true); return; }
+    updateFace({ mode });
+  }
+  // 「直接對話」 and 「隨時跟我說話」 open the conversation already listening.
+  function startHomeConversation() {
+    setVoiceState("listening");
+    setOverlay("voice");
+  }
+  async function enableMicrophoneForChat() {
+    try {
+      await persistSeniorSettings({ microphone_enabled: true });
+      setSettings((value) => ({ ...value, microphone: true }));
+      return true;
+    } catch {
+      return false;
+    }
+  }
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null);
+  const noticeUnread = noticeUnreadFor && noticeUnreadFor.summary === dailySummary ? noticeUnreadFor.count : null;
+  const setNoticeUnread = (count: number) => setNoticeUnreadFor({ summary: dailySummary, count });
   const [dailySummaryLoadState, setDailySummaryLoadState] = useState<"loading" | "success" | "error">("loading");
   const [weeklyTrend, setWeeklyTrend] = useState<WeeklyTrendSummary | null>(null);
   const [weeklyTrendLoadState, setWeeklyTrendLoadState] = useState<"loading" | "success" | "error">("loading");
@@ -956,32 +1083,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     };
   }, [wakeEnabled, overlay, settings.microphone]);
 
-  useEffect(() => {
-    if (overlay !== "voice" || voiceState !== "listening") return;
-    const Recognition = getVoiceRecognition();
-    if (!Recognition) return;
-
-    const recognition = new Recognition();
-    recognition.lang = "zh-TW";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.onresult = (event) => {
-      let transcript = "";
-      for (let index = event.resultIndex; index < event.results.length; index += 1) {
-        if (event.results[index].isFinal) transcript += event.results[index][0]?.transcript ?? "";
-      }
-      if (!transcript.trim()) return;
-      setVoiceText(transcript.trim());
-      setVoiceReply("");
-      setVoiceState("thinking");
-      window.setTimeout(() => setVoiceState("reply"), 900);
-    };
-    recognition.onerror = (event) => {
-      if (event.error === "not-allowed" || event.error === "service-not-allowed") setWakeStatus("denied");
-    };
-    try { recognition.start(); } catch { /* 手動範例仍可作為瀏覽器備援 */ }
-    return () => recognition.abort();
-  }, [overlay, voiceState]);
 
   function showToast(message: string) {
     setToast(message);
@@ -995,7 +1096,14 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function startCallFlow(query?: string) {
-    setCallRequest({ source: "button", ...(query ? { query } : {}) });
+    // Buttons may hand over a click event; only a real spoken/typed name is a search query.
+    const text = typeof query === "string" ? query.trim() : "";
+    setCallRequest({ source: "button", ...(text ? { query: text } : {}) });
+    setOverlay("call-select");
+  }
+
+  function startAddContact() {
+    setCallRequest({ source: "button", addContact: true });
     setOverlay("call-select");
   }
 
@@ -1030,8 +1138,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     setActiveTool(null);
     setAddingReminder(false);
     setVoiceState("idle");
-    setVoiceText("");
-    setVoiceReply("");
     if (wakeEnabled) setWakeStatus("standby");
   }
 
@@ -1218,43 +1324,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     } catch (error) {
       void playUiSound("error");
       showApiError(error, "暫時無法確認通知是否已送出，請直接聯絡家屬。");
-    }
-  }
-
-  async function executeVoiceIntent() {
-    const normalized = voiceText.replace(/\s/g, "");
-    if (["救命", "需要幫助", "跌倒", "胸痛", "喘不過氣", "頭暈", "不舒服"].some((word) => normalized.includes(word))) {
-      setHelpStep(normalized.includes("救命") || normalized.includes("胸痛") || normalized.includes("喘不過氣") ? "assess" : "choose");
-      setOverlay("help");
-      return;
-    }
-    if (/打電話|打給|聯絡/.test(normalized)) {
-      setCallRequest(isEmergencyCallCommand(normalized) ? { source: "emergency", emergency: true } : { source: "voice", query: normalized });
-      setOverlay("call-select");
-      return;
-    }
-    if (normalized.includes("用藥") || normalized.includes("吃藥") || normalized.includes("藥袋")) {
-      openMedicationSetup("senior");
-      return;
-    }
-    if (normalized.includes("提醒") || normalized.includes("行程") || normalized.includes("回診")) {
-      closeOverlay();
-      setScreen("system");
-      setSection("schedule");
-      showToast("已打開行程與提醒，請再確認時間");
-      return;
-    }
-    if (!seniorSession) return showToast("請先登入長者帳號");
-    setVoiceReply("");
-    setVoiceState("thinking");
-    try {
-      const response = await vocareApi.assistantReply(seniorSession, seniorId, voiceText);
-      setVoiceReply(response.reply);
-      setVoiceState("reply");
-      speakAssistantReply(response.reply);
-    } catch (error) {
-      setVoiceState("idle");
-      showApiError(error, "暫時無法回應，請稍後再說一次。");
     }
   }
 
@@ -1579,15 +1648,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     }
   }
 
-  function runVoiceExample(text: string) {
-    setVoiceReply("");
-    setVoiceText(text);
-    setVoiceState("thinking");
-    window.setTimeout(() => setVoiceState("reply"), 900);
-  }
-
-
-
   function speakReminderNotification(notification: ApiReminderNotification) {
     if (!("speechSynthesis" in window)) return;
     try {
@@ -1603,15 +1663,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     } catch {
       // 語音不可用時仍保留提醒視窗與後端狀態。
     }
-  }
-
-  function speakAssistantReply(reply: string) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const message = new SpeechSynthesisUtterance(reply);
-    message.lang = "zh-TW";
-    message.rate = 0.9;
-    window.speechSynthesis.speak(message);
   }
 
   function renderOverview() {
@@ -1633,69 +1684,158 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     const medicationTaken = dailySummary?.medication_taken;
     const medicationTotal = dailySummary?.medication_total;
     const sleepHours = dailySummary?.sleep_hours;
+    const hasMedication = medicationTaken != null && medicationTotal != null;
+    const todayKey = localDateString();
+    const reminderDays = new Set(pendingSchedule.map((item) => localDateString(new Date(item.scheduledAt))));
+    const unreadMessages = dailySummary?.unread_family_messages ?? 0;
+    const medicationBars = overviewBars(weeklyTrend?.days, (day) => {
+      const taken = day.date === todayKey && hasMedication ? medicationTaken : day.medication_taken;
+      const total = day.date === todayKey && hasMedication ? medicationTotal : day.medication_total;
+      return taken != null && total ? { ratio: taken / total, label: `${total} 次服用 ${taken} 次` } : { ratio: null, label: "沒有用藥" };
+    });
+    const sleepBars = overviewBars(weeklyTrend?.days, (day) => {
+      const hours = day.date === todayKey && sleepHours != null ? sleepHours : day.sleep_hours;
+      return hours != null ? { ratio: hours / 10, label: `${hours} 小時` } : { ratio: null, label: "未回報" };
+    });
+    const hydrationBarsFor = (today: number | null | undefined) => {
+      const values = (weeklyTrend?.days ?? []).map((day) => (day.date === todayKey && today != null ? today : day.hydration_total_ml));
+      const max = Math.max(1, ...values.map((value) => value ?? 0));
+      return overviewBars(weeklyTrend?.days, (day) => {
+        const value = day.date === todayKey && today != null ? today : day.hydration_total_ml;
+        return value ? { ratio: value / max, label: `${value} ml` } : { ratio: null, label: "沒有紀錄" };
+      });
+    };
+    const healthHead = (icon: ReactNode, label: string) => <header className="today-health-head"><span className="today-health-icon">{icon}</span><small>{label}</small></header>;
+    // 11-28: today's doses not yet taken (real schedule records: still to take, put off, or missed), so 今日提醒 never says
+    // "nothing to do" while a pill is due or was missed today.
+    const byScheduledTime = (a: Medicine, b: Medicine) => (a.scheduledAt ? new Date(a.scheduledAt).getTime() : Number.MAX_SAFE_INTEGER) - (b.scheduledAt ? new Date(b.scheduledAt).getTime() : Number.MAX_SAFE_INTEGER);
+    const medicinesNotTaken = medicationLoadState === "success" ? medicines.filter((medicine) => !["taken", "skipped"].includes(medicine.status ?? "")).sort(byScheduledTime) : [];
+    const nextMedicine = medicinesNotTaken.find((medicine) => medicine.status !== "missed");
+    const missedMedicineCount = medicinesNotTaken.filter((medicine) => medicine.status === "missed").length;
+    if (nextMedicine) reminderDays.add(todayKey);  // a dose still to take today marks today in the week strip
+    // Another day chosen in the week strip: that day's reminders (all statuses) and medicine records, read-only, by time.
+    const selectedDay = overviewDay ?? todayKey;
+    const viewingToday = selectedDay === todayKey;
+    const isPastDay = selectedDay < todayKey;
+    type DayEntry = { key: string; sortAt: number; time: string; title: string; detail: string; state: string; tone: "done" | "missed" | "snoozed" | "due" | "muted" };
+    const dayEntries: DayEntry[] | null = viewingToday ? [] : !dayMedicines || dayMedicines.day !== selectedDay || dayMedicines.state === "loading" ? null : [
+      ...dayMedicines.items.map((medicine): DayEntry => {
+        const [state, tone]: [string, DayEntry["tone"]] = medicine.status === "taken" ? ["已服用", "done"] : medicine.status === "missed" ? ["已錯過", "missed"] : medicine.status === "skipped" ? ["已略過", "muted"] : medicine.status === "snoozed" ? ["已延後", "snoozed"] : isPastDay ? ["沒有紀錄", "muted"] : ["待服用", "due"];
+        return { key: `m-${medicine.id}-${medicine.recordId ?? medicine.time}`, sortAt: medicine.scheduledAt ? new Date(medicine.scheduledAt).getTime() : Number.MAX_SAFE_INTEGER, time: medicine.time, title: `服用${medicine.name}`, detail: medicine.dose, state, tone };
+      }),
+      ...reminders.filter((reminder) => localDateString(new Date(reminder.scheduledAt)) === selectedDay).map((reminder): DayEntry => {
+        const [state, tone]: [string, DayEntry["tone"]] = reminder.done ? ["已完成", "done"] : reminder.backendStatus === "missed" ? ["已錯過", "missed"] : reminder.backendStatus === "cancelled" ? ["已取消", "muted"] : isPastDay ? ["沒有完成", "muted"] : ["待完成", "due"];
+        return { key: `r-${reminder.id}`, sortAt: new Date(reminder.scheduledAt).getTime(), time: reminder.time, title: reminder.title, detail: reminder.note, state, tone };
+      }),
+    ].sort((a, b) => a.sortAt - b.sortAt);
+    const openCheckin = () => { setShowDailyCheckin(true); window.setTimeout(() => document.querySelector(".today-checkin-entry")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); };
 
     return (
       <div className="today-overview">
         <section className="today-overview-hero" aria-labelledby="today-overview-title">
           <div className="today-overview-hero-copy">
             <div className="today-overview-meta">
-              <p className="eyebrow">TODAY・{localDateString()}</p>
+              <span className="today-date-pill"><CalendarDays aria-hidden="true" />{overviewDateLabel(todayKey)}</span>
               <span className={"api-status-chip " + apiStatus}><i />{apiMessage}</span>
             </div>
             <p className="today-overview-greeting">{greeting}，{seniorName}</p>
             <h1 id="today-overview-title" className="senior-page-title">今天過得好嗎？</h1>
             <p>慢慢來就好，今天的重要照護與家人留言都整理在這裡。</p>
           </div>
+          {/* 11-28 Minimal Clinical mic: ivory at rest with 「開始說話」; graphite with a breathing ring and 「聆聽中」 only while
+              the microphone is really recording. */}
+          <div className={"voice-hero-button today-overview-voice " + wakeStatus + (overlay === "voice" && voiceRecording ? " is-listening" : "")}>
+            <button className="voice-hero-main" aria-label="開始語音對話" aria-describedby="today-voice-state" title="開始語音對話" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic aria-hidden="true" strokeWidth={1.75} /></span><strong>開始語音對話</strong></button>
+            <span className="today-voice-state" id="today-voice-state" aria-live="polite">{overlay === "voice" && voiceRecording ? "聆聽中" : "開始說話"}</span>
+          </div>
         </section>
 
-        <div className={"voice-hero-button today-overview-voice " + wakeStatus}>
-          <button className="voice-hero-main" aria-label="開始語音對話" onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><span><Mic aria-hidden="true" /></span><strong>開始語音對話</strong></button>
-        </div>
-
         <section className="today-overview-health" aria-labelledby="today-health-title">
-          <header><p className="eyebrow">TODAY&apos;S CARE</p><h2 id="today-health-title">健康摘要</h2></header>
+          <h2 id="today-health-title" className="today-section-title">健康摘要</h2>
           <div className="today-health-grid">
             {seniorSession
               ? <QuickWater key={seniorSession.profileId} session={seniorSession} size={cupSize(seniorSettings?.water_cup_ml)} render={(amount, controls, quick) => {
                 const displayedAmount = amount ?? hydration;
-                return <article className="today-health-card today-water-card"><span><Droplets /></span><div><small>飲水</small><div className="today-water-value"><strong>{displayedAmount == null ? "尚無紀錄" : displayedAmount + " ml"}</strong><div className="today-water-actions">{quick.oneCupControl}<button type="button" className="today-water-more" aria-label={showWaterControls ? "收合飲水控制" : "展開更多飲水控制"} aria-expanded={showWaterControls} aria-controls="today-water-controls" onClick={() => setShowWaterControls(value => !value)}><ChevronDown className={showWaterControls ? "rotated" : ""} /></button></div></div><p>{displayedAmount == null ? "今天還沒有飲水紀錄" : "今日真實飲水量"}</p>{!showWaterControls && quick.message && <small className="today-water-inline-status" role="status">{quick.message}</small>}</div>{showWaterControls && <div className="today-water-details" id="today-water-controls">{controls}</div>}</article>;
+                const hydrationBars = hydrationBarsFor(displayedAmount);
+                return <article className={"today-health-card today-water-card" + (displayedAmount == null ? " is-empty" : "")}>
+                  {healthHead(<Droplets />, "飲水")}
+                  <div className="today-water-value"><strong>{displayedAmount == null ? "尚無紀錄" : displayedAmount + " ml"}</strong>{hydrationBars && <OverviewWeekBars bars={hydrationBars} label="近 7 天飲水" todayKey={todayKey} />}</div>
+                  <p>{displayedAmount == null ? "今天還沒有飲水紀錄" : "今天已喝的水量"}</p>
+                  <div className="today-water-actions">{quick.oneCupControl}<button type="button" className="today-water-more" aria-label={showWaterControls ? "收合飲水控制" : "展開更多飲水控制"} aria-expanded={showWaterControls} aria-controls="today-water-controls" onClick={() => setShowWaterControls(value => !value)}><ChevronDown className={showWaterControls ? "rotated" : ""} /></button></div>
+                  {!showWaterControls && quick.message && <small className="today-water-inline-status" role="status">{quick.message}</small>}
+                  {showWaterControls && <div className="today-water-details" id="today-water-controls">{controls}</div>}
+                </article>;
               }} />
-              : <article className="today-health-card"><span><Droplets /></span><div><small>飲水</small><strong>{hydration == null ? "尚無紀錄" : hydration + " ml"}</strong><p>{hydration == null ? "今天還沒有飲水紀錄" : "今日真實飲水量"}</p></div></article>}
-            <article className="today-health-card rose"><span><Pill /></span><div><small>今日用藥</small><strong>{medicationTaken == null || medicationTotal == null ? "尚無紀錄" : medicationTaken + " / " + medicationTotal + " 已服用"}</strong><p>{medicationTaken == null || medicationTotal == null ? "今天尚無已到期用藥資料" : "依今日用藥紀錄統計"}</p></div></article>
-            <article className="today-health-card violet"><span><Moon /></span><div><small>睡眠</small><strong>{sleepHours == null ? "尚無紀錄" : sleepHours + " 小時"}</strong><p>{sleepHours == null ? "尚未回報睡眠" : "本人回報，非裝置量測"}</p></div></article>
-            <article className="today-health-card sand"><span><Activity /></span><div><small>活動</small><strong>尚無活動資料</strong><p>等待裝置資料</p></div></article>
+              : <article className={"today-health-card" + (hydration == null ? " is-empty" : "")}>{healthHead(<Droplets />, "飲水")}<div className="today-health-value"><strong>{hydration == null ? "尚無紀錄" : hydration + " ml"}</strong></div><p>{hydration == null ? "今天還沒有飲水紀錄" : "今日真實飲水量"}</p></article>}
+            <article className={"today-health-card is-featured" + (hasMedication ? "" : " is-empty")}>
+              {healthHead(<Pill />, "今日用藥")}
+              <div className="today-health-value"><strong>{hasMedication ? medicationTaken + " / " + medicationTotal + " 已服用" : "尚無紀錄"}</strong>{medicationBars && <OverviewWeekBars bars={medicationBars} label="近 7 天服藥" todayKey={todayKey} />}</div>
+              <p>{nextMedicine ? `下一次：${nextMedicine.time} ${nextMedicine.name}` : missedMedicineCount ? `今天有 ${missedMedicineCount} 次沒吃到` : hasMedication ? (medicationTaken === medicationTotal ? "今天的藥都吃完了" : "依今日用藥紀錄統計") : "今天尚無已到期用藥資料"}</p>
+            </article>
+            <article className={"today-health-card" + (sleepHours == null ? " is-empty" : "")}>
+              {healthHead(<Moon />, "睡眠")}
+              <div className="today-health-value"><strong>{sleepHours == null ? "尚無紀錄" : sleepHours + " 小時"}</strong>{sleepBars && <OverviewWeekBars bars={sleepBars} label="近 7 天睡眠" todayKey={todayKey} />}</div>
+              <p>{sleepHours == null ? "尚未回報睡眠" : "本人回報，非裝置量測"}</p>
+              {sleepHours == null && seniorSession && <button type="button" className="today-health-action" onClick={openCheckin}>回報睡眠<ChevronRight aria-hidden="true" /></button>}
+            </article>
+            <article className="today-health-card is-empty">
+              {healthHead(<Activity />, "活動")}
+              <div className="today-health-value"><strong>尚無活動資料</strong></div>
+              <p>等待裝置資料</p>
+            </article>
           </div>
         </section>
 
         <div className="today-overview-info-grid">
-          <section className="panel today-overview-panel" aria-label="今日提醒">
-            <header className="panel-head"><div><p className="eyebrow">REMINDERS</p><h2>今日提醒</h2></div><button type="button" onClick={() => setSection("schedule")}>查看全部</button></header>
+          <section className="panel today-overview-panel today-reminder-panel" aria-labelledby="today-reminder-title">
+            <header className="panel-head"><h2 id="today-reminder-title">{viewingToday ? "今日提醒" : "當天提醒"}</h2><button type="button" onClick={() => setSection("schedule")}>查看全部<ChevronRight aria-hidden="true" /></button></header>
+            <OverviewWeekStrip todayKey={todayKey} reminderDays={reminderDays} anchorKey={overviewWeekAnchor ?? selectedDay} selectedKey={selectedDay}
+              onSelect={(key) => { setOverviewDay(key === todayKey ? null : key); setOverviewWeekAnchor(key); }}
+              onShiftWeek={(weeks) => setOverviewWeekAnchor(shiftDateKey(overviewWeekAnchor ?? selectedDay, weeks * 7))} />
+            {!viewingToday && <div className="today-day-bar"><span>{overviewDateLabel(selectedDay)}</span><button type="button" onClick={() => { setOverviewDay(null); setOverviewWeekAnchor(null); }}>回到今天</button></div>}
+            {!viewingToday ? dayEntries === null
+              ? <p className="today-overview-empty" role="status">正在讀取這天的紀錄…</p>
+              : dayEntries.length
+                ? <ul className="today-med-list today-day-list" aria-label={`${overviewDateLabel(selectedDay)}的提醒與用藥`}>{dayEntries.map((entry) => <li key={entry.key} className={`is-${entry.tone}`}>
+                  <div className="today-day-row"><time>{entry.time}</time><span className="today-med-copy"><b>{entry.title}</b>{entry.detail && <small>{entry.detail}</small>}</span><em className={`today-med-state is-${entry.tone}`}>{entry.state}</em></div>
+                </li>)}</ul>
+                : <p className="today-overview-empty">{dayMedicines?.state === "error" ? "這天的用藥紀錄暫時讀不到；" : ""}這天沒有提醒或用藥紀錄。</p>
+            : <>
+            {medicinesNotTaken.length > 0 && <ul className="today-med-list" aria-label="今天還沒吃的藥">{medicinesNotTaken.slice(0, 3).map((medicine) => <li key={`${medicine.id}-${medicine.recordId ?? medicine.time}`} className={medicine.status === "missed" ? "is-missed" : medicine.status === "snoozed" ? "is-snoozed" : "is-due"}>
+              <button type="button" onClick={() => setSection("schedule")}><time>{medicine.time}</time><span className="today-med-icon" aria-hidden="true"><Pill /></span><span className="today-med-copy"><b>服用{medicine.name}</b><small>{medicine.dose}</small></span>{medicine.status === "missed" ? <em className="today-med-state">已錯過</em> : medicine.status === "snoozed" ? <em className="today-med-state is-snoozed">已延後</em> : <em className="today-med-state is-due">待服用</em>}<ChevronRight aria-hidden="true" /></button>
+            </li>)}</ul>}
             {pendingSchedule.length
-              ? <div className="timeline">{pendingSchedule.slice(0, 3).map(item => <button key={item.id} onClick={() => void completeReminder(item)}><time>{item.time}</time><i /><div><strong>{item.title}</strong><small>{item.note}</small></div><span><Check /></span></button>)}</div>
-              : <p className="today-overview-empty">今天沒有待完成的提醒。</p>}
+              ? <div className="timeline">{pendingSchedule.slice(0, 3).map(item => {
+                const day = overviewReminderDay(item.scheduledAt, todayKey, localDateString);
+                return <button key={item.id} onClick={() => void completeReminder(item)}><time>{day && <span>{day}</span>}{item.time}</time><i /><div><strong>{item.title}</strong><small>{item.note}</small></div><span><Check /></span></button>;
+              })}</div>
+              : !medicinesNotTaken.length && <p className="today-overview-empty"><Check aria-hidden="true" />今天沒有待完成的提醒。</p>}
+            </>}
           </section>
 
-          <section className="panel today-overview-panel today-family-message" aria-label="家人留言">
-            <header className="panel-head"><div><p className="eyebrow">FAMILY MESSAGE</p><h2>家人留言</h2></div>{dailySummary?.unread_family_messages != null && dailySummary.unread_family_messages > 0 && <span className="today-message-badge">{dailySummary.unread_family_messages} 則未讀</span>}</header>
-            {latestFamilyMessage
-              ? <article><span><MessageCircle /></span><div><time>{formatShortDateTime(latestFamilyMessage.created_at)}</time><p>{latestFamilyMessage.content}</p></div></article>
-              : <p className="today-overview-empty">目前沒有家人留言。</p>}
-            <button type="button" className="today-overview-link" onClick={() => setSection("family")}>查看留言<ChevronRight /></button>
+          <div className="today-overview-rail">
+            <section className="panel today-overview-panel today-family-message" aria-labelledby="today-family-title">
+              <header className="panel-head"><h2 id="today-family-title">家人留言</h2>{unreadMessages > 0 && <span className="today-message-badge"><i aria-hidden="true" />{unreadMessages} 則未讀</span>}</header>
+              {latestFamilyMessage
+                ? <article><ProfileAvatar session={session} name={familyName} source={{ kind: "family", seniorId, familyMemberId }} className="today-message-avatar" /><div><header><b>{familyName}</b><time>{formatShortDateTime(latestFamilyMessage.created_at)}</time></header><p>{latestFamilyMessage.content}</p></div></article>
+                : <p className="today-overview-empty">目前沒有家人留言。</p>}
+              <button type="button" className="today-overview-link" onClick={() => setSection("family")}>查看留言<ChevronRight /></button>
+            </section>
+
+            {unresolvedSafetyAlerts.length > 0
+              ? <section className="today-safety-alert" role="status"><span><CircleAlert /></span><div><strong>目前有 {unresolvedSafetyAlerts.length} 件待處理安全事件</strong><p>{unresolvedSafetyAlerts[0].title}</p></div><button type="button" onClick={() => setSection("safety")}>查看安全紀錄</button></section>
+              : !safeChecked
+                ? <section className="today-safe-check"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>簡單回報一下，讓今天的照護更安心。</p></div><button type="button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>
+                : null}
+          </div>
+
+          <section className="today-checkin-entry">
+            <button type="button" className="today-checkin-toggle" aria-expanded={showDailyCheckin} onClick={() => setShowDailyCheckin(value => !value)}>
+              <span><HeartHandshake /></span><div><strong>{showDailyCheckin ? "收合今日狀況" : "更新今日狀況"}</strong><small>睡眠、身體與吃飯狀況</small></div><ChevronDown className={showDailyCheckin ? "rotated" : ""} />
+            </button>
+            {showDailyCheckin && seniorSession && <DailyCheckin key={seniorSession.profileId + ":" + seniorId} session={seniorSession} seniorId={seniorId} />}
           </section>
         </div>
-
-        {unresolvedSafetyAlerts.length > 0
-          ? <section className="today-safety-alert" role="status"><span><CircleAlert /></span><div><strong>目前有 {unresolvedSafetyAlerts.length} 件待處理安全事件</strong><p>{unresolvedSafetyAlerts[0].title}</p></div><button type="button" onClick={() => setSection("safety")}>查看安全紀錄</button></section>
-          : !safeChecked
-            ? <section className="today-safe-check"><span><ShieldCheck /></span><div><strong>今天還沒有平安紀錄</strong><p>簡單回報一下，讓今天的照護更安心。</p></div><button type="button" onClick={() => void submitSafeCheckIn()}><Check />我很平安</button></section>
-            : null}
-
-        <section className="today-checkin-entry">
-          <button type="button" className="today-checkin-toggle" aria-expanded={showDailyCheckin} onClick={() => setShowDailyCheckin(value => !value)}>
-            <span><HeartHandshake /></span><div><strong>{showDailyCheckin ? "收合今日狀況" : "更新今日狀況"}</strong><small>睡眠、身體與吃飯狀況</small></div><ChevronDown className={showDailyCheckin ? "rotated" : ""} />
-          </button>
-          {showDailyCheckin && seniorSession && <DailyCheckin key={seniorSession.profileId + ":" + seniorId} session={seniorSession} seniorId={seniorId} />}
-        </section>
       </div>
     );
   }
@@ -1703,7 +1843,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     const account = document.querySelector<HTMLDetailsElement>(".account-menu");
     if (!account) return;
     account.open = true;
-    const invitation = account.querySelector<HTMLDetailsElement>("details");
+    const invitation = account.querySelector<HTMLDetailsElement>(".account-invitation-settings");
     if (invitation) invitation.open = true;
     (invitation ?? account).querySelector<HTMLElement>("summary")?.focus();
   }
@@ -1784,6 +1924,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
               )}
             </div>
             <button type="button" onClick={() => selectSettingsTab("sensors", true)}>管理設定<ChevronRight /></button>
+            {seniorSession && <button type="button" onClick={() => setAgentMemoryOpen(true)}>查看個人記憶<ChevronRight /></button>}
           </article>
 
           <article className="settings-summary-card">
@@ -1855,6 +1996,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
                 </div>
               </section>
               {seniorSession && <UiSoundPreference session={session} />}
+              {seniorSession && <ReplyVoicePreference />}
             </div>
           </section>
 
@@ -1985,7 +2127,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     )[safetySensor.cameraStatus];
     const lastDeviceReport = deviceStatus ? formatShortDateTime(deviceStatus.captured_at) : "—";
     const environmentLabel = sensorHasData
-      ? `${safetySensor.source === "mock" ? "Demo 感測資料・" : ""}${cameraLabel}`
+      ? `${safetySensor.source === "mock" ? "模擬感測資料・" : ""}${cameraLabel}`
       : "尚未啟用";
     const microphoneLabel = settings.microphone ? "設定已開啟・等待硬體" : "尚未啟用";
 
@@ -1999,31 +2141,15 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           </div>
         </section>
 
+        <RobotTelemetryProvider session={session} seniorId={seniorId}>
         <div className="device-management" aria-label="裝置管理中心">
           <div className="device-dashboard-grid">
             <div className="device-dashboard-main">
-              <section className="device-scan-card" aria-labelledby="device-scan-title">
-                <div className="device-scan-grid" aria-hidden="true" />
-                <div className="device-scan-rings" aria-hidden="true"><i /><i /><i /><i /></div>
-                <div className="device-scan-beam" aria-hidden="true" />
-                <header className="device-scan-label">
-                  <Radio aria-hidden="true" />
-                  <div><h2 id="device-scan-title">環境即時掃描</h2><p><span aria-hidden="true" />尚未連線</p></div>
-                </header>
-                <div className="device-scan-center">
-                  <span className="device-robot-mark" aria-hidden="true"><Bot /></span>
-                  <div><strong>等待連線</strong><p>尚未取得 LiDAR 掃描資料</p></div>
-                </div>
-                <ul className="device-scan-legend" aria-label="掃描圖例">
-                  <li><i className="scan" />環境掃描</li>
-                  <li><i className="obstacle" />障礙物</li>
-                  <li><i className="robot" />機器人</li>
-                </ul>
-              </section>
+              <RobotScanCard />
 
               <section className="device-summary-strip" aria-label="裝置摘要">
-                <article><Activity aria-hidden="true" /><div><span>目前活動</span><strong>尚未連線</strong></div></article>
-                <article><Clock3 aria-hidden="true" /><div><span>最近更新</span><strong>{lastDeviceReport}</strong></div></article>
+                <article><Activity aria-hidden="true" /><div><span>裝置連線</span><strong><RobotConnectionLabel /></strong></div></article>
+                <article><Clock3 aria-hidden="true" /><div><span>手機最近更新</span><strong>{lastDeviceReport}</strong></div></article>
                 <article><Radio aria-hidden="true" /><div><span>最近障礙物</span><strong>—</strong></div></article>
                 <article><Mic aria-hidden="true" /><div><span>最近一次呼喚</span><strong>—</strong></div></article>
               </section>
@@ -2037,12 +2163,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             <div className="device-dashboard-side">
               <section className="device-side-card device-current-card" aria-labelledby="device-current-title">
                 <header className="device-card-heading"><span><Bot aria-hidden="true" /></span><h2 id="device-current-title">機器人目前狀態</h2></header>
-                <div className="device-current-activity"><span><i aria-hidden="true" />目前活動</span><strong>尚未連線</strong></div>
-                <dl className="device-data-list">
-                  <div><dt>連線狀態</dt><dd>{networkLabel}</dd></div>
-                  <div><dt>電池電量</dt><dd>{deviceStatus ? `${deviceStatus.battery_percent}%${deviceStatus.is_charging ? "・充電中" : ""}` : "—"}</dd></div>
-                  <div><dt>環境感知</dt><dd>{environmentLabel}</dd></div>
-                </dl>
+                <div className="device-current-activity"><span><RobotOnlineDot />Raspberry Pi 5</span><strong><RobotConnectionLabel /></strong></div>
+                <RobotStatusDetails />
                 <div className="device-report-source"><MonitorSmartphone aria-hidden="true" /><span><strong>Android 手機</strong><small>{deviceStatus ? `最後回報 ${lastDeviceReport}` : "尚無裝置回報"}</small></span></div>
                 <details className="device-details">
                   <summary>查看設備詳細資訊 <ChevronRight aria-hidden="true" /></summary>
@@ -2112,6 +2234,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             </div>
           </div>
         </div>
+        </RobotTelemetryProvider>
       </section>
     );
   }
@@ -2460,8 +2583,11 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (id === "settings") {
       return renderSettingsPage();
     }
-    if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} onManageContacts={startCallFlow} onCall={startCallFlow} />;
-    if (id === "memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
+    if (id === "family" && seniorSession) return <FamilyMessaging session={seniorSession} seniorId={seniorId} onInvite={openAccountInvite} onManageContacts={startAddContact} onCall={startCallFlow} cameraEnabled={settings.camera} />;
+    if (id === "memories") return <MemoryMomentsPage session={session} seniorId={seniorId} onChat={seniorSession ? memory => {
+      setPhotoChat({ id: memory.id, title: memory.title, imageUrl: memory.imageUrl, altText: memory.altText });
+      setVoiceState("idle"); setOverlay("voice");
+    } : undefined} />;
     if (id === "device") return renderDevicePage();
     if (id === "schedule") return renderSchedulePage();
     if (id === "safety") return renderSafetyPage();
@@ -2484,13 +2610,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function renderFamilyOverview() {
-    const pendingReminders = reminders.filter((item) => !item.done && !["cancelled", "missed"].includes(item.backendStatus ?? ""));
     const pendingAlerts = prioritizeSafetyAlerts(alerts.filter((alert) => alert.status !== "resolved"));
     const attentionAlerts = pendingAlerts.slice(0, 3);
     const latestCheckIn = checkIns[0] ?? null;
-    const latestPendingReminder = [...pendingReminders].sort(
-      (a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime(),
-    )[0];
     const dueMedicines = medicines.filter((medicine) => {
       if (["taken", "missed", "skipped"].includes(medicine.status ?? "")) return true;
       if (!medicine.scheduledAt) return false;
@@ -2568,7 +2690,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             ? "資料載入失敗"
             : dailySummary?.hydration_total_ml == null
               ? "尚無飲水紀錄"
-              : `${dailySummary.hydration_total_ml} ml`;
+              : `${dailySummary.hydration_total_ml.toLocaleString("zh-TW")} ml`;
     const sleepHeadline = !familyPermissions
       ? apiStatus === "error" ? "授權讀取失敗" : "正在確認授權"
       : !familyPermissions.can_view_life_status || !familyPermissions.can_view_daily_summary
@@ -2618,21 +2740,90 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       || alertsLoadState === "error" || checkInsLoadState === "error" || scheduleLoadState === "error"
       || dailySummaryLoadState === "error";
 
+    const todayKey = localDateString();
+    const canSummary = familyPermissions?.can_view_daily_summary === true;
+    const canLife = canSummary && familyPermissions?.can_view_life_status === true;
+    const seniorAge = canSummary ? ageOn(dailySummary?.senior?.birth_date, todayKey) : null;
+    const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length;
+    const careActivityValue = careActivity.startsWith("最近活動或回報：") ? careActivity.slice("最近活動或回報：".length) : careActivity.replace(/^最近活動：/, "");
+    const deviceValue = !familyPermissions?.can_view_device ? "未獲授權" : deviceLoadState === "loading" ? "載入中" : deviceLoadState === "error" ? "讀取失敗" : deviceStatus ? `電量 ${deviceStatus.battery_percent}%・${({ wifi: "Wi-Fi", cellular: "行動網路", offline: "離線", unknown: "網路未知" } as const)[deviceStatus.network_type] ?? deviceStatus.network_type}` : "尚無回報";
+    const deviceDetail = deviceStatus && familyPermissions?.can_view_device && deviceLoadState === "success" ? formatSafetyEventDateTime(deviceStatus.received_at) : "無法判定是否在線";
+    const trendDays = canSummary && weeklyTrendLoadState === "success" ? weeklyTrend?.days ?? [] : [];
+    const hydrationBars = canLife ? overviewBars(trendDays, (day) => day.hydration_total_ml ? { ratio: day.hydration_total_ml / Math.max(1, ...trendDays.map((item) => item.hydration_total_ml ?? 0)), label: `${day.hydration_total_ml} ml` } : { ratio: null, label: "沒有紀錄" }) : null;
+    const sleepBars = canLife ? overviewBars(trendDays, (day) => day.sleep_hours != null ? { ratio: day.sleep_hours / 10, label: `${day.sleep_hours} 小時` } : { ratio: null, label: "未回報" }) : null;
+    const yesterdaySleep = trendDays.length >= 2 ? trendDays[trendDays.length - 2]?.sleep_hours : null;
+    const sleepDelta = canLife && dailySummaryLoadState === "success" && dailySummary?.sleep_hours != null && yesterdaySleep != null ? Math.round((dailySummary.sleep_hours - yesterdaySleep) * 60) : null;
+    const trendSeries = {
+      medication: {
+        tab: "用藥完成率", label: "近 7 日已到期用藥完成率", max: 100, ticks: [0, 25, 50, 75, 100], format: (value: number) => `${Math.round(value)}%`,
+        allowed: familyPermissions?.can_view_health === true,
+        points: trendDays.map((day) => ({ date: day.date, value: day.medication_total ? day.medication_adherence_rate ?? Math.round((day.medication_taken ?? 0) / day.medication_total * 100) : null, detail: day.medication_total ? `已到期 ${day.medication_total} 次，服用 ${day.medication_taken ?? 0} 次` : undefined })),
+      },
+      hydration: (() => {
+        const peak = Math.max(0, ...trendDays.map((day) => day.hydration_total_ml ?? 0));
+        const max = Math.max(1000, Math.ceil(peak / 500) * 500);
+        return {
+          tab: "飲水", label: "近 7 日本人回報飲水量", max, ticks: [0, max / 4, max / 2, (max * 3) / 4, max], format: (value: number) => `${Math.round(value).toLocaleString("zh-TW")} ml`,
+          allowed: canLife,
+          points: trendDays.map((day) => ({ date: day.date, value: day.hydration_total_ml ?? null })),
+        };
+      })(),
+      sleep: {
+        tab: "睡眠", label: "近 7 日本人回報睡眠時數", max: 12, ticks: [0, 3, 6, 9, 12], format: (value: number) => `${Number(value.toFixed(1))} 小時`,
+        allowed: canLife,
+        points: trendDays.map((day) => ({ date: day.date, value: day.sleep_hours ?? null })),
+      },
+    } as const;
+    const trend = trendSeries[familyTrendMetric];
+    const trendRecorded = trend.points.filter((point) => point.value != null).length;
+    const trendRange = trendDays.length ? `${trendDayLabel(trendDays[0].date)}～${trendDayLabel(trendDays.at(-1)!.date)}` : "近 7 日";
+
+    const todayReminders = reminders.filter((item) => localDateString(new Date(item.scheduledAt)) === todayKey && item.backendStatus !== "cancelled");
+    const careItems = [
+      ...(familyPermissions?.can_view_health && medicationLoadState === "success" ? medicines.map((item) => ({ id: `med-${item.id}-${item.recordId ?? item.time}`, at: item.scheduledAt ?? "", time: item.time, title: `服用${item.name}`, state: item.status === "taken" ? "done" : item.status === "missed" ? "missed" : item.status === "skipped" ? "skipped" : item.status === "snoozed" ? "snoozed" : "pending" })) : []),
+      ...(familyPermissions?.can_view_schedule && scheduleLoadState === "success" ? todayReminders.map((item) => ({ id: `reminder-${item.id}`, at: item.scheduledAt, time: item.time, title: item.title, state: item.backendStatus === "completed" ? "done" : item.backendStatus === "missed" ? "missed" : item.backendStatus === "snoozed" ? "snoozed" : "pending" })) : []),
+    ].sort((a, b) => (a.at && b.at ? new Date(a.at).getTime() - new Date(b.at).getTime() : a.time.localeCompare(b.time)));
+    const careStateLabel = { done: "已完成", missed: "漏服或逾時", skipped: "已略過", snoozed: "已延後", pending: "待完成" } as const;
+    const careNotice = !familyPermissions
+      ? "正在確認授權"
+      : !familyPermissions.can_view_health && !familyPermissions.can_view_schedule
+        ? "長者尚未授權查看用藥與行程"
+        : medicationLoadState === "loading" || scheduleLoadState === "loading"
+          ? "正在取得今日用藥與行程"
+          : medicationLoadState === "error" || scheduleLoadState === "error"
+            ? "部分用藥或行程資料讀取失敗，清單可能不完整"
+            : !familyPermissions.can_view_health
+              ? "未獲授權查看用藥，只列出行程"
+              : !familyPermissions.can_view_schedule
+                ? "未獲授權查看行程，只列出用藥"
+                : "";
+    const mealLine = !canLife ? "未獲授權查看用餐" : dailySummaryLoadState === "loading" ? "正在取得用餐紀錄" : dailySummaryLoadState === "error" ? "用餐資料讀取失敗" : dailySummary?.meals_finished == null ? "今天尚無用餐回報" : `完成 ${dailySummary.meals_finished} 餐・部分 ${dailySummary.meals_partial} 餐・略過 ${dailySummary.meals_skipped} 餐`;
+    const recentMessages = [...messages].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()).slice(-2);
+    const grantedPermissions = familyPermissions ? permissionOptions.filter((item) => familyPermissions[item.key]) : [];
+    const safetyTone = !familyPermissions?.can_view_safety_status ? "neutral" : safetyStatusBadge[1] === "is-error" ? "error" : pendingAlerts.length && alertsLoadState === "success" ? "warning" : latestCheckIn?.status === "safe" ? "good" : latestCheckIn ? "warning" : "neutral";
+
     return <section className="family-care-overview">
       <section className="family-welcome family-overview-header">
-        <div><p className="eyebrow">FAMILY CARE CENTER</p><h1>家屬照護中心</h1><p>先看需要關注的事件，再掌握今天的生活與照護狀況。</p></div>
-        <button className="family-call-button family-call-secondary" onClick={() => { startCallFlow(); }}><Phone /><span><strong>聯絡與 Demo 通話</strong><small>Demo，不會實際撥號</small></span></button>
+        <div><p className="fo-greeting">{greeting}，{session.name}</p><h1>家屬照護中心</h1><p>掌握家人的日常與健康，隨時關心、安心照護。</p></div>
+        <div className="fo-header-actions">
+          <button type="button" className="fo-icon-button" onClick={() => setFamilySection("family-alerts")} aria-label={familyPermissions?.can_receive_alerts && alertsLoadState === "success" ? `警報與事件：${pendingAlertCount} 件未處理` : "查看警報與事件"}><Bell aria-hidden="true" />{familyPermissions?.can_receive_alerts && alertsLoadState === "success" && pendingAlertCount > 0 && <i aria-hidden="true">{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i>}</button>
+          <button type="button" className="fo-icon-button" aria-label="打電話" aria-haspopup="dialog" title="打電話" onClick={() => startCallFlow()}>
+            <Phone aria-hidden="true" />
+          </button>
+        </div>
       </section>
 
       <section className="care-person-card family-care-person" aria-labelledby="family-care-person-title">
-        <ProfileAvatar session={session} name={seniorName} source={{ kind: "senior", seniorId }} className="care-avatar" />
-        <div><small id="family-care-person-title">目前照護對象</small><strong>{seniorName}</strong><p><i aria-hidden="true" /> {careActivity}</p></div>
-        <span className={`care-status ${apiStatus === "error" ? "is-error" : apiStatus === "connecting" ? "is-loading" : ""}`} role="status"><ShieldCheck aria-hidden="true" />{syncLabel}</span>
+        <div className="fo-care-who"><ProfileAvatar session={session} name={seniorName} source={{ kind: "senior", seniorId }} className="care-avatar" /><div><small id="family-care-person-title">目前照護對象</small><strong>{seniorName}</strong></div></div>
+        {seniorAge != null && <div className="fo-care-fact"><span aria-hidden="true"><UserRound /></span><div><small>年齡</small><b>{seniorAge} 歲</b></div></div>}
+        <div className="fo-care-fact"><span aria-hidden="true"><Activity /></span><div><small>最近活動或回報</small><b>{careActivityValue}</b></div></div>
+        <div className="fo-care-fact"><span aria-hidden="true"><Wifi /></span><div><small>裝置最後回報</small><b>{deviceValue}</b><em>{deviceDetail}</em></div></div>
+        <span className={`care-status ${apiStatus === "error" ? "is-error" : apiStatus === "connecting" ? "is-loading" : ""}`} role="status"><i aria-hidden="true" /><span><b>{apiStatus === "error" ? "更新未完成" : apiStatus === "connecting" ? "更新中" : "照護中"}</b><small>{syncLabel}</small></span></span>
       </section>
 
       <section className="family-attention-section" aria-labelledby="family-attention-title">
         <header className="family-section-heading">
-          <div><p className="eyebrow">NEEDS ATTENTION</p><h2 id="family-attention-title">需要關注</h2><p>已查看仍列入待處理；依重要程度與發生時間排序。</p></div>
+          <div><h2 id="family-attention-title"><CircleAlert aria-hidden="true" />需要關注{alertsLoadState === "success" && pendingAlerts.length > 0 && <span className="fo-count">{pendingAlerts.length} 件待處理</span>}</h2><p>已查看仍列入待處理；依重要程度與發生時間排序。</p></div>
           {alertsLoadState === "success" && alerts.length > 0 && <button type="button" onClick={() => setFamilySection("family-alerts")}>查看全部警報<ChevronRight aria-hidden="true" /></button>}
         </header>
         <div className="family-attention-list" aria-live="polite">
@@ -2645,9 +2836,12 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           ) : alertsLoadState === "error" ? (
             <div className="family-attention-state is-error"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得關注事件</strong><p>目前無法判斷是否有未處理警報，請稍後重試。</p></div><button type="button" onClick={() => void syncSharedData()}>重新整理</button></div>
           ) : attentionAlerts.length ? attentionAlerts.map((alert) => (
+            // 11-28: one row per event as in the user's mockup: kind (icon + level) | time | title and message | status | actions.
             <article className={`family-attention-item severity-${alert.severity}`} key={alert.id}>
-              <span aria-hidden="true">{alert.alert_type === "medication" ? <Pill /> : alert.alert_type === "device" ? <Wifi /> : <CircleAlert />}</span>
-              <div><div className="family-attention-meta"><b className="family-severity-tag">{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "需要注意" : "資訊"}</b><time dateTime={alert.created_at}>{formatSafetyEventDateTime(alert.created_at)}</time><em className={`family-event-status status-${alert.status}`} aria-label={`事件狀態：${alert.status === "open" ? "尚未查看" : "已查看但尚未處理"}`}>{alert.status === "open" ? "尚未查看" : "已查看・待處理"}</em></div><strong>{alert.title}</strong><p>{alert.message}</p></div>
+              <div className="family-attention-kind"><span aria-hidden="true">{alert.alert_type === "medication" ? <Pill /> : alert.alert_type === "device" ? <Wifi /> : <CircleAlert />}</span><b className="family-severity-tag">{alert.severity === "critical" ? "緊急" : alert.severity === "warning" ? "需要注意" : "資訊"}</b></div>
+              <time className="family-attention-time" dateTime={alert.created_at}>{formatSafetyEventDateTime(alert.created_at)}</time>
+              <div className="family-attention-text"><strong>{alert.title}</strong><p>{alert.message}</p></div>
+              <em className={`family-event-status status-${alert.status}`} aria-label={`事件狀態：${alert.status === "open" ? "尚未查看" : "已查看但尚未處理"}`}>{alert.status === "open" ? "尚未查看" : "已查看・待處理"}</em>
               <div className="family-attention-actions"><button type="button" onClick={() => { setRequestedFamilyAlertId(alert.id); setFamilySection("family-alerts"); }}>查看詳情</button>{alert.status === "open" && <button type="button" className="family-acknowledge" onClick={() => void handleAlert(alert, "acknowledged")}><Check aria-hidden="true" />標記為已查看</button>}</div>
             </article>
           )) : (
@@ -2657,28 +2851,99 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       </section>
 
       <section className="family-summary-section" aria-labelledby="family-summary-title">
-        <header className="family-section-heading compact"><div><p className="eyebrow">TODAY AT A GLANCE</p><h2 id="family-summary-title">今日摘要</h2></div></header>
+        <h2 id="family-summary-title" className="fo-sr-only">今日摘要</h2>
         <div className="family-stat-grid" aria-label="長者今日照護摘要">
-          <button className={`family-stat family-stat-safe mint ${pendingAlerts.length && alertsLoadState === "success" ? "has-attention" : ""}`} aria-label="查看平安回報詳情" onClick={() => setFamilySection("family-alerts")}><span><ShieldCheck /></span><small>平安回報</small><i className={`family-summary-status ${safetyStatusBadge[1]}`}>{safetyStatusBadge[0]}</i><strong>{safetyHeadline}</strong><p>{safetyDetail}{familyPermissions?.can_receive_alerts ? alertsLoadState === "error" ? "；警報讀取失敗" : alertsLoadState === "loading" ? "；警報載入中" : pendingAlerts.length ? `；目前累積 ${pendingAlerts.length} 件待處理警報` : "；目前載入資料沒有待處理警報" : "；警報未授權"}</p><em>查看安全紀錄<ChevronRight /></em></button>
-          <button className={`family-stat family-stat-medication rose ${medicationMissed || medicationPending ? "has-attention" : ""}`} aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}><span><Pill /></span><small>今日用藥</small><i className={`family-summary-status ${medicationStatusBadge[1]}`}>{medicationStatusBadge[0]}</i><strong>{medicationHeadline}</strong>{showMedicationProgress && medicationProgress != null && <div className="family-medication-progress"><div role="progressbar" aria-label="今日已到期用藥完成進度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={medicationProgress}><span style={{ width: `${medicationProgress}%` }} /></div><small>{medicationProgress}%</small></div>}<p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationOverviewRevalidating || medicationLoadState === "loading" ? "正在取得今日用藥" : dueMedicines.length ? `逾時待確認 ${medicationPending}・漏服 ${medicationMissed}・已延後 ${medicationSnoozed}` : "尚未到服藥時間的計畫不列入完成率"}</p><em>查看健康與用藥<ChevronRight /></em></button>
-          <button className="family-stat family-stat-hydration sand" aria-label="查看今日飲水詳情" onClick={() => setFamilySection("family-health")}><span><Droplets /></span><small>今日飲水</small><strong>{hydrationHeadline}</strong><p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得飲水資料" : dailySummaryLoadState === "loading" ? "正在取得今日飲水" : dailySummary?.hydration_total_ml == null ? "本人今天尚無飲水回報" : "資料來自長者本人今日回報"}</p><em>查看生活回報<ChevronRight /></em></button>
-          <button className="family-stat family-stat-sleep" aria-label="查看睡眠紀錄詳情" onClick={() => setFamilySection("family-health")}><span><Moon /></span><small>睡眠紀錄</small><strong>{sleepHeadline}</strong><p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得睡眠資料" : dailySummaryLoadState === "loading" ? "正在取得睡眠紀錄" : dailySummary?.sleep_hours == null ? "本人今天尚無睡眠回報" : "資料來自長者本人回報，不代表健康判定"}</p><em>查看生活回報<ChevronRight /></em></button>
+          <button className={`family-stat family-stat-medication ${medicationMissed || medicationPending ? "has-attention" : ""}${dueMedicines.length && medicationLoadState === "success" && familyPermissions?.can_view_health ? "" : " is-empty"}`} aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}>
+            <span className="fo-stat-icon"><Pill /></span><small>今日用藥</small>
+            <div className="fo-stat-value"><strong>{medicationHeadline}</strong>{showMedicationProgress && medicationProgress != null && <ProgressRing value={medicationProgress} label="今日已到期用藥完成" tone={medicationProgress === 100 ? "good" : "accent"} />}</div>
+            {!(familyPermissions?.can_view_health && medicationLoadState === "success" && !medicationOverviewRevalidating && !dueMedicines.length) && <i className={`family-summary-status ${medicationStatusBadge[1]}`}>{medicationStatusBadge[1] === "is-positive" && <Check aria-hidden="true" />}{medicationStatusBadge[0]}</i>}
+            <p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationOverviewRevalidating || medicationLoadState === "loading" ? "正在取得今日用藥" : dueMedicines.length ? `逾時待確認 ${medicationPending}・漏服 ${medicationMissed}・已延後 ${medicationSnoozed}` : "尚未到服藥時間的計畫不列入完成率"}</p>
+          </button>
+          <button className={"family-stat family-stat-hydration" + (canLife && dailySummaryLoadState === "success" && dailySummary?.hydration_total_ml != null ? "" : " is-empty")} aria-label="查看今日飲水詳情" onClick={() => setFamilySection("family-health")}>
+            <span className="fo-stat-icon"><Droplets /></span><small>今日飲水</small>
+            <div className="fo-stat-value"><strong>{hydrationHeadline}</strong>{hydrationBars && <OverviewWeekBars bars={hydrationBars} label="近 7 日飲水" todayKey={todayKey} />}</div>
+            <p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得飲水資料" : dailySummaryLoadState === "loading" ? "正在取得今日飲水" : dailySummary?.hydration_total_ml == null ? "本人今天尚無飲水回報" : "資料來自長者本人今日回報"}</p>
+          </button>
+          <button className={"family-stat family-stat-sleep" + (canLife && dailySummaryLoadState === "success" && dailySummary?.sleep_hours != null ? "" : " is-empty")} aria-label="查看睡眠紀錄詳情" onClick={() => setFamilySection("family-health")}>
+            <span className="fo-stat-icon"><Moon /></span><small>睡眠</small>
+            <div className="fo-stat-value"><strong>{sleepHeadline}</strong>{sleepBars && <OverviewWeekBars bars={sleepBars} label="近 7 日睡眠" todayKey={todayKey} />}</div>
+            {sleepDelta != null && <i className="family-summary-status is-neutral">較前一晚 {sleepDelta > 0 ? "多" : sleepDelta < 0 ? "少" : "相同"}{sleepDelta !== 0 ? ` ${Math.abs(sleepDelta)} 分鐘` : ""}</i>}
+            <p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得睡眠資料" : dailySummaryLoadState === "loading" ? "正在取得睡眠紀錄" : dailySummary?.sleep_hours == null ? "本人今天尚無睡眠回報" : "資料來自長者本人回報，不代表健康判定"}</p>
+          </button>
+          <button className="family-stat family-stat-activity is-empty" aria-label="查看活動與裝置詳情" onClick={() => setFamilySection("family-device")}>
+            <span className="fo-stat-icon"><Activity /></span><small>活動</small>
+            <div className="fo-stat-value"><strong>尚無活動資料</strong></div>
+            <p>尚未連接計步或活動量裝置，不會估算步數</p>
+          </button>
         </div>
       </section>
 
       <div className="family-overview-grid family-overview-lower">
-        <section className="panel family-summary-panel"><header className="panel-head"><div><p className="eyebrow">DAILY LIFE & REMINDERS</p><h2>今日生活與提醒</h2></div></header><div className="summary-list">
-          <article><span className="family-summary-icon schedule"><CalendarClock /></span><div><strong>行程與提醒</strong><small>{!familyPermissions?.can_view_schedule ? "未獲授權查看行程" : scheduleLoadState === "loading" ? "正在取得今日行程" : scheduleLoadState === "error" ? "行程資料讀取失敗" : latestPendingReminder ? `${pendingReminders.length} 件待完成・下一項：${latestPendingReminder.time} ${latestPendingReminder.title}` : "目前沒有待完成提醒"}</small></div>{scheduleLoadState === "error" ? <CircleAlert /> : familyPermissions?.can_view_schedule && pendingReminders.length ? <Clock3 /> : <Check />}</article>
-          <article><span className="family-summary-icon meal"><Utensils /></span><div><strong>用餐回報</strong><small>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "未獲授權查看生活資料" : dailySummaryLoadState === "loading" ? "正在取得用餐紀錄" : dailySummaryLoadState === "error" ? "用餐資料讀取失敗" : dailySummary?.meals_finished == null ? "今天尚無用餐紀錄" : `完成 ${dailySummary.meals_finished} 餐・部分 ${dailySummary.meals_partial} 餐・略過 ${dailySummary.meals_skipped} 餐`}</small></div>{dailySummaryLoadState === "error" ? <CircleAlert /> : dailySummary?.meals_finished != null ? <Check /> : <Clock3 />}</article>
-          <article><span className="family-summary-icon device"><Wifi /></span><div><strong>裝置最後回報</strong><small>{!familyPermissions?.can_view_device ? "未獲授權查看裝置資料" : deviceLoadState === "loading" ? "正在取得裝置回報" : deviceLoadState === "error" ? "裝置資料讀取失敗" : deviceStatus ? `${formatSafetyEventDateTime(deviceStatus.received_at)}・電量 ${deviceStatus.battery_percent}%・${deviceStatus.network_type}` : "尚無裝置回報，無法判定是否在線"}</small></div>{deviceLoadState === "error" ? <CircleAlert /> : deviceStatus ? <Clock3 /> : <Wifi />}</article>
-        </div>{[scheduleLoadState, dailySummaryLoadState, deviceLoadState].includes("error") && <button type="button" className="family-inline-retry" onClick={() => void syncSharedData()}>重新整理生活資訊</button>}</section>
-        <section className="panel family-log-panel"><header className="panel-head"><div><p className="eyebrow">LATEST ACTIVITY</p><h2>最近動態</h2></div></header><div className="family-log">
-          {familyActivities.length ? familyActivities.map((item) => <article className={item.id.startsWith("alert-") ? "is-alert" : ""} key={item.id}><span className="family-log-icon" aria-hidden="true">{item.id.startsWith("alert-") ? <CircleAlert /> : item.id.startsWith("notification-") ? <Pill /> : item.id.startsWith("reminder-") ? <CalendarClock /> : item.id.startsWith("life-") ? <HeartHandshake /> : <ShieldCheck />}</span><span><div className="family-log-meta"><time dateTime={item.at}>{formatSafetyEventDateTime(item.at)}</time><b>{item.source}</b></div><strong>{item.title}</strong><small>{item.detail}</small></span></article>) : <div className={`family-log-empty ${familyActivityLoadFailed ? "is-error" : ""}`}><Activity aria-hidden="true" /><div><strong>{familyActivityLoadFailed ? "最近動態暫時無法完整取得" : "尚無最近動態"}</strong><small>{familyActivityLoadFailed ? "一或多項資料讀取失敗，無法確認是否沒有新動態。" : "長者新增或更新已授權資料後會顯示在這裡。"}</small></div></div>}
-        </div></section>
+        <section className="panel fo-trend" aria-labelledby="fo-trend-title">
+          <header className="fo-panel-head">
+            <span className="fo-panel-icon" aria-hidden="true"><TrendingUp /></span>
+            <div><h2 id="fo-trend-title">近 7 日照護趨勢</h2><p>{trendRange}</p></div>
+            <span className="fo-range-pill">近 7 日</span>
+          </header>
+          <div className="fo-tabs" role="group" aria-label="選擇趨勢項目">
+            {(Object.keys(trendSeries) as (keyof typeof trendSeries)[]).map((key) => {
+              const series = trendSeries[key];
+              const days = series.points.filter((point) => point.value != null).length;
+              return <button type="button" key={key} aria-pressed={familyTrendMetric === key} onClick={() => setFamilyTrendMetric(key)}>{series.tab}<small>{series.allowed && weeklyTrendLoadState === "success" ? `${days} 天有紀錄` : "—"}</small></button>;
+            })}
+          </div>
+          {!familyPermissions || !canSummary || !trend.allowed
+            ? <div className="fo-chart-state"><LockKeyhole aria-hidden="true" /><p>{!familyPermissions ? "正在確認授權" : !canSummary ? "長者尚未授權照護總覽，無法查看趨勢" : "長者尚未授權這項資料，無法查看趨勢"}</p></div>
+            : weeklyTrendLoadState === "loading"
+              ? <div className="fo-chart-state"><Clock3 aria-hidden="true" /><p>正在取得近 7 日紀錄</p></div>
+              : weeklyTrendLoadState === "error"
+                ? <div className="fo-chart-state is-error"><CircleAlert aria-hidden="true" /><p>近 7 日紀錄暫時無法取得</p><button type="button" onClick={() => void syncSharedData()}>重新整理</button></div>
+                : trendRecorded < 2
+                  ? <div className="fo-chart-state"><Activity aria-hidden="true" /><p>近 7 日只有 {trendRecorded} 天有紀錄，還不足以看出趨勢。</p></div>
+                  : <><FamilyTrendChart key={familyTrendMetric} points={trend.points} label={trend.label} max={trend.max} ticks={[...trend.ticks]} format={trend.format} /><p className="fo-chart-note">{trend.label}。沒有紀錄的日子不畫點，也不當成 0。</p></>}
+        </section>
+
+        <div className="fo-side">
+          <section className="panel fo-today" aria-labelledby="fo-today-title">
+            <header className="fo-panel-head"><span className="fo-panel-icon" aria-hidden="true"><CalendarClock /></span><div><h2 id="fo-today-title">今日提醒</h2></div><button type="button" className="fo-link" onClick={() => setFamilySection("family-health")}>查看用藥<ChevronRight aria-hidden="true" /></button></header>
+            {careNotice && <p className="fo-note">{careNotice}</p>}
+            {careItems.length
+              ? <ul className="fo-checklist">{careItems.slice(0, 5).map((item) => <li key={item.id} className={`is-${item.state}`}><span className="fo-check" aria-hidden="true">{item.state === "done" ? <Check /> : item.state === "missed" ? <X /> : item.state === "snoozed" ? <Clock3 /> : null}</span><time>{item.time}</time><span className="fo-check-title">{item.title}</span><small>{careStateLabel[item.state as keyof typeof careStateLabel]}</small></li>)}</ul>
+              : familyPermissions && (familyPermissions.can_view_health || familyPermissions.can_view_schedule) && !careNotice.startsWith("正在") && <p className="fo-empty">今天沒有用藥或行程提醒。</p>}
+            <p className="fo-meal"><Utensils aria-hidden="true" /><span>今日用餐</span><b>{mealLine}</b></p>
+          </section>
+
+          <section className="panel fo-messages" aria-labelledby="fo-messages-title">
+            <header className="fo-panel-head"><span className="fo-panel-icon" aria-hidden="true"><MessageCircle /></span><div><h2 id="fo-messages-title">家人留言</h2></div>{familyPermissions?.can_use_messages && <button type="button" className="fo-link" onClick={() => setFamilySection("family-message")}>查看全部<ChevronRight aria-hidden="true" /></button>}</header>
+            {!familyPermissions?.can_use_messages
+              ? <p className="fo-empty">{familyPermissions ? "長者尚未開啟留言與聯絡" : "正在確認授權"}</p>
+              : recentMessages.length
+                ? <ul className="fo-thread">{recentMessages.map((message) => { const name = message.sender_role === "senior" ? seniorName : session.name; return <li key={message.id}><span className="fo-thread-avatar" aria-hidden="true">{profileInitial(name, message.sender_role === "senior" ? "長" : "家")}</span><div><header><strong>{name}{message.sender_role === "family" ? "（你）" : ""}</strong><time dateTime={message.created_at}>{formatSafetyEventDateTime(message.created_at)}</time></header><p>{message.content}</p></div></li>; })}</ul>
+                : <p className="fo-empty">還沒有留言。</p>}
+          </section>
+        </div>
+
+        <div className="fo-bottom">
+          <button type="button" className={`fo-safety is-${safetyTone}`} aria-label="查看平安回報詳情" onClick={() => setFamilySection("family-alerts")}>
+            <header className="fo-panel-head"><span className="fo-panel-icon" aria-hidden="true"><ShieldCheck /></span><div><h2>安全狀態</h2></div><ChevronRight aria-hidden="true" /></header>
+            <div className="fo-safety-body"><span aria-hidden="true">{safetyTone === "good" ? <Check /> : safetyTone === "neutral" ? <Clock3 /> : <CircleAlert />}</span><div><i className={`family-summary-status ${safetyStatusBadge[1]}`}>{safetyStatusBadge[0]}</i><strong>{safetyHeadline}</strong><p>{safetyDetail}{familyPermissions?.can_receive_alerts ? alertsLoadState === "error" ? "；警報讀取失敗" : alertsLoadState === "loading" ? "；警報載入中" : pendingAlerts.length ? `；目前累積 ${pendingAlerts.length} 件待處理警報` : "；目前載入資料沒有待處理警報" : "；警報未授權"}</p></div></div>
+          </button>
+
+          <section className="panel fo-access" aria-labelledby="fo-access-title">
+            <header className="fo-panel-head"><span className="fo-panel-icon" aria-hidden="true"><Users /></span><div><h2 id="fo-access-title">授權狀態</h2></div><button type="button" className="fo-link" onClick={() => setFamilySection("family-access")}>查看授權<ChevronRight aria-hidden="true" /></button></header>
+            <div className="fo-access-body"><span aria-hidden="true"><LockKeyhole /></span><div><strong>{familyPermissions ? `已開放 ${grantedPermissions.length} / ${permissionOptions.length} 項` : "正在確認授權"}</strong><p>{!familyPermissions ? "授權由長者本人逐項決定" : !grantedPermissions.length ? "長者尚未開放任何資料" : grantedPermissions.length === permissionOptions.length ? "全部項目都已開放，由長者本人決定" : `尚未開放：${permissionOptions.filter((item) => !familyPermissions[item.key]).map((item) => item.title).join("、")}`}</p></div></div>
+          </section>
+
+          <section className="panel family-log-panel" aria-labelledby="fo-log-title">
+            <header className="fo-panel-head"><span className="fo-panel-icon" aria-hidden="true"><Clock3 /></span><div><h2 id="fo-log-title">最近動態</h2></div></header>
+            <div className="family-log">
+              {familyActivities.length ? familyActivities.slice(0, 4).map((item) => <article className={item.id.startsWith("alert-") ? "is-alert" : ""} key={item.id}><time dateTime={item.at}>{formatSafetyEventDateTime(item.at)}・{item.source}</time><strong>{item.title}</strong><small>{item.detail}</small></article>) : <div className={`family-log-empty ${familyActivityLoadFailed ? "is-error" : ""}`}><Activity aria-hidden="true" /><div><strong>{familyActivityLoadFailed ? "最近動態暫時無法完整取得" : "尚無最近動態"}</strong><small>{familyActivityLoadFailed ? "一或多項資料讀取失敗，無法確認是否沒有新動態。" : "長者新增或更新已授權資料後會顯示在這裡。"}</small></div></div>}
+            </div>
+          </section>
+        </div>
       </div>
     </section>;
   }
-
 
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
     if (id === "family-memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
@@ -2696,6 +2961,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (id === "family-health") return <FamilyHealthCenter
       permissions={familyPermissions}
       permissionState={familyPermissions ? "ready" : apiStatus === "error" ? "error" : "loading"}
+      conversationNotes={<ConversationHealthNotes session={familySession} seniorId={seniorId}
+        authorized={familyPermissions?.can_view_health === true}
+        permissionState={familyPermissions ? "ready" : apiStatus === "error" ? "error" : "loading"} />}
       medicationLoadState={medicationLoadState}
       dailySummaryLoadState={dailySummaryLoadState}
       weeklyTrendLoadState={weeklyTrendLoadState}
@@ -2743,9 +3011,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function renderFamilyPortal() {
-    return <section className="dashboard-shell family-portal">
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand"><span className="brand-dot" />VoCare <small>家屬端</small></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setFamilySection(id); }}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
-      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand"><span className="brand-dot" />VoCare 家屬端</div><button aria-label="返回長者端" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
+    return <section className={"dashboard-shell family-portal" + (familySection === "family-overview" ? " family-overview-shell" : "")}>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>家屬端</small></span></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setFamilySection(id); }}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
+      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare 家屬端</div><button aria-label="返回長者端" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
   }
 
@@ -2814,7 +3082,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   function renderTool() {
     switch (activeTool) {
-      case "schedule": return <><p className="dialog-lead">用語音或文字新增回診、外出與重要約定；用藥提醒會由獨立模組管理。</p><button className="voice-example" onClick={() => { closeOverlay(); setOverlay("voice"); }}><Mic /><span><strong>直接說：「提醒我下週三上午九點去醫院回診。」</strong><small>資訊不足時會先追問，建立前再次確認</small></span><ChevronRight /></button><div className="mini-timeline">{reminders.filter((item) => item.kind === "schedule").map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.location ? `${item.location}・` : ""}{item.note}</small></span></article>)}</div>{addingReminder ? <div className="inline-form"><label>事項<input value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label><label>開始時間<input type="time" value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label><label>地點<input value={newReminder.location} onChange={(event) => setNewReminder((value) => ({ ...value, location: event.target.value }))} placeholder="例如：市立醫院" /></label><label>備註<input value={newReminder.note} onChange={(event) => setNewReminder((value) => ({ ...value, note: event.target.value }))} placeholder="例如：攜帶健保卡" /></label><button onClick={addReminder}><Check />確認建立</button></div> : <button className="primary-wide" onClick={() => setAddingReminder(true)}><Plus />新增行程或提醒</button>}</>;
+      case "schedule": return <><p className="dialog-lead">用語音或文字新增回診、外出與重要約定；用藥提醒會由獨立模組管理。</p><button className="voice-example" onClick={() => { closeOverlay(); setOverlay("voice"); }}><Mic /><span><strong>直接說：「提醒我下週三上午九點去醫院回診。」</strong><small>說完停一下就會送出；建立提醒前，VoCare 會先跟您確認</small></span><ChevronRight /></button><div className="mini-timeline">{reminders.filter((item) => item.kind === "schedule").map((item) => <article key={item.id}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.location ? `${item.location}・` : ""}{item.note}</small></span></article>)}</div>{addingReminder ? <div className="inline-form"><label>事項<input value={newReminder.title} onChange={(event) => setNewReminder((value) => ({ ...value, title: event.target.value }))} placeholder="例如：到醫院回診" /></label><label>開始時間<input type="time" value={newReminder.time} onChange={(event) => setNewReminder((value) => ({ ...value, time: event.target.value }))} /></label><label>地點<input value={newReminder.location} onChange={(event) => setNewReminder((value) => ({ ...value, location: event.target.value }))} placeholder="例如：市立醫院" /></label><label>備註<input value={newReminder.note} onChange={(event) => setNewReminder((value) => ({ ...value, note: event.target.value }))} placeholder="例如：攜帶健保卡" /></label><button onClick={addReminder}><Check />確認建立</button></div> : <button className="primary-wide" onClick={() => setAddingReminder(true)}><Plus />新增行程或提醒</button>}</>;
       case "medicine": { const pendingMedicine = medicines.find((medicine) => !["taken", "skipped", "missed"].includes(medicine.status ?? "")); return <><div className="info-note"><CircleAlert /><span><strong>用藥提醒獨立管理</strong><small>會依已設定的時間提醒你服藥，請勿自行補服、加倍或調整劑量。</small></span></div><div className="medication-manage-actions"><button onClick={() => openMedicationSetup("senior")}><Plus /><span><strong>新增用藥資訊</strong><small>自己輸入、拍藥袋或請家屬協助</small></span></button></div>{renderMedicationPlans()}<h2>今日服藥紀錄</h2><div className="medicine-list">{medicines.map((medicine) => <article key={`${medicine.id}-${medicine.recordId ?? "plan"}`}><span><Pill /></span><div><strong>{medicine.name}・{medicine.dose}</strong><small>{medicine.time}{medicine.status === "snoozed" ? "・已延後 10 分鐘" : ""}</small></div><button className={medicine.taken ? "taken" : ""} onClick={() => void updateMedicine(medicine, "taken")}>{medicine.taken ? <><Check />已服用</> : medicine.status === "skipped" ? "已略過" : medicine.status === "missed" ? "補登服用" : "確認服用"}</button></article>)}</div><div className="three-actions"><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "snoozed")}><Clock3 />10 分鐘後提醒</button><button disabled={!pendingMedicine} onClick={() => pendingMedicine && void updateMedicine(pendingMedicine, "skipped")}><X />略過本次</button></div><button className="secondary-wide" onClick={() => void askFamilyToSetMedication()}><Send />請家屬協助設定用藥</button></>; }
       case "health":
         return (
@@ -2860,7 +3128,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
           </>
         );
       case "life": { const items = [{ key: "meal", label: "今天有吃飯", icon: Utensils }, { key: "sleep", label: "昨晚睡得還可以", icon: Moon }, { key: "body", label: "身體沒有不舒服", icon: HeartHandshake }] as const; return <><p className="dialog-lead">資料以本人回答為主，不宣稱相機能精準判斷喝水量或進食量。</p><WaterIntake session={seniorSession} onAdded={() => { void refreshDailySummary().catch(() => undefined); }} /><div className="life-grid">{items.map(({ key, label, icon: Icon }) => <button aria-pressed={lifeChecks[key]} className={lifeChecks[key] ? "selected" : ""} key={key} onClick={() => setLifeChecks((value) => ({ ...value, [key]: !value[key] }))}><Icon /><span>{label}</span>{lifeChecks[key] && <Check />}</button>)}</div><button className="primary-wide" onClick={() => void saveLifeReport()}><Check />儲存本人回報</button></>; }
-      case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>我記得你最近在準備智慧照護競賽。要聊進度、放鬆一下，還是玩個短遊戲？</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => showToast("個人記憶可由本人查看、修正或刪除")}><Bot />查看個人記憶</button></div></>;
+      case "companion": return <><div className="companion-message"><span className="mini-orb"><Sparkles /></span><div><strong>今天想聊什麼？</strong><p>可以聊聊最近的事、放鬆一下，或玩個小遊戲。</p></div></div><div className="activity-grid"><button onClick={() => showToast("已開始不重複的日常對話")}><MessageCircle />聊聊最近的事</button><button onClick={() => showToast("已開始一分鐘呼吸活動")}><Coffee />一分鐘放鬆</button><button onClick={() => showToast("已依目前精神狀態選擇短問答")}><Gamepad2 />玩短問答</button><button onClick={() => { closeOverlay(); setAgentMemoryOpen(true); }}><Bot />查看個人記憶</button></div></>;
       case "safety": {
         const pendingSafetyAlerts = alerts.filter(
           (alert) =>
@@ -2923,7 +3191,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
                 {sensorHasData
                   ? `${
                       safetySensor.source === "mock"
-                        ? "Demo 模擬資料・"
+                        ? "模擬資料・"
                         : ""
                     }相機狀態：${cameraLabel}${
                       safetySensor.confidence != null
@@ -3020,7 +3288,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
                 <small>
                   {sensorHasData
                     ? `${
-                        safetySensor.source === "mock" ? "Demo・" : ""
+                        safetySensor.source === "mock" ? "模擬・" : ""
                       }${cameraLabel}${
                         safetySensor.updatedAt
                           ? `・${formatShortDateTime(
@@ -3059,7 +3327,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   function openAccountInvitation() {
     const account = document.querySelector<HTMLDetailsElement>(".account-menu");
-    const invitation = account?.querySelector<HTMLDetailsElement>("details");
+    const invitation = account?.querySelector<HTMLDetailsElement>(".account-invitation-settings");
     if (account) account.open = true;
     if (invitation) invitation.open = true;
     (invitation ?? account)?.querySelector<HTMLElement>("summary")?.focus();
@@ -3069,17 +3337,147 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     if (overlay !== null || !accountEntryRequested.current) return;
     accountEntryRequested.current = false;
     const account = document.querySelector<HTMLDetailsElement>(".account-menu");
-    const invitation = account?.querySelector<HTMLDetailsElement>("details");
+    const invitation = account?.querySelector<HTMLDetailsElement>(".account-invitation-settings");
     if (account) account.open = true;
     if (invitation) invitation.open = true;
     (invitation ?? account)?.querySelector<HTMLElement>("summary")?.focus();
   }, [overlay]);
 
+  function openMoreFunctions() {
+    void playUiSound("click");
+    setScreen("system");
+    setSection("overview");
+  }
+
+  function openHomeSection(id: SectionId) {
+    void playUiSound("click");
+    setScreen("system");
+    setSection(id);
+  }
+
+  // The reply voice choice sits at the end of 設定與隱私 → 個人與介面.
+  function openReplyVoiceSetting() {
+    openHomeSection("settings");
+    setActiveSettingsTab("personal");
+    window.setTimeout(() => document.querySelector(".reply-voice-preference")?.scrollIntoView({ block: "center" }), 120);
+  }
+
+  /** The next reminder still to do, in words, from the real schedule (never a sample). */
+  function homeReminderLine() {
+    if (scheduleLoadState === "error") return "查看行程與提醒";
+    const next = reminders
+      .filter(item => !item.done && !["missed", "cancelled", "completed"].includes(item.backendStatus ?? ""))
+      .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime())[0];
+    if (!next) return scheduleLoadState === "loading" ? "正在讀取提醒…" : "目前沒有待辦提醒";
+    const day = localDateString(new Date(next.scheduledAt));
+    const tomorrow = localDateString(new Date(Date.now() + 86_400_000));
+    const [, month, date] = day.split("-").map(Number);
+    const label = day === localDateString() ? "今天" : day === tomorrow ? "明天" : `${month}/${date}`;
+    return `${label} ${next.time} ${next.title}`;
+  }
+
+  // The bell and its 通知中心 are shared by both home faces.
+  function renderNoticeBell() {
+    const unread = noticeUnread ?? dailySummary?.unread_family_messages ?? 0;
+    return <button type="button" className="avatar-round" title="通知中心" aria-haspopup="dialog" aria-expanded={noticeOpen}
+      aria-label={unread ? `通知：${unread} 則家人新留言` : "通知：沒有新的家人留言"}
+      onClick={() => { void playUiSound("click"); setNoticeOpen(true); }}>
+      <Bell aria-hidden="true" />{unread > 0 && <b className="avatar-round-badge" aria-hidden="true">{unread > 9 ? "9+" : unread}</b>}
+    </button>;
+  }
+
+  function renderAvatarHome() {
+    const reminderLine = homeReminderLine();
+    const shortcuts: { id: SectionId; title: string; copy: string; icon: typeof Home }[] = [
+      { id: "schedule", title: "提醒事項", copy: reminderLine, icon: CalendarDays },
+      { id: "overview", title: "健康關懷", copy: "喝水、用藥與睡眠", icon: HeartPulse },
+      { id: "memories", title: "回憶時光", copy: "一起看老照片", icon: Images },
+      { id: "family", title: "家人聯繫", copy: "看留言、和家人通話", icon: Users },
+    ];
+    return <>
+      <header className="avatar-top">
+        <div className="avatar-brand"><img src="/vocare-logo-transparent.png" alt="" /><strong>VoCare</strong><span>暖心 AI 陪伴</span></div>
+        <div className="avatar-top-actions">
+          <button type="button" className="avatar-round" aria-label="打電話" title="打電話" onClick={() => startCallFlow()}><Phone aria-hidden="true" /></button>
+          {renderNoticeBell()}
+        </div>
+      </header>
+      <section className="avatar-hello" aria-labelledby="avatar-hello-title">
+        <h1 id="avatar-hello-title">{greeting}，<br />{seniorName}！</h1>
+        <svg className="avatar-hello-swash" viewBox="0 0 180 18" aria-hidden="true"><path d="M3 15C46 6 104 2 177 4" /></svg>
+        <p>今天過得好嗎？<br />要不要和我聊聊今天的計畫呢？</p>
+        {wakeEnabled && <p className="avatar-wake-note" role="status"><i aria-hidden="true" />正在等你說「嗨 VoCare」</p>}
+      </section>
+      {/* 生活助手: one pill; the four shortcuts open beneath it (above it on phones). */}
+      <div className={`avatar-assist${assistOpen ? " is-open" : ""}`}>
+        <button type="button" className="avatar-assist-toggle" aria-expanded={assistOpen} aria-controls="avatar-assist-list"
+          onClick={() => { void playUiSound("click"); setAssistOpen(open => !open); }}>
+          <svg className="avatar-assist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <circle cx="7" cy="7" r="3.6" /><circle cx="17" cy="7" r="3.6" /><circle cx="7" cy="17" r="3.6" /><circle cx="17" cy="17" r="3.6" />
+          </svg>
+          <strong>生活助手</strong>
+          <ChevronLeft className="avatar-assist-chevron" aria-hidden="true" />
+        </button>
+        <nav id="avatar-assist-list" className="avatar-shortcuts" aria-label="生活助手" hidden={!assistOpen}>
+          {shortcuts.map(({ id, title, copy, icon: Icon }) => <button type="button" key={id} className="avatar-shortcut" onClick={() => openHomeSection(id)}>
+            <span className="avatar-shortcut-icon" aria-hidden="true"><Icon /></span>
+            <span className="avatar-shortcut-copy"><strong>{title}</strong><small title={copy}>{copy}</small></span>
+            <ChevronRight className="avatar-shortcut-chevron" aria-hidden="true" />
+          </button>)}
+        </nav>
+      </div>
+      <div className="avatar-dock-row">
+        <div className="avatar-dock" role="group" aria-label="對話與設定">
+          <span className="avatar-dock-plate" aria-hidden="true" />
+          <button type="button" className="avatar-dock-item" onClick={openMoreFunctions}><span aria-hidden="true"><LayoutGrid /></span><small>更多功能</small></button>
+          <button type="button" className="avatar-dock-item" aria-pressed={wakeEnabled} aria-label={wakeEnabled ? "關閉語音喚醒" : "開啟語音喚醒"}
+            onClick={() => void toggleWakeListening()}><span aria-hidden="true">{wakeEnabled ? <Mic /> : <MicOff />}</span><small>{wakeEnabled ? "喚醒已開" : "語音喚醒"}</small></button>
+          <button type="button" className="avatar-greeting" onClick={startHomeConversation}>
+            <svg className="avatar-greeting-house" viewBox="-8 -8 296 246" aria-hidden="true">
+              <path d="M114 19C126 9 133 4 140 4C147 4 154 9 166 19L254 94C267 105 266 116 252 120L249 121C244 122 242 126 242 133V194C242 214 230 226 210 226H70C50 226 38 214 38 194V133C38 126 36 122 31 121L28 120C14 116 13 105 26 94Z" />
+            </svg>
+            <span className="avatar-greeting-wave" aria-hidden="true"><i /><i /><i /><i /><i /></span><strong>開始對話</strong>
+          </button>
+          <button type="button" className="avatar-dock-item avatar-dock-voice" onClick={openReplyVoiceSetting}><span aria-hidden="true"><Volume2 /></span><small>說話聲音</small></button>
+          <details className="face-avatar-picker avatar-dock-item">
+            <summary><span aria-hidden="true">
+              {/* A person inside two turning arrows. */}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 11a8.5 8.5 0 0 1 14.7-5.3L20.5 8" /><path d="M20.5 3.5v4.5H16" /><path d="M20.5 13a8.5 8.5 0 0 1-14.7 5.3L3.5 16" /><path d="M3.5 20.5V16H8" /><circle cx="12" cy="10" r="2.6" /><path d="M7.8 16.4a4.6 4.6 0 0 1 8.4 0" /></svg>
+            </span><small>更換角色</small></summary>
+            <div className="avatar-dock-menu">
+              <p>陪伴方式</p>
+              <div className="avatar-mode-switch" role="group" aria-label="陪伴方式">
+                <button type="button" aria-pressed="false" onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); chooseFaceMode("drawing"); }}>卡通陪伴</button>
+                <button type="button" aria-pressed="true" onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>真人陪伴</button>
+              </div>
+              {companionFaces && companionFaces.avatars.length > 1 && <>
+                <p>選擇角色</p>
+                <div className="avatar-role-list" role="group" aria-label="選擇角色">{companionFaces.avatars.map(item => <button type="button" key={item.key}
+                  aria-pressed={item.key === companionKey}
+                  onClick={event => { updateFace({ avatar: item.key }); event.currentTarget.closest("details")?.removeAttribute("open"); }}>{item.label}{item.key === companionKey && <Check aria-hidden="true" />}</button>)}</div>
+              </>}
+            </div>
+          </details>
+        </div>
+        {overlay !== "voice" && <CompanionHelpButton onHelp={startHelpFlow} />}
+      </div>
+    </>;
+  }
+
   const activeToolTitle: Record<ToolId, string> = { schedule: "生活與回診行程", medicine: "用藥提醒與家屬協作", health: "疲勞與健康狀態", life: "日常生活狀態確認", companion: "AI 陪伴與互動", safety: "平安確認與安全求助", family: "家人聯絡", device: "機器人與裝置狀態", privacy: settingsSection ? settingsTitles[settingsSection] : "設定與資料隱私" };
 
   return <main className="app-shell elder-mode">
-    {screen === "face" ? <section className="companion-screen" aria-label="VoCare 陪伴首頁">
-      <div className="face-art-stage">
+    {screen === "face" ? <section className={`companion-screen${avatarMode ? " is-avatar" : ""}${avatarMode && overlay === "voice" ? " is-talking" : ""}`} aria-label="VoCare 陪伴首頁">
+      {avatarMode ? <div className="avatar-scene">
+        {/* The whole picture at full height, its own blurred copy filling the sides; soft light veils keep the words readable. */}
+        {companionPosterUrl && <img className="avatar-scene-room" src={companionPosterUrl} alt="" aria-hidden="true" />}
+        <div className="avatar-scene-person" ref={setHomeCompanionStage}>
+          {companionPosterUrl
+            ? <img src={companionPosterUrl} alt={`VoCare AI 形象：${companionLabel}`} />
+            : <p className="avatar-scene-loading" role="status">正在準備陪伴員…</p>}
+        </div>
+        <div className="avatar-scene-veil" aria-hidden="true" />
+      </div> : <div className="face-art-stage">
         <img className="face-preview-art" src="/vocare-first-screen-mouth.png" alt="VoCare 陪伴首頁：會自然眨動的紫色眼睛、藍紫色聲波嘴巴、更多功能與打電話" />
         <div className={`blink-eyes${isBlinking ? " is-blinking" : ""}`} aria-hidden="true">
           <span className="blink-eye blink-eye-left">
@@ -3093,50 +3491,67 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
             <i className="blink-closed-line" />
           </span>
         </div>
-      </div>
-      <div className={`face-voice-status ${wakeStatus}`}>
-        <button onClick={() => { setVoiceState("idle"); setOverlay("voice"); }}><Mic /><span><strong>隨時跟我說話</strong><small>{wakeEnabled ? "正在等你說「嗨 VoCare」" : "點這裡說話，或開啟語音喚醒"}</small></span></button>
-        <button className="face-wake-toggle" onClick={() => void toggleWakeListening()} aria-label={wakeEnabled ? "關閉語音喚醒" : "開啟語音喚醒"}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
-      </div>
-      <nav className="face-preview-actions" aria-label="主要操作">
-        <button className="more-hotspot" onClick={() => { void playUiSound("click"); setScreen("system"); setSection("overview"); }} aria-label="更多功能" />
-        <button className="phone-hotspot" onClick={() => startCallFlow()} aria-label="打電話" />
-      </nav>
-      <button className="face-help-button" onClick={startHelpFlow}><CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span></button>
+      </div>}
+      {avatarMode ? renderAvatarHome() : <>
+        <div className="face-mode-switch" role="group" aria-label="陪伴方式">
+          <button type="button" aria-pressed="true" onClick={() => chooseFaceMode("drawing")}>卡通陪伴</button>
+          <button type="button" aria-pressed="false" aria-disabled={companionFaces !== null && !companionFaces.configured}
+            onClick={() => chooseFaceMode("avatar")}>真人陪伴</button>
+        </div>
+        <div className={`face-voice-status ${wakeStatus}`}>
+          <button onClick={startHomeConversation}><Mic /><span><strong>隨時跟我說話</strong><small>{wakeEnabled ? "正在等你說「嗨 VoCare」" : "點這裡說話，或開啟語音喚醒"}</small></span></button>
+          <button className="face-wake-toggle" onClick={() => void toggleWakeListening()} aria-label={wakeEnabled ? "關閉語音喚醒" : "開啟語音喚醒"}>{wakeEnabled ? <Mic /> : <MicOff />}</button>
+        </div>
+        <nav className="face-preview-actions" aria-label="主要操作">
+          <button className="more-hotspot" onClick={openMoreFunctions} aria-label="更多功能" />
+          <button className="phone-hotspot" onClick={() => startCallFlow()} aria-label="打電話" />
+        </nav>
+        {/* Top right, like the 真人陪伴 home: the bell beside the round account avatar (calling is the big 打電話 button). */}
+        <div className="avatar-top-actions">{renderNoticeBell()}</div>
+        <button type="button" className="face-help-button" onClick={startHelpFlow}>
+          <CircleAlert /><span><strong>我需要幫助</strong><small>身體不舒服、跌倒或需要家人</small></span>
+        </button>
+      </>}
+      {noticeOpen && <CompanionNotices session={session} seniorId={seniorId} reminderNotifications={reminderNotifications}
+        onClose={() => setNoticeOpen(false)} onUnreadChange={setNoticeUnread}
+        onOpenMessages={() => { setNoticeOpen(false); openHomeSection("family"); }}
+        onOpenReminders={() => { setNoticeOpen(false); openHomeSection("schedule"); }} />}
     </section> : screen === "family" ? renderFamilyPortal() : <section className={"dashboard-shell senior-dashboard" + (visibleSection === "overview" ? " today-overview-shell" : "")}>
       <aside className="sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>暖心陪伴</small></span></div><nav>{navItems.map(({ id, label, icon: Icon }) => <button className={activeNavSection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setSection(id); }}><Icon /><span>{label}</span></button>)}</nav><div className="senior-sidebar-bottom"><section className="sidebar-help-card" aria-labelledby="senior-sidebar-help-title"><span className="sidebar-help-icon" aria-hidden="true"><ShieldCheck /></span><div><h2 id="senior-sidebar-help-title">需要幫忙時</h2><p>緊急狀況請撥 <strong>119</strong></p><p>想找人說說話，安心專線 <strong>1925</strong></p><small>24 小時都有人接聽</small></div></section><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回陪伴畫面</button></div></div></aside>
       <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare</div><button aria-label="返回陪伴畫面" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><Home /></button></header><div className="content-inner">{visibleSection === "overview" ? renderOverview() : renderSectionPage(visibleSection)}</div></div>
     </section>}
 
-    {overlay === "voice" && <div className="overlay" onMouseDown={closeOverlay}>
-      <AccessibleDialog aria-label="語音陪伴" onDismiss={closeOverlay} className="dialog voice-dialog" onMouseDown={(event) => event.stopPropagation()}>
-        <button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button>
-        <div className={`voice-orb ${voiceState}`}><Mic /></div>
-        <p className="eyebrow">AI 語音助理</p>
-        <h2>{voiceState === "idle" ? "想請 VoCare 幫你什麼？" : voiceState === "listening" ? "我正在聽，請說話" : voiceState === "thinking" ? "VoCare 正在想…" : voiceReply ? "VoCare 回應" : "我理解的是這樣"}</h2>
-        {voiceState === "idle" && <>
-          <p className="dialog-lead centered">不用按住按鈕；開啟語音喚醒後，平常只要說「嗨 VoCare」。聊天會由 AI 回應，重要操作仍會先確認。</p>
-          <button className="listen-button" onClick={() => setVoiceState("listening")}><Mic />開始聆聽</button>
-          <div className="example-commands">{["今天想找人聊聊天", "我今天有點頭暈", "打電話給女兒", "幫我設定用藥"].map((text) => <button key={text} onClick={() => runVoiceExample(text)}>「{text}」</button>)}</div>
-        </>}
-        {voiceState === "listening" && <>
-          <div className="voice-bars">{[1,2,3,4,5,6,7].map((bar) => <i key={bar} />)}</div>
-          <p className="dialog-lead centered">不用按住，說完停頓一下就會自動辨識。若瀏覽器無法使用麥克風，也可用下方按鈕示範。</p>
-          <button className="listen-button" onClick={() => runVoiceExample("今天想找人聊聊天")}>使用聊天範例繼續</button>
-        </>}
-        {voiceState === "thinking" && <div className="thinking-dots"><i /><i /><i /></div>}
-        {voiceState === "reply" && voiceReply && <div className="assistant-reply">
-          <Bot /><p>{voiceReply}</p>
-          <div className="confirm-buttons"><button onClick={() => { setVoiceReply(""); setVoiceState("listening"); }}><Mic />繼續說話</button><button onClick={closeOverlay}><Check />好的</button></div>
-        </div>}
-        {voiceState === "reply" && !voiceReply && <div className="confirm-intent">
-          <small>辨識內容</small><strong>「{voiceText}」</strong>
-          <div>{voiceText.includes("打電話") ? <Phone /> : voiceText.includes("頭暈") || voiceText.includes("幫助") ? <CircleAlert /> : voiceText.includes("用藥") || voiceText.includes("吃藥") ? <Pill /> : <Bot />}<span><b>執行前確認</b><p>{voiceText.includes("打電話") ? "準備聯絡指定聯絡人" : voiceText.includes("頭暈") || voiceText.includes("幫助") ? "開啟身體不適求助" : voiceText.includes("用藥") || voiceText.includes("吃藥") ? "開啟用藥設定" : voiceText.includes("提醒") || voiceText.includes("行程") || voiceText.includes("回診") ? "打開行程與提醒" : "讓 VoCare 回應這段話"}</p></span></div>
-          <p>這樣正確嗎？確認後才會執行或回應。</p>
-          <div className="confirm-buttons"><button onClick={() => void executeVoiceIntent()}><Check />正確，繼續</button><button onClick={() => { setVoiceReply(""); setVoiceState("listening"); }}><Mic />重新說明</button></div>
-        </div>}
+    {faceConsentOpen && <div className="overlay" onMouseDown={() => setFaceConsentOpen(false)}>
+      <AccessibleDialog aria-label="開啟真人陪伴" className="dialog face-consent-dialog" onDismiss={() => setFaceConsentOpen(false)} onMouseDown={event => event.stopPropagation()}>
+        <h2>要開啟真人陪伴嗎？</h2>
+        <p>首頁中間會換成「VoCare 陪伴員」。它是 AI 做出來的形象，不是真人，也不是家人；聊天時由它開口念回覆。</p>
+        <ul>
+          <li>形象由 Anam 雲端服務產生，需要網路。</li>
+          <li>每則回覆的朗讀聲音會傳到 Anam 產生嘴型；文字、照片和你的錄音不會傳出去。</li>
+          <li>免費方案每月大約 30 分鐘；連不上或用完時，改用這台電腦朗讀。</li>
+          <li>隨時可以按「卡通陪伴」換回來。</li>
+        </ul>
+        <div className="confirm-buttons">
+          <button type="button" onClick={() => { setFaceConsentOpen(false); updateFace({ mode: "avatar", consented: true }); }}>開啟真人陪伴</button>
+          <button type="button" onClick={() => setFaceConsentOpen(false)}>先不要</button>
+        </div>
       </AccessibleDialog>
     </div>}
+
+    {agentMemoryOpen && seniorSession && <AgentMemoryDialog session={seniorSession} seniorId={seniorId} onClose={() => setAgentMemoryOpen(false)} />}
+
+    {overlay === "voice" && <AgentVoiceDialog
+      session={seniorSession} seniorId={seniorId}
+      microphoneEnabled={settings.microphone && (screen !== "face" || !avatarMode || seniorSettingsLoadState === "success")}
+      key={photoChat ? `photo-${photoChat.id}` : avatarMode ? `companion-${companionKey}` : "general"} photo={photoChat ?? undefined}
+      companion={avatarMode && companionKey ? { key: companionKey, label: companionLabel, posterUrl: companionPosterUrl } : undefined}
+      companionStage={screen === "face" && avatarMode ? homeCompanionStage : null}
+      autoRecord={voiceState === "listening"} onActivity={setVoiceState} onRecordingChange={setVoiceRecording}
+      onClose={closeOverlay} onUpdated={() => { void syncSharedData().catch(() => undefined); }}
+      onCall={text => { setCallRequest(isEmergencyCallCommand(text) ? { source: "emergency", emergency: true } : { source: "voice", query: text }); setOverlay("call-select"); }}
+      onMedication={() => openMedicationSetup("senior")} onHelp={startHelpFlow}
+      onEnableMicrophone={seniorSession ? enableMicrophoneForChat : undefined}
+    />}
 
     {overlay === "tool" && activeTool && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label={activeToolTitle[activeTool]} onDismiss={closeOverlay} className="dialog tool-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">VOCARE FUNCTION</p><h2>{activeToolTitle[activeTool]}</h2>{renderTool()}</AccessibleDialog></div>}
 
@@ -3149,7 +3564,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       {medicationError && <p role="alert">{medicationError}</p>}
       <div className="confirm-buttons"><button disabled={medicationSaving} onClick={closeOverlay}>取消</button><button disabled={medicationSaving} onClick={() => void deactivateMedication()}>{medicationSaving ? "正在停用…" : "確認停用"}</button></div>
     </AccessibleDialog></div>}
-    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="求助確認" className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol"><CircleAlert /></span><p className="eyebrow">HELP</p><h2 aria-live="assertive">{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : helpStep === "family" ? "確認通知的家人" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 Demo 通話流程"); }}><Phone /><span><strong>需要緊急協助</strong><small>立即查看 119 求助指引（通話僅為 Demo）</small></span></button><button onClick={async () => { setHelpStep("assess"); void submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>立即確認危險狀況，並嘗試記錄求助</small></span></button><button onClick={() => setHelpStep("family")}><Users /><span><strong>請家人來幫我</strong><small>確認要通知的家人</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : helpStep === "family" && seniorSession ? <FamilyHelpRequest key={seniorId} session={seniorSession} seniorId={seniorId} onBack={() => setHelpStep("choose")} /> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話僅為 Demo。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助"); }}><Phone />有，需要緊急協助</button><button onClick={() => setHelpStep("family")}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</AccessibleDialog></div>}
+    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="求助確認" className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol" aria-hidden="true"><Siren /></span><p className="eyebrow">求助</p><h2 aria-live="assertive">{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : helpStep === "family" ? "確認通知的家人" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 模擬通話流程"); }}><Phone /><span><strong>需要緊急協助</strong><small>立即查看 119 求助指引（通話為模擬，不會真的撥出）</small></span></button><button onClick={async () => { setHelpStep("assess"); void submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>立即確認危險狀況，並嘗試記錄求助</small></span></button><button onClick={() => setHelpStep("family")}><Users /><span><strong>請家人來幫我</strong><small>確認要通知的家人</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : helpStep === "family" && seniorSession ? <FamilyHelpRequest key={seniorId} session={seniorSession} seniorId={seniorId} onBack={() => setHelpStep("choose")} /> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話為模擬，不會真的撥出。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助"); }}><Phone />有，需要緊急協助</button><button onClick={() => setHelpStep("family")}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</AccessibleDialog></div>}
 
     {overlay === "medication-reminder" && dueNotification && <div className="overlay medication-reminder-overlay"><AccessibleDialog aria-label="到期提醒" className="dialog medication-reminder-dialog"><span className="reminder-pill">{dueNotification.source_type === "medication" ? <Pill /> : <CalendarClock />}</span><p className="eyebrow">{dueNotification.source_type === "medication" ? "MEDICATION REMINDER" : "SCHEDULE REMINDER"}</p><h2>{dueNotification.source_type === "medication" ? "吃藥時間到了" : dueNotification.title}</h2>{dueNotification.source_type === "medication" ? <><strong>{dueNotification.medication_name}・{dueNotification.dosage}</strong><p>使用方式：{dueNotification.instruction ?? "請依照藥袋或醫囑使用"}</p><p>原定時間：{formatUiTime(dueNotification.scheduled_at)}</p><p>備註：{dueNotification.note || "無"}</p></> : <><strong>{formatUiTime(dueNotification.scheduled_at)}{dueNotification.location ? `・${dueNotification.location}` : ""}</strong><p>備註：{dueNotification.description || "無"}</p></>}<button className="repeat-reminder" onClick={() => speakReminderNotification(dueNotification)}><Volume2 />再說一次</button><div className="medication-reminder-actions">{dueNotification.source_type === "medication" ? <><button onClick={() => void handleReminderNotification(dueNotification, "taken")}><Check />已服用</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button><button onClick={() => void handleReminderNotification(dueNotification, "skipped")}><X />略過</button></> : <><button onClick={() => void handleReminderNotification(dueNotification, "completed")}><Check />我知道了</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button></>}</div></AccessibleDialog></div>}
 
