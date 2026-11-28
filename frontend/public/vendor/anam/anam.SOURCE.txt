@@ -1,0 +1,6 @@
+anam.js and anam.js.LICENSE.txt (served as /vendor/anam.js) are dist/umd/ from the npm package @anam-ai/js-sdk 4.27.1
+(published 2026-09-24, https://github.com/anam-org/javascript-sdk), unchanged.
+npm integrity: sha512-X6MQ9S29tg/0dJ0Cx90jP9A... (checked against the downloaded tarball on 2026-10-22).
+License: MIT, as stated in the package's package.json (the package ships no separate LICENSE file).
+anam.js.LICENSE.txt lists the bundled third-party code (buffer: MIT, ieee754: BSD-3-Clause).
+The page loads it as a classic script; it defines the global `anam` (anam.createClient(...)).

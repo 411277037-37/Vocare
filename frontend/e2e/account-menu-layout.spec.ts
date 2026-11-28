@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, login, accountMenu, bind } from "./fixtures";
 
-const familyGroups = ":scope > .family-account-section, :scope > .profile-avatar-settings, :scope > .ui-sound-preference, :scope > .account-invitation-settings";
+const familyGroups = ":scope > :is(.senior-account-head, .family-account-care, .senior-account-list, .senior-account-foot)";
 
 test("family account menu keeps grouped controls readable without changing the senior panel", async ({ world }) => {
   const senior = await world.account("senior");
@@ -11,6 +11,7 @@ test("family account menu keeps grouped controls readable without changing the s
   const page = family.page;
   await login(page, family);
   const familyMenu = page.locator(".account-menu-family");
+  const avatar = familyMenu.getByLabel(/^帳號與登入：/);
   const familyPanel = familyMenu.locator(":scope > .account-bar");
 
   for (const [width, height, scale] of [[1440, 900, 1], [768, 1024, 1], [390, 844, 1], [390, 844, 2]] as const) {
@@ -18,9 +19,13 @@ test("family account menu keeps grouped controls readable without changing the s
     await page.evaluate(value => { document.documentElement.style.fontSize = `${value * 100}%`; }, scale);
     await accountMenu(page);
     await expect(familyPanel).toBeVisible();
-    await expect(familyPanel.locator(familyGroups)).toHaveCount(6);
-    await expect(familyPanel.getByRole("switch")).toBeVisible();
-    await expect(familyPanel.getByRole("button", { name: "試聽音效", exact: true })).toBeVisible();
+    const avatarBox = await avatar.boundingBox();
+    const panelBox = await familyPanel.boundingBox();
+    expect(avatarBox?.width).toBeCloseTo(width <= 680 ? 52 : 64);
+    expect(avatarBox?.height).toBeCloseTo(avatarBox!.width);
+    expect(panelBox!.y).toBeGreaterThan(avatarBox!.y + avatarBox!.height);
+    await expect(familyPanel.locator(familyGroups)).toHaveCount(4);
+    await expect(familyPanel.locator(".ui-sound-preference")).toHaveCount(0);
     await expect(familyPanel.locator("#family-care-recipient")).toBeVisible();
 
     const layout = await familyPanel.evaluate((panel, selector) => {
@@ -51,14 +56,11 @@ test("family account menu keeps grouped controls readable without changing the s
   }
 
   await accountMenu(page);
-  const soundSwitch = familyPanel.getByRole("switch");
-  const initialSound = await soundSwitch.getAttribute("aria-checked");
-  await soundSwitch.focus();
-  await page.keyboard.press("Space");
-  await expect(soundSwitch).toHaveAttribute("aria-checked", initialSound === "true" ? "false" : "true");
-  const preview = familyPanel.getByRole("button", { name: "試聽音效", exact: true });
-  await preview.focus();
-  await page.keyboard.press("Enter");
+  const photoButton = familyPanel.getByRole("button", { name: /^我的頭貼：/ });
+  await photoButton.press("Enter");
+  await expect(familyPanel.getByLabel("選擇照片", { exact: true })).toBeEnabled();
+  await expect(familyPanel.getByRole("button", { name: "移除照片", exact: true })).toBeVisible();
+  await expect(familyPanel.getByText(/支援 JPEG、PNG、WebP/)).toHaveCount(0);
   const violations = (await new AxeBuilder({ page }).include(".account-menu-family").analyze()).violations
     .filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
   expect(violations.map(violation => violation.id)).toEqual([]);

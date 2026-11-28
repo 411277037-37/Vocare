@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import { test, expect, login, accountMenu, bind } from "./fixtures";
 
 async function installAudioProbe(page: import("@playwright/test").Page) {
@@ -71,7 +70,7 @@ test("button sounds are user controlled, persist per account and never replace s
   expect(await soundCount(page), "explicit preview works while disabled").toBe(1);
 
   await page.reload();
-  await expect(page.getByText("帳號與登入", { exact: true })).toBeVisible();
+  await expect(page.getByLabel(/^帳號與登入：/)).toBeVisible();
   await page.getByRole("button", { name: "更多功能", exact: true }).click();
   await page.getByRole("button", { name: "設定與隱私", exact: true }).click();
   await expect(page.locator(".settings-overview-page .ui-sound-switch")).toHaveAttribute("aria-checked", "false");
@@ -127,24 +126,11 @@ test("button sounds are user controlled, persist per account and never replace s
   await page.locator(".account-menu").getByRole("button", { name: "登出", exact: true }).click();
   await login(page, family);
   await accountMenu(page);
-  const familyPreference = page.locator(".account-menu .ui-sound-preference");
-  await expect(familyPreference).toBeVisible();
-  await expect(familyPreference.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+  await expect(page.locator(".account-menu .ui-sound-preference")).toHaveCount(0);
   await page.locator(".account-menu > summary").click();
   await page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
   await expect(page.locator(".family-message-center")).toBeVisible();
   await clearSounds(page);
   await page.waitForResponse(response => response.url().includes("/messages?senior_id=") && response.status() === 200, { timeout: 7_000 });
   expect(await soundCount(page), "five-second message polling stays silent").toBe(0);
-
-  await accountMenu(page);
-  for (const [width, scale] of [[1440, 1], [768, 1], [390, 1], [390, 2]] as const) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.evaluate(value => { document.documentElement.style.fontSize = `${value * 100}%`; }, scale);
-    await expect(familyPreference).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  }
-  const violations = (await new AxeBuilder({ page }).include(".account-menu").analyze()).violations
-    .filter(violation => ["critical", "serious"].includes(violation.impact ?? ""));
-  expect(violations.map(violation => violation.id)).toEqual([]);
 });

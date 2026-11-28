@@ -205,14 +205,15 @@ export function FamilyMessageCenter({
 
   return <section className="family-message-center" aria-labelledby="family-message-page-title">
     <header className="family-message-heading">
-      <div><p className="eyebrow">MESSAGE &amp; CONTACT</p><h1 id="family-message-page-title">留言與聯絡</h1><p>查看您與{seniorName}的一對一留言，並管理已授權的聯絡與 Demo 通話。</p></div>
+      <h1 id="family-message-page-title">留言與聯絡</h1>
+      <p>與{seniorName}一對一留言，也可管理聯絡人與通話紀錄。</p>
     </header>
 
     <div className="family-message-layout">
       <section className="family-conversation panel" aria-labelledby="family-conversation-title">
         <header className="family-conversation-header">
           <span><MessageCircle aria-hidden="true" /></span>
-          <div><p className="eyebrow">DIRECT MESSAGE</p><h2 id="family-conversation-title">與{seniorName}的留言</h2><p><LockKeyhole aria-hidden="true" /> 此留言串只包含您與{seniorName}；其他家屬有各自獨立的留言串。</p></div>
+          <div><h2 id="family-conversation-title">與{seniorName}的留言</h2><p><LockKeyhole aria-hidden="true" /> 此留言串只包含您與{seniorName}；其他家屬有各自獨立的留言串。</p></div>
         </header>
 
         {!allowed || loadState === "unauthorized" ? <div className="family-message-state"><LockKeyhole aria-hidden="true" /><div><strong>未獲授權查看或傳送留言</strong><p>請由長者本人調整留言與聯絡授權。</p></div></div> : loadState === "loading" && !messages.length ? <div className="family-message-state" role="status"><Clock3 aria-hidden="true" /><div><strong>正在取得留言</strong><p>請稍候。</p></div></div> : loadState === "error" && !messages.length ? <div className="family-message-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得留言</strong><p>目前無法判斷是否已有留言。</p><button type="button" onClick={() => { setLoadState("loading"); setRefreshNotice(""); setReload(value => value + 1); }}>重新載入</button></div></div> : <>
@@ -254,7 +255,7 @@ export function FamilyMessageCenter({
         </>}
       </section>
 
-      <aside className="family-message-side" aria-label="聯絡人與 Demo 通話">
+      <aside className="family-message-side" aria-label="聯絡人與通話">
         <FamilyContactHistory session={session} seniorId={seniorId} allowed={allowed} onCall={onCall} />
       </aside>
     </div>

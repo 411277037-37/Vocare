@@ -220,7 +220,13 @@ test("family care overview stays readable from desktop to 200 percent mobile tex
   await expect(overview.getByRole("progressbar", { name: "今日已到期用藥完成進度" })).toHaveCount(0);
   await expect(overview.getByRole("button", { name: "查看今日飲水詳情", exact: true })).toBeVisible();
   await expect(overview.getByRole("button", { name: "查看睡眠紀錄詳情", exact: true })).toBeVisible();
-  await expect(overview.getByRole("button", { name: "聯絡與 Demo 通話", exact: false })).toContainText("Demo，不會實際撥號");
+  const phone = overview.getByRole("button", { name: "打電話", exact: true });
+  await expect(phone).toHaveText("");
+  await expect(phone.locator("svg")).toBeVisible();
+  await phone.click();
+  const calls = family.page.getByRole("dialog", { name: "你想打給誰？" });
+  await expect(calls.getByText("Demo 通話，不會實際撥號", { exact: true })).toBeVisible();
+  await calls.getByRole("button", { name: "關閉通話視窗", exact: true }).click();
 
   for (const viewport of [
     { width: 1440, height: 1000 },

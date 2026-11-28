@@ -80,7 +80,7 @@ test('failed refresh clears protected UI and never tries demo', async () => {
 });
 test('logout clears all protected UI and calls the backend revoke endpoint', async () => {
   await mount(AuthGate, { children: () => createElement('p', null, '敏感聯絡電話') });
-  await click('登出');
+  await click('登出帳號');
   assert.match(container.textContent, /歡迎來到 VoCare/); assert.doesNotMatch(container.textContent, /敏感聯絡電話/);
   assert.ok(requests.some(r => r.url.endsWith('/logout')));
 });

@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- authenticated browser object URLs are intentionally rendered directly. */
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatMemoryDate, type MemoryMoment } from "./memory-data";
 
@@ -47,11 +47,13 @@ export function getMemoryImageLayout(imageWidth: number | null, imageHeight: num
   };
 }
 
-export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsureImage }: {
+export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsureImage, renderAction }: {
   memories: MemoryMoment[];
   currentIndex: number;
   onIndexChange: (index: number) => void;
   onEnsureImage?: (id: number) => Promise<boolean>;
+  /** Shown under the current photo's caption, above the photo, so it is visible without scrolling. */
+  renderAction?: (memory: MemoryMoment) => ReactNode;
 }) {
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -130,6 +132,7 @@ export function MemoryCarousel({ memories, currentIndex, onIndexChange, onEnsure
               <section className="memory-card-caption">
                 <h2>{memory.title}</h2>
                 <p>{memory.description}</p>
+                {renderAction && <div className="memory-card-action" onPointerDown={event => event.stopPropagation()}>{renderAction(memory)}</div>}
               </section>
               <div className="memory-position" aria-label={`第 ${safeIndex + 1} 張，共 ${memories.length} 張`}>
                 <strong>{safeIndex + 1} / {memories.length}</strong>

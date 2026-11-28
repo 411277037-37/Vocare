@@ -24,7 +24,7 @@ globalThis.window = window; globalThis.document = window.document; globalThis.HT
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createElement, act } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const { CallDialog, ContactEditor, FamilyContactHistory } = await import(await clientModuleUrl('../app/contact-calls.tsx'));
+const { CallDialog, ContactEditor, FamilyContactHistory, contactPhoneProblem } = await import(await clientModuleUrl('../app/contact-calls.tsx'));
 
 const session = { profileId: 1, role: 'senior', accessToken: 'test' };
 let container, root, posts, changes, records, fail, allowed, contactRows, deletions;
@@ -66,16 +66,16 @@ test.afterEach(async () => { if (root) { await act(async () => root.unmount()); 
 
 test('API list, confirmation, rapid clicks, ringing, connected and persisted end', async () => {
   await mount(CallDialog, { session, seniorId: 1, request: { source: 'button' }, onClose() {} });
-  assert.match(container.textContent, /Demo 通話，不會實際撥號/);
+  assert.match(container.textContent, /模擬通話，不會真的撥出電話/);
   await act(async () => container.querySelector('[aria-label="打給女兒測試小美"]').click());
   assert.equal(posts.length, 0);
   assert.match(container.textContent, /要打給女兒測試小美嗎/);
   const button = [...container.querySelectorAll('button')].find(b => b.textContent === '確認撥打');
   await act(async () => { button.click(); button.click(); });
   assert.equal(posts.length, 1); assert.equal(posts[0].contact_id, 1); assert.equal(posts[0].source, 'button');
-  assert.match(container.textContent, /Demo 響鈴中/);
-  await click('模擬接通 Demo');
-  await click('掛斷 Demo 通話');
+  assert.match(container.textContent, /響鈴中/);
+  await click('模擬接通');
+  await click('掛斷通話');
   assert.deepEqual(changes, ['ringing', 'connected', 'ended']);
   assert.match(container.textContent, /12 秒/); assert.match(container.textContent, /結果已儲存/);
 });
@@ -99,7 +99,7 @@ test('119 requires an additional explicit confirmation and never renders a telep
   await mount(CallDialog, { session, seniorId: 1, request: { source: 'emergency', emergency: true }, onClose() {} });
   await click('確認撥打'); assert.equal(posts.length, 0);
   assert.match(container.textContent, /再次確認/); assert.match(container.textContent, /真實緊急情況請使用實際電話撥打 119/);
-  await click('確認進入 119 Demo（不會撥號）');
+  await click('確認，進入 119 模擬流程（不會撥號）');
   assert.equal(posts[0].system_target, '119'); assert.equal(posts[0].emergency_confirmed, true);
   assert.equal(container.querySelector('a[href^="tel:"]'), null);
 });
@@ -111,7 +111,7 @@ test('failed creation retains idempotency key and does not display fake ringing'
     if (options?.method === 'POST') { key = JSON.parse(options.body).idempotency_key; return Response.json({ error: { message: '失敗' } }, { status: 500 }); }
     return fetch(path, options);
   };
-  await click('確認撥打'); assert.doesNotMatch(container.textContent, /Demo 響鈴中/);
+  await click('確認撥打'); assert.doesNotMatch(container.textContent, /響鈴中/);
   globalThis.fetch = fetch;
   await click('確認撥打'); assert.equal(posts[0].idempotency_key, key);
 });
@@ -202,6 +202,56 @@ test('contact creation and editing keep the existing fields and only close after
   assert.equal(saved, 2); assert.equal(changes[0].name, '更新姓名');
 });
 
+test('contact phone check mirrors the backend rules and explains short numbers', () => {
+  for (const ok of ['0912345678', '0912-345-678', '+886912345678', '+886 0912 345 678', '02-2345-6789', '(07)123-4567', '+81 3 1234 5678', '0911222333']) assert.equal(contactPhoneProblem(ok), null, ok);
+  assert.match(contactPhoneProblem('09'), /09 開頭共 10 碼，現在是 2 碼/);
+  assert.match(contactPhoneProblem('09123456789'), /現在是 11 碼/);
+  assert.match(contactPhoneProblem('119'), /119 系統緊急選項/);
+  assert.match(contactPhoneProblem('12345'), /請輸入完整的電話號碼/);
+  assert.match(contactPhoneProblem('+11111111111'), /請輸入完整的電話號碼/);
+  assert.match(contactPhoneProblem('09一二'), /只能有數字/);
+});
+
+async function fillContact(values) {
+  const inputs = [...container.querySelectorAll('input')];
+  await act(async () => {
+    values.forEach((value, index) => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(inputs[index], value);
+      inputs[index].dispatchEvent(new window.Event('input', { bubbles: true }));
+    });
+  });
+  return inputs;
+}
+
+test('an incomplete phone number is explained on the field and never sent', async () => {
+  let saved = 0;
+  await mount(ContactEditor, { session, seniorId: 1, onSaved() { saved++; }, onCancel() {} });
+  const inputs = await fillContact(['林', '母女', '09']);
+  await click('儲存聯絡人');
+  assert.equal(posts.length, 0); assert.equal(saved, 0);
+  assert.equal(inputs[2].getAttribute('aria-invalid'), 'true');
+  assert.match(container.querySelector('#contact-phone-error').textContent, /09 開頭共 10 碼，現在是 2 碼/);
+  assert.match(container.querySelector('[role="alert"]').textContent, /請修正電話號碼，還沒有儲存/);
+  assert.doesNotMatch(container.textContent, /輸入資料驗證失敗/);
+  await fillContact(['林', '母女', '0912345678']);
+  assert.equal(container.querySelector('#contact-phone-error'), null);
+  await click('儲存聯絡人');
+  assert.equal(saved, 1); assert.equal(posts[0].phone, '0912345678');
+});
+
+test('backend 422 field details are shown instead of the generic validation message', async () => {
+  globalThis.fetch = async () => Response.json({ detail: '輸入資料驗證失敗', error: { code: 'validation_error', message: '輸入資料驗證失敗', details: [
+    { location: ['body', 'relationship'], message: 'Value error, 119 為受保護的系統緊急選項', type: 'value_error' },
+    { location: ['body', 'name'], message: 'String should have at least 1 character', type: 'string_too_short' },
+  ] } }, { status: 422 });
+  await mount(ContactEditor, { session, seniorId: 1, onSaved() {}, onCancel() {} });
+  await fillContact(['林', '母女', '0912345678']);
+  await click('儲存聯絡人');
+  assert.equal(container.querySelector('#contact-relationship-error').textContent, '119 為受保護的系統緊急選項');
+  assert.equal(container.querySelector('#contact-name-error').textContent, '請確認姓名。');
+  assert.match(container.querySelector('[role="alert"]').textContent, /請修正關係、姓名/);
+});
+
 test('deactivation requires confirmation and does not imply unlinking or deleting history', async () => {
   records = [{ id: 8, name_snapshot: '測試女兒', relationship_snapshot: '女兒', source: 'voice', status: 'ended', is_demo: true, duration_seconds: 19, created_at: '2026-09-11T00:00:00Z' }];
   await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
@@ -230,11 +280,11 @@ test('family contact cards keep long real fields, distinct call entry points and
   assert.equal(container.querySelectorAll('.family-contact-card').length, 9);
   assert.match(container.textContent, /名字很長仍應完整換行顯示的聯絡人/);
   assert.match(container.textContent, /\+886-912-345-678-123-456/);
-  assert.match(container.textContent, /Demo 通話，不會實際撥號/);
+  assert.match(container.textContent, /模擬通話，不會真的撥出電話/);
 
   await click('選擇通話對象');
   assert.deepEqual(requested, [undefined]);
-  const targeted = container.querySelector('button[aria-label="與名字很長仍應完整換行顯示的聯絡人進行 Demo 通話"]');
+  const targeted = container.querySelector('button[aria-label="與名字很長仍應完整換行顯示的聯絡人通話"]');
   assert.ok(targeted);
   await act(async () => targeted.click());
   assert.deepEqual(requested, [undefined, '打給名字很長仍應完整換行顯示的聯絡人']);

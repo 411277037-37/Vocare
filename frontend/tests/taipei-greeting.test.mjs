@@ -18,9 +18,8 @@ for (const [taipeiTime, instant, expected] of cases) {
   });
 }
 
-test('the senior account greeting keeps the authenticated session name', async () => {
-  const account = await readFile(new URL('../app/auth-gate.tsx', import.meta.url), 'utf8');
-  assert.match(account, /session\.role === "senior"[\s\S]*\{greeting\}，\{session\.name\}/);
-  assert.match(account, /className="account-menu-summary"/);
-  assert.doesNotMatch(account, /午安，\{session\.name\}/);
+test('the senior overview keeps the Taipei greeting with the senior name', async () => {
+  const page = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /const greeting = useTaipeiGreeting\(\)/);
+  assert.match(page, /className="today-overview-greeting">\{greeting\}，\{seniorName\}/);
 });

@@ -273,10 +273,13 @@ test('family care overview follows the care, attention, summary and daily contex
   const attentionItems = [...overview.querySelectorAll('.family-attention-item')];
   assert.equal(attentionItems.length, 3);
   assert.equal(attentionItems[0].querySelector('strong').textContent, '優先查看的安全事件');
-  assert.match(overview.textContent, /累積待處理 3 件.*本人已回報平安.*450 ml.*7.5 小時.*電量 37%/s);
+  for (const text of ['累積待處理 3 件', '本人已回報平安', '450 ml', '7.5 小時', '電量 37%・行動網路']) assert.ok(overview.textContent.includes(text), text);
   assert.match(overview.querySelector('.family-log-panel').textContent, /安全警報.*本人平安回報/s);
-  assert.match(overview.querySelector('.family-summary-panel').textContent, /行程與提醒.*用餐回報.*裝置最後回報/s);
-  assert.doesNotMatch(overview.querySelector('.family-summary-panel').textContent, /今日飲水|睡眠紀錄/);
+  assert.match(overview.querySelector('.family-care-person').textContent, /裝置最後回報.*電量 37%/s);
+  assert.match(overview.querySelector('.fo-today').textContent, /今日提醒.*今日用餐.*完成 2 餐・部分 0 餐・略過 0 餐/s);
+  assert.match(overview.querySelector('[aria-label="查看平安回報詳情"]').textContent, /安全狀態.*累積待處理 3 件.*本人已回報平安/s);
+  assert.match(overview.querySelector('[aria-label="查看活動與裝置詳情"]').textContent, /尚無活動資料.*不會估算步數/s);
+  assert.doesNotMatch(overview.textContent, /\d[\d,]* 步/);
   assert.equal(attentionItems[0].querySelector('.family-attention-actions').querySelectorAll('button').length, 2);
   const acknowledged = attentionItems.find(item => item.textContent.includes('已查看仍待處理'));
   assert.ok(acknowledged);
@@ -339,10 +342,11 @@ test('family overview medication progress includes only truly due schedule recor
   ];
   await act(async () => root.render(createElement(AuthenticatedPage)));
   const medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
-  assert.match(medication.textContent, /漏服 1.*1 \/ 3 已服用.*33%.*逾時待確認 1・漏服 1・已延後 0/s);
+  assert.match(medication.textContent, /1 \/ 3 已服用.*33%.*漏服 1.*逾時待確認 1・漏服 1・已延後 0/s);
   const progress = medication.querySelector('[role="progressbar"]');
   assert.equal(progress.getAttribute('aria-valuenow'), '33');
-  assert.equal(progress.querySelector('span').style.width, '33%');
+  assert.equal(progress.getAttribute('aria-label'), '今日已到期用藥完成');
+  assert.equal(progress.textContent, '33%');
 });
 
 test('family overview never exposes a medication percentage for empty, failed or unauthorized data', async () => {
@@ -1080,7 +1084,9 @@ test('overview hides companion preview while return retains the real home contro
   const seniorShell = container.querySelector('.dashboard-shell.senior-dashboard');
   assert.ok(seniorShell);
   assert.equal(seniorShell.querySelector('.sidebar .profile-chip'), null);
-  assert.match(container.querySelector('.account-menu-summary').textContent, /測試長者.*帳號與登入/s);
+  const account = container.querySelector('.account-menu-summary');
+  assert.equal(account.getAttribute('aria-label'), '帳號與登入：測試長者');
+  assert.equal(account.textContent.trim(), '測');
   assert.doesNotMatch(container.querySelector('.sidebar nav').textContent, /陪伴與活動/);
   assert.doesNotMatch(container.querySelector('.content-inner').textContent, /陪伴活動|聊天、放鬆與短問答/);
   assert.equal(container.querySelector('.sidebar nav .active').getAttribute('aria-label'), '今日總覽');
@@ -1138,9 +1144,9 @@ test('emergency guidance proceeds while safety API is pending and failure remain
 test('invitation uses existing API, displays actual expiry, prevents duplicate requests and preserves settings on error',async()=>{
  await mount();await click('邀請家人');const original=globalThis.fetch;let finish,count=0,fail=false;
  globalThis.fetch=async(url,options)=>{if(url.endsWith('/family-invitations')&&options?.method==='POST'){count++;await new Promise(resolve=>finish=resolve);return Response.json(fail?{}:{invitation_code:'synthetic-code',expires_at:'2026-10-04T01:00:00Z'}, {status:fail?503:201});}return original(url,options);};
- await click('建立一小時');await click('建立一小時');assert.equal(count,1);
- await act(async()=>finish());assert.match(container.querySelector('.account-menu').textContent,/synthetic-code.*有效期限/);
- fail=true;await click('建立一小時');await act(async()=>finish());
+ await click('建立邀請碼');await click('建立邀請碼');assert.equal(count,1);
+ await act(async()=>finish());assert.match(container.querySelector('.account-menu').textContent,/synthetic-code.*有效到 10\/4\s上午9:00（台北時間）/);
+ fail=true;await click('建立邀請碼');await act(async()=>finish());
  assert.match(container.querySelector('.account-menu').textContent,/暫時無法完成操作/);
  assert.equal(switches().length,9);
 });

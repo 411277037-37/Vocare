@@ -2,35 +2,90 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AccessibleDialog } from "./accessible-dialog";
-import { History, Phone, PhoneOff, Plus, Users, X } from "lucide-react";
+import { History, Info, Pencil, Phone, PhoneOff, Plus, Siren, UserX, Users, X } from "lucide-react";
 import { vocareApi, VoCareApiError, type ApiContact, type ApiCallRecord, type ApiSession, type CallSource, type CallStatus, type ContactInput } from "./vocare-api";
 import { CALL_SOURCE_LABELS, CALL_STATUS_LABELS, matchContacts } from "./contact-matching";
 
-const demoNotice = "Demo 通話，不會實際撥號";
+const demoNotice = "模擬通話，不會真的撥出電話";
 const errorText = (error: unknown) => error instanceof VoCareApiError && error.status === 403 ? "未授權查看或操作聯絡資料" : error instanceof Error ? error.message : "API 失敗，請稍後重試";
+
+type ContactField = "name" | "relationship" | "phone" | "display_order";
+const CONTACT_FIELD_LABELS: Record<ContactField, string> = { name: "姓名", relationship: "關係", phone: "電話號碼", display_order: "顯示順序" };
+
+/** Same rules as the backend's normalize_phone, so the reason shows before saving. Returns null when the number is accepted. */
+export function contactPhoneProblem(value: string): string | null {
+  const text = value.trim();
+  if (!text) return "請輸入電話號碼。";
+  if (text.length > 30 || !/^[+0-9() -]+$/.test(text)) return "電話號碼只能有數字、空格、括號、橫線，或開頭的 +。";
+  let number = text.replace(/[() -]/g, "");
+  if (number.startsWith("+8860")) number = "+886" + number.slice(5);
+  if (number.startsWith("+886")) number = "0" + number.slice(4);
+  if (/^(09\d{8}|0[2-8]\d{7,8})$/.test(number)) return null;
+  if (/^\+[1-9]\d{7,14}$/.test(number) && new Set(number.slice(1)).size > 1) return null;
+  if (number === "119") return "119 請使用「119 系統緊急選項」，不能存成聯絡人。";
+  if (number.startsWith("09")) return `手機號碼要 09 開頭共 10 碼，現在是 ${number.length} 碼，例如 0912345678。`;
+  return "請輸入完整的電話號碼：手機 10 碼（例如 0912345678），市話要加區碼（例如 02-2345-6789），國外號碼請加國碼（例如 +81 3 1234 5678）。";
+}
+
+function contactFieldProblems(draft: ContactInput): Partial<Record<ContactField, string>> {
+  const problems: Partial<Record<ContactField, string>> = {};
+  for (const field of ["name", "relationship"] as const) {
+    if (draft[field].includes("119") || draft[field] === "緊急服務") problems[field] = `${CONTACT_FIELD_LABELS[field]}不能包含 119；119 請使用系統緊急選項。`;
+  }
+  const phone = contactPhoneProblem(draft.phone);
+  if (phone) problems.phone = phone;
+  return problems;
+}
+
+/** Turns the backend's 422 field details into the same per-field messages. */
+function backendFieldProblems(error: unknown): Partial<Record<ContactField, string>> {
+  if (!(error instanceof VoCareApiError) || error.status !== 422) return {};
+  const problems: Partial<Record<ContactField, string>> = {};
+  for (const detail of error.details) {
+    const field = detail.location?.at(-1);
+    if (!field || !(field in CONTACT_FIELD_LABELS)) continue;
+    const message = String(detail.message ?? "").replace(/^Value error,\s*/, "");
+    problems[field as ContactField] ??= /[\u3400-\u9fff]/.test(message) ? message : `請確認${CONTACT_FIELD_LABELS[field as ContactField]}。`;
+  }
+  return problems;
+}
 
 export function ContactEditor({ session, seniorId, contact, onSaved, onCancel }: { session: ApiSession; seniorId: number; contact?: ApiContact; onSaved: () => void; onCancel: () => void }) {
   const [draft, setDraft] = useState<ContactInput>(contact ?? { name: "", relationship: "", phone: "", is_favorite: false, display_order: 0, is_emergency_contact: false });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<ContactField, string>>>({});
   const lock = useRef(false);
+  const fieldSummary = (problems: Partial<Record<ContactField, string>>) => (Object.keys(problems) as ContactField[]).map(field => CONTACT_FIELD_LABELS[field]).join("、");
   async function save() {
     if (lock.current) return;
-    lock.current = true; setBusy(true); setError("");
+    const problems = contactFieldProblems(draft);
+    if (Object.keys(problems).length) { setFieldErrors(problems); setError(`請修正${fieldSummary(problems)}，還沒有儲存。`); return; }
+    lock.current = true; setBusy(true); setError(""); setFieldErrors({});
     const payload: ContactInput = { name: draft.name, relationship: draft.relationship, phone: draft.phone, is_favorite: draft.is_favorite, display_order: draft.display_order, is_emergency_contact: draft.is_emergency_contact };
     try {
       if (contact) await vocareApi.updateContact(session, contact.id, payload);
       else await vocareApi.createContact(session, seniorId, payload);
       onSaved();
-    } catch (error) { setError(errorText(error)); }
+    } catch (error) {
+      const fromBackend = backendFieldProblems(error);
+      setFieldErrors(fromBackend);
+      setError(Object.keys(fromBackend).length ? `請修正${fieldSummary(fromBackend)}，還沒有儲存。` : errorText(error));
+    }
     finally { lock.current = false; setBusy(false); }
   }
+  function edit(field: ContactField, value: string | number) {
+    setDraft(current => ({ ...current, [field]: value }));
+    if (fieldErrors[field]) setFieldErrors(current => { const next = { ...current }; delete next[field]; return next; });
+  }
+  const fieldError = (field: ContactField) => fieldErrors[field] ? <small className="contact-field-error" id={`contact-${field}-error`}>{fieldErrors[field]}</small> : null;
+  const invalid = (field: ContactField) => fieldErrors[field] ? { "aria-invalid": true, "aria-describedby": `contact-${field}-error` } as const : {};
   return <form className="contact-editor" onSubmit={event => { event.preventDefault(); void save(); }}>
     <h3>{contact ? "編輯聯絡人" : "新增聯絡人"}</h3>
-    <label>姓名<input required maxLength={80} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
-    <label>關係<input required maxLength={30} value={draft.relationship} onChange={e => setDraft({ ...draft, relationship: e.target.value })} /></label>
-    <label>電話號碼<input required type="tel" maxLength={30} value={draft.phone} onChange={e => setDraft({ ...draft, phone: e.target.value })} /></label>
-    <label>顯示順序<input required type="number" min={0} max={10000} step={1} value={draft.display_order} onChange={e => setDraft({ ...draft, display_order: Number(e.target.value) })} /></label>
+    <label>姓名<input required maxLength={80} value={draft.name} onChange={e => edit("name", e.target.value)} {...invalid("name")} />{fieldError("name")}</label>
+    <label>關係<input required maxLength={30} value={draft.relationship} onChange={e => edit("relationship", e.target.value)} {...invalid("relationship")} />{fieldError("relationship")}</label>
+    <label>電話號碼<input required type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder="例如 0912345678" value={draft.phone} onChange={e => edit("phone", e.target.value)} {...invalid("phone")} />{fieldError("phone") ?? <small className="contact-field-hint">手機 10 碼；市話請加區碼</small>}</label>
+    <label>顯示順序<input required type="number" min={0} max={10000} step={1} value={draft.display_order} onChange={e => edit("display_order", Number(e.target.value))} {...invalid("display_order")} />{fieldError("display_order")}</label>
     <label><input type="checkbox" checked={draft.is_favorite} onChange={e => setDraft({ ...draft, is_favorite: e.target.checked })} />常用聯絡人</label>
     <label><input type="checkbox" checked={draft.is_emergency_contact} onChange={e => setDraft({ ...draft, is_emergency_contact: e.target.checked })} />緊急聯絡人（一般聯絡人，非 119）</label>
     {error && <p role="alert">{error}</p>}
@@ -38,7 +93,7 @@ export function ContactEditor({ session, seniorId, contact, onSaved, onCancel }:
   </form>;
 }
 
-type CallDialogProps = { session: ApiSession | null; seniorId: number; request: { query?: string; source: CallSource; emergency?: boolean }; onClose: () => void; allowed?: boolean };
+type CallDialogProps = { session: ApiSession | null; seniorId: number; request: { query?: string; source: CallSource; emergency?: boolean; addContact?: boolean }; onClose: () => void; allowed?: boolean };
 export function CallDialog(props: CallDialogProps) {
   if (props.allowed === false) return <div className="overlay"><AccessibleDialog onDismiss={props.onClose} className="dialog" aria-label="通話未授權"><p role="alert">未授權查看或操作聯絡資料</p><button className="primary-wide" onClick={props.onClose}>關閉</button></AccessibleDialog></div>;
   return <DemoCallDialog key={`${props.session?.role}:${props.session?.profileId}:${props.seniorId}`} {...props} />;
@@ -53,8 +108,10 @@ function DemoCallDialog({ session, seniorId, request, onClose }: CallDialogProps
   const [busy, setBusy] = useState(false);
   const [call, setCall] = useState<ApiCallRecord | null>(null);
   const [elapsed, setElapsed] = useState(0);
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(!!request.addContact);
   const [reload, setReload] = useState(0);
+  // 全部 or only the contacts the family marked 常用 (is_favorite); a filter of the real list, nothing else.
+  const [tab, setTab] = useState<"all" | "favorite">("all");
   const key = useRef<string | null>(null);
   const lock = useRef(false);
   const confirmed = useRef(false);
@@ -111,35 +168,60 @@ function DemoCallDialog({ session, seniorId, request, onClose }: CallDialogProps
     if (session && call) void run(async () => setCall(await vocareApi.updateCall(session, call.id, status)));
   }
   const finished = call && ["ended", "cancelled", "failed"].includes(call.status);
-  return <div className="overlay call-overlay"><AccessibleDialog onDismiss={(!call || finished) && !busy ? onClose : undefined} className="dialog call-dialog contact-call-dialog" role="dialog" aria-modal="true" aria-labelledby="call-heading">
+  const heading = call ? `${call.relationship_snapshot}${call.name_snapshot}`
+    : selected ? (extraConfirmation ? "再次確認：119 緊急求助" : `要打給${selected === "119" ? "119" : selected.relationship + selected.name}嗎？`)
+    : "你想打給誰？";
+  // The person (or 119) shown large on the confirm and calling steps.
+  const urgent = call ? call.system_target === "119" || call.name_snapshot === "119" : selected === "119";
+  const face = urgent ? "119" : selected && selected !== "119" ? selected.initials : call ? call.name_snapshot.slice(0, 1) : "";
+  const favorites = contacts.filter(contact => contact.is_favorite);
+  const shown = tab === "favorite" ? favorites : contacts;
+  return <div className="overlay call-overlay"><AccessibleDialog onDismiss={(!call || finished) && !busy ? onClose : undefined} className={`dialog call-dialog contact-call-dialog${face ? " is-person" : ""}${call ? ` is-${call.status}` : ""}`} role="dialog" aria-modal="true" aria-labelledby="call-heading">
     {(!call || finished) && <button className="dialog-close" disabled={busy} onClick={onClose} aria-label="關閉通話視窗"><X /></button>}
-    <p className="eyebrow">{demoNotice}</p>
-    <p>響鈴、接通、計時與掛斷均為展示流程。</p>
-    {call ? <>
-      <h2 id="call-heading">{call.relationship_snapshot}{call.name_snapshot}</h2>
-      <p role="status">{CALL_STATUS_LABELS[call.status]}</p>
+    <header className="call-head">
+      {face ? <span className={`call-face${urgent ? " is-urgent" : ""}`} aria-hidden="true">{face}</span> : <span className="call-head-icon" aria-hidden="true"><Phone /></span>}
+      <h2 id="call-heading">{heading}</h2>
+    </header>
+    {/* One quiet note instead of a badge above the question: this is a demo and never dials. */}
+    <p className="call-demo-info"><Info aria-hidden="true" /><span><strong className="call-demo-badge">{demoNotice}</strong><span className="call-demo-note">響鈴、接通、計時與掛斷均為展示流程。</span></span></p>
+    {call ? <div className="call-live">
+      <p className={`call-status is-${call.status}`} role="status">{CALL_STATUS_LABELS[call.status]}</p>
       <strong className="demo-duration">{finished ? call.duration_seconds : call.status === "connected" ? elapsed : 0} 秒</strong>
-      {call.status === "initiated" && <button className="primary-wide" disabled={busy} onClick={() => transition("ringing")}>重試 Demo 響鈴</button>}
-      {call.status === "ringing" && <button className="primary-wide" disabled={busy} onClick={() => transition("connected")}>模擬接通 Demo</button>}
-      {!finished && <button className="secondary-wide" disabled={busy} onClick={() => transition(call.status === "connected" ? "ended" : "cancelled")}><PhoneOff />{call.status === "connected" ? "掛斷 Demo 通話" : "取消 Demo 通話"}</button>}
-      {finished && <><p role="status">結果已儲存；Demo 不代表對方真的接聽。</p><button className="primary-wide" onClick={onClose}>完成</button></>}
-    </> : selected ? <>
-      <h2 id="call-heading">{extraConfirmation ? "再次確認：119 緊急 Demo" : `要打給${selected === "119" ? "119" : selected.relationship + selected.name}嗎？`}</h2>
-      {selected === "119" && <div className="danger-question" role="alert"><strong>Demo 不會真正聯絡 119。</strong><p>真實緊急情況請使用實際電話撥打 119，或請身邊的人協助。</p></div>}
-      <button className="call-confirm-button" disabled={busy || loading} onClick={confirm}><Phone />{extraConfirmation ? "確認進入 119 Demo（不會撥號）" : "確認撥打"}</button>
-      <button className="secondary-wide" disabled={busy} onClick={onClose}>取消</button>
-    </> : <>
-      <h2 id="call-heading">你想打給誰？</h2>
-      {loading ? <p role="status">正在載入聯絡人…</p> : <>
-        {request.query && contacts.length > 1 && <p>找到多位符合的聯絡人，請選擇。</p>}
-        {!contacts.length && !error && <p>尚無聯絡人，請新增或請已授權家屬協助。</p>}
-        <div className="contact-list">{contacts.map(contact => <button key={contact.id} onClick={() => { setSelected(contact); setError(""); }} aria-label={`打給${contact.relationship}${contact.name}`}><span>{contact.initials}</span><div><strong>{contact.name}</strong><small>{contact.relationship}{contact.is_favorite ? "・常用" : ""}</small></div></button>)}</div>
-        <button className="secondary-wide" onClick={() => { setSelected("119"); setExtraConfirmation(false); }}>119 系統緊急選項（Demo）</button>
-        {session && !request.query && <button className="secondary-wide" onClick={() => setEditing(!editing)}>新增聯絡人</button>}
+      {call.status === "initiated" && <button className="primary-wide" disabled={busy} onClick={() => transition("ringing")}>重試響鈴</button>}
+      {call.status === "ringing" && <button className="primary-wide call-answer" disabled={busy} onClick={() => transition("connected")}>模擬接通</button>}
+      {!finished && <button className="secondary-wide call-hangup" disabled={busy} onClick={() => transition(call.status === "connected" ? "ended" : "cancelled")}><PhoneOff />{call.status === "connected" ? "掛斷通話" : "取消通話"}</button>}
+      {finished && <><p className="call-saved" role="status">結果已儲存；這是模擬通話，對方沒有真的接聽。</p><button className="primary-wide" onClick={onClose}>完成</button></>}
+    </div> : selected ? <div className="call-confirm">
+      {selected === "119" && <div className="danger-question" role="alert"><strong>這裡不會真的撥打 119。</strong><p>真實緊急情況請使用實際電話撥打 119，或請身邊的人協助。</p></div>}
+      <button className={`call-confirm-button${urgent ? " is-urgent" : ""}`} disabled={busy || loading} onClick={confirm}><Phone />{extraConfirmation ? "確認，進入 119 模擬流程（不會撥號）" : "確認撥打"}</button>
+      <button className="secondary-wide call-back" disabled={busy} onClick={onClose}>取消</button>
+    </div> : <>
+      {loading ? <p className="call-empty" role="status">正在載入聯絡人…</p> : <>
+        {request.query && contacts.length > 1 && <p className="call-empty">找到多位符合的聯絡人，請選擇。</p>}
+        {!contacts.length && !error && <p className="call-empty">尚無聯絡人，請新增或請已授權家屬協助。</p>}
+        {!request.query && contacts.length > 0 && <div className="call-tabs" role="group" aria-label="顯示哪些聯絡人">
+          <button type="button" aria-pressed={tab === "all"} onClick={() => setTab("all")}>全部</button>
+          <button type="button" aria-pressed={tab === "favorite"} onClick={() => setTab("favorite")}>常用</button>
+        </div>}
+        {contacts.length > 0 && <p className="call-count">{tab === "favorite" ? `${favorites.length} 位常用聯絡人` : `${contacts.length} 位聯絡人`}</p>}
+        {tab === "favorite" && contacts.length > 0 && !favorites.length && <p className="call-empty">還沒有設為常用的聯絡人。</p>}
+        <div className="contact-list">{shown.map(contact => <button key={contact.id} onClick={() => { setSelected(contact); setError(""); }} aria-label={`打給${contact.relationship}${contact.name}`}>
+          <span>{contact.initials}</span>
+          <div><strong>{contact.name}{contact.is_favorite && <em className="call-favorite">常用</em>}</strong><small>{contact.relationship}</small></div>
+          <i className="call-go" aria-hidden="true"><Phone />撥打</i>
+        </button>)}</div>
+        <div className="call-more">
+          <button className="secondary-wide call-row is-urgent" aria-label="119 系統緊急選項（不會真的撥出）" onClick={() => { setSelected("119"); setExtraConfirmation(false); }}>
+            <span className="call-row-icon" aria-hidden="true"><Siren /></span>
+            <span className="call-row-text" aria-hidden="true"><strong>119</strong><small>系統緊急選項（不會真的撥出）</small></span>
+            <i className="call-go" aria-hidden="true"><Phone />撥打</i>
+          </button>
+        </div>
+        {session && !request.query && <button className="call-add" aria-expanded={editing} onClick={() => setEditing(!editing)}><Plus aria-hidden="true" />新增聯絡人</button>}
       </>}
       {editing && session && <ContactEditor session={session} seniorId={seniorId} onSaved={() => { setEditing(false); setReload(n => n + 1); }} onCancel={() => setEditing(false)} />}
     </>}
-    {error && <p role="alert">{error}</p>}
+    {error && <p className="call-error" role="alert">{error}</p>}
     {error && !selected && !call && <button className="secondary-wide" onClick={() => setReload(n => n + 1)}>重新載入</button>}
   </AccessibleDialog></div>;
 }
@@ -215,7 +297,8 @@ function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiS
 
   return <section className="panel family-contact-hub" aria-labelledby="family-contact-hub-title">
     <header>
-      <div><p className="eyebrow">CONTACT &amp; DEMO CALL</p><h2 id="family-contact-hub-title">聯絡管理</h2><p>{demoNotice}，紀錄不代表對方真的接聽。</p></div>
+      <h2 id="family-contact-hub-title">聯絡管理</h2>
+      <p>{demoNotice}，紀錄不代表對方真的接聽。</p>
       {onCall && <button type="button" className="family-contact-demo" onClick={() => onCall()}><Phone aria-hidden="true" />選擇通話對象</button>}
     </header>
     <div className="family-contact-tabs" role="tablist" aria-label="聯絡管理內容">
@@ -226,21 +309,30 @@ function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiS
     {error && <div className="family-contact-notice is-error" role="alert"><span>{error}</span><button type="button" onClick={() => { setError(""); setLoading(true); setReload(value => value + 1); }}>重新載入</button></div>}
     {actionError && <div className="family-contact-notice is-error" role="alert">{actionError}</div>}
     <div id="family-contact-panel" role="tabpanel" hidden={tab !== "contacts"}>
-      <div className="family-contact-toolbar"><h3>聯絡人</h3><button type="button" onClick={() => { setEditing("new"); setPendingDeactivate(null); }}><Plus aria-hidden="true" />新增</button></div>
+      <div className="family-contact-toolbar"><button type="button" onClick={() => { setEditing("new"); setPendingDeactivate(null); }}><Plus aria-hidden="true" />新增聯絡人</button></div>
       {editing && <ContactEditor key={editing === "new" ? "new" : editing.id} session={session} seniorId={seniorId} contact={editing === "new" ? undefined : editing} onSaved={() => { setEditing(null); setReload(n => n + 1); }} onCancel={() => setEditing(null)} />}
       {!loading && !error && !contacts.length && <div className="family-contact-notice">尚無聯絡人</div>}
       <div className="family-contact-list" role="region" tabIndex={0} aria-label="聯絡人清單">
         {contacts.map(contact => <article className="family-contact-card" key={contact.id}>
-          <header><span>{contact.initials}</span><div><h4>{contact.name}</h4><p className="family-contact-relationship">{contact.relationship}</p><p className="family-contact-phone">{contact.phone}</p></div></header>
-          <div className="family-contact-badges">
-            {contact.is_favorite && <span>常用</span>}
-            {contact.is_emergency_contact && <span className="is-emergency">緊急聯絡人（非 119）</span>}
-            <span>使用中</span>
-          </div>
+          <header>
+            <span aria-hidden="true">{contact.initials}</span>
+            <div>
+              {/* 11-28: 常用／緊急聯絡人 sit on the name line, right of 「小美 女兒」, not under the phone number. */}
+              <div className="family-contact-identity"><h3>{contact.name}</h3><p>{contact.relationship}</p>
+                {(contact.is_favorite || contact.is_emergency_contact) && <span className="family-contact-badges">
+                  {contact.is_favorite && <span>常用</span>}
+                  {contact.is_emergency_contact && <span className="is-emergency">緊急聯絡人（非 119）</span>}
+                </span>}
+              </div>
+              <p className="family-contact-phone">{contact.phone}</p>
+            </div>
+          </header>
+          {/* 11-28: calling is the card's main action (green, bottom right, beside the quiet 編輯／停用), so the name line keeps
+              its full width and 常用 stays beside 「小美 女兒」. The panel heading already says calls are a demo. */}
+          {onCall && <button type="button" className="family-contact-call" aria-label={`與${contact.name}通話`} onClick={() => onCall(`打給${contact.name}`)}><Phone aria-hidden="true" />通話</button>}
           <footer>
-            {onCall && <button type="button" aria-label={`與${contact.name}進行 Demo 通話`} onClick={() => onCall(`打給${contact.name}`)}><Phone aria-hidden="true" />Demo 通話</button>}
-            <button type="button" onClick={() => { setEditing(contact); setPendingDeactivate(null); }}>編輯</button>
-            <button type="button" className="is-danger" disabled={busy} onClick={() => { setPendingDeactivate(contact); setEditing(null); }}>停用</button>
+            <button type="button" onClick={() => { setEditing(contact); setPendingDeactivate(null); }}><Pencil aria-hidden="true" />編輯</button>
+            <button type="button" className="is-danger" disabled={busy} onClick={() => { setPendingDeactivate(contact); setEditing(null); }}><UserX aria-hidden="true" />停用</button>
           </footer>
           {pendingDeactivate?.id === contact.id && <div className="family-contact-confirm">
             <p><strong>確認停用{contact.name}？</strong><br />這不會解除家屬帳號連結，也不會刪除留言或通話紀錄。</p>
@@ -255,10 +347,10 @@ function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiS
     <div id="family-call-panel" role="tabpanel" hidden={tab !== "calls"}>
       <div className="family-contact-toolbar"><h3>最近通話紀錄</h3><small>每次載入最多 20 筆</small></div>
       {!loading && !error && !rows.length && <div className="family-contact-notice">尚無通話紀錄</div>}
-      <div className="family-call-records" role="region" tabIndex={0} aria-label="Demo 通話紀錄清單">
+      <div className="family-call-records" role="region" tabIndex={0} aria-label="通話紀錄清單">
         {rows.map(record => <article className="family-call-record" key={record.id}>
           <header><strong>{record.relationship_snapshot}{record.name_snapshot}</strong><time dateTime={record.ringing_at ?? record.created_at}>{callTime(record)}（台北時間）</time></header>
-          <p>{record.is_demo && <span className="family-call-demo-tag">Demo</span>}{CALL_SOURCE_LABELS[record.source]}・{CALL_STATUS_LABELS[record.status]}・{record.duration_seconds} 秒</p>
+          <p>{record.is_demo && <span className="family-call-demo-tag">模擬</span>}{CALL_SOURCE_LABELS[record.source]}・{CALL_STATUS_LABELS[record.status]}・{record.duration_seconds} 秒</p>
         </article>)}
       </div>
       {more && rows.length > 0 && <button type="button" className="family-contact-action" disabled={busy} onClick={() => void action(async () => {

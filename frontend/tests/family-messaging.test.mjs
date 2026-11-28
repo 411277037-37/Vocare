@@ -9,19 +9,19 @@ const {createRoot} = await import('react-dom/client');
 const {FamilyMessaging} = await import(await clientModuleUrl('../app/family-messaging.tsx'));
 let root, host, calls, messages, allowed, fail, hold, release;
 let failParticipants, failMessageIds, holdMessageReads, messageReadReleases, pollCallback;
-let invites, manages, callsStarted;
+let invites, manages, callsStarted, handlerArgs;
 const nativeSetInterval = window.setInterval.bind(window);
 const nativeClearInterval = window.clearInterval.bind(window);
 const session = {role:'senior',profileId:3,accessToken:'test'};
-async function render(id=3) { await act(async()=>root.render(createElement(FamilyMessaging,{session,seniorId:id,onInvite:()=>{invites++;},onManageContacts:()=>{manages++;},onCall:()=>{callsStarted++;}}))); }
+async function render(id=3) { await act(async()=>root.render(createElement(FamilyMessaging,{session,seniorId:id,onInvite:()=>{invites++;},onManageContacts:(...args)=>{manages++;handlerArgs.push(args);},onCall:(...args)=>{callsStarted++;handlerArgs.push(args);}}))); }
 async function settle() { await act(async()=>{ await new Promise(resolve=>setTimeout(resolve,0)); }); }
 async function poll() { assert.ok(pollCallback); await act(async()=>{ pollCallback(); await Promise.resolve(); }); }
-async function click(name) { const buttons=[...host.querySelectorAll('button')];const b=buttons.find(b=>b.textContent.trim()===name)??buttons.find(b=>b.textContent.includes(name));assert.ok(b);await act(async()=>b.click()); }
+async function click(name) { const buttons=[...host.querySelectorAll('button')];const b=buttons.find(b=>b.getAttribute('aria-label')===name||b.textContent.trim()===name)??buttons.find(b=>b.textContent.includes(name));assert.ok(b);await act(async()=>b.click()); }
 async function input(text) { await act(async()=>{const el=host.querySelector('textarea');Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value').set.call(el,text);el.dispatchEvent(new window.Event('input',{bubbles:true}));}); }
 const posts=()=>calls.filter(c=>c.options?.method==='POST');
 const matchingCalls=fragment=>calls.filter(call=>String(call.url).includes(fragment));
 test.beforeEach(()=>{
-  calls=[];allowed=true;fail=false;hold=false;release=null;failParticipants=false;failMessageIds=new Set();holdMessageReads=false;messageReadReleases=[];pollCallback=null;invites=0;manages=0;callsStarted=0;
+  calls=[];allowed=true;fail=false;hold=false;release=null;failParticipants=false;failMessageIds=new Set();holdMessageReads=false;messageReadReleases=[];pollCallback=null;invites=0;manages=0;callsStarted=0;handlerArgs=[];
   window.setInterval=(callback)=>{pollCallback=callback;return 1;};window.clearInterval=()=>{};
   messages={11:[{id:3,senior_id:3,family_member_id:11,sender_role:'family',content:'另一位兒子測試留言',created_at:'2026-10-01T03:00:00Z'}],8:[{id:1,senior_id:3,family_member_id:8,sender_role:'family',content:'兒子測試留言',created_at:'2026-10-01T01:00:00Z'}],9:[{id:2,senior_id:3,family_member_id:9,sender_role:'family',content:'女兒測試留言',created_at:'2026-10-01T02:00:00Z'}]};
   globalThis.fetch=async(url,options)=>{
@@ -133,11 +133,29 @@ test('four dashboard sections keep family invitation, contact management and hon
   await act(async()=>host.querySelector('.family-chat-add-contact').click());assert.equal(manages,1);assert.equal(invites,1);
   await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('撥打電話')).click());
   assert.equal(callsStarted,1);
+  // A click event must never reach the call flow as a contact search query ("text.replace is not a function").
+  assert.deepEqual(handlerArgs,[[],[]]);
   await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('視訊通話')).click());
-  assert.match(host.querySelector('.family-contact-guidance').textContent,/視訊通話尚未開放.*不會顯示假的接通狀態/s);
+  // 11-28: video is a labelled simulation (like the simulated phone call): it needs a chosen family member, never reaches them,
+  // writes nothing, and closes cleanly.
+  assert.match(host.querySelector('.family-contact-guidance').textContent,/請先選擇家人.*模擬視訊.*不會真的連到家人/s);
+  assert.equal([...host.querySelectorAll('.family-contact-guidance button')].length,0);
   await act(async()=>host.querySelector('.family-chat-quick-person').click());
-  assert.match(host.querySelector('.family-contact-guidance').textContent,/測試甲的視訊通話尚未開放/);
+  assert.match(host.querySelector('.family-contact-guidance').textContent,/已選擇兒子測試甲/);
   assert.equal(host.querySelector('textarea'),null);
+  const writesBefore=calls.filter(c=>c.options?.method&&c.options.method!=='GET').length;
+  await click('開始視訊');
+  const video=document.querySelector('.demo-video-dialog');
+  assert.ok(video);
+  assert.match(video.textContent,/模擬視訊，不會真的連到家人.*兒子測試甲.*響鈴中/s);
+  assert.match(video.textContent,/這台裝置沒有可用的鏡頭/);
+  await act(async()=>[...video.querySelectorAll('button')].find(b=>b.textContent.includes('模擬接通')).click());
+  assert.match(document.querySelector('.demo-video-status').textContent,/通話中 00:00/);
+  await act(async()=>[...document.querySelectorAll('.demo-video-dialog button')].find(b=>b.textContent.trim()==='掛斷').click());
+  assert.match(document.querySelector('.demo-video-dialog').textContent,/沒有留下通話紀錄/);
+  await act(async()=>[...document.querySelectorAll('.demo-video-dialog button')].find(b=>b.textContent.trim()==='完成').click());
+  assert.equal(document.querySelector('.demo-video-dialog'),null);
+  assert.equal(calls.filter(c=>c.options?.method&&c.options.method!=='GET').length,writesBefore);
   await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('傳送訊息')).click());
   await act(async()=>host.querySelector('.family-chat-quick-person').click());
   assert.ok(host.querySelector('textarea'));

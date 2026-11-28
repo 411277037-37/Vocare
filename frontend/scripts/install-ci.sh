@@ -3,6 +3,12 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# Native macOS integration does not provide Linux flock/timeout/procfs.
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  cd "${script_dir}/.."
+  exec npm ci
+fi
+
 if [[ "${SITES_ENV_READY:-}" != "1" ]]; then
   exec "${script_dir}/sites-env.sh" -- "$0" "$@"
 fi

@@ -20,5 +20,5 @@ export function matchContacts<T extends { name: string; relationship: string; is
   ));
 }
 
-export const CALL_STATUS_LABELS = { initiated: "已建立", ringing: "Demo 響鈴中", connected: "Demo 接通中", ended: "已結束", cancelled: "已取消", failed: "失敗" } as const;
+export const CALL_STATUS_LABELS = { initiated: "已建立", ringing: "響鈴中", connected: "通話中", ended: "已結束", cancelled: "已取消", failed: "失敗" } as const;
 export const CALL_SOURCE_LABELS = { button: "按鈕", voice: "語音", emergency: "緊急選項" } as const;

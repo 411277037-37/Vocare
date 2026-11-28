@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Utensils,
 } from "lucide-react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { ApiFamilyLink, ApiMedication, ApiMedicationRecord, DailySummary, WeeklyTrendDay, WeeklyTrendSummary } from "./vocare-api";
 
 export type FamilyHealthMedicine = {
@@ -32,6 +32,8 @@ type LoadState = "loading" | "success" | "error";
 
 type FamilyHealthCenterProps = {
   permissions: ApiFamilyLink | null;
+  /** Health noted in the senior's conversations with VoCare (its own loading and permission states). */
+  conversationNotes?: ReactNode;
   permissionState: "loading" | "ready" | "error";
   medicationLoadState: LoadState;
   dailySummaryLoadState: LoadState;
@@ -163,7 +165,7 @@ function WeeklyTrend({ trend, state, authorized }: { trend: WeeklyTrendSummary |
 }
 
 export function FamilyHealthCenter({
-  permissions, permissionState, medicationLoadState, dailySummaryLoadState, weeklyTrendLoadState,
+  permissions, permissionState, medicationLoadState, dailySummaryLoadState, weeklyTrendLoadState, conversationNotes,
   medicines, medicationPlans, dailySummary, weeklyTrend, medicationSaving,
   onAddMedication, onEditMedication, onDisableMedication, onRetry,
 }: FamilyHealthCenterProps) {
@@ -202,6 +204,8 @@ export function FamilyHealthCenter({
       <section className="panel family-health-today-medication" aria-labelledby="family-health-today-medication-title"><header><p className="eyebrow">TODAY&apos;S MEDICATION</p><h2 id="family-health-today-medication-title">今日用藥</h2><p>依預定時間排列；未到時間不會被標示為漏服。</p></header>{healthAuthorized ? <MedicationList medicines={medicines} state={medicationLoadState} /> : <div className="family-health-state"><ShieldCheck aria-hidden="true" /><div><strong>未獲授權查看健康與用藥</strong><p>請由長者本人調整分享設定。</p></div></div>}</section>
       <section className="panel family-health-today-life" aria-labelledby="family-health-today-life-title"><header><p className="eyebrow">TODAY&apos;S LIFE STATUS</p><h2 id="family-health-today-life-title">今日生活回報</h2><p>僅顯示本人實際回報，不推測健康狀態。</p></header><LifeSummary summary={dailySummary} state={dailySummaryLoadState} authorized={lifeAuthorized} /></section>
     </div>
+
+    {conversationNotes}
 
     <section className="family-health-plans medication-plans panel" aria-label="有效用藥計畫">
       <header><div><p className="eyebrow">ACTIVE MEDICATION PLANS</p><h2>有效用藥計畫</h2><p>編輯與停用沿用原有安全流程；歷史服藥紀錄會保留。</p></div></header>

@@ -1,0 +1,1056 @@
+/*
+ * 真人陪伴 home screen: the VoCare 陪伴員 fills the screen like a video call.
+ * Words sit on soft light veils (dark ink, not white on a bright room); controls are frosted glass.
+ * Every button here leads to a real page or action; texts are ≥16px.
+ */
+.app-shell.elder-mode {
+  --avatar-dock-item: clamp(126px, 9.5vw, 166px);
+  --avatar-dock-house: 184px;
+  --avatar-dock-padding-inline: 36px;
+  --avatar-dock-bottom: clamp(18px, 4.2vh, 44px);
+  --avatar-dock-icon-height: 46px;
+  --avatar-dock-label-gap: 4px;
+  --avatar-dock-padding-top: 16px;
+  --avatar-dock-padding-bottom: 14px;
+  --avatar-dock-label-size: 1.05rem;
+  --avatar-dock-label-line-height: 1.2;
+  --avatar-help-size: 90px;
+  --avatar-help-rim: 5px;
+  --avatar-help-gap: 27px;
+  --avatar-help-bottom: calc(var(--avatar-dock-bottom) + 115px);
+  --ch-glass-strong: rgba(255, 255, 255, .8);
+  --ch-gutter: clamp(20px, 3.4vw, 64px);
+}
+
+.companion-screen.is-avatar {
+  --ch-ink: #263042;
+  --ch-ink-soft: #4a5466;
+  --ch-navy: #34466e;
+  --ch-navy-deep: #27365a;
+  --ch-navy-soft: #e8ecf5;
+  --ch-icon: #46577d;
+  --ch-accent: var(--ch-navy);
+  --ch-accent-soft: var(--ch-navy-soft);
+  --ch-glass: rgba(255, 255, 255, .64);
+  --ch-glass-line: rgba(255, 255, 255, .82);
+  --ch-shadow: 0 18px 44px rgba(38, 48, 66, .14);
+  background: #efe9e2;
+  color: var(--ch-ink);
+}
+
+/* The person, edge to edge. The live Anam picture lands in the same box and is framed the same way. */
+.avatar-scene { position: absolute; inset: 0; overflow: hidden; }
+.avatar-scene-room { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(30px) saturate(.9) brightness(1.04); }
+/* Anam pictures are 3:2. Full height keeps the face life-sized instead of blown up; the sides melt into the blur. */
+.avatar-scene-person { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 3 / 2; transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+.avatar-scene-person > img,
+.avatar-scene-person > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar-scene-person > video { opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.avatar-scene-person > video.is-ready { opacity: 1; }
+.avatar-scene-loading { position: absolute; top: 45%; left: 50%; margin: 0; transform: translate(-50%, -50%); color: var(--ch-ink-soft); font-size: 1.15rem; }
+.avatar-scene-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(250, 246, 241, .9) 0%, rgba(250, 246, 241, .66) 17%, rgba(250, 246, 241, .2) 31%, rgba(250, 246, 241, 0) 40%),
+    linear-gradient(180deg, rgba(250, 247, 243, .62) 0%, rgba(250, 247, 243, 0) 17%),
+    linear-gradient(0deg, rgba(246, 242, 238, .5) 0%, rgba(246, 242, 238, 0) 24%),
+    linear-gradient(270deg, rgba(244, 243, 247, .32) 0%, rgba(244, 243, 247, 0) 26%);
+}
+
+/* Top bar: brand on the left; call and notices beside the account entry (which stays where it always is). */
+.avatar-top { position: absolute; z-index: 9; top: clamp(16px, 2.4vw, 32px); left: var(--ch-gutter); right: var(--ch-gutter); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.avatar-top > * { pointer-events: auto; }
+.avatar-brand { display: flex; align-items: center; gap: 12px; color: var(--ch-ink); }
+.avatar-brand img { width: clamp(40px, 3vw, 50px); height: auto; filter: drop-shadow(0 4px 10px rgba(77, 103, 159, .2)); }
+.avatar-brand strong { color: var(--ch-navy); font-size: clamp(1.6rem, 2.2vw, 2.1rem); font-weight: var(--font-weight-title); letter-spacing: -.02em; }
+.avatar-brand span { margin-left: 8px; padding-left: 20px; border-left: 2px solid rgba(38, 48, 66, .22); color: var(--ch-ink-soft); font-size: clamp(1.05rem, 1.25vw, 1.3rem); letter-spacing: .12em; }
+/* The round account avatar is 64px wide; the call and notice buttons sit just left of it.
+ * All three line up with the brand on the left and with the page's right gutter (the 生活助手 edge). */
+.avatar-top-actions { position: fixed; top: clamp(16px, 2.4vw, 32px); right: calc(clamp(20px, 3.4vw, 64px) + 64px + 14px); display: flex; gap: 14px; }
+/* Call and notices: plain white circles with thin near-black outline icons; the notice count is a navy dot on the corner. */
+/* Top row: frosted glass at 50% white so the room shows through; the icons stay deep navy. */
+.avatar-round { position: relative; width: 64px; height: 64px; border: 1px solid rgba(255, 255, 255, .75); border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .5); box-shadow: 0 10px 24px rgba(38, 48, 66, .11), 0 1px 3px rgba(38, 48, 66, .06); backdrop-filter: blur(16px) saturate(1.2); color: #2b3550; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.avatar-round svg { width: 28px; height: 28px; stroke-width: 1.8; }
+.avatar-round:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .7); box-shadow: 0 14px 30px rgba(38, 48, 66, .15), 0 1px 3px rgba(38, 48, 66, .06); }
+.avatar-round-badge { position: absolute; top: -9px; right: -9px; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 999px; display: grid; place-items: center; background: var(--ch-navy, #34466e); box-shadow: 0 6px 14px rgba(39, 54, 90, .35); color: #fff; font-size: 1rem; font-weight: var(--font-weight-title); line-height: 1; }
+
+.account-menu:has(+ .app-shell .companion-screen) { top: clamp(16px, 2.4vw, 32px); right: clamp(20px, 3.4vw, 64px); }
+
+/* Greeting on the left. */
+.avatar-hello { position: absolute; z-index: 8; left: calc(var(--ch-gutter) + 48px); top: clamp(160px, 25vh, 280px); width: min(31vw, 460px); }
+.avatar-hello h1 { margin: 0; color: var(--ch-ink); font-family: var(--font-vocare-serif); font-size: clamp(2.6rem, 4.1vw, 4.2rem); font-weight: var(--font-weight-title); line-height: 1.22; letter-spacing: .02em; text-shadow: 0 2px 18px rgba(255, 255, 255, .8); }
+.avatar-hello-swash { display: block; width: clamp(120px, 11vw, 180px); height: auto; margin: 14px 0 18px; overflow: visible; }
+.avatar-hello-swash path { fill: none; stroke: #7d8fb8; stroke-width: 2.4; stroke-linecap: round; opacity: .75; }
+.avatar-hello > p { margin: 0; color: #343e50; font-size: clamp(1.15rem, 1.45vw, 1.45rem); line-height: 1.75; text-shadow: 0 1px 12px rgba(255, 255, 255, .9); }
+.avatar-wake-note { margin-top: 18px !important; width: fit-content; padding: 8px 16px; border: 1px solid var(--ch-glass-line); border-radius: 999px; display: flex; align-items: center; gap: 10px; background: var(--ch-glass-strong); box-shadow: 0 10px 26px rgba(38, 48, 66, .1); backdrop-filter: blur(12px); color: #2f5a46 !important; font-size: 1.05rem !important; line-height: 1.4 !important; }
+.avatar-wake-note i { width: 10px; height: 10px; border-radius: 50%; background: #3f8a5f; box-shadow: 0 0 0 4px rgba(63, 138, 95, .18); animation: avatar-wake-pulse 1.8s ease-in-out infinite; }
+@keyframes avatar-wake-pulse { 50% { box-shadow: 0 0 0 8px rgba(63, 138, 95, 0); } }
+
+/* 生活助手 sits in the top row, left of call / notices / avatar; the four shortcuts slide out beneath, on the right. */
+.avatar-assist { pointer-events: none; position: absolute; z-index: 8; right: var(--ch-gutter); top: clamp(16px, 2.4vw, 32px); width: clamp(300px, 23vw, 390px); display: flex; flex-direction: column; align-items: flex-end; gap: clamp(12px, 1.9vh, 18px); }
+.avatar-assist > * { pointer-events: auto; }
+.avatar-assist-toggle { min-height: 64px; margin-right: calc(3 * 64px + 3 * 14px); padding: 0 14px 0 18px; border: 1px solid rgba(255, 255, 255, .75); border-radius: 999px; display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .5); box-shadow: 0 10px 24px rgba(38, 48, 66, .11), 0 1px 3px rgba(38, 48, 66, .06); backdrop-filter: blur(16px) saturate(1.2); color: var(--ch-ink); cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease; }
+.avatar-assist-toggle:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .7); box-shadow: 0 14px 30px rgba(38, 48, 66, .15), 0 1px 3px rgba(38, 48, 66, .06); }
+.avatar-assist-toggle[aria-expanded="true"] { border-color: var(--ch-navy); }
+.avatar-assist-icon { width: 26px; height: 26px; flex: 0 0 auto; color: var(--ch-navy); }
+.avatar-assist-toggle strong { font-size: 1.2rem; letter-spacing: .02em; white-space: nowrap; }
+.avatar-assist-chevron { width: 22px; height: 22px; flex: 0 0 auto; margin-left: 0; color: var(--ch-navy); stroke-width: 2.2; transition: transform .25s ease; }
+.avatar-assist-toggle[aria-expanded="true"] .avatar-assist-chevron { transform: rotate(-90deg); }
+.avatar-shortcuts { width: 100%; display: grid; gap: clamp(12px, 1.9vh, 22px); }
+.avatar-shortcuts[hidden] { display: none; }
+.avatar-shortcuts > .avatar-shortcut { animation: avatar-assist-in .32s cubic-bezier(.2, .8, .2, 1) backwards; }
+.avatar-shortcuts > .avatar-shortcut:nth-child(2) { animation-delay: .05s; }
+.avatar-shortcuts > .avatar-shortcut:nth-child(3) { animation-delay: .1s; }
+.avatar-shortcuts > .avatar-shortcut:nth-child(4) { animation-delay: .15s; }
+@keyframes avatar-assist-in { from { opacity: 0; transform: translateX(18px); } }
+.avatar-shortcut { min-height: clamp(84px, 10.4vh, 100px); padding: 12px 18px 12px 14px; border: 1px solid var(--ch-glass-line); border-radius: 28px; display: grid; grid-template-columns: 60px minmax(0, 1fr) 24px; align-items: center; gap: 16px; background: var(--ch-glass); box-shadow: var(--ch-shadow), inset 0 1px 0 rgba(255, 255, 255, .9); backdrop-filter: blur(18px) saturate(1.15); color: var(--ch-ink); text-align: left; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+.avatar-shortcut:hover { transform: translateX(-4px); background: var(--ch-glass-strong); box-shadow: 0 22px 50px rgba(38, 48, 66, .18), inset 0 1px 0 #fff; }
+.avatar-shortcut-icon { width: 60px; height: 60px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(160deg, #fff 0%, #eef2f9 100%); box-shadow: 0 6px 16px rgba(77, 103, 159, .14); color: var(--ch-accent); }
+.avatar-shortcut-icon svg { width: 30px; height: 30px; stroke-width: 1.8; }
+.avatar-shortcut-copy { min-width: 0; display: grid; gap: 4px; }
+.avatar-shortcut-copy strong { font-size: clamp(1.2rem, 1.45vw, 1.42rem); letter-spacing: .04em; }
+.avatar-shortcut-copy small { overflow: hidden; color: var(--ch-ink-soft); font-size: clamp(1rem, 1.05vw, 1.1rem); line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.avatar-shortcut-chevron { width: 24px; height: 24px; color: #5d6a80; }
+
+/* Bottom dock: a frosted white pill; five slots split by hairlines; 開始對話 is a dark house-shaped key whose
+ * roof rises above the bar. The other buttons are navy icons with a word under each. */
+.avatar-dock-row { display: contents; }
+.avatar-dock {
+  --dock-pt: var(--avatar-dock-padding-top);
+  --dock-item: var(--avatar-dock-item);
+  --house-w: var(--avatar-dock-house);
+  --dock-icon: #1d2b5c;
+  --dock-active: #1d2b5c;
+  position: absolute; z-index: 9; left: 50%; bottom: var(--avatar-dock-bottom); transform: translateX(-50%);
+  padding: var(--dock-pt) var(--avatar-dock-padding-inline) var(--avatar-dock-padding-bottom); display: flex; align-items: flex-end; isolation: isolate;
+}
+/* The whole bar is 80% white (no frosting), with one soft shadow. */
+.avatar-dock-plate { position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 1px solid rgba(255, 255, 255, .8); border-radius: 999px; background: rgba(255, 255, 255, .8); box-shadow: 0 18px 40px rgba(29, 43, 92, .14), 0 2px 6px rgba(29, 43, 92, .06); }
+/* Hairlines between the slots. */
+:is(.avatar-dock, .home-call-controls) > :not(.avatar-dock-plate) + :not(.avatar-dock-plate)::before { content: ""; position: absolute; left: 0; top: var(--dock-divider-top, 50%); width: 1px; height: 44px; transform: translateY(-50%); background: rgba(29, 43, 92, .12); pointer-events: none; }
+.avatar-dock-item { position: relative; }
+.avatar-dock-item, .avatar-dock-item > summary { width: var(--dock-item); padding: 0; border: 0; display: grid; justify-items: center; gap: var(--avatar-dock-label-gap); background: none; color: var(--ch-ink); cursor: pointer; list-style: none; }
+.avatar-dock-item > summary::-webkit-details-marker { display: none; }
+details.avatar-dock-item { display: block; }
+.avatar-dock-item span { width: 58px; height: var(--avatar-dock-icon-height); border-radius: 16px; display: grid; place-items: center; color: var(--dock-icon); transition: background .18s ease, color .18s ease; }
+.avatar-dock-item span svg { width: 30px; height: 30px; stroke-width: 1.9; }
+.avatar-dock-item small { color: var(--dock-icon); font-size: var(--avatar-dock-label-size); font-weight: var(--font-weight-title); line-height: var(--avatar-dock-label-line-height); white-space: nowrap; letter-spacing: .02em; }
+.avatar-dock-item:hover > span, .avatar-dock-item > summary:hover > span { background: rgba(29, 43, 92, .07); }
+.avatar-dock-item[aria-pressed="true"] > span, .avatar-dock-item[open] > summary > span { background: rgba(29, 43, 92, .1); }
+/* 開始對話: use the same bottom offset for the house, wave and label. */
+.avatar-greeting {
+  --house-h: calc(var(--house-w) * 246 / 296);
+  --house-bottom: -8px;
+  --house-label-position: .19;
+  position: relative;
+  align-self: stretch;
+  width: calc(var(--house-w) + 20px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+/* The wave sits in the roof and the word in the body; both are placed on the house, so the bar keeps its height. */
+.avatar-greeting > :not(svg) { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); transition: transform .18s ease; }
+.avatar-greeting-house { position: absolute; left: 50%; bottom: var(--house-bottom); width: var(--house-w); height: var(--house-h); transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 10px 18px rgba(16, 24, 64, .26)) drop-shadow(0 2px 4px rgba(16, 24, 64, .14)); transition: transform .18s ease; }
+/* The rim is drawn under the fill, so only its outer half shows — a soft, half-clear white edge around the roof. */
+.avatar-greeting-house path { fill: #0f1849; stroke: rgba(255, 255, 255, .5); stroke-width: 12; stroke-linejoin: round; paint-order: stroke fill; }
+.avatar-greeting:hover .avatar-greeting-house { transform: translate(-50%, -3px); }
+.avatar-greeting:hover > :not(svg) { transform: translate(-50%, -3px); }
+.avatar-greeting:focus-visible { outline: none; }
+.avatar-greeting:focus-visible .avatar-greeting-house { outline: 3px solid #5b77b8; outline-offset: 4px; border-radius: 24px; }
+.avatar-greeting strong { bottom: calc(var(--house-bottom) + var(--house-h) * var(--house-label-position)); font-size: 1.2rem; line-height: 1.2; letter-spacing: .04em; white-space: nowrap; }
+.avatar-greeting-wave { bottom: calc(var(--house-bottom) + var(--house-h) * .447); height: calc(var(--house-h) * .221); display: flex; align-items: center; gap: calc(var(--house-w) * .03); }
+.avatar-greeting-wave i { width: calc(var(--house-w) * .03); min-width: 3px; border-radius: 999px; background: #fff; }
+.avatar-greeting-wave i:nth-child(1), .avatar-greeting-wave i:nth-child(5) { height: 36%; opacity: .75; }
+.avatar-greeting-wave i:nth-child(2), .avatar-greeting-wave i:nth-child(4) { height: 70%; opacity: .92; }
+.avatar-greeting-wave i:nth-child(3) { height: 100%; }
+.avatar-greeting:hover .avatar-greeting-wave i { animation: avatar-wave .9s ease-in-out infinite; }
+.avatar-greeting:hover .avatar-greeting-wave i:nth-child(2n) { animation-delay: .15s; }
+@keyframes avatar-wave { 50% { transform: scaleY(.55); } }
+
+/* 更換角色: drawn face or this one, and which 陪伴員. Opens upward, clear of the house's roof. */
+.avatar-dock-menu { position: absolute; right: -12px; bottom: calc(100% + 40px); width: 280px; max-height: min(60vh, 460px); overflow-y: auto; padding: 14px; border: 1px solid rgba(38, 48, 66, .1); border-radius: 22px; display: grid; gap: 8px; background: #fffdfa; box-shadow: 0 22px 50px rgba(38, 48, 66, .22); text-align: left; }
+.avatar-dock-menu > p { margin: 4px 6px 0; color: var(--ch-ink-soft); font-size: 1rem; font-weight: var(--font-weight-action); }
+.avatar-mode-switch { padding: 4px; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #f1f0ee; }
+.avatar-mode-switch > button { min-height: 48px; border: 0; border-radius: 12px; background: transparent; color: var(--ch-ink); font: inherit; font-size: 1.05rem; font-weight: var(--font-weight-action); }
+.avatar-mode-switch > button[aria-pressed="true"] { background: var(--ch-accent); color: #fff; }
+.avatar-role-list { display: grid; gap: 4px; }
+.avatar-role-list > button { min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: transparent; color: var(--ch-ink); font: inherit; font-size: 1.05rem; text-align: left; }
+.avatar-role-list > button:hover { background: #f4f2ef; }
+.avatar-role-list > button[aria-pressed="true"] { background: var(--ch-accent-soft); color: var(--ch-navy); font-weight: var(--font-weight-action); }
+.avatar-role-list > button svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+/* 我需要幫助: a red siren on translucent white. */
+.face-help-button.avatar-help-button {
+  --avatar-help-content-size: calc(var(--avatar-help-size) - 2 * var(--avatar-help-rim));
+  width: var(--avatar-help-size);
+  height: var(--avatar-help-size);
+  min-width: 0;
+  min-height: 0;
+  transform: none;
+  padding: 0;
+  border: var(--avatar-help-rim) solid currentColor;
+  border-radius: calc(var(--avatar-help-content-size) * .3 + var(--avatar-help-rim));
+  display: grid;
+  grid-template-columns: none;
+  place-items: center;
+  background: var(--ch-glass-strong);
+  box-shadow: 0 10px 22px rgba(29, 43, 92, .14);
+  color: #b92329;
+  backdrop-filter: none;
+  transition: box-shadow .18s ease, background-color .18s ease;
+}
+.face-help-button.avatar-help-button:hover {
+  transform: none;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 14px 28px rgba(29, 43, 92, .18);
+}
+.face-help-button.avatar-help-button > svg {
+  width: calc(var(--avatar-help-content-size) * .66);
+  height: calc(var(--avatar-help-content-size) * .66);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  stroke-width: 1.8;
+}
+
+@media (width > 960px) {
+  .companion-screen.is-avatar:not(.is-talking) .avatar-dock-row {
+    position: absolute;
+    z-index: 9;
+    inset: auto 0 var(--avatar-dock-bottom);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    pointer-events: none;
+  }
+  .companion-screen.is-avatar:not(.is-talking) .avatar-dock {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    transform: none;
+    pointer-events: auto;
+  }
+  /* Align the outside of the button border with the dock. */
+  .avatar-dock-row > .avatar-help-button {
+    position: relative;
+    inset: auto;
+    grid-column: 3;
+    justify-self: start;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1;
+    margin-left: var(--avatar-help-gap);
+    pointer-events: auto;
+  }
+  .home-companion-dialog > .avatar-help-button {
+    /* Match the home dock's footprint even when the call toolbar changes height. */
+    --home-dock-half-width: calc(2 * var(--avatar-dock-item) + (var(--avatar-dock-house) + 20px) / 2 + var(--avatar-dock-padding-inline));
+    --home-dock-height: calc(var(--avatar-dock-padding-top) + var(--avatar-dock-icon-height) + var(--avatar-dock-label-gap) + var(--avatar-dock-label-size) * var(--avatar-dock-label-line-height) + var(--avatar-dock-padding-bottom));
+    inset: auto auto var(--avatar-dock-bottom) calc(50% + var(--home-dock-half-width) + var(--avatar-help-gap));
+    width: auto;
+    height: var(--home-dock-height);
+    aspect-ratio: 1;
+  }
+}
+
+.companion-screen.is-avatar :focus-visible { outline: 4px solid #33508a; outline-offset: 4px; }
+
+/* 通知中心, after the reference: a white card; 全部 / 未讀 as a small segmented switch; full-width rows split by
+ * hairlines — round avatar with a small badge, who (bold) + when, what happened (the thing in bold), a grey
+ * two-line preview, and a green dot on unread rows. */
+.notice-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(30, 36, 48, .18); animation: notice-fade .2s ease both; }
+.notice-center { --notice-pad: 24px; position: absolute; top: calc(clamp(16px, 2.4vw, 32px) + 80px); right: clamp(20px, 3.4vw, 64px); width: min(460px, calc(100vw - 32px)); max-height: min(660px, calc(100vh - 120px)); padding: 0; border: 1px solid #ececee; border-radius: 28px; display: flex; flex-direction: column; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(17, 19, 24, .18), 0 4px 12px rgba(17, 19, 24, .05); color: #111318; animation: notice-drop .22s cubic-bezier(.2, .8, .2, 1) both; }
+.notice-center:focus { outline: none; }
+.notice-center :focus-visible { outline: 3px solid #5b77b8; outline-offset: -3px; }
+@keyframes notice-fade { from { opacity: 0; } }
+@keyframes notice-drop { from { opacity: 0; transform: translateY(-8px); } }
+.notice-head { display: flex; align-items: center; gap: 10px; padding: 18px 16px 18px var(--notice-pad); border-bottom: 1px solid #ececee; }
+.notice-head h2 { flex: 1; margin: 0; color: #111318; font-size: 1.35rem; font-weight: var(--font-weight-title); letter-spacing: .01em; }
+.notice-tabs { display: flex; gap: 2px; }
+.notice-tabs > button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; display: flex; align-items: center; gap: 6px; background: none; color: #6b7280; font: inherit; font-size: 1.05rem; font-weight: var(--font-weight-action); cursor: pointer; }
+.notice-tabs > button:hover { color: #111318; }
+.notice-tabs > button[aria-pressed="true"] { background: #f1f1f3; color: #111318; }
+.notice-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: #22a559; color: #fff; font-size: 1rem; line-height: 1; }
+.notice-close { width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 12px; display: grid; place-items: center; background: none; color: #6b7280; cursor: pointer; }
+.notice-close:hover { background: #f1f1f3; color: #111318; }
+.notice-close svg { width: 22px; height: 22px; stroke-width: 1.9; }
+/* Rows. */
+.notice-body { min-height: 0; overflow-y: auto; }
+.notice-list { margin: 0; padding: 0; list-style: none; }
+.notice-list > li + li { border-top: 1px solid #ececee; }
+.notice-item { width: 100%; padding: 22px 22px 22px var(--notice-pad); border: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr) 12px; align-items: start; gap: 18px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .16s ease; }
+.notice-item:hover { background: #fafafb; }
+.notice-item-face { position: relative; width: 56px; height: 56px; }
+.notice-item .notice-item-avatar.profile-avatar { width: 56px; height: 56px; border: 0; background: #e8ecf5; color: #34466e; font-size: 1.2rem; font-weight: var(--font-weight-title); }
+.notice-item-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
+.notice-item-icon.is-medication { background: #fbecf4; color: #b0407e; }
+.notice-item-icon.is-reminder { background: #e9effc; color: #3b62c4; }
+.notice-item-icon svg { width: 26px; height: 26px; stroke-width: 1.9; }
+.notice-item-badge { position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; border: 2.5px solid #fff; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.notice-item-badge svg { width: 13px; height: 13px; stroke-width: 2.6; }
+.notice-item-badge.is-message { background: #7c5cf0; }
+.notice-item-badge.is-done { background: #22a559; }
+.notice-item-badge.is-missed { background: #ef5b37; }
+.notice-item-badge.is-waiting { background: #c49a12; }
+.notice-item-copy { min-width: 0; display: grid; gap: 6px; }
+.notice-item-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.notice-item-top strong { color: #111318; font-size: 1.15rem; font-weight: var(--font-weight-title); }
+.notice-item-top small { color: #9ca3af; font-size: 1rem; }
+.notice-item-action { color: #4b5563; font-size: 1.1rem; line-height: 1.45; }
+.notice-item-action b { margin: 0 .2em; color: #111318; font-weight: var(--font-weight-title); }
+.notice-item-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: #6b7280; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
+.notice-item-dot { width: 11px; height: 11px; margin-top: 8px; border-radius: 50%; background: #22a559; }
+.notice-empty { margin: 36px var(--notice-pad); color: #4b5563; font-size: 1.05rem; text-align: center; }
+.notice-empty p { margin: 0 0 12px; }
+.notice-empty button { min-height: 48px; padding: 0 20px; border: 1px solid #e3e5e8; border-radius: 14px; background: #fff; color: #111318; font: inherit; font-size: 1.05rem; cursor: pointer; }
+/* Footer: 全部標為已讀 / 查看所有通知. */
+.notice-foot { display: flex; border-top: 1px solid #ececee; }
+.notice-foot > button { flex: 1; min-height: 56px; padding: 0 16px; border: 0; background: none; color: #111318; font: inherit; font-size: 1.05rem; font-weight: var(--font-weight-action); cursor: pointer; }
+.notice-foot > button + button { border-left: 1px solid #ececee; }
+.notice-foot > button:hover:not(:disabled) { background: #fafafb; }
+.notice-foot > button:disabled { color: #9ca3af; cursor: default; }
+.notice-center .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Companion dialog opened from the dashboard. */
+.agent-companion-overlay {
+  --agent-dialog-inset: clamp(10px, 3vw, 22px);
+  padding: var(--agent-dialog-inset);
+  background: rgba(25, 35, 53, .43);
+  backdrop-filter: blur(8px);
+}
+.voice-dialog.with-companion {
+  --agent-surface: #fffdf9;
+  --agent-ink: #26344d;
+  --agent-muted: #526074;
+  --agent-action: #304665;
+  --agent-tint: #edf2f8;
+  --agent-line: #dce3ec;
+  --agent-padding: clamp(15px, 3vw, 24px);
+  width: min(600px, 100%);
+  max-height: calc(100dvh - 2 * var(--agent-dialog-inset));
+  padding: var(--agent-padding);
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: clamp(22px, 4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  background: var(--agent-surface);
+  color: var(--agent-ink);
+  box-shadow: 0 28px 72px rgba(24, 35, 53, .24), 0 4px 16px rgba(24, 35, 53, .1);
+  overscroll-behavior: contain;
+}
+.voice-dialog.with-companion > * { flex: none; order: 2; }
+.voice-dialog.with-companion > .agent-companion { order: 0; margin-bottom: 18px; }
+.voice-dialog.with-companion > .assistant-reply {
+  order: 1;
+  margin: 0 0 18px;
+  border: 1px solid var(--agent-line);
+  background: var(--agent-tint);
+}
+.agent-companion-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.agent-companion-heading strong { display: block; font-size: 1.1rem; line-height: 1.3; }
+.agent-companion-heading small { display: block; margin-top: 3px; color: var(--agent-muted); font-size: .875rem; line-height: 1.45; }
+.agent-companion-heading .dialog-close {
+  position: static;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--agent-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--agent-action);
+}
+.agent-companion-heading .dialog-close:hover { background: var(--agent-tint); }
+.agent-companion-heading .dialog-close svg { width: 20px; height: 20px; }
+.agent-companion-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.15 / 1;
+  max-height: min(252px, 36dvh);
+  overflow: hidden;
+  border-radius: clamp(15px, 3vw, 21px);
+  background: linear-gradient(135deg, #eee5da, #d9e0e7);
+}
+.agent-companion-frame > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.agent-companion-frame > video { opacity: 0; transition: opacity .4s ease; }
+.agent-companion.is-ready .agent-companion-frame > video { opacity: 1; }
+.voice-dialog.with-companion > h2 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2rem); line-height: 1.25; }
+.voice-dialog.with-companion > .dialog-lead {
+  max-width: 31em;
+  margin: 7px auto 0;
+  color: var(--agent-muted);
+  font-size: .95rem;
+  text-wrap: pretty;
+}
+.voice-dialog.with-companion .agent-mic-off > p { margin-top: 10px; color: var(--agent-muted); font-size: .875rem; }
+.voice-dialog.with-companion .listen-button {
+  align-self: center;
+  width: fit-content;
+  min-width: min(100%, 13rem);
+  max-width: 100%;
+  min-height: 52px;
+  margin: 16px auto 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--agent-action);
+  color: #fff;
+}
+.voice-dialog.with-companion .listen-button svg { flex: none; width: 21px; height: 21px; }
+.voice-dialog.with-companion .listen-button:not(:disabled):hover { background: #203550; }
+.voice-dialog.with-companion .listen-button:disabled { background: var(--agent-tint); color: var(--agent-muted); cursor: not-allowed; }
+.voice-dialog.with-companion > [role="status"] { margin: 0; }
+.voice-dialog.with-companion > [role="status"]:not(:empty) { margin-top: 10px; color: var(--agent-muted); }
+.voice-dialog.with-companion .agent-input-bar {
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 6px;
+  border: 1px solid var(--agent-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 var(--agent-padding) 0 var(--agent-surface);
+}
+.voice-dialog.with-companion .agent-input-bar:focus-within {
+  border-color: #7d94b3;
+  box-shadow: 0 0 0 3px #e5edf7, 0 var(--agent-padding) 0 var(--agent-surface);
+}
+.voice-dialog.with-companion .agent-input-bar textarea { min-height: 50px; padding: 8px 9px; border: 0; background: transparent; color: var(--agent-ink); font-size: 1rem; }
+.voice-dialog.with-companion .agent-input-bar textarea::placeholder { color: var(--agent-muted); }
+.voice-dialog.with-companion .agent-input-bar textarea:focus { outline: none; }
+.voice-dialog.with-companion .agent-input-bar button { min-width: 0; min-height: 46px; padding-inline: 12px; border-radius: 14px; background: var(--agent-action); }
+.voice-dialog.with-companion .agent-input-bar button:disabled { opacity: 1; background: var(--agent-tint); color: var(--agent-muted); }
+.voice-dialog.with-companion button:focus-visible { outline: 2px solid #45628b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .agent-companion-frame > video { transition: none; }
+}
+
+/* While talking it is just her and the conversation, like a video call. */
+.avatar-hello, .avatar-assist, .avatar-dock { transition: opacity .3s ease, visibility .3s; }
+.companion-screen.is-talking :is(.avatar-hello, .avatar-assist, .avatar-dock) { opacity: 0; visibility: hidden; }
+
+.home-companion-overlay {
+  --call-bottom: max(clamp(12px, 4.2vh, 44px), env(safe-area-inset-bottom));
+  --chat-bottom: calc(var(--call-bottom) + 118px);
+  padding: 8px clamp(8px, 2.4vw, 32px) var(--call-bottom);
+  place-items: end center;
+  background: transparent;
+  backdrop-filter: none;
+}
+.voice-dialog.home-companion-dialog {
+  --call-ink: #1d2b5c;
+  width: min(852px, 100%);
+  max-height: calc(100dvh - var(--call-bottom) - 8px);
+  display: grid;
+  grid-template-rows: minmax(0, auto) auto;
+  /* Clear the raised telephone icon and its focus outline. */
+  gap: 26px;
+  overflow: visible;
+  color: var(--call-ink);
+}
+.home-companion-dialog > .avatar-help-button { position: fixed; }
+.home-call-details {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-inline: 4px;
+  overflow-y: auto;
+}
+.home-call-details .home-call-status,
+.home-call-details .assistant-heard,
+.home-call-details .assistant-reply,
+.home-call-volume {
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, .8);
+  background: rgba(255, 253, 251, .93);
+  color: var(--call-ink);
+}
+.home-call-details .home-call-status,
+.home-call-details .assistant-heard {
+  padding: 6px 14px;
+  border-radius: 18px;
+  font-size: 1rem;
+  text-align: center;
+}
+.home-call-details .assistant-reply {
+  width: min(620px, 100%);
+  padding-block: .65rem;
+}
+.home-call-details .assistant-reply > p:first-child { margin-top: 0; }
+.home-call-details .confirm-buttons { margin: 0; width: min(620px, 100%); }
+.home-call-chat {
+  --chat-top: calc(clamp(16px, 2.4vw, 32px) + 76px);
+  position: fixed;
+  z-index: 2;
+  top: var(--chat-top);
+  right: var(--ch-gutter);
+  width: clamp(334px, 25vw, 408px);
+  height: min(560px, calc(100dvh - var(--chat-top) - var(--chat-bottom)));
+  /* 11-27 整塊改版: a plain white card — a quiet header, a pale message area with bubbles, a white footer for the input capsule. */
+  overflow: hidden;
+  border: 1px solid rgba(52, 70, 110, .1);
+  border-radius: 28px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  text-align: left;
+  background: #fff;
+  box-shadow: 0 24px 56px rgba(29, 43, 92, .18), 0 2px 8px rgba(29, 43, 92, .06);
+}
+.home-call-chat > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  border-bottom: 1px solid #eceff5;
+  background: #fff;
+}
+.home-call-chat > header h2 { flex: 1; margin: 0; color: #1d2b5c; font-size: 1.3rem; }
+/* The speech-bubble icon sits in a soft round chip. */
+.home-call-chat > header > svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+  background: #eef2fa;
+  color: #34466e;
+}
+.home-call-chat > header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f3f5f9;
+  color: #34466e;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.home-call-chat > header button:hover { background: #e6eaf2; }
+.home-call-chat > header button:focus-visible { outline: 3px solid #34466e; outline-offset: 2px; }
+.home-call-chat > header button svg { width: 20px; height: 20px; }
+.home-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #f7f8fb;
+  color: #1d2b5c;
+}
+.home-chat-log:focus-visible { outline-offset: -3px; }
+.home-chat-row {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.home-chat-row.is-user { align-items: flex-end; }
+.home-chat-bubble,
+.home-chat-reply {
+  margin: 0;
+  min-width: 0;
+  max-width: 88%;
+  padding: 12px 16px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* VoCare speaks from the left in a white bubble; what the senior typed sits on the right in navy. */
+.home-chat-reply {
+  border: 1px solid #e4e8f0;
+  border-radius: 20px 20px 20px 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(29, 43, 92, .05);
+}
+.home-chat-bubble {
+  max-width: 85%;
+  border-radius: 20px 20px 6px 20px;
+  background: #34466e;
+  color: #fff;
+}
+.home-chat-reply p { margin: 0; }
+.home-chat-reply ol {
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  padding-inline-start: 1.3em;
+  border-top: 1px solid #eceff5;
+  list-style: decimal outside;
+  color: #5d6978;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.home-chat-reply a { color: #34466e; text-decoration: underline; }
+.home-chat-row time {
+  padding-inline: 6px;
+  color: #5d6978;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.home-chat-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; white-space: normal; }
+.home-chat-actions > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid #dde2ec;
+  border-radius: 999px;
+  background: #fff;
+  color: #34466e;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.home-chat-actions > button:hover { border-color: #c5cddd; background: #f3f5f9; }
+.home-chat-actions button svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+.home-chat-actions .confirm-buttons { width: 100%; margin: 0; }
+.home-call-chat .confirm-buttons button { min-height: 48px; padding: 4px 10px; border-radius: 999px; background: #34466e; color: #fff; font-size: 1rem; }
+.home-call-chat .confirm-buttons button:last-child { background: #eef1f7; color: #1d2b5c; }
+.home-call-chat > footer {
+  padding: 12px 14px 14px;
+  border-top: 1px solid #eceff5;
+  background: #fff;
+}
+.home-chat-status {
+  margin: 0 0 10px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #f3f5f9;
+  color: #34466e;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.home-call-chat > footer .confirm-buttons { margin: 0 0 10px; }
+/* One clean white capsule: the pencil, the words and the send key sit inside a single soft outline (no box inside a box). */
+.home-call-chat .agent-input-bar {
+  position: static;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid rgba(52, 70, 110, .16);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(29, 43, 92, .06), 0 8px 20px rgba(29, 43, 92, .08);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.home-call-chat .agent-input-bar:focus-within {
+  border-color: rgba(52, 70, 110, .55);
+  box-shadow: 0 0 0 4px rgba(52, 70, 110, .12), 0 8px 20px rgba(29, 43, 92, .08);
+}
+.home-chat-pencil { width: 20px; height: 20px; flex: none; color: #34466e; stroke-width: 1.8; }
+.home-call-chat .agent-input-bar textarea {
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #1d2b5c;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.home-call-chat .agent-input-bar textarea::placeholder { color: #6b7385; }
+.home-call-chat .agent-input-bar textarea:disabled { background: transparent; }
+/* The whole capsule shows the focus ring, so the field itself does not draw a second one. */
+.home-call-chat .agent-input-bar textarea:focus-visible { outline: none; }
+.home-call-chat .agent-input-bar button {
+  width: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #3d5283 0%, #1d2b5c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 10px rgba(29, 43, 92, .25);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.home-call-chat .agent-input-bar button:not(:disabled):hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 14px rgba(29, 43, 92, .3); }
+.home-call-chat .agent-input-bar button:focus-visible { outline: 3px solid #34466e; outline-offset: 2px; }
+/* Nothing typed yet: a quiet pale key instead of a faded navy one. */
+.home-call-chat .agent-input-bar button:disabled { opacity: 1; background: #eef1f7; color: #8d98b0; box-shadow: none; }
+.home-call-chat .agent-input-bar button svg { width: 20px; height: 20px; margin: 1px 2px 0 0; }
+@media (max-width: 680px) {
+  .home-call-chat {
+    --chat-top: calc(72px + env(safe-area-inset-top));
+    right: 8px;
+    width: min(408px, calc(100% - 16px));
+  }
+}
+@media (max-height: 540px) {
+  .home-call-chat { --chat-top: 10px; }
+  .home-call-chat > header { padding-block: 4px; }
+}
+.home-call-volume {
+  width: min(340px, 100%);
+  min-height: 54px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3.5ch;
+  align-items: center;
+  gap: 14px;
+}
+.home-call-volume input { width: 100%; min-height: 28px; accent-color: var(--call-ink); cursor: pointer; }
+.home-call-volume > span { text-align: right; font-variant-numeric: tabular-nums; }
+.home-call-controls {
+  --dock-item: auto;
+  --dock-icon: var(--call-ink);
+  --call-end-size: clamp(54px, 10.6vw, 78px);
+  --call-icon-row: 46px;
+  position: relative;
+  isolation: isolate;
+  padding: 16px clamp(0px, (100vw - 480px) * .085, 36px) 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) clamp(80px, 24vw, 164px) repeat(2, minmax(0, 1fr));
+}
+.home-call-controls .avatar-dock-item { min-width: 0; align-content: start; border-radius: 16px; }
+.home-call-controls small {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.home-call-controls .avatar-dock-item[aria-expanded="true"] > span { background: rgba(29, 43, 92, .1); }
+.home-call-controls .home-call-captions[aria-pressed="true"]:not(:hover) > span { background: none; }
+.home-call-controls > button:disabled { opacity: .52; cursor: not-allowed; }
+.home-call-end {
+  --dock-divider-top: calc(50% + (var(--call-end-size) - var(--call-icon-row)) / 2);
+  position: relative;
+  min-width: 0;
+  margin-top: calc(var(--call-icon-row) - var(--call-end-size));
+  border-radius: 20px;
+  display: grid;
+  align-self: start;
+  justify-items: center;
+  gap: 4px;
+  color: var(--call-ink);
+  cursor: pointer;
+}
+.home-call-end small { font-size: 1.05rem; font-weight: var(--font-weight-title); line-height: 1.2; letter-spacing: .02em; }
+.home-call-end-icon {
+  width: var(--call-end-size);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, .84);
+  border-radius: 50%;
+  background: #278153;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(25, 99, 58, .24);
+}
+.home-call-end:hover .home-call-end-icon { background: #1e6d45; }
+.home-call-end-icon > svg { width: 52%; height: 52%; transform: rotate(135deg); fill: currentColor; stroke-width: .8; }
+.home-companion-dialog :focus-visible { outline: 3px solid #33508a; outline-offset: 3px; }
+@media (max-width: 680px) {
+  .home-call-controls {
+    --call-end-size: clamp(54px, 10.6vw, 66px);
+    --call-icon-row: 40px;
+    padding-block: 10px;
+  }
+  .home-call-controls .avatar-dock-item span { width: min(44px, 100%); }
+  .home-call-controls :is(.avatar-dock-item, .home-call-end) small { width: auto; font-size: .875rem; }
+}
+
+@media (max-width: 960px) {
+  .home-companion-overlay {
+    --chat-bottom: calc(var(--avatar-help-bottom) + var(--avatar-help-size) + 8px);
+  }
+}
+@media (680px < width <= 960px) {
+  .face-help-button.avatar-help-button {
+    left: auto;
+    right: calc(var(--ch-gutter) - var(--avatar-help-rim));
+    bottom: var(--avatar-help-bottom);
+  }
+}
+
+/* Keep room around the wider house as the dock scales down. */
+@media (max-width: 1360px) {
+  .app-shell.elder-mode { --avatar-dock-house: clamp(164px, 13vw, 176px); --avatar-dock-item: clamp(112px, 9.4vw, 128px); }
+  .avatar-greeting strong { font-size: 1.1rem; }
+}
+/* Tighten the dock's side padding on narrower screens. */
+@media (max-width: 1240px) {
+  .app-shell.elder-mode { --avatar-dock-padding-inline: 18px; }
+}
+@media (max-height: 760px) and (min-width: 681px) {
+  .avatar-hello { top: 150px; }
+  .avatar-hello h1 { font-size: clamp(2.3rem, 3.6vw, 3.3rem); }
+  .avatar-hello-swash { margin: 8px 0 10px; }
+  .avatar-assist { gap: 10px; }
+  .avatar-shortcuts { gap: 10px; }
+  .avatar-shortcut { min-height: 74px; }
+  .avatar-shortcut-icon { width: 52px; height: 52px; border-radius: 17px; }
+  .avatar-shortcut { grid-template-columns: 52px minmax(0, 1fr) 22px; }
+}
+@media (max-width: 1100px) and (min-width: 681px) {
+  .avatar-brand span { display: none; }
+  .avatar-hello { width: 34vw; }
+  .avatar-assist { width: 300px; }
+  .avatar-shortcut { grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 12px; }
+  .avatar-shortcut-icon { width: 52px; height: 52px; border-radius: 17px; }
+  .app-shell.elder-mode { --avatar-dock-house: 156px; --avatar-dock-item: clamp(104px, 10.2vw, 112px); --avatar-help-size: 82px; }
+}
+@media (max-width: 680px) {
+  .app-shell.elder-mode { --avatar-help-size: 72px; --avatar-help-bottom: 149px; }
+  .avatar-top { top: 14px; left: 13px; right: 13px; }
+  .avatar-brand img { width: 36px; }
+  .avatar-brand strong { font-size: 1.35rem; }
+  .avatar-brand span { display: none; }
+  .avatar-top-actions { top: 8px; right: calc(12px + 52px + 10px); gap: 10px; }
+  .account-menu:has(+ .app-shell .companion-screen) { top: 8px; right: 12px; }
+  .avatar-round { width: 52px; height: 52px; }
+  .avatar-round svg { width: 24px; height: 24px; }
+  .avatar-round-badge { top: -7px; right: -7px; min-width: 26px; height: 26px; padding: 0 6px; }
+  .avatar-hello { top: 78px; left: 13px; width: calc(100% - 26px); }
+  .avatar-hello h1 { font-size: 2rem; line-height: 1.2; }
+  .avatar-hello-swash { width: 96px; margin: 8px 0 6px; }
+  .avatar-hello > p { font-size: 1rem; line-height: 1.55; }
+  .avatar-hello > p br { display: none; }
+  .avatar-scene-veil { background:
+      linear-gradient(180deg, rgba(250, 247, 243, .9) 0%, rgba(250, 247, 243, .55) 20%, rgba(250, 247, 243, 0) 28%),
+      linear-gradient(0deg, rgba(246, 242, 238, .92) 0%, rgba(246, 242, 238, .55) 34%, rgba(246, 242, 238, 0) 44%); }
+  .avatar-scene-person { top: 196px; height: auto; width: 170vw;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 18%); }
+  /* On phones the pill sits above the dock and the shortcuts open upward, two by two. */
+  .avatar-assist { top: auto; right: 13px; left: 13px; bottom: 158px; width: auto; flex-direction: column-reverse; gap: 8px; }
+  .avatar-assist-toggle { min-height: 54px; margin-right: 0; padding: 0 12px 0 16px; gap: 8px; }
+  .avatar-assist-icon { width: 24px; height: 24px; }
+  .avatar-assist-toggle strong { font-size: 1.1rem; }
+  .avatar-assist-toggle[aria-expanded="true"] .avatar-assist-chevron { transform: rotate(90deg); }
+  .avatar-shortcuts { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .avatar-shortcut { min-height: 60px; padding: 8px 10px; border-radius: 20px; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+  .avatar-shortcut-icon { width: 40px; height: 40px; border-radius: 14px; }
+  .avatar-shortcut-icon svg { width: 22px; height: 22px; }
+  .avatar-shortcut-copy strong { font-size: 1.05rem; letter-spacing: 0; }
+  .avatar-shortcut-copy small, .avatar-shortcut-chevron { display: none; }
+  /* A wider middle column contains the house; matching side columns keep it centred. */
+  .avatar-dock { --house-w: clamp(104px, 27vw, 124px); --dock-pt: 10px; left: 8px; right: 8px; bottom: 14px; transform: none; padding: 10px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) calc(var(--house-w) + 8px) repeat(2, minmax(0, 1fr)); }
+  :is(.avatar-dock, .home-call-controls) > :not(.avatar-dock-plate) + :not(.avatar-dock-plate)::before { height: 36px; }
+  .avatar-dock-item small { font-size: 1rem; letter-spacing: 0; }
+  .avatar-dock > :not(.avatar-dock-plate) { width: auto; min-width: 0; }
+  .avatar-dock-item > summary { width: auto; }
+  .avatar-dock-item span { width: 48px; height: 40px; border-radius: 14px; }
+  .avatar-dock-item span svg { width: 25px; height: 25px; }
+  .avatar-greeting strong { font-size: 1rem; letter-spacing: 0; }
+  /* Leave space between the wave and the label inside the smaller house. */
+  .avatar-greeting { --house-bottom: -2px; --house-label-position: .16; }
+  .avatar-dock-menu { right: -6px; width: min(280px, calc(100vw - 26px)); }
+  .notice-center { --notice-pad: 16px; top: 72px; left: 8px; right: 8px; width: auto; max-height: calc(100vh - 88px); border-radius: 24px; }
+  .notice-head { padding: 12px 8px 12px var(--notice-pad); gap: 4px; }
+  .notice-head h2 { font-size: 1.2rem; }
+  .notice-tabs > button { padding: 0 10px; }
+  .notice-item { grid-template-columns: 48px minmax(0, 1fr) 12px; gap: 14px; padding: 16px 14px 16px var(--notice-pad); }
+  .notice-item-face, .notice-item .notice-item-avatar.profile-avatar, .notice-item-icon { width: 48px; height: 48px; }
+  /* The round 我需要幫助 sits on the left of the 生活助手 row; the dock drops to the bottom edge. */
+  .face-help-button.avatar-help-button { left: 8px; right: auto; bottom: var(--avatar-help-bottom); }
+}
+
+@media (max-width: 380px) {
+  .avatar-dock-item small { width: 2.2em; white-space: normal; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-shortcuts > .avatar-shortcut { animation: none; }
+  .notice-backdrop, .notice-center { animation: none; }
+  .avatar-assist-toggle, .avatar-assist-chevron, .avatar-round, .avatar-shortcut, .avatar-dock-item span, .avatar-dock-item small, .avatar-greeting-house, .avatar-greeting > :not(svg), .avatar-scene-person > video { transition: none; }
+  .avatar-wake-note i, .avatar-greeting:hover .avatar-greeting-wave i { animation: none; }
+}
+
+/* 求助 dialog (every screen): white card, warm red only for the emergency choice, the rest in the home's navy.
+ * Header: the siren tile beside the title; every choice is a full-width row with its icon on the left. */
+.help-overlay { background: rgba(24, 30, 44, .42); }
+.help-dialog { width: min(640px, 100%); padding: 34px 34px 30px; display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 18px; align-items: center; border-radius: 32px; background: #fff; box-shadow: 0 40px 90px rgba(20, 26, 40, .28); color: #1f2430; }
+.help-dialog > :not(.dialog-close, .help-symbol, .eyebrow, h2) { grid-column: 1 / -1; }
+.help-dialog .dialog-close { top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: #f3f4f6; color: #374151; }
+.help-dialog .dialog-close:hover { background: #e5e7eb; }
+.help-dialog .dialog-close svg { width: 24px; height: 24px; }
+.help-dialog :focus-visible { outline: 3px solid #5b77b8; outline-offset: 3px; }
+.help-dialog .help-symbol { grid-column: 1; grid-row: 1 / span 2; width: 60px; height: 60px; margin: 0; border-radius: 18px; background: #fdecea; color: #b9463f; }
+.help-dialog .help-symbol svg { width: 30px; height: 30px; }
+.help-dialog > .eyebrow { grid-column: 2; align-self: end; margin: 0 56px 2px 0; color: #b9463f; font-size: 1rem; letter-spacing: .12em; }
+.help-dialog h2 { grid-column: 2; align-self: start; margin: 0; color: #1f2430; font-size: clamp(1.45rem, 2.3vw, 1.8rem); letter-spacing: 0; line-height: 1.3; }
+.help-dialog .help-choice-grid { margin-top: 26px; gap: 12px; }
+.help-dialog .help-choice-grid button { min-height: 84px; padding: 14px 18px 14px 14px; border: 1px solid #e5e7eb; border-radius: 20px; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; background: #fff; color: #1f2430; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+.help-dialog .help-choice-grid button:hover { border-color: #c9d3e6; background: #f8f9fc; transform: translateY(-1px); }
+.help-dialog .help-choice-grid button > svg { width: 52px; height: 52px; padding: 13px; border-radius: 16px; background: #e8ecf5; color: #34466e; }
+.help-dialog .help-choice-grid strong { font-size: 1.2rem; }
+.help-dialog .help-choice-grid small { color: #6b7280; font-size: 1rem; line-height: 1.4; }
+.help-dialog .help-choice-grid .emergency, .help-dialog .help-assess-actions .emergency { border-color: transparent; background: linear-gradient(135deg, #c24f48 0%, #a63b35 100%); color: #fff; box-shadow: 0 12px 26px rgba(166, 59, 53, .3); }
+.help-dialog .help-choice-grid .emergency:hover, .help-dialog .help-assess-actions .emergency:hover { border-color: transparent; background: linear-gradient(135deg, #b8473f 0%, #98342f 100%); }
+.help-dialog .help-choice-grid .emergency > svg { background: rgba(255, 255, 255, .2); color: #fff; }
+.help-dialog .help-choice-grid .emergency small { color: #fff; }
+.help-dialog .help-choice-grid button:last-child > svg { background: #e7f4ec; color: #2f6b49; }
+.help-dialog .danger-question { margin-top: 26px; padding: 18px 20px; border: 1px solid #f3d0cc; border-radius: 20px; background: #fdf3f2; color: #8f322d; }
+.help-dialog .danger-question small { color: #5f4340; font-size: 1rem; }
+.help-dialog .help-assess-actions { margin-top: 14px; gap: 10px; }
+.help-dialog .help-assess-actions button { min-height: 60px; border: 1px solid #e5e7eb; border-radius: 18px; background: #fff; color: #1f2430; font-size: 1.1rem; cursor: pointer; }
+.help-dialog .help-assess-actions button:hover { background: #f8f9fc; }
+.help-dialog .help-assess-actions button svg { width: 24px; height: 24px; }
+.help-dialog .secondary-wide { margin-top: 12px; min-height: 56px; background: none; color: #34466e; font-size: 1.1rem; }
+.help-dialog .secondary-wide:hover { background: #f3f4f6; }
+/* 請家人來幫我 step (FamilyHelpRequest): the same rows and buttons as the rest of the dialog. */
+.help-dialog .family-settings { margin-top: 24px; display: grid; gap: 12px; }
+.help-dialog .family-settings > p { margin: 0; color: #4b5563; font-size: 1rem; line-height: 1.5; }
+.help-dialog .family-settings > p:first-child { padding: 14px 16px; border: 1px solid #f3d0cc; border-radius: 16px; background: #fdf3f2; color: #8f322d; }
+.help-dialog .family-settings > p[role="status"]:empty { display: none; }
+.help-dialog .family-settings label { margin: 0; display: grid; gap: 8px; color: #1f2430; font-size: 1.1rem; font-weight: var(--font-weight-action); }
+.help-dialog .family-settings select { min-height: 56px; padding: 0 14px; border: 1px solid #d6dce6; border-radius: 16px; background: #fff; color: #1f2430; font: inherit; font-size: 1.1rem; }
+.help-dialog .family-settings > button { min-height: 58px; border: 1px solid #e5e7eb; border-radius: 18px; background: #fff; color: #34466e; font: inherit; font-size: 1.1rem; font-weight: var(--font-weight-action); cursor: pointer; }
+.help-dialog .family-settings > button:first-of-type { border-color: transparent; background: #34466e; color: #fff; }
+.help-dialog .family-settings > button:first-of-type:hover:not(:disabled) { background: #27365a; }
+.help-dialog .family-settings > button:first-of-type:disabled { background: #e8ecf5; color: #6b7280; cursor: not-allowed; }
+.help-dialog .family-settings > button:last-of-type { border: 0; background: none; }
+.help-dialog .family-settings > button:last-of-type:hover { background: #f3f4f6; }
+@media (max-width: 680px) {
+  .help-dialog { padding: 24px 20px 22px; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; border-radius: 26px; }
+  .help-dialog .dialog-close { top: 14px; right: 14px; }
+  .help-dialog .help-symbol { width: 52px; height: 52px; border-radius: 16px; }
+  .help-dialog > .eyebrow, .help-dialog h2 { margin-right: 48px; }
+  .help-dialog .family-settings { margin-top: 18px; }
+  .help-dialog h2 { font-size: 1.4rem; }
+  .help-dialog .help-choice-grid { margin-top: 20px; gap: 10px; }
+  .help-dialog .help-choice-grid button { min-height: 76px; padding: 12px 14px 12px 12px; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; }
+  .help-dialog .help-choice-grid button > svg { width: 46px; height: 46px; padding: 11px; border-radius: 14px; }
+}
+
+/* 打電話 dialog (every screen), 11-27 v2: white card, navy text; calling is green, 119 is red.
+ * Choosing: a phone tile and the question, one quiet Demo note, soft rows with a coloured initial and a green call key.
+ * Once someone is chosen (confirm, ringing, talking) it turns into a centred call screen: the person large, then the buttons. */
+.call-overlay { background: rgba(24, 30, 44, .42); }
+.contact-call-dialog { width: min(540px, 100%); padding: 28px 28px 26px; border-radius: 32px; background: #fff; box-shadow: 0 40px 90px rgba(20, 26, 40, .28); color: #1d2b5c; }
+.contact-call-dialog .dialog-close { top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: #f3f5f9; color: #34466e; }
+.contact-call-dialog .dialog-close:hover { background: #e6eaf2; }
+.contact-call-dialog .dialog-close svg { width: 24px; height: 24px; }
+.contact-call-dialog :focus-visible { outline: 3px solid #5b77b8; outline-offset: 3px; }
+/* 11-28 v6 (after Apple's sheet guidance: a short task, a title that names it, little above the list): the pick step is
+ * just the question with the Demo note as a quiet subtitle; the phone tile is gone there. */
+.call-head { display: flex; align-items: center; gap: 16px; margin: 0 0 8px; padding-right: 56px; min-height: 48px; }
+.contact-call-dialog .call-head-icon { display: none; }
+.call-head-icon, .call-face { flex: none; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: #eef1f7; color: #34466e; }
+.call-head-icon svg { width: 26px; height: 26px; stroke-width: 1.9; }
+.call-face { border-radius: 50%; background: #e8ecf5; color: #34466e; font-size: 1.45rem; font-weight: var(--font-weight-title); }
+.call-face.is-urgent { background: #fdecea; color: #b9463f; }
+.contact-call-dialog .call-head h2 { margin: 0; color: #1d2b5c; font-size: clamp(1.6rem, 2.6vw, 1.95rem); letter-spacing: 0; line-height: 1.3; }
+.call-demo-info { margin: 0 0 22px; padding: 0; display: flex; align-items: flex-start; gap: 8px; color: #5d6978; font-size: 1rem; line-height: 1.55; text-align: left; }
+.call-demo-info > svg { flex: none; width: 19px; height: 19px; margin-top: 3px; color: #5d6978; }
+/* Two short lines: what it is (bold), then what happens. */
+.call-demo-info > span > * { display: block; text-wrap: pretty; }
+.call-demo-badge { color: #34466e; font-weight: var(--font-weight-action); }
+.call-empty, .call-error { margin: 0 0 12px; color: #4b5563; font-size: 1.05rem; line-height: 1.5; }
+.call-error { color: #b42318; }
+/* 11-28 v3 (the user's Contacts reference): 全部／常用 tabs, a count, plain rows that grey on hover, a white 撥打 key on
+ * the right, 119 in the same row form under a hairline, and one dark 新增聯絡人 key at the bottom. */
+.call-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 18px; padding: 5px; border-radius: 18px; background: #f1f3f6; }
+.contact-call-dialog .call-tabs button { min-height: 50px; border: 0; border-radius: 14px; background: transparent; color: #5d6978; font-size: 1.15rem; cursor: pointer; transition: background .16s ease, color .16s ease, box-shadow .16s ease; }
+.contact-call-dialog .call-tabs button:hover { color: #1d2b5c; }
+.contact-call-dialog .call-tabs button[aria-pressed="true"] { background: #fff; color: #1d2b5c; box-shadow: 0 1px 2px rgba(29, 43, 92, .08), 0 4px 12px rgba(29, 43, 92, .08); }
+.call-count { margin: 0 0 6px; color: #1d2b5c; font-size: 1rem; font-weight: var(--font-weight-action); letter-spacing: .04em; }
+.contact-call-dialog .contact-list { gap: 2px; margin-inline: -12px; }
+.contact-call-dialog .contact-list > button,
+.contact-call-dialog .call-row { width: 100%; min-height: 84px; margin: 0; padding: 12px; border: 0; border-radius: 18px; display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: 16px; background: transparent; color: #1d2b5c; font-size: 1.2rem; text-align: left; cursor: pointer; transition: background .16s ease; }
+.contact-call-dialog .contact-list > button:hover,
+.contact-call-dialog .call-row:hover { background: #f4f5f8; }
+/* 11-28: the user found the four colours odd, so every initial is the same calm navy tint as the rest of the home. */
+.contact-call-dialog .contact-list > button > span { width: 60px; height: 60px; background: #e8ecf5; color: #34466e; font-size: 1.35rem; font-weight: var(--font-weight-title); }
+.contact-call-dialog .contact-list > button > div { gap: 3px; }
+.contact-call-dialog .contact-list strong { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; }
+.contact-call-dialog .contact-list small, .call-row-text small { color: #5d6978; font-size: 1rem; }
+.call-favorite { padding: 1px 10px; border-radius: 999px; background: #eef1f7; color: #34466e; font-size: 1rem; font-style: normal; font-weight: var(--font-weight-action); }
+/* 撥打: a white key with a thin edge, navy like the text. Part of the row button, so the whole row calls. */
+.call-go { min-height: 52px; padding: 0 18px 0 16px; border: 1px solid #e3e6ec; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #1d2b5c; font-size: 1.1rem; font-style: normal; font-weight: var(--font-weight-action); box-shadow: 0 1px 2px rgba(29, 43, 92, .06), 0 4px 10px rgba(29, 43, 92, .06); transition: border-color .16s ease, box-shadow .16s ease; }
+.call-go svg { width: 22px; height: 22px; stroke-width: 2; color: currentColor; }
+.contact-call-dialog .contact-list > button:hover .call-go,
+.contact-call-dialog .call-row:hover .call-go { border-color: #c9d0dc; box-shadow: 0 2px 4px rgba(29, 43, 92, .08), 0 6px 14px rgba(29, 43, 92, .1); }
+/* 11-28: the people's 撥打 keys are solid green with white words (the first version's green); 119 keeps its red outline. */
+.contact-call-dialog .contact-list .call-go { border-color: #2f8a56; background: #2f8a56; color: #fff; box-shadow: 0 4px 10px rgba(47, 138, 86, .22); }
+.contact-call-dialog .contact-list > button:hover .call-go { border-color: #277a4b; background: #277a4b; color: #fff; box-shadow: 0 6px 14px rgba(47, 138, 86, .28); }
+/* 119 in the same row form, red. */
+.call-more { position: relative; margin: 8px -12px 0; padding-top: 8px; }
+.call-more::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; border-top: 1px solid #eceff4; }
+.call-row-icon { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(160deg, #d93030 0%, #bb1d1d 100%); color: #fff; box-shadow: 0 4px 10px rgba(187, 29, 29, .2); }
+.call-row-icon svg { width: 28px; height: 28px; stroke-width: 1.9; }
+.call-row-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.call-row-text strong { color: #9b2620; font-size: 1.25rem; }
+.contact-call-dialog .call-row.is-urgent:hover { background: #fdf2f1; }
+.call-row.is-urgent .call-go { border-color: #f1d2ce; color: #9b2620; }
+.call-row.is-urgent .call-go svg { color: #c0392b; }
+/* 新增聯絡人: one dark key across the bottom. */
+.contact-call-dialog .call-add { width: 100%; min-height: 60px; margin: 18px 0 0; border: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(180deg, #26366b 0%, #151e45 100%); color: #fff; font-size: 1.15rem; font-weight: var(--font-weight-action); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 10px 22px rgba(21, 30, 69, .22); cursor: pointer; transition: box-shadow .16s ease, transform .16s ease; }
+.contact-call-dialog .call-add:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 14px 26px rgba(21, 30, 69, .26); }
+.contact-call-dialog .call-add svg { width: 22px; height: 22px; }
+.contact-call-dialog .call-add[aria-expanded="true"] { margin-bottom: 12px; }
+/* The chosen person: a centred call screen. */
+.contact-call-dialog.is-person { text-align: center; }
+.contact-call-dialog.is-person .call-head { flex-direction: column; gap: 14px; margin: 6px 0 14px; padding: 0 44px; }
+.contact-call-dialog.is-person .call-face { width: 104px; height: 104px; font-size: 2.3rem; box-shadow: 0 0 0 10px rgba(47, 67, 114, .06); }
+.contact-call-dialog.is-person .call-face.is-urgent { font-size: 1.9rem; box-shadow: 0 0 0 10px rgba(185, 70, 63, .08); }
+.contact-call-dialog.is-person .call-demo-info { width: fit-content; max-width: 100%; margin: 0 auto 20px; text-align: center; }
+.contact-call-dialog.is-person .call-demo-info > svg { display: none; }
+.contact-call-dialog.is-ringing .call-face { animation: call-ring 1.6s ease-out infinite; }
+.contact-call-dialog.is-connected .call-face { box-shadow: 0 0 0 10px rgba(47, 138, 86, .12); }
+@keyframes call-ring {
+  0% { box-shadow: 0 0 0 0 rgba(47, 138, 86, .32); }
+  100% { box-shadow: 0 0 0 22px rgba(47, 138, 86, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-call-dialog.is-ringing .call-face { animation: none; box-shadow: 0 0 0 10px rgba(138, 90, 0, .12); }
+}
+.call-confirm { display: grid; gap: 8px; }
+.contact-call-dialog .call-confirm .danger-question { margin-bottom: 6px; padding: 14px 18px; border: 1px solid #f3d0cc; border-radius: 18px; background: #fdf3f2; color: #8f322d; text-align: left; }
+.contact-call-dialog .call-confirm .danger-question p { margin: 4px 0 0; color: #5f4340; font-size: 1rem; }
+.contact-call-dialog .call-confirm-button { margin: 0; min-height: 64px; border-radius: 999px; background: #2f8a56; color: #fff; font-size: 1.2rem; box-shadow: 0 10px 22px rgba(47, 138, 86, .24); }
+.contact-call-dialog .call-confirm-button:hover:not(:disabled) { background: #277a4b; }
+.contact-call-dialog .call-confirm-button.is-urgent { background: linear-gradient(160deg, #d93030 0%, #bb1d1d 100%); box-shadow: 0 10px 22px rgba(187, 29, 29, .26); }
+.contact-call-dialog .call-confirm-button svg, .contact-call-dialog .call-hangup svg { width: 24px; height: 24px; }
+.contact-call-dialog .call-back { margin: 0; min-height: 56px; border-radius: 999px; background: none; color: #34466e; font-size: 1.1rem; }
+.contact-call-dialog .call-back:hover { background: #f3f5f9; }
+/* Calling: status pill and the timer centred, then a round-ended red key. */
+.call-live { display: grid; justify-items: center; gap: 6px; }
+.call-status { margin: 0; padding: 5px 16px; border-radius: 999px; background: #eef1f7; color: #34466e; font-size: 1.05rem; font-weight: var(--font-weight-action); }
+.call-status.is-ringing { background: #fff1d6; color: #7d5200; }
+.call-status.is-connected { background: #e7f4ec; color: #2f6b49; }
+.contact-call-dialog .demo-duration { margin: 2px 0 14px; color: #1d2b5c; font-size: 2.6rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.contact-call-dialog .call-live > button { width: 100%; }
+.contact-call-dialog .call-live .primary-wide { margin: 0; min-height: 60px; border-radius: 999px; background: #34466e; color: #fff; font-size: 1.15rem; }
+.contact-call-dialog .call-live .call-answer { background: #2f8a56; box-shadow: 0 10px 22px rgba(47, 138, 86, .22); }
+.contact-call-dialog .call-hangup { margin: 0; min-height: 60px; border-radius: 999px; background: #c62828; color: #fff; font-size: 1.15rem; box-shadow: 0 10px 22px rgba(198, 40, 40, .2); }
+.contact-call-dialog .call-hangup:hover:not(:disabled) { background: #ad1f1f; }
+.call-saved { margin: 0 0 8px; color: #4b5563; font-size: 1rem; }
+/* 新增聯絡人 form inside the dialog. */
+.contact-call-dialog .contact-editor .primary-wide { background: #34466e; color: #fff; }
+.contact-call-dialog .contact-editor .secondary-wide { background: #f3f5f9; color: #1d2b5c; }
+@media (min-width: 681px) and (max-height: 780px) {
+  .contact-call-dialog { padding: 22px 26px 20px; }
+  .contact-call-dialog .dialog-close { top: 16px; right: 16px; }
+  .call-demo-info { margin-bottom: 14px; }
+  .call-tabs { margin-bottom: 10px; }
+  .call-tabs button { min-height: 46px; }
+  .contact-call-dialog .contact-list > button, .contact-call-dialog .call-row { min-height: 72px; padding-block: 6px; }
+  .call-more { margin-top: 4px; padding-top: 4px; }
+  .contact-call-dialog .call-add { min-height: 56px; margin-top: 12px; }
+}
+@media (max-width: 680px) {
+  .contact-call-dialog { padding: 22px 18px 20px; border-radius: 26px; }
+  .contact-call-dialog .dialog-close { top: 14px; right: 14px; }
+  .call-head { gap: 12px; padding-right: 52px; }
+  .call-head-icon, .call-face { width: 50px; height: 50px; }
+  .contact-call-dialog.is-person .call-face { width: 88px; height: 88px; font-size: 2rem; }
+  .contact-call-dialog .contact-list > button, .contact-call-dialog .call-row { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; }
+  .contact-call-dialog .contact-list > button > span, .call-row-icon { width: 52px; height: 52px; }
+  .call-go { min-height: 48px; padding: 0 14px 0 12px; gap: 6px; }
+}

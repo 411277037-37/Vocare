@@ -539,3 +539,362 @@
   .family-chat-selected .family-chat-list { height: clamp(27.875rem, calc(38dvh + 6.875rem), 31.875rem); }
   .family-chat-selected .family-chat-thread { height: clamp(28.5rem, calc(40dvh + 7.5rem), 33.5rem); }
 }
+
+/* ---------- 11-28 polish (the user: 「改好看一點」) ----------
+ * Every word at 16px or more; the English eyebrows dropped (the Chinese titles say it); cards as tall as their content so
+ * 最近的對話 has no empty gap; 快速聯絡 as three clear rows; 家人動態 a smaller, quieter placeholder. */
+.family-chat .family-chat-date { font-size: 1rem; letter-spacing: .04em; }
+.family-chat .family-chat-connected { padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .85); font-size: 1rem; }
+.family-chat .family-quick-actions header p,
+.family-chat .family-chat-panel-heading > div > p,
+.family-chat .family-activity-empty header p { display: none; }
+
+/* Columns: both end together; the last card of each column takes the rest. */
+.family-chat .family-contact-column > :last-child { flex: 1 1 auto; }
+.family-chat .family-chat-list { height: auto; min-height: 0; }
+.family-chat:not(.family-chat-selected) .family-chat-thread { height: auto; }
+
+/* 我的家人 */
+.family-chat .family-chat-section-label { margin-bottom: 14px; }
+.family-chat .family-chat-section-label h2 { font-size: 1.3rem; }
+.family-chat .family-chat-section-label span { font-size: 1rem; }
+.family-chat button.family-chat-quick-person,
+.family-chat button.family-chat-add-contact { flex-basis: 120px; gap: 6px; padding: 16px 10px 14px; border-radius: 20px; }
+.family-chat button.family-chat-add-contact { border: 1.5px dashed #c5d4dc; background: transparent; }
+.family-chat button.family-chat-add-contact:hover { border-color: #9fbdce; background: #f6f9fa; }
+.family-chat .family-chat-quick-person strong, .family-chat .family-chat-add-contact strong { margin-top: 4px; font-size: 1.1rem; }
+.family-chat .family-chat-quick-person small, .family-chat .family-chat-add-contact small { font-size: 1rem; }
+.family-chat .family-avatar-large, .family-chat .family-chat-add-contact > span { width: 64px; height: 64px; font-size: 1.5rem; }
+.family-chat .family-chat-add-contact > span { border-style: dashed; background: #fff; }
+.family-chat .family-contact-tabs { margin-top: 16px; }
+.family-chat .family-contact-tabs button { min-height: 52px; font-size: 1.1rem; }
+.family-chat .family-contact-guidance { min-height: 76px; margin-top: 12px; }
+.family-chat .family-contact-guidance strong { font-size: 1.1rem; }
+.family-chat .family-contact-guidance small { font-size: 1rem; line-height: 1.5; }
+.family-chat .family-contact-guidance button { min-height: 48px; padding: 0 14px; font-size: 1rem; }
+
+/* 快速聯絡: icon | what it does + one line | arrow, one action per row. */
+.family-chat .family-quick-actions h2 { font-size: 1.3rem; }
+.family-chat .family-quick-actions > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.family-chat .family-quick-actions button { position: relative; min-height: 72px; padding: 12px 44px 12px 14px; display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "icon title" "icon line"; align-items: center; justify-items: start; column-gap: 14px; row-gap: 2px; text-align: left; }
+.family-chat .family-quick-actions button::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-top: 2px solid #7a8f9c; border-right: 2px solid #7a8f9c; transform: translateY(-50%) rotate(45deg); }
+.family-chat .family-quick-actions button span { grid-area: icon; }
+.family-chat .family-quick-actions button strong { grid-area: title; font-size: 1.1rem; }
+.family-chat .family-quick-actions button small { grid-area: line; font-size: 1rem; }
+
+/* 最近的對話 */
+.family-chat .family-chat-panel-heading h2 { font-size: 1.3rem; }
+.family-chat .family-chat-panel-heading small, .family-chat .family-chat-panel-heading > span { font-size: 1rem; }
+.family-chat .family-chat-contacts { flex: 0 1 auto; max-height: 26rem; }
+.family-chat .family-chat-contact-top strong { font-size: 1.15rem; }
+.family-chat .family-chat-contact-top time,
+.family-chat .family-chat-relationship,
+.family-chat .family-chat-preview { font-size: 1rem; }
+.family-chat .family-chat-preview { color: var(--family-ink); }
+.family-chat .family-avatar { width: 52px; height: 52px; }
+.family-chat .family-chat-call-note { margin-top: auto; padding-top: 12px; font-size: 1rem; }
+
+/* 家人動態 (not connected yet): a smaller, quieter placeholder. */
+.family-chat .family-activity-empty header h2 { font-size: 1.3rem; }
+.family-chat .family-activity-empty header > span { font-size: 1rem; }
+.family-chat .family-activity-illustration { width: 9rem; height: 6.5rem; margin: 28px auto 16px; border-radius: 24px; }
+.family-chat .family-activity-illustration i { width: 64px; height: 64px; }
+.family-chat .family-activity-empty > strong { font-size: 1.15rem; }
+.family-chat .family-activity-empty > p { font-size: 1rem; line-height: 1.6; }
+.family-chat .family-activity-empty > button { min-height: 48px; font-size: 1rem; }
+
+/* An open chat. */
+.family-chat .family-chat-thread h2 { font-size: 1.2rem; }
+.family-chat .family-chat-thread-identity p,
+.family-chat .family-chat-messages li strong,
+.family-chat .family-chat-messages li time,
+.family-chat .family-chat-composer label,
+.family-chat .family-chat-send-notice,
+.family-chat .family-chat-composer-count { font-size: 1rem; }
+.family-chat button.family-chat-quick-person,
+.family-chat button.family-chat-add-contact { flex-basis: 140px; }
+.family-chat .family-chat-quick-person small, .family-chat .family-chat-add-contact small { white-space: nowrap; }
+.family-chat .family-quick-actions button :is(strong, small) { justify-self: start; text-align: left; }
+.family-chat .family-quick-actions button small { margin-left: 0; }
+
+/* ---------- 11-28 快速聯絡 after Apple Contacts / SAP Fiori contact cells ----------
+ * Three equal tiles side by side: a filled round icon and one word underneath (the one-line hints stay for screen
+ * readers); one shared note under the row says what is Demo and what is real. */
+.family-chat .family-quick-actions > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.family-chat .family-quick-actions button { min-height: 0; padding: 18px 8px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px solid #e1e8ec; border-radius: 20px; background: #fff; text-align: center; box-shadow: 0 1px 2px rgba(35, 57, 74, .05); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.family-chat .family-quick-actions button::after { content: none; }
+.family-chat .family-quick-actions button:hover { transform: translateY(-2px); border-color: #c9d8e1; background: #fff; box-shadow: 0 10px 22px -12px rgba(35, 57, 74, .35); }
+.family-chat .family-quick-actions button span { width: 56px; height: 56px; border-radius: 50%; background: var(--family-blue); color: #fff; box-shadow: 0 6px 14px -8px rgba(49, 90, 116, .8); }
+.family-chat .family-quick-actions button svg { width: 24px; height: 24px; }
+.family-chat .family-quick-actions button strong { justify-self: center; text-align: center; font-size: 1.08rem; white-space: nowrap; }
+.family-chat .family-quick-actions button small { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.family-chat .family-quick-note { margin: 14px 2px 0; display: flex; align-items: flex-start; gap: 8px; color: var(--family-muted); font-size: 1rem; line-height: 1.5; }
+.family-chat .family-quick-note::before { content: "i"; flex: none; width: 20px; height: 20px; margin-top: 2px; display: grid; place-items: center; border: 1.5px solid #8aa0ad; border-radius: 50%; color: #6b8190; font-size: 1rem; font-style: italic; font-weight: var(--font-weight-action); line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .family-chat .family-quick-actions button:hover { transform: none; } }
+
+/* ---------- 11-28 快速聯絡, modern tonal tiles ----------
+ * One calm hue (no rainbow): soft blue-grey tonal tiles, a white rounded-square icon with a navy glyph and a light lift,
+ * the word, and a small status chip. Hover deepens the tone; pressing fills it navy. */
+.family-chat .family-quick-actions > div { gap: 12px; }
+.family-chat .family-quick-actions button { padding: 20px 8px 16px; gap: 10px; border: 0; border-radius: 24px; background: #edf2f6; box-shadow: none; }
+.family-chat .family-quick-actions button:hover { transform: translateY(-2px); border-color: transparent; background: #e2eaf0; box-shadow: 0 12px 22px -16px rgba(35, 57, 74, .45); }
+.family-chat .family-quick-actions button:active { transform: none; background: #315a74; }
+.family-chat .family-quick-actions button:active strong { color: #fff; }
+.family-chat .family-quick-actions button span { width: 56px; height: 56px; border-radius: 18px; background: #fff; color: #315a74; box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 4px 12px -6px rgba(35, 57, 74, .35); }
+.family-chat .family-quick-actions button svg { width: 26px; height: 26px; stroke-width: 1.8; }
+.family-chat .family-quick-actions button strong { color: var(--family-ink); }
+.family-chat .family-quick-tag { padding: 1px 10px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: #5b6d79; font-size: 1rem; font-style: normal; font-weight: var(--font-weight-action); line-height: 1.5; }
+.family-chat .family-quick-tag.is-real { background: #315a74; color: #fff; }
+.family-chat .family-quick-actions button:active .family-quick-tag { background: rgba(255, 255, 255, .18); color: #fff; }
+
+/* ---------- 11-28 快速聯絡, final: one primary + two secondary (the user: 「還是有點醜」) ----------
+ * Compact, like the action row of a contact card: no icon boxes, no chips. The real action is filled navy; the demos are
+ * light, with a small grey 「Demo」 under the word. */
+.family-chat .family-quick-actions > div { gap: 10px; }
+.family-chat .family-quick-actions button { min-height: 104px; padding: 14px 6px 12px; gap: 6px; border: 1px solid #e3e9ed; border-radius: 18px; background: #f5f8fa; box-shadow: none; }
+.family-chat .family-quick-actions button:hover { transform: none; border-color: #cbd8e0; background: #eef3f6; box-shadow: none; }
+.family-chat .family-quick-actions button:active { background: #e4ecf1; }
+.family-chat .family-quick-actions button:active strong { color: var(--family-ink); }
+.family-chat .family-quick-actions button span { width: auto; height: auto; margin-bottom: 2px; border-radius: 0; background: none; color: #315a74; box-shadow: none; }
+.family-chat .family-quick-actions button svg { width: 28px; height: 28px; stroke-width: 1.8; }
+.family-chat .family-quick-actions button strong { font-size: 1.08rem; }
+.family-chat .family-quick-tag, .family-chat .family-quick-tag.is-real { padding: 0; border-radius: 0; background: none; color: #6b7c87; font-weight: var(--font-weight-body); }
+.family-chat .family-quick-actions button:active .family-quick-tag { background: none; color: #6b7c87; }
+/* The one real action. */
+.family-chat .family-quick-actions button.is-primary { border-color: transparent; background: #315a74; box-shadow: 0 8px 18px -12px rgba(35, 57, 74, .8); }
+.family-chat .family-quick-actions button.is-primary:hover { background: #2a4f66; }
+.family-chat .family-quick-actions button.is-primary :is(span, strong) { color: #fff; }
+.family-chat .family-quick-actions button.is-primary .family-quick-tag { color: rgba(255, 255, 255, .82); }
+
+/* ---------- 11-28 快速聯絡 after iPhone / Google Contacts and WhatsApp (the user: 「網路上查查」) ----------
+ * Equal light tiles, no borders and no lift; the icon and the word both in one blue; no second line in the tile. */
+.family-chat .family-quick-actions > div { gap: 10px; }
+.family-chat .family-quick-actions button,
+.family-chat .family-quick-actions button.is-primary { min-height: 92px; padding: 14px 6px 12px; gap: 8px; border: 0; border-radius: 16px; background: #eef3f7; box-shadow: none; transform: none; }
+.family-chat .family-quick-actions button:hover { background: #e3ebf1; }
+.family-chat .family-quick-actions button:active { background: #d7e3eb; }
+.family-chat .family-quick-actions button span,
+.family-chat .family-quick-actions button strong { color: #2f6487; }
+.family-chat .family-quick-actions button:active strong { color: #2f6487; }
+.family-chat .family-quick-actions button svg { width: 28px; height: 28px; stroke-width: 1.9; }
+.family-chat .family-quick-actions button strong { font-size: 1.05rem; }
+.family-chat .family-quick-note { margin: 12px 2px 0; display: block; color: var(--family-muted); font-size: 1rem; text-align: center; }
+.family-chat .family-quick-note::before { content: none; }
+
+/* ---------- 11-28 快速聯絡 per the user's mockup ----------
+ * Minimal Clinical, like the microphone: 傳送訊息 graphite with white; 撥打電話／視訊通話 ivory with a warm-grey edge and
+ * graphite icon and word. Near-square tiles, rounded 22px, larger words, no blue. */
+.family-chat .family-quick-actions > div { gap: 12px; }
+.family-chat .family-quick-actions button,
+.family-chat .family-quick-actions button.is-primary { aspect-ratio: 1.1 / 1; min-height: 124px; padding: 14px 6px; gap: 12px; border: 1.5px solid #E6E2DC; border-radius: 22px; background: #F7F5F2; box-shadow: none; transform: none; }
+.family-chat .family-quick-actions button:hover { border-color: #D8D3CB; background: #F1EEEA; }
+.family-chat .family-quick-actions button:active { background: #EAE6E0; }
+.family-chat .family-quick-actions button span,
+.family-chat .family-quick-actions button strong,
+.family-chat .family-quick-actions button:active strong { color: #2B2B2C; }
+.family-chat .family-quick-actions button svg { width: 34px; height: 34px; stroke-width: 1.9; }
+.family-chat .family-quick-actions button strong { font-size: 1.2rem; font-weight: var(--font-weight-title); }
+.family-chat .family-quick-actions button.is-primary { border-color: #353638; background: #353638; }
+.family-chat .family-quick-actions button.is-primary:hover { border-color: #2A2B2D; background: #2A2B2D; }
+.family-chat .family-quick-actions button.is-primary :is(span, strong) { color: #FFFFFF; }
+.family-chat .family-quick-actions button:focus-visible { outline: 3px solid #353638; outline-offset: 3px; }
+.family-chat .family-quick-note { color: #6B6B6B; }
+.family-chat .family-quick-actions button,
+.family-chat .family-quick-actions button.is-primary { aspect-ratio: auto; width: 100%; min-width: 0; min-height: 128px; }
+@media (max-width: 680px) {
+  .family-chat .family-quick-actions > div { gap: 8px; }
+  .family-chat .family-quick-actions button, .family-chat .family-quick-actions button.is-primary { min-height: 116px; border-radius: 20px; }
+  .family-chat .family-quick-actions button strong { font-size: 1.1rem; }
+}
+.family-chat .family-quick-actions h2 { color: #2B2B2C; }
+
+/* Open conversation: header, scrolling messages and composer. */
+@container (min-width: 50.01rem) {
+  .family-chat-selected .family-chat-thread { height: clamp(34rem, calc(52dvh + 8rem), 42rem); }
+}
+.family-chat .family-chat-thread { padding: 18px 18px 14px; }
+.family-chat .family-chat-thread.is-open { --thread-inset: clamp(12px, 1.35vw, 18px); padding: 0; }
+.family-chat .family-chat-thread-header {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--thread-inset);
+}
+.family-chat button.family-chat-back {
+  padding: 0 11px 0 7px;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--family-border);
+  border-radius: 999px;
+  background: #f6f9fb;
+  color: var(--family-blue-dark);
+  font-size: .95rem;
+}
+.family-chat button.family-chat-back:hover { background: #e8f0f5; }
+.family-chat button.family-chat-back svg { flex: none; width: 18px; height: 18px; }
+.family-chat .family-chat-thread-identity .family-avatar { width: 46px; height: 46px; }
+.family-chat .family-chat-thread h2 { margin-bottom: 2px; color: var(--family-ink); font-size: 1.2rem; line-height: 1.28; }
+.family-chat .family-chat-thread-identity p { color: var(--family-muted); font-size: .9rem; }
+.family-chat .family-chat-messages {
+  gap: 10px;
+  padding: 14px var(--thread-inset);
+  background: #f4f7f9;
+}
+.family-chat .family-chat-messages:empty { display: none; }
+.family-chat .family-chat-messages li { max-width: min(90%, 26rem); padding: 9px 13px; border-radius: 17px; }
+.family-chat .family-chat-messages li strong { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.family-chat .family-chat-messages li p { color: var(--family-ink); font-size: 1.05rem; line-height: 1.55; }
+.family-chat .family-chat-messages li time { margin-top: 3px; color: var(--family-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.family-chat .family-chat-messages .family-chat-incoming { border: 1px solid var(--family-border); border-bottom-left-radius: 5px; background: #fff; }
+.family-chat .family-chat-messages .family-chat-own { border-bottom-right-radius: 5px; background: var(--family-blue-dark); }
+.family-chat .family-chat-messages .family-chat-own p { color: #fff; }
+.family-chat .family-chat-messages .family-chat-own time { color: #e1edf5; text-align: right; }
+.family-chat .family-chat-no-messages { flex: 1; display: grid; place-items: center; background: #f4f7f9; color: var(--family-muted); text-align: center; }
+.family-chat .family-chat-composer { padding: 12px var(--thread-inset); border-top: 1px solid var(--family-border); background: #fff; }
+.family-chat .family-chat-composer label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.family-chat .family-chat-compose-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: end;
+  padding: 4px;
+  border: 1px solid #cfdbe2;
+  border-radius: 17px;
+}
+.family-chat .family-chat-compose-row:focus-within { border-color: var(--family-blue-dark); box-shadow: 0 0 0 3px rgba(49, 90, 116, .14); }
+.family-chat .family-chat-composer textarea {
+  field-sizing: content;
+  height: auto;
+  min-height: 44px;
+  max-height: 9.5rem;
+  padding: 9px 10px;
+  resize: none;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--family-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.family-chat .family-chat-composer textarea::placeholder { color: var(--family-muted); }
+.family-chat .family-chat-composer textarea:focus-visible { outline: 0; }
+.family-chat .family-chat-compose-row button { min-height: 44px; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 12px; background: var(--family-blue-dark); color: #fff; font-size: 1rem; }
+.family-chat .family-chat-compose-row button:hover:not(:disabled) { background: #284b61; }
+.family-chat .family-chat-compose-row button:disabled { background: #e6eef3; color: #516576; }
+.family-chat .family-chat-compose-row button svg { flex: none; width: 18px; height: 18px; }
+.family-chat .family-chat-send-notice { margin: 0 var(--thread-inset) 10px; min-height: 0; color: var(--family-muted); font-size: .9rem; }
+.family-chat .family-chat-send-notice:empty { margin: 0; }
+
+/* ---------- 11-28 back to the page's own colours (the user: no ivory and no graphite here) ---------- */
+.family-chat .family-quick-actions h2 { color: var(--family-ink); }
+.family-chat .family-quick-actions button,
+.family-chat .family-quick-actions button.is-primary { border-color: var(--family-border); background: #fff; }
+.family-chat .family-quick-actions button:hover { border-color: #bcd0dc; background: #f4f8fa; }
+.family-chat .family-quick-actions button:active { background: #eaf1f5; }
+.family-chat .family-quick-actions button span,
+.family-chat .family-quick-actions button:active span { color: var(--family-blue-dark); }
+.family-chat .family-quick-actions button strong,
+.family-chat .family-quick-actions button:active strong { color: var(--family-ink); }
+.family-chat .family-quick-actions button.is-primary { border-color: var(--family-blue-dark); background: var(--family-blue-dark); box-shadow: 0 8px 18px -12px rgba(49, 90, 116, .8); }
+.family-chat .family-quick-actions button.is-primary:hover { border-color: #284b61; background: #284b61; }
+.family-chat .family-quick-actions button.is-primary :is(span, strong) { color: #fff; }
+.family-chat .family-quick-actions button:focus-visible { outline-color: #315b80; }
+
+
+/* ---------- 11-28 快速聯絡 back to the user's mockup (「這樣」): graphite + ivory for these three tiles only;
+ * the chat window keeps the page's white and navy. ---------- */
+.family-chat .family-quick-actions h2 { color: #2B2B2C; }
+.family-chat .family-quick-actions button,
+.family-chat .family-quick-actions button.is-primary { border-color: #E6E2DC; background: #F7F5F2; box-shadow: none; }
+.family-chat .family-quick-actions button:hover { border-color: #D8D3CB; background: #F1EEEA; }
+.family-chat .family-quick-actions button:active { background: #EAE6E0; }
+.family-chat .family-quick-actions button span,
+.family-chat .family-quick-actions button:active span,
+.family-chat .family-quick-actions button strong,
+.family-chat .family-quick-actions button:active strong { color: #2B2B2C; }
+.family-chat .family-quick-actions button.is-primary { border-color: #353638; background: #353638; }
+.family-chat .family-quick-actions button.is-primary:hover { border-color: #2A2B2D; background: #2A2B2D; }
+.family-chat .family-quick-actions button.is-primary :is(span, strong) { color: #FFFFFF; }
+.family-chat .family-quick-actions button:focus-visible { outline-color: #353638; }
+
+/* ---------- 11-28 快速聯絡 per the user's newest mockup ----------
+ * No tiles: three white circles with a hairline edge and a soft shadow, a graphite icon inside (the message bubble outlined,
+ * the phone and camera solid), the word underneath, all equal. */
+.family-chat .family-quick-actions > div { gap: 8px; }
+.family-chat .family-quick-actions button,
+.family-chat .family-quick-actions button.is-primary { min-height: 0; padding: 6px 0 4px; gap: 12px; border: 0; border-radius: 18px; background: none; box-shadow: none; }
+.family-chat .family-quick-actions button:hover,
+.family-chat .family-quick-actions button:active,
+.family-chat .family-quick-actions button.is-primary:hover { border: 0; background: none; }
+.family-chat .family-quick-actions button span,
+.family-chat .family-quick-actions button.is-primary span { width: 84px; height: 84px; border: 1px solid #E6E6E6; border-radius: 50%; background: #fff; color: #2B2B2C; box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .25), 0 1px 2px rgba(0, 0, 0, .04); transition: background .15s ease, box-shadow .15s ease; }
+.family-chat .family-quick-actions button:hover span { background: #F7F5F2; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .3), 0 1px 2px rgba(0, 0, 0, .05); }
+.family-chat .family-quick-actions button:active span { background: #EFECE7; }
+.family-chat .family-quick-actions button svg { width: 32px; height: 32px; stroke-width: 2; }
+.family-chat .family-quick-actions button.is-solid svg { fill: currentColor; }
+.family-chat .family-quick-actions button strong,
+.family-chat .family-quick-actions button.is-primary strong,
+.family-chat .family-quick-actions button:active strong { color: #2B2B2C; font-size: 1.15rem; font-weight: var(--font-weight-action); }
+.family-chat .family-quick-actions button:focus-visible { outline: 3px solid #353638; outline-offset: 2px; }
+@media (max-width: 680px) {
+  .family-chat .family-quick-actions button span, .family-chat .family-quick-actions button.is-primary span { width: 76px; height: 76px; }
+  .family-chat .family-quick-actions button svg { width: 30px; height: 30px; }
+}
+.family-chat .family-quick-actions button svg { width: 36px; height: 36px; color: #3f4247; }  /* 11-29: black, but soft (the user: 「改黑色但不要那麼黑」) */
+@media (max-width: 680px) { .family-chat .family-quick-actions button svg { width: 32px; height: 32px; } }
+
+/* 11-28 (the user: 「感覺可以透明一點」): frosted glass — the card lets the page's window light through, and the three
+ * circles are half-clear white with a thin white edge, like the round buttons on the companion home. */
+.family-chat .family-quick-actions { border-color: rgba(255, 255, 255, .75); background: rgba(255, 255, 255, .55); backdrop-filter: blur(18px) saturate(1.15); box-shadow: 0 12px 30px rgba(50, 75, 91, .06); }
+.family-chat .family-quick-actions button span,
+.family-chat .family-quick-actions button.is-primary span { border-color: rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .5); backdrop-filter: blur(12px); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.family-chat .family-quick-actions button:hover span { background: rgba(255, 255, 255, .78); }
+.family-chat .family-quick-actions button:active span { background: rgba(255, 255, 255, .9); }
+
+/* 11-28 (the user: 「為什麼背景的圖右邊都沒有顯示到」): the window-light picture was painted on the page section, which
+ * stops at the content column (about 80px short of the screen edge on a laptop, much more on a wide screen), so the
+ * picture ended in a straight line. It now hangs on the whole senior shell, from the screen's right edge. */
+.senior-dashboard:has(.family-chat) { position: relative; isolation: isolate; overflow-x: clip; }
+.senior-dashboard:has(.family-chat)::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: min(78%, 72rem);
+  height: min(60rem, 96dvh);
+  background: url("/today-overview-window-light.jpg") right -1rem top -5rem / min(54rem, 72vw) auto no-repeat;
+  opacity: .4;
+  filter: saturate(.62) contrast(.9) brightness(1.08) blur(1.5px);
+  -webkit-mask-image: radial-gradient(ellipse 90% 86% at 92% 2%, #000 0 34%, rgba(0, 0, 0, .85) 48%, rgba(0, 0, 0, .38) 67%, transparent 88%);
+  mask-image: radial-gradient(ellipse 90% 86% at 92% 2%, #000 0 34%, rgba(0, 0, 0, .85) 48%, rgba(0, 0, 0, .38) 67%, transparent 88%);
+  pointer-events: none;
+}
+.senior-dashboard:has(.family-chat) > .dashboard-content { position: relative; z-index: 1; }
+.family-chat::before { content: none; }
+
+/* ---------- 11-28 最近的對話, like a messaging app's chat list (the user: 「可以改改嗎」) ----------
+ * One row per person: avatar | name + relationship … time / the last message. The chosen row is a soft tint with a navy
+ * bar on the left (no box inside a box); the always-disabled phone square is hidden (still in the page for its label);
+ * the card is as tall as its rows, and the old footnote is gone. */
+.family-chat .family-contact-left > .family-chat-list { flex: 0 0 auto; }
+.family-chat .family-chat-panel-heading { padding-bottom: 14px; }
+.family-chat .family-chat-contacts { padding-top: 6px; }
+.family-chat .family-chat-list article,
+.family-chat .family-chat-list article.family-chat-contact-active { margin: 2px 0; padding: 0; border-radius: 16px; background: none; }
+.family-chat button.family-chat-person,
+.family-chat button.family-chat-person:hover,
+.family-chat button.family-chat-person[aria-pressed="true"] { position: relative; min-height: 76px; padding: 12px 14px 12px 16px; gap: 14px; border: 0; border-radius: 16px; background: none; text-align: left; }
+.family-chat button.family-chat-person:hover { background: #f4f7f9; }
+.family-chat button.family-chat-person[aria-pressed="true"] { background: #eaf2f7; }
+.family-chat button.family-chat-person[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 999px; background: var(--family-blue-dark); }
+.family-chat button.family-chat-phone { display: none; }
+.family-chat .family-chat-contact-copy { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "name rel time" "prev prev prev"; align-items: baseline; column-gap: 10px; row-gap: 4px; }
+.family-chat .family-chat-contact-top { display: contents; }
+.family-chat .family-chat-contact-top strong { grid-area: name; color: var(--family-ink); font-size: 1.15rem; }
+.family-chat .family-chat-relationship { grid-area: rel; color: var(--family-muted); font-weight: var(--font-weight-body); }
+.family-chat .family-chat-contact-top time { grid-area: time; color: var(--family-muted); font-size: 1rem; }
+.family-chat .family-chat-preview { grid-area: prev; margin: 0; color: #3d5160; font-size: 1.05rem; }
+/* 11-29: the 「已傳送／傳送中」 line is read out but not shown. */
+.family-chat .family-chat-send-notice.is-quiet { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.family-chat .family-chat-send-notice:empty { display: none; }

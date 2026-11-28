@@ -14,6 +14,50 @@
 .profile-avatar-remove { min-height: 44px; padding: 8px 13px; border: 1px solid #d6e1e7; border-radius: 12px; background: #edf3f6; color: #334e61; font-weight: var(--font-weight-action); }
 .profile-avatar-remove:disabled, .profile-avatar-upload:has(input:disabled) { opacity: .55; cursor: not-allowed; }
 .profile-avatar-notice { min-height: 1.4em; }
+
+.dialog.profile-avatar-crop {
+  width: min(390px, 100%);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(16px, 5vw, 24px);
+  border: 1px solid #e2e7ee;
+  border-radius: 24px;
+  background: #fffdf9;
+  color: #26344d;
+  overscroll-behavior: contain;
+}
+.profile-avatar-crop h2 { margin: 0 0 6px; font-size: 1.45rem; line-height: 1.3; }
+.profile-avatar-crop > p { margin: 0; color: #526074; line-height: 1.55; }
+.profile-avatar-crop-preview {
+  position: relative;
+  width: min(100%, clamp(144px, 34dvh, 216px));
+  aspect-ratio: 1;
+  margin: 16px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e9eef3;
+  outline: 1px solid #c7d1df;
+  outline-offset: 3px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.profile-avatar-crop-preview:active { cursor: grabbing; }
+.profile-avatar-crop-preview img { position: absolute; max-width: none; max-height: none; pointer-events: none; }
+.profile-avatar-crop > .profile-avatar-crop-error { margin-top: 9px; color: #8e3d42; }
+.profile-avatar-crop-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.profile-avatar-crop-actions button {
+  flex: 1 1 6em;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 13px;
+  background: #fff;
+  color: #304665;
+}
+.profile-avatar-crop-actions button:last-child { border-color: transparent; background: #304665; color: #fff; }
+.profile-avatar-crop-actions button:disabled { opacity: .58; cursor: not-allowed; }
+.profile-avatar-crop :is(button, .profile-avatar-crop-preview):focus-visible { outline: 2px solid #45628b; outline-offset: 3px; }
+
 .profile-chip .profile-avatar { width: 46px; height: 46px; background: #8077a3; color: white; }
 .care-avatar.profile-avatar { width: 54px; height: 54px; }
 .family-avatar.profile-avatar { width: 44px; height: 44px; border: 1px solid #c8dce7; font-size: 1.12rem; }

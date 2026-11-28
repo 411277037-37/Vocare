@@ -15,6 +15,8 @@ export type MemoryMomentsSession = {
   ensureImage: (id: number) => Promise<boolean>;
   addMemory: (draft: MemoryMomentDraft, file: File) => Promise<void>;
   updateMemory: (id: number, draft: MemoryMomentDraft) => Promise<void>;
+  /** An unsaved AI draft of what the photo shows; the person reads and saves it with updateMemory. */
+  describeMemory: (id: number) => Promise<string>;
   deleteMemory: (id: number) => Promise<void>;
 };
 
@@ -32,6 +34,7 @@ function mapMemory(memory: ApiMemoryMoment, imageUrl: string | null = null, imag
     altText: memory.title,
     title: memory.title,
     description: memory.description,
+    visualDescription: memory.visual_description ?? "",
     memoryDate: memory.memory_date,
     createdBy: memory.created_by_name,
     createdByRole: memory.created_by_role,
@@ -270,11 +273,12 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
         title: draft.title,
         description: draft.description,
         memory_date: draft.memoryDate,
+        ...(draft.visualDescription === undefined ? {} : { visual_description: draft.visualDescription }),
       });
       if (!mounted.current || requestGeneration !== generation.current) return;
       recordsRef.current.set(id, updated);
       setMemories(previous => previous.map(memory => memory.id === id
-        ? { ...memory, title: updated.title, altText: updated.title, description: updated.description, memoryDate: updated.memory_date, updatedAt: updated.updated_at }
+        ? { ...memory, title: updated.title, altText: updated.title, description: updated.description, visualDescription: updated.visual_description ?? "", memoryDate: updated.memory_date, updatedAt: updated.updated_at }
         : memory).sort(compareBackendOrder));
       setError("");
     } finally {
@@ -282,6 +286,11 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
       mutationInFlight.current = false;
     }
   }, [loading, setMemories]);
+
+  const describeMemory = useCallback(async (id: number) => {
+    const result = await vocareApi.describeMemoryMoment(sessionRef.current, id);
+    return result.description;
+  }, []);
 
   const deleteMemory = useCallback(async (id: number) => {
     if (loading || refreshInFlight.current) throw new Error("回憶相簿正在載入中");
@@ -305,5 +314,5 @@ export function useMemoryMomentsSession(session: ApiSession, seniorId: number): 
     }
   }, [loading, revoke, setMemories]);
 
-  return { memories, currentIndex, setCurrentIndex, loading, error, mutating, refresh, ensureImage, addMemory, updateMemory, deleteMemory };
+  return { memories, currentIndex, setCurrentIndex, loading, error, mutating, refresh, ensureImage, addMemory, updateMemory, describeMemory, deleteMemory };
 }

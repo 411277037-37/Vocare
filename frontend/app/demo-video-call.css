@@ -1,0 +1,68 @@
+/* 11-28 Demo 視訊通話: a calm dark call window. The family member's photo or initial fills the middle (no fake remote
+ * video); the senior's own camera sits in a small corner frame; Demo is said at the top and in every button. */
+.demo-video-overlay { background: rgba(20, 24, 32, .55); }
+.demo-video-dialog {
+  position: relative;
+  width: min(760px, 100%);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  border-radius: 32px;
+  background: #1f2329;
+  color: #f4f5f7;
+  box-shadow: 0 40px 90px rgba(10, 14, 20, .45);
+}
+.demo-video-badge { justify-self: center; margin: 0; padding: 6px 16px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #e8eaee; font-size: 1rem; font-weight: var(--font-weight-action); }
+.demo-video-close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; }
+.demo-video-close:hover { background: rgba(255, 255, 255, .2); }
+.demo-video-close svg { width: 22px; height: 22px; }
+.demo-video-stage { position: relative; min-height: min(56svh, 420px); display: grid; place-items: center; border-radius: 24px; background: #2a2f36; overflow: hidden; }
+.demo-video-remote { padding: 28px 20px; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.demo-video-remote .demo-video-avatar { width: 128px; height: 128px; border: 0; background: #3a4350; color: #fff; font-size: 2.6rem; box-shadow: 0 0 0 10px rgba(255, 255, 255, .06); }
+.demo-video-dialog.is-ringing .demo-video-avatar { animation: demo-video-ring 1.8s ease-out infinite; }
+@keyframes demo-video-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .22); }
+  100% { box-shadow: 0 0 0 26px rgba(255, 255, 255, 0); }
+}
+.demo-video-remote h2 { margin: 8px 0 0; color: #fff; font-size: 1.6rem; }
+.demo-video-status { margin: 0; color: #d5d9df; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.demo-video-note { max-width: 24em; margin: 4px 0 0; color: #b9bfc8; font-size: 1rem; line-height: 1.5; }
+/* My camera: a small frame in the corner, mirrored like a mirror. */
+.demo-video-self { position: absolute; right: 16px; bottom: 16px; width: clamp(140px, 26%, 200px); aspect-ratio: 3 / 4; margin: 0; display: grid; place-items: center; border: 2px solid rgba(255, 255, 255, .2); border-radius: 18px; background: #14171b; overflow: hidden; }
+.demo-video-self video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.demo-video-self.is-off video { display: none; }
+.demo-video-self figcaption { padding: 12px; display: grid; justify-items: center; gap: 8px; color: #d5d9df; font-size: 1rem; line-height: 1.45; text-align: center; }
+.demo-video-self figcaption svg { width: 26px; height: 26px; }
+.demo-video-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.demo-video-controls button { min-height: 60px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; color: #fff; font: inherit; font-size: 1.1rem; font-weight: var(--font-weight-action); cursor: pointer; }
+.demo-video-controls button svg { width: 24px; height: 24px; }
+.demo-video-answer { background: #2f8a56; }
+.demo-video-answer:hover { background: #277a4b; }
+.demo-video-hangup { background: #c62828; }
+.demo-video-hangup:hover { background: #ad1f1f; }
+.demo-video-toggle { background: rgba(255, 255, 255, .14); }
+.demo-video-toggle:hover { background: rgba(255, 255, 255, .22); }
+.demo-video-done { min-width: 160px; background: #f4f5f7; }
+.demo-video-controls .demo-video-done { color: #1f2329; }
+.demo-video-saved { flex-basis: 100%; margin: 0; color: #d5d9df; font-size: 1rem; text-align: center; }
+.demo-video-dialog :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 680px) {
+  .demo-video-dialog { padding: 14px; gap: 12px; border-radius: 24px; }
+  .demo-video-stage { min-height: 52svh; }
+  .demo-video-remote .demo-video-avatar { width: 104px; height: 104px; font-size: 2.2rem; }
+  .demo-video-self { width: 112px; right: 10px; bottom: 10px; }
+  .demo-video-controls button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-video-dialog.is-ringing .demo-video-avatar { animation: none; } }
+/* Layout fixes: the family member stays centred with room on the right for my picture; with no camera the reason is a
+ * small pill under the status (never a dark frame over the words); on phones my picture sits under the status. */
+.demo-video-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px clamp(20px, 26%, 200px) 24px; }
+.demo-video-remote { padding: 0; }
+.demo-video-self { top: 16px; bottom: auto; width: clamp(120px, 22%, 168px); }
+.demo-video-self.is-off { position: static; width: auto; max-width: 100%; aspect-ratio: auto; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.demo-video-self.is-off figcaption { padding: 8px 16px; display: flex; align-items: center; gap: 8px; text-align: left; }
+.demo-video-self.is-off figcaption svg { flex: none; width: 20px; height: 20px; }
+@media (max-width: 680px) {
+  .demo-video-stage { padding: 20px 14px; }
+  .demo-video-self { position: static; width: 132px; }
+}

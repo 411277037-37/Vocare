@@ -182,3 +182,22 @@
 .memory-image-placeholder button { pointer-events: auto; min-height: 44px; padding: .55rem .8rem; border: 1px solid rgba(66,122,153,.3); border-radius: 12px; background: white; color: var(--memory-ink); font-weight: var(--font-weight-action); }
 .memory-thumbnail-image { width: 100%; aspect-ratio: 4/3; overflow: hidden; background: var(--memory-mist); }
 .memory-thumbnail-image > img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+
+/* Photo chat entry under the current photo's caption (senior page only). */
+.memory-card-action { display: flex; justify-content: center; margin-top: .6rem; pointer-events: auto; }
+.memory-card-action button { pointer-events: auto; }
+.memory-chat-button { min-height: 48px; padding: .6rem 1.3rem; display: inline-flex; align-items: center; gap: .5rem; font-size: 1.05rem; cursor: pointer; }
+.memory-chat-button svg { width: 1.25rem; height: 1.25rem; }
+
+/* 照片裡有什麼: an opt-in AI draft of what the photo shows, read and saved by a person. */
+.memory-vision { margin: .9rem 0; padding: .9rem 1rem; display: grid; gap: .55rem; border: 1px solid rgba(66,98,116,.2); border-radius: 14px; background: white; }
+.memory-vision legend { padding: 0 .3rem; font-weight: var(--font-weight-action); }
+.memory-vision > p { margin: 0; color: #5d6978; line-height: 1.55; }
+.memory-edit-form .memory-vision label { margin: 0; }
+.memory-edit-form .memory-vision-consent { display: flex; align-items: flex-start; gap: .55rem; font-weight: 500; line-height: 1.5; }
+.memory-edit-form .memory-vision-consent input { flex: 0 0 auto; width: 1.25rem; height: 1.25rem; margin-top: .15rem; padding: 0; }
+.memory-edit-form .memory-vision-button { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; gap: .45rem; border-color: var(--memory-blue); color: var(--memory-blue); }
+.memory-vision-button svg { width: 1.1rem; height: 1.1rem; }
+.memory-edit-form .memory-vision-button:disabled { border-color: var(--line); color: #6b7682; cursor: not-allowed; opacity: 1; }
+.memory-vision-note { margin: 0; padding: .7rem .9rem; border-radius: 12px; background: #fbefd8; color: #6b4b17; font-weight: var(--font-weight-action); }
+.memory-vision-badge { display: inline-block; margin-top: .35rem; padding: .15rem .55rem; border-radius: 999px; background: #e8f0f6; color: #24577d; font-weight: var(--font-weight-action); }
