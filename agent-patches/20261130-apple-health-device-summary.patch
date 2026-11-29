@@ -1,0 +1,199 @@
+--- a/app/agent/cli.py
++++ b/app/agent/cli.py
+@@ -82,7 +82,7 @@
+ 
+ async def build_text_stack(args: argparse.Namespace, *, memory_store=None, reminder_store=None,
+                            personalization_store=None, health_store=None, trace_store=None,
+-                           retrieval_models=None) -> TextStack:
++                           retrieval_models=None, device_health=None) -> TextStack:
+     """Wire the same production planner/capabilities, with no audio side effects.
+ 
+     ``retrieval_models`` is a pair from build_retrieval_models that several stacks may share.
+@@ -117,8 +117,19 @@
+         chat_check = ChatAdviceCheck(client) if args.chat_advice_check else None
+         if callable(getattr(chat_check, "rewrite", None)):
+             chat_check.rewrite_enabled = True
++        # Device health (Apple 健康) joins the conversational health state only when a provider is given (VoCare).
++        health_state = None
++        if device_health is not None:
++            from app.health.device import CompositeHealthStateProvider
++            from app.health.provider import HealthTrendProvider
++            from app.health.storage import HealthObservationStore
++            health_state = CompositeHealthStateProvider(
++                HealthTrendProvider(health_store if health_store is not None else HealthObservationStore(store.db_path)),
++                device_health,
++            )
+         executor = build_agent_executor(
+             llm=CompleteTextReplyProvider(groq), memory_store=store, rag_retriever=rag,
++            health_state_provider=health_state,
+             personalization_store=(personalization_store if personalization_store is not None else
+                                    PersonalizationStore(args.personalization_db or args.data_dir / "personalization.db")),
+             health_store=health_store,
+--- a/app/integration/server.py
++++ b/app/integration/server.py
+@@ -57,6 +57,9 @@
+     # A spoken sentence the page sent without the senior reading it first (the call-style voice chat):
+     # setting or moving a reminder then only asks, and the page sends the same sentence again after a yes.
+     confirm_reminders: StrictBool = False
++    # Apple 健康: VoCare's minimal summary, sent only with the senior's consent. Not part of the fingerprint (a
++    # retried request may carry a newer summary), never stored with the turn.
++    device_health: dict | None = None
+ 
+     def fingerprint(self):
+         # Unchanged for a general turn, so receipts written before photo chat still match.
+@@ -124,6 +127,8 @@
+         self.sync_pending = set()
+         self.active_turns = set()
+         self.tool_calls = {}
++        # Per senior: the device health (Apple 健康) summary attached to the turn being answered.
++        self.device_health = {}
+         self._models, self._models_lock = None, threading.Lock()
+ 
+     async def sync_memory(self, senior_id):
+@@ -167,7 +172,9 @@
+                 stack = await self.stack_factory(senior_id, memory)
+             else:
+                 from app.agent.cli import build_text_stack
+-                stack = await build_text_stack(self._arguments(),
++                from app.health.device import TurnDeviceHealthProvider
++                self.device_health[senior_id] = TurnDeviceHealthProvider()
++                stack = await build_text_stack(self._arguments(), device_health=self.device_health[senior_id],
+                     retrieval_models=self.retrieval_models(),
+                     memory_store=memory,
+                     reminder_store=PostgresReminderStore(self.database, senior_id),
+@@ -308,6 +315,8 @@
+                 if senior_id in self.sync_pending:
+                     await self.sync_memory(senior_id)
+                 stack.session.history.turns[:] = self.history(senior_id, payload.photo_id)
++                if senior_id in self.device_health:
++                    self.device_health[senior_id].set_turn(payload.device_health)
+ 
+                 def deliver(result):
+                     from app.agent.executor import reminder_memory_link
+@@ -366,6 +375,8 @@
+             finally:
+                 if restore_tools is not None:
+                     restore_tools()
++                if senior_id in self.device_health:
++                    self.device_health[senior_id].set_turn(None)
+                 self.active_turns.discard((senior_id, identifier))
+             return self.receipt(senior_id, identifier)['result']
+ 
+--- /dev/null
++++ b/app/health/device.py
+@@ -0,0 +1,81 @@
++"""Device health data (Apple 健康 today; a native HealthKit app or Android Health Connect later) for the companion.
++
++VoCare's backend decides what may be used: it sends a minimal summary with a turn only when the senior agreed on the
++iPhone (today's steps, last night's sleep hours, the latest heart rate and blood pressure with their times). Raw
++samples, sources and device names never reach the agent. The summary only shapes caring topics: it is not a
++diagnosis, never changes medication, and safety alerts stay with VoCare's explicit, verified rules (not LinUCB).
++"""
++
++from __future__ import annotations
++
++import json
++from typing import Any, Protocol
++
++# What a turn's summary may contain; anything else is dropped before the reply model sees it.
++ALLOWED_KEYS = ("來源", "最後同步", "使用原則", "今日步數", "昨晚睡眠小時", "最近心率", "最近血壓")
++USE_RULE = "只用來調整關心話題；不可判讀為疾病、不可建議改藥或處置，數值異常時請建議聯絡家人或醫師。"
++
++
++class HealthDataProvider(Protocol):
++    """Where device health data comes from. One implementation per source (the turn payload today)."""
++
++    def current(self) -> dict[str, Any] | None: ...
++
++
++def _clean(value: Any, depth: int = 0) -> Any:
++    if depth > 2:
++        return None
++    if isinstance(value, bool) or value is None:
++        return value
++    if isinstance(value, (int, float)):
++        return value
++    if isinstance(value, str):
++        return value[:80]
++    if isinstance(value, dict):
++        return {str(key)[:20]: _clean(item, depth + 1) for key, item in list(value.items())[:4]}
++    return None
++
++
++def minimal_summary(raw: Any) -> dict[str, Any] | None:
++    """Only the expected keys, with short values; None when nothing measurable is left."""
++    if not isinstance(raw, dict):
++        return None
++    view = {key: _clean(raw[key]) for key in ALLOWED_KEYS if key in raw}
++    view["使用原則"] = USE_RULE
++    measured = [key for key in ("今日步數", "昨晚睡眠小時", "最近心率", "最近血壓") if view.get(key) is not None]
++    return view if measured else None
++
++
++class TurnDeviceHealthProvider:
++    """The summary VoCare attached to the turn being answered (set before, cleared after; turns run one at a time)."""
++
++    def __init__(self) -> None:
++        self._summary: dict[str, Any] | None = None
++
++    def set_turn(self, summary: Any) -> None:
++        self._summary = minimal_summary(summary)
++
++    def current(self) -> dict[str, Any] | None:
++        return self._summary
++
++
++class CompositeHealthStateProvider:
++    """The health state the planner already uses (what the senior said in conversation) plus device data, if any."""
++
++    def __init__(self, trend_provider: Any, device_provider: HealthDataProvider) -> None:
++        self.trend_provider = trend_provider
++        self.device_provider = device_provider
++
++    async def summarize(self, user_text: str) -> str:
++        trend = await self.trend_provider.summarize(user_text)
++        device = self.device_provider.current()
++        if not device:
++            return trend
++        try:
++            state = json.loads(trend)
++            if not isinstance(state, dict):
++                state = {"對話中的健康觀察": state}
++        except (TypeError, ValueError):
++            state = {"對話中的健康觀察": trend}
++        state["裝置健康摘要"] = device
++        return json.dumps(state, ensure_ascii=False, indent=2)
+--- /dev/null
++++ b/app/health/test_device.py
+@@ -0,0 +1,31 @@
++"""Device health (Apple 健康) in the companion's health state: minimal, consented, and never alone."""
++import asyncio
++import json
++
++from app.health.device import CompositeHealthStateProvider, TurnDeviceHealthProvider, minimal_summary
++
++
++class _Trend:
++    async def summarize(self, user_text):
++        return json.dumps({"topics": [{"category": "sleep", "summary": "最近說睡不好"}]}, ensure_ascii=False)
++
++
++def test_turn_summary_is_cleared_and_restricted_to_known_keys():
++    provider = TurnDeviceHealthProvider()
++    provider.set_turn({"今日步數": 3200, "原始樣本": [1, 2, 3], "device": "iPhone 15", "使用原則": "隨便"})
++    assert provider.current() == {"今日步數": 3200, "使用原則": provider.current()["使用原則"]}
++    assert "不可判讀為疾病" in provider.current()["使用原則"]
++    provider.set_turn(None)
++    assert provider.current() is None
++    assert minimal_summary({"來源": "Apple 健康"}) is None  # nothing measured, nothing to say
++
++
++def test_composite_adds_device_summary_next_to_conversation_trends():
++    device = TurnDeviceHealthProvider()
++    composite = CompositeHealthStateProvider(_Trend(), device)
++    plain = asyncio.run(composite.summarize("我昨天睡得怎樣"))
++    assert "裝置健康摘要" not in plain
++    device.set_turn({"昨晚睡眠小時": 6.5, "最近血壓": {"mmHg": "128/82", "量測時間": "11/29 08:10"}})
++    state = json.loads(asyncio.run(composite.summarize("我昨天睡得怎樣")))
++    assert state["topics"][0]["category"] == "sleep"
++    assert state["裝置健康摘要"]["昨晚睡眠小時"] == 6.5

@@ -1,0 +1,27 @@
+# 語音專案（Agent）的補丁
+
+AI 陪伴由這台 Mac 上的「語音模型」專案執行；那個專案沒有放進 git（裡面有 `.env` 金鑰、模型與個人記憶資料）。
+VoCare 功能需要的 Agent 程式改動，以補丁檔記錄在這裡，方便追蹤與在別台電腦套用。
+
+| 補丁 | 內容 |
+| --- | --- |
+| `20261130-apple-health-device-summary.patch` | Apple 健康：`app/health/device.py`（`HealthDataProvider`、只保留允許欄位的最小化摘要、與對話健康觀察合併的 `CompositeHealthStateProvider`）與測試；`app/integration/server.py` 的 `Turn.device_health`（每輪設定、結束清除，不算進請求指紋、不存進對話）；`app/agent/cli.py` 讓 `build_text_stack` 接收裝置健康來源。 |
+
+## 套用
+
+```bash
+cd /完整路徑/語音模型
+patch -p1 --dry-run < /完整路徑/VoCare-integration/agent-patches/20261130-apple-health-device-summary.patch
+patch -p1 < /完整路徑/VoCare-integration/agent-patches/20261130-apple-health-device-summary.patch
+python -m pytest app/health/test_device.py
+```
+
+套用後要重新啟動整合版（`start-integration.sh`）才會載入。這台開發用 Mac 的語音專案已經套用過，不需要再套。
+
+## 行為
+
+- VoCare 後端只有在長者於 iPhone 同意「讓 VoCare 聊天時參考摘要」時，才在 `/respond` 附上 `device_health`：
+  今日步數、昨晚睡眠小時、最近心率與血壓（含量測時間），沒有原始樣本、來源或裝置名稱。
+- Agent 只在規劃器需要健康狀態時，把摘要放在對話健康觀察旁邊給回覆模型；摘要附帶「不可判讀為疾病、不可建議改藥」的使用原則。
+- 安全警示仍由 VoCare 明確的安全規則處理，不交給 LinUCB 或回覆模型決定。
+- 舊版 Agent 會忽略多出來的 `device_health` 欄位（pydantic 預設），所以後端先更新也不會讓對話失敗。
