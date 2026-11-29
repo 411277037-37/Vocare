@@ -179,7 +179,6 @@ export function AppleHealthPairDialog({ session, seniorId, onClose, onConnected 
 
   const remaining = pairing ? Math.max(0, Math.round((new Date(pairing.expires_at).getTime() - now) / 1000)) : 0;
   const expired = phase === "expired" || (phase === "waiting" && remaining === 0);
-  const localOnly = pairing ? /\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1?\])(:|\/)/.test(pairing.activation_url) : false;
   const server = pairing ? new URL(pairing.activation_url).origin : "";
 
   return createPortal(<div className="apple-health-backdrop">
@@ -217,7 +216,7 @@ export function AppleHealthPairDialog({ session, seniorId, onClose, onConnected 
           <li><strong>允許讀取健康資料</strong><span>第一次執行時 iPhone 會詢問，請允許「步數」等項目。之後每次執行捷徑就會同步。</span></li>
         </ol>
         {phase === "waiting" && !expired && <p className="apple-health-waiting" role="status"><span className="apple-health-pulse" aria-hidden="true" />等待 iPhone 完成配對…</p>}
-        {pairing && phase === "waiting" && !expired && !localOnly && <details className="apple-health-help">
+        {pairing && phase === "waiting" && !expired && <details className="apple-health-help">
           <summary>iPhone 打不開？</summary>
           <ol>
             <li>iPhone 要連到和這台電腦<strong>相同的 Wi-Fi</strong>（不能用行動網路，也不能是訪客網路或開了「AP 隔離」的網路）。</li>
@@ -226,7 +225,6 @@ export function AppleHealthPairDialog({ session, seniorId, onClose, onConnected 
           </ol>
           <p>區域網路 HTTP 只供開發測試；正式使用請改用 HTTPS 網址。</p>
         </details>}
-        {localOnly && <p className="apple-health-note"><CircleAlert aria-hidden="true" />這個 QR Code 指向本機位址，iPhone 打不開。請把後端的 APP_PUBLIC_URL 設成這台電腦在區網（開發測試）或 HTTPS（正式）的網址後重新產生。</p>}
       </div>}
     </AccessibleDialog>
   </div>, document.body);
