@@ -245,7 +245,7 @@ class DataAccessLog(Base):
             "resource_type IN ('daily_summary', 'medications', 'medication_records', "
             "'life_statuses', 'check_ins', 'weekly_trend', 'reminders', "
             "'reminder_notifications', 'alerts', 'messages', 'device', 'location', "
-            "'permissions', 'conversation_health')",
+            "'permissions', 'conversation_health', 'device_health')",
             name="ck_access_logs_resource_type",
         ),
         CheckConstraint(
@@ -321,6 +321,10 @@ class SeniorFamilyLink(Base):
         Boolean, nullable=False, server_default="true"
     )
     can_view_location: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+    # Apple 健康 and other device health data: a separate grant, off until the senior shares it.
+    can_view_device_health: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default="false"
     )
     updated_by_account_id: Mapped[int | None] = mapped_column(
@@ -804,3 +808,129 @@ class DeviceStatusRecord(Base):
     captured_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     client_event_id: Mapped[UUID] = mapped_column(Uuid, nullable=False)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Device health data (Apple 健康 via an iPhone Shortcut today; a native HealthKit app or Android Health Connect later).
+# The spec's "user_id" is senior_id here, as everywhere else in VoCare. Pairing tokens and sync credentials are
+# stored only as SHA-256 hashes; measurements are deduplicated by a per-senior key.
+# ---------------------------------------------------------------------------------------------------------------
+HEALTH_PROVIDERS = ("apple_health",)
+HEALTH_METRIC_TYPES = (
+    "steps", "heart_rate", "sleep_analysis", "systolic_blood_pressure", "diastolic_blood_pressure",
+    # Reserved for later phases; accepted by the schema, not yet read by the Shortcut guide.
+    "body_mass", "oxygen_saturation", "resting_heart_rate", "walking_running_distance", "active_energy",
+)
+
+
+class HealthConnection(Base):
+    __tablename__ = "health_connections"
+    __table_args__ = (
+        CheckConstraint("provider IN ('apple_health')", name="ck_health_connections_provider"),
+        CheckConstraint("connection_status IN ('active', 'revoked')", name="ck_health_connections_status"),
+        Index("idx_health_connections_senior", "senior_id", "provider"),
+        Index(
+            "uq_health_connections_active", "senior_id", "provider", unique=True,
+            postgresql_where=text("connection_status = 'active'"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    provider: Mapped[str] = mapped_column(String(30), nullable=False)
+    device_name: Mapped[str] = mapped_column(String(80), nullable=False)
+    connection_status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="active")
+    # What the senior agreed to on the iPhone: metric types, and whether VoCare's companion may use a summary.
+    scopes: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    # Types the Shortcut reported it could not read on the last sync (no permission or unsupported).
+    unavailable_metrics: Mapped[list[str]] = mapped_column(JSONB, nullable=False, server_default=text("'[]'::jsonb"))
+    confirmed_by_account_id: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+    connected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class HealthDeviceCredential(Base):
+    __tablename__ = "health_device_credentials"
+    __table_args__ = (Index("uq_health_device_credentials_hash", "token_hash", unique=True),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    connection_id: Mapped[int] = mapped_column(ForeignKey("health_connections.id", ondelete="CASCADE"), nullable=False)
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class HealthPairingToken(Base):
+    __tablename__ = "health_pairing_tokens"
+    __table_args__ = (
+        CheckConstraint("provider IN ('apple_health')", name="ck_health_pairing_provider"),
+        Index("uq_health_pairing_tokens_hash", "token_hash", unique=True),
+        Index("idx_health_pairing_tokens_senior", "senior_id", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    provider: Mapped[str] = mapped_column(String(30), nullable=False)
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_by_account_id: Mapped[int] = mapped_column(ForeignKey("user_accounts.id", ondelete="CASCADE"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    connection_id: Mapped[int | None] = mapped_column(ForeignKey("health_connections.id", ondelete="SET NULL"))
+    # The short code a person types or the QR hands to the VoCare Health Sync Shortcut (hash only).
+    code_hash: Mapped[str | None] = mapped_column(String(64))
+    # What the pairing shares, decided where the code was made (all five types unless narrowed).
+    scopes: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+
+
+Index("uq_health_pairing_tokens_code", HealthPairingToken.code_hash, unique=True, postgresql_where=text("code_hash IS NOT NULL"))
+
+
+class HealthMeasurement(Base):
+    __tablename__ = "health_measurements"
+    __table_args__ = (
+        CheckConstraint(
+            "metric_type IN (" + ", ".join(f"'{name}'" for name in HEALTH_METRIC_TYPES) + ")",
+            name="ck_health_measurements_metric",
+        ),
+        CheckConstraint("measured_end_at IS NULL OR measured_end_at >= measured_at", name="ck_health_measurements_interval"),
+        UniqueConstraint("senior_id", "dedupe_key", name="uq_health_measurements_dedupe"),
+        Index("idx_health_measurements_senior_metric_time", "senior_id", "metric_type", "measured_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False)
+    connection_id: Mapped[int | None] = mapped_column(ForeignKey("health_connections.id", ondelete="SET NULL"))
+    metric_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    value: Mapped[float] = mapped_column(Numeric(12, 3), nullable=False)
+    unit: Mapped[str] = mapped_column(String(20), nullable=False)
+    # Sleep stage for sleep_analysis samples (asleep, core, deep, rem, awake, in_bed); otherwise null.
+    category: Mapped[str | None] = mapped_column(String(20))
+    measured_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    measured_end_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    source: Mapped[str] = mapped_column(String(120), nullable=False)
+    device: Mapped[str | None] = mapped_column(String(120))
+    external_sample_id: Mapped[str | None] = mapped_column(String(128))
+    dedupe_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    synced_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class HealthSyncLog(Base):
+    __tablename__ = "health_sync_logs"
+    __table_args__ = (
+        CheckConstraint("sync_status IN ('success', 'partial', 'failed')", name="ck_health_sync_logs_status"),
+        Index("idx_health_sync_logs_connection", "connection_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    connection_id: Mapped[int] = mapped_column(ForeignKey("health_connections.id", ondelete="CASCADE"), nullable=False)
+    sync_status: Mapped[str] = mapped_column(String(20), nullable=False)
+    received_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    imported_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    duplicate_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    rejected_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    # Reasons only (field and rule); never sample values.
+    error_message: Mapped[str | None] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

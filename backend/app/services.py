@@ -84,6 +84,7 @@ class VoCareService:
         "messages": "can_use_messages",
         "device": "can_view_device",
         "location": "can_view_location",
+        "device_health": "can_view_device_health",
     }
 
     def __init__(

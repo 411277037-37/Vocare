@@ -197,6 +197,7 @@ class FamilyLinkCreate(ApiModel):
     can_use_messages: bool = True
     can_view_device: bool = True
     can_view_location: bool = False
+    can_view_device_health: bool = False
 
 
 class FamilyLinkOut(FamilyLinkCreate):
@@ -217,6 +218,7 @@ class FamilyLinkUpdate(ApiModel):
     can_use_messages: bool | None = None
     can_view_device: bool | None = None
     can_view_location: bool | None = None
+    can_view_device_health: bool | None = None
 
     @model_validator(mode="after")
     def require_change(self):
@@ -230,6 +232,7 @@ class FamilyLinkUpdate(ApiModel):
             "can_use_messages",
             "can_view_device",
             "can_view_location",
+            "can_view_device_health",
         )
         if any(field in self.model_fields_set and getattr(self, field) is None for field in permission_fields):
             raise ValueError("分享設定不可為空值")

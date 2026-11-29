@@ -94,9 +94,10 @@ import { ProfileAvatar } from "./profile-avatar";
 import { UiSoundPreference } from "./ui-sound-preference";
 import { ReplyVoicePreference } from "./reply-voice-preference";
 import { playUiSound, setUiSoundSuppressed } from "./ui-sounds";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { AppleHealthPairPage, AppleHealthSettings, AppleHealthSyncButton, appleNightlySleep, formatHealthTime, readPairToken, sleepSpan, useAppleHealth, yesterdaySteps } from "./apple-health";
 import { OverviewWeekBars, OverviewWeekStrip, overviewBars, overviewDateLabel, overviewReminderDay, shiftDateKey } from "./today-overview-parts";
-import { FamilyTrendChart, ProgressRing, ageOn, trendDayLabel } from "./family-overview-parts";
+import { FamilyTrendChart, ProgressRing, StatValue, ageOn, trendDayLabel } from "./family-overview-parts";
 import {
   VoCareApiError,
   type CompanionFaces,
@@ -154,10 +155,11 @@ const permissionOptions: { key: FamilyPermissionField; title: string; copy: stri
   { key: "can_view_device", title: "裝置狀態", copy: "讓家人查看裝置的電量、充電與網路狀態" },
   { key: "can_view_location", title: "位置資料", copy: "讓家人查看你分享的位置與定位時間" },
   { key: "can_view_daily_summary", title: "照護總覽", copy: "讓家人查看每日照護摘要" },
+  { key: "can_view_device_health", title: "Apple 健康資料", copy: "讓家人查看你從 iPhone 同步的步數、心率、睡眠與血壓" },
 ];
 
 const permissionGroups: { id: string; title: string; keys: FamilyPermissionField[] }[] = [
-  { id: "daily", title: "日常照護", keys: ["can_view_health", "can_view_schedule", "can_view_life_status", "can_view_daily_summary"] },
+  { id: "daily", title: "日常照護", keys: ["can_view_health", "can_view_schedule", "can_view_life_status", "can_view_daily_summary", "can_view_device_health"] },
   { id: "safety", title: "安全與裝置", keys: ["can_view_safety_status", "can_receive_alerts", "can_view_device", "can_view_location"] },
   { id: "contact", title: "聯絡互動", keys: ["can_use_messages"] },
 ];
@@ -167,7 +169,7 @@ const accessResourceLabels: Record<ApiDataAccessLog["resource_type"], string> = 
   life_statuses: "每日生活回報", check_ins: "平安狀態", weekly_trend: "健康趨勢",
   reminders: "行程與提醒", reminder_notifications: "提醒通知", alerts: "警報與求助",
   messages: "留言與聯絡", device: "裝置狀態", location: "位置資料", permissions: "授權設定",
-  conversation_health: "對話中的身體與心情",
+  conversation_health: "對話中的身體與心情", device_health: "Apple 健康資料",
 };
 
 type VoiceResultEvent = Event & {
@@ -403,8 +405,16 @@ async function optimizeMedicationImage(file: File): Promise<string> {
   return canvas.toDataURL("image/jpeg", 0.82);
 }
 
+const subscribeHash = (listener: () => void) => { window.addEventListener("hashchange", listener); return () => window.removeEventListener("hashchange", listener); };
+const leaveApplePairing = () => { window.history.replaceState(null, "", window.location.pathname + window.location.search); window.dispatchEvent(new HashChangeEvent("hashchange")); };
+
 export default function AuthenticatedPage() {
-  return <AuthGate>{(session, seniorId, familyId, seniorName, familyName) => <HomePage key={`${session.accountId}:${seniorId}:${familyId}`} session={session} seniorId={seniorId} familyMemberId={familyId} seniorName={seniorName} familyName={familyName} />}</AuthGate>;
+  // An Apple 健康 pairing QR opens this page on the iPhone with the token in the fragment; after sign-in the senior
+  // confirms there instead of seeing the home screen.
+  const pairToken = useSyncExternalStore(subscribeHash, () => readPairToken(window.location.hash), () => null);
+  return <AuthGate>{(session, seniorId, familyId, seniorName, familyName) => pairToken
+    ? <AppleHealthPairPage session={session} token={pairToken} onDone={leaveApplePairing} />
+    : <HomePage key={`${session.accountId}:${seniorId}:${familyId}`} session={session} seniorId={seniorId} familyMemberId={familyId} seniorName={seniorName} familyName={familyName} />}</AuthGate>;
 }
 
 function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }: { session: LoginSession; seniorId: number; familyMemberId: number; seniorName: string; familyName: string }) {
@@ -506,6 +516,11 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const [apiMessage, setApiMessage] = useState("正在取得最新資料…");
   const seniorSession = session.role === "senior" ? session : null;
   const familySession = session.role === "family" ? session : null;
+  // Apple 健康 for the family pages: what VoCare's backend holds (needs the senior's separate grant).
+  const appleHealth = useAppleHealth(familySession, seniorId, Boolean(familySession), true);
+  const appleSteps = appleHealth.summary?.metrics.steps;
+  const appleSleep = appleHealth.summary?.metrics.sleep;
+  const appleNights = useMemo(() => appleNightlySleep(appleHealth.history), [appleHealth.history]);
   // Home screen face: the drawing, or the realistic VoCare 陪伴員 (Anam). Remembered on this browser only.
   const [faceSettings, setFaceSettings] = useState<FaceSettings>(() => typeof window === "undefined"
     ? { mode: "drawing", avatar: "", consented: false } : readFaceSettings());
@@ -571,6 +586,8 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     }
   }
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null);
+  // Apple 健康 sleep fills the overview 睡眠 card only when the senior did not report sleep themselves today.
+  const overviewAppleSleep = appleSleep?.state === "ok" && appleSleep.hours != null && dailySummary?.sleep_hours == null ? appleSleep : null;
   const noticeUnread = noticeUnreadFor && noticeUnreadFor.summary === dailySummary ? noticeUnreadFor.count : null;
   const setNoticeUnread = (count: number) => setNoticeUnreadFor({ summary: dailySummary, count });
   const [dailySummaryLoadState, setDailySummaryLoadState] = useState<"loading" | "success" | "error">("loading");
@@ -2069,6 +2086,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
                   </button>
                 )}
               </section>
+
+              {/* Apple 健康: connect, see what is shared, unlink or delete (only the senior manages this). */}
+              {seniorSession && <AppleHealthSettings session={seniorSession} seniorId={seniorId} />}
             </div>
           </section>
 
@@ -2719,23 +2739,6 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
                   : latestCheckIn?.status === "safe"
                     ? ["本人已回報", "is-positive"]
                     : ["尚無今日回報", "is-neutral"];
-    const medicationStatusBadge = !familyPermissions
-      ? apiStatus === "error" ? ["讀取失敗", "is-error"] : ["授權確認中", "is-neutral"]
-      : !familyPermissions.can_view_health
-        ? ["未獲授權", "is-neutral"]
-        : medicationOverviewRevalidating || medicationLoadState === "loading"
-          ? ["用藥載入中", "is-neutral"]
-          : medicationLoadState === "error"
-            ? ["用藥讀取失敗", "is-error"]
-            : medicationMissed
-              ? [`漏服 ${medicationMissed}`, "is-error"]
-              : medicationPending
-                ? [`逾時待確認 ${medicationPending}`, "is-warning"]
-                : medicationSnoozed
-                  ? [`已延後 ${medicationSnoozed}`, "is-neutral"]
-                  : dueMedicines.length
-                    ? ["已完成已到期項目", "is-positive"]
-                    : ["無已到期項目", "is-neutral"];
     const familyActivityLoadFailed = apiStatus === "error" || apiMessage === "部分資料暫時無法更新"
       || alertsLoadState === "error" || checkInsLoadState === "error" || scheduleLoadState === "error"
       || dailySummaryLoadState === "error";
@@ -2750,7 +2753,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     const deviceDetail = deviceStatus && familyPermissions?.can_view_device && deviceLoadState === "success" ? formatSafetyEventDateTime(deviceStatus.received_at) : "無法判定是否在線";
     const trendDays = canSummary && weeklyTrendLoadState === "success" ? weeklyTrend?.days ?? [] : [];
     const hydrationBars = canLife ? overviewBars(trendDays, (day) => day.hydration_total_ml ? { ratio: day.hydration_total_ml / Math.max(1, ...trendDays.map((item) => item.hydration_total_ml ?? 0)), label: `${day.hydration_total_ml} ml` } : { ratio: null, label: "沒有紀錄" }) : null;
-    const sleepBars = canLife ? overviewBars(trendDays, (day) => day.sleep_hours != null ? { ratio: day.sleep_hours / 10, label: `${day.sleep_hours} 小時` } : { ratio: null, label: "未回報" }) : null;
+    // The senior's own report first; Apple 健康 fills nights without one (labelled); no record stays empty, not 0.
+    const sleepBars = canLife || Object.keys(appleNights).length ? overviewBars(trendDays, (day) => (canLife ? day.sleep_hours : null) != null
+      ? { ratio: (day.sleep_hours as number) / 10, label: `${day.sleep_hours} 小時` }
+      : appleNights[day.date] != null ? { ratio: appleNights[day.date] / 10, label: `${appleNights[day.date]} 小時（Apple 健康）` } : { ratio: null, label: "未回報" }) : null;
     const yesterdaySleep = trendDays.length >= 2 ? trendDays[trendDays.length - 2]?.sleep_hours : null;
     const sleepDelta = canLife && dailySummaryLoadState === "success" && dailySummary?.sleep_hours != null && yesterdaySleep != null ? Math.round((dailySummary.sleep_hours - yesterdaySleep) * 60) : null;
     const trendSeries = {
@@ -2769,9 +2775,13 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         };
       })(),
       sleep: {
-        tab: "睡眠", label: "近 7 日本人回報睡眠時數", max: 12, ticks: [0, 3, 6, 9, 12], format: (value: number) => `${Number(value.toFixed(1))} 小時`,
-        allowed: canLife,
-        points: trendDays.map((day) => ({ date: day.date, value: day.sleep_hours ?? null })),
+        tab: "睡眠", label: Object.keys(appleNights).length ? "近 7 日睡眠時數（本人回報與 Apple 健康）" : "近 7 日本人回報睡眠時數", max: 12, ticks: [0, 3, 6, 9, 12], format: (value: number) => `${Number(value.toFixed(1))} 小時`,
+        allowed: canLife || Object.keys(appleNights).length > 0,
+        points: trendDays.map((day) => {
+          const own = canLife ? day.sleep_hours ?? null : null;
+          return own != null ? { date: day.date, value: own } : appleNights[day.date] != null
+            ? { date: day.date, value: appleNights[day.date], detail: "來源：Apple 健康" } : { date: day.date, value: null };
+        }),
       },
     } as const;
     const trend = trendSeries[familyTrendMetric];
@@ -2853,27 +2863,28 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       <section className="family-summary-section" aria-labelledby="family-summary-title">
         <h2 id="family-summary-title" className="fo-sr-only">今日摘要</h2>
         <div className="family-stat-grid" aria-label="長者今日照護摘要">
-          <button className={`family-stat family-stat-medication ${medicationMissed || medicationPending ? "has-attention" : ""}${dueMedicines.length && medicationLoadState === "success" && familyPermissions?.can_view_health ? "" : " is-empty"}`} aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}>
-            <span className="fo-stat-icon"><Pill /></span><small>今日用藥</small>
-            <div className="fo-stat-value"><strong>{medicationHeadline}</strong>{showMedicationProgress && medicationProgress != null && <ProgressRing value={medicationProgress} label="今日已到期用藥完成" tone={medicationProgress === 100 ? "good" : "accent"} />}</div>
-            {!(familyPermissions?.can_view_health && medicationLoadState === "success" && !medicationOverviewRevalidating && !dueMedicines.length) && <i className={`family-summary-status ${medicationStatusBadge[1]}`}>{medicationStatusBadge[1] === "is-positive" && <Check aria-hidden="true" />}{medicationStatusBadge[0]}</i>}
-            <p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationOverviewRevalidating || medicationLoadState === "loading" ? "正在取得今日用藥" : dueMedicines.length ? `逾時待確認 ${medicationPending}・漏服 ${medicationMissed}・已延後 ${medicationSnoozed}` : "尚未到服藥時間的計畫不列入完成率"}</p>
+          {/* 11-29: the four cards share the 健康與用藥 summary-card style: title with a line icon, a big number with its ring
+              or 7-day bars, then one real-data line under a divider; a missed dose tints the medicine card red, a late one amber. */}
+          <button className={`family-stat family-stat-medication${medicationMissed ? " has-missed" : medicationPending ? " has-pending" : ""}${dueMedicines.length && medicationLoadState === "success" && familyPermissions?.can_view_health ? "" : " is-empty"}`} aria-label="查看今日用藥詳情" onClick={() => setFamilySection("family-health")}>
+            <span className="fo-stat-head"><small>今日用藥</small><Pill aria-hidden="true" /></span>
+            <div className="fo-stat-value"><StatValue text={medicationHeadline} />{showMedicationProgress && medicationProgress != null && <ProgressRing value={medicationProgress} label="今日已到期用藥完成" tone={medicationProgress === 100 ? "good" : "accent"} />}</div>
+            <p>{!familyPermissions?.can_view_health ? "無法查看用藥資料" : medicationLoadState === "error" ? "暫時無法取得用藥資料" : medicationOverviewRevalidating || medicationLoadState === "loading" ? "正在取得今日用藥" : dueMedicines.length ? ([[medicationMissed, "漏服"], [medicationPending, "逾時待確認"], [medicationSnoozed, "已延後"]] as const).filter(([count]) => count > 0).map(([count, label]) => `${label} ${count} 項`).join("・") || "已到期的藥都已服用" : "尚未到服藥時間的計畫不列入完成率"}</p>
           </button>
           <button className={"family-stat family-stat-hydration" + (canLife && dailySummaryLoadState === "success" && dailySummary?.hydration_total_ml != null ? "" : " is-empty")} aria-label="查看今日飲水詳情" onClick={() => setFamilySection("family-health")}>
-            <span className="fo-stat-icon"><Droplets /></span><small>今日飲水</small>
-            <div className="fo-stat-value"><strong>{hydrationHeadline}</strong>{hydrationBars && <OverviewWeekBars bars={hydrationBars} label="近 7 日飲水" todayKey={todayKey} />}</div>
+            <span className="fo-stat-head"><small>今日飲水</small><Droplets aria-hidden="true" /></span>
+            <div className="fo-stat-value"><StatValue text={hydrationHeadline} />{hydrationBars && <OverviewWeekBars bars={hydrationBars} label="近 7 日飲水" todayKey={todayKey} />}</div>
             <p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得飲水資料" : dailySummaryLoadState === "loading" ? "正在取得今日飲水" : dailySummary?.hydration_total_ml == null ? "本人今天尚無飲水回報" : "資料來自長者本人今日回報"}</p>
           </button>
-          <button className={"family-stat family-stat-sleep" + (canLife && dailySummaryLoadState === "success" && dailySummary?.sleep_hours != null ? "" : " is-empty")} aria-label="查看睡眠紀錄詳情" onClick={() => setFamilySection("family-health")}>
-            <span className="fo-stat-icon"><Moon /></span><small>睡眠</small>
-            <div className="fo-stat-value"><strong>{sleepHeadline}</strong>{sleepBars && <OverviewWeekBars bars={sleepBars} label="近 7 日睡眠" todayKey={todayKey} />}</div>
-            {sleepDelta != null && <i className="family-summary-status is-neutral">較前一晚 {sleepDelta > 0 ? "多" : sleepDelta < 0 ? "少" : "相同"}{sleepDelta !== 0 ? ` ${Math.abs(sleepDelta)} 分鐘` : ""}</i>}
-            <p>{!familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得睡眠資料" : dailySummaryLoadState === "loading" ? "正在取得睡眠紀錄" : dailySummary?.sleep_hours == null ? "本人今天尚無睡眠回報" : "資料來自長者本人回報，不代表健康判定"}</p>
+          <button className={"family-stat family-stat-sleep" + ((canLife && dailySummaryLoadState === "success" && dailySummary?.sleep_hours != null) || overviewAppleSleep ? "" : " is-empty")} aria-label="查看睡眠紀錄詳情" onClick={() => setFamilySection("family-health")}>
+            <span className="fo-stat-head"><small>睡眠</small><Moon aria-hidden="true" /></span>
+            <div className="fo-stat-value"><StatValue text={overviewAppleSleep ? `${overviewAppleSleep.hours} 小時` : sleepHeadline} />{sleepBars && <OverviewWeekBars bars={sleepBars} label="近 7 日睡眠" todayKey={todayKey} />}</div>
+            <p>{overviewAppleSleep ? `Apple 健康・${sleepSpan(overviewAppleSleep.start, overviewAppleSleep.end)}` : !familyPermissions?.can_view_life_status || !familyPermissions.can_view_daily_summary ? "無法查看本人生活回報" : dailySummaryLoadState === "error" ? "暫時無法取得睡眠資料" : dailySummaryLoadState === "loading" ? "正在取得睡眠紀錄" : dailySummary?.sleep_hours == null ? "本人今天尚無睡眠回報" : sleepDelta != null ? `較前一晚${sleepDelta > 0 ? "多" : sleepDelta < 0 ? "少" : "相同"}${sleepDelta !== 0 ? ` ${Math.abs(sleepDelta)} 分鐘` : ""}・本人回報` : "資料來自長者本人回報，不代表健康判定"}</p>
           </button>
-          <button className="family-stat family-stat-activity is-empty" aria-label="查看活動與裝置詳情" onClick={() => setFamilySection("family-device")}>
-            <span className="fo-stat-icon"><Activity /></span><small>活動</small>
-            <div className="fo-stat-value"><strong>尚無活動資料</strong></div>
-            <p>尚未連接計步或活動量裝置，不會估算步數</p>
+          {/* Steps come only from Apple 健康 the senior shares; without it VoCare still estimates nothing. */}
+          <button className={`family-stat family-stat-activity${appleSteps?.state === "ok" ? "" : " is-empty"}`} aria-label="查看活動與裝置詳情" onClick={() => setFamilySection(appleHealth.summary ? "family-health" : "family-device")}>
+            <span className="fo-stat-head"><small>活動</small><Activity aria-hidden="true" /></span>
+            <div className="fo-stat-value"><StatValue text={appleSteps?.state === "ok" && appleSteps.value != null ? `${appleSteps.value.toLocaleString("zh-TW")} 步` : appleHealth.summary?.connected ? "今天尚無步數" : "尚無活動資料"} /></div>
+            <p>{appleSteps?.state === "ok" ? `Apple 健康・最後量測 ${formatHealthTime(appleSteps.measured_at)}` : yesterdaySteps(appleHealth.summary) != null ? `昨天 ${yesterdaySteps(appleHealth.summary)!.toLocaleString("zh-TW")} 步・Apple 健康` : appleHealth.summary?.connected ? "已連結 Apple 健康，iPhone 還沒有上傳今天的步數" : "尚未連接計步或活動量裝置，不會估算步數"}</p>
           </button>
         </div>
       </section>
@@ -2976,6 +2987,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       onEditMedication={editMedication}
       onDisableMedication={(plan) => { setMedicationError(""); setDisablingMedication(plan); setOverlay("medication-disable"); }}
       onRetry={() => { void syncSharedData(); }}
+      healthSync={familySession ? <AppleHealthSyncButton session={familySession} seniorId={seniorId} health={appleHealth} /> : undefined}
+      deviceHealth={appleHealth.summary}
+      appleNights={appleNights}
     />;
     if (id === "family-message" && familySession) return <FamilyMessageCenter
       key={`${familySession.profileId}:${seniorId}:${familyMemberId}`}

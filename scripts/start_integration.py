@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from urllib.parse import quote
+from urllib.parse import urlparse, quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +39,19 @@ def wait_url(url, children, headers=None, timeout=120):
     raise RuntimeError('服務啟動逾時，請查看 .integration/runtime.log')
 
 
+def lan_address():
+    """This computer's address on the local network (no packet is sent; the OS only picks the outgoing interface)."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        try:
+            probe.connect(('192.0.2.1', 9))
+            address = probe.getsockname()[0]
+        except OSError:
+            address = ''
+    if not address or address.startswith('127.'):
+        raise RuntimeError('找不到這台電腦的區網 IP，請確認已連上 Wi-Fi，或改用 --public-url')
+    return address
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--voice-project', type=Path,
@@ -48,6 +61,12 @@ def main():
     parser.add_argument('--backend-port', type=int)
     parser.add_argument('--agent-port', type=int)
     parser.add_argument('--check', action='store_true')
+    # Apple 健康 pairing: the QR must open on an iPhone, so by default the page listens on 0.0.0.0 and is announced
+    # with this computer's LAN address (plain http: development testing only). APP_PUBLIC_URL or --public-url
+    # (an HTTPS tunnel) take precedence; --local-only keeps everything on 127.0.0.1 as before.
+    parser.add_argument('--public-url', help='其他裝置連得到的前端網址（正式請用 HTTPS），也可用環境變數 APP_PUBLIC_URL')
+    parser.add_argument('--local-only', action='store_true', help='只讓這台電腦連線（iPhone 無法配對 Apple 健康）')
+    parser.add_argument('--lan', action='store_true', help=argparse.SUPPRESS)  # the default now; kept for old commands
     args = parser.parse_args()
     voice = args.voice_project.expanduser().resolve()
     python = voice / '.venv-companion/bin/python'
@@ -97,14 +116,26 @@ def main():
             env.pop(name,None)
     dsn = f"postgresql+psycopg://vocare_runtime:{quote(values['database_password'])}@127.0.0.1:{args.database_port}/vocare_integration"
     origin = f'http://localhost:{args.frontend_port}'
+    public = origin
+    configured = args.public_url or os.environ.get('APP_PUBLIC_URL', '')
+    if configured:
+        public = configured.rstrip('/')
+    elif not args.local_only:
+        try:
+            public = f'http://{lan_address()}:{args.frontend_port}'
+        except RuntimeError as exc:
+            print(f'{exc}；Apple 健康配對需要 iPhone 連得到的網址。', flush=True)
+    origins = list(dict.fromkeys([origin, f'http://127.0.0.1:{args.frontend_port}', public]))
+    public_host = urlparse(public).hostname or ''
     env.update(APP_ENV='development', VOCARE_SKIP_DOTENV='1',DATABASE_URL=dsn,JWT_SECRET=values['jwt_secret'],
         VOCARE_ASSISTANT_PROVIDER='agent',VOCARE_AGENT_TOKEN=values['agent_token'],
         VOCARE_AGENT_URL=f'http://127.0.0.1:{args.agent_port}',DEMO_MODE='true',
-        ALLOWED_ORIGINS=f'{origin},http://127.0.0.1:{args.frontend_port}',
+        ALLOWED_ORIGINS=','.join(origins),
         TRUSTED_HOSTS='localhost,127.0.0.1,testserver',API_DOCS_ENABLED='true',
         MEMORY_STORAGE_BACKEND='local',MEMORY_STORAGE_LOCAL_DIR=str(runtime/'memory-images'),
         VOCARE_BACKEND_PROXY_TARGET=f'http://127.0.0.1:{args.backend_port}',
-        PUBLIC_FRONTEND_URL=origin,REFRESH_COOKIE_SECURE='false',
+        PUBLIC_FRONTEND_URL=public,APP_PUBLIC_URL=public,REFRESH_COOKIE_SECURE='false',
+        VOCARE_EXTRA_ALLOWED_HOSTS=public_host,
         WRANGLER_SEND_METRICS='false',WRANGLER_WRITE_LOGS='false',
         VITE_API_BASE_URL='/api/v1',LOG_FORMAT='text')
     children=[]
@@ -154,9 +185,15 @@ with psycopg.connect(dbname='postgres',autocommit=True) as conn:
             wait_url(env['VOCARE_AGENT_URL']+'/health',children,{'Authorization':'Bearer '+values['agent_token']})
             children.append(subprocess.Popen([str(python),'-m','uvicorn','app.main:app','--host','127.0.0.1','--port',str(args.backend_port),'--no-access-log'],cwd=ROOT/'backend',env=env,stdout=log,stderr=log))
             wait_url(f'http://127.0.0.1:{args.backend_port}/health/ready',children)
-            children.append(subprocess.Popen(['npm','run','dev','--','--host','127.0.0.1','--port',str(args.frontend_port),'--strictPort'],cwd=ROOT/'frontend',env=env,stdout=log,stderr=log))
+            # Every interface, so the iPhone reaches the page (the API stays on 127.0.0.1 behind the /api/v1 proxy).
+            frontend_host = '127.0.0.1' if args.local_only else '0.0.0.0'
+            children.append(subprocess.Popen(['npm','run','dev','--','--host',frontend_host,'--port',str(args.frontend_port),'--strictPort'],cwd=ROOT/'frontend',env=env,stdout=log,stderr=log))
             wait_url(f'http://127.0.0.1:{args.frontend_port}',children)
             print(f'VoCare 已啟動：{origin}\nFastAPI：http://localhost:{args.backend_port}/docs\n按 Ctrl+C 停止，PostgreSQL 資料會保留。',flush=True)
+            if public != origin:
+                print(f'iPhone（Apple 健康配對）使用：{public}',flush=True)
+                if public.startswith('http://'):
+                    print('提醒：區域網路 HTTP 僅供開發連線測試；正式配對與健康資料同步請用 HTTPS（APP_PUBLIC_URL=https://…）。',flush=True)
             while all(child.poll() is None for child in children):
                 time.sleep(1)
             raise RuntimeError('其中一個服務已停止，請查看 .integration/runtime.log')

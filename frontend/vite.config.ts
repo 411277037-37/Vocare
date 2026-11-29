@@ -55,7 +55,8 @@ export default defineConfig(async ({ command, mode }) => {
     envFile: command === "build" ? false : undefined,
     server: {
       host: "0.0.0.0",
-      allowedHosts: ["terminal.local", "localhost", "127.0.0.1"],
+      // IP addresses are always allowed; a named public URL (an HTTPS tunnel for Apple 健康 pairing) is added here.
+      allowedHosts: ["terminal.local", "localhost", "127.0.0.1", ...(process.env.VOCARE_EXTRA_ALLOWED_HOSTS ?? "").split(",").filter(Boolean)],
       proxy: {
         ...(command === "serve" && robotTarget ? { "/robot-api": robotDevProxy(robotTarget, backendProxyTarget, robotSeniorId) } : {}),
         "/api/v1": {
