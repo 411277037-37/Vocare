@@ -281,6 +281,8 @@ export type ApiFamilyLink = {
   can_use_messages: boolean;
   can_view_device: boolean;
   can_view_location: boolean;
+  /** Apple 健康 and other device health data: a separate grant, off by default. */
+  can_view_device_health: boolean;
   created_at: string;
   updated_at: string;
   updated_by_account_id: number | null;
@@ -295,7 +297,8 @@ export type FamilyPermissionField =
   | "can_view_daily_summary"
   | "can_use_messages"
   | "can_view_device"
-  | "can_view_location";
+  | "can_view_location"
+  | "can_view_device_health";
 
 export type DailySelfReport = {
   senior_id: number;
@@ -331,7 +334,7 @@ export type ApiDataAccessLog = {
   actor_account_id: number;
   actor_role: "senior" | "family";
   actor_name: string;
-  resource_type: "daily_summary" | "medications" | "medication_records" | "life_statuses" | "check_ins" | "weekly_trend" | "reminders" | "reminder_notifications" | "alerts" | "messages" | "device" | "location" | "permissions" | "conversation_health";
+  resource_type: "daily_summary" | "medications" | "medication_records" | "life_statuses" | "check_ins" | "weekly_trend" | "reminders" | "reminder_notifications" | "alerts" | "messages" | "device" | "location" | "permissions" | "conversation_health" | "device_health";
   action: "view" | "update" | "export";
   result: "allowed" | "denied";
   resource_identifier: string | null;
@@ -360,6 +363,68 @@ export type ApiCallRecord = {
 };
 
 /** One field problem from the backend's 422 response (`error.details`). */
+/** Apple 健康 (device health): connection status, per-metric states, and what the pairing and sync APIs return. */
+export type AppleHealthMetricState = "ok" | "no_data" | "stale" | "not_shared" | "unavailable";
+export type AppleHealthMetric = "steps" | "heart_rate" | "sleep_analysis" | "systolic_blood_pressure" | "diastolic_blood_pressure";
+export type AppleHealthConnection = {
+  id: number;
+  device_name: string;
+  connection_status: "active" | "revoked";
+  connected_at: string;
+  last_synced_at: string | null;
+  revoked_at: string | null;
+  scopes: { metrics: AppleHealthMetric[]; companion_summary: boolean };
+  unavailable_metrics: AppleHealthMetric[];
+};
+export type AppleHealthStatus = {
+  provider: "apple_health";
+  state: "not_connected" | "connected" | "revoked";
+  connection: AppleHealthConnection | null;
+  last_sync: { status: "success" | "partial" | "failed"; created_at: string; imported: number; duplicates: number; rejected: number; error: string | null } | null;
+  can_manage: boolean;
+  sync_url: string;
+};
+export type AppleHealthSummary = {
+  connected: boolean;
+  connection: AppleHealthConnection | null;
+  last_synced_at: string | null;
+  generated_at: string;
+  timezone: string;
+  metrics: {
+    steps: { state: AppleHealthMetricState; value: number | null; unit: string; measured_at: string | null; sources: string[]; trend: { date: string; value: number }[] };
+    heart_rate: { state: AppleHealthMetricState; value: number | null; unit: string; measured_at: string | null; source: string | null; trend: { time: string; value: number }[] };
+    sleep: { state: AppleHealthMetricState; hours: number | null; unit: string; night_of: string; start: string | null; end: string | null; stages: Partial<Record<"deep" | "core" | "rem" | "asleep" | "awake" | "in_bed", number>>; source: string | null; in_bed_only: boolean };
+    blood_pressure: { state: AppleHealthMetricState; systolic: number | null; diastolic: number | null; unit: string; measured_at: string | null; source: string | null; unpaired: boolean };
+  };
+};
+/** Night by night (the night that ends on each date's morning) and day by day; null means no record, never 0. */
+export type AppleHealthHistory = {
+  days: { date: string; steps: number | null; sleep_hours: number | null }[];
+  heart_rate: { time: string; value: number }[];
+  blood_pressure: { time: string; systolic: number; diastolic: number }[];
+  timezone: string;
+};
+export type AppleHealthPairing = {
+  pairing_id: string;
+  /** Web confirmation page (kept for links made before the prebuilt Shortcut). */
+  pairing_url: string;
+  /** XXXX-XXXX, single use, 10 minutes; typed into the VoCare Health Sync Shortcut if the QR cannot be used. */
+  pairing_code: string;
+  activation_url: string;
+  /** shortcuts:// link: the iPhone camera opens it and the installed Shortcut runs with the activation link. */
+  shortcut_run_url: string;
+  /** iCloud link of the prebuilt Shortcut, when the administrator has set APPLE_HEALTH_SHORTCUT_URL. */
+  shortcut_install_url: string | null;
+  expires_at: string;
+  expires_in_seconds: number;
+};
+export type AppleHealthPairingStatus = { pairing_id: string; status: "waiting" | "confirmed" | "expired"; expires_at: string; connection: { device_name: string; connected_at: string } | null };
+export type AppleHealthConfirmation = {
+  connection_id: number; device_name: string; connected_at: string;
+  scopes: { metrics: AppleHealthMetric[]; companion_summary: boolean };
+  sync_token: string; sync_url: string;
+};
+
 export type ApiErrorDetail = { location: string[]; message: string; type?: string };
 
 export class VoCareApiError extends Error {
@@ -456,6 +521,21 @@ export type DeviceStatusRecord = {
 };
 
 export const vocareApi = {
+  appleHealthStatus: (session: ApiSession, seniorId: number) =>
+    request<AppleHealthStatus>(`/health/apple/status?senior_id=${seniorId}`, {}, session.accessToken),
+  appleHealthHistory: (session: ApiSession, seniorId: number, days = 7) =>
+    request<AppleHealthHistory>(`/health/history?senior_id=${seniorId}&days=${days}`, {}, session.accessToken),
+  appleHealthSummary: (session: ApiSession, seniorId: number) =>
+    request<AppleHealthSummary>(`/health/summary?senior_id=${seniorId}`, {}, session.accessToken),
+  createAppleHealthPairing: (session: ApiSession, seniorId: number) =>
+    request<AppleHealthPairing>("/health/apple/pair", { method: "POST", body: JSON.stringify({ senior_id: seniorId }) }, session.accessToken),
+  appleHealthPairingStatus: (session: ApiSession, pairingId: string) =>
+    request<AppleHealthPairingStatus>(`/health/apple/pair/status?pairing_id=${encodeURIComponent(pairingId)}`, {}, session.accessToken),
+  confirmAppleHealthPairing: (session: ApiSession, body: { pairing_token: string; device_name: string; metrics: AppleHealthMetric[]; companion_summary: boolean }) =>
+    request<AppleHealthConfirmation>("/health/apple/pair/confirm", { method: "POST", body: JSON.stringify(body) }, session.accessToken),
+  disconnectAppleHealth: (session: ApiSession, seniorId: number, deleteData: boolean) =>
+    request<{ revoked: boolean; deleted_measurements: number; data_deleted: boolean }>(
+      `/health/apple/connection?senior_id=${seniorId}&delete_data=${deleteData ? "true" : "false"}`, { method: "DELETE" }, session.accessToken),
   myAvatar: (session: ApiSession) =>
     request<ApiProfileAvatar>("/me/avatar", {}, session.accessToken),
   uploadMyAvatar: async (session: ApiSession, file: Blob) => {

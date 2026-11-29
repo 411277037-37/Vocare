@@ -5,6 +5,7 @@ import { ArrowDown, CircleAlert, Clock3, LockKeyhole, MessageCircle, Send } from
 import { FamilyContactHistory } from "./contact-calls";
 import { vocareApi, VoCareApiError, type ApiMessage, type ApiSession } from "./vocare-api";
 import { playUiSound } from "./ui-sounds";
+import { FamilySnapshotCamera } from "./family-snapshot-camera";
 
 type Props = {
   session: ApiSession;
@@ -259,5 +260,6 @@ export function FamilyMessageCenter({
         <FamilyContactHistory session={session} seniorId={seniorId} allowed={allowed} onCall={onCall} />
       </aside>
     </div>
+    <FamilySnapshotCamera key={`${session.role}:${session.profileId}:${seniorId}`} session={session} seniorId={seniorId} />
   </section>;
 }

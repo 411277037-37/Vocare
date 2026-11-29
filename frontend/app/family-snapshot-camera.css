@@ -1,0 +1,139 @@
+.snapshot-camera-fab { position:fixed; z-index:45; right:max(24px,env(safe-area-inset-right)); bottom:max(24px,env(safe-area-inset-bottom)); display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:60px; padding:14px 22px; border:1px solid rgba(255,255,255,.85); border-radius:999px; background:rgba(255,255,255,.92); color:#334b5a; box-shadow:0 7px 28px rgba(40,63,78,.2),0 1px 4px rgba(40,63,78,.08); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); font:inherit; font-size:1.1rem; font-weight:600; cursor:pointer; }
+.snapshot-camera-fab:hover { background:#fff; box-shadow:0 10px 30px rgba(40,63,78,.25); }
+.snapshot-camera-fab:active { background:#edf3f6; }
+.snapshot-camera-fab svg { width:26px; height:26px; stroke-width:1.8; }
+.snapshot-camera-fab:focus-visible,.snapshot-camera-dialog :is(button,input,textarea):focus-visible,.snapshot-camera-file:focus-within { outline:3px solid #5e7e94; outline-offset:4px; }
+.snapshot-camera-backdrop { position:fixed; z-index:190; inset:0; display:grid; place-items:center; padding:20px; overflow-y:auto; background:rgba(30,43,54,.36); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.snapshot-camera-dialog { width:min(100%,520px); min-width:0; max-height:calc(100dvh - 40px); padding:24px; overflow-y:auto; overscroll-behavior:contain; border:1px solid rgba(255,255,255,.85); border-radius:28px; background:rgba(255,255,255,.97); color:#293c4b; box-shadow:0 24px 90px rgba(26,43,56,.2); }
+.snapshot-camera-dialog * { box-sizing:border-box; }
+.snapshot-camera-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; }
+.snapshot-camera-heading h2 { margin:0; font-size:1.5rem; line-height:1.3; }
+.snapshot-camera-heading p { margin:6px 0 0; color:#667680; font-size:1rem; line-height:1.5; }
+.snapshot-camera-dialog button { min-height:46px; padding:10px 16px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #dce4e9; border-radius:14px; background:#fff; color:#425b6b; font:inherit; font-size:1rem; font-weight:600; cursor:pointer; }
+.snapshot-camera-dialog button:hover:not(:disabled) { background:#f1f5f7; }
+.snapshot-camera-dialog button:disabled { opacity:.5; cursor:default; }
+.snapshot-camera-dialog button.is-primary { border-color:#354e60; background:#354e60; color:#fff; }
+.snapshot-camera-dialog button.is-primary:hover:not(:disabled) { background:#293f50; }
+.snapshot-camera-dialog button svg { width:20px; height:20px; flex-shrink:0; }
+.snapshot-camera-heading > button { flex:0 0 44px; width:44px; min-height:44px; padding:0; border:0; border-radius:50%; background:#f0f4f6; }
+.snapshot-camera-frame { position:relative; aspect-ratio:4 / 3; overflow:hidden; border:1px solid #e2e9ed; border-radius:20px; background:#f2f5f7; }
+.snapshot-camera-frame.is-live { background:#1f2b34; }
+.snapshot-camera-frame video,.snapshot-camera-frame > img { display:block; width:100%; height:100%; object-fit:contain; }
+.snapshot-camera-frame > [role="status"] { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:1rem; }
+.snapshot-camera-empty { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px; color:#71818c; text-align:center; }
+.snapshot-camera-empty > svg { width:48px; height:48px; margin-bottom:6px; stroke-width:1.4; }
+.snapshot-camera-empty strong { color:#4e6575; font-size:1.15rem; }
+.snapshot-camera-empty span { font-size:1rem; line-height:1.5; }
+.snapshot-camera-actions { display:flex; justify-content:center; gap:10px; margin-top:18px; }
+.snapshot-camera-actions > button { flex:1; }
+.snapshot-camera-form { margin-top:18px; }
+.snapshot-camera-form label { display:block; margin-bottom:8px; font-size:1rem; font-weight:600; }
+.snapshot-camera-form textarea { display:block; width:100%; min-width:0; min-height:82px; padding:12px 14px; border:1px solid #d7e1e7; border-radius:14px; background:#fff; color:#293c4b; font:inherit; font-size:1rem; line-height:1.5; resize:vertical; }
+.snapshot-camera-form > p { margin:8px 0 0; color:#71808a; font-size:1rem; line-height:1.5; }
+.snapshot-camera-file { position:relative; display:flex; justify-content:center; align-items:center; gap:8px; min-height:46px; margin-top:12px; overflow:hidden; border:1px solid #dce4e9; border-radius:14px; color:#5e7382; font-size:1rem; cursor:pointer; }
+.snapshot-camera-file svg { width:20px; height:20px; }
+.snapshot-camera-file input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.snapshot-camera-file:has(input:disabled) { opacity:.5; cursor:default; }
+.snapshot-camera-error { margin:14px 0 0; padding:12px; border-radius:12px; background:#fbefec; color:#904f42; font-size:1rem; line-height:1.6; }
+.snapshot-camera-toast { position:fixed; z-index:46; right:24px; bottom:100px; display:flex; align-items:center; gap:8px; max-width:calc(100vw - 48px); margin:0; padding:12px 18px; border:1px solid #d4e4d9; border-radius:16px; background:#f4fbf6; color:#3d6b4b; box-shadow:0 6px 24px rgba(40,63,78,.12); font-size:1rem; }
+.snapshot-camera-toast svg { width:20px; height:20px; }
+@media(max-width:560px) {
+  .snapshot-camera-fab { right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); min-height:56px; padding:12px 18px; }
+  .snapshot-camera-backdrop { padding:12px; }
+  .snapshot-camera-dialog { max-height:calc(100dvh - 24px); padding:20px; border-radius:24px; }
+}
+/* 11-29 拍快照: a round camera button that floats above the page (layered shadow, lifts on hover). The words live in a
+ * hint bubble beside it: it pops up for a few seconds when the page opens, and again on hover or keyboard focus. */
+.snapshot-camera-fab { width:68px; height:68px; min-height:0; padding:0; gap:0; border:3px solid rgba(255,255,255,.92); border-radius:50%; background:#354e60; color:#fff; box-shadow:0 14px 30px rgba(31,52,68,.28),0 4px 10px rgba(31,52,68,.18),inset 0 1px 0 rgba(255,255,255,.18); -webkit-backdrop-filter:none; backdrop-filter:none; transition:transform .25s ease,box-shadow .25s ease,background-color .2s ease; }
+.snapshot-camera-fab svg { width:30px; height:30px; stroke-width:1.9; }
+.snapshot-camera-fab:hover { background:#2c4455; transform:translateY(-3px); box-shadow:0 20px 38px rgba(31,52,68,.32),0 6px 14px rgba(31,52,68,.2),inset 0 1px 0 rgba(255,255,255,.18); }
+.snapshot-camera-fab:active { background:#253b4a; transform:translateY(0) scale(.97); box-shadow:0 8px 18px rgba(31,52,68,.26); }
+.snapshot-camera-fab:focus-visible { outline:3px solid #354e60; outline-offset:4px; }
+.snapshot-camera-fab-hint { position:absolute; right:calc(100% + 14px); top:50%; padding:10px 16px; border-radius:14px; background:#fff; color:#243e52; box-shadow:0 10px 28px rgba(31,52,68,.18),0 2px 6px rgba(31,52,68,.1); font-size:1rem; font-weight:var(--font-weight-action); line-height:1.3; white-space:nowrap; pointer-events:none; opacity:0; transform:translate(6px,-50%); transition:opacity .25s ease,transform .25s ease; animation:snapshot-fab-hint 5.2s ease .6s 1 both; }
+.snapshot-camera-fab-hint::after { content:""; position:absolute; top:50%; right:-6px; width:12px; height:12px; background:#fff; transform:translateY(-50%) rotate(45deg); border-radius:2px; }
+.snapshot-camera-fab:hover .snapshot-camera-fab-hint,.snapshot-camera-fab:focus-visible .snapshot-camera-fab-hint { animation:none; opacity:1; transform:translate(0,-50%); }
+.snapshot-camera-fab[aria-expanded="true"] .snapshot-camera-fab-hint { animation:none; opacity:0; }
+@keyframes snapshot-fab-hint {
+  0% { opacity:0; transform:translate(6px,-50%); }
+  8%,85% { opacity:1; transform:translate(0,-50%); }
+  100% { opacity:0; transform:translate(6px,-50%); }
+}
+.snapshot-camera-toast { bottom:110px; }
+@media(max-width:560px) {
+  .snapshot-camera-fab { width:62px; height:62px; min-height:0; padding:0; }
+  .snapshot-camera-fab svg { width:28px; height:28px; }
+  .snapshot-camera-toast { right:16px; bottom:94px; max-width:calc(100vw - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snapshot-camera-fab,.snapshot-camera-fab-hint { transition:opacity .2s ease; }
+  .snapshot-camera-fab:hover,.snapshot-camera-fab:active { transform:none; }
+  .snapshot-camera-fab-hint,.snapshot-camera-fab:hover .snapshot-camera-fab-hint,.snapshot-camera-fab:focus-visible .snapshot-camera-fab-hint { transform:translate(0,-50%); }
+  @keyframes snapshot-fab-hint { 0%,100% { opacity:0; } 8%,85% { opacity:1; } }
+}
+
+/* Instants reference: a black camera surface, rounded square photo and white shutter. */
+.snapshot-camera-backdrop { background:rgba(12,16,19,.62); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+.snapshot-camera-dialog.is-instants { display:flex; flex-direction:column; width:min(100%,392px); height:min(690px,calc(100dvh - 40px)); max-height:calc(100dvh - 40px); padding:18px 20px 24px; border:1px solid #242424; border-radius:32px; background:#050505; color:#f5f5f5; box-shadow:0 28px 100px rgba(0,0,0,.4); }
+.is-instants .snapshot-camera-heading { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; flex:none; gap:8px; margin:0; }
+.is-instants .snapshot-camera-heading h2 { margin:0; color:#fafafa; font-size:1rem; font-weight:600; line-height:1.5; text-align:center; }
+.snapshot-camera-dialog.is-instants button { border-color:#303030; background:#191919; color:#f3f3f3; }
+.snapshot-camera-dialog.is-instants button:hover:not(:disabled) { background:#2a2a2a; }
+.snapshot-camera-dialog.is-instants button:disabled { opacity:.38; }
+.is-instants .snapshot-camera-heading > button { border:0; background:transparent; }
+.is-instants .snapshot-camera-heading > button svg { width:22px; height:22px; stroke-width:1.7; }
+.snapshot-camera-stage { display:flex; flex:1 0 auto; flex-direction:column; align-items:center; justify-content:center; min-height:0; padding:28px 0 18px; }
+.is-instants .snapshot-camera-frame { flex:none; width:min(100% - 28px,296px); height:auto; aspect-ratio:1; margin:0 auto; border:0; border-radius:30% / 24%; background:#171717; }
+.is-instants .snapshot-camera-frame.is-live { background:#101010; }
+.is-instants .snapshot-camera-frame video { object-fit:cover; }
+.is-instants .snapshot-camera-frame.is-selfie video { transform:scaleX(-1); }
+.is-instants .snapshot-camera-frame > img { object-fit:contain; }
+.is-instants .snapshot-camera-empty { gap:8px; padding:22px; color:#979797; }
+.is-instants .snapshot-camera-empty > svg { width:40px; height:40px; margin-bottom:10px; stroke-width:1.3; }
+.is-instants .snapshot-camera-empty strong { color:#e8e8e8; font-size:1.05rem; font-weight:500; }
+.is-instants .snapshot-camera-empty span { color:#8e8e8e; font-size:1rem; }
+.snapshot-camera-moment-label { margin:18px 0 0; color:#9a9a9a; font-size:1rem; line-height:1.5; text-align:center; }
+.snapshot-camera-controls { display:grid; flex:none; grid-template-columns:1fr 90px 1fr; align-items:start; justify-items:center; gap:10px; margin:0 auto; width:min(100%,280px); }
+.snapshot-camera-shutter-wrap { display:grid; justify-items:center; gap:10px; min-width:0; }
+.snapshot-camera-shutter-wrap > span { color:#a1a1a1; font-size:1rem; line-height:1.4; text-align:center; }
+.snapshot-camera-dialog.is-instants button.snapshot-camera-shutter { display:block; width:78px; height:78px; min-height:78px; padding:0; border:6px solid #2b2b2b; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 3px #050505; }
+.snapshot-camera-dialog.is-instants button.snapshot-camera-shutter:hover:not(:disabled) { background:#e7e7e7; }
+.snapshot-camera-dialog.is-instants button.snapshot-camera-shutter:active:not(:disabled) { transform:scale(.95); }
+.is-instants .snapshot-camera-file,.snapshot-camera-dialog.is-instants button.snapshot-camera-flip { position:relative; width:46px; height:46px; min-height:46px; margin:16px 0 0; padding:0; border:0; border-radius:50%; background:#212121; color:#e8e8e8; }
+.is-instants .snapshot-camera-file > span { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.is-instants .snapshot-camera-file svg,.is-instants button.snapshot-camera-flip svg { width:22px; height:22px; stroke-width:1.8; }
+.snapshot-camera-audience { display:flex; align-items:center; justify-content:center; align-self:center; gap:7px; width:fit-content; margin:26px 0 0; padding:8px 14px; border-radius:999px; background:#181818; color:#bfbfbf; font-size:1rem; line-height:1.5; }
+.snapshot-camera-audience svg { width:17px; height:17px; }
+.is-instants .snapshot-camera-form { flex:none; margin:0; }
+.is-instants .snapshot-camera-form > label { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.is-instants .snapshot-camera-form textarea { min-height:50px; max-height:100px; padding:12px 16px; border:1px solid #303030; border-radius:18px; background:#191919; color:#f5f5f5; font-size:1rem; }
+.is-instants .snapshot-camera-form textarea::placeholder { color:#939393; }
+.is-instants .snapshot-camera-actions { margin-top:12px; }
+.snapshot-camera-dialog.is-instants button.is-primary { border-color:#fff; border-radius:999px; background:#fff; color:#111; }
+.snapshot-camera-dialog.is-instants button.is-primary:hover:not(:disabled) { background:#e5e5e5; }
+.is-instants .snapshot-camera-form > p { margin:12px 0 0; color:#858585; font-size:1rem; line-height:1.5; text-align:center; }
+.is-instants .snapshot-camera-error { flex:none; margin-top:14px; padding:10px 12px; border:1px solid #5b3430; border-radius:14px; background:#2c1917; color:#f1b2a8; font-size:1rem; }
+.snapshot-camera-dialog.is-instants :is(button,input,textarea):focus-visible,.is-instants .snapshot-camera-file:focus-within { outline-color:#eee; }
+.is-instants .snapshot-camera-archive { min-height:0; padding-top:12px; }
+.snapshot-camera-archive > p { margin:8px 0 20px; color:#999; font-size:1rem; line-height:1.5; }
+.snapshot-camera-archive-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.snapshot-camera-dialog.is-instants .snapshot-camera-archive-grid > button { display:block; aspect-ratio:1; min-width:0; min-height:0; padding:0; overflow:hidden; border:0; border-radius:30% / 24%; background:#1b1b1b; }
+.snapshot-camera-archive-grid img { display:block; width:100%; height:100%; object-fit:cover; }
+.snapshot-camera-archive-grid > button > span { display:grid; align-content:center; height:100%; color:#999; font-size:1rem; }
+.snapshot-camera-archive-state { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:12px; min-height:240px; margin:0; padding:24px 12px; color:#aaa; font-size:1rem; line-height:1.6; text-align:center; }
+.snapshot-camera-archive-state > svg { width:38px; height:38px; }
+.snapshot-camera-archive-state p { margin:0; }
+.snapshot-camera-dialog.is-instants .snapshot-camera-load-more { display:flex; width:fit-content; margin:24px auto 0; border-radius:999px; }
+.snapshot-camera-archive-detail { padding-top:16px; }
+.snapshot-camera-archive-detail > img { display:block; width:100%; max-height:380px; margin:18px 0; border-radius:30% / 24%; object-fit:contain; }
+.snapshot-camera-archive-detail > strong { color:#eee; font-size:1rem; }
+.snapshot-camera-archive-detail > span { margin-left:10px; color:#999; font-size:1rem; }
+.snapshot-camera-archive-detail > p { margin:12px 0; color:#aaa; font-size:1rem; line-height:1.6; white-space:pre-line; overflow-wrap:anywhere; }
+.snapshot-camera-dialog.is-instants.is-archive { overflow-y:auto; }
+@media(max-height:760px) {
+  .snapshot-camera-dialog.is-instants { height:calc(100dvh - 24px); max-height:calc(100dvh - 24px); padding-block:12px 18px; }
+  .is-instants .snapshot-camera-stage { padding-block:16px 12px; }
+  .is-instants .snapshot-camera-frame { width:min(100% - 28px,38dvh); }
+  .is-instants .snapshot-camera-moment-label { margin-top:12px; }
+  .is-instants .snapshot-camera-audience { margin-top:16px; }
+}
+@media(max-width:560px) { .snapshot-camera-dialog.is-instants { width:min(100%,392px); border-radius:28px; } }

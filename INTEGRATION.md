@@ -27,7 +27,9 @@ bash start-integration.sh --check
 bash start-integration.sh --voice-project /完整路徑/語音模型
 ```
 
-原語音專案的 `.env` 仍負責 `GROQ_API_KEY`，不必把金鑰填進網頁。原本 Docker 的 `start-local.sh` 保留既有啟動方式；要使用這次的 Mac 語音整合，請使用 `start-integration.sh`。
+原語音專案的 `.env` 仍負責 `GROQ_API_KEY`，不必把金鑰填進網頁。
+
+語音專案需要的程式改動以補丁記錄在 `agent-patches/`（例如 Apple 健康摘要），在別台電腦使用前先套用，說明見 `agent-patches/README.md`。原本 Docker 的 `start-local.sh` 保留既有啟動方式；要使用這次的 Mac 語音整合，請使用 `start-integration.sh`。
 
 ## 已接上的操作
 

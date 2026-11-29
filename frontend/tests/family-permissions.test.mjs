@@ -110,16 +110,16 @@ test.beforeEach(async () => {
   installFetch(); await auth.loginAccount('test@example.com', 'test-password'); calls = []; container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
 test.afterEach(async () => { await act(async () => root.unmount()); container.remove(); await window.happyDOM.abort(); });
-test('unbound senior sees explicit message instead of nine disabled switches', async () => {
+test('unbound senior sees explicit message instead of ten disabled switches', async () => {
   bound = false; await mount();
   assert.match(container.textContent, /目前還沒有已連結的家人/);
   assert.equal(calls.filter(c => c.url.includes('/family-links/')).length, 0);
 });
 
-test('bound senior can save all nine permissions with correct identity, body and token', async () => {
+test('bound senior can save all ten permissions with correct identity, body and token', async () => {
   await mount();
-  assert.equal(switches().length, 9);
-  const fields = ['can_view_health', 'can_view_schedule', 'can_view_life_status', 'can_view_daily_summary', 'can_view_safety_status', 'can_receive_alerts', 'can_view_device', 'can_view_location', 'can_use_messages'];
+  assert.equal(switches().length, 10);
+  const fields = ['can_view_health', 'can_view_schedule', 'can_view_life_status', 'can_view_daily_summary', 'can_view_device_health', 'can_view_safety_status', 'can_receive_alerts', 'can_view_device', 'can_view_location', 'can_use_messages'];
   assert.ok(calls.some(c => c.url.endsWith('/family-members?senior_id=3')));
   assert.ok(calls.some(c => c.url.endsWith('/family-links/3/8')));
   for (let i = 0; i < fields.length; i++) {
@@ -133,7 +133,7 @@ test('bound senior can save all nine permissions with correct identity, body and
     await refresh();
     assert.equal(switches()[i].getAttribute('aria-pressed'), 'true');
   }
-  assert.equal(patches().length, 9);
+  assert.equal(patches().length, 10);
 });
 for (const status of [403, 404]) test(`PATCH ${status} preserves state and displays error`, async () => {
   permissions.can_view_health = true; await mount(); patchStatus = status;
@@ -151,7 +151,7 @@ test('PATCH 401 uses existing session refresh then safely expires protected UI',
 const familyPermissionFields = [
   'can_view_health', 'can_view_schedule', 'can_view_life_status',
   'can_view_safety_status', 'can_receive_alerts', 'can_use_messages',
-  'can_view_device', 'can_view_location', 'can_view_daily_summary',
+  'can_view_device', 'can_view_location', 'can_view_daily_summary', 'can_view_device_health',
 ];
 const completeFamilyPermissions = enabled => Object.fromEntries(familyPermissionFields.map(field => [field, enabled]));
 async function openFamilyAccess() {
@@ -163,7 +163,7 @@ async function openFamilyAccess() {
   return container.querySelector('.family-access-center');
 }
 
-test('family access center is read only and groups all nine real permission fields', async () => {
+test('family access center is read only and groups all ten real permission fields', async () => {
   permissions = {
     ...completeFamilyPermissions(false),
     can_view_health: true,
@@ -173,13 +173,13 @@ test('family access center is read only and groups all nine real permission fiel
   };
   const center = await openFamilyAccess();
   assert.ok(center);
-  assert.match(center.textContent, /已授權 4 \/ 9 項/);
+  assert.match(center.textContent, /已授權 4 \/ 10 項/);
   assert.deepEqual([...center.querySelectorAll('.family-access-group h3')].map(node => node.textContent), [
     '健康與日常照護', '安全與裝置', '家庭互動與總覽',
   ]);
-  assert.equal(center.querySelectorAll('.family-access-status').length, 9);
+  assert.equal(center.querySelectorAll('.family-access-status').length, 10);
   assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 4);
-  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="未授權"]').length, 5);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="未授權"]').length, 6);
   assert.equal(center.querySelectorAll('button[aria-pressed], input[type="checkbox"]').length, 0);
   assert.equal(switches().length, 0);
   assert.equal(patches().length, 0);
@@ -189,39 +189,39 @@ test('family access center is read only and groups all nine real permission fiel
 test('family access center calculates fully granted and fully denied states from API data', async () => {
   permissions = completeFamilyPermissions(true);
   let center = await openFamilyAccess();
-  assert.match(center.textContent, /已授權 9 \/ 9 項/);
-  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 9);
+  assert.match(center.textContent, /已授權 10 \/ 10 項/);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 10);
 
   permissions = completeFamilyPermissions(false);
   await refresh();
   center = container.querySelector('.family-access-center');
-  assert.match(center.textContent, /已授權 0 \/ 9 項/);
-  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="未授權"]').length, 9);
+  assert.match(center.textContent, /已授權 0 \/ 10 項/);
+  assert.equal(center.querySelectorAll('.family-access-status[aria-label$="未授權"]').length, 10);
 });
 
 test('family access API failure clears stale permissions and retry restores only current values', async () => {
   permissions = completeFamilyPermissions(true);
   let center = await openFamilyAccess();
-  assert.match(center.textContent, /已授權 9 \/ 9 項/);
+  assert.match(center.textContent, /已授權 10 \/ 10 項/);
 
   getStatus = 503;
   await refresh();
   center = container.querySelector('.family-access-center');
   assert.match(center.textContent, /目前無法取得授權資訊/);
-  assert.doesNotMatch(center.textContent, /已授權 [0-9]+ \/ 9 項/);
+  assert.doesNotMatch(center.textContent, /已授權 [0-9]+ \/ 10 項/);
   assert.equal(center.querySelectorAll('.family-access-status').length, 0);
 
   permissions = {...completeFamilyPermissions(false), can_view_location: true};
   getStatus = 200;
   await click('重新讀取');
   center = container.querySelector('.family-access-center');
-  assert.match(center.textContent, /已授權 1 \/ 9 項/);
+  assert.match(center.textContent, /已授權 1 \/ 10 項/);
   assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 1);
 });
 test('stale permission response cannot overwrite a newly authenticated family identity', async () => {
   permissions = completeFamilyPermissions(true);
   let center = await openFamilyAccess();
-  assert.match(center.textContent, /已授權 9 \/ 9 項/);
+  assert.match(center.textContent, /已授權 10 \/ 10 項/);
 
   held = true;
   await refresh();
@@ -233,11 +233,11 @@ test('stale permission response cannot overwrite a newly authenticated family id
   await act(async () => auth.loginAccount('other-family@example.com', 'test-password'));
   await click('授權與紀錄');
   center = container.querySelector('.family-access-center');
-  assert.match(center.textContent, /已授權 0 \/ 9 項/);
+  assert.match(center.textContent, /已授權 0 \/ 10 項/);
 
   await act(async () => release.splice(0).forEach(resolve => resolve()));
   center = container.querySelector('.family-access-center');
-  assert.match(center.textContent, /已授權 0 \/ 9 項/);
+  assert.match(center.textContent, /已授權 0 \/ 10 項/);
   assert.equal(center.querySelectorAll('.family-access-status[aria-label$="已授權"]').length, 0);
 });
 
@@ -342,7 +342,8 @@ test('family overview medication progress includes only truly due schedule recor
   ];
   await act(async () => root.render(createElement(AuthenticatedPage)));
   const medication = container.querySelector('[aria-label="查看今日用藥詳情"]');
-  assert.match(medication.textContent, /1 \/ 3 已服用.*33%.*漏服 1.*逾時待確認 1・漏服 1・已延後 0/s);
+  assert.match(medication.textContent, /1 \/ 3 已服用.*33%.*漏服 1 項・逾時待確認 1 項/s);
+  assert.ok(medication.classList.contains('has-missed'));
   const progress = medication.querySelector('[role="progressbar"]');
   assert.equal(progress.getAttribute('aria-valuenow'), '33');
   assert.equal(progress.getAttribute('aria-label'), '今日已到期用藥完成');
@@ -646,17 +647,17 @@ test('permission groups start collapsed, expose unique controls and count shares
   await mount(false);
   const groups = [...container.querySelectorAll('.permission-group-toggle')];
   assert.equal(groups.length, 3); assert.equal(switches().length, 0);
-  for (const [i, text] of ['日常照護已分享 2／4 項', '安全與裝置已分享 1／4 項', '聯絡互動已分享 1／1 項'].entries()) {
+  for (const [i, text] of ['日常照護已分享 2／5 項', '安全與裝置已分享 1／4 項', '聯絡互動已分享 1／1 項'].entries()) {
     assert.ok(groups[i].textContent.includes(text));
     assert.equal(groups[i].getAttribute('aria-expanded'), 'false');
     assert.ok(document.getElementById(groups[i].getAttribute('aria-controls')).hidden);
     await act(async () => groups[i].click());
     assert.equal(groups[i].getAttribute('aria-expanded'), 'true');
   }
-  assert.equal(switches().length, 9);
-  assert.equal(new Set(switches().map(b => b.querySelector('strong').textContent)).size, 9);
+  assert.equal(switches().length, 10);
+  assert.equal(new Set(switches().map(b => b.querySelector('strong').textContent)).size, 10);
   await act(async () => switches()[0].click());
-  assert.match(groups[0].textContent, /已分享 1／4 項/);
+  assert.match(groups[0].textContent, /已分享 1／5 項/);
   await act(async () => groups[0].click());
   assert.equal(groups[0].getAttribute('aria-expanded'), 'false');
   await click('今日總覽'); await click('設定與隱私');
@@ -903,13 +904,14 @@ test('failed safety check-in remains pending and never shows false success', asy
   assert.match(container.querySelector('[role="status"]').textContent, /暫時無法確認平安回報/);
 });
 
-test('senior settings use plain copy and nine explanations match actual PATCH keys', async () => {
+test('senior settings use plain copy and ten explanations match actual PATCH keys', async () => {
   await mount();
   const expected = [
     ['can_view_health', '健康與用藥', '讓家人查看用藥和健康紀錄'],
     ['can_view_schedule', '行程與提醒', '讓家人查看行程、提醒及完成情況'],
     ['can_view_life_status', '每日生活回報', '讓家人查看飲水、飲食、睡眠與身體狀況'],
     ['can_view_daily_summary', '照護總覽', '讓家人查看每日照護摘要'],
+    ['can_view_device_health', 'Apple 健康資料', '讓家人查看你從 iPhone 同步的步數、心率、睡眠與血壓'],
     ['can_view_safety_status', '平安狀態', '讓家人查看平安回報與安全確認'],
     ['can_receive_alerts', '警報與求助紀錄', '讓家人查看警報與求助紀錄，不代表推播或簡訊'],
     ['can_view_device', '裝置狀態', '讓家人查看裝置的電量、充電與網路狀態'],
@@ -1148,5 +1150,5 @@ test('invitation uses existing API, displays actual expiry, prevents duplicate r
  await act(async()=>finish());assert.match(container.querySelector('.account-menu').textContent,/synthetic-code.*有效到 10\/4\s上午9:00（台北時間）/);
  fail=true;await click('建立邀請碼');await act(async()=>finish());
  assert.match(container.querySelector('.account-menu').textContent,/暫時無法完成操作/);
- assert.equal(switches().length,9);
+ assert.equal(switches().length,10);
 });

@@ -126,7 +126,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
     def test_v1_release_identity_schema_and_migration_head(self) -> None:
         self.assertEqual(settings.app_version, "1.0.0")
         self.assertEqual(app.version, "1.0.0")
-        self.assertEqual(len(Base.metadata.tables), 27)
+        self.assertEqual(len(Base.metadata.tables), 32)
 
         project_root = Path(__file__).resolve().parent.parent
         alembic_config = Config(project_root / "alembic.ini")
@@ -134,7 +134,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "script_location", str(project_root / "alembic")
         )
         heads = ScriptDirectory.from_config(alembic_config).get_heads()
-        self.assertEqual(heads, ["20261122_0023"])
+        self.assertEqual(heads, ["20261130_0025"])
 
     def test_valid_production_settings_pass(self) -> None:
         from tests.production_fixtures import production_settings
@@ -160,8 +160,8 @@ class RuntimeConfigurationTest(unittest.TestCase):
             for method, operation in path.items()
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
-        self.assertEqual(len(schema["paths"]), 84)
-        self.assertEqual(len(operations), 101)
+        self.assertEqual(len(schema["paths"]), 93)
+        self.assertEqual(len(operations), 110)
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
         telemetry_operations = {
             "/api/v1/seniors/{senior_id}/water-intake": ("get",),
@@ -171,6 +171,18 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "/api/v1/seniors/{senior_id}/device-status": ("post",),
             "/api/v1/seniors/{senior_id}/device-status/latest": ("get",),
         }
+        # Apple 健康: every reading and pairing operation needs a signed-in account; /sync is the one exception,
+        # authenticated by the per-device credential the Shortcut sends as a Bearer header.
+        for path, methods in {
+            "/api/v1/health/apple/pair": ("post",), "/api/v1/health/apple/pair/confirm": ("post",),
+            "/api/v1/health/apple/pair/status": ("get",), "/api/v1/health/apple/status": ("get",),
+            "/api/v1/health/summary": ("get",), "/api/v1/health/history": ("get",),
+            "/api/v1/health/apple/connection": ("delete",),
+        }.items():
+            telemetry_operations[path] = methods
+        self.assertNotIn("security", schema["paths"]["/api/v1/health/apple/sync"]["post"])
+        # The prebuilt Shortcut trades a one-time pairing code for its credential, without an account on the phone.
+        self.assertNotIn("security", schema["paths"]["/api/v1/health/apple/shortcut/activate"]["post"])
         for path, methods in telemetry_operations.items():
             for method in methods:
                 self.assertEqual(

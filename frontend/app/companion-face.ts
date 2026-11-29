@@ -72,8 +72,9 @@ function decode(base64: string) {
  * 11-27: the user asked to keep the face from connecting while they rework the 真人陪伴 layout. Only the local
  * dev server (import.meta.env.DEV) is paused: no Anam session and no minutes; replies are read on this computer.
  * Set to false to connect again. Builds and tests are not affected.
+ * 11-30: the user asked to connect the real face again, so it is false (Anam minutes are used on the dev server too).
  */
-const LIVE_PAUSED_ON_DEV_SERVER = true;
+const LIVE_PAUSED_ON_DEV_SERVER = false;
 const livePaused = () => LIVE_PAUSED_ON_DEV_SERVER && Boolean(import.meta.env?.DEV);
 
 /** One live face for one voice dialog. Every failure leaves it "failed" so the reply is read on this computer. */

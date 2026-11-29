@@ -75,8 +75,8 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await expect(chat.locator(".family-family-card")).toBeVisible();
   await expect(chat.locator(".family-quick-actions")).toBeVisible();
   await expect(chat.locator(".family-chat-list")).toBeVisible();
-  await expect(chat.locator(".family-chat-stage")).toContainText("家人動態");
-  await expect(chat.locator(".family-chat-stage")).toContainText("尚未串接");
+  await expect(chat.locator(".family-chat-stage")).toContainText("家人快照");
+  await expect(chat.locator(".family-chat-stage")).toContainText("示意照片");
   await expect(chat.locator(".family-chat-quick-person").first()).toBeVisible();
   const typography = await chat.evaluate(() => {
     const read = (selector: string) => {
@@ -120,22 +120,25 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   }).toBe(true);
   for (const viewport of [{ width: 1536, height: 1024 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport);
-    const [section, recent, stage] = await Promise.all([
+    const [section, recent, stage, lastRow] = await Promise.all([
       chat.boundingBox(),
       chat.locator(".family-chat-list").boundingBox(),
       chat.locator(".family-chat-stage").boundingBox(),
+      chat.locator(".family-chat-list article").last().boundingBox(),
     ]);
+    const snapshots = await chat.locator(".family-snapshots").boundingBox();
     expect(section).not.toBeNull();
     expect(recent).not.toBeNull();
     expect(stage).not.toBeNull();
-    if (!section || !recent || !stage) throw new Error("Missing family activity geometry");
-    const minimumRecentHeight = viewport.height === 1024 ? 500 : 450;
-    const minimumStageHeight = viewport.height === 1024 ? 625 : 565;
+    expect(lastRow).not.toBeNull();
+    expect(snapshots).not.toBeNull();
+    if (!section || !recent || !stage || !lastRow || !snapshots) throw new Error("Missing family activity geometry");
     const sectionBottom = section.y + section.height;
     const cardsBottom = Math.max(recent.y + recent.height, stage.y + stage.height);
-    expect(recent.height).toBeGreaterThanOrEqual(minimumRecentHeight);
-    expect(stage.height).toBeGreaterThanOrEqual(minimumStageHeight);
-    expect(Math.abs((recent.y + recent.height) - (stage.y + stage.height))).toBeLessThanOrEqual(16);
+    // 11-29: 最近的對話 hugs its rows instead of stretching down to the stage (no tall empty card).
+    expect((recent.y + recent.height) - (lastRow.y + lastRow.height)).toBeLessThanOrEqual(40);
+    // With no chat open the stage is the 家人快照 card, which also hugs its content: it must not cut the card off.
+    expect(snapshots.y + snapshots.height).toBeLessThanOrEqual(stage.y + stage.height + 1);
     expect(sectionBottom - cardsBottom).toBeGreaterThanOrEqual(24);
     expect(sectionBottom - cardsBottom).toBeLessThanOrEqual(40);
   }
@@ -152,24 +155,24 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await expect(chat.locator(".family-chat-quick-list")).toHaveCSS("flex-wrap", "nowrap");
   for (const viewport of [{ width: 1536, height: 1024 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport);
-    const [section, recent, stage, composer] = await Promise.all([
+    const [section, recent, stage, composer, lastRow] = await Promise.all([
       chat.boundingBox(),
       chat.locator(".family-chat-list").boundingBox(),
       chat.locator(".family-chat-stage").boundingBox(),
       chat.locator(".family-chat-composer").boundingBox(),
+      chat.locator(".family-chat-list article").last().boundingBox(),
     ]);
     expect(section).not.toBeNull();
     expect(recent).not.toBeNull();
     expect(stage).not.toBeNull();
     expect(composer).not.toBeNull();
-    if (!section || !recent || !stage || !composer) throw new Error("Missing family chat geometry");
-    const minimumRecentHeight = viewport.height === 1024 ? 490 : 445;
+    expect(lastRow).not.toBeNull();
+    if (!section || !recent || !stage || !composer || !lastRow) throw new Error("Missing family chat geometry");
     const minimumStageHeight = viewport.height === 1024 ? 520 : 475;
     const sectionBottom = section.y + section.height;
     const cardsBottom = Math.max(recent.y + recent.height, stage.y + stage.height);
-    expect(recent.height).toBeGreaterThanOrEqual(minimumRecentHeight);
+    expect((recent.y + recent.height) - (lastRow.y + lastRow.height)).toBeLessThanOrEqual(40);
     expect(stage.height).toBeGreaterThanOrEqual(minimumStageHeight);
-    expect(Math.abs((recent.y + recent.height) - (stage.y + stage.height))).toBeLessThanOrEqual(16);
     expect(composer.y + composer.height).toBeLessThanOrEqual(stage.y + stage.height);
     expect(sectionBottom - cardsBottom).toBeGreaterThanOrEqual(24);
     expect(sectionBottom - cardsBottom).toBeLessThanOrEqual(40);
@@ -203,7 +206,7 @@ test("family messaging: real separate rooms, persisted replies and accessible re
       writeFileSync(`e2e-artifacts/axe-family-${width}-${scale}.json`, JSON.stringify(findings.map(v => ({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))));
       expect(findings.map(v => v.id)).toEqual([]);
       if (width === 390) {
-        await chat.getByRole('button', { name: '返回家人動態' }).click();
+        await chat.getByRole('button', { name: '返回家人快照' }).click();
         await expect(sonRoom).toBeVisible();
         await sonRoom.focus(); await page.keyboard.press('Enter');
       }

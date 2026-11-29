@@ -20,6 +20,9 @@ import "./today-overview.css";
 import "./family-overview.css";
 import "./companion-home.css";
 import "./demo-video-call.css";
+import "./family-snapshots.css";
+import "./family-snapshot-camera.css";
+import "./apple-health.css";
 
 export const metadata: Metadata = {
   referrer: "no-referrer",

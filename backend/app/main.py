@@ -101,6 +101,7 @@ from app.medication_ai import MedicationAIError, analyze_medication_image
 from app.memory_images import InvalidMemoryImage, MemoryImageTooLarge, normalize_memory_image
 from app.memory_storage import StorageObjectNotFound, StorageUnavailableError, create_memory_storage
 from app.profile_avatars import create_avatar_router
+from app.apple_health import create_apple_health_router
 from app.services import (
     AuthenticationError,
     AuthorizationError,
@@ -170,6 +171,8 @@ app.add_middleware(
 app.add_middleware(RequestControlsMiddleware)
 install_exception_handlers(app)
 app.include_router(create_avatar_router(lambda: service, lambda: memory_storage))
+apple_health_router = create_apple_health_router(lambda: service)
+app.include_router(apple_health_router)
 
 
 def _token_response(account: dict, response: Response, auth_session: dict | None = None) -> dict:
@@ -575,7 +578,17 @@ async def assistant_respond(
         if settings.assistant_provider == "agent":
             _authorize_agent_owner(current_user, payload.senior_id)
             from app.agent_client import agent_json
-            return await agent_json("/respond", payload.model_dump())
+            body = payload.model_dump()
+            # Apple 健康: a minimal summary, only when the senior agreed to companion use on the iPhone. A failure
+            # here never blocks the conversation, and the log names only the error type, never health values.
+            try:
+                device_health = apple_health_router.apple_health.companion_summary(payload.senior_id)
+            except Exception as exc:  # noqa: BLE001
+                logging.getLogger("vocare.apple_health").warning("companion summary skipped: %s", type(exc).__name__)
+                device_health = None
+            if device_health:
+                body["device_health"] = device_health
+            return await agent_json("/respond", body)
         return await respond_to_senior(payload.message)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

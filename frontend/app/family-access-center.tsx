@@ -1,4 +1,5 @@
 import {
+  Activity,
   BellRing,
   CalendarClock,
   Check,
@@ -40,7 +41,7 @@ const groups: PermissionGroup[] = [
     eyebrow: "HEALTH & DAILY CARE",
     title: "健康與日常照護",
     copy: "健康、行程及本人日常回報的查看範圍。",
-    keys: ["can_view_health", "can_view_schedule", "can_view_life_status"],
+    keys: ["can_view_health", "can_view_schedule", "can_view_life_status", "can_view_device_health"],
   },
   {
     id: "safety",
@@ -68,6 +69,7 @@ const icons: Record<FamilyPermissionField, LucideIcon> = {
   can_use_messages: MessageCircle,
   can_view_device: MonitorSmartphone,
   can_view_location: MapPinned,
+  can_view_device_health: Activity,
 };
 
 function PermissionState({ state, onRetry }: { state: Exclude<FamilyPermissionLoadState, "success">; onRetry?: () => void }) {
@@ -146,7 +148,7 @@ export function FamilyAccessCenter({
           <div>
             <p className="eyebrow">PERMISSION DETAILS</p>
             <h2 id="family-access-scope-heading">資料分享範圍</h2>
-            <p>九項權限依用途分類呈現，實際判定仍使用原有獨立權限欄位。</p>
+            <p>十項權限依用途分類呈現，實際判定仍使用原有獨立權限欄位。</p>
           </div>
         </header>
 

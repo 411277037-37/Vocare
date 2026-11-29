@@ -51,7 +51,15 @@ test('pending medicine distinguishes future schedule from due confirmation witho
 test('family health center orders real summary, today data, plans and seven-day comparison', async () => {
   const view = await render();
   const text = view.container.textContent;
-  assert.match(text, /健康、生活與用藥趨勢.*1 \/ 3 已服用.*2 項待確認或注意.*4 \/ 4 項有紀錄.*1 項/s);
+  assert.match(text, /健康、生活與用藥趨勢.*1 \/ 3 已服用.*需要留意.*2 項.*4 \/ 4 項有紀錄.*1 項/s);
+  // 11-29: summary cards follow the mockup: ratio + ring for completion, labelled counts, one real-data line each.
+  const notes = [...view.container.querySelectorAll('.family-health-summary article > p')].map(node => node.textContent);
+  assert.deepEqual(notes, ['截至目前已到時間的藥', '待本人確認 1 項・稍後提醒 1 項', '四項都有紀錄', '很長但必須完整換行顯示的有效用藥計畫名稱']);
+  const rings = [...view.container.querySelectorAll('.family-health-summary .family-health-ring > span')].map(node => node.textContent);
+  assert.deepEqual(rings, ['33%', '100%']);
+  assert.match(view.container.querySelector('.family-health-summary .attention').textContent, /需要留意待確認服藥2 項/);
+  assert.ok(view.container.querySelector('.family-health-summary .attention').classList.contains('has-pending'));
+  assert.doesNotMatch(text, /後端/);
   assert.match(text, /今日用藥.*今日生活回報.*有效用藥計畫.*最近七日健康與用藥趨勢/s);
   assert.match(text, /長名稱測試藥物.*很長但必須完整換行顯示的有效用藥計畫名稱.*完整注意事項必須保留且可以閱讀/s);
   assert.equal(view.container.querySelectorAll('.family-health-chart article').length, 7);

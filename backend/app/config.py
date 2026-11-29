@@ -115,8 +115,11 @@ class Settings:
     smtp_password: str = _secret("SMTP_PASSWORD")
     smtp_from: str = os.getenv("SMTP_FROM", "")
     smtp_tls: bool = _env_bool("SMTP_TLS", "true")
-    public_frontend_url: str = os.getenv("PUBLIC_APP_URL", os.getenv("PUBLIC_FRONTEND_URL", "http://localhost:5173"))
+    # APP_PUBLIC_URL: the address other devices (an iPhone scanning the Apple 健康 QR) use to reach this front end.
+    public_frontend_url: str = os.getenv("APP_PUBLIC_URL") or os.getenv("PUBLIC_APP_URL") or os.getenv("PUBLIC_FRONTEND_URL", "http://localhost:5173")
     public_api_url: str = os.getenv("PUBLIC_API_URL", "")
+    # The iCloud link of the prebuilt VoCare Health Sync Shortcut (no personal data in it); shown as an install QR.
+    apple_health_shortcut_url: str = os.getenv("APPLE_HEALTH_SHORTCUT_URL", "")
     forwarded_allow_ips: str = os.getenv("FORWARDED_ALLOW_IPS", "" if os.getenv("APP_ENV") == "production" else "127.0.0.1")
     database_connect_timeout_seconds: int = _env_int("DATABASE_CONNECT_TIMEOUT_SECONDS", "5")
     refresh_cookie_secure: bool = _env_bool("REFRESH_COOKIE_SECURE", "true" if os.getenv("APP_ENV") in {"production", "staging"} else "false")

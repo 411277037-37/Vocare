@@ -26,6 +26,7 @@ test.beforeEach(()=>{
   messages={11:[{id:3,senior_id:3,family_member_id:11,sender_role:'family',content:'另一位兒子測試留言',created_at:'2026-10-01T03:00:00Z'}],8:[{id:1,senior_id:3,family_member_id:8,sender_role:'family',content:'兒子測試留言',created_at:'2026-10-01T01:00:00Z'}],9:[{id:2,senior_id:3,family_member_id:9,sender_role:'family',content:'女兒測試留言',created_at:'2026-10-01T02:00:00Z'}]};
   globalThis.fetch=async(url,options)=>{
     calls.push({url,options});
+    if(url.includes('/memory-moments?'))return Response.json([]);
     if(url.includes('/family-members?'))return failParticipants?Response.json({}, {status:503}):Response.json([{id:8,name:'測試甲',relationship_label:'兒子'},{id:9,name:'測試乙',relationship_label:'女兒'},{id:11,name:'測試丙',relationship_label:'兒子'},{id:10,name:'未授權'}]);
     if(url.includes('/family-links/'))return failParticipants?Response.json({}, {status:503}):Response.json({can_use_messages:allowed&&!url.endsWith('/10')});
     if(url.endsWith('/seniors/3/family-avatars'))return Response.json([{family_member_id:8,has_avatar:true}]);
@@ -51,7 +52,7 @@ test('real bound authorized rooms keep names, relationships and separate histori
   assert.ok(host.querySelector('.family-quick-actions'));
   assert.ok(host.querySelector('.family-chat-list'));
   assert.ok(host.querySelector('.family-chat-stage'));
-  assert.match(host.querySelector('.family-chat-stage').textContent,/家人動態|尚未串接/);
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照|示意照片/);
   assert.match(host.querySelector('.family-chat > .family-chat-intro').textContent,/已連結 3 位家人|家人聯絡/);
   assert.equal(host.querySelector('.family-family-card .family-chat-intro'),null);
   assert.equal(host.querySelector('.family-family-card').getAttribute('aria-labelledby'),'family-list-title');
@@ -128,7 +129,7 @@ test('four dashboard sections keep family invitation, contact management and hon
   assert.ok(host.querySelector('.family-family-card'));
   assert.ok(host.querySelector('.family-quick-actions'));
   assert.ok(host.querySelector('.family-chat-list'));
-  assert.match(host.querySelector('.family-chat-stage').textContent,/家人動態.*尚未串接/s);
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意照片/s);
   await click('邀請家人');assert.equal(invites,1);assert.equal(manages,0);
   await act(async()=>host.querySelector('.family-chat-add-contact').click());assert.equal(manages,1);assert.equal(invites,1);
   await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('撥打電話')).click());
@@ -159,6 +160,6 @@ test('four dashboard sections keep family invitation, contact management and hon
   await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('傳送訊息')).click());
   await act(async()=>host.querySelector('.family-chat-quick-person').click());
   assert.ok(host.querySelector('textarea'));
-  await click('返回家人動態');
-  assert.match(host.querySelector('.family-chat-stage').textContent,/家人動態.*尚未串接/s);
+  await click('返回家人快照');
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意照片/s);
 });

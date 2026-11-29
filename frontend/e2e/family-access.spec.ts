@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, login, bind, value, api, permissions as permissionFields } from "./fixtures";
 
-const permissionValues = (enabled: boolean) => Object.fromEntries(permissionFields.map(field => [field, enabled]));
+// The nine shared grants plus the separate Apple 健康 grant.
+const permissionValues = (enabled: boolean) => Object.fromEntries([...permissionFields, "can_view_device_health"].map(field => [field, enabled]));
 
 async function refreshFamilyData(page: Parameters<typeof login>[0]) {
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
@@ -24,26 +25,26 @@ test("family access center stays read only across permission states, failures an
   await family.page.getByRole("button", { name: "授權與紀錄", exact: true }).click();
   const center = family.page.locator(".family-access-center");
   await expect(center.getByRole("heading", { name: "授權與紀錄", exact: true })).toBeVisible();
-  await expect(center.getByText("已授權 4 / 9 項", { exact: true })).toBeVisible();
-  await expect(center.locator(".family-access-status")).toHaveCount(9);
+  await expect(center.getByText("已授權 4 / 10 項", { exact: true })).toBeVisible();
+  await expect(center.locator(".family-access-status")).toHaveCount(10);
   await expect(center.locator('.family-access-status[aria-label$="已授權"]')).toHaveCount(4);
-  await expect(center.locator('.family-access-status[aria-label$="未授權"]')).toHaveCount(5);
+  await expect(center.locator('.family-access-status[aria-label$="未授權"]')).toHaveCount(6);
   await expect(center.getByRole("switch")).toHaveCount(0);
   await expect(center.getByRole("button", { name: /修改|開啟|授權/ })).toHaveCount(0);
   await expect(center.getByText("家屬端不提供完整稽核紀錄", { exact: false })).toBeVisible();
 
   await value(`family-links/${senior.id}/${family.id}`, senior.token, permissionValues(true), "PATCH");
   await refreshFamilyData(family.page);
-  await expect(center.getByText("已授權 9 / 9 項", { exact: true })).toBeVisible();
+  await expect(center.getByText("已授權 10 / 10 項", { exact: true })).toBeVisible();
 
   await value(`family-links/${senior.id}/${family.id}`, senior.token, permissionValues(false), "PATCH");
   await refreshFamilyData(family.page);
-  await expect(center.getByText("已授權 0 / 9 項", { exact: true })).toBeVisible();
-  await expect(center.locator('.family-access-status[aria-label$="未授權"]')).toHaveCount(9);
+  await expect(center.getByText("已授權 0 / 10 項", { exact: true })).toBeVisible();
+  await expect(center.locator('.family-access-status[aria-label$="未授權"]')).toHaveCount(10);
 
   await value(`family-links/${senior.id}/${family.id}`, senior.token, partial, "PATCH");
   await refreshFamilyData(family.page);
-  await expect(center.getByText("已授權 4 / 9 項", { exact: true })).toBeVisible();
+  await expect(center.getByText("已授權 4 / 10 項", { exact: true })).toBeVisible();
 
   for (const viewport of [
     { width: 1440, height: 900 },
@@ -71,11 +72,11 @@ test("family access center stays read only across permission states, failures an
   await refreshFamilyData(family.page);
   await expect(center.getByText("目前無法取得授權資訊", { exact: true })).toBeVisible();
   await expect(center.locator(".family-access-status")).toHaveCount(0);
-  await expect(center.getByText(/已授權 \d+ \/ 9 項/)).toHaveCount(0);
+  await expect(center.getByText(/已授權 \d+ \/ 10 項/)).toHaveCount(0);
 
   await family.page.unroute(linkPattern);
   await center.getByRole("button", { name: "重新讀取", exact: true }).click();
-  await expect(center.getByText("已授權 4 / 9 項", { exact: true })).toBeVisible();
+  await expect(center.getByText("已授權 4 / 10 項", { exact: true })).toBeVisible();
 
   const removed = await api(`family-links/${senior.id}/${family.id}`, senior.token, undefined, "DELETE");
   expect(removed.status).toBe(204);

@@ -1447,3 +1447,89 @@ button, summary { min-height: 44px; min-width: 44px; }
 /* The 真人陪伴 home screen lives in companion-home.css. */
 .face-consent-dialog { width: min(560px, 100%); }
 .face-consent-dialog ul { margin: 0 0 1rem; padding-left: 1.3rem; display: grid; gap: .45rem; line-height: 1.6; }
+
+/* 11-29 健康與用藥 polish (family): calmer status colours, readable text (16px and up), no empty card bottoms.
+ */
+/* Today's medicine: white rows with a slim status bar on the left instead of a pink fill; the time stays on one line. */
+.family-health-center .family-health-medication-list { gap: 10px; }
+.family-health-center .family-health-medication-list li { --status-bar: #c4d0d6; padding: 14px 16px 14px 20px; border-color: #e3e8ea; background: #fff; box-shadow: inset 4px 0 0 var(--status-bar); grid-template-columns: minmax(5.4em, max-content) 44px minmax(0, 1fr) auto; gap: 14px; }
+.family-health-center .family-health-medication-list li.status-taken { --status-bar: #6a9e7b; background: #fff; }
+.family-health-center .family-health-medication-list li.status-missed { --status-bar: #c7685b; border-color: #ecdcd8; background: #fff; }
+.family-health-center .family-health-medication-list li.status-pending,
+.family-health-center .family-health-medication-list li.status-snoozed { --status-bar: #d3a35c; }
+.family-health-center .family-health-medication-list li.status-skipped { --status-bar: #ab9c86; }
+.family-health-center .family-health-medication-list li.status-upcoming { --status-bar: #c4d0d6; background: #fff; }
+.family-health-center .family-health-medication-list time { white-space: nowrap; font-size: 1.05rem; }
+.family-health-center .family-health-med-icon { width: 44px; height: 44px; background: var(--family-health-mist); }
+.family-health-center .family-health-medication-list strong { font-size: 1.1rem; }
+.family-health-center .family-health-medication-list p { color: #4d6575; }
+.family-health-center .family-health-medication-list small { color: #6b7a84; font-size: 1rem; }
+.family-health-center .family-health-med-status { max-width: none; padding: 6px 14px; font-size: 1rem; white-space: nowrap; }
+/* Today's life reports: compact tiles; 尚無紀錄 reads quieter than a real report. */
+.family-health-center .family-health-life-list article { min-height: 0; padding: 16px; align-items: center; }
+.family-health-center .family-health-life-list strong { font-size: 1.05rem; }
+.family-health-center .family-health-life-list p { margin-top: 2px; color: var(--family-health-ink); font-size: 1rem; font-weight: var(--font-weight-action); }
+.family-health-center .family-health-life-list article.is-empty p { color: #7a8891; font-weight: inherit; }
+@media (max-width: 680px) {
+  .family-health-center .family-health-medication-list li { grid-template-columns: 5.4em 40px minmax(0, 1fr); padding: 14px 14px 14px 18px; gap: 10px 12px; }
+  .family-health-center .family-health-med-icon { width: 40px; height: 40px; }
+  .family-health-center .family-health-med-status { grid-column: 3 / -1; justify-self: start; white-space: normal; }
+}
+/* 11-29: 今日用藥 and 今日生活回報 share one height side by side (both cards stretch to the taller one). */
+.family-health-center .family-health-today-grid { align-items: stretch; }
+/* 11-29 今日用藥 rows, smaller: dose and instruction share one line under the name (1 顆・早餐後服用), less padding. */
+.family-health-center .family-health-medication-list { margin-top: 14px; gap: 8px; }
+.family-health-center .family-health-medication-list li { padding: 10px 14px 10px 18px; gap: 12px; }
+.family-health-center .family-health-med-icon { width: 38px; height: 38px; border-radius: 12px; }
+.family-health-center .family-health-med-icon svg { width: 20px; height: 20px; }
+.family-health-center .family-health-medication-list li > div strong { display: block; font-size: 1.05rem; line-height: 1.35; }
+.family-health-center .family-health-medication-list li > div p,
+.family-health-center .family-health-medication-list li > div small { display: inline; margin: 0; font-size: 1rem; line-height: 1.45; }
+.family-health-center .family-health-medication-list li > div small::before { content: "・"; color: #9aa6ad; }
+.family-health-center .family-health-medication-list time { font-size: 1rem; }
+.family-health-center .family-health-med-status { padding: 4px 12px; }
+.family-health-center .family-health-life-list { margin-top: 14px; }
+/* 11-29 健康摘要卡片 v3 (the user's mockup): white cards, title with a line icon on the right, a big focal number, a
+ * completion ring only where something is completed (medicine, life reports), and one real-data line under a divider.
+ * Red appears only when a dose is missed; pending-only is a warm amber. */
+.family-health-center .family-health-summary { gap: 16px; }
+.family-health-center .family-health-summary article { min-width: 0; min-height: 0; padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 0; border: 1px solid #eceeef; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgba(30, 40, 48, .04), 0 10px 26px -14px rgba(30, 40, 48, .16); }
+.family-health-center .family-health-summary article > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.family-health-center .family-health-summary-title { min-width: 0; color: #3b4247; font-size: 1.1rem; font-weight: var(--font-weight-action); line-height: 1.35; }
+.family-health-center .family-health-summary article > header svg { flex: none; width: 26px; height: 26px; color: #5d666c; stroke-width: 1.7; }
+.family-health-center .family-health-summary-body { min-height: 100px; padding: 14px 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
+.family-health-center .family-health-summary-body strong { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; color: #5f676c; font-size: 1.05rem; font-weight: var(--font-weight-body); line-height: 1.3; overflow-wrap: anywhere; }
+.family-health-center .family-health-summary-body strong b { color: #2a3035; font-size: 2.75rem; line-height: 1; font-weight: var(--font-weight-title); font-variant-numeric: tabular-nums; }
+.family-health-center .family-health-summary-body strong > span { color: #8a9196; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.family-health-center .family-health-summary-body strong > i { flex-basis: 100%; height: 8px; }
+.family-health-center .family-health-summary-body.is-count strong { flex-wrap: nowrap; margin-left: auto; }
+.family-health-center .family-health-summary-label { min-width: 0; color: #4a5055; font-size: 1.1rem; font-weight: var(--font-weight-action); line-height: 1.35; }
+.family-health-center .family-health-summary-body strong.is-text { color: var(--family-health-ink); font-size: 1.2rem; font-weight: var(--font-weight-action); line-height: 1.4; }
+.family-health-center .family-health-ring { position: relative; flex: none; width: 76px; height: 76px; display: grid; place-items: center; }
+.family-health-center .family-health-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.family-health-center .family-health-ring circle { fill: none; stroke: #ececec; stroke-width: 7; }
+.family-health-center .family-health-ring circle + circle { stroke: var(--family-health-blue); stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+.family-health-center .family-health-ring.is-green circle + circle { stroke: #5f9a72; }
+.family-health-center .family-health-ring > span { position: relative; color: #3a4045; font-size: 1.05rem; font-weight: var(--font-weight-title); font-variant-numeric: tabular-nums; }
+.family-health-center .family-health-summary article > p { margin: 0; padding-top: 14px; border-top: 1px solid #eef0f1; color: #5f676c; font-size: 1rem; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.family-health-center .family-health-summary article.has-missed { border-color: #f3dbd4; background: linear-gradient(180deg, #fdeeea 0%, #fff7f5 100%); }
+.family-health-center .family-health-summary article.has-missed :is(.family-health-summary-title, .family-health-summary-label, header svg, strong, strong b, p) { color: #a4473a; }
+.family-health-center .family-health-summary article.has-missed > p { border-top-color: #f1d8d1; }
+.family-health-center .family-health-summary article.has-pending { border-color: #f0e5d2; background: linear-gradient(180deg, #fdf6ea 0%, #fffbf5 100%); }
+.family-health-center .family-health-summary article.has-pending :is(.family-health-summary-title, .family-health-summary-label, header svg, strong, strong b, p) { color: #85642f; }
+.family-health-center .family-health-summary article.has-pending > p { border-top-color: #efe3cc; }
+@media (prefers-reduced-motion: reduce) { .family-health-center .family-health-ring circle + circle { transition: none; } }
+@media (max-width: 560px) {
+  .family-health-center .family-health-summary { gap: 12px; }
+  .family-health-center .family-health-summary article { padding: 18px 20px 16px; }
+  .family-health-center .family-health-summary-body { min-height: 0; }
+}
+/* Ratio cards keep the ring beside the number even in four narrow columns; very narrow cards use a smaller number. */
+.family-health-center .family-health-summary article { container-type: inline-size; }
+.family-health-center .family-health-summary-body.is-ratio { flex-wrap: nowrap; }
+.family-health-center .family-health-summary-body.is-ratio strong { flex: 1 1 auto; }
+@container (max-width: 15rem) {
+  .family-health-center .family-health-summary-body strong b { font-size: 2.3rem; }
+  .family-health-center .family-health-summary-body strong > span { font-size: 1.3rem; }
+  .family-health-center .family-health-ring { width: 66px; height: 66px; }
+}
