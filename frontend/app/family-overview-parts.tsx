@@ -26,6 +26,18 @@ export function ageOn(birthDate: string | null | undefined, todayKey: string) {
 }
 
 /** Ring for a real completion share (0–100). The number is printed inside, so the ring is never colour-only. */
+/**
+ * 11-29 stat headline in the 健康與用藥 card style: a big number with its unit as plain text (1 / 3 已服用, 450 ml,
+ * 7.5 小時). Loading, failed, unauthorized and no-record states stay a plain line, never a made-up number.
+ */
+export function StatValue({ text }: { text: string }) {
+  const ratio = /^(\d+) \/ (\d+) (.+)$/.exec(text);
+  if (ratio) return <strong className="fo-stat-number"><b>{ratio[1]}</b> <span>/ {ratio[2]}</span><i aria-hidden="true" /> {ratio[3]}</strong>;
+  const amount = /^([\d.,]+) (.+)$/.exec(text);
+  if (amount) return <strong className="fo-stat-number"><b>{amount[1]}</b> {amount[2]}</strong>;
+  return <strong className="fo-stat-text">{text}</strong>;
+}
+
 export function ProgressRing({ value, label, tone = "accent" }: { value: number; label: string; tone?: "accent" | "good" }) {
   const radius = 26;
   const circumference = 2 * Math.PI * radius;

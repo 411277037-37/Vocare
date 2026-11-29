@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, MessageCircle, MessageCircleMore, Phone, Plus, Send, Sparkles, UserRound, Video } from "lucide-react";
+import { ChevronLeft, MessageCircle, MessageCircleMore, Phone, Plus, Send, Video } from "lucide-react";
 import { VoCareApiError, vocareApi, type ApiMessage, type ApiSession } from "./vocare-api";
 import { ProfileAvatar } from "./profile-avatar";
 import { playUiSound } from "./ui-sounds";
 import { DemoVideoCall } from "./demo-video-call";
+import { FamilySnapshots } from "./family-snapshots";
 
 type Room = { id: number; name: string; relationship_label?: string; messages: ApiMessage[]; hasAvatar: boolean };
 type MessageRefreshOptions = { waitForCurrent?: boolean; allowDuringSend?: boolean; allowDuringParticipantLoad?: boolean };
@@ -276,10 +277,10 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall, came
             themselves still say the calls are simulated, and each tile's hidden hint says it for screen readers. */}
       </section>
 
-      <section className={`family-chat-thread family-chat-stage${room ? " is-open" : ""}`} aria-label={room ? "聊天內容" : "家人動態"}>
+      <section className={`family-chat-thread family-chat-stage${room ? " is-open" : " is-snapshots"}`} aria-label={room ? "聊天內容" : "家人快照"}>
         {room ? <>
           <div className="family-chat-thread-header">
-            <button type="button" className="family-chat-back" aria-label="返回家人動態" title="返回家人動態" onClick={() => choose(null)}><ChevronLeft aria-hidden="true" />返回</button>
+            <button type="button" className="family-chat-back" aria-label="返回家人快照" title="返回家人快照" onClick={() => choose(null)}><ChevronLeft aria-hidden="true" />返回</button>
             <div className="family-chat-thread-identity">
               <ProfileAvatar session={session} name={room.name} source={{ kind: "family", seniorId, familyMemberId: room.id }} hasAvatar={room.hasAvatar} className="family-avatar" />
               <div><h2 ref={heading} tabIndex={-1}>{room.name}{room.relationship_label ? `（${room.relationship_label}）` : ""}</h2><p role="status" aria-live="polite">共 {room.messages.length} 則留言</p></div>
@@ -296,13 +297,7 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall, came
           </form>
           {/* 11-29: 「傳送中／已傳送」 only for screen readers (the user asked not to see them); a failure stays on screen. */}
           <p role="status" aria-live="polite" className={`family-chat-send-notice${notice === "已傳送" || notice === "傳送中" ? " is-quiet" : ""}`}>{notice}</p>
-        </> : <div className="family-activity-empty">
-          <header><div><p>FAMILY MOMENTS</p><h2>家人動態</h2></div><span>尚未串接</span></header>
-          <div className="family-activity-illustration" aria-hidden="true"><span><UserRound /></span><i /><i /><Sparkles /></div>
-          <strong>生活分享功能準備中</strong>
-          <p>目前尚未串接家人動態服務，因此不會顯示虛構照片、語音或貼文。你仍可從最近對話或家人頭像開啟真實聊天室。</p>
-          <button type="button" onClick={() => setMode("message")}><MessageCircle />選擇家人傳送訊息</button>
-        </div>}
+        </> : <FamilySnapshots session={session} seniorId={seniorId} />}
       </section>
       </div>
     </div>

@@ -29,9 +29,11 @@ function describeFailure(error: unknown) {
   return "照片描述暫時無法完成，請稍後再試，或自己填寫。";
 }
 
-function MemoryAdd({ onAdd, onCancel }: {
+export function MemoryAdd({ onAdd, onCancel, heading = "新增回憶", submitLabel = "儲存回憶" }: {
   onAdd: (draft: MemoryMomentDraft, file: File) => Promise<void>;
   onCancel: () => void;
+  heading?: string;
+  submitLabel?: string;
 }) {
   const [previewUrl, setPreviewUrl] = useState("");
   const previewRef = useRef("");
@@ -95,11 +97,11 @@ function MemoryAdd({ onAdd, onCancel }: {
     onCancel();
   }
   return <section className="memory-add" aria-labelledby="memory-add-title">
-    <header><div><p className="eyebrow">NEW MEMORY</p><h2 id="memory-add-title">新增回憶</h2></div><button type="button" onClick={cancel} disabled={saving} aria-label="取消新增回憶"><X aria-hidden="true" /></button></header>
+    <header><div><p className="eyebrow">NEW MEMORY</p><h2 id="memory-add-title">{heading}</h2></div><button type="button" onClick={cancel} disabled={saving} aria-label={`取消${heading}`}><X aria-hidden="true" /></button></header>
     <form onSubmit={submit} aria-busy={saving}>
       <fieldset disabled={saving}><legend><b>1</b> 選照片</legend><label className="memory-file-picker">選擇照片<input type="file" accept="image/jpeg,image/png,image/webp" onChange={chooseFile} aria-describedby="memory-file-help" /></label><small id="memory-file-help">照片上限 15 MB，支援 JPEG、PNG、WEBP。</small>{fileName && <p>已選擇：{fileName}</p>}</fieldset>
       <fieldset disabled={saving}><legend><b>2</b> 填寫回憶</legend><label>拍攝日期<input type="date" required value={memoryDate} onChange={event => setMemoryDate(event.target.value)} /></label><label>標題<input required maxLength={120} value={title} onChange={event => setTitle(event.target.value)} /></label><label>描述（可留空）<textarea maxLength={500} value={description} onChange={event => setDescription(event.target.value)} /></label></fieldset>
-      <fieldset disabled={saving}><legend><b>3</b> 預覽與儲存</legend>{previewUrl ? <figure><img src={previewUrl} alt="準備儲存的回憶預覽" /><figcaption>{title || "尚未填寫標題"}</figcaption></figure> : <p>選擇照片後，預覽會顯示在這裡。</p>}<button className="memory-primary" type="submit" disabled={saving}>{saving ? "儲存中…" : "儲存回憶"}</button></fieldset>
+      <fieldset disabled={saving}><legend><b>3</b> 預覽與儲存</legend>{previewUrl ? <figure><img src={previewUrl} alt="準備儲存的回憶預覽" /><figcaption>{title || "尚未填寫標題"}</figcaption></figure> : <p>選擇照片後，預覽會顯示在這裡。</p>}<button className="memory-primary" type="submit" disabled={saving}>{saving ? "儲存中…" : submitLabel}</button></fieldset>
       {error && <p className="memory-form-error" role="alert">{error}</p>}
     </form>
   </section>;

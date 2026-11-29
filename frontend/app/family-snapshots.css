@@ -1,0 +1,109 @@
+/* Family snapshots: translucent white surfaces and one photo at a time. */
+.family-chat .family-chat-stage.is-snapshots {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+  padding: 18px 16px 16px;
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .62);
+  box-shadow: 0 3px 18px rgba(45, 61, 74, .04);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.family-snapshots { position: relative; min-width: 0; color: #2b2b2c; container-type: inline-size; }
+.family-snapshots-heading { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin: 0 2px 22px; }
+.family-snapshots-home { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 15px; background: rgba(255, 255, 255, .6); color: #535d66; }
+.family-snapshots-home svg { width: 23px; height: 23px; stroke-width: 1.7; }
+.family-chat .family-snapshots-heading h2 { margin: 0 0 5px; color: #262627; font-size: 1.4rem; font-weight: 700; line-height: 1.3; letter-spacing: .06em; }
+.family-snapshots-heading p { margin: 0; color: #626d77; font-size: 1rem; line-height: 1.5; }
+.family-chat button.family-snapshots-all { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .64); color: #535d66; font-size: 1rem; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+.family-snapshots-all svg { width: 18px; height: 18px; }
+.family-snapshots-carousel { min-width: 0; }
+.family-chat button.family-snapshot-tile { position: relative; isolation: isolate; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; min-width: 0; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: 18px; background: #e8e5df; color: #fff; text-align: left; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; }
+.family-chat button.family-snapshot-tile:active { cursor: grabbing; }
+.family-snapshot-slide { position: absolute; inset: 0; display: block; animation: family-snapshot-enter-next .26s ease-out both; }
+.family-snapshot-slide.direction-previous { animation-name: family-snapshot-enter-previous; }
+.family-snapshot-slide::after { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: rgba(0, 0, 0, .16); }
+.family-snapshot-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.family-snapshots-controls { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 16px; margin-top: 12px; }
+.family-chat .family-snapshots-controls button { display: grid; place-items: center; width: 48px; min-height: 44px; padding: 8px; border: 1px solid rgba(158, 170, 180, .24); border-radius: 999px; background: rgba(255, 255, 255, .7); color: #49535d; transition: background .16s ease; }
+.family-chat .family-snapshots-controls button:hover:not(:disabled) { background: rgba(255, 255, 255, .96); }
+.family-chat .family-snapshots-controls button:active:not(:disabled) { background: #e9eff3; }
+.family-chat .family-snapshots-controls button:disabled { opacity: .35; cursor: default; }
+.family-snapshots-controls svg { width: 23px; height: 23px; stroke-width: 1.8; }
+.family-snapshots-controls > span { color: #626d77; font-size: 1rem; font-variant-numeric: tabular-nums; text-align: center; }
+@keyframes family-snapshot-enter-next { from { opacity: .7; transform: translateX(8%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes family-snapshot-enter-previous { from { opacity: .7; transform: translateX(-8%); } to { opacity: 1; transform: translateX(0); } }
+.family-snapshot-byline { position: absolute; z-index: 1; top: 14px; left: 16px; right: 10px; display: grid; gap: 3px; color: #fff; text-shadow: 0 1px 7px rgba(0, 0, 0, .65); }
+.family-snapshot-byline strong { font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+.family-snapshot-byline > span { font-size: 1rem; line-height: 1.35; }
+.family-snapshot-caption { position: absolute; z-index: 1; left: 16px; right: 14px; bottom: 22px; color: #fff; font-size: 1rem; font-weight: 400; line-height: 1.5; white-space: pre-line; text-shadow: 0 1px 8px rgba(0, 0, 0, .9), 0 1px 2px rgba(0, 0, 0, .6); }
+.family-snapshot-caption::after { content: ""; display: block; width: 30px; height: 2px; margin-top: 10px; background: rgba(255, 255, 255, .65); }
+.family-snapshots-example-note { margin: 8px 2px 0; color: #6b7580; font-size: 1rem; line-height: 1.4; }
+.family-chat button.family-snapshots-share { display: grid; grid-template-columns: 24px auto 1fr; align-items: center; gap: 14px; width: 100%; min-height: 54px; margin-top: 16px; padding: 12px 18px 12px max(18px, calc((100% - 220px) / 2)); border: 0; border-radius: 999px; background: rgba(255, 255, 255, .64); color: #49535d; font-size: 1.15rem; font-weight: 600; line-height: 1.4; letter-spacing: .04em; }
+.family-snapshots-share > svg:first-child { width: 26px; height: 26px; stroke-width: 1.7; }
+.family-snapshots-share > span { padding-left: 14px; border-left: 1px solid rgba(158, 170, 180, .32); }
+.family-snapshots-share > svg:last-child { justify-self: end; width: 22px; height: 22px; }
+.family-chat button.family-snapshots-all:hover, .family-chat button.family-snapshots-share:hover { background: rgba(255, 255, 255, .86); }
+.family-chat button.family-snapshots-all:active, .family-chat button.family-snapshots-share:active { background: rgba(255, 255, 255, .96); }
+.family-chat .family-snapshots button:focus-visible { outline: 3px solid #607283; outline-offset: 3px; }
+.family-snapshots-state { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 230px; color: #626d77; text-align: center; }
+.family-snapshots-state p { margin: 0; }
+.family-snapshots-notice { margin: 12px 2px 0; color: #4f6457; font-size: 1rem; line-height: 1.5; }
+.family-snapshot-image-state { display: grid; place-content: center; justify-items: center; gap: 8px; width: 100%; height: 100%; min-height: 100px; padding: 12px; background: #e8e5df; color: #5f5a52; font-size: 1rem; text-align: center; }
+.family-snapshot-image-state svg { width: 26px; height: 26px; }
+
+/* The gallery and existing upload form share the app's accessible dialog behavior. */
+.family-snapshots-backdrop { position: fixed; z-index: 180; inset: 0; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: rgba(36, 45, 54, .28); backdrop-filter: blur(5px); }
+.family-snapshots-dialog { box-sizing: border-box; width: min(100%, 760px); max-height: calc(100dvh - 48px); padding: 24px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid rgba(255, 255, 255, .85); border-radius: 26px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: #2b2b2c; box-shadow: 0 24px 80px rgba(30, 26, 21, .18); font-family: var(--font-sans); }
+.family-snapshots-dialog * { box-sizing: border-box; }
+.family-snapshots-dialog button { min-height: 44px; font: inherit; cursor: pointer; }
+.family-snapshots-dialog button:disabled { cursor: wait; }
+.family-snapshots-dialog :is(button, input, textarea):focus-visible { outline: 3px solid #607283; outline-offset: 3px; }
+.family-snapshots-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.family-snapshots-dialog-heading h2 { margin: 0; font-size: 1.5rem; line-height: 1.4; }
+.family-snapshots-dialog-heading > button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .64); color: #49535d; }
+.family-snapshots-dialog-heading svg { width: 22px; height: 22px; }
+.family-snapshots-dialog-intro { margin: 0 0 20px; color: #626d77; font-size: 1rem; line-height: 1.65; }
+.family-snapshots-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.family-snapshots-gallery > button { min-width: 0; padding: 0; overflow: hidden; border: 1px solid #e6e1d9; border-radius: 18px; background: #fff; color: inherit; text-align: left; }
+.family-snapshots-gallery img, .family-snapshots-gallery .family-snapshot-image-state { display: block; width: 100%; height: auto; aspect-ratio: 1.3; object-fit: cover; }
+.family-snapshots-gallery > button > span:not(.family-snapshot-image-state) { display: grid; gap: 6px; padding: 14px; }
+.family-snapshots-gallery strong { font-size: 1.15rem; }
+.family-snapshots-gallery small { color: #626d77; font-size: 1rem; }
+.family-snapshot-detail { margin: 0; }
+.family-snapshot-detail > img { display: block; width: 100%; max-height: 57dvh; object-fit: contain; border-radius: 16px; background: #eeeae4; }
+.family-snapshot-detail figcaption { padding: 18px 0; font-size: 1rem; line-height: 1.65; }
+.family-snapshot-detail figcaption > span { margin-left: 12px; color: #626d77; }
+.family-snapshot-detail figcaption p { margin: 10px 0 0; white-space: pre-line; }
+.family-snapshot-detail figcaption small { display: block; margin-top: 8px; color: #626d77; font-size: 1rem; }
+.family-snapshot-detail > button { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .64); color: #49535d; }
+.family-snapshots-dialog .memory-add { padding: 18px; border: 1px solid #e6e1d9; border-radius: 20px; background: #fff; }
+.family-snapshots-dialog .memory-add .eyebrow { display: none; }
+.family-snapshots-dialog .memory-add > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.family-snapshots-dialog .memory-add > header h2 { margin: 0; font-size: 1.2rem; }
+.family-snapshots-dialog .memory-add > header button { display: none; }
+.family-snapshots-dialog .memory-add form { display: grid; grid-template-columns: minmax(0, 1fr); }
+.family-snapshots-dialog .memory-add fieldset { min-width: 0; }
+.family-snapshots-dialog .memory-add :is(input, textarea) { width: 100%; min-width: 0; }
+.family-snapshots-dialog .memory-add .memory-primary { border-color: #353638; background: #353638; color: #fff; }
+
+@container (max-width: 350px) {
+  .family-snapshots-heading { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; }
+  .family-snapshots-heading > div { display: contents; }
+  .family-snapshots-home { grid-row: 1 / 3; width: 32px; height: 36px; border-radius: 12px; }
+  .family-chat .family-snapshots-heading h2 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.25rem; }
+  .family-snapshots-heading p { grid-column: 2 / 4; grid-row: 2; }
+  .family-chat button.family-snapshots-all { grid-column: 3; grid-row: 1; padding-inline: 10px; }
+  .family-snapshot-byline { top: 10px; left: 12px; }
+  .family-snapshot-byline strong { font-size: 1.05rem; }
+  .family-snapshot-caption { left: 12px; right: 10px; bottom: 16px; }
+  .family-chat button.family-snapshots-share { gap: 12px; font-size: 1.1rem; }
+}
+@media (max-width: 540px) {
+  .family-snapshots-backdrop { padding: 12px; }
+  .family-snapshots-dialog { max-height: calc(100dvh - 24px); padding: 18px; border-radius: 22px; }
+  .family-snapshots-gallery { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .family-snapshot-slide { animation: none; } .family-snapshots-controls button { transition: none; } }

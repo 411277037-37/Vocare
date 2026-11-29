@@ -505,3 +505,47 @@
 @container family-overview (max-width: 18rem) {
   .family-care-overview .family-stat-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 11-29 今日摘要 cards in the 健康與用藥 summary-card style (the user: 改一樣的感覺): white card, title with a line icon on
+ * the right, a big focal number with its ring or 7-day bars, then one real-data line under a divider. A missed dose
+ * tints the medicine card red, a late one amber; nothing else is coloured. */
+.family-care-overview .family-stat { padding: 22px 24px 18px; display: flex; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid #eceeef; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgba(30, 40, 48, .04), 0 10px 26px -14px rgba(30, 40, 48, .16); container-type: inline-size; }
+.family-care-overview .family-stat.is-empty { background: #fff; }
+.family-care-overview .family-stat:hover { border-color: #dfe3e5; }
+.family-care-overview .family-stat > .fo-stat-head { width: auto; height: auto; margin: 0; padding: 0; border-radius: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: none; }
+.family-care-overview .fo-stat-head small { min-width: 0; color: #3b4247; font-size: 1.1rem; font-weight: var(--font-weight-action); line-height: 1.35; }
+.family-care-overview .fo-stat-head svg { flex: none; width: 26px; height: 26px; color: #5d666c; stroke-width: 1.7; }
+.family-care-overview .family-stat .fo-stat-value { flex: 1 0 auto; min-height: 100px; padding: 14px 0 16px; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
+.family-care-overview .family-stat strong.fo-stat-number { margin: 0; flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; color: #5f676c; font-size: 1.05rem; font-weight: var(--font-weight-body); line-height: 1.3; white-space: normal; }
+.family-care-overview .family-stat strong.fo-stat-number b { color: #2a3035; font-size: 2.75rem; line-height: 1; font-weight: var(--font-weight-title); font-variant-numeric: tabular-nums; }
+.family-care-overview .family-stat strong.fo-stat-number > span { color: #8a9196; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.family-care-overview .family-stat strong.fo-stat-number > i { flex-basis: 100%; height: 8px; }
+.family-care-overview .family-stat strong.fo-stat-text { margin: 0; min-width: 0; color: #3b4247; font-size: 1.2rem; font-weight: var(--font-weight-action); line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+.family-care-overview .family-stat > p { align-self: stretch; margin: 0; padding-top: 14px; border-top: 1px solid #eef0f1; color: #5f676c; font-size: 1rem; line-height: 1.5; }
+.family-care-overview .family-stat .fo-ring { width: 76px; height: 76px; }
+.family-care-overview .family-stat .fo-ring circle { stroke-width: 7; }
+.family-care-overview .family-stat .fo-ring-track { stroke: #ececec; }
+.family-care-overview .family-stat .fo-ring[aria-valuenow="0"] .fo-ring-value { display: none; }
+.family-care-overview .family-stat .fo-ring b { color: #3a4045; font-size: 1.05rem; font-weight: var(--font-weight-title); font-variant-numeric: tabular-nums; }
+.family-care-overview .family-stat .today-week-bars > div { height: 48px; }
+.family-care-overview .family-stat .today-week-bars i { background: #efefef; }
+.family-care-overview .family-stat.has-missed { border-color: #f3dbd4; background: linear-gradient(180deg, #fdeeea 0%, #fff7f5 100%); }
+.family-care-overview .family-stat.has-missed :is(.fo-stat-head small, .fo-stat-head svg, strong.fo-stat-number, strong.fo-stat-number b, strong.fo-stat-number > span) { color: #a4473a; }
+.family-care-overview .family-stat.has-missed > p { border-top-color: #f1d8d1; color: #a4473a; }
+.family-care-overview .family-stat.has-pending { border-color: #f0e5d2; background: linear-gradient(180deg, #fdf6ea 0%, #fffbf5 100%); }
+.family-care-overview .family-stat.has-pending :is(.fo-stat-head small, .fo-stat-head svg, strong.fo-stat-number, strong.fo-stat-number b, strong.fo-stat-number > span) { color: #85642f; }
+.family-care-overview .family-stat.has-pending > p { border-top-color: #efe3cc; color: #85642f; }
+@container (max-width: 15rem) {
+  .family-care-overview .family-stat .fo-stat-value { flex-wrap: wrap; }
+  .family-care-overview .family-stat strong.fo-stat-number b { font-size: 2.3rem; }
+  .family-care-overview .family-stat strong.fo-stat-number > span { font-size: 1.3rem; }
+  .family-care-overview .family-stat .fo-ring { width: 66px; height: 66px; }
+}
+@media (max-width: 560px) {
+  .family-care-overview .family-stat { padding: 18px 20px 16px; }
+  .family-care-overview .family-stat .fo-stat-value { min-height: 0; }
+}
+/* Four cards in one row: the divider lines up across all of them even when one note needs two lines. */
+@container family-overview (min-width: 980px) {
+  .family-care-overview .family-stat > p { min-height: calc(3em + 14px); }
+}
