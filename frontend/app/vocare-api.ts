@@ -164,6 +164,98 @@ export type AgentCarePreferences = {
   frequency: "normal" | "low";
 };
 
+/** AI 自適應決策分析 (2026-12-01): built only from this senior's recorded decisions; see app/personalization/insights.py. */
+export type AdaptiveScoreRow = {
+  action: string;
+  allowed: boolean;
+  selected: boolean;
+  expected_reward?: number;
+  exploration?: number;
+  ucb?: number;
+  excluded_reason?: string;
+};
+
+export type AdaptiveDecisionSteps = {
+  trace_id: string;
+  created_at: string;
+  route: string | null;
+  status: string;
+  simulated: boolean;
+  safety: { rule_hit: boolean; result: string; blocked: boolean };
+  context: Record<string, unknown>;
+  care: { triggered?: boolean | null; reason?: string | null; kind?: string | null; kind_label?: string | null; score?: number | null; delivered?: boolean | null; fallback_question?: boolean | null };
+  linucb: { selected?: string | null; source?: string | null; model_version?: string | null; scores: AdaptiveScoreRow[]; skipped_reason?: string | null };
+  feedback: { decision_id?: number; action?: string; reward?: number | null; outcome?: string; model_updated?: boolean; reward_version?: string } | null;
+  timings_ms: Record<string, number>;
+};
+
+export type AdaptiveCareCandidate = {
+  memory_id: number;
+  kind: string;
+  kind_label: string;
+  layer: string;
+  score: number;
+  eligible: boolean;
+  reason: string;
+  components: Record<string, number>;
+  content: string | null;
+  health_signal?: string | null;
+  followup_status?: string;
+};
+
+export type AgentAdaptiveInsights = {
+  generated_at: string;
+  record_kind: string;
+  feature_schema: { active: string; shadow: string };
+  context: {
+    memory_saving_enabled: boolean;
+    care_preferences: AgentCarePreferences;
+    active_memories: number;
+    active_by_layer: Record<string, number>;
+    latest: AdaptiveDecisionSteps | null;
+  };
+  care: null | {
+    trace_id: string;
+    created_at: string;
+    decision: { triggered?: boolean; reason?: string; memory_id?: number | null; kind?: string | null; score?: number | null; context_suitability?: number | null; delivered?: boolean | null };
+    cooldown: { last_care_at?: string | null; asked_today?: number; max_per_day?: number; global_cooldown_minutes?: number } | null;
+    threshold: number;
+    min_context_suitability: number;
+    candidates: AdaptiveCareCandidate[];
+  };
+  linucb: null | {
+    trace_id: string;
+    created_at: string;
+    feature_schema_version: string;
+    model_version: string;
+    selected: string;
+    source: string;
+    cold_start: boolean;
+    scores: AdaptiveScoreRow[];
+    excluded_actions: Record<string, string>;
+    context_features: Record<string, number>;
+    pull_counts: Record<string, number>;
+    shadow: { feature_schema_version: string; model_version: string; wellbeing: Record<string, number>; would_select: string; used_for_selection: boolean } | null;
+  };
+  learning: {
+    decisions: number;
+    delivered: number;
+    explicit_feedback: number;
+    model_updates: number;
+    no_update_outcomes: Record<string, number>;
+    action_distribution: Record<string, number>;
+    selection_sources: Record<string, number>;
+    positive_rate: number | null;
+    average_reward: number | null;
+    cumulative_reward: number | null;
+    last_learned_at: string | null;
+    model_version: string | null;
+    arm_updates: Record<string, number>;
+    shadow_arm_updates: Record<string, number>;
+  };
+  decisions: AdaptiveDecisionSteps[];
+};
+
 export type AgentMemories = {
   entries: AgentMemoryEntry[];
   total: number;
@@ -705,6 +797,8 @@ export const vocareApi = {
       },
       session.accessToken,
     ),
+  agentAdaptive: (session: ApiSession, seniorId: number, limit = 20) =>
+    request<AgentAdaptiveInsights>(`/assistant/adaptive?senior_id=${seniorId}&limit=${limit}`, {}, session.accessToken),
   agentMemories: (session: ApiSession, seniorId: number, offset = 0) =>
     request<AgentMemories>(`/assistant/memories?senior_id=${seniorId}&offset=${offset}`, {}, session.accessToken),
   manageAgentMemory: (session: ApiSession, seniorId: number, changes: { memory_id?: number; expected_updated_at?: string; content?: string; delete?: boolean; pause_after_delete?: boolean; enabled?: boolean; care_health?: boolean; care_events?: boolean; care_frequency?: "normal" | "low"; care_dismissed?: boolean }) =>

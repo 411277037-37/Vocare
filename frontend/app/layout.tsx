@@ -27,6 +27,7 @@ import "./family-care-analytics.css";
 import "./family-alert-center.css";
 import "./family-message-center.css";
 import "./agent-memory-dialog.css";
+import "./adaptive-insights.css";
 import "./conversation-health-notes.css";
 
 export const metadata: Metadata = {

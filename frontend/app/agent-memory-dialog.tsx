@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { AccessibleDialog } from "./accessible-dialog";
+import { AdaptiveInsights } from "./adaptive-insights";
 import {
   vocareApi,
   type AgentMemories,
@@ -39,7 +40,7 @@ export type MemoryGroupKey =
 
 export type MemoryFilterCategory = "all" | MemoryGroupKey | "general";
 export type MemoryStatusFilter = "all" | "active" | "expired" | "superseded";
-export type MemoryTab = "records" | "summary";
+export type MemoryTab = "records" | "summary" | "insights";
 
 export type MemoryCategoryDefinition = {
   id: MemoryGroupKey;
@@ -697,6 +698,17 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
                   >
                     記憶摘要
                   </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="memory-tab-insights"
+                    aria-selected={activeTab === "insights"}
+                    aria-controls="memory-panel-insights"
+                    className={activeTab === "insights" ? "is-active" : ""}
+                    onClick={() => setActiveTab("insights")}
+                  >
+                    AI 決策分析
+                  </button>
                 </div>
                 <div className="memory-counts-meta" aria-live="polite">
                   <strong>共 {state.total} 筆記憶</strong>
@@ -705,8 +717,17 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
                 </div>
               </div>
 
-              {/* 7. Tab Panel: Memory Records */}
-              {activeTab === "records" ? (
+              {/* 7. Tab Panels: AI 自適應決策分析, Memory Records, Memory Summary */}
+              {activeTab === "insights" ? (
+                <section
+                  id="memory-panel-insights"
+                  role="tabpanel"
+                  aria-labelledby="memory-tab-insights"
+                  className="memory-insights-panel"
+                >
+                  <AdaptiveInsights session={session} seniorId={seniorId} />
+                </section>
+              ) : activeTab === "records" ? (
                 <section
                   id="memory-panel-records"
                   role="tabpanel"
