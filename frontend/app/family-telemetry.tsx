@@ -22,12 +22,17 @@ import {
 } from "./robot/device-telemetry";
 
 export type TelemetryLoadState = "loading" | "success" | "error";
-
 const networks: Record<DeviceStatusRecord["network_type"], string> = {
   wifi: "Wi-Fi",
   cellular: "行動網路",
   offline: "離線（裝置回報值）",
   unknown: "未知",
+};
+const sources: Record<LocationRecord["source"], string> = {
+  gps: "GPS",
+  network: "網路定位",
+  manual: "手動回報",
+  unknown: "未知來源",
 };
 
 export function formatTelemetryTime(value: string) {
@@ -66,8 +71,8 @@ export function FamilyTelemetry({
   locationLoadState,
   deviceLoadState,
 }: {
-  session: ApiSession;
-  seniorId: number;
+  session?: ApiSession;
+  seniorId?: number;
   permissions: ApiFamilyLink | null;
   location: LocationRecord | null;
   device: DeviceStatusRecord | null;
@@ -88,7 +93,7 @@ export function FamilyTelemetry({
         </div>
       </section>
 
-      {
+      {session && seniorId ? (
         <RobotTelemetryProvider session={session} seniorId={seniorId} enabled={canViewDevice}>
           <section className="device-management family-device-management" aria-label="裝置管理中心">
             <div className="device-dashboard-grid">
@@ -117,7 +122,7 @@ export function FamilyTelemetry({
                   <details className="device-details">
                     <summary>查看設備詳細資訊 <ChevronRight aria-hidden="true" /></summary>
                     <div className="device-status-cards">
-                      <article><span><MapPinned /></span><div><strong>最後位置</strong><p>{!canViewLocation ? "長者尚未授權" : locationLoadState === "error" ? "位置讀取失敗" : !location ? "尚無位置回報" : validCoordinates ? `${location.latitude}, ${location.longitude}` : "座標無效"}</p>{canViewLocation && location && validCoordinates && <small>{formatTelemetryTime(location.captured_at)}</small>}</div></article>
+                      <article><span><MapPinned /></span><div><strong>最後位置</strong><p>{!canViewLocation ? "長者尚未授權" : locationLoadState === "error" ? "位置讀取失敗" : !location ? "尚無位置回報" : validCoordinates ? `${location.latitude}, ${location.longitude}` : "座標無效"}</p>{canViewLocation && location && validCoordinates && <small>{location.accuracy_m} 公尺・{sources[location.source]}・{formatTelemetryTime(location.captured_at)}</small>}</div></article>
                       <article><span><MonitorSmartphone /></span><div><strong>Android 手機</strong><p>{!canViewDevice ? "長者尚未授權" : device ? `電量 ${device.battery_percent}%・${device.is_charging ? "充電中" : "未充電"}` : "尚無裝置回報"}</p>{canViewDevice && device && <small>App 版本 {device.app_version}・最後回報 {formatTelemetryTime(device.captured_at)}</small>}</div></article>
                       <article><span><Radio /></span><div><strong>移動底盤</strong><p>尚未串接・等待硬體回報</p></div></article>
                       <article><span><Wifi /></span><div><strong>網路</strong><p>{!canViewDevice ? "長者尚未授權" : device ? networks[device.network_type] : "尚無網路回報"}</p>{canViewDevice && device && <small>依最後一次裝置回報顯示</small>}</div></article>
@@ -184,7 +189,7 @@ export function FamilyTelemetry({
             </div>
           </section>
         </RobotTelemetryProvider>
-      }
+      ) : null}
 
     </div>
   );

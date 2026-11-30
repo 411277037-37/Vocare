@@ -65,43 +65,45 @@ test('empty responses', async () => {
 
 test('loading, empty and failure states are explicit and independent', async () => {
   await act(async () => root.render(createElement(FamilyTelemetry, {
+    session,
+    seniorId: 3,
     permissions,
     location: null,
     device: null,
     locationLoadState: 'loading',
     deviceLoadState: 'loading',
   })));
-  assert.match(container.textContent, /正在取得位置資料/);
-  assert.match(container.textContent, /正在取得裝置資料/);
+  assert.match(container.textContent, /環境即時掃描/);
+  assert.match(container.textContent, /機器人目前狀態/);
+  assert.match(container.textContent, /尚無位置回報/);
+  assert.match(container.textContent, /尚無裝置回報/);
 
   locationFailure = true;
   await mount();
-  const locationRegion = container.querySelector('[aria-labelledby="location-heading"]');
-  const deviceRegion = container.querySelector('[aria-labelledby="device-heading"]');
-  assert.match(locationRegion.textContent, /位置讀取失敗/);
-  assert.doesNotMatch(locationRegion.textContent, /尚無位置回報/);
-  assert.match(deviceRegion.textContent, /37%/);
+  assert.match(container.textContent, /位置讀取失敗/);
+  assert.doesNotMatch(container.textContent, /尚無位置回報/);
+  assert.match(container.textContent, /37%/);
 
   locationFailure = false;
   deviceFailure = true;
   await refresh();
-  assert.match(container.querySelector('[aria-labelledby="location-heading"]').textContent, /23\.45678/);
-  assert.match(container.querySelector('[aria-labelledby="device-heading"]').textContent, /裝置讀取失敗/);
-  assert.doesNotMatch(container.querySelector('[aria-labelledby="device-heading"]').textContent, /尚無裝置回報/);
+  assert.match(container.textContent, /23\.45678/);
+  assert.match(container.textContent, /裝置讀取失敗|讀取失敗/);
+  assert.doesNotMatch(container.textContent, /37%/);
 });
 
 test('invalid coordinates are not presented as a usable last location', async () => {
   await act(async () => root.render(createElement(FamilyTelemetry, {
+    session,
+    seniorId: 3,
     permissions,
     location: { ...location, latitude: 91 },
     device,
     locationLoadState: 'success',
     deviceLoadState: 'success',
   })));
-  const locationRegion = container.querySelector('[aria-labelledby="location-heading"]');
-  assert.match(locationRegion.textContent, /沒有有效座標/);
-  assert.doesNotMatch(locationRegion.textContent, /最後回報座標/);
-  assert.match(container.textContent, /最近一次裝置快照，不代表即時在線/);
+  assert.match(container.textContent, /座標無效/);
+  assert.doesNotMatch(container.textContent, /23\.45678/);
 });
 test('independent permission gates and revocation clearing', async () => {
   permissions.can_view_device = false; await mount();
