@@ -87,13 +87,16 @@ function currentContext() {
   return audioContext;
 }
 
+// 11-30 (「音效現在沒聲音」): the tones peaked at a gain of .018 (about -35 dB) at 196–523 Hz, which laptop and phone
+// speakers barely reproduce, so nothing was heard. Still short and soft, but at about -20 dB and in the 390–880 Hz
+// range those speakers play well.
 const tones: Record<UiSoundType, Array<{ frequency: number; start: number; duration: number; volume: number }>> = {
-  click: [{ frequency: 330, start: 0, duration: .07, volume: .018 }],
+  click: [{ frequency: 740, start: 0, duration: .08, volume: .1 }],
   success: [
-    { frequency: 392, start: 0, duration: .11, volume: .016 },
-    { frequency: 523.25, start: .07, duration: .12, volume: .014 },
+    { frequency: 659.25, start: 0, duration: .11, volume: .09 },
+    { frequency: 880, start: .07, duration: .13, volume: .08 },
   ],
-  error: [{ frequency: 196, start: 0, duration: .13, volume: .016 }],
+  error: [{ frequency: 392, start: 0, duration: .14, volume: .1 }],
 };
 
 function scheduleTone(context: AudioContext, tone: { frequency: number; start: number; duration: number; volume: number }) {

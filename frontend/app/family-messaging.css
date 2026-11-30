@@ -34,9 +34,8 @@
 }
 .family-chat::after {
   inset: -3rem 0 -3rem;
-  background:
-    radial-gradient(ellipse 92% 68% at 76% 9%, rgba(255, 252, 243, .38) 0%, rgba(249, 243, 230, .14) 44%, transparent 74%),
-    radial-gradient(ellipse 72% 54% at 18% 46%, rgba(255, 255, 255, .52), transparent 72%);
+  /* 11-30: the warm glow at the top right is gone (it tinted the page yellow on the shared cool backdrop). */
+  background: radial-gradient(ellipse 72% 54% at 18% 46%, rgba(255, 255, 255, .52), transparent 72%);
 }
 .family-chat * { box-sizing: border-box; }
 .family-chat button { min-height: 44px; font: inherit; cursor: pointer; }

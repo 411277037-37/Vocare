@@ -1,6 +1,103 @@
-.health-settings-form { min-width: 0; overflow-wrap: anywhere; }
-.health-settings-form label { display: block; font-weight: var(--font-weight-action); margin-block: 1rem .4rem; }
-.health-settings-form input { display: block; width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--muted); border-radius: 12px; padding: .6rem; background: var(--surface); }
-.health-settings-form input:focus-visible { outline: 3px solid var(--violet-dark); outline-offset: 3px; }
-.health-settings-form button { white-space: normal; min-height: 44px; }
-.health-settings-form select { min-height: 48px; max-width: 100%; font: inherit; padding: .5rem; }
+.health-settings-form {
+  min-width: 0;
+  color: #193246;
+  overflow-wrap: anywhere;
+}
+.health-settings-form > h3 {
+  margin: 0 0 .35rem;
+  color: #193246;
+  font-size: 1.16rem;
+}
+.health-settings-form > p {
+  margin: 0 0 .35rem;
+  color: #566676;
+  font-size: .94rem;
+  line-height: 1.55;
+}
+.health-settings-form label {
+  display: block;
+  margin-block: 1rem .4rem;
+  color: #274054;
+  font-size: .96rem;
+  font-weight: var(--font-weight-action);
+}
+.health-settings-form input,
+.health-settings-form select {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .65rem .85rem;
+  border: 1.5px solid #cbdbe8;
+  border-radius: 14px;
+  background: #fff;
+  color: #193246;
+  font: inherit;
+  font-size: 1.04rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.health-settings-form input:focus-visible,
+.health-settings-form select:focus-visible {
+  outline: none;
+  border-color: #2d5c81;
+  box-shadow: 0 0 0 3px rgba(45, 92, 129, .16);
+}
+.health-settings-form input[aria-invalid="true"] {
+  border-color: #c53645;
+}
+.health-settings-form div > p {
+  margin: .35rem 0 0;
+  color: #5d6f7e;
+  font-size: .88rem;
+}
+.health-settings-form div > p[role="alert"] {
+  color: #b43240;
+  font-weight: var(--font-weight-action);
+}
+.health-settings-form > button[type="button"] {
+  margin-top: .5rem;
+  min-height: 44px;
+  padding: .5rem 1.15rem;
+  border: 1px solid #cbdbe8;
+  border-radius: 999px;
+  background: #fff;
+  color: #244d6d;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: var(--font-weight-action);
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.health-settings-form > button[type="button"]:hover:not(:disabled) {
+  border-color: #96bad7;
+  background: #edf4fa;
+}
+.health-settings-form > .primary-wide {
+  margin-top: .75rem;
+  min-height: 52px;
+  border-radius: 14px;
+  background: #2d5c81;
+  color: #fff;
+  font-size: 1.04rem;
+  box-shadow: 0 10px 20px -12px rgba(45, 92, 129, .65);
+  cursor: pointer;
+  transition: transform .16s ease, background-color .16s ease;
+}
+.health-settings-form > .primary-wide:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #244d6d;
+}
+.health-settings-form > p[role="status"] {
+  margin: .45rem 0 0;
+  min-height: 1.35em;
+  color: #266347;
+  font-size: .92rem;
+  font-weight: var(--font-weight-action);
+}
+.health-settings-form > p[role="status"]:empty {
+  display: none;
+}

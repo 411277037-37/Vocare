@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- album images use authenticated object URLs. */
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react";
 import { Camera, ChevronLeft, ChevronRight, House, ImageOff, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { AccessibleDialog } from "./accessible-dialog";
@@ -10,6 +10,10 @@ import { MemoryAdd } from "./memory-moments";
 import { useMemoryMomentsSession } from "./memory-session";
 import type { ApiSession } from "./vocare-api";
 import type { MemoryMoment, MemoryMomentDraft } from "./memory-data";
+
+const subscribeClient = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
 
 type Snapshot = {
   id: number;
@@ -42,6 +46,7 @@ function SnapshotImage({ snapshot }: { snapshot: Snapshot }) {
 }
 
 export function FamilySnapshots({ session, seniorId }: { session: ApiSession; seniorId: number }) {
+  const mounted = useSyncExternalStore(subscribeClient, clientSnapshot, serverSnapshot);
   const album = useMemoryMomentsSession(session, seniorId);
   const { memories, ensureImage, loading, error, refresh, addMemory, mutating } = album;
   const [panel, setPanel] = useState<"all" | "share" | "photo" | null>(null);
@@ -146,8 +151,8 @@ export function FamilySnapshots({ session, seniorId }: { session: ApiSession; se
         </div>
       </section> : <p className="family-snapshots-state">目前還沒有生活照片</p>}
 
-    {illustrative && <p className="family-snapshots-example-note">示意照片</p>}
-    <button type="button" className="family-snapshots-share" onClick={() => { setNotice(""); setPanel("share"); }}><Camera aria-hidden="true" /><span>分享我的生活</span><ChevronRight aria-hidden="true" /></button>
+    {/* Render outside the card so its container and clipping cannot contain the floating camera. */}
+    {mounted && createPortal(<button type="button" className="snapshot-camera-fab family-snapshots-share" aria-label="分享我的生活" aria-haspopup="dialog" aria-expanded={panel === "share"} onClick={() => { setNotice(""); setPanel("share"); }}><Camera aria-hidden="true" /></button>, document.body)}
     {notice && <p className="family-snapshots-notice" role="status">{notice}</p>}
 
     {panel && typeof document !== "undefined" && createPortal(<div className="family-snapshots-backdrop">

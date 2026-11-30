@@ -95,7 +95,7 @@ test("family messaging: real separate rooms, persisted replies and accessible re
       helper: read(".family-chat-section-label span"),
     };
   });
-  expect(typography.titleFamily).toContain("Source Han Serif TW");
+  expect(typography.titleFamily).toContain("Source Han Sans TW");
   expect({
     body: typography.body.fontWeight,
     title: typography.title.fontWeight,

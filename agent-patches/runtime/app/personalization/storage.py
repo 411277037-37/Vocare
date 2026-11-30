@@ -1,0 +1,411 @@
+"""SQLite persistence for LinUCB arms, decisions, and observed rewards."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Iterator, cast
+
+from .linucb import ScoredAction, identity_matrix, pad_model, update_arm
+from .schemas import (
+    ACTIONS,
+    MODEL_DIMENSION,
+    ArmState,
+    PersonalizationContext,
+    PersonalizationFeedback,
+    PersonalizationSelection,
+    RewardValue,
+    StrategyAction,
+)
+
+
+DEFAULT_PERSONALIZATION_DB = Path("data/personalization/personalization.db")
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS linucb_arms (
+    user_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    a_matrix_json TEXT NOT NULL,
+    b_vector_json TEXT NOT NULL,
+    pull_count INTEGER NOT NULL DEFAULT 0,
+    reward_sum REAL NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, action)
+);
+CREATE TABLE IF NOT EXISTS personalization_interactions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    context_json TEXT NOT NULL,
+    context_vector_json TEXT NOT NULL,
+    predicted_score REAL NOT NULL,
+    delivery_status TEXT NOT NULL DEFAULT 'selected'
+        CHECK (delivery_status IN ('selected', 'delivered', 'abandoned')),
+    reward INTEGER CHECK (reward IN (-1, 0, 1)),
+    feedback_text TEXT,
+    created_at TEXT NOT NULL,
+    delivered_at TEXT,
+    rewarded_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_personalization_pending
+ON personalization_interactions(user_id, delivery_status, reward, id DESC);
+"""
+
+
+def _resolve_now(now: datetime | None) -> datetime:
+    value = now or datetime.now().astimezone()
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    return value
+
+
+def _utc_iso(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat()
+
+
+def _matrix_from_json(value: str) -> tuple[tuple[float, ...], ...]:
+    return tuple(tuple(float(item) for item in row) for row in json.loads(value))
+
+
+def _vector_from_json(value: str) -> tuple[float, ...]:
+    return tuple(float(item) for item in json.loads(value))
+
+
+class PersonalizationStore:
+    def __init__(self, db_path: str | Path = DEFAULT_PERSONALIZATION_DB) -> None:
+        self.db_path = Path(db_path)
+
+    def initialize(self, *, now: datetime | None = None) -> None:
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        _resolve_now(now)
+        with self._connect() as connection:
+            connection.executescript(SCHEMA)
+
+    @staticmethod
+    def _ensure_user_arms(
+        connection: sqlite3.Connection,
+        *,
+        user_id: str,
+        now_iso: str,
+    ) -> None:
+        matrix = json.dumps(identity_matrix(MODEL_DIMENSION))
+        vector = json.dumps([0.0] * MODEL_DIMENSION)
+        connection.executemany(
+            """
+            INSERT OR IGNORE INTO linucb_arms (
+                user_id, action, a_matrix_json, b_vector_json,
+                pull_count, reward_sum, updated_at
+            ) VALUES (?, ?, ?, ?, 0, 0, ?)
+            """,
+            ((user_id, action, matrix, vector, now_iso) for action in ACTIONS),
+        )
+
+    def load_arms(
+        self,
+        actions: tuple[StrategyAction, ...] = ACTIONS,
+        *,
+        user_id: str = "default",
+    ) -> list[ArmState]:
+        clean_user_id = user_id.strip()
+        if not clean_user_id:
+            raise ValueError("user_id cannot be blank")
+        if not actions:
+            raise ValueError("actions cannot be empty")
+        if any(action not in ACTIONS for action in actions):
+            raise ValueError("actions contains an unsupported action")
+        now = datetime.now().astimezone()
+        self.initialize(now=now)
+        placeholders = ", ".join("?" for _ in actions)
+        with self._connect() as connection:
+            self._ensure_user_arms(
+                connection,
+                user_id=clean_user_id,
+                now_iso=_utc_iso(now),
+            )
+            rows = connection.execute(
+                f"SELECT * FROM linucb_arms WHERE user_id = ? "
+                f"AND action IN ({placeholders})",
+                (clean_user_id, *actions),
+            ).fetchall()
+        by_action = {row["action"]: row for row in rows}
+        return [self._arm_from_row(by_action[action]) for action in actions]
+
+    def create_selection(
+        self,
+        *,
+        user_id: str,
+        scored_action: ScoredAction,
+        context: PersonalizationContext,
+        now: datetime | None = None,
+    ) -> PersonalizationSelection:
+        clean_user_id = user_id.strip()
+        if not clean_user_id:
+            raise ValueError("user_id cannot be blank")
+        resolved_now = _resolve_now(now)
+        now_iso = _utc_iso(resolved_now)
+        self.initialize(now=resolved_now)
+        with self._connect() as connection:
+            self._ensure_user_arms(
+                connection,
+                user_id=clean_user_id,
+                now_iso=now_iso,
+            )
+            cursor = connection.execute(
+                """
+                INSERT INTO personalization_interactions (
+                    user_id, action, context_json, context_vector_json,
+                    predicted_score, delivery_status, created_at
+                ) VALUES (?, ?, ?, ?, ?, 'selected', ?)
+                """,
+                (
+                    clean_user_id,
+                    scored_action.action,
+                    json.dumps(context.to_dict(), ensure_ascii=False, sort_keys=True),
+                    json.dumps(context.to_vector()),
+                    scored_action.score,
+                    now_iso,
+                ),
+            )
+            selection_id = int(cursor.lastrowid)
+        return PersonalizationSelection(
+            selection_id=selection_id,
+            user_id=clean_user_id,
+            action=scored_action.action,
+            score=scored_action.score,
+            context=context,
+            created_at=now_iso,
+        )
+
+    def mark_delivered(
+        self,
+        selection_id: int,
+        *,
+        now: datetime | None = None,
+    ) -> None:
+        if selection_id < 1:
+            raise ValueError("selection_id must be positive")
+        now_iso = _utc_iso(_resolve_now(now))
+        self.initialize(now=now)
+        with self._connect() as connection:
+            changed = connection.execute(
+                """
+                UPDATE personalization_interactions
+                SET delivery_status = 'delivered', delivered_at = ?
+                WHERE id = ? AND delivery_status = 'selected'
+                """,
+                (now_iso, selection_id),
+            ).rowcount
+        if changed != 1:
+            raise ValueError("selection is missing or is no longer selectable")
+
+    def abandon(self, selection_id: int) -> None:
+        if selection_id < 1:
+            raise ValueError("selection_id must be positive")
+        self.initialize()
+        with self._connect() as connection:
+            connection.execute(
+                """
+                UPDATE personalization_interactions
+                SET delivery_status = 'abandoned'
+                WHERE id = ? AND delivery_status = 'selected'
+                """,
+                (selection_id,),
+            )
+
+    def latest_pending(self, *, user_id: str) -> dict | None:
+        clean_user_id = user_id.strip()
+        if not clean_user_id:
+            raise ValueError("user_id cannot be blank")
+        self.initialize()
+        with self._connect() as connection:
+            row = connection.execute(
+                """
+                SELECT * FROM personalization_interactions
+                WHERE user_id = ? AND delivery_status = 'delivered' AND reward IS NULL
+                ORDER BY id DESC LIMIT 1
+                """,
+                (clean_user_id,),
+            ).fetchone()
+        return dict(row) if row is not None else None
+
+    def abandon_pending_feedback(
+        self,
+        selection_id: int,
+        *,
+        feedback_text: str,
+        now: datetime | None = None,
+    ) -> None:
+        """Close an attribution window without updating a LinUCB arm."""
+        if selection_id < 1:
+            raise ValueError("selection_id must be positive")
+        clean_feedback = feedback_text.strip()
+        if not clean_feedback:
+            raise ValueError("feedback_text cannot be blank")
+        now_iso = _utc_iso(_resolve_now(now))
+        self.initialize(now=now)
+        with self._connect() as connection:
+            changed = connection.execute(
+                """
+                UPDATE personalization_interactions
+                SET delivery_status = 'abandoned', feedback_text = ?, rewarded_at = ?
+                WHERE id = ? AND delivery_status = 'delivered' AND reward IS NULL
+                """,
+                (clean_feedback, now_iso, selection_id),
+            ).rowcount
+        if changed != 1:
+            raise ValueError("selection is missing, undelivered, or already rewarded")
+
+    def apply_reward(
+        self,
+        selection_id: int,
+        *,
+        reward: RewardValue,
+        feedback_text: str,
+        now: datetime | None = None,
+    ) -> PersonalizationFeedback:
+        if selection_id < 1:
+            raise ValueError("selection_id must be positive")
+        if reward not in {-1, 0, 1}:
+            raise ValueError("reward must be -1, 0, or 1")
+        clean_feedback = feedback_text.strip()
+        if not clean_feedback:
+            raise ValueError("feedback_text cannot be blank")
+        now_iso = _utc_iso(_resolve_now(now))
+        self.initialize(now=now)
+        with self._connect() as connection:
+            row = connection.execute(
+                """
+                SELECT * FROM personalization_interactions
+                WHERE id = ? AND delivery_status = 'delivered' AND reward IS NULL
+                """,
+                (selection_id,),
+            ).fetchone()
+            if row is None:
+                raise ValueError("selection is missing, undelivered, or already rewarded")
+            action = cast(StrategyAction, row["action"])
+            arm_row = connection.execute(
+                "SELECT * FROM linucb_arms WHERE user_id = ? AND action = ?",
+                (row["user_id"], action),
+            ).fetchone()
+            assert arm_row is not None
+            arm = self._arm_from_row(arm_row)
+            context = _vector_from_json(row["context_vector_json"])
+            # A selection made before the care features had none: they were 0 then.
+            context = (*context, *(0.0 for _ in range(MODEL_DIMENSION - len(context))))
+            updated = update_arm(arm, context, reward)
+            connection.execute(
+                """
+                UPDATE linucb_arms
+                SET a_matrix_json = ?, b_vector_json = ?, pull_count = ?,
+                    reward_sum = ?, updated_at = ?
+                WHERE user_id = ? AND action = ?
+                """,
+                (
+                    json.dumps(updated.a_matrix),
+                    json.dumps(updated.b_vector),
+                    updated.pull_count,
+                    updated.reward_sum,
+                    now_iso,
+                    row["user_id"],
+                    action,
+                ),
+            )
+            connection.execute(
+                """
+                UPDATE personalization_interactions
+                SET reward = ?, feedback_text = ?, rewarded_at = ?
+                WHERE id = ?
+                """,
+                (reward, clean_feedback, now_iso, selection_id),
+            )
+        return PersonalizationFeedback(
+            selection_id=selection_id,
+            action=action,
+            reward=reward,
+            feedback_text=clean_feedback,
+            updated_at=now_iso,
+        )
+
+    def delivered_since(
+        self,
+        actions: tuple[StrategyAction, ...],
+        *,
+        user_id: str,
+        since: datetime,
+    ) -> bool:
+        """Whether one of these actions appeared in a reply at or after `since` (any later feedback)."""
+        clean_user_id = user_id.strip()
+        if not clean_user_id:
+            raise ValueError("user_id cannot be blank")
+        if not actions:
+            return False
+        self.initialize()
+        placeholders = ", ".join("?" for _ in actions)
+        with self._connect() as connection:
+            row = connection.execute(
+                f"""
+                SELECT 1 FROM personalization_interactions
+                WHERE user_id = ? AND action IN ({placeholders})
+                    AND delivered_at IS NOT NULL AND delivered_at >= ?
+                LIMIT 1
+                """,
+                (clean_user_id, *actions, _utc_iso(_resolve_now(since))),
+            ).fetchone()
+        return row is not None
+
+    def acceptance_rate(self, *, user_id: str) -> float:
+        """Accepted / explicit feedback; neutral responses do not change the rate."""
+        clean_user_id = user_id.strip()
+        if not clean_user_id:
+            raise ValueError("user_id cannot be blank")
+        self.initialize()
+        with self._connect() as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    SUM(CASE WHEN reward = 1 THEN 1 ELSE 0 END) AS accepted,
+                    SUM(CASE WHEN reward IN (-1, 1) THEN 1 ELSE 0 END) AS explicit
+                FROM personalization_interactions
+                WHERE user_id = ?
+                """,
+                (clean_user_id,),
+            ).fetchone()
+        explicit = int(row["explicit"] or 0)
+        return 0.5 if explicit == 0 else float(row["accepted"] or 0) / explicit
+
+    def list_interactions(self, *, user_id: str | None = None) -> list[dict]:
+        self.initialize()
+        query = "SELECT * FROM personalization_interactions"
+        parameters: tuple[str, ...] = ()
+        if user_id is not None:
+            query += " WHERE user_id = ?"
+            parameters = (user_id,)
+        query += " ORDER BY id"
+        with self._connect() as connection:
+            return [dict(row) for row in connection.execute(query, parameters)]
+
+    @staticmethod
+    def _arm_from_row(row: sqlite3.Row) -> ArmState:
+        # Arms saved before the two care features (7 dimensions) are extended on read (2026-11-30).
+        matrix, vector = pad_model(
+            _matrix_from_json(row["a_matrix_json"]), _vector_from_json(row["b_vector_json"]), MODEL_DIMENSION,
+        )
+        return ArmState(
+            action=cast(StrategyAction, row["action"]),
+            a_matrix=matrix,
+            b_vector=vector,
+            pull_count=int(row["pull_count"]),
+            reward_sum=float(row["reward_sum"]),
+        )
+
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        connection = sqlite3.connect(self.db_path)
+        connection.row_factory = sqlite3.Row
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()

@@ -4,7 +4,6 @@ import {
   CalendarClock,
   Check,
   ClipboardList,
-  Eye,
   HeartPulse,
   History,
   LayoutDashboard,
@@ -29,7 +28,6 @@ export type FamilyPermissionLoadState = "loading" | "success" | "error";
 
 type PermissionGroup = {
   id: string;
-  eyebrow: string;
   title: string;
   copy: string;
   keys: FamilyPermissionField[];
@@ -38,21 +36,18 @@ type PermissionGroup = {
 const groups: PermissionGroup[] = [
   {
     id: "care",
-    eyebrow: "HEALTH & DAILY CARE",
     title: "健康與日常照護",
     copy: "健康、行程及本人日常回報的查看範圍。",
     keys: ["can_view_health", "can_view_schedule", "can_view_life_status", "can_view_device_health"],
   },
   {
     id: "safety",
-    eyebrow: "SAFETY & DEVICE",
     title: "安全與裝置",
     copy: "平安、安全事件、裝置及位置資訊的查看範圍。",
     keys: ["can_view_safety_status", "can_receive_alerts", "can_view_device", "can_view_location"],
   },
   {
     id: "family",
-    eyebrow: "FAMILY & OVERVIEW",
     title: "家庭互動與總覽",
     copy: "家人留言與每日照護摘要的查看範圍。",
     keys: ["can_use_messages", "can_view_daily_summary"],
@@ -102,54 +97,47 @@ export function FamilyAccessCenter({
     ? options.filter(option => permissions[option.key]).length
     : null;
 
+  const closed = permissions && permissionState === "success" ? options.filter(option => !permissions[option.key]) : [];
+
+  // 11-30 (「再改一下授權與紀錄的長相」): one summary with a step per permission, each group as one list (a row per
+  // permission, its state on the right, like a phone's privacy settings), and the questions as one plain list — no
+  // English labels, cards inside cards, or wording about APIs and fields.
   return (
     <div className="family-access-center">
       <section className="section-hero family-access-hero">
         <div>
           <p className="eyebrow">ACCESS &amp; PRIVACY</p>
           <h1>授權與紀錄</h1>
-          <p>了解目前可查看的照護資訊與資料分享範圍。</p>
+          <p>看看長者目前開放給你的照護資料。開不開放由長者本人決定，這一頁只能查看。</p>
         </div>
-        <aside aria-label="家屬端權限說明">
-          <Eye aria-hidden="true" />
-          <p><strong>唯讀檢視</strong><span>此頁不提供權限開關，也不會變更長者設定。</span></p>
-        </aside>
       </section>
 
-      <section className="family-access-summary-grid" aria-label="授權摘要">
-        <article className={`family-access-summary ${grantedCount === null ? `is-${permissionState}` : "is-ready"}`}>
-          <span aria-hidden="true"><ShieldCheck /></span>
-          <div>
-            <p className="eyebrow">SHARING SCOPE</p>
-            <h2>目前授權概況</h2>
-            {grantedCount === null ? (
-              <p>{permissionState === "error" ? "目前無法計算授權項目" : "正在確認授權項目"}</p>
-            ) : (
-              <>
-                <strong>已授權 {grantedCount} / {options.length} 項</strong>
-                <p>未授權項目仍會列出，但不會開放對應資料。</p>
-              </>
-            )}
-          </div>
-        </article>
-        <article className="family-access-summary is-manager">
-          <span aria-hidden="true"><UserRoundCog /></span>
-          <div>
-            <p className="eyebrow">MANAGED BY SENIOR</p>
-            <h2>由長者管理授權</h2>
-            <strong>家屬端僅能查看</strong>
-            <p>家屬無法自行提高、變更或恢復已撤銷的權限。</p>
-          </div>
-        </article>
+      <section className={`family-access-summary ${grantedCount === null ? `is-${permissionState}` : "is-ready"}`} aria-label="授權摘要">
+        <span className="family-access-summary-icon" aria-hidden="true"><ShieldCheck /></span>
+        <div className="family-access-summary-body">
+          <h2>目前授權概況</h2>
+          {grantedCount === null ? (
+            <p>{permissionState === "error" ? "目前無法計算授權項目" : "正在確認授權項目"}</p>
+          ) : (
+            <>
+              <strong>已授權 <b>{grantedCount}</b> / {options.length} 項</strong>
+              <span className="family-access-meter" aria-hidden="true">
+                {options.map((option, index) => <i key={option.key} className={index < grantedCount ? "is-on" : ""} />)}
+              </span>
+              <p>{grantedCount === options.length ? "全部項目都已開放。" : grantedCount === 0 ? "長者目前沒有開放任何資料。" : `尚未開放：${closed.map(option => option.title).join("、")}`}</p>
+            </>
+          )}
+        </div>
+        <p className="family-access-manager">
+          <UserRoundCog aria-hidden="true" />
+          <span>由長者本人在長者端「設定與隱私」管理，家屬無法自行變更。</span>
+        </p>
       </section>
 
       <section className="family-access-scope" aria-labelledby="family-access-scope-heading">
         <header className="family-access-section-heading">
-          <div>
-            <p className="eyebrow">PERMISSION DETAILS</p>
-            <h2 id="family-access-scope-heading">資料分享範圍</h2>
-            <p>十項權限依用途分類呈現，實際判定仍使用原有獨立權限欄位。</p>
-          </div>
+          <h2 id="family-access-scope-heading">資料分享範圍</h2>
+          <p>依用途分成三類；每一項由長者分別決定要不要開放。</p>
         </header>
 
         {permissionState !== "success" || !permissions ? (
@@ -159,7 +147,6 @@ export function FamilyAccessCenter({
             {groups.map(group => (
               <article className="family-access-group" key={group.id}>
                 <header>
-                  <p className="eyebrow">{group.eyebrow}</p>
                   <h3>{group.title}</h3>
                   <p>{group.copy}</p>
                 </header>
@@ -192,27 +179,26 @@ export function FamilyAccessCenter({
 
       <section className="family-access-privacy" aria-labelledby="family-access-privacy-heading">
         <header className="family-access-section-heading">
-          <div>
-            <p className="eyebrow">PRIVACY &amp; ACCESS RECORDS</p>
-            <h2 id="family-access-privacy-heading">隱私與存取紀錄</h2>
-            <p>說明權限管理、撤銷後的處理，以及家屬端可查看的紀錄範圍。</p>
-          </div>
+          <h2 id="family-access-privacy-heading">隱私與存取紀錄</h2>
         </header>
-        <div className="family-access-privacy-grid">
-          <article>
+        <ul className="family-access-faq">
+          <li>
             <span aria-hidden="true"><UserRoundCog /></span>
-            <div><h3>誰管理資料分享？</h3><p>資料分享由長者端管理。家屬只能查看自己目前獲得的範圍，不能修改其他家屬或自己的授權。</p></div>
-          </article>
-          <article>
+            <div><h3>誰管理資料分享？</h3><p>由長者本人在長者端管理。你只能看到自己目前獲得的範圍，不能修改自己或其他家屬的授權。</p></div>
+          </li>
+          <li>
             <span aria-hidden="true"><RefreshCw /></span>
-            <div><h3>授權變更後會如何？</h3><p>頁面開啟期間會依既有同步機制定期重新讀取。權限撤銷後，受限制資料會從家屬畫面清除。</p></div>
-          </article>
-          <article>
+            <div><h3>授權變更後會如何？</h3><p>這一頁開著時會定期重新讀取。長者收回某一項後，那項資料會從你的畫面上移除。</p></div>
+          </li>
+          <li>
             <span aria-hidden="true"><History /></span>
-            <div><h3>存取與稽核紀錄</h3><p>家屬端不提供完整稽核紀錄，以免洩漏其他家屬活動。完整紀錄由具管理權限的長者端「設定與隱私」查看。</p></div>
-          </article>
-        </div>
-        <p className="family-access-privacy-note"><LockKeyhole aria-hidden="true" />本頁不會呼叫權限修改 API，也不會顯示其他家屬的存取活動。</p>
+            <div><h3>存取與稽核紀錄</h3><p>家屬端不提供完整稽核紀錄，以免透露其他家屬的活動。完整紀錄可由長者在長者端「設定與隱私」查看。</p></div>
+          </li>
+          <li>
+            <span aria-hidden="true"><LockKeyhole /></span>
+            <div><h3>這一頁會改到設定嗎？</h3><p>不會。這一頁只能查看，不會變更長者的設定，也不會顯示其他家屬的使用紀錄。</p></div>
+          </li>
+        </ul>
       </section>
     </div>
   );

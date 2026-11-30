@@ -39,16 +39,22 @@
 }
 
 /* The person, edge to edge. The live Anam picture lands in the same box and is framed the same way. */
-.avatar-scene { position: absolute; inset: 0; overflow: hidden; }
+/* Centred by flex, not translateX(-50%): a half-pixel offset made the browser resample the 1152x768 video and
+   still once more, softening the face (2026-11-30, 「畫面現在糊糊的」). */
+.avatar-scene { position: absolute; inset: 0; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
 .avatar-scene-room { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(30px) saturate(.9) brightness(1.04); }
 /* Anam pictures are 3:2. Full height keeps the face life-sized instead of blown up; the sides melt into the blur. */
-.avatar-scene-person { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 3 / 2; transform: translateX(-50%);
+.avatar-scene-person { position: relative; flex: none; height: 100%; aspect-ratio: 3 / 2;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
 .avatar-scene-person > img,
 .avatar-scene-person > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .avatar-scene-person > video { opacity: 0; pointer-events: none; transition: opacity .4s ease; }
 .avatar-scene-person > video.is-ready { opacity: 1; }
+/* The live picture drawn sharper on the GPU (video-upscale.ts) sits right over the video and follows it: shown only
+   while the video is ready and a frame has been drawn, so a dropped session shows the still picture again. */
+.avatar-scene-person > canvas.companion-sharp-video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.avatar-scene-person > video.is-ready + canvas.companion-sharp-video.is-drawn { opacity: 1; }
 .avatar-scene-loading { position: absolute; top: 45%; left: 50%; margin: 0; transform: translate(-50%, -50%); color: var(--ch-ink-soft); font-size: 1.15rem; }
 .avatar-scene-veil {
   position: absolute; inset: 0; pointer-events: none;

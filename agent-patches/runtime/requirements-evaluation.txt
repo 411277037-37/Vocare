@@ -1,0 +1,2 @@
+# Offline formal-result plotting only; not required by the production runtime.
+matplotlib>=3.9,<4

@@ -1,0 +1,3 @@
+# Groq token-streaming LLM environment (.venv-companion)
+groq==1.6.0
+pytest==9.1.1

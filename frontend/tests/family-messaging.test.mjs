@@ -129,7 +129,7 @@ test('four dashboard sections keep family invitation, contact management and hon
   assert.ok(host.querySelector('.family-family-card'));
   assert.ok(host.querySelector('.family-quick-actions'));
   assert.ok(host.querySelector('.family-chat-list'));
-  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意照片/s);
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*生活分享示意/s);
   await click('邀請家人');assert.equal(invites,1);assert.equal(manages,0);
   await act(async()=>host.querySelector('.family-chat-add-contact').click());assert.equal(manages,1);assert.equal(invites,1);
   await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('撥打電話')).click());
@@ -161,5 +161,5 @@ test('four dashboard sections keep family invitation, contact management and hon
   await act(async()=>host.querySelector('.family-chat-quick-person').click());
   assert.ok(host.querySelector('textarea'));
   await click('返回家人快照');
-  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意照片/s);
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*生活分享示意/s);
 });

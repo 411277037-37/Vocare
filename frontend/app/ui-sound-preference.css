@@ -1,17 +1,64 @@
-.ui-sound-preference { min-width: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px 14px; padding: 18px; border: 1px solid #d7e2e7; border-radius: 18px; background: #f7faf9; color: #243e52; }
-.ui-sound-preference-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: #e6f0f4; color: #427a99; }
-.ui-sound-preference-icon svg { width: 23px; height: 23px; }
+.ui-sound-preference {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid #e1eaf0;
+  border-radius: 20px;
+  background: #f8fafd;
+  color: #193246;
+}
+.ui-sound-preference-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #d9e6f1;
+  color: #2d5c81;
+}
+.ui-sound-preference-icon svg { width: 22px; height: 22px; }
 .ui-sound-preference-copy { min-width: 0; }
-.ui-sound-preference-copy h3 { margin: 0; font-size: 1.05rem; }
-.ui-sound-preference-copy p { margin: 4px 0 0; color: #526775; line-height: 1.5; }
-.ui-sound-preference button { min-height: 44px; border: 1px solid #b8cbd4; border-radius: 999px; padding: 8px 14px; background: #fffdf9; color: #294d63; font: inherit; font-weight: var(--font-weight-action); }
-.ui-sound-preference button:focus-visible { outline: 3px solid #427a99; outline-offset: 3px; }
+.ui-sound-preference-copy h3 { margin: 0; font-size: 1.1rem; color: #193246; }
+.ui-sound-preference-copy p { margin: 4px 0 0; color: #566676; font-size: .94rem; line-height: 1.5; }
+.ui-sound-preference button {
+  min-height: 42px;
+  border: 1px solid #cbdbe8;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: #fff;
+  color: #244d6d;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: var(--font-weight-action);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.ui-sound-preference button:hover {
+  border-color: #96bad7;
+  background: #edf4fa;
+}
+.ui-sound-preference button:focus-visible { outline: 3px solid #244d6d; outline-offset: 3px; }
 .ui-sound-switch { display: inline-flex; align-items: center; gap: 8px; }
-.ui-sound-switch span { width: 34px; height: 20px; padding: 2px; border-radius: 999px; background: #aab8bf; }
-.ui-sound-switch span::after { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: white; transition: transform .16s ease; }
-.ui-sound-switch[aria-checked="true"] span { background: #427a99; }
-.ui-sound-switch[aria-checked="true"] span::after { transform: translateX(14px); }
-.ui-sound-preview { grid-column: 3; }
+.ui-sound-switch span { width: 38px; height: 22px; padding: 2px; border-radius: 999px; background: #cbd6df; transition: background-color .16s ease; }
+.ui-sound-switch span::after { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15, 29, 42, .22); transition: transform .16s ease; }
+.ui-sound-switch[aria-checked="true"] span { background: #2d5c81; }
+.ui-sound-switch[aria-checked="true"] span::after { transform: translateX(16px); }
+.ui-sound-preview { grid-column: 3; display: inline-flex; align-items: center; gap: 6px; }
+.ui-sound-preview svg { width: 16px; height: 16px; }
+/* 11-30 (「排版一下」): the settings card puts the description on its own full line and the switch and the preview
+   side by side under it — the third column squeezed 「…提示音。」 into two lines with 「音。」 alone. */
+.ui-sound-preference:not(.is-compact) { grid-template-columns: 48px auto auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; gap: 14px 10px; }
+.ui-sound-preference:not(.is-compact) .ui-sound-preference-icon { grid-column: 1; grid-row: 1 / span 2; }
+.ui-sound-preference:not(.is-compact) .ui-sound-preference-copy { grid-column: 2 / -1; grid-row: 1; padding-left: 4px; }
+.ui-sound-preference:not(.is-compact) .ui-sound-switch { grid-column: 2; grid-row: 2; margin-left: 4px; }
+.ui-sound-preference:not(.is-compact) .ui-sound-preview { grid-column: 3; grid-row: 2; }
+.ui-sound-preference:not(.is-compact) .ui-sound-preference-copy p { font-size: 1rem; text-wrap: balance; }
+.ui-sound-preference:not(.is-compact) button { white-space: nowrap; }
+.ui-sound-preference:not(.is-compact) button { min-height: 46px; padding: 8px 16px; font-size: 1rem; }
 .ui-sound-preference.is-compact { grid-template-columns: 40px minmax(0, 1fr); margin: 10px 0; padding: 14px; border-radius: 14px; }
 .ui-sound-preference.is-compact .ui-sound-preference-icon { width: 40px; height: 40px; border-radius: 13px; }
 .ui-sound-preference.is-compact .ui-sound-switch, .ui-sound-preference.is-compact .ui-sound-preview { grid-column: auto; width: 100%; }
@@ -19,6 +66,11 @@
   .ui-sound-preference { grid-template-columns: 44px minmax(0, 1fr); }
   .ui-sound-preference-icon { width: 44px; height: 44px; }
   .ui-sound-preference .ui-sound-switch, .ui-sound-preference .ui-sound-preview { grid-column: auto; width: 100%; }
+  /* Phone: the two buttons take the card's full width, one per line. */
+  .ui-sound-preference:not(.is-compact) { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto; gap: 12px; }
+  .ui-sound-preference:not(.is-compact) .ui-sound-preference-icon { grid-row: 1; }
+  .ui-sound-preference:not(.is-compact) .ui-sound-switch { grid-column: 1 / -1; grid-row: 2; margin-left: 0; justify-content: center; }
+  .ui-sound-preference:not(.is-compact) .ui-sound-preview { grid-column: 1 / -1; grid-row: 3; justify-content: center; }
 }
 /* Family account menu: keep compact controls readable inside the full-width group. */
 .account-menu-family .ui-sound-preference.is-compact {

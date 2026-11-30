@@ -8,6 +8,7 @@ import { Bot, CaptionsOff, Check, ClosedCaption, Keyboard, MessageCircleMore, Mi
 import { AccessibleDialog } from "./accessible-dialog";
 import { CompanionLive, type CompanionStatus } from "./companion-face";
 import { CompanionHelpButton } from "./companion-help-button";
+import { attachSharpUpscale } from "./video-upscale";
 import { readReplyVoice } from "./reply-voice";
 import { SpeechEndWatcher, spokenAnswer } from "./voice-activity";
 import { vocareApi, type ApiSession, type AssistantResponse } from "./vocare-api";
@@ -37,6 +38,12 @@ function ChatTime({ value }: { value?: string }) {
 const NEXT_TURN_DELAY_MS = 500;
 // The face starts connecting when a sentence is sent; once the reply is ready it gets this much longer.
 const FACE_WAIT_MS = 6000;
+// Browser-level AEC/NS/AGC keeps speaker audio from triggering barge-in or polluting cloud ASR.
+const VOICE_AUDIO_CONSTRAINTS: MediaTrackConstraints = {
+  echoCancellation: true,
+  noiseSuppression: true,
+  autoGainControl: true,
+};
 /** A 回憶時光 photo the conversation is about. The Agent gets its title and description, never the picture. */
 export type PhotoChatTarget = { id: number; title: string; imageUrl: string | null; altText: string };
 /** The realistic VoCare 陪伴員 chosen on the home screen; it says the replies of a general chat. */
@@ -103,6 +110,9 @@ export function AgentVoiceDialog(props: Props) {
   const calling = useRef(false);
   const watcher = useRef<SpeechEndWatcher | null>(null);
   const stopWatch = useRef<(() => void) | null>(null);
+  const stopBargeInWatch = useRef<(() => void) | null>(null);
+  const bargeInStream = useRef<MediaStream | null>(null);
+  const playingTurn = useRef<number | null>(null);
   const alive = useRef(true);
   // Report the real recording state (not the "should listen" intent) to whoever shows a microphone outside this dialog.
   const onRecordingChange = useRef(props.onRecordingChange);
@@ -155,7 +165,19 @@ export function AgentVoiceDialog(props: Props) {
     } catch { /* In-memory recovery remains available in this dialog. */ }
   }
 
+  function stopBargeIn(releaseStream = true) {
+    stopBargeInWatch.current?.();
+    stopBargeInWatch.current = null;
+    if (releaseStream) {
+      bargeInStream.current?.getTracks().forEach(track => track.stop());
+      bargeInStream.current = null;
+    }
+  }
+
   function stopAudio() {
+    playingTurn.current = null;
+    stopBargeIn(true);
+    live.current?.interrupt();
     audio.current?.pause();
     audio.current = null;
     if (audioUrl.current) URL.revokeObjectURL(audioUrl.current);
@@ -196,6 +218,15 @@ export function AgentVoiceDialog(props: Props) {
     };
   }, [companionKey, session, companionStage]);
 
+  // On the home screen the live picture fills the screen (about 2.35x Anam's 1152x768 on a Retina display): draw
+  // it through the GPU upscaler instead of the browser's bilinear scaling (11-30). The small in-dialog frame is
+  // left as it is.
+  useEffect(() => {
+    const element = video.current;
+    if (!element || !companionStage) return;
+    return attachSharpUpscale(element, companionStage);
+  }, [companionKey, companionStage]);
+
   useEffect(() => {
     alive.current = true;
     const onPageHide = () => { alive.current = false; ++version.current; stopRecording(); stopAudio(); live.current?.drop(); };
@@ -207,6 +238,39 @@ export function AgentVoiceDialog(props: Props) {
       window.removeEventListener("pagehide", onPageHide);
     };
   }, []);
+
+  async function startBargeInMonitor(current: number, result: AssistantResponse) {
+    if (!calling.current || result.status === "blocked_by_safety" || !props.microphoneEnabled) return;
+    const hasWebAudio = Boolean((globalThis as { AudioContext?: unknown; webkitAudioContext?: unknown }).AudioContext
+      ?? (globalThis as { webkitAudioContext?: unknown }).webkitAudioContext);
+    if (!hasWebAudio || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") return;
+    stopBargeIn(true);
+    try {
+      const media = await navigator.mediaDevices.getUserMedia({ audio: VOICE_AUDIO_CONSTRAINTS });
+      if (!alive.current || current !== version.current || playingTurn.current !== current) {
+        media.getTracks().forEach(track => track.stop());
+        return;
+      }
+      bargeInStream.current = media;
+      const stop = (watcher.current ??= new SpeechEndWatcher()).watchBargeIn(media, () => {
+        if (!alive.current || current !== version.current || playingTurn.current !== current) return;
+        const handoff = bargeInStream.current;
+        bargeInStream.current = null;
+        stopBargeIn(false);
+        ++version.current;
+        stopAudio();
+        setCompanionSpeaking(false);
+        void startRecording(false, handoff ?? undefined);
+      });
+      if (!stop) {
+        stopBargeIn(true);
+        return;
+      }
+      stopBargeInWatch.current = stop;
+    } catch {
+      /* Barge-in monitoring is best-effort; playback continues normally if mic is unavailable. */
+    }
+  }
 
   async function play(result: AssistantResponse) {
     const session = props.session;
@@ -225,11 +289,15 @@ export function AgentVoiceDialog(props: Props) {
       if (obsolete()) return;
       if (face?.status === "ready") {
         setCompanionSpeaking(true);
+        playingTurn.current = current;
+        void startBargeInMonitor(current, result);
         try {
           await face.speak(part => vocareApi.companionSpeech(session, props.seniorId, requestId, part, voice), obsolete);
+          if (playingTurn.current === current) { playingTurn.current = null; stopBargeIn(true); }
           if (!obsolete()) listenAfterReply(result, current);
           return;
         } catch {
+          if (playingTurn.current === current) { playingTurn.current = null; stopBargeIn(true); }
           // A dropped connection or a speech error falls back to the original audio endpoint.
         } finally {
           if (alive.current) setCompanionSpeaking(false);
@@ -242,9 +310,15 @@ export function AgentVoiceDialog(props: Props) {
       player.volume = volumeLevel.current;
       player.muted = volumeLevel.current === 0;
       audio.current = player;
-      player.onended = () => { if (audio.current === player && !obsolete()) listenAfterReply(result, current); };
+      playingTurn.current = current;
+      player.onended = () => {
+        if (playingTurn.current === current) { playingTurn.current = null; stopBargeIn(true); }
+        if (audio.current === player && !obsolete()) listenAfterReply(result, current);
+      };
       await player.play();
+      if (!obsolete() && playingTurn.current === current) void startBargeInMonitor(current, result);
     } catch {
+      if (playingTurn.current === current) { playingTurn.current = null; stopBargeIn(true); }
       if (!obsolete()) { calling.current = false; setNotice("暫時無法播放，仍可閱讀回覆或按「朗讀回覆」再試。"); }
     } finally {
       if (playback.current === current) playback.current = null;
@@ -265,9 +339,14 @@ export function AgentVoiceDialog(props: Props) {
     }, NEXT_TURN_DELAY_MS);
   }
 
-  async function startRecording(microphoneJustAllowed = false) {
-    if (!props.session || pendingNow.current || sending.current || micRequest.current !== null || recorder.current?.state === "recording") return;
+  async function startRecording(microphoneJustAllowed = false, reuseStream?: MediaStream) {
+    const releaseReuse = () => reuseStream?.getTracks().forEach(track => track.stop());
+    if (!props.session || pendingNow.current || sending.current || micRequest.current !== null || recorder.current?.state === "recording") {
+      releaseReuse();
+      return;
+    }
     if (!props.microphoneEnabled && !microphoneJustAllowed) {
+      releaseReuse();
       calling.current = false; props.onActivity("idle");
       if (props.onEnableMicrophone) setMicOff(true);
       else setNotice("請先到「設定與隱私 → 感測與資料」開啟麥克風，或直接打字。");
@@ -275,6 +354,7 @@ export function AgentVoiceDialog(props: Props) {
     }
     setMicOff(false);
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      releaseReuse();
       calling.current = false; props.onActivity("idle");
       setNotice("這個瀏覽器不能錄音，請在下面打字。"); return;
     }
@@ -285,7 +365,7 @@ export function AgentVoiceDialog(props: Props) {
     setNotice(""); setBusy(true);
     if (!confirmingNow.current) setAnswer(null);  // a reminder question stays on screen while the answer is heard
     try {
-      const media = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const media = reuseStream ?? await navigator.mediaDevices.getUserMedia({ audio: VOICE_AUDIO_CONSTRAINTS });
       if (!alive.current || current !== version.current) { media.getTracks().forEach(track => track.stop()); return; }
       stream.current = media;
       const mimeType = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(type => MediaRecorder.isTypeSupported(type));

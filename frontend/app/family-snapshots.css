@@ -40,13 +40,9 @@
 .family-snapshot-byline > span { font-size: 1rem; line-height: 1.35; }
 .family-snapshot-caption { position: absolute; z-index: 1; left: 16px; right: 14px; bottom: 22px; color: #fff; font-size: 1rem; font-weight: 400; line-height: 1.5; white-space: pre-line; text-shadow: 0 1px 8px rgba(0, 0, 0, .9), 0 1px 2px rgba(0, 0, 0, .6); }
 .family-snapshot-caption::after { content: ""; display: block; width: 30px; height: 2px; margin-top: 10px; background: rgba(255, 255, 255, .65); }
-.family-snapshots-example-note { margin: 8px 2px 0; color: #6b7580; font-size: 1rem; line-height: 1.4; }
-.family-chat button.family-snapshots-share { display: grid; grid-template-columns: 24px auto 1fr; align-items: center; gap: 14px; width: 100%; min-height: 54px; margin-top: 16px; padding: 12px 18px 12px max(18px, calc((100% - 220px) / 2)); border: 0; border-radius: 999px; background: rgba(255, 255, 255, .64); color: #49535d; font-size: 1.15rem; font-weight: 600; line-height: 1.4; letter-spacing: .04em; }
-.family-snapshots-share > svg:first-child { width: 26px; height: 26px; stroke-width: 1.7; }
-.family-snapshots-share > span { padding-left: 14px; border-left: 1px solid rgba(158, 170, 180, .32); }
-.family-snapshots-share > svg:last-child { justify-self: end; width: 22px; height: 22px; }
-.family-chat button.family-snapshots-all:hover, .family-chat button.family-snapshots-share:hover { background: rgba(255, 255, 255, .86); }
-.family-chat button.family-snapshots-all:active, .family-chat button.family-snapshots-share:active { background: rgba(255, 255, 255, .96); }
+/* The camera shares the viewport-fixed .snapshot-camera-fab styles outside this card. */
+.family-chat button.family-snapshots-all:hover { background: rgba(255, 255, 255, .86); }
+.family-chat button.family-snapshots-all:active { background: rgba(255, 255, 255, .96); }
 .family-chat .family-snapshots button:focus-visible { outline: 3px solid #607283; outline-offset: 3px; }
 .family-snapshots-state { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 230px; color: #626d77; text-align: center; }
 .family-snapshots-state p { margin: 0; }
@@ -99,7 +95,6 @@
   .family-snapshot-byline { top: 10px; left: 12px; }
   .family-snapshot-byline strong { font-size: 1.05rem; }
   .family-snapshot-caption { left: 12px; right: 10px; bottom: 16px; }
-  .family-chat button.family-snapshots-share { gap: 12px; font-size: 1.1rem; }
 }
 @media (max-width: 540px) {
   .family-snapshots-backdrop { padding: 12px; }

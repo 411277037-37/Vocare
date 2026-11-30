@@ -10,13 +10,12 @@
   --telemetry-line: var(--family-theme-line, #d8e3e5);
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 20px;
   color: var(--telemetry-ink);
 }
 .family-location-device-hero,
-.family-telemetry-summary-grid,
 .family-telemetry-footnote {
   grid-column: 1 / -1;
 }
@@ -54,64 +53,41 @@
   color: #4d7059;
 }
 .family-location-device-hero > aside p { margin: 0; display: grid; gap: 4px; line-height: 1.45; }
-.family-location-device-hero > aside span { color: var(--telemetry-muted); font-size: var(--font-size-helper); }
+.family-location-device-hero > aside span { color: var(--telemetry-muted); font-size: 1rem; }
 
-.family-telemetry-summary-grid {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+/* 11-30 (「改好看一點」): one card per kind — the state in a pill beside the title (the separate summary cards said
+   the same thing as the cards below them), no English labels, and a compact line instead of a big dashed box. */
+.family-telemetry-status {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2f4;
+  color: #4b5f6b;
+  font-size: 1rem;
+  font-weight: var(--font-weight-action);
+  white-space: nowrap;
 }
-.family-telemetry-summary {
-  min-width: 0;
-  min-height: 178px;
-  padding: 20px;
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  border: 1px solid var(--telemetry-line);
-  border-radius: 27px;
-  background: rgba(255, 253, 248, .95);
-  box-shadow: var(--family-theme-shadow, 0 12px 31px rgba(48, 70, 82, .07));
-}
-.family-telemetry-summary.is-available { background: linear-gradient(135deg, rgba(255,253,248,.98), rgba(229,239,233,.8)); }
-.family-telemetry-summary.is-loading { background: linear-gradient(135deg, rgba(255,253,248,.98), rgba(231,240,244,.85)); }
-.family-telemetry-summary.is-error { border-color: #ead1ca; background: linear-gradient(135deg, #fffdf8, #f8eae5); }
-.family-telemetry-summary.is-locked { background: linear-gradient(135deg, #fffdf8, #eef1f2); }
-.family-telemetry-summary-icon {
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background: var(--telemetry-blue-soft);
-  color: var(--telemetry-blue-dark);
-}
-.family-telemetry-summary.is-available .family-telemetry-summary-icon { background: #d9e9df; color: #466a52; }
-.family-telemetry-summary.is-error .family-telemetry-summary-icon { background: #f2ddd7; color: #91574c; }
-.family-telemetry-summary-icon svg { width: 27px; height: 27px; }
-.family-telemetry-summary > div { min-width: 0; display: grid; gap: 6px; }
-.family-telemetry-summary .eyebrow { margin: 0; color: #5a7a8c; }
-.family-telemetry-summary strong { font-size: clamp(1.15rem, 1.8vw, 1.42rem); line-height: 1.25; overflow-wrap: anywhere; }
-.family-telemetry-summary p:not(.eyebrow) { margin: 0; color: var(--telemetry-muted); line-height: 1.5; overflow-wrap: anywhere; }
-.family-telemetry-summary time { color: #456679; font-size: var(--font-size-helper); }
+.family-telemetry-status.is-available { background: #e9f4ee; color: #2f6b50; }
+.family-telemetry-status.is-loading { background: #e8f0f6; color: #2d5d84; }
+.family-telemetry-status.is-error { background: #fbecee; color: #8a3f4b; }
 
 .family-telemetry-detail-card {
   min-width: 0;
-  padding: 23px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--telemetry-line);
-  border-radius: 29px;
+  border-radius: 24px;
   background: rgba(255, 253, 248, .96);
   box-shadow: var(--family-theme-shadow, 0 14px 36px rgba(48, 70, 82, .07));
 }
 .family-telemetry-detail-card > header {
   min-width: 0;
-  margin-bottom: 19px;
+  margin-bottom: 16px;
   padding-bottom: 16px;
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
   gap: 13px;
   border-bottom: 1px solid var(--telemetry-line);
 }
@@ -126,111 +102,97 @@
 }
 .family-telemetry-detail-card > header svg { width: 23px; height: 23px; }
 .family-telemetry-detail-card > header div { min-width: 0; }
-.family-telemetry-detail-card > header .eyebrow { margin: 0 0 5px; color: #56778a; }
-.family-telemetry-detail-card h2 { margin: 0; color: var(--telemetry-ink); font-size: clamp(1.38rem, 2vw, 1.72rem); }
-.family-telemetry-detail-card > header p:last-child { margin: 7px 0 0; color: var(--telemetry-muted); line-height: 1.5; }
+.family-telemetry-detail-card h2 { margin: 0; color: var(--telemetry-ink); font-size: 1.35rem; }
+.family-telemetry-detail-card > header div > p { margin: 4px 0 0; color: var(--telemetry-muted); line-height: 1.5; }
 
 .family-telemetry-detail-content { min-width: 0; display: grid; gap: 17px; }
-.family-coordinate-callout {
-  min-width: 0;
-  padding: 16px;
-  display: grid;
-  grid-template-columns: 43px minmax(0, 1fr);
-  align-items: center;
-  gap: 13px;
-  border: 1px solid #cfe0e5;
-  border-radius: 20px;
-  background: #eef5f7;
-}
-.family-coordinate-callout > span {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: white;
-  color: var(--telemetry-blue);
-}
-.family-coordinate-callout svg { width: 22px; }
-.family-coordinate-callout div { min-width: 0; display: grid; gap: 4px; }
-.family-coordinate-callout small { color: var(--telemetry-muted); }
-.family-coordinate-callout strong { overflow-wrap: anywhere; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
-.family-coordinate-callout p { margin: 0; color: var(--telemetry-muted); font-size: var(--font-size-helper); line-height: 1.5; }
 
+/* 最後回報: how long ago in large type, the exact time under it (Cloudscape／DHIS2 timestamp guides). */
+.family-telemetry-freshness { margin: 0; display: grid; gap: 2px; }
+.family-telemetry-freshness small { color: var(--telemetry-muted); font-size: 1rem; }
+.family-telemetry-freshness strong { color: var(--telemetry-ink); font-size: 1.9rem; font-weight: var(--font-weight-title); line-height: 1.15; }
+.family-telemetry-freshness time { color: var(--telemetry-muted); font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+/* The details as one inset grouped list (Apple lists and tables): label on the left, value on the right, hairlines. */
 .family-telemetry-data-list {
   min-width: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  border: 1px solid #e3e9ea;
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
 }
 .family-telemetry-data-list > div {
   min-width: 0;
-  min-height: 88px;
-  padding: 13px 14px;
-  display: grid;
-  align-content: center;
-  gap: 7px;
-  border: 1px solid #e0e8e9;
-  border-radius: 17px;
-  background: #f6f8f7;
+  min-height: 52px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #edf1f2;
 }
+.family-telemetry-data-list > div:first-child { border-top: 0; }
 .family-telemetry-data-list dt {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   color: var(--telemetry-muted);
-  font-size: var(--font-size-helper);
+  font-size: 1rem;
   font-weight: var(--font-weight-body);
 }
-.family-telemetry-data-list dt svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--telemetry-blue); }
+.family-telemetry-data-list dt svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--telemetry-blue); }
 .family-telemetry-data-list dd {
   min-width: 0;
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--telemetry-ink);
   font-weight: var(--font-weight-action);
   line-height: 1.4;
+  text-align: right;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
-.family-telemetry-data-list time { font-variant-numeric: tabular-nums; }
-.family-device-data-list { margin-top: 2px; }
+.family-battery-meter { width: 40px; height: 10px; flex: 0 0 auto; display: block; border-radius: 999px; background: #e3e9ec; overflow: hidden; }
+.family-battery-meter i { display: block; height: 100%; border-radius: inherit; background: var(--telemetry-blue); }
+.family-battery-meter.is-low i { background: #b4404f; }
 
 .family-telemetry-state {
   min-width: 0;
-  min-height: 210px;
-  padding: 24px;
+  padding: 16px 18px;
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  place-content: center;
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
-  border: 1px dashed #cbdcdf;
-  border-radius: 22px;
-  background: #f3f7f6;
+  gap: 14px;
+  border-radius: 16px;
+  background: #f4f6f5;
 }
 .family-telemetry-state > span {
-  width: 54px;
-  height: 54px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
+  border-radius: 12px;
   background: white;
   color: var(--telemetry-blue);
-  box-shadow: 0 6px 18px rgba(48, 70, 82, .06);
 }
-.family-telemetry-state > span svg { width: 27px; }
-.family-telemetry-state > div { min-width: 0; display: grid; gap: 6px; }
-.family-telemetry-state strong { font-size: 1.16rem; overflow-wrap: anywhere; }
+.family-telemetry-state > span svg { width: 21px; }
+.family-telemetry-state > div { min-width: 0; display: grid; gap: 2px; }
+.family-telemetry-state strong { font-size: 1.08rem; overflow-wrap: anywhere; }
 .family-telemetry-state p { margin: 0; color: var(--telemetry-muted); line-height: 1.55; overflow-wrap: anywhere; }
 .family-telemetry-state.is-loading > span { background: var(--telemetry-blue-soft); }
-.family-telemetry-state.is-error { border-color: #e4c8c0; background: #faf0ec; }
+.family-telemetry-state.is-error { background: #faf0ec; }
 .family-telemetry-state.is-error > span { color: #945a4e; }
 .family-telemetry-state.is-locked { background: #f2f4f3; }
 .family-telemetry-state > button {
   min-height: 44px;
   grid-column: 2;
   justify-self: start;
+  margin-top: 4px;
   padding: 0 14px;
   border: 1px solid #bcd0d8;
   border-radius: 13px;
@@ -258,32 +220,22 @@
 @media (max-width: 1040px) {
   .family-location-device { grid-template-columns: 1fr; }
   .family-location-device-hero,
-  .family-telemetry-summary-grid,
   .family-telemetry-footnote { grid-column: 1; }
 }
 @media (max-width: 760px) {
   .family-location-device { gap: 15px; }
   .family-location-device-hero { align-items: stretch; gap: 15px; }
   .family-location-device-hero > aside { width: 100%; flex-basis: auto; }
-  .family-telemetry-summary-grid { grid-template-columns: 1fr; gap: 12px; }
-  .family-telemetry-summary { min-height: 150px; padding: 17px; grid-template-columns: 49px minmax(0, 1fr); gap: 13px; border-radius: 23px; }
-  .family-telemetry-summary-icon { width: 49px; height: 49px; border-radius: 15px; }
   .family-telemetry-detail-card { padding: 17px; border-radius: 24px; }
-  .family-telemetry-data-list { grid-template-columns: 1fr; }
-  .family-telemetry-data-list > div { min-height: 78px; }
-  .family-telemetry-state { min-height: 180px; padding: 19px; grid-template-columns: 48px minmax(0, 1fr); }
-  .family-telemetry-state > span { width: 48px; height: 48px; border-radius: 15px; }
 }
 @media (max-width: 430px) {
   .family-location-device-hero h1 { font-size: 2.1rem; }
   .family-location-device-hero > aside { grid-template-columns: 36px minmax(0, 1fr); padding: 13px; }
   .family-location-device-hero > aside > svg { width: 36px; height: 36px; padding: 8px; }
-  .family-telemetry-summary { grid-template-columns: 43px minmax(0, 1fr); padding: 15px; }
-  .family-telemetry-summary-icon { width: 43px; height: 43px; }
   .family-telemetry-detail-card { padding: 15px; }
   .family-telemetry-detail-card > header { grid-template-columns: 41px minmax(0, 1fr); }
+  .family-telemetry-detail-card > header > .family-telemetry-status { grid-column: 2; justify-self: start; }
   .family-telemetry-detail-card > header > span { width: 41px; height: 41px; }
-  .family-coordinate-callout { grid-template-columns: 1fr; }
   .family-telemetry-state { grid-template-columns: 1fr; justify-items: start; }
   .family-telemetry-state > button { grid-column: 1; }
 }

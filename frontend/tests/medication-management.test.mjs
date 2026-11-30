@@ -44,6 +44,7 @@ function installFetch() {
       plans[0] = { ...plans[0], ...JSON.parse(options.body) };
       return Response.json(plans[0]);
     }
+    if (url.includes('/conversation-health?')) return Response.json({ days: 30, total: 0, entries: [] });
     if (/daily-summary|weekly-trend/.test(url)) return Response.json(null);
     return Response.json([]);
   };
