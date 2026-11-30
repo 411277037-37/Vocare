@@ -15,6 +15,14 @@
   gap: 20px;
   color: var(--telemetry-ink);
 }
+.family-location-device > .device-page-hero,
+.family-location-device > .family-device-management,
+.family-location-device > .family-telemetry-footnote {
+  grid-column: 1 / -1;
+}
+.family-location-device > .device-page-hero {
+  margin-bottom: 0;
+}
 .family-location-device-hero,
 .family-telemetry-footnote {
   grid-column: 1 / -1;

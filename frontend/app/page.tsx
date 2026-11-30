@@ -3156,14 +3156,14 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       onMessagesChange={setMessages}
       onCall={startCallFlow}
     />;
-    if (id === "family-device") return <FamilyTelemetry
+    if (id === "family-device" && familySession) return <FamilyTelemetry
+      session={familySession}
+      seniorId={seniorId}
       permissions={familyPermissions}
       location={locations[0] ?? null}
       device={deviceStatus}
       locationLoadState={locationLoadState}
       deviceLoadState={deviceLoadState}
-      onRetry={() => { void syncSharedData(); }}
-      onOpenAccess={() => setFamilySection("family-access")}
     />;
     return <FamilyAccessCenter
       permissions={familyPermissions}
