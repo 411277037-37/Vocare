@@ -25,7 +25,7 @@ class OperationsBackupTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="vocare-operations-", dir=os.getenv("OPERATIONS_BACKUP_DIRECTORY")) as directory:
             archive = create_backup(database_url=url, output_directory=Path(directory))
             info = verify_backup(archive)
-            self.assertEqual(info["alembic_revision"], "20261201_0026")
+            self.assertEqual(info["alembic_revision"], "20261201_0027")
             self.assertGreater(info["table_counts"]["seniors"], 0)
             self.assertEqual(archive.stat().st_mode & 0o777, 0o600)
             self.assertNotIn("password", manifest_path(archive).read_text().replace("password_reset_tokens", ""))

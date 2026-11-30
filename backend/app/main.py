@@ -588,6 +588,13 @@ async def assistant_respond(
                 device_health = None
             if device_health:
                 body["device_health"] = device_health
+            # Numbers for the companion's adaptive decisions (Apple 健康 part only with the same consent); 2026-12-01.
+            try:
+                from app.companion_signals import build_context_signals
+                body["context_signals"] = build_context_signals(
+                    service, apple_health_router.apple_health, payload.senior_id)
+            except Exception as exc:  # noqa: BLE001
+                logging.getLogger("vocare.companion").warning("context signals skipped: %s", type(exc).__name__)
             return await agent_json("/respond", body)
         return await respond_to_senior(payload.message)
     except ValueError as exc:
@@ -626,6 +633,14 @@ async def assistant_memories(current_user: CurrentUser, senior_id: int = Query(g
     _authorize_agent_owner(current_user, senior_id)
     from app.agent_client import agent_json
     return await agent_json("/memories", params={"senior_id": senior_id,"offset": offset}, method="GET")
+
+
+@app.get("/api/v1/assistant/adaptive", tags=["Assistant"])
+async def assistant_adaptive(current_user: CurrentUser, senior_id: int = Query(gt=0), limit: int = Query(default=20, ge=1, le=50)):
+    """AI 自適應決策分析: the senior's own recorded decisions; like the memories, only for the senior themself."""
+    _authorize_agent_owner(current_user, senior_id)
+    from app.agent_client import agent_json
+    return await agent_json("/adaptive", params={"senior_id": senior_id, "limit": limit}, method="GET")
 
 
 @app.patch("/api/v1/assistant/memories", tags=["Assistant"])

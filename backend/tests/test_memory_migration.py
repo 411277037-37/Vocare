@@ -41,7 +41,7 @@ def test_memory_migration_upgrade_constraints_and_downgrade():
             migrate("downgrade","20261004_0016")
             assert "memory_moments" not in inspect(engine).get_table_names()
             migrate("upgrade","head")
-            with engine.connect() as db: assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261201_0026"
+            with engine.connect() as db: assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261201_0027"
         finally:
             if engine: engine.dispose()
             admin.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
