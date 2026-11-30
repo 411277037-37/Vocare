@@ -197,6 +197,9 @@ class DecisionTraceRecorder:
         memory_care = getattr(result, "memory_care", None)
         if isinstance(memory_care, dict):
             trace.memory_care = memory_care
+        adaptive = getattr(result, "adaptive", None)
+        if isinstance(adaptive, dict):
+            trace.adaptive = adaptive
         for kind in ("rag", "chat"):
             if getattr(result, f"{kind}_check_failed", False):
                 self.record_error(trace_id, f"{kind}_reply_check_failed")

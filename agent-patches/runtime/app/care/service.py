@@ -68,6 +68,7 @@ _FIRST_FOLLOWUP_NEED = {"sleep_issue": 1.0, "health_state": 1.0, "emotional_dist
                         "event_outcome": 1.0, "upcoming_event": 0.6, "important_person": 0.3}
 _CONFIDENCE = {"high": 1.0, "medium": 0.7, "low": 0.4}
 _UNCERTAIN = re.compile(r"好像|可能|似乎|不確定|大概")
+_CONDITIONAL = re.compile(r"時候|時(?![間常刻])|每當|每次|一.{0,6}就|容易|如果|要是|換季|天氣變")
 _WEEKDAYS = "一二三四五六日"
 
 # 2026-11-30 demo: with 「這一輪可以用，也可以不用」 the reply to 「你好」 asked 「今天過得怎麼樣？」 instead. Whether to ask
@@ -95,10 +96,12 @@ class CareCandidate:
     reason: str = "eligible"
     state: CareState | None = None
     memory: dict[str, Any] = field(default_factory=dict, repr=False)
+    health_signal: str | None = None   # Apple 健康 / 生活回報 supported the relevance of a sleep concern
 
     def trace(self) -> dict[str, Any]:
         state = self.state
         return {
+            "health_signal": self.health_signal,
             "memory_id": self.memory_id, "kind": self.kind, "layer": self.layer, "phase": self.phase,
             "similarity": None if self.similarity is None else round(self.similarity, 4),
             "score": round(self.score, 4), "components": {k: round(v, 4) for k, v in self.components.items()},
@@ -123,6 +126,7 @@ class CareDecision:
     cooldown: dict[str, Any] = field(default_factory=dict)
     suitability: float | None = None
     delivered: bool | None = None
+    fallback_question: bool = False   # the fixed care question replaced the reply's closing question
 
     @property
     def instruction(self) -> str | None:
@@ -139,6 +143,7 @@ class CareDecision:
                 "score": round(self.candidate.score, 4) if self.candidate else None,
                 "context_suitability": self.suitability,
                 "delivered": self.delivered,
+                "fallback_question": self.fallback_question,
             },
             "cooldown": self.cooldown,
             "preferences": self.preferences.to_dict() if self.preferences else None,
@@ -200,6 +205,11 @@ def care_kind_of(memory: dict[str, Any], *, now: datetime, config: CareConfig = 
     if layer == "working" or IMPROVED_CONTENT.search(content):
         return None, "", layer, None
     topic = topic_of(content)
+    # A current state is a reported fact (or goal), not a preference, a routine or a conditional pattern:
+    # 「心情不好的時候希望有人陪說話」「天氣變冷時關節容易痛」 are not something to ask 「好一點了嗎」 about
+    # (found on the demo account's 176 memories, 2026-11-30).
+    if topic and (kind not in {"fact", "goal"} or _CONDITIONAL.search(content)):
+        topic = None
     if topic in {"mood", "lonely"} and layer != "core":
         return ("companionship" if topic == "lonely" else "emotional_distress"), topic, layer, None
     if topic and memory.get("sensitive") == "health" and is_health_related(memory) and layer == "contextual":
@@ -355,19 +365,19 @@ class MemoryCareService:
 
     def evaluate(
         self, user_text: str, *, now: datetime, route: str | None, blocked_reason: str | None = None,
-        semantic_scores: dict[int, float] | None = None, opening: bool = False,
+        semantic_scores: dict[int, float] | None = None, opening: bool = False, wellbeing: Any = None,
     ) -> CareDecision:
         """The care candidates of this turn and whether one is raised. `blocked_reason` comes from the executor:
         a safety, question, concern, loneliness, photo or tool turn is never one to start a care question."""
         try:
             return self._evaluate(user_text, now=now, route=route, blocked_reason=blocked_reason,
-                                  semantic_scores=semantic_scores or {}, opening=opening)
+                                  semantic_scores=semantic_scores or {}, opening=opening, wellbeing=wellbeing)
         except Exception as exc:  # care only ever adds to a reply; the turn goes on without it
             logger.warning("Memory care evaluation failed (%s)", type(exc).__name__)
             return CareDecision(False, "care_unavailable")
 
     def _evaluate(self, user_text: str, *, now: datetime, route: str | None, blocked_reason: str | None,
-                  semantic_scores: dict[int, float], opening: bool) -> CareDecision:
+                  semantic_scores: dict[int, float], opening: bool, wellbeing: Any = None) -> CareDecision:
         with self.store.transaction() as connection:
             if not self.store.memory_enabled(connection=connection):
                 return CareDecision(False, "memory_paused")
@@ -409,7 +419,8 @@ class MemoryCareService:
                     and state.followup_status != "dismissed":
                 state = None  # 「準備得怎麼樣」 was before it; 「後來怎麼樣」 is a new question once it has passed
             candidate = CareCandidate(memory_id, kind, topic, layer, phase, similarity, memory=memory, state=state)
-            self._score(candidate, user_text, now=now, config=config, preferences=preferences, opening=opening)
+            self._score(candidate, user_text, now=now, config=config, preferences=preferences, opening=opening,
+                        wellbeing=wellbeing)
             candidate.reason = self._exclusion(candidate, now=now, config=config, preferences=preferences,
                                                resolved_topics=resolved_topics, dismissed_topics=dismissed_topics)
             candidate.eligible = candidate.reason == "eligible"
@@ -452,7 +463,7 @@ class MemoryCareService:
         return decision
 
     def _score(self, candidate: CareCandidate, user_text: str, *, now: datetime, config: CareConfig,
-               preferences: CarePreferences, opening: bool) -> None:
+               preferences: CarePreferences, opening: bool, wellbeing: Any = None) -> None:
         memory, state, kind = candidate.memory, candidate.state, candidate.kind
         content = str(memory.get("content", ""))
         said = mentioned_at(memory) or now
@@ -472,6 +483,14 @@ class MemoryCareService:
             elif any(word in user_text for word in event_keywords(content)):
                 lexical = 0.6
         relevance = max(semantic, lexical)
+        # Auxiliary only (Phase 5.2): recent sleep data that is short against the person's own nights makes a sleep
+        # concern they mentioned a little more relevant. It never creates a concern, never names a condition, and the
+        # cooldowns and the moment still decide.
+        quality = getattr(wellbeing, "quality", None) or {}
+        if (kind == "sleep_issue" and quality.get("sleep") in {"apple_health", "self_report"}
+                and getattr(wellbeing, "sleep_shortfall", 0.0) >= config.health_signal_min_shortfall):
+            relevance = max(relevance, config.health_signal_relevance)
+            candidate.health_signal = quality["sleep"]
 
         total = memory.get("total_score")
         strength = float(total) / 6 if isinstance(total, (int, float)) else 0.5
@@ -574,15 +593,7 @@ class MemoryCareService:
         candidate = decision.candidate
         if not decision.triggered or candidate is None:
             return False
-        content = str(candidate.memory.get("content", ""))
-        if candidate.topic and candidate.topic in TOPIC_WORDS:
-            on_topic = bool(TOPIC_WORDS[candidate.topic].search(reply_text))
-        elif candidate.kind == "important_person":
-            on_topic = bool(set(PERSON.findall(content)) & set(PERSON.findall(reply_text)))
-        else:
-            on_topic = any(word in reply_text for word in event_keywords(content))
-        asked = bool(re.search(r"[？?]|嗎|呢", reply_text))
-        decision.delivered = on_topic and asked
+        decision.delivered = asks_about(candidate, reply_text)
         if not decision.delivered:
             return False
         try:
@@ -603,6 +614,61 @@ class MemoryCareService:
             logger.warning("Memory care delivery was not recorded (%s)", type(exc).__name__)
             return False
         return True
+
+
+_SENTENCES = re.compile(r"[^。！？!?\n]+[。！？!?]*")
+_ASKS = re.compile(r"[？?]|嗎|呢")
+
+
+def asks_about(candidate: CareCandidate, reply_text: str) -> bool:
+    """Whether a question in the reply is about this memory (a topic word in the question sentence itself).
+
+    2026-12-01 E2E: 「你最近睡得好，真讓人開心。有什麼讓你放鬆的事嗎？」 mentions sleep but asks something else."""
+    content = str(candidate.memory.get("content", ""))
+    for sentence in _SENTENCES.findall(reply_text):
+        if not _ASKS.search(sentence):
+            continue
+        if candidate.topic and candidate.topic in TOPIC_WORDS:
+            if TOPIC_WORDS[candidate.topic].search(sentence):
+                return True
+        elif candidate.kind == "important_person":
+            if set(PERSON.findall(content)) & set(PERSON.findall(sentence)):
+                return True
+        elif any(word in sentence for word in event_keywords(content)):
+            return True
+    return False
+
+
+def care_question(candidate: CareCandidate, now: datetime) -> str:
+    """A fixed, plain care question for when the reply did not ask it (Phase 8.2: the care must actually appear)."""
+    memory = candidate.memory
+    summary = _summary(str(memory.get("content", "")))
+    when = relative_day(mentioned_at(memory) or now, now).replace(" ", "")   # 「你3天前提到…」
+    if candidate.kind == "sleep_issue":
+        return f"你{when}提到{summary}，這幾天有睡得比較好嗎？"
+    if candidate.kind == "health_state":
+        return f"你{when}提到{summary}，現在有好一點嗎？"
+    if candidate.kind == "emotional_distress":
+        return f"你{when}提到{summary}，這幾天心情有好一點嗎？"
+    if candidate.kind == "companionship":
+        return f"你{when}提到{summary}，最近有跟家人或朋友聊聊嗎？"
+    if candidate.kind == "upcoming_event":
+        return f"你之前提到「{summary}」，準備得怎麼樣了？"
+    if candidate.kind == "event_outcome":
+        return f"你之前提到「{summary}」，後來怎麼樣了？"
+    person = next(iter(PERSON.findall(str(memory.get("content", "")))), "家人")
+    return f"你的{person}最近好嗎？"
+
+
+def with_care_question(reply_text: str, question: str) -> str:
+    """The reply with its closing question replaced by the care question, so there is still one question."""
+    sentences = _SENTENCES.findall(reply_text.strip())
+    while sentences and _ASKS.search(sentences[-1]):
+        sentences.pop()
+    kept = "".join(sentences).strip()
+    if kept and not re.search(r"[。！？!?]$", kept):
+        kept += "。"
+    return f"{kept}{question}" if kept else question
 
 
 def receptivity_feature(decision: CareDecision | None) -> float:

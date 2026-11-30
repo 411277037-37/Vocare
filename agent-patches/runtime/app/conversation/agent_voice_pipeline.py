@@ -501,6 +501,9 @@ class AgentVoicePipeline:
                 agent_result.text,
                 delivered=True,
             )
+            finalize_care = getattr(self.executor, "finalize_care", None)
+            if callable(finalize_care):
+                await finalize_care(agent_result, delivered=True)  # played in full: the care question was heard
 
             if self.playback_cooldown_ms > 0 and not stop_event.is_set():
                 try:
@@ -668,6 +671,9 @@ class AgentVoicePipeline:
             response_text = agent_result.text
         if selection is None and selections:
             selection = selections[0]
+        finalize_care = getattr(self.executor, "finalize_care", None)
+        if callable(finalize_care) and agent_result is not None:
+            await finalize_care(agent_result, delivered=False)  # interrupted: the care question may come again
         if selection is None:
             return
         await self.executor.finalize_personalization(

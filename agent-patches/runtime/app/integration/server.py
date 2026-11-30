@@ -60,6 +60,9 @@ class Turn(BaseModel):
     # Apple 健康: VoCare's minimal summary, sent only with the senior's consent. Not part of the fingerprint (a
     # retried request may carry a newer summary), never stored with the turn.
     device_health: dict | None = None
+    # VoCare's numeric context signals (Apple 健康 part only with the same consent; 生活回報), 2026-12-01.
+    # Like device_health: not part of the fingerprint, never stored with the turn.
+    context_signals: dict | None = None
 
     def fingerprint(self):
         # Unchanged for a general turn, so receipts written before photo chat still match.
@@ -134,6 +137,8 @@ class Registry:
         self.tool_calls = {}
         # Per senior: the device health (Apple 健康) summary attached to the turn being answered.
         self.device_health = {}
+        # Per senior: the context signals attached to the turn being answered (wellbeing features for LinUCB's shadow).
+        self.context_signals = {}
         self._models, self._models_lock = None, threading.Lock()
 
     async def sync_memory(self, senior_id):
@@ -192,6 +197,7 @@ class Registry:
                 continue
             self.stacks.pop(sid, None)
             self.device_health.pop(sid, None)
+            self.context_signals.pop(sid, None)
             return True
         return False
 
@@ -211,8 +217,11 @@ class Registry:
             else:
                 from app.agent.cli import build_text_stack
                 from app.health.device import TurnDeviceHealthProvider
+                from app.personalization.wellbeing import TurnContextSignals
                 self.device_health[senior_id] = TurnDeviceHealthProvider()
+                self.context_signals[senior_id] = TurnContextSignals()
                 stack = await build_text_stack(self._arguments(), device_health=self.device_health[senior_id],
+                    context_signals=self.context_signals[senior_id],
                     retrieval_models=self.retrieval_models(),
                     memory_store=memory,
                     reminder_store=PostgresReminderStore(self.database, senior_id),
@@ -355,6 +364,8 @@ class Registry:
                 stack.session.history.turns[:] = self.history(senior_id, payload.photo_id)
                 if senior_id in self.device_health:
                     self.device_health[senior_id].set_turn(payload.device_health)
+                if senior_id in self.context_signals:
+                    self.context_signals[senior_id].set_turn(payload.context_signals)
 
                 def deliver(result):
                     from app.agent.executor import reminder_memory_link
@@ -415,6 +426,8 @@ class Registry:
                     restore_tools()
                 if senior_id in self.device_health:
                     self.device_health[senior_id].set_turn(None)
+                if senior_id in self.context_signals:
+                    self.context_signals[senior_id].set_turn(None)  # never reused for another turn or senior
                 self.active_turns.discard((senior_id, identifier))
             return self.receipt(senior_id, identifier)['result']
 
@@ -602,6 +615,18 @@ def create_app(registry=None, token=None):
         store = PostgresMemoryStore(registry.database, senior_id)
         store.initialize()
         return store.management_page(offset=offset)
+
+    @app.get('/adaptive')
+    def adaptive(senior_id: int, limit: int = 20):
+        """AI 自適應決策分析: this senior's own recorded decisions (owner-only at the web backend); read only."""
+        from app.personalization.insights import adaptive_insights
+        if not 1 <= limit <= 50:
+            raise HTTPException(422, 'limit must be 1-50')
+        store = PostgresMemoryStore(registry.database, senior_id)
+        store.initialize()
+        return adaptive_insights(memory_store=store,
+                                 personalization_store=PostgresPersonalizationStore(registry.database, senior_id),
+                                 trace_store=PostgresTraceStore(registry.database, senior_id), limit=limit)
 
     @app.patch('/memories')
     async def change_memory(payload: MemoryChange):

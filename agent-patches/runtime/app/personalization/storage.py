@@ -13,6 +13,7 @@ from .linucb import ScoredAction, identity_matrix, pad_model, update_arm
 from .schemas import (
     ACTIONS,
     MODEL_DIMENSION,
+    shadow_user_id,
     ArmState,
     PersonalizationContext,
     PersonalizationFeedback,
@@ -52,6 +53,19 @@ CREATE TABLE IF NOT EXISTS personalization_interactions (
 CREATE INDEX IF NOT EXISTS idx_personalization_pending
 ON personalization_interactions(user_id, delivery_status, reward, id DESC);
 """
+# 2026-12-01 (PostgreSQL: migration 20261201_0027). What produced each decision and what became of its feedback.
+INTERACTION_COLUMNS = {
+    "feature_schema_version": "TEXT",       # v2 (production) when it chose
+    "model_version": "TEXT",                # e.g. linucb-v2-d9-a0.7
+    "selection_source": "TEXT",             # linucb / default / care_rule / concern_rule / single_allowed
+    "scores_json": "TEXT",                  # every allowed action's expected reward, exploration and UCB
+    "shadow_context_vector_json": "TEXT",   # the shadow schema's context at decision time
+    "shadow_model_version": "TEXT",
+    "care_question": "INTEGER",             # the reply carried a memory-care question
+    "reward_version": "TEXT",               # the reward rule that judged the next turn
+    "feedback_outcome": "TEXT",             # explicit_feedback / no_explicit_feedback / care_answer_... / topic_refusal_...
+    "model_updated": "INTEGER",             # 1 when this feedback updated the arms
+}
 
 
 def _resolve_now(now: datetime | None) -> datetime:
@@ -82,6 +96,10 @@ class PersonalizationStore:
         _resolve_now(now)
         with self._connect() as connection:
             connection.executescript(SCHEMA)
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(personalization_interactions)")}
+            for name, kind in INTERACTION_COLUMNS.items():
+                if name not in columns:
+                    connection.execute(f"ALTER TABLE personalization_interactions ADD COLUMN {name} {kind}")
 
     @staticmethod
     def _ensure_user_arms(
@@ -89,9 +107,10 @@ class PersonalizationStore:
         *,
         user_id: str,
         now_iso: str,
+        dimension: int = MODEL_DIMENSION,
     ) -> None:
-        matrix = json.dumps(identity_matrix(MODEL_DIMENSION))
-        vector = json.dumps([0.0] * MODEL_DIMENSION)
+        matrix = json.dumps(identity_matrix(dimension))
+        vector = json.dumps([0.0] * dimension)
         connection.executemany(
             """
             INSERT OR IGNORE INTO linucb_arms (
@@ -107,6 +126,7 @@ class PersonalizationStore:
         actions: tuple[StrategyAction, ...] = ACTIONS,
         *,
         user_id: str = "default",
+        dimension: int = MODEL_DIMENSION,
     ) -> list[ArmState]:
         clean_user_id = user_id.strip()
         if not clean_user_id:
@@ -123,6 +143,7 @@ class PersonalizationStore:
                 connection,
                 user_id=clean_user_id,
                 now_iso=_utc_iso(now),
+                dimension=dimension,
             )
             rows = connection.execute(
                 f"SELECT * FROM linucb_arms WHERE user_id = ? "
@@ -130,7 +151,7 @@ class PersonalizationStore:
                 (clean_user_id, *actions),
             ).fetchall()
         by_action = {row["action"]: row for row in rows}
-        return [self._arm_from_row(by_action[action]) for action in actions]
+        return [self._arm_from_row(by_action[action], dimension) for action in actions]
 
     def create_selection(
         self,
@@ -139,7 +160,10 @@ class PersonalizationStore:
         scored_action: ScoredAction,
         context: PersonalizationContext,
         now: datetime | None = None,
+        decision: dict | None = None,
     ) -> PersonalizationSelection:
+        """`decision` (2026-12-01): feature_schema_version, model_version, selection_source, scores (list),
+        shadow_context_vector, shadow_model_version and care_question, stored with the selection."""
         clean_user_id = user_id.strip()
         if not clean_user_id:
             raise ValueError("user_id cannot be blank")
@@ -152,12 +176,19 @@ class PersonalizationStore:
                 user_id=clean_user_id,
                 now_iso=now_iso,
             )
+            extra = decision or {}
+            shadow_vector = extra.get("shadow_context_vector")
+            if shadow_vector is not None:
+                self._ensure_user_arms(connection, user_id=shadow_user_id(clean_user_id), now_iso=now_iso,
+                                       dimension=len(shadow_vector))
             cursor = connection.execute(
                 """
                 INSERT INTO personalization_interactions (
                     user_id, action, context_json, context_vector_json,
-                    predicted_score, delivery_status, created_at
-                ) VALUES (?, ?, ?, ?, ?, 'selected', ?)
+                    predicted_score, delivery_status, created_at,
+                    feature_schema_version, model_version, selection_source, scores_json,
+                    shadow_context_vector_json, shadow_model_version, care_question
+                ) VALUES (?, ?, ?, ?, ?, 'selected', ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     clean_user_id,
@@ -166,6 +197,13 @@ class PersonalizationStore:
                     json.dumps(context.to_vector()),
                     scored_action.score,
                     now_iso,
+                    extra.get("feature_schema_version"),
+                    extra.get("model_version"),
+                    extra.get("selection_source"),
+                    json.dumps(extra["scores"]) if extra.get("scores") is not None else None,
+                    json.dumps(list(shadow_vector)) if shadow_vector is not None else None,
+                    extra.get("shadow_model_version"),
+                    None if extra.get("care_question") is None else int(bool(extra["care_question"])),
                 ),
             )
             selection_id = int(cursor.lastrowid)
@@ -236,6 +274,8 @@ class PersonalizationStore:
         *,
         feedback_text: str,
         now: datetime | None = None,
+        outcome: str = "no_explicit_feedback",
+        reward_version: str | None = None,
     ) -> None:
         """Close an attribution window without updating a LinUCB arm."""
         if selection_id < 1:
@@ -249,10 +289,11 @@ class PersonalizationStore:
             changed = connection.execute(
                 """
                 UPDATE personalization_interactions
-                SET delivery_status = 'abandoned', feedback_text = ?, rewarded_at = ?
+                SET delivery_status = 'abandoned', feedback_text = ?, rewarded_at = ?,
+                    feedback_outcome = ?, reward_version = ?, model_updated = 0
                 WHERE id = ? AND delivery_status = 'delivered' AND reward IS NULL
                 """,
-                (clean_feedback, now_iso, selection_id),
+                (clean_feedback, now_iso, outcome, reward_version, selection_id),
             ).rowcount
         if changed != 1:
             raise ValueError("selection is missing, undelivered, or already rewarded")
@@ -264,6 +305,7 @@ class PersonalizationStore:
         reward: RewardValue,
         feedback_text: str,
         now: datetime | None = None,
+        reward_version: str | None = None,
     ) -> PersonalizationFeedback:
         if selection_id < 1:
             raise ValueError("selection_id must be positive")
@@ -291,10 +333,27 @@ class PersonalizationStore:
             ).fetchone()
             assert arm_row is not None
             arm = self._arm_from_row(arm_row)
+            # Always the context stored when the decision was made, never the current one.
             context = _vector_from_json(row["context_vector_json"])
             # A selection made before the care features had none: they were 0 then.
             context = (*context, *(0.0 for _ in range(MODEL_DIMENSION - len(context))))
             updated = update_arm(arm, context, reward)
+            shadow_json = row["shadow_context_vector_json"] if "shadow_context_vector_json" in row.keys() else None
+            if shadow_json:
+                # The shadow model learns from the same explicit reward with its own decision-time context.
+                shadow_context = _vector_from_json(shadow_json)
+                shadow_row = connection.execute(
+                    "SELECT * FROM linucb_arms WHERE user_id = ? AND action = ?",
+                    (shadow_user_id(row["user_id"]), action),
+                ).fetchone()
+                if shadow_row is not None:
+                    shadow = update_arm(self._arm_from_row(shadow_row, len(shadow_context)), shadow_context, reward)
+                    connection.execute(
+                        "UPDATE linucb_arms SET a_matrix_json = ?, b_vector_json = ?, pull_count = ?, reward_sum = ?, "
+                        "updated_at = ? WHERE user_id = ? AND action = ?",
+                        (json.dumps(shadow.a_matrix), json.dumps(shadow.b_vector), shadow.pull_count,
+                         shadow.reward_sum, now_iso, shadow_user_id(row["user_id"]), action),
+                    )
             connection.execute(
                 """
                 UPDATE linucb_arms
@@ -315,10 +374,11 @@ class PersonalizationStore:
             connection.execute(
                 """
                 UPDATE personalization_interactions
-                SET reward = ?, feedback_text = ?, rewarded_at = ?
+                SET reward = ?, feedback_text = ?, rewarded_at = ?,
+                    feedback_outcome = 'explicit_feedback', reward_version = ?, model_updated = 1
                 WHERE id = ?
                 """,
-                (reward, clean_feedback, now_iso, selection_id),
+                (reward, clean_feedback, now_iso, reward_version, selection_id),
             )
         return PersonalizationFeedback(
             selection_id=selection_id,
@@ -375,6 +435,15 @@ class PersonalizationStore:
         explicit = int(row["explicit"] or 0)
         return 0.5 if explicit == 0 else float(row["accepted"] or 0) / explicit
 
+    def arm_counts(self, *, user_id: str) -> dict[str, int]:
+        """How many rewards each arm has learned from (read only: never creates arms)."""
+        self.initialize()
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT action, pull_count FROM linucb_arms WHERE user_id = ?", (user_id,),
+            ).fetchall()
+        return {row["action"]: int(row["pull_count"]) for row in rows}
+
     def list_interactions(self, *, user_id: str | None = None) -> list[dict]:
         self.initialize()
         query = "SELECT * FROM personalization_interactions"
@@ -387,10 +456,11 @@ class PersonalizationStore:
             return [dict(row) for row in connection.execute(query, parameters)]
 
     @staticmethod
-    def _arm_from_row(row: sqlite3.Row) -> ArmState:
-        # Arms saved before the two care features (7 dimensions) are extended on read (2026-11-30).
+    def _arm_from_row(row: sqlite3.Row, dimension: int = MODEL_DIMENSION) -> ArmState:
+        # Arms saved before the two care features (7 dimensions) are extended on read (2026-11-30); the stored
+        # row keeps its size until a reward updates it. A larger stored arm than expected is refused, never cut.
         matrix, vector = pad_model(
-            _matrix_from_json(row["a_matrix_json"]), _vector_from_json(row["b_vector_json"]), MODEL_DIMENSION,
+            _matrix_from_json(row["a_matrix_json"]), _vector_from_json(row["b_vector_json"]), dimension,
         )
         return ArmState(
             action=cast(StrategyAction, row["action"]),

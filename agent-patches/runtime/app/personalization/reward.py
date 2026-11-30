@@ -48,3 +48,24 @@ def infer_reward(user_text: str) -> RewardValue:
     """Return -1/0/+1 only for explicit rejection, ambiguity, or acceptance."""
     reward = classify_explicit_feedback(user_text)
     return 0 if reward is None else reward
+
+
+# Reward rule v2 (2026-12-01). v1 above is unchanged and is what the simulation and the paper's results used.
+# v2 only adds two cases where an utterance is NOT feedback on the companion strategy, so nothing is learned:
+# - the reply asked a memory-care question (「最近睡得好嗎？」): 「好多了」「不想談」 answer that question, and are
+#   handled as care feedback (app/care), not as liking or disliking the conversation strategy;
+# - refusing a topic (「不想談這個」「換個話題」) is about the topic, not about being kept company.
+REWARD_VERSION = "v2"
+_TOPIC_REFUSAL = re.compile(
+    r"不想(?:談|聊|說|講|提|回答)|不要(?:再)?(?:問|提|講)|別(?:再)?(?:問|提)|換個話題|之後再說|以後再說|下次再說"
+)
+
+
+def classify_strategy_feedback(user_text: str, *, care_question_asked: bool = False) -> tuple[RewardValue | None, str]:
+    """(reward, outcome) under rule v2; outcome names why nothing was learned when reward is None."""
+    if care_question_asked:
+        return None, "care_answer_not_strategy_feedback"
+    if _TOPIC_REFUSAL.search(user_text):
+        return None, "topic_refusal_not_strategy_feedback"
+    reward = classify_explicit_feedback(user_text)
+    return reward, ("explicit_feedback" if reward is not None else "no_explicit_feedback")

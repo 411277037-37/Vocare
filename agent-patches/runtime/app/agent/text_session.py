@@ -178,6 +178,9 @@ class AgentTextSession:
                 if inspect.isawaitable(delivery):
                     await delivery
                 delivered = True
+                finalize_care = getattr(self.executor, "finalize_care", None)
+                if callable(finalize_care):
+                    await finalize_care(result, delivered=True)
                 tracking_error = await self.executor.finalize_personalization(
                     result.personalization_selection, result.text, delivered=True,
                 )
@@ -207,6 +210,9 @@ class AgentTextSession:
                 if not delivered:
                     selection = result.personalization_selection if result is not None else (selections[-1] if selections else None)
                     await self.executor.finalize_personalization(selection, "", delivered=False)
+                    finalize_care = getattr(self.executor, "finalize_care", None)
+                    if callable(finalize_care) and result is not None:
+                        await finalize_care(result, delivered=False)
                 if stage == "planning":
                     trace.record_planner_failure(trace_id, exc, planning_ms=(time.perf_counter() - started) * 1000)
                 else:

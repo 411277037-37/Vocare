@@ -349,6 +349,10 @@ class AgentExecutionResult:
     chat_check_failed: bool = False
     # Memory-driven care for the decision trace: ids, scores and reason codes only (app/care/service.py).
     memory_care: dict[str, Any] | None = None
+    # LinUCB decision, its data sources and the previous decision's feedback, for the decision trace (2026-12-01).
+    adaptive: dict[str, Any] | None = None
+    # A raised care question whose delivery is confirmed by the caller after display or playback (not traced).
+    care_decision: CareDecision | None = None
 
 
 def care_block_reason(text: str, *, tool_turn: bool = False, photo_turn: bool = False) -> str | None:
@@ -434,6 +438,7 @@ class AgentExecutor:
         health_question_proposer: RAGQueryRewriter | None = None,
         loneliness_judge: LonelinessJudge | None = None,
         memory_care: MemoryCareService | None = None,
+        context_signals: Any | None = None,
     ) -> None:
         if memory_token_budget < 1:
             raise ValueError("memory_token_budget must be at least 1")
@@ -468,6 +473,10 @@ class AgentExecutor:
         self._loneliness_prefetch: tuple[str, asyncio.Task] | None = None
         self.memory_care = memory_care
         self._turn_care: tuple[dict[str, Any] | None, CareDecision, str | None] | None = None
+        # VoCare's per-turn context signals (app/personalization/wellbeing.TurnContextSignals), if any.
+        self.context_signals = context_signals
+        self._turn_wellbeing: Any = None
+        self._turn_timings: dict[str, float] = {}
 
     def begin_turn(self, user_text: str) -> None:
         """Start the loneliness judgement beside the planner; `execute` uses it only on a plain chat turn."""
@@ -512,14 +521,47 @@ class AgentExecutor:
         Every result of a turn that consulted memory care carries its trace, including the early ones (a tool's
         own confirmation, a no-evidence reply), so the decision trace shows why care was not raised there.
         """
-        self._turn_care = None
+        self._turn_care, self._turn_wellbeing, self._turn_timings = None, None, {}
         result = await self._execute(user_text, plan, **options)
         if result.memory_care is None and self._turn_care is not None:
             feedback, care, route = self._turn_care
             result = dataclass_replace(result, memory_care=self._care_trace(
                 care, feedback, route=route, memory_rows=(), selection=None))
+        if result.adaptive is None and result.status != "blocked_by_safety":
+            result = dataclass_replace(result, adaptive=self._adaptive_trace(route=result.route, selection=None))
         self._turn_care = None
         return result
+
+    def _wellbeing(self) -> Any:
+        if self._turn_wellbeing is None and self.context_signals is not None:
+            try:
+                self._turn_wellbeing = self.context_signals.features()
+            except Exception:
+                logger.warning("Context signals unusable this turn; wellbeing features are zero")
+        return self._turn_wellbeing
+
+    def _adaptive_trace(self, *, route: str | None, selection: PersonalizationSelection | None) -> dict[str, Any] | None:
+        """This turn's LinUCB decision (when one was made), its data sources and the previous decision's feedback.
+
+        Built from what actually ran; ids, numbers and reason codes only."""
+        provider = self.personalization_provider
+        if provider is None:
+            return None
+        decision = getattr(provider, "last_decision", None)
+        if selection is None or not isinstance(decision, dict) or decision.get("decision_id") != selection.selection_id:
+            decision = None
+        wellbeing = self._wellbeing()
+        quality = getattr(wellbeing, "quality", None) or {"status": "no_signals"}
+        return {
+            "simulated": False,
+            "route": route,
+            "linucb": decision,
+            "linucb_skipped_reason": None if decision is not None else (
+                "not_chat_route" if route != "chat" else "no_selection"),
+            "data_sources": quality,
+            "feedback": getattr(provider, "last_feedback", None),
+            "timings_ms": dict(self._turn_timings),
+        }
 
     async def _execute(
         self,
@@ -630,19 +672,22 @@ class AgentExecutor:
             message = joke_reply(earlier_turns)
             return AgentExecutionResult(user_text=text, status="completed", route=route, decision=decision,
                                         text=message, spoken_text=message, model="joke-list")
+        care_started = time.perf_counter()
         care_feedback, care = await self._observe_and_evaluate_care(
             text, route=route, tool_name=tool_name, photo_context=photo_context, earlier_turns=earlier_turns,
         )
         if care is not None:
             self._turn_care = (care_feedback, care, route)
+            self._turn_timings["care"] = round((time.perf_counter() - care_started) * 1000, 2)
         if self.personalization_provider is not None and route == "chat":
             try:
                 select_with_care = getattr(self.personalization_provider, "select_with_care", None)
-                if care is not None and callable(select_with_care):
+                if callable(select_with_care) and (care is not None or self.context_signals is not None):
                     personalization_selection = await select_with_care(
-                        text, care_need=care.care_need,
-                        care_receptivity=care.receptivity if care.candidates else 0.0,
-                        care_triggered=care.triggered,
+                        text, care_need=care.care_need if care is not None else 0.0,
+                        care_receptivity=care.receptivity if care is not None and care.candidates else 0.0,
+                        care_triggered=bool(care is not None and care.triggered),
+                        wellbeing=self._wellbeing(),
                     )
                 else:
                     personalization_selection = await self.personalization_provider.select(
@@ -984,8 +1029,20 @@ class AgentExecutor:
         if route == "chat" and not check_failed and mentions_tiredness_of_living(text) and "1925" not in display_text:
             # Fixed text after the checked reply, so it is shown and spoken exactly as written.
             display_text = f"{display_text}{SELF_HARM_FOLLOW_UP}"
+        pending_care = None
+        if care is not None and care.triggered and not check_failed and care.candidate is not None:
+            from app.care.service import asks_about, care_question, with_care_question
+            if not asks_about(care.candidate, display_text):
+                # Phase 8.2: the model sometimes answers but asks something else (2026-12-01 E2E: twice for a low-mood
+                # memory). The fixed care question then replaces the reply's closing question, after the checks,
+                # so the reply still asks one question and the care question is shown exactly as written.
+                display_text = with_care_question(display_text, care_question(care.candidate, self._care_now()))
+                care.fallback_question = True
         if care is not None and care.triggered and not check_failed and self.memory_care is not None:
-            await asyncio.to_thread(self.memory_care.mark_delivered, care, display_text, now=self._care_now())
+            if defer_personalization_delivery:
+                pending_care = care  # counted only once the caller has shown or played the reply (finalize_care)
+            else:
+                await asyncio.to_thread(self.memory_care.mark_delivered, care, display_text, now=self._care_now())
         return AgentExecutionResult(
             user_text=text,
             status="capability_unavailable" if check_failed else "completed",
@@ -1007,7 +1064,29 @@ class AgentExecutor:
             generation_ms=reply.processing_ms,
             memory_care=self._care_trace(care, care_feedback, route=route, memory_rows=memory_rows,
                                          selection=personalization_selection),
+            adaptive=self._adaptive_trace(route=route, selection=personalization_selection),
+            care_decision=pending_care,
         )
+
+    async def finalize_care(self, result: AgentExecutionResult | None, *, delivered: bool) -> bool:
+        """Count a raised care question only after the reply was shown or played in full.
+
+        A barge-in, a failed display or a cancelled turn leaves it uncounted, so the question can come again later.
+        The decision trace's `delivered` is updated in place (the recorder holds the same dict).
+        """
+        care = getattr(result, "care_decision", None) if result is not None else None
+        if care is None or self.memory_care is None:
+            return False
+        counted = False
+        if delivered:
+            counted = await asyncio.to_thread(self.memory_care.mark_delivered, care, result.text, now=self._care_now())
+        else:
+            care.delivered = False
+        trace = result.memory_care
+        if isinstance(trace, dict) and isinstance(trace.get("decision"), dict):
+            trace["decision"]["delivered"] = bool(counted)
+            trace["decision"]["delivery_confirmed_after_display"] = True
+        return counted
 
     def _care_now(self) -> datetime:
         provider = getattr(self.memory_care, "now_provider", None)
@@ -1027,6 +1106,7 @@ class AgentExecutor:
         now = self._care_now()
         blocked = care_block_reason(text, tool_turn=tool_name is not None, photo_turn=photo_context is not None)
         opening = not any(turn.get("role") == "user" for turn in earlier_turns)
+        wellbeing = self._wellbeing()
 
         def run() -> tuple[dict[str, Any] | None, CareDecision]:
             try:
@@ -1046,7 +1126,7 @@ class AgentExecutor:
                 except Exception:
                     logger.warning("Memory care relevance unavailable; topic words only")
             decision = care_service.evaluate(text, now=now, route=route, blocked_reason=turn_blocked,
-                                             semantic_scores=scores, opening=opening)
+                                             semantic_scores=scores, opening=opening, wellbeing=wellbeing)
             decision.cooldown = {**decision.cooldown, "retrieved": [
                 {"memory_id": memory_id, "similarity": round(score, 4), "rank": rank}
                 for rank, (memory_id, score) in enumerate(sorted(scores.items(), key=lambda item: -item[1])[:10], 1)

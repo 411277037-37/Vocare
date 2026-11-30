@@ -217,6 +217,26 @@ def without_recent_activity(
     return tuple(action for action in actions if action not in ACTIVITY_ACTIONS) or ("conversation",)
 
 
+def exclusion_reason(
+    context: PersonalizationContext, action: StrategyAction, *, current_concern: bool = False,
+    care_triggered: bool = False,
+) -> str:
+    """Why eligible_actions left this action out (the same branches, for the decision trace)."""
+    if current_concern:
+        return "current_concern"
+    if care_triggered:
+        return "care_question_this_turn"
+    if context.fatigue >= 0.75:
+        return "tired_rest_first"
+    if context.recent_health_flag >= 0.75:
+        return "recent_health_flag"
+    if action == "walk_suggestion":
+        return "no_walking_preference"
+    if action == "rest_suggestion":
+        return "not_late_evening"
+    return "not_eligible"
+
+
 def eligible_actions(
     context: PersonalizationContext, *, current_concern: bool = False, care_triggered: bool = False,
 ) -> tuple[StrategyAction, ...]:

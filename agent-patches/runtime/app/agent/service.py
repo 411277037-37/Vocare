@@ -197,6 +197,7 @@ def build_agent_executor(
     health_question_proposer: RAGQueryRewriter | None = None,
     loneliness_judge: Any | None = None,
     memory_care: MemoryCareService | None | bool = True,
+    context_signals: Any | None = None,
 ) -> AgentExecutor:
     """Create the production executor with health trends and reminder tools wired in.
 
@@ -236,6 +237,7 @@ def build_agent_executor(
         loneliness_judge=loneliness_judge,
         memory_care=(MemoryCareService(resolved_memory_store) if memory_care is True
                      else memory_care or None),
+        context_signals=context_signals,
     )
 
 

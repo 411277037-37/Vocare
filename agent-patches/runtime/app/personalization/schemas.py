@@ -37,6 +37,40 @@ FEATURE_NAMES = LEGACY_FEATURE_NAMES + CARE_FEATURE_NAMES
 MODEL_DIMENSION = len(FEATURE_NAMES) + 1  # One intercept plus eight features.
 LEGACY_MODEL_DIMENSION = len(LEGACY_FEATURE_NAMES) + 1
 
+# Wellbeing features (2026-12-01) from Apple 健康 (with the senior's companion consent) and today's 生活回報.
+# Each is 0 when its data is missing, so missing data never looks like a shortfall; see wellbeing.py.
+WELLBEING_FEATURE_NAMES = (
+    "sleep_shortfall",        # last night below the person's own recent nights (Apple 健康, else self-reported)
+    "activity_shortfall",     # steps so far below the same part of earlier days
+    "hydration_shortfall",    # water recorded so far below the share of the target due by now (only if recorded)
+    "reported_discomfort",    # today's self-reported discomfort, 0–10 scaled to 0–1
+    "wellbeing_data_coverage",  # share of the four sources above that had usable data
+)
+
+# Feature schemas. Production selects with ACTIVE_FEATURE_SCHEMA; SHADOW_FEATURE_SCHEMA is scored and learned beside
+# it from the same explicit rewards but never chooses, until it is promoted after review.
+FEATURE_SCHEMAS: dict[str, tuple[str, ...]] = {
+    "v1": LEGACY_FEATURE_NAMES,                       # 2026-10: the simulation and the paper's LinUCB results
+    "v2": FEATURE_NAMES,                              # 2026-11-30: + memory care
+    "v3": FEATURE_NAMES + WELLBEING_FEATURE_NAMES,    # 2026-12-01: + Apple 健康 and 生活回報 (shadow)
+}
+ACTIVE_FEATURE_SCHEMA = "v2"
+SHADOW_FEATURE_SCHEMA = "v3"
+
+
+def schema_dimension(schema: str) -> int:
+    return len(FEATURE_SCHEMAS[schema]) + 1
+
+
+def model_version(schema: str, alpha: float) -> str:
+    """Identifies what produced a score: feature schema, dimension (with intercept) and exploration alpha."""
+    return f"linucb-{schema}-d{schema_dimension(schema)}-a{alpha:g}"
+
+
+def shadow_user_id(user_id: str, schema: str = SHADOW_FEATURE_SCHEMA) -> str:
+    """The shadow model's arms live beside the production arms under their own key (same table, same senior)."""
+    return f"{user_id}@{schema}"
+
 ACTION_INSTRUCTIONS: dict[StrategyAction, str] = {
     "walk_suggestion": (
         "先接住使用者正在說的事；只有符合當下對話時，才自然詢問是否想出去走走，"
@@ -89,12 +123,14 @@ class ArmState:
     def __post_init__(self) -> None:
         if self.action not in ACTIONS:
             raise ValueError(f"Unknown personalization action: {self.action}")
-        if len(self.a_matrix) != MODEL_DIMENSION:
-            raise ValueError("A matrix has the wrong dimension")
-        if any(len(row) != MODEL_DIMENSION for row in self.a_matrix):
-            raise ValueError("A matrix must be square")
-        if len(self.b_vector) != MODEL_DIMENSION:
+        # Any feature schema's dimension (production or shadow); the caller checks it is the one it expects.
+        dimension = len(self.b_vector)
+        if dimension not in {schema_dimension(schema) for schema in FEATURE_SCHEMAS}:
             raise ValueError("b vector has the wrong dimension")
+        if len(self.a_matrix) != dimension:
+            raise ValueError("A matrix has the wrong dimension")
+        if any(len(row) != dimension for row in self.a_matrix):
+            raise ValueError("A matrix must be square")
         if self.pull_count < 0:
             raise ValueError("pull_count cannot be negative")
 
