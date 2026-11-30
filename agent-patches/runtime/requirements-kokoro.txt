@@ -1,0 +1,25 @@
+# Kokoro 82M fast chat TTS environment (.venv-kokoro), Python 3.12 arm64.
+#
+# Fully isolated from .venv-voicebox / .venv-voicebox-fast: Kokoro goes straight
+# through mlx-audio and never touches Voicebox, so mlx-audio's real dependency
+# pins are used here (no --no-deps workaround needed).
+#
+# Apple Silicon MLX runtime only; no CUDA/NVIDIA packages.
+#
+#   uv venv --python python3.12 .venv-kokoro
+#   uv pip install --python .venv-kokoro/bin/python \
+#     mlx-audio==0.4.8 "misaki[zh]" soundfile pytest
+#
+mlx-audio==0.4.8
+misaki[zh]==0.9.4       # Chinese grapheme-to-phoneme (pulls jieba, pypinyin, cn2an)
+soundfile==0.14.0
+pytest==9.1.1
+#
+# Pulled in transitively and pinned by the resolver at install time:
+#   mlx 0.32.0, transformers 5.15.0, huggingface-hub 1.27.0, numpy 2.5.2
+#
+# Model (downloaded on demand, ~327 MB weights + per-voice tensors):
+#   mlx-community/Kokoro-82M-bf16     (Kokoro v1.0, ships 8 Chinese voices)
+#
+# Only used for the CER analysis script, not by the provider:
+#   opencc-python-reimplemented

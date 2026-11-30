@@ -3,6 +3,15 @@
 AI 陪伴由這台 Mac 上的「語音模型」專案執行；那個專案沒有放進 git（裡面有 `.env` 金鑰、模型與個人記憶資料）。
 VoCare 功能需要的 Agent 程式改動，以補丁檔記錄在這裡，方便追蹤與在別台電腦套用。
 
+## 目前完整原始碼快照（2026-11-30）
+
+[`runtime/`](runtime/README.md) 保存這次與網頁一起交付的 Agent 原始碼、測試與依賴清單，包含長期記憶管理、關懷追蹤、對話健康摘要更新及整合服務。
+這是既有語音專案的原始碼覆蓋快照；本機使用中的語音專案仍位於原位置，啟動方式不變。
+`runtime/source-manifest.json` 記錄每個來源檔案的相對路徑、大小與 SHA-256，可核對快照完整性。
+
+快照只包含程式、測試與設定範本；模型、索引、音訊、照片、個人記憶、資料庫、環境與實際憑證保留在既有語音專案。
+舊補丁保留作為變更歷史；使用目前快照後，不要再重複套用下方舊補丁。
+
 | 補丁 | 內容 |
 | --- | --- |
 | `20261130-apple-health-device-summary.patch` | Apple 健康：`app/health/device.py`（`HealthDataProvider`、只保留允許欄位的最小化摘要、與對話健康觀察合併的 `CompositeHealthStateProvider`）與測試；`app/integration/server.py` 的 `Turn.device_health`（每輪設定、結束清除，不算進請求指紋、不存進對話）；`app/agent/cli.py` 讓 `build_text_stack` 接收裝置健康來源。 |

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { Play, Volume2 } from "lucide-react";
 import type { LoginSession } from "./auth-session";
 import { getUiSoundEnabled, playUiSound, setUiSoundEnabled, subscribeUiSoundPreference } from "./ui-sounds";
 
@@ -20,6 +20,6 @@ export function UiSoundPreference({ session, compact = false }: { session: Login
     <button type="button" className="ui-sound-switch" role="switch" aria-checked={enabled} onClick={() => setUiSoundEnabled({ accountId, role }, !enabled)}>
       <span aria-hidden="true" />{enabled ? "已開啟" : "已關閉"}
     </button>
-    <button type="button" className="ui-sound-preview" onClick={() => void playUiSound("click", { preview: true })}>試聽音效</button>
+    <button type="button" className="ui-sound-preview" onClick={() => void playUiSound("click", { preview: true })}><Play aria-hidden="true" />試聽音效</button>
   </section>;
 }

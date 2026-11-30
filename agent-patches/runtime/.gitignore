@@ -1,0 +1,12 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+data/
+outputs/
+eval/results/
+evaluation/results/
+external/

@@ -129,6 +129,19 @@ test('failed send preserves the draft and retry uses the authenticated family id
   assert.match(host.textContent, /真實家屬留言/);
 });
 
+test('compact composer only shows the count for a draft and does not allow empty sends', async () => {
+  await render(); await settle();
+  assert.equal(host.querySelector('.family-message-count'), null);
+  assert.equal(host.querySelector('button[type="submit"]').disabled, true);
+  await type('一則留言');
+  assert.equal(host.querySelector('.family-message-count').textContent, '4 / 1000');
+  assert.equal(host.querySelector('button[type="submit"]').disabled, false);
+  await type('   ');
+  assert.equal(host.querySelector('button[type="submit"]').disabled, true);
+  await type('');
+  assert.equal(host.querySelector('.family-message-count'), null);
+});
+
 test('failed initial load is not presented as an empty conversation and can be retried', async () => {
   loadFails = true;
   await render(); await settle();
@@ -207,10 +220,29 @@ test('keeps an upward reader in place, exposes return-to-latest, and bounds comp
   assert.doesNotMatch(host.textContent, /回到最新訊息/);
 
   const textarea = host.querySelector('textarea');
-  assert.equal(Number(textarea.rows), 2);
+  assert.equal(Number(textarea.rows), 1);
   assert.equal(textarea.maxLength, 1000);
   Object.defineProperty(textarea, 'scrollHeight', { configurable: true, get: () => 220 });
   await type('第一行\n第二行\n第三行\n第四行\n第五行\n第六行');
   assert.equal(textarea.style.height, '152px');
   assert.equal(textarea.style.overflowY, 'auto');
+});
+
+test('resizing the history follows the latest conversation without moving an upward reader', async () => {
+  const previous = globalThis.ResizeObserver;
+  let resize;
+  globalThis.ResizeObserver = class { constructor(callback) { resize = callback; } observe() {} disconnect() {} };
+  try {
+    await render(); await settle();
+    const history = host.querySelector('.family-message-history');
+    Object.defineProperties(history, { scrollHeight: { configurable: true, get: () => 1200 }, clientHeight: { configurable: true, get: () => 300 } });
+    history.scrollTop = 900;
+    await act(async () => history.dispatchEvent(new window.Event('scroll', { bubbles: true })));
+    await act(async () => resize());
+    assert.equal(history.scrollTop, 1200);
+    history.scrollTop = 400;
+    await act(async () => history.dispatchEvent(new window.Event('scroll', { bubbles: true })));
+    await act(async () => resize());
+    assert.equal(history.scrollTop, 400);
+  } finally { globalThis.ResizeObserver = previous; }
 });

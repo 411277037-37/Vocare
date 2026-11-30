@@ -1,0 +1,125 @@
+/* Senior overview's reminders, messages and safety: shared spacing and quieter surfaces. */
+.today-overview .today-overview-info-grid { gap: 18px; }
+.today-overview .today-overview-rail { gap: 18px; }
+.today-overview .today-overview-info-grid .today-overview-panel,
+.today-overview .today-safety-alert,
+.today-overview .today-safe-check { padding: 24px; border: 1px solid #e2e7eb; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(23, 44, 61, .035); }
+.today-overview-info-grid .panel-head { margin-bottom: 0; align-items: center; justify-content: space-between; gap: 12px; }
+.today-overview-info-grid .panel-head h2 { font-size: 1.3rem; line-height: 1.4; }
+.today-overview-info-grid .panel-head button { flex-shrink: 0; min-height: 44px; padding: 8px 12px; gap: 5px; border: 1px solid #dfe5e9; border-radius: 9px; background: #fff; box-shadow: none; font: inherit; font-size: 1rem; font-weight: var(--font-weight-action); cursor: pointer; }
+.today-panel-heading { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+
+/* Date range and week controls stay together; all seven dates share the available width. */
+.today-overview-info-grid .today-week-nav { display: block; margin: 20px 0 16px; padding: 12px; border: 1px solid #e6ebee; border-radius: 12px; background: #fafbfc; }
+.today-week-toolbar { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 10px; }
+.today-week-range { color: var(--ov-muted); font-size: .95rem; font-weight: var(--font-weight-action); font-variant-numeric: tabular-nums; }
+.today-week-controls { flex-shrink: 0; display: flex; overflow: hidden; border: 1px solid #dfe5e9; border-radius: 8px; background: #fff; }
+.today-overview-info-grid .today-week-arrow { width: 44px; height: 44px; border: 0; border-radius: 0; background: #fff; }
+.today-overview-info-grid .today-week-arrow + .today-week-arrow { border-left: 1px solid #e5e9ec; }
+.today-overview-info-grid .today-week-arrow:hover { background: #eef3f7; }
+.today-overview-info-grid .today-week-arrow svg { width: 18px; height: 18px; }
+.today-overview-info-grid .today-week-strip { margin: 0; padding: 0; overflow-x: auto; grid-template-columns: repeat(7, minmax(2.5rem, 1fr)); gap: 0; scrollbar-width: thin; }
+.today-overview-info-grid .today-week-strip li { padding: 0; }
+.today-overview-info-grid .today-week-strip li > button { min-height: 82px; padding: 4px 0; gap: 6px; border-radius: 8px; }
+.today-overview-info-grid .today-week-strip li b { width: 2.5rem; height: 2.5rem; border-radius: 9px; font-size: 1.1rem; }
+.today-overview-info-grid .today-week-strip li.is-selected b,
+.today-overview-info-grid .today-week-strip li.is-selected > button:hover b { box-shadow: none; }
+.today-overview-info-grid .today-week-strip li > button:hover { background: #f0f4f7; }
+.today-overview-info-grid .today-week-prefix { display: inline; }
+.today-overview-info-grid .today-day-bar { margin: 0 0 14px; border: 1px solid #e3e8ec; border-radius: 9px; background: #f8fafb; }
+.today-overview-info-grid .today-day-bar button { border-radius: 7px; }
+
+/* Keep the real status and action on every reminder, with consistent time and text columns. */
+.today-overview-info-grid .today-med-list { margin-top: 0; border-top: 1px solid #e5e9ec; }
+.today-overview-info-grid .today-med-list button,
+.today-overview-info-grid .today-day-row { min-height: 88px; padding-top: 16px; padding-bottom: 16px; }
+.today-overview-info-grid .today-med-list li::before { width: 3px; top: 20px; bottom: 20px; border-radius: 2px; }
+.today-overview-info-grid .today-med-copy { gap: 4px; }
+.today-overview-info-grid .today-med-copy b,
+.today-overview-info-grid .timeline strong { line-height: 1.5; overflow-wrap: anywhere; }
+.today-overview-info-grid .today-med-state { padding: 4px 9px; border-radius: 6px; font-size: .94rem; }
+.today-overview-info-grid .timeline { margin-top: 0; }
+.today-overview-info-grid .timeline > button { min-height: 88px; grid-template-columns: 5.6em minmax(0, 1fr) 40px; padding: 16px 6px 16px 18px; }
+.today-overview-info-grid .timeline time { padding: 0; }
+.today-overview-info-grid .timeline > button > span { width: 32px; height: 32px; border-width: 1.5px; }
+.today-overview-info-grid .timeline small { margin-top: 4px; line-height: 1.5; }
+.today-overview-info-grid .today-overview-empty { padding: 18px 12px; border-radius: 10px; background: #f6f8fa; line-height: 1.6; }
+
+/* The message has one avatar, one metadata line and one readable preview. */
+.today-overview-info-grid .today-message-badge { min-height: 26px; padding: 3px 7px; gap: 6px; border: 0; border-radius: 5px; background: #eef3f7; font-size: .88rem; box-shadow: none; }
+.today-overview-info-grid .today-message-badge i { width: 6px; height: 6px; background: var(--ov-accent); box-shadow: none; }
+.today-overview-info-grid .today-family-message article { margin-top: 24px; padding: 0; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 12px; border-radius: 0; background: none; }
+.today-overview-info-grid .today-family-message article > .today-message-avatar { width: 44px; height: 44px; box-shadow: none; }
+.today-overview-info-grid .today-family-message article > div { min-width: 0; }
+.today-overview-info-grid .today-family-message article header { justify-content: space-between; gap: 5px 10px; }
+.today-overview-info-grid .today-family-message article time { font-size: .94rem; font-variant-numeric: tabular-nums; }
+.today-overview-info-grid .today-family-message article p { margin-top: 10px; padding: 12px 14px; border-radius: 0 10px 10px 10px; background: #f3f5f7; line-height: 1.65; }
+
+/* Safety uses actual pending counts; the card does not assign a new severity. */
+.today-overview .today-safety-alert,
+.today-overview .today-safe-check { display: flex; flex-direction: column; align-items: stretch; gap: 16px; color: var(--ov-ink); }
+.today-safety-head { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.today-safety-head h2 { margin: 0; color: var(--ov-ink); font-size: 1.3rem; line-height: 1.4; }
+.today-safety-head > span:first-child { display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 9px; background: #fbeff0; color: #9c4b55; }
+.today-safety-head > span:first-child svg { width: 21px; height: 21px; }
+.today-safe-check .today-safety-head > span:first-child { background: #edf3f7; color: var(--ov-accent); }
+.today-safety-count { margin-left: auto; padding: 4px 8px; border-radius: 5px; background: #fbeff0; color: #93424d; font-size: .94rem; font-weight: var(--font-weight-action); }
+.today-overview .today-safety-copy { min-width: 0; }
+.today-overview .today-safety-copy strong { color: var(--ov-ink); font-size: 1.08rem; line-height: 1.5; overflow-wrap: anywhere; }
+.today-overview .today-safety-copy p { margin: 7px 0 0; color: var(--ov-muted); font-size: 1rem; line-height: 1.6; }
+.today-overview .today-safety-alert button,
+.today-overview .today-safe-check button { min-height: 46px; padding: 10px 12px; justify-content: space-between; border: 1px solid #e0e6eb; border-radius: 9px; color: var(--ov-accent-strong); background: #fff; box-shadow: none; font: inherit; font-size: 1rem; font-weight: var(--font-weight-action); cursor: pointer; }
+.today-overview .today-safety-alert button:hover,
+.today-overview .today-safe-check button:hover { background: #f5f8fa; }
+.today-overview .today-safety-alert button > svg,
+.today-overview .today-safe-check button > svg { width: 19px; height: 19px; }
+.today-overview .today-safe-check button { justify-content: center; }
+
+/* A compact entry to the existing self-report form. */
+.today-overview-info-grid .today-checkin-toggle { min-height: 94px; padding: 18px 20px; grid-template-columns: 42px minmax(0, 1fr) 22px; gap: 14px; border: 1px solid #e2e7eb; border-radius: 18px; box-shadow: 0 1px 2px rgba(23, 44, 61, .035); }
+.today-overview-info-grid .today-checkin-toggle > span { width: 42px; height: 42px; border-radius: 10px; }
+.today-overview-info-grid .today-checkin-toggle strong { font-size: 1.12rem; line-height: 1.5; }
+.today-overview-info-grid .today-checkin-toggle small { line-height: 1.5; }
+.today-overview-info-grid .daily-checkin { border-radius: 18px; box-shadow: 0 1px 2px rgba(23, 44, 61, .035); }
+
+@container today-overview (min-width: 700px) {
+  .today-overview .today-overview-info-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .today-overview .today-overview-rail { align-self: stretch; grid-template-rows: minmax(0, 1fr) auto; }
+  .today-overview .today-overview-rail:has(> .today-family-message:only-child) { align-content: start; grid-template-rows: auto; }
+  .today-overview .today-family-message { min-height: 200px; }
+}
+@container today-overview (max-width: 699px) {
+  .today-overview .today-overview-info-grid { grid-template-areas: "reminders" "checkin" "rail"; }
+  .today-overview-info-grid .today-reminder-panel { grid-area: reminders; }
+  .today-overview-info-grid > .today-checkin-entry { grid-area: checkin; }
+  .today-overview-info-grid .today-overview-rail { grid-area: rail; }
+}
+@media (max-width: 680px) {
+  .today-overview .today-overview-info-grid .today-overview-panel,
+  .today-overview .today-safety-alert,
+  .today-overview .today-safe-check { padding: 18px; border-radius: 16px; }
+  .today-overview-info-grid .panel-head { flex-wrap: wrap; gap: 8px; }
+  .today-overview-info-grid .panel-head h2 { font-size: 1.2rem; }
+  .today-overview-info-grid .panel-head button { padding: 8px 10px; }
+  .today-overview-info-grid .today-week-nav { margin-top: 16px; padding: 10px 6px; }
+  .today-week-toolbar { padding: 0 4px 10px; flex-wrap: wrap; }
+  .today-week-range { font-size: .94rem; }
+  .today-overview-info-grid .today-med-list button,
+  .today-overview-info-grid .today-day-row { padding-left: 12px; }
+  .today-overview-info-grid .timeline > button { grid-template-columns: 5.2em minmax(0, 1fr) 32px; gap: 10px; padding-left: 12px; }
+  .today-overview-info-grid .timeline > button > time { grid-column: auto; display: grid; }
+  .today-overview-info-grid .today-family-message article { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; }
+  .today-overview-info-grid .today-family-message article > .today-message-avatar { width: 38px; height: 38px; }
+  .today-overview-info-grid .today-checkin-toggle { padding: 16px; gap: 12px; border-radius: 16px; }
+}
+@media (max-width: 400px) {
+  .today-overview-info-grid .today-med-list button { grid-template-columns: minmax(0, 1fr) 22px; grid-template-areas: "time chev" "copy chev" "state chev"; row-gap: 6px; }
+  .today-overview-info-grid .today-day-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "time" "copy" "state"; row-gap: 6px; }
+  .today-overview-info-grid .today-day-row time { grid-area: time; }
+  .today-overview-info-grid .today-day-row .today-med-copy { grid-area: copy; }
+  .today-overview-info-grid .today-day-row .today-med-state { grid-area: state; }
+  .today-overview-info-grid .timeline > button { grid-template-columns: minmax(0, 1fr) 32px; row-gap: 6px; }
+  .today-overview-info-grid .timeline > button > time { grid-column: 1; display: flex; flex-wrap: wrap; }
+  .today-overview-info-grid .timeline > button > div { grid-column: 1; }
+  .today-overview-info-grid .timeline > button > span { grid-column: 2; grid-row: 1 / 3; }
+}

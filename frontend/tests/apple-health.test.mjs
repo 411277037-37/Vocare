@@ -7,11 +7,12 @@ import { clientModuleUrl } from './client-modules.mjs';
 const window = new Window({ url: 'http://localhost:5173/' });
 Object.assign(globalThis, { window, document: window.document, HTMLElement: window.HTMLElement, Node: window.Node, IS_REACT_ACT_ENVIRONMENT: true });
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: window.navigator });
-const { act, createElement } = await import('react');
+const { act, createElement, useState } = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { qrMatrix } = await import(await clientModuleUrl('../app/qr-code.ts'));
 const apple = await import(await clientModuleUrl('../app/apple-health.tsx'));
 const { FamilyHealthCenter } = await import(await clientModuleUrl('../app/family-health-center.tsx'));
+const { vocareApi } = await import(await clientModuleUrl('../app/vocare-api.ts'));
 
 const session = { role: 'family', profileId: 8, accessToken: 'apple-test' };
 const senior = { role: 'senior', profileId: 3, accessToken: 'apple-senior' };
@@ -43,9 +44,9 @@ test.beforeEach(() => {
 });
 test.afterEach(async () => { await act(async () => root.unmount()); host.remove(); document.body.innerHTML = ''; });
 
-function SyncHarness({ who = session }) {
+function SyncHarness({ who = session, onSynced }) {
   const health = apple.useAppleHealth(who, 3, true);
-  return createElement(apple.AppleHealthSyncButton, { session: who, seniorId: 3, health });
+  return createElement(apple.AppleHealthSyncButton, { session: who, seniorId: 3, health, onSynced });
 }
 const settle = () => act(async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setTimeout(resolve, 0)); });
 const button = (text) => [...document.querySelectorAll('button')].find(element => element.textContent.includes(text));
@@ -166,7 +167,8 @@ test('Apple 健康 sleep updates the 睡眠 item once; other readings are shown 
   const actions = host.querySelector('.family-health-heading-actions');
   assert.deepEqual([...actions.querySelectorAll('button')].map(node => node.textContent), ['新增用藥', '同步健康資料']);
   const sleep = [...host.querySelectorAll('.family-health-life-list article')].find(node => node.textContent.includes('睡眠'));
-  assert.match(sleep.textContent, /6\.7 小時Apple 健康23:00–06:00/);
+  assert.match(sleep.textContent, /6\.7 小時Apple 健康/);
+  assert.doesNotMatch(sleep.textContent, /\d{2}:\d{2}–\d{2}:\d{2}/); // no 入睡–起床 times (11-30)
   assert.match(host.querySelector('.family-health-summary .life').textContent, /2 \/ 4 項有紀錄/);
   const readings = host.querySelector('.family-health-device').textContent;
   assert.match(readings, /今日步數3,214步.*最近血壓128\/82mmHg.*較早的量測/s);
@@ -231,5 +233,59 @@ test('the 7-day table fills nights without a self report from Apple 健康, labe
     onAddMedication() {}, onEditMedication() {}, onDisableMedication() {}, onRetry() {}, appleNights: nights,
   })));
   const cells = [...host.querySelectorAll('.family-health-trend-table tbody tr')].map(row => row.querySelectorAll('td')[3].textContent);
-  assert.deepEqual(cells, ['6.7 小時（Apple 健康）', '尚無紀錄', '5.5 小時']);
+  assert.deepEqual(cells, ['6.7 小時Apple 健康', '—', '5.5 小時本人回報']);
+});
+
+test('sync re-fetches care endpoints and updates the active chart and daily table together', async () => {
+  const date = '2026-11-29';
+  const availability = Object.fromEntries(['health', 'life_status', 'safety', 'alerts'].map(key => [key, { available: true, has_data: true }]));
+  const before = { date, availability, medication_total: 2, medication_taken: 1, medication_adherence_rate: 50,
+    hydration_total_ml: 250, sleep_hours: null, meals_finished: null, meals_partial: null, meals_skipped: null, check_in_count: 0, alerts_created: 0 };
+  let latest = false;
+  responses = {
+    '/health/apple/status': { body: () => status('connected', latest ? '2026-11-29T02:00:00Z' : '2026-11-29T01:00:00Z') },
+    '/health/summary': { body: summary() },
+    '/health/history': { body: () => ({ days: [{ date, sleep_hours: latest ? 7.4 : null, steps: null }], timezone: 'Asia/Taipei' }) },
+    '/seniors/3/daily-summary': { body: () => ({ ...before, hydration_total_ml: latest ? 800 : 250 }) },
+    '/seniors/3/weekly-trend': { body: () => ({ start_date: date, end_date: date, days: [{ ...before, hydration_total_ml: latest ? 800 : 250 }] }) },
+  };
+  function CareSyncHarness() {
+    const health = apple.useAppleHealth(session, 3, true);
+    const [daily, setDaily] = useState(before);
+    const [trend, setTrend] = useState({ start_date: date, end_date: date, days: [before] });
+    const refreshCare = async () => {
+      const [nextDaily, nextTrend] = await Promise.all([vocareApi.dailySummary(session, 3, date), vocareApi.weeklyTrend(session, 3, date)]);
+      setDaily(nextDaily); setTrend(nextTrend);
+    };
+    return createElement(FamilyHealthCenter, {
+      permissions: { can_view_health: true, can_view_life_status: true, can_view_daily_summary: true, can_view_device_health: true }, permissionState: 'ready',
+      medicationLoadState: 'success', dailySummaryLoadState: 'success', weeklyTrendLoadState: 'success', medicines: [], medicationPlans: [], medicationSaving: false,
+      dailySummary: daily, weeklyTrend: trend, appleNights: apple.appleNightlySleep(health.history), deviceHealth: health.summary,
+      onAddMedication() {}, onEditMedication() {}, onDisableMedication() {}, onRetry() {},
+      healthSync: createElement(apple.AppleHealthSyncButton, { session, seniorId: 3, health, onSynced: refreshCare }),
+    });
+  }
+  await act(async () => root.render(createElement(CareSyncHarness)));
+  await settle();
+  await act(async () => [...host.querySelectorAll('[role=tab]')].find(node => node.textContent === '睡眠').click());
+  assert.equal(host.querySelector('.care-chart-value').textContent, '—');
+  latest = true; calls.length = 0;
+  await act(async () => button('同步健康資料').click());
+  await settle();
+  for (const endpoint of ['/health/history', '/daily-summary', '/weekly-trend']) assert.ok(calls.some(call => call.url.includes(endpoint)), endpoint);
+  assert.equal(host.querySelector('[role=tab][aria-selected=true]').textContent, '睡眠');
+  assert.equal(host.querySelector('.care-chart-value').textContent, '7.4');
+  const cells = host.querySelector('.care-table tbody tr').querySelectorAll('td');
+  assert.equal(cells[1].textContent, '800 ml');
+  assert.equal(cells[3].textContent, '7.4 小時Apple 健康');
+});
+
+test('care refresh failure after Apple sync has an explicit retry notice', async () => {
+  responses = { '/health/apple/status': { body: status('connected') }, '/health/summary': { body: summary() } };
+  await act(async () => root.render(createElement(SyncHarness, { onSynced: async () => { throw new Error('care service unavailable'); } })));
+  await settle();
+  await act(async () => button('同步健康資料').click());
+  await settle();
+  assert.match(host.querySelector('.apple-health-sync-notice').textContent, /已取得 Apple 健康資料，照護資料暫時無法重新整理/);
+  assert.ok(button('重新同步'));
 });

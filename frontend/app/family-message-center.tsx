@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, CircleAlert, Clock3, LockKeyhole, MessageCircle, Send } from "lucide-react";
+import { ArrowDown, ArrowUp, CircleAlert, Clock3, Info, LockKeyhole, MessageCircle } from "lucide-react";
 import { FamilyContactHistory } from "./contact-calls";
 import { vocareApi, VoCareApiError, type ApiMessage, type ApiSession } from "./vocare-api";
 import { playUiSound } from "./ui-sounds";
 import { FamilySnapshotCamera } from "./family-snapshot-camera";
+import { ProfileAvatar } from "./profile-avatar";
 
 type Props = {
   session: ApiSession;
@@ -153,11 +154,25 @@ export function FamilyMessageCenter({
   }, [messages]);
 
   useEffect(() => {
+    const list = messageListRef.current;
+    if (!list || !allowed || typeof ResizeObserver === "undefined") return;
+    // Composer growth and viewport changes keep a latest-message reader at the bottom.
+    // Someone reading older messages keeps their position.
+    const observer = new ResizeObserver(() => {
+      if (!atBottom.current) return;
+      list.scrollTop = list.scrollHeight;
+      setShowLatest(false);
+    });
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [allowed, loadState]);
+
+  useEffect(() => {
     const input = composerRef.current;
     if (!input) return;
     input.style.height = "auto";
     const styles = window.getComputedStyle(input);
-    const minimum = Number.parseFloat(styles.minHeight) || 72;
+    const minimum = Number.parseFloat(styles.minHeight) || 44;
     const maximum = Number.parseFloat(styles.maxHeight) || 152;
     const contentHeight = input.scrollHeight || minimum;
     input.style.height = `${Math.min(maximum, Math.max(minimum, contentHeight))}px`;
@@ -213,8 +228,12 @@ export function FamilyMessageCenter({
     <div className="family-message-layout">
       <section className="family-conversation panel" aria-labelledby="family-conversation-title">
         <header className="family-conversation-header">
-          <span><MessageCircle aria-hidden="true" /></span>
-          <div><h2 id="family-conversation-title">與{seniorName}的留言</h2><p><LockKeyhole aria-hidden="true" /> 此留言串只包含您與{seniorName}；其他家屬有各自獨立的留言串。</p></div>
+          <ProfileAvatar session={session} name={seniorName} source={{ kind: "senior", seniorId }} hasAvatar={allowed && loadState !== "unauthorized"} className="family-conversation-avatar" />
+          <div><h2 id="family-conversation-title">{seniorName}</h2><p>一對一私人留言</p></div>
+          <details className="family-conversation-privacy" onKeyDown={event => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
+            <summary aria-label="留言隱私說明" title="留言隱私說明"><Info aria-hidden="true" /></summary>
+            <p><LockKeyhole aria-hidden="true" />此留言串只包含您與{seniorName}；其他家屬有各自獨立的留言串。</p>
+          </details>
         </header>
 
         {!allowed || loadState === "unauthorized" ? <div className="family-message-state"><LockKeyhole aria-hidden="true" /><div><strong>未獲授權查看或傳送留言</strong><p>請由長者本人調整留言與聯絡授權。</p></div></div> : loadState === "loading" && !messages.length ? <div className="family-message-state" role="status"><Clock3 aria-hidden="true" /><div><strong>正在取得留言</strong><p>請稍候。</p></div></div> : loadState === "error" && !messages.length ? <div className="family-message-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得留言</strong><p>目前無法判斷是否已有留言。</p><button type="button" onClick={() => { setLoadState("loading"); setRefreshNotice(""); setReload(value => value + 1); }}>重新載入</button></div></div> : <>
@@ -238,9 +257,9 @@ export function FamilyMessageCenter({
                 return <div className="family-message-entry" key={message.id}>
                   {showDate && <div className="family-message-date"><span>{createdAt ? messageDate.format(createdAt) : "日期未提供"}</span></div>}
                   <article className={`family-message-bubble ${mine ? "is-mine" : "is-senior"}`}>
-                    <header><strong>{mine ? familyName : seniorName}</strong>{createdAt ? <time dateTime={message.created_at}>{messageTime.format(createdAt)}</time> : <span>時間未提供</span>}</header>
+                    <strong className="family-message-sr-only">{mine ? familyName : seniorName}</strong>
                     <p>{message.content}</p>
-                    {mine && message.read_at && <small>已讀</small>}
+                    <footer className="family-message-stamp">{createdAt ? <time dateTime={message.created_at}>{messageTime.format(createdAt)}</time> : <span>時間未提供</span>}{mine && message.read_at && <small>已讀</small>}</footer>
                   </article>
                 </div>;
               })}
@@ -249,8 +268,11 @@ export function FamilyMessageCenter({
           </div>
           <form className="family-message-composer" onSubmit={event => { event.preventDefault(); void sendMessage(); }}>
             <label htmlFor="family-message-composer">留言內容</label>
-            <textarea ref={composerRef} id="family-message-composer" maxLength={1000} rows={2} value={draft} disabled={sending} onChange={event => onDraftChange(event.target.value)} placeholder={`寫下想對${seniorName}說的話…`} />
-            <div className="family-message-composer-meta"><small>{draft.length} / 1000</small><button type="submit" disabled={sending || !draft.trim()}><Send aria-hidden="true" />{sending ? "傳送中…" : "傳送留言"}</button></div>
+            <div className="family-message-input-row">
+              <textarea ref={composerRef} id="family-message-composer" maxLength={1000} rows={1} value={draft} disabled={sending} onChange={event => onDraftChange(event.target.value)} placeholder={`傳送訊息給${seniorName}…`} aria-describedby={draft.length ? "family-message-count" : undefined} />
+              <button type="submit" disabled={sending || !draft.trim()} aria-label={sending ? "傳送中…" : "傳送留言"} title="傳送留言"><ArrowUp aria-hidden="true" /><span className="family-message-sr-only">{sending ? "傳送中…" : "傳送留言"}</span></button>
+            </div>
+            {draft.length > 0 && <small className="family-message-count" id="family-message-count">{draft.length} / 1000</small>}
             {sendError && <p role="alert">{sendError}</p>}
           </form>
         </>}

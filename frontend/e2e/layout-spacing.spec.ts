@@ -48,9 +48,9 @@ test("senior layout: sidebar offset and expanded memory frame preserve title ali
 
     expect(geometry.hasHorizontalOverflow, `horizontal overflow at ${item.name}`).toBe(false);
     if (item.width > 920) {
-      expect(geometry.sidebar.left, `sidebar left at ${item.name}`).toBeGreaterThanOrEqual(34);
-      expect(geometry.sidebar.left, `sidebar left at ${item.name}`).toBeLessThanOrEqual(40);
-      expect(geometry.frame.width, `memory frame width at ${item.name}`).toBeGreaterThan(item.width === 1536 ? 1125 : 1045);
+      expect(geometry.sidebar.left, `sidebar left at ${item.name}`).toBeGreaterThanOrEqual(52);
+      expect(geometry.sidebar.left, `sidebar left at ${item.name}`).toBeLessThanOrEqual(56);
+      expect(geometry.frame.width, `memory frame width at ${item.name}`).toBeGreaterThan(item.width === 1536 ? 1105 : 1025);
       expect(geometry.titleInset, `memory title inset at ${item.name}`).toBeGreaterThanOrEqual(24);
       expect(geometry.titleInset, `memory title inset at ${item.name}`).toBeLessThanOrEqual(32);
       expect(geometry.sidebarFrameGap, `sidebar-to-memory gap at ${item.name}`).toBeGreaterThanOrEqual(24);

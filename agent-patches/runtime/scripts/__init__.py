@@ -1,0 +1,2 @@
+"""Manual project smoke tests."""
+

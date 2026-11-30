@@ -235,7 +235,7 @@ export function AppleHealthPairDialog({ session, seniorId, onClose, onConnected 
 type SyncNotice = { tone: "success" | "info" | "error"; text: string; retry?: boolean } | null;
 
 /** 「同步健康資料」beside 新增用藥: pairs when not connected, otherwise fetches the backend's latest copy. */
-export function AppleHealthSyncButton({ session, seniorId, health }: { session: ApiSession; seniorId: number; health: AppleHealthData }) {
+export function AppleHealthSyncButton({ session, seniorId, health, onSynced }: { session: ApiSession; seniorId: number; health: AppleHealthData; onSynced?: () => Promise<void> }) {
   const [syncing, setSyncing] = useState(false);
   const [notice, setNotice] = useState<SyncNotice>(null);
   const [dialog, setDialog] = useState<"pair" | "forbidden" | null>(null);
@@ -257,6 +257,9 @@ export function AppleHealthSyncButton({ session, seniorId, health }: { session: 
     try {
       const { status } = await refresh();
       if (status.state !== "connected") { setNotice({ tone: "info", text: "裝置已解除連結，請重新連結 Apple 健康。" }); return; }
+      // The chart and daily table share the refreshed care summary, alongside the Apple history above.
+      try { await onSynced?.(); }
+      catch { setNotice({ tone: "error", text: "已取得 Apple 健康資料，照護資料暫時無法重新整理。請重試。", retry: true }); return; }
       const after = status.connection?.last_synced_at ?? null;
       if (status.last_sync?.status === "failed" && new Date(status.last_sync.created_at).getTime() > (before ? new Date(before).getTime() : 0)) {
         setNotice({ tone: "error", text: `iPhone 最近一次上傳沒有成功（${formatHealthTime(status.last_sync.created_at)}）${status.last_sync.error ? `，原因：${status.last_sync.error}` : ""}。網站上的資料沒有變動，請在 iPhone 再執行一次「${SHORTCUT_NAME}」捷徑。` });

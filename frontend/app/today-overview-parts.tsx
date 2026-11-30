@@ -69,11 +69,18 @@ export function OverviewWeekStrip({ todayKey, reminderDays, anchorKey = todayKey
     </ol>
   );
   if (!onShiftWeek) return strip;
+  const crossesYear = days[0].key.slice(0, 4) !== days[6].key.slice(0, 4);
+  const rangeDate = (key: string) => crossesYear ? `${key.slice(0, 4)}/${shortDate(key)}` : shortDate(key);
   return (
     <div className="today-week-nav">
-      <button type="button" className="today-week-arrow" aria-label="上一週" onClick={() => onShiftWeek(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+      <div className="today-week-toolbar">
+        <span className="today-week-range">{rangeDate(days[0].key)} – {rangeDate(days[6].key)}</span>
+        <div className="today-week-controls">
+          <button type="button" className="today-week-arrow" aria-label="上一週" onClick={() => onShiftWeek(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+          <button type="button" className="today-week-arrow" aria-label="下一週" onClick={() => onShiftWeek(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+        </div>
+      </div>
       {strip}
-      <button type="button" className="today-week-arrow" aria-label="下一週" onClick={() => onShiftWeek(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
     </div>
   );
 }

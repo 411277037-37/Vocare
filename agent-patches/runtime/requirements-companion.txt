@@ -1,0 +1,20 @@
+# Integrated realtime companion environment (.venv-companion)
+# Apple arm64; no CUDA packages.
+funasr==1.4.11
+groq==1.6.0
+huggingface-hub==1.27.0
+mlx==0.32.0
+mlx-audio==0.4.8
+mlx-metal==0.32.0
+mlx-whisper==0.4.3
+numpy==2.5.2
+requests==2.34.2
+transformers==5.15.0
+sentencepiece==0.2.2
+misaki[zh]==0.9.4
+soundfile==0.14.0
+silero-vad==6.2.1
+sounddevice==0.5.5
+torch==2.13.0
+torchaudio==2.11.0
+pytest==9.1.1

@@ -231,7 +231,7 @@ def test_alembic_prefers_migration_database_url_on_isolated_database():
             assert result.returncode == 0, "Isolated shared-dev migration failed"
             engine = create_engine(migration_target)
             with engine.connect() as connection:
-                assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "20261130_0025"
+                assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "20261201_0026"
             assert admin.execute(
                 "SELECT 1 FROM pg_database WHERE datname = %s", (unused_name,)
             ).fetchone() is None

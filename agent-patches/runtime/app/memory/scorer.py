@@ -1,0 +1,140 @@
+"""Type-aware acceptance policy; scores remain useful supporting evidence."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+import re
+
+
+MEMORY_THRESHOLD = 4
+
+
+@dataclass(frozen=True, slots=True)
+class MemoryDecision:
+    total_score: int
+    should_store: bool
+    category: str = "core"
+    reason: str = "score"
+
+
+_REFUSE = re.compile(
+    r"(?:不要|別|别|不用|不准|不可|不可以|不想|不希望|不能).{0,8}"
+    r"(?:記住|记住|記下|记下|記錄|记录|保存|儲存|储存)|"
+    r"(?:do\s+not|don't|never)\s+(?:\w+\s+){0,3}(?:remember|store|save|record)|"
+    r"忘掉|忘記這|忘记这", re.I,
+)
+_REMEMBER = re.compile(
+    r"(?:^|[，,。！？!?；;\n])\s*"
+    r"(?:(?:請你|请你|請|请|麻煩你|麻煩|麻烦|我希望你|希望你|你幫我|幫我|帮我|幫忙|要|務必|一定要|please)\s*)*"
+    r"(?:記住|记住|記下|记下|remember\b)", re.I,
+)
+_UNCERTAIN_HEALTH = re.compile(r"好像|可能|不太確定|是不是|會不會|我猜|怀疑|懷疑")
+_DIAGNOSIS = re.compile(r"確診|确诊|診斷|诊断|罹患|患有")
+_DIAGNOSIS_UNCERTAINTY = re.compile(r"擔心|担心|懷疑|怀疑|疑慮|是否|是不是|會不會|可能|好像|不確定|不确定")
+_DIAGNOSIS_NEGATION = re.compile(r"(?:沒有|没有|尚未|還沒|还没|並未|并未|不是|否認|未)(?:被|曾|已|已經|正式|醫師|醫生|經|由|過)*$")
+
+
+def _diagnosis_qualifier(text: str, position: int) -> str:
+    # Scope uncertainty to the same clause: "擔心頭暈，已確診失智症" still
+    # asserts a diagnosis in the second clause and must not bypass the guard.
+    prefix = re.split(r"[，,。；;！？!?\n]", text[:position])[-1][-24:]
+    if _DIAGNOSIS_NEGATION.search(prefix):
+        return "negated"
+    return "uncertain" if _DIAGNOSIS_UNCERTAINTY.search(prefix) else "asserted"
+
+
+def ground_candidate(candidate: dict[str, Any], user_text: str) -> dict[str, Any]:
+    """Conservative safeguards in addition to the analyzer's evidence prompt."""
+    result = dict(candidate)
+    if candidate.get("sensitive") == "health":
+        asserted_source = any(_diagnosis_qualifier(user_text, match.start()) == "asserted"
+            for match in _DIAGNOSIS.finditer(user_text))
+        for match in _DIAGNOSIS.finditer(candidate["content"]):
+            qualifier = _diagnosis_qualifier(candidate["content"], match.start())
+            if qualifier == "asserted" and not asserted_source:
+                raise ValueError("A symptom mention cannot establish a medical diagnosis")
+            if qualifier == "uncertain":
+                if not _UNCERTAIN_HEALTH.search(user_text) and not _DIAGNOSIS_UNCERTAINTY.search(user_text):
+                    raise ValueError("A medical concern must be supported by the user's words")
+                result["confidence"] = "low"
+        if _UNCERTAIN_HEALTH.search(user_text):
+            result["confidence"] = "low"
+    return result
+
+
+def refuses_memory(text: str) -> bool:
+    """A conservative turn-level veto, evaluated only on the user's words."""
+    return bool(_REFUSE.search(text))
+
+
+def requests_memory(text: str) -> bool:
+    return not refuses_memory(text) and bool(_REMEMBER.search(text))
+
+
+def confirmation_response(text: str) -> str | None:
+    """Classify only whole, short acknowledgements; never infer story details."""
+    normalized = re.sub(r"[\s，,。.!！?？、]", "", text).casefold()
+    if normalized in {"是", "是的", "對", "沒錯", "對沒錯", "確定", "yes", "correct"}:
+        return "explicit"
+    if normalized in {"嗯", "嗯嗯", "哦", "喔", "好", "好的", "不記得", "我不記得",
+            "不確定", "不太確定", "記不清楚", "不知道", "我不知道", "想不起來"}:
+        return "ambiguous"
+    return None
+
+
+def memory_category(candidate: dict[str, Any]) -> str:
+    # A historical illness in a story is not a current health observation.
+    if candidate.get("type") == "life_story":
+        return "life_story"
+    if candidate.get("sensitive") == "health":
+        return "health"
+    if candidate.get("type") == "event":
+        return "episodic"
+    return "core"
+
+
+def _read_score(candidate: dict[str, Any], dimension: str) -> int:
+    try:
+        score = candidate[dimension]["score"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"Missing {dimension}.score") from exc
+    if type(score) is not int or not 0 <= score <= 2:
+        raise ValueError(
+            f"{dimension}.score must be an integer between 0 and 2"
+        )
+    return score
+
+
+def calculate_memory_score(candidate: dict[str, Any], *, source_text: str = "") -> MemoryDecision:
+    """Prioritize explicit requests and stable personal traits, never privacy bypasses.
+
+    Health/financial candidates retain the existing score rule; a request to
+    remember cannot grant consent or turn a weak health inference into evidence.
+    Confidence never changes the numeric score. Only clearly reported content
+    qualifies for the stable-trait shortcut.
+    """
+    scores = (
+        _read_score(candidate, "personalization"),
+        _read_score(candidate, "future_relevance"),
+        _read_score(candidate, "persistence"),
+    )
+    total_score = sum(scores)
+    category = memory_category(candidate)
+    if refuses_memory(source_text):
+        return MemoryDecision(total_score, False, category, "user_refused")
+    if not str(candidate.get("content", "")).strip():
+        return MemoryDecision(total_score, False, category, "invalid_content")
+    personal, future, persistence = scores
+    protected = candidate.get("sensitive") in {"health", "financial"}
+    if not protected and personal > 0 and requests_memory(source_text):
+        return MemoryDecision(total_score, True, category, "explicit_request")
+    if (not protected and category in {"core", "life_story"}
+            and candidate.get("confidence") == "high" and personal > 0
+            and persistence == 2):
+        return MemoryDecision(total_score, True, category, "stable_personal_information")
+    if (category == "episodic" and not protected and personal > 0 and future > 0
+            and persistence > 0 and candidate.get("event_time") is not None
+            and candidate.get("confidence") == "high"):
+        return MemoryDecision(total_score, True, category, "dated_relevant_event")
+    return MemoryDecision(total_score, personal > 0 and total_score >= MEMORY_THRESHOLD, category, "score")

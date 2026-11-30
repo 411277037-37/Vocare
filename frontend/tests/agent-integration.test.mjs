@@ -427,3 +427,21 @@ test('personal memory view loads the owner-scoped PostgreSQL endpoint',async()=>
  assert.ok(calls.some(call=>call.url.includes('/assistant/memories?senior_id=3')));
  assert.match(host.textContent,/目前還沒有整理好的記憶/);
 });
+
+test('speaking during playback triggers hands-free barge-in, pauses audio, and starts recording at once',async()=>{
+ const attempts=installMicrophone();
+ const players=[];let paused=0;
+ globalThis.Audio=class{constructor(){players.push(this);}pause(){paused++;} async play(){}};
+ // First 3 frames calibrate (~0.3s) during playback, next 3 frames (>=0.08) trigger barge-in (~0.3s), then stay quiet while recording.
+ installLevels([0.005,0.005,0.005,0.12,0.13,0.14,0.004,0.004,0.004]);
+ transcript=['明天下午三點提醒我吃藥','等等，我想改成四點'];
+ await mount();await click('開始說話');await click('說完了，開始辨識');await settle();
+ assert.equal(players.length,1);
+ await wait(900);
+ assert.ok(paused>=1,'playback should pause immediately on sustained user speech');
+ assert.ok(button('說完了，開始辨識'),'recording should start immediately after barge-in');
+ // Stream handoff reuses the monitor stream instead of opening a third mic stream.
+ assert.equal(attempts(),2);
+ await click('說完了，開始辨識');await settle();
+ assert.deepEqual(respondBodies().map(body=>body.message),['明天下午三點提醒我吃藥','等等，我想改成四點']);
+});

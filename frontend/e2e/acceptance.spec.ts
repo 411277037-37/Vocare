@@ -248,17 +248,12 @@ test("family care overview stays readable from desktop to 200 percent mobile tex
       expect(Math.abs(cards[2].top - cards[3].top)).toBeLessThanOrEqual(2);
     }
     if (viewport.width === 1440) {
-      const lowerCards = await overview.locator(".family-overview-lower").evaluate(element => {
-        const cards = [...element.querySelectorAll<HTMLElement>(":scope > .panel")];
-        return {
-          alignItems: getComputedStyle(element).alignItems,
-          gridAutoRows: getComputedStyle(element).gridAutoRows,
-          heights: cards.map(card => card.getBoundingClientRect().height),
-        };
-      });
-      expect(lowerCards.alignItems).toBe("start");
-      expect(lowerCards.gridAutoRows).toBe("max-content");
-      expect(lowerCards.heights[0]).not.toBe(lowerCards.heights[1]);
+      await expect.poll(() => overview.locator(".family-overview-lower").evaluate(element => {
+        const trend = element.querySelector(".fo-trend")!.getBoundingClientRect();
+        const today = element.querySelector(".fo-today")!.getBoundingClientRect();
+        const messages = element.querySelector(".fo-messages")!.getBoundingClientRect();
+        return Math.max(Math.abs(trend.top - today.top), Math.abs(trend.bottom - messages.bottom));
+      })).toBeLessThanOrEqual(1);
     }
   }
 
@@ -313,7 +308,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   }
   await expect(family.page.getByRole("button", { name: "查看今日飲水詳情", exact: true })).toContainText("500 ml");
   await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
-  await expect(family.page.getByRole("heading", { name: "最近七日健康與用藥趨勢", exact: true })).toBeVisible();
+  await expect(family.page.getByRole("heading", { name: "照護趨勢", exact: true })).toBeVisible();
   await expect(family.page.locator(".family-health-life-list article").filter({ hasText: "飲水" })).toContainText("500 ml");
   // Delay delivery of one REAL response. No endpoint or response body is mocked.
   await family.page.evaluate(() => {
@@ -672,7 +667,10 @@ test("family message center: scoped conversation, retry, contact management and 
   await page.getByRole("button", { name: "留言與聯絡", exact: true }).click();
   const center = page.locator(".family-message-center");
   await expect(center.getByRole("heading", { name: "留言與聯絡", exact: true })).toBeVisible();
+  await expect(center.getByText("一對一私人留言", { exact: true })).toBeVisible();
+  await center.locator(".family-conversation-privacy summary").click();
   await expect(center.getByText(/只包含您與.*其他家屬有各自獨立的留言串/)).toBeVisible();
+  await center.locator(".family-conversation-privacy summary").click();
   await expect(center.locator(".family-message-bubble.is-senior").filter({ hasText: "長者端真實留言" })).toBeVisible();
   await expect(center.locator(".family-message-bubble.is-mine").filter({ hasText: "家屬端真實留言" })).toBeVisible();
   await expect.poll(async () => {
@@ -728,7 +726,8 @@ test("family message center: scoped conversation, retry, contact management and 
   await contactCard.getByRole("button", { name: `與${longContactName}通話`, exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("heading")).toContainText(longContactName);
   await page.getByRole("button", { name: "取消", exact: true }).click();
-  await contactCard.getByRole("button", { name: "停用", exact: true }).click();
+  await contactCard.getByRole("button", { name: `${longContactName}的更多操作`, exact: true }).click();
+  await page.getByRole("menu", { name: `聯絡人操作：${longContactName}` }).getByRole("menuitem", { name: "停用", exact: true }).click();
   await expect(contactCard).toContainText("不會解除家屬帳號連結，也不會刪除留言或通話紀錄");
   await contactCard.getByRole("button", { name: "取消", exact: true }).click();
 
@@ -842,8 +841,8 @@ test("medication plans: authorized family edits and deactivates without deleting
   await expect(healthCenter.locator(".family-health-summary article")).toHaveCount(4);
   await expect(healthCenter.getByRole("heading", { name: "今日用藥", exact: true })).toBeVisible();
   await expect(healthCenter.getByRole("heading", { name: "今日生活回報", exact: true })).toBeVisible();
-  await expect(healthCenter.getByRole("heading", { name: "最近七日健康與用藥趨勢", exact: true })).toBeVisible();
-  await expect(healthCenter.locator(".family-health-chart article")).toHaveCount(7);
+  await expect(healthCenter.getByRole("heading", { name: "照護趨勢", exact: true })).toBeVisible();
+  await expect(healthCenter.locator(".care-chart-day")).toHaveCount(7);
   const plans = page.getByRole("region", { name: "有效用藥計畫" });
   await expect(plans.locator("article")).toHaveCount(1);
   await expect(plans).toContainText("08:00、23:59");

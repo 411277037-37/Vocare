@@ -1,205 +1,190 @@
-.account-menu-family:has(+ .app-shell .family-message-center) { position:absolute; }
+.account-menu-family:has(+ .app-shell .family-message-center) { position: absolute; }
+/* 11-30: the page uses the shared family backdrop (今日總覽 gradient and window-light picture, family-overview.css). */
 .family-message-center {
-  --family-message-blue:var(--family-theme-primary,#427a99);
-  --family-message-blue-dark:var(--family-theme-primary-dark,#2f5f78);
-  --family-message-mist:var(--family-theme-primary-soft,#eef4f6);
-  --family-message-sage:var(--family-theme-sage,#e5efe9);
-  --family-message-ink:var(--family-theme-ink,#243e52);
-  --family-message-muted:var(--family-theme-muted,#566d79);
-  --family-message-line:var(--family-theme-line,#dce5e8);
-  --family-message-inset:clamp(14px,2vw,22px);
-  container:family-messages / inline-size;
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  min-width:0;
-  color:var(--family-message-ink);
+  --family-message-ink: #292d30;
+  --family-message-muted: #6b6f73;
+  --family-message-line: #e5e7e8;
+  --family-message-action: #353638;
+  --family-message-stage-height: clamp(560px, calc(100svh - 230px), 740px);
+  container: family-messages / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 22px;
+  color: var(--family-message-ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
-.family-message-heading { padding:4px 2px; }
-.family-message-heading h1 { margin:0 0 6px; font-size:clamp(1.9rem,2.7vw,2.6rem); line-height:1.16; overflow-wrap:anywhere; }
-.family-message-heading p { max-width:36em; margin:0; color:var(--family-message-muted); line-height:1.55; }
-.family-message-layout { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:18px; }
-.family-message-center .panel { border-color:var(--family-message-line); border-radius:24px; background:#fff; box-shadow:var(--family-theme-shadow,0 13px 31px rgba(55,76,88,.07)); }
-.family-conversation { min-width:0; padding:0; overflow:hidden; display:flex; flex-direction:column; }
-.family-conversation-header { min-width:0; padding:var(--family-message-inset); border-bottom:1px solid var(--family-message-line); display:grid; grid-template-columns:42px minmax(0,1fr); gap:12px; align-items:start; }
-.family-conversation-header > span { width:42px; height:42px; border-radius:14px; display:grid; place-items:center; background:var(--family-message-mist); color:var(--family-message-blue-dark); }
-.family-conversation-header > span svg { width:22px; height:22px; }
-.family-message-center :is(.family-conversation-header, .family-contact-hub > header) h2 { margin:0; font-size:1.3rem; line-height:1.25; overflow-wrap:anywhere; }
-.family-conversation-header p { margin:5px 0 0; color:var(--family-message-muted); font-size:.9rem; line-height:1.55; overflow-wrap:anywhere; }
-.family-conversation-header p svg { display:inline-block; width:15px; height:15px; vertical-align:-2px; }
-.family-message-center .family-message-history-shell { min-width:0; min-height:0; position:relative; }
-.family-message-history { min-width:0; min-height:clamp(230px,31svh,300px); max-height:clamp(290px,44svh,520px); overflow-y:auto; overscroll-behavior:contain; padding:12px var(--family-message-inset) 18px; background:#f4f7f8; }
-.family-message-history:focus-visible { outline:3px solid #315f78; outline-offset:-4px; }
-.family-message-older { min-height:42px; margin:0 auto 16px; border:1px solid #b8ccd5; border-radius:13px; padding:0 15px; display:block; background:white; color:var(--family-message-blue-dark); }
-.family-message-center .family-message-latest { min-height:42px; position:absolute; right:16px; bottom:14px; z-index:2; border:1px solid #abc3ce; border-radius:999px; padding:0 14px; display:inline-flex; align-items:center; gap:7px; background:#fff; color:var(--family-message-blue-dark); box-shadow:0 7px 20px rgba(55,76,88,.16); }
-.family-message-center .family-message-latest svg { width:18px; height:18px; }
-.family-message-entry { min-width:0; }
-.family-message-date { margin:12px 0; display:flex; align-items:center; gap:10px; color:var(--family-message-muted); font-size:var(--font-size-helper); text-align:center; }
-.family-message-date::before,.family-message-date::after { content:""; height:1px; flex:1; background:var(--family-message-line); }
-.family-message-bubble { width:fit-content; max-width:min(88%,40rem); margin:8px 0; padding:10px 14px; border:1px solid var(--family-message-line); border-radius:18px 18px 18px 6px; background:#fff; }
-.family-message-bubble.is-mine { margin-left:auto; border-color:transparent; border-radius:18px 18px 6px 18px; background:var(--family-message-mist); }
-.family-message-bubble header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:3px 12px; color:#486575; font-size:.9rem; overflow-wrap:anywhere; }
-.family-message-bubble time,.family-message-bubble small { color:var(--family-message-muted); font-size:var(--font-size-helper); }
-.family-message-bubble p { margin:6px 0 0; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
-.family-message-bubble small { display:block; margin-top:5px; text-align:right; }
-.family-message-empty { min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#4d5f6b; }
-.family-message-empty svg { width:48px; height:48px; margin-bottom:12px; padding:12px; border-radius:16px; background:var(--family-message-mist); color:var(--family-message-blue); }
-.family-message-empty p { max-width:28rem; margin:7px 0 0; line-height:1.55; }
-.family-message-composer { min-width:0; padding:14px var(--family-message-inset) 16px; border-top:1px solid var(--family-message-line); background:#fff; }
-.family-message-composer label { display:block; margin-bottom:7px; }
-.family-message-composer textarea { width:100%; min-height:72px; max-height:152px; resize:none; overflow-y:hidden; border:1px solid #b8cbd4; border-radius:16px; padding:13px 14px; background:white; line-height:1.55; }
-.family-message-composer textarea:focus { outline:3px solid rgba(66,122,153,.22); border-color:var(--family-message-blue); }
-.family-message-composer-meta { margin-top:9px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; }
-.family-message-composer-meta small { color:#52616b; }
-.family-message-composer button { min-height:46px; max-width:100%; border:0; border-radius:12px; padding:6px 14px; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--family-message-blue-dark); color:#fff; }
-.family-message-composer button:disabled { background:var(--family-message-mist); color:var(--family-message-muted); cursor:not-allowed; }
-.family-message-composer > p[role="alert"] { margin:9px 0 0; color:#824941; }
-.family-message-state { min-height:260px; margin:20px; padding:20px; border-radius:18px; display:flex; align-items:center; justify-content:center; gap:13px; background:var(--family-message-mist); }
-.family-message-state.is-error,.family-message-refresh-error { background:#fbefec; color:#73443f; }
-.family-message-state > svg { flex:0 0 auto; width:42px; height:42px; padding:10px; border-radius:14px; background:white; color:var(--family-message-blue-dark); }
-.family-message-state p { margin:3px 0 0; color:#52616b; }
-.family-message-state button,.family-message-center .family-contact-notice button { min-height:40px; margin-top:9px; border:1px solid #b8ccd5; border-radius:11px; padding:0 12px; background:white; color:var(--family-message-blue-dark); }
-.family-message-center .family-contact-notice.is-error { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
-.family-message-center .family-contact-notice.is-error button { margin-top:0; }
-.family-message-refresh-error { margin:12px 20px 0; padding:10px 12px; border-radius:13px; display:flex; gap:8px; align-items:center; }
-.family-message-refresh-error svg { flex:0 0 auto; width:20px; }
-.family-message-side { min-width:0; }
-.family-message-center :where(button,summary):focus-visible { outline:3px solid #315f78; outline-offset:3px; }
-
-.family-message-center .family-contact-hub { min-width:0; margin:0; padding:var(--family-message-inset); }
-.family-message-center .family-contact-hub > header { display:grid; justify-items:start; gap:8px; }
-.family-message-center .family-contact-hub > header p { margin:0; color:var(--family-message-muted); font-size:.9rem; line-height:1.55; }
-.family-message-center :where(.family-contact-demo, .family-contact-tabs button, .family-contact-toolbar button, .family-contact-card footer button) {
-  min-width:0;
-  min-height:44px;
-  max-width:100%;
-  padding:6px 10px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  border:1px solid var(--family-message-line);
-  border-radius:12px;
-  background:#fff;
-  color:var(--family-message-blue-dark);
-  text-align:center;
-  overflow-wrap:anywhere;
+.family-message-heading { padding: 4px 2px; }
+.family-message-heading h1 { margin: 0 0 8px; color: var(--family-message-ink); font-size: clamp(1.9rem, 2.7vw, 2.5rem); font-weight: var(--font-weight-action); line-height: 1.3; }
+.family-message-heading p { margin: 0; color: var(--family-message-muted); font-size: 1rem; line-height: 1.6; }
+.family-message-layout { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 20px; }
+.family-message-center .panel { min-width: 0; margin: 0; padding: 0; border: 1px solid var(--family-message-line); border-radius: 12px; background: #fff; box-shadow: none; }
+.family-message-center .family-conversation { height: var(--family-message-stage-height); min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.family-conversation-header { position: relative; z-index: 2; flex: 0 0 auto; min-width: 0; min-height: 78px; padding: 16px 22px; display: grid; grid-template-columns: 42px minmax(0, 1fr) 44px; gap: 12px; align-items: center; border-bottom: 1px solid var(--family-message-line); background: #fff; }
+.family-message-center .family-conversation-avatar { width: 42px; height: 42px; border-radius: 50%; background: #eeeef0; color: #575c62; font-size: 1.1rem; }
+.family-conversation-header h2 { margin: 0; color: var(--family-message-ink); font-size: 1.125rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.family-conversation-header > div > p { margin: 3px 0 0; color: var(--family-message-muted); font-size: .8125rem; line-height: 1.5; }
+.family-conversation-privacy { justify-self: end; }
+.family-conversation-privacy summary { width: 44px; height: 44px; display: grid; place-items: center; list-style: none; border-radius: 50%; color: #73787c; cursor: pointer; }
+.family-conversation-privacy summary::-webkit-details-marker { display: none; }
+.family-conversation-privacy summary svg { width: 19px; height: 19px; }
+.family-conversation-privacy[open] summary, .family-conversation-privacy summary:hover { background: #f3f4f4; color: #45494d; }
+.family-conversation-privacy > p { position: absolute; top: calc(100% - 4px); right: 16px; z-index: 4; width: min(310px, calc(100% - 32px)); margin: 0; padding: 14px 16px; border: 1px solid #dadddf; border-radius: 8px; background: #fff; color: #62676b; font-size: .875rem; line-height: 1.7; box-shadow: 0 3px 12px rgba(35, 38, 42, .06); }
+.family-conversation-privacy > p svg { display: inline; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
+.family-message-history-shell { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.family-message-history { flex: 1 1 0; min-width: 0; min-height: 0; height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 24px 18px; background: #fff; }
+.family-message-history:focus-visible { outline: 2px solid #80868b; outline-offset: -4px; }
+.family-message-older { min-height: 44px; margin: 0 auto 12px; padding: 8px 14px; display: block; border: 1px solid var(--family-message-line); border-radius: 7px; background: #fff; color: #60656a; font-size: .875rem; cursor: pointer; }
+.family-message-latest { position: absolute; right: 18px; bottom: 14px; z-index: 1; min-height: 44px; padding: 8px 14px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #dadddf; border-radius: 22px; background: #fff; color: #50565b; font-size: .875rem; box-shadow: 0 2px 8px rgba(35, 38, 42, .07); cursor: pointer; }
+.family-message-latest svg { width: 17px; height: 17px; }
+.family-message-entry { min-width: 0; }
+.family-message-date { margin: 12px 0 10px; color: var(--family-message-muted); font-size: .8125rem; font-weight: 500; line-height: 1.5; text-align: center; }
+.family-message-bubble { width: fit-content; max-width: 75%; margin: 6px 0 12px; }
+.family-message-bubble.is-mine { margin-left: auto; }
+.family-message-bubble > p { width: fit-content; max-width: 100%; margin: 0; padding: 10px 15px; border: 0; border-radius: 18px 18px 18px 5px; background: #f0f1f2; color: var(--family-message-ink); font-size: 1rem; font-weight: 500; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: none; }
+.family-message-bubble.is-mine > p { margin-left: auto; border-radius: 18px 18px 5px 18px; background: #353638; color: #fff; }
+.family-message-stamp { margin: 5px 3px 0; display: flex; align-items: baseline; gap: 7px; color: var(--family-message-muted); font-size: .8125rem; font-weight: 450; line-height: 1.5; }
+.family-message-stamp small { color: inherit; font-size: inherit; font-weight: inherit; }
+.family-message-bubble.is-mine .family-message-stamp { justify-content: flex-end; }
+.family-message-empty { min-height: 260px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #62676b; text-align: center; }
+.family-message-empty > svg { width: 28px; height: 28px; margin-bottom: 4px; color: #858a8e; }
+.family-message-empty strong { font-size: 1rem; font-weight: 650; }
+.family-message-empty p { max-width: 26rem; margin: 0; font-size: .9375rem; line-height: 1.6; }
+.family-message-composer { flex: 0 0 auto; min-width: 0; padding: 14px 20px; border-top: 1px solid var(--family-message-line); background: #fff; }
+.family-message-input-row { min-width: 0; padding: 4px; display: flex; align-items: flex-end; gap: 4px; border: 1px solid #dadddf; border-radius: 27px; background: #fff; }
+.family-message-input-row:focus-within { border-color: #91979c; outline: 2px solid #e7e9ea; outline-offset: 1px; }
+.family-message-composer textarea { display: block; flex: 1; width: 100%; min-width: 0; min-height: calc(1.5em + 20px); max-height: 152px; padding: 10px 12px; border: 0; border-radius: 22px; background: transparent; color: var(--family-message-ink); font: inherit; font-size: 1rem; line-height: 1.5; resize: none; overflow-y: hidden; outline: none; }
+.family-message-composer textarea::placeholder { color: #707579; opacity: 1; }
+.family-message-composer button[type="submit"] { flex: 0 0 auto; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #353638; color: #fff; cursor: pointer; }
+.family-message-composer button[type="submit"] svg { width: 22px; height: 22px; stroke-width: 2; }
+.family-message-composer button[type="submit"]:disabled { background: #eef0f1; color: #93989c; cursor: not-allowed; }
+.family-message-count { margin: 7px 12px 0; display: block; color: var(--family-message-muted); font-size: .8125rem; font-weight: 450; text-align: right; }
+.family-message-composer > p[role="alert"] { margin: 10px 4px 0; color: #a34e4e; font-size: .875rem; line-height: 1.6; }
+.family-message-state { flex: 1; min-height: 250px; margin: 18px; padding: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 8px; background: #f8f8f8; }
+.family-message-state > svg { flex: 0 0 auto; width: 24px; height: 24px; color: #7b8084; }
+.family-message-state strong { font-size: 1rem; font-weight: 650; }
+.family-message-state p { margin: 5px 0 0; color: var(--family-message-muted); font-size: .9375rem; line-height: 1.6; }
+.family-message-state button { min-height: 44px; margin-top: 10px; padding: 6px 12px; border: 1px solid #dadddf; border-radius: 6px; background: #fff; color: #50565b; cursor: pointer; }
+.family-message-state.is-error, .family-message-refresh-error { background: #fff8f8; color: #a34e4e; }
+.family-message-refresh-error { flex: 0 0 auto; margin: 10px 20px 0; padding: 10px 12px; display: flex; align-items: center; gap: 8px; border-radius: 7px; font-size: .875rem; line-height: 1.6; }
+.family-message-refresh-error > svg { flex: 0 0 auto; width: 18px; height: 18px; }
+.family-message-side { min-width: 0; }
+.family-message-center .family-contact-hub { height: var(--family-message-stage-height); min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.family-message-center .family-contact-hub > header { flex: 0 0 auto; min-width: 0; padding: 18px 18px 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.family-message-center .family-contact-hub h2 { margin: 0; color: var(--family-message-ink); font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+.family-contact-heading-actions { display: flex; align-items: center; gap: 3px; }
+.family-message-center .family-contact-add { min-height: 44px; padding: 6px 7px; display: inline-flex; align-items: center; gap: 4px; border: 0; border-radius: 6px; background: #fff; color: #464c51; font-size: .875rem; font-weight: 550; white-space: nowrap; cursor: pointer; }
+.family-contact-add svg { width: 16px; height: 16px; }
+.family-message-center .family-contact-demo { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--family-message-line); border-radius: 50%; background: #fff; color: #555b60; cursor: pointer; }
+.family-contact-demo > svg { width: 18px; height: 18px; }
+.family-contact-demo-notice { flex: 0 0 auto; margin: 0; padding: 0 20px 14px; color: var(--family-message-muted); font-size: .875rem; font-weight: 450; line-height: 1.6; }
+.family-message-center .family-contact-tabs { flex: 0 0 auto; min-width: 0; margin: 0 20px; padding: 0; display: flex; gap: 24px; border: 0; border-bottom: 1px solid var(--family-message-line); border-radius: 0; background: none; }
+.family-message-center .family-contact-tabs button { position: relative; min-height: 46px; padding: 10px 2px 12px; border: 0; border-radius: 0; background: none; color: var(--family-message-muted); font-size: 1rem; font-weight: 550; cursor: pointer; }
+.family-message-center .family-contact-tabs button[aria-selected="true"] { color: #353638; }
+.family-message-center .family-contact-tabs button[aria-selected="true"]::after { position: absolute; bottom: -1px; right: 0; left: 0; height: 2px; background: #53575b; content: ""; }
+.family-message-center .family-contact-hub > [role="tabpanel"] { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.family-message-center .family-contact-hub > [role="tabpanel"][hidden] { display: none; }
+.family-message-center .family-contact-list, .family-message-center .family-call-records { flex: 1; min-width: 0; min-height: 0; padding: 0 20px; overflow-y: auto; overscroll-behavior: contain; }
+.family-message-center .family-contact-card { min-width: 0; padding: 16px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid var(--family-message-line); border-radius: 0; background: #fff; }
+.family-message-center .family-contact-card:last-child { border-bottom: 0; }
+.family-message-center .family-contact-card > header { min-width: 0; display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 10px; }
+.family-message-center .family-contact-card > header > span, .family-call-avatar { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #f0f1f2; color: #61676c; font-size: 1rem; font-weight: 600; }
+.family-contact-identity { min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px; }
+.family-message-center .family-contact-identity h3 { margin: 0; color: var(--family-message-ink); font-size: 1rem; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.family-contact-identity > p { margin: 0; color: var(--family-message-muted); font-size: .8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.family-message-center .family-contact-phone { margin: 4px 0 0; color: #666c71; font-size: 1rem; font-weight: 450; line-height: 1.5; overflow-wrap: anywhere; }
+.family-contact-badges { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.family-contact-favorite { display: inline-flex; align-items: center; color: #73787c; }
+.family-contact-favorite > svg { width: 13px; height: 13px; fill: currentColor; }
+.family-contact-badges .is-emergency { color: #6a7075; font-size: .8rem; line-height: 1.5; }
+.family-contact-row-actions { display: flex; align-items: center; gap: 3px; }
+.family-message-center .family-contact-call, .family-message-center .family-contact-more { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--family-message-line); border-radius: 50%; background: #fff; color: #4f555a; cursor: pointer; }
+.family-message-center .family-contact-more { border-color: transparent; }
+.family-contact-row-actions svg { width: 18px; height: 18px; }
+.family-message-center .family-contact-call:hover, .family-message-center .family-contact-more:hover, .family-message-center .family-contact-demo:hover, .family-message-center .family-contact-add:hover { background: #f3f4f4; }
+.family-message-center button:disabled { cursor: not-allowed; }
+.family-contact-heading-actions button:disabled, .family-contact-more:disabled { opacity: .55; }
+.family-contact-confirm { grid-column: 1 / -1; padding: 14px; border: 1px solid #eed9d9; border-radius: 7px; background: #fffafa; }
+.family-contact-confirm p { margin: 0 0 10px; color: #8e4b4b; font-size: .875rem; line-height: 1.6; }
+.family-contact-confirm .confirm-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.family-contact-confirm button { min-height: 44px; padding: 8px 12px; border: 1px solid #dedfe1; border-radius: 6px; background: #fff; color: #555b60; font-size: .875rem; cursor: pointer; }
+.family-contact-confirm button:last-child { border-color: #dfc6c6; color: #b45353; }
+.family-contact-more-menu { position: fixed; z-index: 180; padding: 6px; border: 1px solid #dddfe1; border-radius: 8px; background: #fff; color: #292d30; box-shadow: 0 4px 18px rgba(35, 38, 42, .1); font-family: var(--font-vocare-sans, sans-serif); font-weight: 500; }
+.family-contact-more-menu button { width: 100%; min-height: 44px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 5px; background: #fff; color: #464c51; font: inherit; font-size: 1rem; line-height: 1.5; text-align: left; cursor: pointer; }
+.family-contact-more-menu button > svg { flex: 0 0 auto; width: 17px; height: 17px; }
+.family-contact-more-menu button:hover, .family-contact-more-menu button:focus-visible { background: #f1f2f3; }
+.family-contact-more-menu button:focus-visible { outline: 2px solid #8a9095; outline-offset: -2px; }
+.family-contact-more-menu button.is-danger { color: #b45353; }
+.family-contact-more-menu button:disabled { opacity: .5; cursor: not-allowed; }
+.family-message-center .family-call-record { min-width: 0; padding: 16px 0; display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 10px; border: 0; border-bottom: 1px solid var(--family-message-line); border-radius: 0; background: #fff; }
+.family-call-record:last-child { border-bottom: 0; }
+.family-call-record > div { min-width: 0; }
+.family-call-record header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
+.family-call-record header strong { color: var(--family-message-ink); font-size: 1rem; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.family-call-record .family-call-status { color: #6b6f73; font-size: .8125rem; font-weight: 450; line-height: 1.5; }
+.family-call-record .family-call-status.is-failed { color: #b45353; }
+.family-call-record p { margin: 5px 0; color: #6b6f73; font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.family-call-record time { display: block; color: #6b6f73; font-size: .8125rem; line-height: 1.5; }
+.family-message-center .family-contact-toolbar { flex: 0 0 auto; min-width: 0; padding: 14px 20px 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.family-contact-toolbar h3 { margin: 0; color: #62686d; font-size: .875rem; font-weight: 550; }
+.family-contact-toolbar small { color: #6b6f73; font-size: .8125rem; font-weight: 450; }
+.family-contact-action { flex: 0 0 auto; min-height: 44px; margin: 10px 20px; padding: 8px 12px; border: 1px solid #dedfe1; border-radius: 6px; background: #fff; color: #555b60; font-size: .875rem; cursor: pointer; }
+.family-message-center .family-contact-notice { flex: 0 0 auto; margin: 12px 20px; padding: 12px; border-radius: 6px; background: #f7f8f8; color: #62686d; font-size: .9375rem; line-height: 1.6; }
+.family-contact-notice p { margin: 0; }
+.family-message-center .family-contact-notice.is-error { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: #fff7f7; color: #a34e4e; }
+.family-contact-notice button { min-height: 44px; padding: 8px 10px; border: 1px solid #e0d2d2; border-radius: 6px; background: #fff; color: #a34e4e; cursor: pointer; }
+.family-contact-edit-shell { flex: 1; min-width: 0; min-height: 0; padding: 18px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.family-message-center .contact-editor { margin: 0; padding: 0; gap: 13px; }
+.family-message-center .contact-editor h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 650; }
+.family-message-center .contact-editor label { font-size: .9375rem; font-weight: 550; line-height: 1.5; }
+.family-message-center .contact-editor input:not([type=checkbox]) { min-height: 44px; padding: 9px 11px; border: 1px solid #dadddf; border-radius: 7px; background: #fff; color: var(--family-message-ink); font-size: 1rem; }
+.family-message-center .contact-editor input[type=checkbox] { width: 20px; height: 20px; accent-color: #53585d; }
+.family-message-center .contact-editor .contact-field-hint, .family-message-center .contact-editor .contact-field-error { font-size: .8125rem; }
+.family-message-center .contact-editor .contact-field-hint { color: #6b6f73; }
+.family-message-center .contact-editor .contact-field-error, .family-message-center .contact-editor p[role=alert] { color: #b45353; }
+.family-message-center .contact-editor .primary-wide, .family-message-center .contact-editor .secondary-wide { min-height: 44px; padding: 9px 14px; border: 1px solid #dadddf; border-radius: 7px; background: #fff; color: #50565b; font-size: .9375rem; font-weight: 550; }
+.family-message-center .contact-editor .primary-wide { border-color: #353638; background: #353638; color: #fff; }
+.family-message-center :where(button, summary, input, [tabindex]):focus-visible { outline: 2px solid #7b838a; outline-offset: 3px; }
+.family-message-center .family-message-sr-only, .family-message-center .family-message-composer > label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* The shared call dialog adopts this page's palette only while the messaging page is present. */
+body:has(.family-message-center) .call-overlay { z-index: 200; background: rgba(35, 38, 42, .32); backdrop-filter: none; }
+body:has(.family-message-center) .contact-call-dialog { border: 1px solid #e5e7e8; border-radius: 14px; background: #fff; color: #292d30; box-shadow: 0 8px 26px rgba(35, 38, 42, .1); }
+body:has(.family-message-center) .contact-call-dialog :is(h2, h3, .call-status, .demo-duration) { color: #292d30; }
+body:has(.family-message-center) .contact-call-dialog :is(.dialog-close, .call-face, .contact-list > button > span) { background: #f0f1f2; color: #555b60; box-shadow: none; animation: none; }
+body:has(.family-message-center) .contact-call-dialog :is(.call-demo-info, .call-demo-note, .call-count, .contact-list small, .call-saved) { color: #6b6f73; }
+body:has(.family-message-center) .contact-call-dialog :is(.call-tabs, .contact-list > button) { border-radius: 0; background: #fff; }
+body:has(.family-message-center) .contact-call-dialog .call-tabs { gap: 20px; padding: 0; border-bottom: 1px solid #e5e7e8; }
+body:has(.family-message-center) .contact-call-dialog .call-tabs button { min-height: 46px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: #6b6f73; font-size: 1rem; box-shadow: none; }
+body:has(.family-message-center) .contact-call-dialog .call-tabs button[aria-pressed="true"] { border-bottom-color: #53585d; color: #353638; }
+body:has(.family-message-center) .contact-call-dialog .contact-list > button { border-bottom: 1px solid #e5e7e8; color: #292d30; }
+body:has(.family-message-center) .contact-call-dialog .contact-list > button:hover { background: #f8f8f8; }
+body:has(.family-message-center) .contact-call-dialog .contact-list .call-go { border: 1px solid #e5e7e8; background: #fff; color: #53585d; box-shadow: none; }
+body:has(.family-message-center) .contact-call-dialog .call-favorite { border-radius: 4px; background: #f0f1f2; color: #6b6f73; }
+body:has(.family-message-center) .contact-call-dialog :is(.primary-wide, .call-add, .call-confirm-button, .call-answer) { min-height: 48px; border: 1px solid #353638; border-radius: 8px; background: #353638; color: #fff; font-size: 1rem; box-shadow: none; }
+body:has(.family-message-center) .contact-call-dialog :is(.primary-wide, .call-add, .call-confirm-button, .call-answer):hover { background: #45484b; box-shadow: none; transform: none; }
+body:has(.family-message-center) .contact-call-dialog .secondary-wide { min-height: 48px; border: 1px solid #e5e7e8; border-radius: 8px; background: #fff; color: #555b60; font-size: 1rem; }
+body:has(.family-message-center) .contact-call-dialog :is(.call-hangup, .call-confirm-button.is-urgent) { border-color: #e7cfcf; background: #fff8f8; color: #b45353; }
+body:has(.family-message-center) .contact-call-dialog :focus-visible { outline-color: #7b838a; }
+@container family-messages (min-width: 54rem) {
+  .family-message-layout { grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr); }
 }
-.family-message-center :is(.family-contact-demo, .family-contact-tabs button, .family-contact-toolbar button, .family-contact-card footer button, .family-message-composer button) > svg {
-  flex:none;
-  width:18px;
-  height:18px;
+@media (min-width: 921px) {
+  .family-message-heading { padding-inline-end: 54px; }
 }
-.family-message-center .family-contact-demo { margin-top:4px; padding-inline:12px; background:var(--family-message-blue-dark); border-color:transparent; color:#fff; }
-.family-message-center .family-contact-demo:hover { background:#203e53; }
-.family-message-center .family-contact-tabs { margin:16px 0 12px; padding:4px; border-radius:15px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; background:#edf2f3; }
-.family-message-center .family-contact-tabs button { flex-wrap:wrap; border:0; border-radius:11px; background:transparent; color:#536c7a; }
-.family-message-center .family-contact-tabs button[aria-selected="true"] { background:white; color:var(--family-message-blue-dark); box-shadow:0 4px 12px rgba(55,76,88,.08); }
-.family-message-center .family-contact-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-.family-message-center #family-contact-panel > .family-contact-toolbar { justify-content:flex-end; }
-.family-message-center .family-contact-toolbar h3 { margin:0; }
-.family-message-center .family-contact-action { min-height:44px; margin-top:10px; border:1px solid var(--family-message-line); border-radius:12px; padding:4px 12px; background:white; color:var(--family-message-blue-dark); }
-.family-message-center .family-contact-list,.family-message-center .family-call-records { min-width:0; display:flex; flex-direction:column; gap:10px; }
-.family-message-center .family-contact-list:focus-visible,.family-message-center .family-call-records:focus-visible { outline:3px solid #315f78; outline-offset:2px; }
-.family-message-center .family-contact-card { min-width:0; padding:12px; border:1px solid var(--family-message-line); border-radius:16px; background:#f8fafb; }
-.family-message-center .family-contact-card > header { display:grid; grid-template-columns:38px minmax(0,1fr); align-items:start; gap:10px; }
-.family-message-center .family-contact-card > header > span { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:var(--family-message-mist); color:var(--family-message-blue-dark); }
-.family-message-center .family-contact-card h3 { margin:0; font-size:1rem; line-height:1.35; overflow-wrap:anywhere; }
-.family-message-center .family-contact-card p { overflow-wrap:anywhere; }
-.family-message-center .family-contact-identity { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
-.family-message-center .family-contact-identity p { margin:0; color:var(--family-message-muted); font-size:1rem; }
-.family-message-center .family-contact-card .family-contact-phone { margin:3px 0 0; color:#345a70; font-variant-numeric:tabular-nums; line-height:1.4; }
-.family-message-center .family-contact-badges { display:inline-flex; flex-wrap:wrap; gap:5px; }
-.family-message-center .family-contact-badges span { padding:2px 10px; border-radius:999px; background:var(--family-message-sage); color:#4c6b58; font-size:1rem; line-height:1.5; }
-.family-message-center .family-contact-badges span.is-emergency { background:#f6e8df; color:#815d48; }
-.family-message-center .family-contact-card footer { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
-.family-message-center .family-contact-card footer button { flex:1 1 auto; font-size:1rem; }
-.family-message-center .family-contact-card footer .family-contact-call { background:var(--family-message-mist); border-color:transparent; }
-.family-message-center .family-contact-card footer button.is-danger { color:#824941; }
-.family-message-center :is(.family-contact-toolbar, .family-contact-card footer) button:hover { border-color:#abc3ce; }
-.family-message-center .family-contact-confirm { margin-top:10px; padding:11px; border-radius:13px; background:#fbefec; }
-.family-message-center .family-contact-confirm p { margin:0 0 8px; color:#73443f; }
-.family-message-center .family-call-record { min-width:0; padding:12px; border:1px solid #dce5e8; border-radius:15px; background:#fafbf9; }
-.family-message-center .family-call-record header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 10px; }
-.family-message-center .family-call-record p { margin:6px 0 0; color:#607582; line-height:1.45; }
-.family-message-center .family-call-record time { color:#6e7f89; font-size:var(--font-size-helper); }
-.family-message-center .family-call-demo-tag { display:inline-block; margin-right:6px; padding:3px 7px; border-radius:999px; background:#f6eadc; color:#805e36; font-size:var(--font-size-helper); }
-.family-message-center .family-contact-notice { padding:12px; border-radius:13px; background:var(--family-message-mist); color:#586f7d; }
-.family-message-center .family-contact-notice.is-error { background:#fbefec; color:#73443f; }
-.family-message-center .family-contact-hub .contact-editor { margin:12px 0 0; padding:14px; border:1px solid #dce5e8; border-radius:16px; background:#f8faf9; }
-.family-message-center .family-contact-hub .contact-editor h3 { margin:0; }
-
-@container family-messages (min-width:48rem) {
-  .family-message-layout { grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr); }
-  .family-message-center .family-contact-list,.family-message-center .family-call-records { max-height:min(52svh,510px); overflow:auto; overscroll-behavior:contain; }
+@media (max-width: 920px) {
+  .family-portal:has(.family-message-center) > .family-sidebar { padding-inline-end: 84px; }
+  .family-portal:has(.family-message-center) > .family-sidebar nav { min-width: 0; overflow-x: auto; padding: 3px; }
 }
-@media (min-width:921px) {
-  .family-message-heading { padding-inline-end:54px; }
-}
-@media (max-width:920px) {
-  .family-portal:has(.family-message-center) > .family-sidebar { padding-inline-end:84px; }
-  .family-portal:has(.family-message-center) > .family-sidebar nav { min-width:0; overflow-x:auto; padding:3px; }
-}
-@media (max-width:560px) {
-  .family-message-center { gap:14px; }
-  .family-message-layout { gap:14px; }
-  .family-message-bubble { max-width:94%; }
-}
-
-/* ---------- 11-28 polish (chat and contact-list conventions) ---------- */
-/* Messages: mine dark on the right, the senior's white on the left; names (the title already says whose thread) kept for
- * screen readers only; time and 已讀 small under the words. */
-.family-message-center .family-message-history { background:#f5f7f9; }
-.family-message-center .family-message-date { font-size:1rem; }
-.family-message-center .family-message-bubble { max-width:min(78%,34rem); padding:10px 16px 8px; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:10px; border-color:#e3e8ee; border-radius:20px 20px 20px 6px; background:#fff; color:#1d2b3a; box-shadow:0 1px 2px rgba(23,44,61,.05); }
-.family-message-center .family-message-bubble.is-mine { border-color:transparent; border-radius:20px 20px 6px 20px; background:var(--family-message-blue-dark); color:#fff; box-shadow:0 4px 12px rgba(23,44,61,.12); }
-.family-message-center .family-message-bubble p { grid-column:1 / -1; grid-row:1; margin:0; font-size:1.05rem; line-height:1.6; }
-.family-message-center .family-message-bubble header { grid-column:1 / -1; grid-row:2; margin-top:4px; justify-content:flex-start; font-size:1rem; }
-.family-message-center .family-message-bubble.is-mine header { grid-column:1; justify-content:flex-end; }
-.family-message-center .family-message-bubble header strong { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
-.family-message-center .family-message-bubble time, .family-message-center .family-message-bubble small { color:#5d6978; font-size:1rem; }
-.family-message-center .family-message-bubble.is-mine :is(time, small) { color:rgba(255,255,255,.78); }
-.family-message-center .family-message-bubble small { grid-column:2; grid-row:2; margin-top:4px; }
-/* Composer: one row — the words, then the send key beside them; the count under the box. */
-.family-message-center .family-message-composer { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:6px 10px; }
-.family-message-center .family-message-composer label { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
-.family-message-center .family-message-composer textarea { grid-column:1; grid-row:1; min-height:56px; border-color:#cfd8e1; border-radius:18px; font-size:1.05rem; }
-.family-message-center .family-message-composer-meta { display:contents; }
-.family-message-center .family-message-composer-meta small { grid-column:1; grid-row:2; padding-left:8px; color:#5d6978; font-size:1rem; }
-.family-message-center .family-message-composer button[type="submit"] { grid-column:2; grid-row:1; min-height:56px; padding:0 20px; border-radius:18px; font-size:1.05rem; }
-.family-message-center .family-message-composer > p[role="alert"] { grid-column:1 / -1; }
-/* Contacts: a white row — initial, name line, phone — with the green call key on the right; quiet 編輯／停用 below. */
-.family-message-center .family-contact-card { padding:14px 14px 8px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px; border-color:#e3e8ee; border-radius:18px; background:#fff; }
-.family-message-center .family-contact-card > header { grid-column:1 / -1; grid-row:1; padding-bottom:12px; grid-template-columns:44px minmax(0,1fr); align-items:center; gap:12px; border-bottom:1px solid #eef1f4; }
-.family-message-center .family-contact-card > header > span { width:44px; height:44px; font-size:1.1rem; }
-.family-message-center .family-contact-card h3 { font-size:1.1rem; }
-.family-message-center .family-contact-card > .family-contact-call { grid-column:2; grid-row:2; margin:8px 0 6px; min-height:48px; padding:0 16px; display:inline-flex; align-items:center; gap:8px; border:0; border-radius:14px; background:#2f8a56; color:#fff; font:inherit; font-size:1rem; font-weight:var(--font-weight-action); white-space:nowrap; cursor:pointer; box-shadow:0 4px 10px rgba(47,138,86,.2); }
-.family-message-center .family-contact-card > .family-contact-call:hover { background:#277a4b; }
-.family-message-center .family-contact-card > .family-contact-call svg { width:20px; height:20px; }
-.family-message-center .family-contact-card footer { grid-column:1; grid-row:2; margin:8px 0 6px; display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
-.family-message-center .family-contact-card footer button { flex:0 0 auto; min-height:44px; padding:0 12px; display:inline-flex; align-items:center; gap:6px; border:0; border-radius:12px; background:none; color:var(--family-message-blue-dark); font-size:1rem; }
-.family-message-center .family-contact-card footer button:hover { background:#f1f4f7; }
-.family-message-center .family-contact-card footer button svg { width:18px; height:18px; }
-.family-message-center .family-contact-card footer button.is-danger { color:#a5231b; }
-.family-message-center .family-contact-card footer button.is-danger:hover { background:#fdf3f2; }
-.family-message-center .family-contact-card > .family-contact-confirm { grid-column:1 / -1; }
-/* Notes under the two titles at the readable 16px. */
-.family-message-center .family-conversation-header p, .family-message-center .family-contact-hub > header p { font-size:1rem; }
-/* Phones: the call key gets its own full-width line under the name; the composer puts the send key under the box. */
-@media (max-width: 680px) {
-  .family-message-center .family-message-composer textarea { grid-column:1 / -1; }
-  .family-message-center .family-message-composer-meta small { align-self:center; }
-  .family-message-center .family-message-composer button[type="submit"] { grid-row:2; min-height:52px; }
-}
-.family-message-center .family-message-composer textarea { line-height:1.45; }
-
-/* 11-29 兩邊一樣長: side by side, the conversation and 聯絡管理 cards share one height. The message history fills
- * whatever height the row has and scrolls inside (it never stretches the row itself), and 聯絡管理 fills its column. */
-@container family-messages (min-width:48rem) {
-  .family-message-layout { align-items:stretch; }
-  .family-message-center .family-conversation { align-self:stretch; }
-  .family-message-center .family-message-history-shell { flex:1 1 0; display:flex; flex-direction:column; }
-  .family-message-center .family-message-history { flex:1 1 0; height:0; min-height:clamp(290px,44svh,520px); max-height:none; }
-  .family-message-side { display:flex; flex-direction:column; }
-  .family-message-side > .family-contact-hub { flex:1 1 auto; }
+@media (max-width: 560px) {
+  .family-message-center { --family-message-stage-height: clamp(480px, 72svh, 620px); gap: 18px; }
+  .family-message-layout { gap: 16px; }
+  .family-conversation-header { min-height: 74px; padding: 14px 16px; gap: 10px; }
+  .family-message-history { padding-inline: 16px; }
+  .family-message-composer { padding: 12px; }
+  .family-message-bubble { max-width: 75%; }
+  .family-message-center .family-contact-hub > header { padding-inline: 16px; }
+  .family-contact-demo-notice { padding-inline: 16px; }
+  .family-message-center .family-contact-tabs { margin-inline: 16px; }
+  .family-message-center .family-contact-list, .family-message-center .family-call-records { padding-inline: 16px; }
 }

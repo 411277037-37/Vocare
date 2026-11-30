@@ -13,7 +13,42 @@
   --ov-card: #fff;
   --ov-radius: 26px;
   --ov-shadow: 0 1px 2px rgba(23, 44, 61, .04), 0 16px 36px -18px rgba(23, 44, 61, .16);
-  background: #eef2f5;
+}
+/* Every senior page (11-30, 「把長者端一起改一改」): the 今日總覽 gradient over the whole page (behind the sidebar and the
+   outer margins too) and, as on the family side, the window-light picture from the screen's top-right corner.
+   `.app-shell` makes it outrank a page's own colour or picture whatever order the stylesheets load in.
+   No stacking context: the picture (z-index 0) paints first and the sidebar and main column, positioned with z-index
+   auto, after it; dialogs in a page (z-index 30 and up) still rise above the fixed account menu (26). An isolated
+   shell or main column (家人聯絡 had both) traps them under it. */
+.app-shell .dashboard-shell.senior-dashboard {
+  position: relative;
+  isolation: auto;
+  overflow-x: clip;
+  background:
+    radial-gradient(60rem 32rem at 92% -8%, rgba(190, 210, 226, .55), transparent 70%),
+    radial-gradient(44rem 30rem at 4% 0%, rgba(255, 255, 255, .95), transparent 72%),
+    linear-gradient(180deg, #f4f7f9 0%, #eef2f5 60%, #ecf0f3 100%);
+}
+.app-shell .dashboard-shell.senior-dashboard > .dashboard-content { position: relative; z-index: auto; isolation: auto; }
+.app-shell .dashboard-shell.senior-dashboard::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: min(50%, 820px);
+  height: 460px;
+  background: url("/today-overview-window-light.jpg") 70% 60% / cover no-repeat;
+  filter: saturate(.7) brightness(1.06);
+  opacity: .5;
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 92% 8%, #000 0 30%, rgba(0, 0, 0, .55) 52%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 78% at 92% 8%, #000 0 30%, rgba(0, 0, 0, .55) 52%, transparent 78%);
+  pointer-events: none;
+}
+@media (max-width: 920px) {
+  .app-shell .dashboard-shell.senior-dashboard::before { width: 100%; height: 300px; opacity: .3; }
+  /* The sidebar is a plain top bar here; positioned, it paints over the picture instead of under it. */
+  .app-shell .dashboard-shell.senior-dashboard > .sidebar { position: relative; }
 }
 
 /* Shell */
@@ -25,14 +60,7 @@
 .today-overview-shell > .sidebar nav button { color: #4c5f6f; }
 .today-overview-shell > .sidebar nav button:hover { background: var(--ov-chip); color: var(--ov-accent); }
 .today-overview-shell > .sidebar nav button.active { background: var(--ov-accent-soft); color: var(--ov-accent-strong); }
-.today-overview-shell .dashboard-content {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(60rem 32rem at 92% -8%, rgba(190, 210, 226, .55), transparent 70%),
-    radial-gradient(44rem 30rem at 4% 0%, rgba(255, 255, 255, .95), transparent 72%),
-    linear-gradient(180deg, #f4f7f9 0%, #eef2f5 60%, #ecf0f3 100%);
-}
+.today-overview-shell .dashboard-content { background: transparent; }
 @media (min-width: 921px) {
   .today-overview-shell .content-inner { padding-top: 22px; }
 }
@@ -75,6 +103,8 @@
 .today-overview-meta .api-status-chip i { width: 9px; height: 9px; background: #8aa1b3; box-shadow: none; }
 .today-overview-meta .api-status-chip.connected { color: #2f6b50; }
 .today-overview-meta .api-status-chip.connected i { background: #3f9a6b; box-shadow: 0 0 0 4px rgba(63, 154, 107, .16); }
+.today-overview-meta .api-status-chip.connected.is-partial { color: #855218; }
+.today-overview-meta .api-status-chip.connected.is-partial i { background: #cf8228; box-shadow: 0 0 0 4px rgba(207, 130, 40, .16); }
 .today-overview-meta .api-status-chip.error { color: #8a3f4b; }
 .today-overview-meta .api-status-chip.error i { background: #c4576a; box-shadow: 0 0 0 4px rgba(196, 87, 106, .14); }
 .today-overview-greeting { margin: 24px 0 6px; color: var(--ov-accent); font-size: 1.18rem; font-weight: var(--font-weight-action); }
@@ -128,15 +158,28 @@
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .today-health-card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(23, 44, 61, .05), 0 22px 40px -20px rgba(23, 44, 61, .22); }
-.today-health-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.today-health-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
 .today-health-icon { width: 46px; height: 46px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--ov-chip); color: var(--ov-accent); }
 .today-health-icon svg { width: 22px; height: 22px; }
 .today-health-head small { min-width: 0; color: var(--ov-text); font-size: 1.08rem; font-weight: var(--font-weight-body); line-height: 1.3; }
+/* 11-30 (after Apple Health's pinned cards): the source sits top right; on a narrow card it drops under the label. */
+.today-health-source { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--ov-chip); color: var(--ov-text); font-size: 1rem; line-height: 1.4; white-space: nowrap; }
+/* A narrow card (four across at about 1440px) keeps the chip on the label's line: a smaller icon and tighter gaps, so
+   the numbers of all four cards stay on one line. */
+@container (max-width: 250px) {
+  .today-health-head { column-gap: 8px; }
+  .today-health-icon { width: 40px; height: 40px; }
+  .today-health-icon svg { width: 20px; height: 20px; }
+  .today-health-source { padding: 2px 8px; }
+}
 .today-health-value, .today-water-value { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .today-health-card strong { color: var(--ov-ink); font-size: clamp(1.65rem, 2.3vw, 2.05rem); line-height: 1.1; letter-spacing: -.015em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .today-health-card p { margin: auto 0 0; color: var(--ov-muted); font-size: 1rem; line-height: 1.45; }
 .today-health-card.is-empty { background: rgba(255, 255, 255, .7); box-shadow: none; }
 .today-health-card.is-empty strong { color: #3d5061; font-size: 1.32rem; letter-spacing: 0; }
+/* The number large, its unit smaller and lighter beside it (「8.1 小時」, 「1 / 2 已服用」). */
+.today-health-card strong b { font-size: clamp(2.05rem, 2.8vw, 2.5rem); font-weight: var(--font-weight-title); letter-spacing: -.02em; }
+.today-health-card strong span { color: var(--ov-text); font-size: 1.08rem; font-weight: var(--font-weight-action); letter-spacing: 0; }
 .today-health-value > .today-week-bars, .today-water-value > .today-week-bars { width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: end; justify-items: stretch; gap: 10px; }
 .today-health-value > .today-week-bars > div, .today-water-value > .today-week-bars > div { justify-content: space-between; }
 @container (min-width: 300px) {
@@ -157,6 +200,7 @@
 .today-health-card.is-featured .today-health-head small { color: #fff; }
 .today-health-card.is-featured strong, .today-health-card.is-featured.is-empty strong { color: #fff; }
 .today-health-card.is-featured p { color: #e2e9ee; }
+.today-health-card.is-featured strong span { color: #e2e9ee; }
 
 /* Seven-day mini bars (real records only) */
 .today-week-bars { flex: 0 0 auto; display: grid; justify-items: end; gap: 5px; }
@@ -413,7 +457,7 @@
 .today-overview .today-overview-voice .voice-hero-main strong { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .today-overview .today-overview-voice .voice-hero-main:focus-visible { outline: 3px solid #1f5f8f; outline-offset: 6px; }
 @container today-overview (min-width: 700px) {
-  .today-overview .today-overview-voice, .today-overview .today-overview-voice:is(.standby, .awake, .denied, .unsupported) { justify-self: end; margin-right: 10px; }
+  .today-overview .today-overview-voice, .today-overview .today-overview-voice:is(.standby, .awake, .denied, .unsupported) { justify-self: end; margin-right: 34px; }
 }
 
 /* ---------- 11-28 choose a day (the user: 「可以按回前幾天的嗎」) ---------- */

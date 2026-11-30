@@ -60,9 +60,9 @@ test('family health center orders real summary, today data, plans and seven-day 
   assert.match(view.container.querySelector('.family-health-summary .attention').textContent, /需要留意待確認服藥2 項/);
   assert.ok(view.container.querySelector('.family-health-summary .attention').classList.contains('has-pending'));
   assert.doesNotMatch(text, /後端/);
-  assert.match(text, /今日用藥.*今日生活回報.*有效用藥計畫.*最近七日健康與用藥趨勢/s);
+  assert.match(text, /今日用藥.*今日生活回報.*有效用藥計畫.*照護趨勢/s);
   assert.match(text, /長名稱測試藥物.*很長但必須完整換行顯示的有效用藥計畫名稱.*完整注意事項必須保留且可以閱讀/s);
-  assert.equal(view.container.querySelectorAll('.family-health-chart article').length, 7);
+  assert.equal(view.container.querySelectorAll('.care-chart-day').length, 7);
   assert.equal(view.container.querySelectorAll('.family-health-trend-table tbody tr').length, 7);
   assert.equal(view.container.querySelectorAll('.family-health-plan-grid > article').length, 1);
   await view.unmount();
@@ -93,9 +93,10 @@ test('successful empty data stays neutral and a day without due medication is no
   const emptySummary = { medication_total: 0, medication_taken: 0, medication_pending: 0, medication_snoozed: 0, medication_missed: 0, hydration_total_ml: null, meals_finished: null, meals_partial: null, meals_skipped: null, sleep_hours: null, discomfort_max_level: null };
   const view = await render({ medicines: [], medicationPlans: [], dailySummary: emptySummary, weeklyTrend: { days: [noMedicationDay, ...trend.days.slice(1)] } });
   assert.match(view.container.textContent, /今日無已到期項目.*目前無待確認項目.*0 \/ 4 項有紀錄.*0 項/s);
-  const noDataBar = view.container.querySelector('.family-health-chart article.no-data');
-  assert.equal(noDataBar.querySelector('strong').textContent, '—');
-  assert.match(noDataBar.getAttribute('aria-label'), /當日沒有已到期用藥/);
-  assert.doesNotMatch(noDataBar.getAttribute('aria-label'), /0%/);
+  const noDataDay = view.container.querySelector('.care-chart-day');
+  assert.equal(noDataDay.querySelector('.care-chart-value').textContent, '—');
+  assert.match(noDataDay.querySelector('[role=button]').getAttribute('aria-label'), /尚未有到期用藥/);
+  assert.doesNotMatch(noDataDay.querySelector('[role=button]').getAttribute('aria-label'), /0%/);
+  assert.equal(noDataDay.querySelector('.care-chart-bar'), null);
   await view.unmount();
 });

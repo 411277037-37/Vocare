@@ -4,14 +4,15 @@
 @media (min-width: 921px) {
   .family-portal {
     min-height: 100svh;
-    padding: 18px;
+    padding: 18px 18px 18px 54px;
     grid-template-columns: clamp(250px, 17vw, 286px) minmax(0, 1fr);
     gap: clamp(16px, 1.5vw, 24px);
   }
   .family-portal > .family-sidebar {
     position: sticky;
-    top: 18px;
-    height: calc(100svh - 36px);
+    top: 24px;
+    margin-block: 6px;
+    height: calc(100svh - 48px);
     min-height: 0;
     padding: 24px 17px 17px;
     border: 1px solid #dce5ea;
@@ -60,22 +61,31 @@
   .family-overview-shell .content-inner { padding-top: 26px; }
 }
 
-/* ---------- Overview backdrop ---------- */
-.family-overview-shell {
+/* ---------- Family backdrop (every family page, 11-30: 「把底下的照片都改成今日總覽的圖片」) ---------- */
+/* The 今日總覽 backdrop — cool light gradient and the window-light picture — on every family page. `.app-shell` makes
+   it outrank a page's own colour whatever order the stylesheets load in (留言與聯絡 had #f5f5f3 and is now imported
+   after this file), as well as the warm family theme in globals.css. */
+.app-shell .dashboard-shell.family-portal {
   background:
     radial-gradient(56rem 30rem at 96% -6%, rgba(196, 214, 228, .5), transparent 70%),
     radial-gradient(40rem 28rem at 30% 0%, rgba(255, 255, 255, .95), transparent 72%),
     linear-gradient(180deg, #f4f7f9 0%, #eef2f5 55%, #ecf0f3 100%);
 }
-.family-overview-shell > .dashboard-content { position: relative; isolation: isolate; overflow-x: clip; }
-.family-overview-shell > .dashboard-content::before {
+/* The window-light picture hangs on the whole page from the screen's top-right corner (on the main column it was cut
+   off short of the right edge, which left a plain strip beside it). */
+/* No stacking context here: the picture (z-index 0) paints first and the sidebar and the main column, positioned with
+   z-index auto, after it in tree order; dialogs inside the page (事件詳情 at z-index 80) still rise above the fixed
+   account menu (26), which an isolated shell or a z-index on the column would trap them under. */
+.dashboard-shell.family-portal { position: relative; overflow-x: clip; }
+.dashboard-shell.family-portal > .dashboard-content { position: relative; }
+.dashboard-shell.family-portal::before {
   content: "";
   position: absolute;
   z-index: 0;
-  top: -18px;
-  right: -18px;
-  width: min(56%, 760px);
-  height: 420px;
+  top: 0;
+  right: 0;
+  width: min(50%, 820px);
+  height: 460px;
   background: url("/today-overview-window-light.jpg") 70% 60% / cover no-repeat;
   filter: saturate(.7) brightness(1.06);
   opacity: .5;
@@ -83,7 +93,6 @@
   mask-image: radial-gradient(ellipse 80% 78% at 92% 8%, #000 0 30%, rgba(0, 0, 0, .55) 52%, transparent 78%);
   pointer-events: none;
 }
-.family-overview-shell > .dashboard-content > * { position: relative; z-index: 1; }
 
 /* ---------- Page ---------- */
 .family-care-overview {
@@ -318,7 +327,6 @@
 .fo-panel-head p { margin: 3px 0 0; color: var(--fo-muted); font-size: 1rem; line-height: 1.45; }
 .fo-panel-icon { width: 44px; height: 44px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--fo-chip); color: var(--fo-accent); }
 .fo-panel-icon svg { width: 21px; height: 21px; }
-.fo-range-pill { padding: 8px 14px; border: 1px solid var(--fo-line); border-radius: 999px; background: #fff; color: var(--fo-text); font-size: 1rem; font-weight: var(--font-weight-action); white-space: nowrap; }
 .fo-empty, .fo-note { margin: 0; padding: 14px; border-radius: 16px; background: #f3f6f9; color: #3d5061; font-size: 1rem; text-align: center; }
 .fo-note { margin-bottom: 10px; background: #fbf1e2; color: #7a4a12; text-align: left; }
 
@@ -326,31 +334,42 @@
 .family-care-overview .family-overview-grid { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .fo-side, .fo-bottom { min-width: 0; display: grid; gap: 18px; align-items: start; }
 
-/* Trend */
+/* Trend — 11-30, after Apple Health and dashboard guides: headline average, metric switch top right, columns. */
 .fo-trend { min-width: 0; display: flex; flex-direction: column; }
-.fo-tabs { margin-bottom: 8px; padding: 5px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; border-radius: 18px; background: #f3f6f9; }
-.fo-tabs button { min-width: 0; min-height: 56px; padding: 6px 8px; display: grid; justify-items: center; align-content: center; gap: 1px; border: 0; border-radius: 14px; background: transparent; color: var(--fo-text); font-size: 1.05rem; }
-.fo-tabs button small { color: var(--fo-muted); font-size: 1rem; font-weight: var(--font-weight-body); }
-.fo-tabs button[aria-pressed="true"] { background: #fff; color: var(--fo-accent-strong); box-shadow: 0 1px 2px rgba(23, 44, 61, .08), 0 6px 16px -10px rgba(23, 44, 61, .3); }
-.fo-tabs button:hover:not([aria-pressed="true"]) { background: rgba(255, 255, 255, .6); }
+.fo-trend .fo-panel-head { flex-wrap: wrap; }
+.fo-trend .fo-panel-head > .fo-tabs { flex: 0 0 auto; }
+.fo-tabs { margin-left: auto; padding: 4px; display: inline-flex; gap: 2px; border-radius: 999px; background: #eef3f7; }
+.fo-tabs button { min-width: 0; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--fo-text); font-size: 1rem; white-space: nowrap; }
+.fo-tabs button[aria-pressed="true"] { background: #fff; color: var(--fo-accent-strong); box-shadow: 0 1px 2px rgba(23, 44, 61, .1), 0 4px 12px -8px rgba(23, 44, 61, .35); }
+.fo-tabs button:hover:not([aria-pressed="true"]) { color: var(--fo-accent-strong); }
 .fo-chart-state { min-height: 252px; display: grid; place-items: center; align-content: center; gap: 10px; border-radius: 18px; background: #f7f9fb; color: var(--fo-muted); text-align: center; }
 .fo-chart-state svg { width: 28px; height: 28px; color: #8aa1b3; }
 .fo-chart-state p { max-width: 24em; margin: 0; font-size: 1.05rem; line-height: 1.5; }
 .fo-chart-state.is-error svg { color: #a33545; }
 .fo-chart-state button { min-height: 44px; padding: 0 16px; border: 1px solid var(--fo-line); border-radius: 999px; background: #fff; color: var(--fo-accent-strong); }
-.fo-chart { min-width: 0; flex: 1 1 252px; min-height: 252px; }
+.fo-chart { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+.fo-chart-summary { margin: 4px 0 2px; display: grid; gap: 2px; }
+.fo-chart-summary small { color: var(--fo-muted); font-size: 1rem; }
+.fo-chart-summary strong { color: var(--fo-ink); font-weight: var(--font-weight-title); line-height: 1.1; }
+.fo-chart-summary strong b { font-size: 2.5rem; font-weight: inherit; letter-spacing: -.01em; }
+.fo-chart-summary strong span { margin-left: 4px; color: var(--fo-text); font-size: 1.15rem; font-weight: var(--font-weight-action); }
+.fo-chart-summary p { margin: 0; color: var(--fo-muted); font-size: 1rem; }
 .fo-chart-note { margin: 6px 0 0; color: var(--fo-muted); font-size: 1rem; }
-.fo-chart-plot { position: relative; min-width: 0; border-radius: 16px; outline-offset: 2px; }
-.fo-chart-plot svg { display: block; max-width: 100%; overflow: visible; }
-.fo-chart-grid { stroke: #e6ecf0; stroke-width: 1; shape-rendering: crispEdges; }
-.fo-chart-tick, .fo-chart-day { fill: var(--fo-muted); font-size: 16px; font-variant-numeric: tabular-nums; }
-.fo-chart-day.is-today { fill: var(--fo-ink); font-weight: var(--font-weight-action); }
-.fo-chart-area { fill: var(--fo-accent); fill-opacity: .1; stroke: none; }
-.fo-chart-line { fill: none; stroke: var(--fo-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.fo-chart-dot { fill: var(--fo-accent); stroke: #fff; stroke-width: 2; }
-.fo-chart-crosshair { stroke: #9fb3c2; stroke-width: 1; }
+.fo-chart-plot { position: relative; min-width: 0; flex: 1 1 220px; min-height: 220px; border-radius: 16px; outline-offset: 2px; }
+.fo-chart-plot svg { position: absolute; inset: 0 auto auto 0; display: block; max-width: 100%; overflow: visible; }
+.fo-chart-grid { stroke: #edf1f4; stroke-width: 1; shape-rendering: crispEdges; }
+.fo-chart-grid.is-base { stroke: #d5dee5; }
+.fo-chart-tick, .fo-chart-day { fill: var(--fo-text); font-size: 16px; font-variant-numeric: tabular-nums; }
+.fo-chart-tick, .fo-chart-weekday { fill: var(--fo-muted); }
+.fo-chart-day.is-today, .fo-chart-day.is-today .fo-chart-weekday { fill: var(--fo-accent-strong); font-weight: var(--font-weight-action); }
+/* Today in the accent, the other days a lighter step of it (3.1:1 on white); the hovered or focused day darkest. */
+.fo-bar { fill: #7896ae; transition: fill .15s ease; }
+.fo-bar.is-today { fill: var(--fo-accent); }
+.fo-bar.is-active { fill: var(--fo-accent-strong); }
+.fo-bar-none { stroke: #c5d0d9; stroke-width: 2; stroke-linecap: round; }
+.fo-chart-slot { fill: #eef3f7; }
 .fo-chart-end { fill: var(--fo-ink); font-size: 16px; font-weight: var(--font-weight-title); }
-.fo-chart-hit { fill: transparent; cursor: crosshair; }
+.fo-chart-hit { fill: transparent; cursor: pointer; }
 .fo-chart-tooltip { position: absolute; top: 0; z-index: 2; min-width: 150px; padding: 10px 14px; display: grid; gap: 2px; transform: translateX(-50%); border: 1px solid var(--fo-line); border-radius: 14px; background: #fff; box-shadow: 0 12px 28px -12px rgba(23, 44, 61, .35); pointer-events: none; }
 .fo-chart-tooltip strong { color: var(--fo-ink); font-size: 1.15rem; }
 .fo-chart-tooltip span, .fo-chart-tooltip small { color: var(--fo-muted); font-size: 1rem; }
@@ -361,7 +380,8 @@
 .fo-checklist li:first-child { border-top: 0; }
 .fo-check { width: 28px; height: 28px; display: grid; place-items: center; border: 2px solid #c5d4df; border-radius: 50%; background: #fff; color: #fff; }
 .fo-check svg { width: 16px; height: 16px; stroke-width: 3; }
-.fo-checklist li.is-done .fo-check { border-color: #2d6fd0; background: #2d6fd0; }
+/* Done is the status green of its「已完成」pill (was a bright blue outside the palette, 11-30). */
+.fo-checklist li.is-done .fo-check { border-color: #2f7d57; background: #2f7d57; }
 .fo-checklist li.is-missed .fo-check { border-color: #b4404f; background: #b4404f; }
 .fo-checklist li.is-snoozed .fo-check { border-color: #d08a3c; background: #fff; color: #a3541c; }
 .fo-checklist time { color: var(--fo-text); font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -383,36 +403,46 @@
 .fo-thread p { margin: 6px 0 0; padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: #f3f6f9; color: var(--fo-ink); font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
 
 /* Bottom row */
+/* Bottom row — 11-30 (「這個也改一下 有點醜」): one labelled state pill, a headline and one sentence, with no second
+   icon inside the card; 授權 as one step per permission; 最近動態 as a feed (what happened first, the time on the right). */
 .fo-safety { width: 100%; min-width: 0; padding: 20px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; color: var(--fo-ink); text-align: left; }
 .fo-safety:hover { border-color: #c9d8e3; }
-.fo-safety .fo-panel-head > svg { width: 20px; height: 20px; color: var(--fo-muted); }
-.fo-safety-body { padding: 16px; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 14px; border-radius: 18px; background: #f3f6f9; }
-.fo-safety-body > span { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--fo-accent); }
-.fo-safety-body > span svg { width: 26px; height: 26px; }
-.fo-safety-body > div { min-width: 0; display: grid; gap: 4px; }
-.fo-safety-body strong { color: var(--fo-ink); font-size: 1.28rem; }
-.fo-safety-body p { margin: 0; color: var(--fo-text); font-size: 1rem; line-height: 1.5; }
-.fo-safety.is-good .fo-safety-body { background: #e9f4ee; }
-.fo-safety.is-good .fo-safety-body > span { background: #3f9a6b; color: #fff; }
-.fo-safety.is-good .fo-safety-body strong { color: #245a41; }
-.fo-safety.is-warning .fo-safety-body { background: #fdf5ea; }
-.fo-safety.is-warning .fo-safety-body > span { color: #a3541c; }
-.fo-safety.is-error .fo-safety-body { background: #fbecee; }
-.fo-safety.is-error .fo-safety-body > span { color: #a33545; }
-.fo-access-body { padding: 16px; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 14px; border-radius: 18px; background: #f3f6f9; }
-.fo-access-body > span { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--fo-accent); }
-.fo-access-body strong { color: var(--fo-ink); font-size: 1.28rem; }
-.fo-access-body p { margin: 4px 0 0; color: var(--fo-text); font-size: 1rem; line-height: 1.5; }
-.family-care-overview .family-log { display: grid; }
-.family-care-overview .family-log { margin: 0; }
-.family-care-overview .family-log article { min-width: 0; padding: 10px 0 10px 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; position: relative; border-top: 1px solid var(--fo-line); }
-.family-care-overview .family-log article > time { flex-basis: 100%; }
-.family-care-overview .family-log article:first-child { border-top: 0; padding-top: 2px; }
-.family-care-overview .family-log article::before { content: ""; position: absolute; left: 4px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: #9fb3c2; }
-.family-care-overview .family-log article:first-child::before { top: 10px; }
+.fo-safety:hover .fo-link { background: var(--fo-chip); }
+.family-care-overview .fo-bottom > :is(.fo-safety, .fo-access) { container: fo-status-card / inline-size; align-self: start; padding: 20px 22px; border: 1px solid #e1e6ea; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(23, 44, 61, .035); }
+.fo-bottom > :is(.fo-safety, .fo-access) .fo-panel-head { margin-bottom: 18px; flex-wrap: wrap; gap: 8px 10px; }
+.fo-bottom > :is(.fo-safety, .fo-access) .fo-panel-head > div { flex: 1 1 110px; }
+.fo-bottom > :is(.fo-safety, .fo-access) .fo-panel-head h2 { font-size: 1.08rem; line-height: 1.5; }
+.fo-bottom > :is(.fo-safety, .fo-access) .fo-panel-icon { width: 30px; height: 30px; border-radius: 7px; background: #f2f5f7; color: #526d80; }
+.fo-bottom > :is(.fo-safety, .fo-access) .fo-panel-icon svg { width: 18px; height: 18px; }
+.fo-bottom > :is(.fo-safety, .fo-access) .fo-link { min-height: 44px; padding: 6px 0 6px 8px; gap: 4px; border: 0; border-radius: 4px; background: transparent; box-shadow: none; font-size: .94rem; }
+.fo-bottom > :is(.fo-safety, .fo-access) .fo-link svg { width: 16px; height: 16px; }
+.fo-bottom > .fo-safety:hover { border-color: #bfcbd4; background: #fcfdfe; }
+.fo-bottom > .fo-safety:hover .fo-link, .fo-bottom > .fo-access .fo-link:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.fo-safety-body { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "summary" "badge"; justify-items: start; gap: 14px 20px; }
+.fo-status-summary { grid-area: summary; min-width: 0; display: grid; gap: 7px; }
+.fo-safety-body strong { color: var(--fo-ink); font-size: 1.26rem; font-weight: var(--font-weight-title); line-height: 1.45; overflow-wrap: anywhere; }
+.fo-safety-body p, .fo-access-body p { margin: 0; color: var(--fo-muted); font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+.family-care-overview .fo-safety-body .family-summary-status { grid-area: badge; align-self: center; max-width: 100%; padding: 6px 9px; gap: 6px; border-radius: 6px; font-size: .94rem; line-height: 1.5; }
+.fo-safety-body .family-summary-status svg { flex: 0 0 auto; width: 16px; height: 16px; }
+.fo-access-body { min-width: 0; display: grid; gap: 8px; }
+.fo-access-body > strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 9px; color: var(--fo-text); font-size: 1rem; font-weight: var(--font-weight-body); line-height: 1.5; }
+.fo-access-body > strong b { margin-left: 3px; color: var(--fo-ink); font-size: 1.85rem; font-weight: var(--font-weight-title); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.fo-access-body > strong span { color: var(--fo-muted); font-size: 1rem; font-variant-numeric: tabular-nums; }
+@container fo-status-card (min-width: 480px) {
+  .fo-safety-body { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "summary badge"; }
+}
+@media (max-width: 600px) {
+  .family-care-overview .fo-bottom > :is(.fo-safety, .fo-access) { padding: 18px; border-radius: 14px; }
+}
+.family-care-overview .family-log { margin: 0; display: grid; }
+.family-care-overview .family-log article { position: relative; min-width: 0; padding: 10px 0 10px 26px; border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; }
+.family-care-overview .family-log article > div { min-width: 0; display: grid; gap: 2px; }
+.family-care-overview .family-log article::before { content: ""; position: absolute; left: 4px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: #9fb3c2; box-shadow: 0 0 0 3px #fff; }
+.family-care-overview .family-log article::after { content: ""; position: absolute; left: 8.5px; top: 30px; bottom: -17px; width: 1px; background: #dce4ea; }
+.family-care-overview .family-log article:last-child::after { display: none; }
 .family-care-overview .family-log article.is-alert::before { background: #d08a3c; }
-.family-care-overview .family-log time { color: var(--fo-muted); font-size: 1rem; font-weight: var(--font-weight-body); font-variant-numeric: tabular-nums; }
-.family-care-overview .family-log strong { color: var(--fo-ink); font-size: 1.02rem; }
+.family-care-overview .family-log time { color: var(--fo-muted); font-size: 1rem; font-weight: var(--font-weight-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.family-care-overview .family-log strong { color: var(--fo-ink); font-size: 1.05rem; }
 .family-care-overview .family-log small { color: var(--fo-muted); font-size: 1rem; overflow-wrap: anywhere; }
 .family-care-overview .family-log-empty { padding: 14px; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; border-radius: 16px; background: #f3f6f9; }
 .family-care-overview .family-log-empty svg { width: 26px; height: 26px; color: #8aa1b3; }
@@ -460,38 +490,34 @@
   .fo-panel-head { flex-wrap: wrap; }
 }
 @media (max-width: 920px) {
-  .family-overview-shell > .dashboard-content::before { top: 0; right: 0; width: 100%; height: 300px; opacity: .3; }
+  .dashboard-shell.family-portal::before { width: 100%; height: 300px; opacity: .3; }
+  /* The sidebar is a plain top bar here; positioned, it paints over the picture instead of under it. White, like the
+     desktop sidebar, instead of the cream family theme (11-30). */
+  .dashboard-shell.family-portal > .sidebar { position: relative; background: rgba(255, 255, 255, .96); }
 }
 @media (prefers-reduced-motion: reduce) {
   .family-care-overview .family-stat { transition: none; }
   .family-care-overview .family-stat:hover { transform: none; }
+  .fo-bar { transition: none; }
 }
 
 /* ---------- 11-28 polish (the user: 「有辦法再改好看一點嗎」) ---------- */
-/* 安全狀態／授權狀態: no tinted box inside the card; the state shows in the icon and the label. */
-.family-care-overview .fo-safety .fo-safety-body, .family-care-overview .fo-access-body { padding: 4px 0 0; border-radius: 0; background: none; }
-.family-care-overview .fo-safety .fo-safety-body > span, .family-care-overview .fo-access-body > span { background: var(--fo-chip); color: var(--fo-accent); }
-.family-care-overview .fo-safety.is-good .fo-safety-body > span { background: #e9f4ee; color: #2f6b50; }
-.family-care-overview .fo-safety.is-warning .fo-safety-body > span { background: #fbf1e2; color: #a3541c; }
-.family-care-overview .fo-safety.is-error .fo-safety-body > span { background: #fbecee; color: #a33545; }
-.family-care-overview .fo-safety .fo-safety-body > div { justify-items: start; text-align: left; }
-.family-care-overview .fo-safety.is-good .fo-safety-body strong { color: var(--fo-ink); }
 /* 今日提醒: check | time | what | state pill, the times in one column. */
 .family-care-overview .fo-checklist li { grid-template-columns: 30px 5em minmax(0, 1fr) auto; column-gap: 12px; }
 .family-care-overview .fo-checklist li > small { grid-column: 4; padding: 2px 10px; border-radius: 999px; background: var(--fo-chip); color: var(--fo-text); white-space: nowrap; }
 .family-care-overview .fo-checklist li.is-done > small { background: #e9f4ee; color: #2f6b50; }
 .family-care-overview .fo-checklist li.is-missed > small { background: #fbecee; color: #8a3f4b; }
 .family-care-overview .fo-checklist li.is-snoozed > small { background: #fbf1e2; color: #7a4a12; }
-/* 最近動態: a timeline — the dots joined by a thin line instead of rules between items. */
-.family-care-overview .family-log article { padding: 8px 0 8px 26px; border-top: 0; }
-.family-care-overview .family-log article:first-child { padding-top: 8px; }
-.family-care-overview .family-log article::before, .family-care-overview .family-log article:first-child::before { left: 4px; top: 15px; width: 10px; height: 10px; box-shadow: 0 0 0 3px #fff; }
-.family-care-overview .family-log article::after { content: ""; position: absolute; left: 8.5px; top: 28px; bottom: -15px; width: 1px; background: #dce4ea; }
-.family-care-overview .family-log article:last-child::after { display: none; }
 
-/* 11-29 E2E contract: inherited text uses the family portal's shared ink; the lower cards are not stretched to one height. */
+/* Shared ink and natural card heights in the stacked layout. */
 .family-care-overview { color: #243e52; }
 .family-care-overview .family-overview-lower { align-items: start; grid-auto-rows: max-content; }
+/* The trend card and the two-card sidebar share their top and bottom edges on desktop. */
+@container family-overview (min-width: 980px) {
+  .family-care-overview .family-overview-lower { align-items: stretch; }
+  .family-care-overview .fo-side { grid-template-rows: auto 1fr; align-items: stretch; }
+  .family-care-overview .fo-trend > .fo-chart-state { flex: 1; }
+}
 /* Compact alert rows (≤ 20px vertical padding, a 40px icon). */
 .family-care-overview .family-attention-item { padding-top: 10px; padding-bottom: 10px; }
 .family-attention-kind > span { width: 40px; height: 40px; }

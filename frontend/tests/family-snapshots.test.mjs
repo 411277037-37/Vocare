@@ -41,8 +41,10 @@ test.afterEach(async () => { await act(async () => root.unmount()); host.remove(
 
 test('one example photo, gallery and photo details stay labelled and never publish examples', async () => {
   await render();
+  assert.equal(host.contains(button('分享我的生活')), false);
+  assert.equal(button('分享我的生活').parentElement, document.body);
   assert.equal(host.querySelectorAll('.family-snapshot-tile img').length, 1);
-  assert.match(host.textContent, /家人快照.*示意照片/s);
+  assert.match(host.textContent, /家人快照.*生活分享示意/s);
   assert.doesNotMatch(host.textContent, /今天 10:15|昨天 21:40/);
   await click('查看全部家人快照');
   assert.equal(document.querySelectorAll('.family-snapshots-gallery > button').length, 3);
@@ -143,7 +145,7 @@ test('a failed upload keeps the preview for retry and compensates pending metada
   assert.match(document.querySelector('[role="dialog"]').textContent, /儲存服務目前尚未啟用/);
   assert.ok(document.querySelector('.memory-add figure img'));
   assert.equal(writes().filter(call => call.options.method === 'DELETE').length, 1);
-  assert.match(host.textContent, /示意照片/);
+  assert.match(host.textContent, /生活分享示意/);
   assert.doesNotMatch(host.textContent, /生活照片已儲存/);
 });
 

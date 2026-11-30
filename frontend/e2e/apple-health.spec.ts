@@ -92,7 +92,7 @@ test("apple health: pairing code for the prebuilt Shortcut, step sync, family vi
   await expect(family.page.locator(".family-health-summary .life")).toContainText("1 / 4 項有紀錄");
   await expect(family.page.locator(".family-health-summary .life .family-health-ring")).toContainText("25%");
   // The 7-day table fills today's night from Apple 健康, labelled with its source.
-  await expect(family.page.locator(".family-health-trend-table tbody tr").last()).toContainText("6 小時（Apple 健康）");
+  await expect(family.page.locator(".family-health-trend-table tbody tr").last()).toContainText("6 小時Apple 健康");
 
   // The family cannot unlink or delete; the senior unlinks in 設定與隱私 and the credential stops working.
   expect((await api(`health/apple/connection?senior_id=${senior.id}`, family.token, undefined, "DELETE")).status).toBe(403);

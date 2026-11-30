@@ -50,7 +50,8 @@ test("family portal shares one warm accessible theme across every family page", 
     await portal.getByRole("button", { name: navigationName, exact: true }).click();
     const root = portal.locator(rootSelector);
     await expect(root).toBeVisible();
-    await expect(root).toHaveCSS("color", "rgb(36, 62, 82)");
+    const color = rootSelector === ".family-message-center" ? "rgb(41, 45, 48)" : "rgb(36, 62, 82)";
+    await expect(root).toHaveCSS("color", color);
   }
 
   await portal.getByRole("button", { name: "今日總覽", exact: true }).click();

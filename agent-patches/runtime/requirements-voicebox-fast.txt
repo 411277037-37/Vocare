@@ -1,0 +1,43 @@
+# Fast TTS profile environment (.venv-voicebox-fast), Python 3.12 arm64.
+# Separate from .venv-voicebox so the Day-03 quality baseline stays reproducible
+# on mlx-audio 0.4.1. Apple Silicon MLX runtime only; no CUDA/NVIDIA packages.
+#
+# Same Voicebox-pinned base as requirements-voicebox.txt:
+numpy==1.26.4
+torch==2.13.0
+transformers==4.57.6
+huggingface-hub==0.36.2
+fastapi==0.141.1
+librosa==0.11.0
+soundfile==0.14.0
+numba==0.60.0
+pyloudnorm==0.2.0
+miniaudio==1.71
+mlx==0.32.0
+mlx-metal==0.32.0
+protobuf==7.35.1
+sentencepiece==0.2.2
+sounddevice==0.5.3
+tqdm==4.70.0
+typing-extensions==4.16.0
+pytest==9.1.1
+pytest-asyncio==1.4.0
+
+# Install these separately with --no-deps.
+#
+# DEPENDENCY CONFLICT (recorded, not worked around destructively):
+#   mlx-audio 0.4.8 metadata requires transformers>=5.14.0 and
+#   huggingface_hub>=1.0, while Voicebox pins transformers 4.57.x and
+#   huggingface-hub 0.36.x. Installing with --no-deps keeps Voicebox's pins;
+#   mlx-audio 0.4.8 was verified to import and run Qwen3-TTS ICL voice cloning
+#   against transformers 4.57.6 / huggingface-hub 0.36.2 on this machine.
+#
+# 0.4.8 is chosen over 0.4.1 for the Qwen3-TTS ICL reference cache (PR #685,
+# shipped in 0.4.4) plus the 0.4.4 inference/TTFB work and the 0.4.8
+# "unintentional float32 upcast" fix.
+#
+#   uv pip install --python .venv-voicebox-fast/bin/python --no-deps \
+#     mlx-lm==0.31.1 mlx-audio==0.4.8
+#
+# Fast profile model (downloaded on demand, ~1.71 GB):
+#   mlx-community/Qwen3-TTS-12Hz-0.6B-Base-4bit

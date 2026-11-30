@@ -418,6 +418,7 @@ class DataAccessLogOut(ApiModel):
         "location",
         "permissions",
         "conversation_health",
+        "device_health",
     ]
     action: Literal["view", "update", "export"]
     result: Literal["allowed", "denied"]

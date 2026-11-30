@@ -11,18 +11,23 @@ import "./device-management.css";
 import "./elderly-shell.css";
 import "./schedule-care.css";
 import "./safety-center.css";
-import "./family-message-center.css";
 import "./family-telemetry.css";
 import "./family-access-center.css";
 import "./ui-sound-preference.css";
 import "./reply-voice-preference.css";
 import "./today-overview.css";
+import "./today-care-panels.css";
 import "./family-overview.css";
 import "./companion-home.css";
 import "./demo-video-call.css";
 import "./family-snapshots.css";
 import "./family-snapshot-camera.css";
 import "./apple-health.css";
+import "./family-care-analytics.css";
+import "./family-alert-center.css";
+import "./family-message-center.css";
+import "./agent-memory-dialog.css";
+import "./conversation-health-notes.css";
 
 export const metadata: Metadata = {
   referrer: "no-referrer",

@@ -13,10 +13,10 @@
   border-radius: 30px;
   overflow: hidden;
   color: var(--memory-ink);
+  /* 11-30: white over the shared cool backdrop; the sand glow and paper base read yellow there. */
   background:
-    radial-gradient(circle at 92% 8%, rgba(218, 234, 224, .82), transparent 23rem),
-    radial-gradient(circle at 8% 90%, rgba(244, 237, 225, .72), transparent 22rem),
-    var(--memory-paper);
+    radial-gradient(circle at 92% 8%, rgba(218, 234, 224, .5), transparent 23rem),
+    rgba(255, 255, 255, .94);
 }
 .memory-moments::before { content: ""; position: absolute; width: 11rem; height: 11rem; right: -5rem; top: 10rem; border-radius: 45% 55% 48% 52%; background: rgba(210, 229, 218, .52); pointer-events: none; }
 .memory-moments button { min-height: 48px; }

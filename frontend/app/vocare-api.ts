@@ -117,16 +117,61 @@ export type MedicationScanResult = {
 export type CompanionFaces = { configured: boolean; avatars: { key: string; label: string }[]; default: string };
 
 /** Body and mood noted in conversations with VoCare (organised wording only, never the senior's words). */
+export type ConversationHealthEntry = {
+  id: number; category: string; label: string; content: string; state: string;
+  state_label: string; confidence: "high" | "medium" | "low"; observed_at: string;
+};
+export type ConversationHealthTopic = {
+  category: string; label: string; total: number;
+  latest: ConversationHealthEntry; history: ConversationHealthEntry[];
+};
 export type ConversationHealth = {
   days: number; total: number;
-  entries: { id: number; category: string; label: string; content: string; state: string; state_label: string; confidence: "high" | "medium" | "low"; observed_at: string }[];
+  entries: ConversationHealthEntry[];
+  topics?: ConversationHealthTopic[];
+  as_of?: string;
+};
+
+export type AgentMemoryEntry = {
+  id: number;
+  content: string;
+  status: "active" | "expired" | "superseded" | string;
+  updated_at: string;
+  type?: "fact" | "preference" | "routine" | "goal" | "event" | "relationship" | "life_story" | string;
+  sensitive?: "none" | "health" | "family" | "financial" | string;
+  memory_category?: "core" | "episodic" | "health" | "life_story" | string;
+  source_text?: string;
+  first_source_text?: string | null;
+  source_kind?: "user_statement" | "user_confirmation" | "user_edit" | "legacy" | string;
+  confirmation_status?: "reported" | "user_confirmed" | "unconfirmed" | string;
+  relation?: "new" | "update" | "conflict" | string;
+  supersedes?: number | null;
+  confidence?: "high" | "medium" | "low" | string;
+  content_confidence?: "high" | "medium" | "low" | null;
+  persistence?: number;
+  observed_at?: string | null;
+  event_time?: string | null;
+  created_at?: string;
+  expires_at?: string | null;
+  /** Memory-driven care: what kind of gentle follow-up this memory may lead to, and its state. */
+  care_kind?: string | null;
+  care_status?: "pending" | "followed_up" | "resolved" | "deferred" | "dismissed" | null;
+};
+
+export type AgentCarePreferences = {
+  health: boolean;
+  events: boolean;
+  frequency: "normal" | "low";
 };
 
 export type AgentMemories = {
-  entries: { id: number; content: string; status: string; updated_at: string;
-    memory_category?: string; source_text?: string; source_kind?: string; confirmation_status?: string;
-    observed_at?: string | null; event_time?: string | null; created_at?: string; expires_at?: string | null }[];
-  total: number; enabled: boolean; pending_count: number; offset: number; limit: number;
+  entries: AgentMemoryEntry[];
+  total: number;
+  enabled: boolean;
+  pending_count: number;
+  offset: number;
+  limit: number;
+  care_preferences?: AgentCarePreferences;
 };
 
 export type AssistantResponse = {
@@ -662,8 +707,8 @@ export const vocareApi = {
     ),
   agentMemories: (session: ApiSession, seniorId: number, offset = 0) =>
     request<AgentMemories>(`/assistant/memories?senior_id=${seniorId}&offset=${offset}`, {}, session.accessToken),
-  manageAgentMemory: (session: ApiSession, seniorId: number, changes: { memory_id?: number; expected_updated_at?: string; content?: string; delete?: boolean; pause_after_delete?: boolean; enabled?: boolean }) =>
-    request<{ committed: boolean; pause_applied?: boolean }>("/assistant/memories", { method: "PATCH", body: JSON.stringify({ senior_id: seniorId, ...changes }) }, session.accessToken),
+  manageAgentMemory: (session: ApiSession, seniorId: number, changes: { memory_id?: number; expected_updated_at?: string; content?: string; delete?: boolean; pause_after_delete?: boolean; enabled?: boolean; care_health?: boolean; care_events?: boolean; care_frequency?: "normal" | "low"; care_dismissed?: boolean }) =>
+    request<{ committed: boolean; pause_applied?: boolean; care_preferences?: AgentCarePreferences; care_status?: string }>("/assistant/memories", { method: "PATCH", body: JSON.stringify({ senior_id: seniorId, ...changes }) }, session.accessToken),
   companionFaces: (session: ApiSession) => request<CompanionFaces>("/assistant/companion", {}, session.accessToken),
   companionSession: (session: ApiSession, avatar: string) =>
     request<{ session_token: string }>("/assistant/companion/session", { method: "POST", body: JSON.stringify({ avatar }) }, session.accessToken),
