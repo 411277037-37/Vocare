@@ -55,7 +55,7 @@ PREFERRED_CUSTOM = "17eb41c9-835f-427c-a0d9-46954d6b7196"
 CUSTOM_ID = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 AVATAR_PAGE_SIZE = 100
 MAX_AVATAR_PAGES = 5  # about 120 stock faces today
-_custom = {"read": 0.0, "avatars": []}
+_custom = {"read": None, "avatars": []}  # None: never read (0.0 looked fresh within 5 min of boot)
 _custom_lock = threading.Lock()
 
 
@@ -95,7 +95,7 @@ def custom_avatars(max_age: float = 300) -> list[dict]:
     "realistic" and the filter returned nothing, so the face silently disappeared from the choices.
     Anam's moderation already refused photos that look like a public figure or someone under 18."""
     with _custom_lock:
-        if time.monotonic() - _custom["read"] < max_age:
+        if _custom["read"] is not None and time.monotonic() - _custom["read"] < max_age:
             return _custom["avatars"]
         secret, avatars = api_key(), []
         if secret:

@@ -708,8 +708,8 @@
     },
     {
       "path": "app/reminiscence/anam.py",
-      "sha256": "5c5e1da104d5ce266c492955c91efdbf63f420dd7ef2da320aeec71af8688d27",
-      "bytes": 11717
+      "sha256": "e37d67f7d3275cebaa23cad6a86da768d16867f96de35dc793d383540f6b7c42",
+      "bytes": 11810
     },
     {
       "path": "app/reminiscence/backup.py",
@@ -1998,8 +1998,8 @@
     },
     {
       "path": "tests/test_anam_companion.py",
-      "sha256": "e48b28ea772a3195a3c22dbc0ae486eb010a53e3bf7fceb2a97ae0141a84ccdf",
-      "bytes": 13148
+      "sha256": "3b6e339e915af6d426252f3b026f6c95e94b8959485145e1066cdfecee288e6b",
+      "bytes": 13844
     },
     {
       "path": "tests/test_audio_recorder.py",

@@ -230,7 +230,7 @@ def test_with_a_key_the_reply_is_said_sentence_by_sentence_at_the_chosen_speed(a
 
 def test_the_accounts_own_faces_are_listed_and_cached(monkeypatch):
     monkeypatch.setenv("ANAM_API_KEY", "secret")
-    monkeypatch.setitem(anam._custom, "read", 0.0)
+    monkeypatch.setitem(anam._custom, "read", None)
     calls = []
     stock = {"id": "30fa96d0-26c4-4e55-94a0-517025942e18", "displayName": "Cara", "createdByOrganizationId": None,
              "renderStyle": "realistic"}
@@ -254,3 +254,15 @@ def test_the_accounts_own_faces_are_listed_and_cached(monkeypatch):
     for junk in ("../etc", "hana2", MINE.upper()):
         with pytest.raises(ValueError):
             anam.avatar_id(junk)
+
+
+def test_faces_are_read_on_a_freshly_booted_computer(monkeypatch):
+    """The cache once took "read at 0.0" as fresh while the clock was under 300 s (a new CI runner, a just-booted host)."""
+    monkeypatch.setenv("ANAM_API_KEY", "secret")
+    monkeypatch.setitem(anam._custom, "read", None)
+    monkeypatch.setitem(anam._custom, "avatars", [])
+    monkeypatch.setattr(anam.time, "monotonic", lambda: 12.0)
+    rows = [{"id": MINE, "displayName": "x", "createdByOrganizationId": "org"}]
+    monkeypatch.setattr(anam.httpx, "get", lambda *a, **k: SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"data": rows}))
+    assert [face["key"] for face in anam.custom_avatars()] == [MINE]
+
