@@ -120,7 +120,7 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
   expect(familyMemoryStyle.family).toContain("Source Han Sans TW");
 });
 
-test("typography: standard senior page titles share the schedule position", async ({ world }) => {
+test("typography: standard senior page headings align with the schedule section", async ({ world }) => {
   const senior = await world.account();
   const page = senior.page;
   await login(page, senior);
@@ -156,17 +156,21 @@ test("typography: standard senior page titles share the schedule position", asyn
       await page.evaluate(() => window.scrollTo(0, 0));
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       const bounds = await heading.boundingBox();
+      const headingBlock = await heading.locator("xpath=ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' senior-page-heading ')][1]").boundingBox();
       expect(bounds, `${title} bounds at ${viewport.name}`).not.toBeNull();
+      expect(headingBlock, `${title} heading block at ${viewport.name}`).not.toBeNull();
       expect(bounds!.x, `${title} left edge at ${viewport.name}`).toBeGreaterThanOrEqual(0);
       expect(bounds!.x + bounds!.width, `${title} right edge at ${viewport.name}`).toBeLessThanOrEqual(viewport.width + .5);
-      positions.set(title, { x: bounds!.x, y: bounds!.y });
+      // Some pages place a date or kicker above the title. Compare the shared
+      // header's top edge so those labels can keep their own line height.
+      positions.set(title, { x: bounds!.x, y: headingBlock!.y });
     }
 
     const reference = positions.get("行程與提醒")!;
     for (const title of titles.filter((item) => item !== "行程與提醒")) {
       const position = positions.get(title)!;
       expect(Math.abs(position.x - reference.x), `${title} X vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
-      expect(Math.abs(position.y - reference.y), `${title} Y vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
+      expect(Math.abs(position.y - reference.y), `${title} header Y vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), `no horizontal overflow at ${viewport.name}`).toBe(true);
   }

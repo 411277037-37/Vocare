@@ -88,6 +88,7 @@ test("accessibility: core care screens, forms, emergency dialog and enlarged tex
   await audit(senior.page, "senior-overview");
   await senior.page.getByRole("button", { name: "行程與提醒", exact: true }).click();
   await expect(senior.page.getByRole("heading", { name: "今日行程與提醒", exact: true })).toBeVisible();
+  await senior.page.locator(".water-custom > summary").click();
   await expect(senior.page.getByLabel("自訂飲水量")).toBeVisible();
   await audit(senior.page, "schedule-care");
   await senior.page.getByRole("button", { name: "設定與隱私", exact: true }).click();
@@ -282,6 +283,7 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   await senior.page.getByRole("button", { name: "更多功能", exact: true }).click();
   await senior.page.getByRole("button", { name: "行程與提醒", exact: true }).click();
   const water = senior.page.locator(".schedule-life-card");
+  await water.locator(".water-custom > summary").click();
   await water.getByLabel("自訂飲水量").fill("200");
   await water.getByRole("button", { name: "新增飲水紀錄", exact: true }).click();
   await expect(water.getByText("今天已回報 200 ml", { exact: true })).toBeVisible();
@@ -617,7 +619,8 @@ for (const action of ["completed", "snoozed"] as const) {
     expect(records).toHaveLength(1);
     expect(records[0].action).toBe(action);
     expect((await value<{ id: number }[]>(path, family.token)).map(r => r.id)).toEqual(records.map(r => r.id));
-    await expect(family.page.getByText(action === "completed" ? "驗收行程・已完成" : "驗收行程・10 分鐘後提醒", { exact: true }).first()).toBeVisible();
+    const activity = family.page.locator(".family-log article").filter({ hasText: action === "completed" ? "驗收行程・已完成" : "驗收行程・10 分鐘後提醒" });
+    await expect(activity.first()).toBeVisible();
   });
 }
 

@@ -76,7 +76,7 @@ test("family messaging: real separate rooms, persisted replies and accessible re
   await expect(chat.locator(".family-quick-actions")).toBeVisible();
   await expect(chat.locator(".family-chat-list")).toBeVisible();
   await expect(chat.locator(".family-chat-stage")).toContainText("家人快照");
-  await expect(chat.locator(".family-chat-stage")).toContainText("示意照片");
+  await expect(chat.locator(".family-chat-stage")).toContainText("生活分享示意");
   await expect(chat.locator(".family-chat-quick-person").first()).toBeVisible();
   const typography = await chat.evaluate(() => {
     const read = (selector: string) => {
