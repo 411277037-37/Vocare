@@ -505,5 +505,6 @@ Demo 對話（2026-11-30 真實模型；預存虛構記憶：兩天多前說睡�
   驗證：改變的列恰好是核准清單、值與預覽一致、其餘 143 筆與其他帳號的記憶雜湊完全相同（`evaluation/results/memory_lifetime_review_20261201/plan_a/`）。
 - **跨裝置**：repo 內的 Agent（`agent-patches/runtime`）現在可由 `setup-agent.sh` 準備成可執行，附正式版衛教索引；
   真人陪伴（Anam）在組員電腦不出現的原因與修正見 VoCare repo 的 `docs/AVATAR_SETUP.md`。
+- 修正本機語音備援在 `local` 設定下的死結（`_OnDeviceSpeech` 與共用程式拿同一把鎖）；正式 demo 用 `gemini` 不受影響。
 - 測試與真人操作結果分開記錄在 `docs/DEMO_CHECKLIST.md`。
 
