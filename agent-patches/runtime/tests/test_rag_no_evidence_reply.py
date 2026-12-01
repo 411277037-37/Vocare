@@ -99,8 +99,25 @@ def test_a_no_information_reply_gets_the_usual_no_evidence_reply_without_sources
     assert result.status == "no_evidence" and result.text == RAG_NO_EVIDENCE_REPLY and not result.sources
 
 
+def test_outdated_text_is_not_in_corpus_v8_clean():
+    """The same delete-only rules hold for the shipped, openly licensed corpus v8-clean (2026-12-02); runs everywhere."""
+    from app.rag.corpus import ROOT, V8_CLEAN_INDEX
+    from app.rag.loader import OUTDATED_TEXT
+    import sqlite3
+
+    found = [f for rules in OUTDATED_TEXT.values() for f, _ in rules]
+    for path in (ROOT / "data/rag/documents_v8_clean").glob("*.json"):
+        content = json.loads(path.read_text(encoding="utf-8"))["content"]
+        assert all(f not in content for f in found), path.name
+    with sqlite3.connect(f"file:{ROOT / V8_CLEAN_INDEX}?mode=ro", uri=True) as connection:
+        texts = [row[0] for row in connection.execute("SELECT content FROM rag_chunks")]
+    assert len(texts) == 292
+    for needle in ("0800-788-995", "3小時內迅速就醫", "5-10微克", "葡萄糖胺", "130~139", "20≦BMI"):
+        assert not any(needle in text for text in texts), needle
+
+
 def test_outdated_text_is_not_in_corpus_v8():
-    """The same delete-only rules hold for the shipped, openly licensed corpus (2026-12-01); runs everywhere."""
+    """The same delete-only rules hold for the shipped, openly licensed corpus v8 (2026-12-01); runs everywhere."""
     from app.rag.corpus import ROOT, V8_INDEX
     from app.rag.loader import OUTDATED_TEXT
     import sqlite3

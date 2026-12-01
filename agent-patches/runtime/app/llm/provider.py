@@ -1,3 +1,4 @@
+import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import AsyncIterator
@@ -56,6 +57,14 @@ class ConversationHistory:
 
     system_prompt: str
     turns: list[dict[str, str]] = field(default_factory=list)
+    # The user's last sentence, whatever became of it (2026-12-02). A sentence the Safety Gate stopped is kept out of
+    # turns, so no model and no memory sees it; only the Safety Gate's two-turn check reads this note.
+    last_user_input: str = ""
+    last_user_input_at: float | None = None
+
+    def note_user_input(self, text: str, *, at: float | None = None) -> None:
+        self.last_user_input = text.strip()
+        self.last_user_input_at = time.monotonic() if at is None else at
 
     def messages(self) -> list[dict[str, str]]:
         return [{"role": "system", "content": self.system_prompt}, *self.turns]

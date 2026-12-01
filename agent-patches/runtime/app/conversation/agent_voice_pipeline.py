@@ -231,7 +231,10 @@ class AgentVoicePipeline:
             if callable(begin_turn):
                 begin_turn(final_text)  # the loneliness judgement runs beside the planner
             try:
-                plan = await asyncio.to_thread(self.planner, final_text)
+                try:
+                    plan = await asyncio.to_thread(self.planner, final_text)
+                finally:
+                    self.history.note_user_input(final_text)  # the Safety Gate's next turn reads it, even if this one is stopped
             except BaseException as exc:
                 planning_ms = (time.perf_counter() - planning_started) * 1000
                 if self.trace_recorder is not None and trace_id is not None:

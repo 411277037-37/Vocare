@@ -95,7 +95,8 @@ def test_same_database_is_accepted_and_another_is_refused(monkeypatch, tokens_fi
         same = client.get("/health", headers=bearer(REMOTE) | {"X-VoCare-Database": ours})
         body = same.json()
         assert same.status_code == 200 and body["database"] == ours and body["client"] == "teammate-windows"
-        assert body["rag_corpus"] in {"v7.1", "v8", "custom"}
+        assert body["rag_corpus"] == "v8-limited"  # the shipped default (app/rag/corpus.py, 2026-12-02)
+        assert body["rag"]["configured"]["corpus_version"] == "v8-limited" and body["rag"]["loaded"] == []
         assert client.get("/health", headers=bearer(REMOTE) | {"X-VoCare-Database": other}).status_code == 412
         assert client.get("/health", headers=bearer(REMOTE)).status_code == 412          # must say which database
         assert client.get("/health", headers=bearer(LOCAL) | {"X-VoCare-Database": other}).status_code == 412

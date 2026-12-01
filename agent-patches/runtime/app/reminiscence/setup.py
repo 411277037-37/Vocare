@@ -42,7 +42,7 @@ def cloud_key_state(env_path: Path, environ=None) -> str:
 
 
 def readiness(runtime, *, env_path=None, rag_path=None, environ=None) -> dict:
-    if rag_path is None:  # the corpus the Agent answers from (app/rag/corpus.py), never v7.1 by default since v8.1
+    if rag_path is None:  # the corpus the Agent answers from (app/rag/corpus.py), never v7.1 by default
         from app.rag.corpus import active_index
         rag_path = active_index()[0]
     try:

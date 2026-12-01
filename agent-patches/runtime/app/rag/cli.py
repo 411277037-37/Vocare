@@ -30,7 +30,8 @@ from .loader import (
 )
 from .retriever import DEFAULT_MAX_CHUNKS, DEFAULT_MIN_COSINE_SIMILARITY, RAGRetriever
 from .service import HealthEducationRAG
-from .storage import DEFAULT_RAG_INDEX, RAGIndexError, RAGStore
+from .corpus import active_index
+from .storage import RAGIndexError, RAGStore
 
 
 def _embedder(args: argparse.Namespace) -> MultilingualE5Embedder:
@@ -183,7 +184,7 @@ def _add_retrieval_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--category", action="append", help="restrict to a category")
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     parser.add_argument("--device", choices=("mps", "cpu"))
-    parser.add_argument("--index", type=Path, default=DEFAULT_RAG_INDEX)
+    parser.add_argument("--index", type=Path, default=active_index()[0])
     parser.add_argument(
         "--include-expired",
         action="store_true",
@@ -204,7 +205,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     build.add_argument("--catalog", type=Path, default=DEFAULT_SOURCE_CATALOG)
     build.add_argument("--documents-dir", type=Path, default=DEFAULT_DOCUMENT_DIR)
-    build.add_argument("--index", type=Path, default=DEFAULT_RAG_INDEX)
+    build.add_argument("--index", type=Path, default=active_index()[0])
     build.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     build.add_argument("--device", choices=("mps", "cpu"))
     build.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE)
@@ -233,7 +234,7 @@ def build_parser() -> argparse.ArgumentParser:
     ask.set_defaults(handler=lambda args: asyncio.run(_ask_async(args)))
 
     stats = subparsers.add_parser("stats", help="show index metadata")
-    stats.add_argument("--index", type=Path, default=DEFAULT_RAG_INDEX)
+    stats.add_argument("--index", type=Path, default=active_index()[0])
     stats.set_defaults(handler=_stats)
     return parser
 
