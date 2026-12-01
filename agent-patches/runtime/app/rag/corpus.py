@@ -1,10 +1,10 @@
-"""Which 衛教 corpus the Agent answers from (2026-12-01; docs/HEALTH_RAG.md, docs/HEALTH_CORPUS_LICENSE.md).
+"""Which 衛教 corpus the Agent answers from (docs/HEALTH_RAG.md, docs/HEALTH_CORPUS_LICENSE.md).
 
-Order: VOCARE_RAG_INDEX (an explicit choice, e.g. switching an Agent host to v8) -> the production v7.1 index where
-it exists (the development Mac and Agent hosts that hold it; 51 of its pages may not be redistributed, so it is not
-in this repository) -> v8 (43 openly licensed government pages, shipped). The choice is never silent: the Agent's
-/health reports it, a startup warning names any corpus other than v7.1, and the no-evidence reply only names
-topics of the corpus in use (app/rag/context.py).
+Since v8.1 (2026-12-01) the default is the openly licensed corpus shipped in this repository (DEFAULT_CORPUS). The
+v7.1 index is never chosen on its own any more, neither as the default nor as a fallback: 51 of its pages come from
+臺中榮總 and may not be copied or redistributed without permission. A host can still name any index explicitly with
+VOCARE_RAG_INDEX (e.g. to reproduce the v7.1 results); the Agent's /health then reports it and the startup log warns.
+The no-evidence reply only names topics of the corpus in use (app/rag/context.py).
 """
 from __future__ import annotations
 
@@ -13,11 +13,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 V71_INDEX = Path('data/rag/index/health_education_v7_1_c220.sqlite3')
 V8_INDEX = Path('data/rag/index/health_education_v8_c220.sqlite3')
-CATALOGS = {'v7.1': Path('data/rag/sources_v7_1.json'), 'v8': Path('data/rag/sources_v8.json')}
+V81_INDEX = Path('data/rag/index/health_education_v8_1_c220.sqlite3')
+CATALOGS = {'v7.1': Path('data/rag/sources_v7_1.json'), 'v8': Path('data/rag/sources_v8.json'),
+            'v8.1': Path('data/rag/sources_v8_1.json')}
+LICENSED = {'v8': V8_INDEX, 'v8.1': V81_INDEX}  # every page reviewed under 政府資料開放授權條款-第1版
+DEFAULT_CORPUS = 'v8.1'
 
 
 def corpus_label(path: Path) -> str:
     name = Path(path).name
+    if 'v8_1' in name:
+        return 'v8.1'
     return 'v8' if 'v8' in name else 'v7.1' if 'v7_1' in name else 'custom'
 
 
@@ -42,7 +48,8 @@ def active_index() -> tuple[Path, str]:
     if chosen:
         path = Path(chosen) if Path(chosen).is_absolute() else ROOT / chosen
         return path, corpus_label(path)
-    full = ROOT / V71_INDEX
-    if full.is_file() and full.stat().st_size > 0:  # an empty file left by a read-write open is not v7.1
-        return full, 'v7.1'
-    return ROOT / V8_INDEX, 'v8'
+    return ROOT / LICENSED[DEFAULT_CORPUS], DEFAULT_CORPUS
+
+
+def is_licensed(label: str) -> bool:
+    return label in LICENSED

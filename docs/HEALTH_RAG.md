@@ -1,5 +1,8 @@
 # Health RAG 衛教知識庫：盤點、v8 重建、評估與切換建議（2026-12-01，分支 `feat/health-rag-v8`）
 
+> **2026-12-01 更新（分支 `feat/health-rag-v8.1`）**：v8.1（104 篇）的建置、評估與部署建議見 `docs/health-rag-v81/REPORT.md`。
+> 第 3 節的語料選擇已改為「預設 v8.1、不再自動使用 v7.1」；本檔其餘 v8 的結果保留原樣。
+
 讀者：專題負責人、指導老師與組員。授權細節見 [HEALTH_CORPUS_LICENSE.md](HEALTH_CORPUS_LICENSE.md)。
 本文件的程式路徑（`app/…`、`eval/…`、`scripts/…`、`data/…`）都在 `agent-patches/runtime/` 之下。
 
@@ -63,8 +66,10 @@
 
 ## 3. 架構與切換
 
-`app/rag/corpus.py` 決定使用哪一份語料：`VOCARE_RAG_INDEX` 指定 → 有完整 v7.1 就用 v7.1（開發機）→ 否則用 v8（組員、repo）。
-Agent `/health` 回報 `rag_corpus`，使用 v7.1 以外的語料時啟動記錄會警告；沒有證據時列出的主題清單跟著語料走
+`app/rag/corpus.py` 決定使用哪一份語料。v8.1 起：`VOCARE_RAG_INDEX` 有指定就用指定的（例如重現 v7.1 的舊結果）→ 否則一律用 repo 附的
+開放授權預設語料 v8.1。v7.1 不再是預設，也不會因為主機上有檔案就被自動使用（v8 時的順序是「指定 → 有 v7.1 就用 v7.1 → 否則 v8」）。
+命令列工具（`app/agent/cli.py`、`agent_voice_cli.py`、`voice_experiment.py`）與設定頁的索引檢查也改用同一個選擇。
+Agent `/health` 回報 `rag_corpus`；使用未授權散布的語料（v7.1、custom）時啟動記錄會警告不可散布，使用非預設的授權語料時提示；沒有證據時列出的主題清單跟著語料走
 （`app/rag/context.py` 的 `TOPICS_BY_CORPUS`，測試確保每個主題在該語料都有文件）。
 
 不另加 BM25、Metadata Filtering 或新的門檻：既有流程已是向量＋字詞混合＋Reranker＋門檻，v8 評估沒有顯示需要加（見第 5 節）。
@@ -225,7 +230,8 @@ LinUCB 正式 v2 與影子 v3 不變（`linucb-v2-d9-a0.7`、`linucb-v3-d14-a0.7
 | 版本 | 日期 | 內容 | 狀態 |
 |---|---|---|---|
 | v1–v7.1 | 2026-09～11 | 臺中榮總為主，見 `eval/README.md` 與 `evaluation/PAPER_RESULTS.md` | v7.1 為開發機正式版；論文數字屬於 v7.1 |
-| v8 | 2026-12-01 | 43 篇政府開放授權，11 類 | 本分支；組員預設；開發機尚未切換 |
+| v8 | 2026-12-01 | 43 篇政府開放授權，11 類 | `feat/health-rag-v8`；結果保留在本檔第 5 節 |
+| v8.1 | 2026-12-01 | v8 的 43 篇（修正網頁程式碼勘誤）＋ 61 篇新審查，共 104 篇、731 段 | `feat/health-rag-v8.1` 的預設；見 `docs/health-rag-v81/REPORT.md` |
 
 - 每個版本有自己的目錄、文件夾與索引檔名（`sources_v8.json`、`documents_v8/`、`health_education_v8_c220.sqlite3`），不覆寫舊版本。
 - 每篇記錄 `corpus_version`、`retrieved_at`、原始頁面雜湊；新增或移除文件時開新版本號，並先寫規則、鎖定評估再跑。

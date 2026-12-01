@@ -85,12 +85,19 @@ TOPICS_BY_CORPUS = {
         ("長照服務", "醫療及長照資源", "長照"), ("長者量六力", "醫療及長照資源", "量六力"),
     ),
 }
+# Corpus v8.1 keeps every v8 document, so every v8 topic stays; topics added by its new articles follow.
+TOPICS_BY_CORPUS["v8.1"] = TOPICS_BY_CORPUS["v8"] + (
+    ("睡眠呼吸中止", "睡眠健康", "睡眠呼吸中止"), ("安眠藥", "睡眠健康", "安眠藥"), ("高血脂", "慢性疾病", "高血脂"),
+    ("心肌梗塞", "緊急健康警訊", "心肌梗塞"), ("藥物交互作用", "用藥安全", "交互作用"), ("運動安全", "運動及肌少症", "運動注意事項"),
+    ("均衡飲食和喝水", "飲食、營養及飲水", "均衡"), ("假牙和牙周病", "日常生活照護", "假牙"), ("聽力", "日常生活照護", "聽"),
+    ("一氧化碳中毒", "跌倒與居家安全", "一氧化碳"),
+)
 
 
 def _active_corpus() -> str:
-    from .corpus import active_index
+    from .corpus import DEFAULT_CORPUS, active_index
     label = active_index()[1]
-    return label if label in TOPICS_BY_CORPUS else "v8"
+    return label if label in TOPICS_BY_CORPUS else DEFAULT_CORPUS
 
 
 ACTIVE_CORPUS = _active_corpus()

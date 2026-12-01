@@ -30,8 +30,8 @@ VENV = AGENT / '.venv-companion'
 PYTHON = VENV / 'bin/python'
 ENV_FILE = AGENT / '.env'
 REQUIREMENTS = [AGENT / 'requirements-companion.txt', AGENT / 'requirements-integration.txt', ROOT / 'backend/requirements.txt']
-INDEXES = {'v7.1': AGENT / 'data/rag/index/health_education_v7_1_c220.sqlite3',
-           'v8': AGENT / 'data/rag/index/health_education_v8_c220.sqlite3'}
+INDEXES = {'v8': AGENT / 'data/rag/index/health_education_v8_c220.sqlite3',
+           'v8.1': AGENT / 'data/rag/index/health_education_v8_1_c220.sqlite3'}
 KEYS = [  # name, required, what it is for
     ('GROQ_API_KEY', True, 'Groq：規劃與回覆（必填）'),
     ('GEMINI_API_KEY', False, 'Gemini：雲端語音辨識與朗讀（選填；沒填就用這台 Mac 的 Whisper 與 Kokoro）'),
@@ -251,12 +251,11 @@ def main():
             problems.append('GROQ_API_KEY 無效')
 
     print('4. 衛教索引')
-    full = INDEXES['v7.1'].is_file() and INDEXES['v7.1'].stat().st_size > 0
-    if full:
-        say(OK, '正式版 v7.1（這台電腦自己有，不隨 repo 提供）')
-    elif INDEXES['v8'].is_file():
-        say('!', '衛教語料 v8（43 篇政府資料開放授權文章）：正式版 v7.1 有 51 篇未經授權不可散布，所以 repo 只附 v8；'
-                 'v8 的評估見 docs/HEALTH_RAG.md。要用 v7.1 請用遠端模式（docs/REMOTE_AGENT.md）')
+    chosen = read_env().get('VOCARE_RAG_INDEX', '')
+    if chosen:
+        say('!', f'衛教語料由 VOCARE_RAG_INDEX 指定：{chosen}（預設是 v8.1；v7.1 有 51 篇未經授權不可散布，只能在自己的電腦重現舊結果）')
+    elif INDEXES['v8.1'].is_file():
+        say(OK, '衛教語料 v8.1（全部為政府資料開放授權、逐篇審查；評估見 docs/HEALTH_RAG.md）')
     else:
         say(MISSING, '沒有衛教索引')
         problems.append('衛教索引')

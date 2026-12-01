@@ -18,8 +18,8 @@
     },
     {
       "path": "app/agent/cli.py",
-      "sha256": "13df1f5c9f1aea2fd7f39d9fc63d122b1ed12ebb9edb37789d27f18a200efa7c",
-      "bytes": 15668
+      "sha256": "89390456b36d8f78413dab59743b3e2154b3881c68689c018fd9273dc9d41c6e",
+      "bytes": 15729
     },
     {
       "path": "app/agent/decision.py",
@@ -233,8 +233,8 @@
     },
     {
       "path": "app/conversation/agent_voice_cli.py",
-      "sha256": "4b3aefeeb15c5ab26c4e80c8b29d8830708f0eb68bdb3b1d104d0a2948a97718",
-      "bytes": 36270
+      "sha256": "7989224e824516cf1a3c082d24c3c44f41b8b49d75eed7b3c980b7a4f064f9ba",
+      "bytes": 36331
     },
     {
       "path": "app/conversation/agent_voice_pipeline.py",
@@ -348,8 +348,8 @@
     },
     {
       "path": "app/experiments/voice_experiment.py",
-      "sha256": "962b6e0d9d4c8a8edabdd5e4e2a2545ee96476964d8f419f46d36d979513dd76",
-      "bytes": 27693
+      "sha256": "259b682a0aa67004909544806c0da851581c013d119dddf81bc423924c537415",
+      "bytes": 27843
     },
     {
       "path": "app/health/__init__.py",
@@ -423,8 +423,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "9e98a9fac331100f744f35cacf3df814521335f6289676630cddcd93158b9502",
-      "bytes": 43423
+      "sha256": "452e8bcc25170a291e995e7a7413bcdeaf418f254bfaad65e69e0838d43fb614",
+      "bytes": 43721
     },
     {
       "path": "app/llm/__init__.py",
@@ -598,13 +598,13 @@
     },
     {
       "path": "app/rag/context.py",
-      "sha256": "59bad9cfa8e78eb26a8838947c8d20f8a48ae430751843725c9e0514dee02e6b",
-      "bytes": 19473
+      "sha256": "05280a29bb94bfb7ee80a3154a0041693e5f94200f32f54d30221279e544d192",
+      "bytes": 20227
     },
     {
       "path": "app/rag/corpus.py",
-      "sha256": "bacfae95dabf7c4a6dfc87cddf8e8a9e6cac879a81af3feadfe7a387ee131796",
-      "bytes": 2072
+      "sha256": "20d264809fe584262433c9de0202269b7cac120739829f89364d5a8568338de2",
+      "bytes": 2349
     },
     {
       "path": "app/rag/embedder.py",
@@ -768,8 +768,8 @@
     },
     {
       "path": "app/reminiscence/setup.py",
-      "sha256": "f843a286285e0e1e0718d7c20ec03cc46c336f72917a7ab2fcbb688591733725",
-      "bytes": 2881
+      "sha256": "61dfe3ee3630e99bf04132368748e06a7d2f484deb0be3d467add5bdd0549bbe",
+      "bytes": 2962
     },
     {
       "path": "app/reminiscence/storage.py",
@@ -1512,6 +1512,36 @@
       "bytes": 8490
     },
     {
+      "path": "eval/rag_v81_dev.py",
+      "sha256": "c8005d7c7d1d681f9dd01c351797ef65da56ab4a2779d3c07dfb70af2f008f88",
+      "bytes": 13726
+    },
+    {
+      "path": "eval/rag_v81_diversity.py",
+      "sha256": "a10e920a1bd73b98b6e428d446b302b68acee75b6487c90a53ccb94a48552b35",
+      "bytes": 4583
+    },
+    {
+      "path": "eval/rag_v81_holdout.py",
+      "sha256": "650d4b994cd16c1ed73d288ef559b4b692b121365fb559c002e9bb928ea9f4ea",
+      "bytes": 13265
+    },
+    {
+      "path": "eval/rag_v81_report.py",
+      "sha256": "48af86030ee1513d6e99d9221ea8589103ac3fe453d075facfe85346af62a84a",
+      "bytes": 4446
+    },
+    {
+      "path": "eval/rag_v81_review_sheet.py",
+      "sha256": "a35c00c587a4abb267df37dfe3403cf9c31b349d42d69111f4c57175e0be734b",
+      "bytes": 4362
+    },
+    {
+      "path": "eval/rag_v81_stats.py",
+      "sha256": "e2a26c2d97fd726ca2e2330a937987ada615cb59f8ff1a7e8b6aa17ce6aa366d",
+      "bytes": 4777
+    },
+    {
       "path": "eval/rag_v8_eval.py",
       "sha256": "0fdce4ee4c7fc402b790e11de7c6e335c9a6627abf757d6ba41168b0b92ef664",
       "bytes": 17053
@@ -1855,6 +1885,11 @@
       "path": "scripts/health_corpus_v8.py",
       "sha256": "02952e45891e92a5af3aad3875754511c3838d5d4a92485765f2696130a0568b",
       "bytes": 15599
+    },
+    {
+      "path": "scripts/health_corpus_v8_1.py",
+      "sha256": "8a3f4f20ef1a3f8f64ece9ce94b1e1bdefefeeb74902afc57028a5469eab74cb",
+      "bytes": 15857
     },
     {
       "path": "scripts/kokoro_benchmark.py",
@@ -2420,6 +2455,11 @@
       "path": "tests/test_rag_citation_binding.py",
       "sha256": "51198be194e3d14fd7f5953183061c0107c759660258fe26f957ba58c65e5df4",
       "bytes": 5811
+    },
+    {
+      "path": "tests/test_rag_corpus_v81.py",
+      "sha256": "91c3ce41b826918d63705aff681113f98347907b2db5cd2b36fb49ffd2205a6b",
+      "bytes": 3322
     },
     {
       "path": "tests/test_rag_gating.py",

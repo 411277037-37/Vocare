@@ -196,7 +196,7 @@ class Speech:
 
 
 def rag_index():
-    """The 衛教 index and its label (app/rag/corpus.py): v7.1 where the host has it, else the shipped v8."""
+    """The 衛教 index and its label (app/rag/corpus.py): VOCARE_RAG_INDEX if set, else the shipped licensed default."""
     from app.rag.corpus import active_index
     return active_index()
 
@@ -576,8 +576,12 @@ def create_app(registry=None, token=None):
     if tokens.shared and dsn:
         require_least_privilege(dsn)
     identity = {}
-    if rag_index()[1] != 'v7.1':
-        logger.warning('RAG corpus in use: %s, not v7.1 (see docs/HEALTH_RAG.md)', rag_index()[1])
+    from app.rag.corpus import DEFAULT_CORPUS, is_licensed
+    corpus = rag_index()[1]
+    if not is_licensed(corpus):
+        logger.warning('RAG corpus in use: %s, which is not openly licensed and must not be redistributed (docs/HEALTH_CORPUS_LICENSE.md)', corpus)
+    elif corpus != DEFAULT_CORPUS:
+        logger.warning('RAG corpus in use: %s, not the default %s (see docs/HEALTH_RAG.md)', corpus, DEFAULT_CORPUS)
 
     def our_database():
         if 'value' not in identity:
