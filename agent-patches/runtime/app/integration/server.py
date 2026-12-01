@@ -195,23 +195,10 @@ class Speech:
             return await self._fallback('tts', exc, lambda local: local.speech_wav(text, voice=voice, speed=speed))
 
 
-# The 衛教 corpus (2026-12-01): the production v7.1 index where it exists (the development Mac, any host given it),
-# else the openly licensed subset shipped in this repository (11 government pages under the 政府資料開放授權條款;
-# the 51 臺中榮總 pages need that hospital's permission to be copied, data/rag/README.md). Which one is used is
-# shown by /health, never switched silently. VOCARE_RAG_INDEX names another index file.
-RAG_SUBSET_INDEX = Path('data/rag/index/health_education_ogdl_c220.sqlite3')
-
-
 def rag_index():
-    from app.rag.storage import DEFAULT_RAG_INDEX
-    from app.stt.gemini_stt_provider import read_env_setting
-    chosen = read_env_setting('VOCARE_RAG_INDEX')
-    if chosen:
-        path = Path(chosen) if Path(chosen).is_absolute() else ROOT / chosen
-        return path, 'custom'
-    if (ROOT / DEFAULT_RAG_INDEX).is_file() and (ROOT / DEFAULT_RAG_INDEX).stat().st_size > 0:
-        return ROOT / DEFAULT_RAG_INDEX, 'v7.1'
-    return ROOT / RAG_SUBSET_INDEX, 'ogdl-subset'
+    """The 衛教 index and its label (app/rag/corpus.py): v7.1 where the host has it, else the shipped v8."""
+    from app.rag.corpus import active_index
+    return active_index()
 
 
 class Registry:
@@ -590,7 +577,7 @@ def create_app(registry=None, token=None):
         require_least_privilege(dsn)
     identity = {}
     if rag_index()[1] != 'v7.1':
-        logger.warning('RAG corpus in use: %s, not the evaluated v7.1 (see data/rag/README.md)', rag_index()[1])
+        logger.warning('RAG corpus in use: %s, not v7.1 (see docs/HEALTH_RAG.md)', rag_index()[1])
 
     def our_database():
         if 'value' not in identity:

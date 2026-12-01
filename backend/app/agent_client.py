@@ -164,6 +164,7 @@ async def agent_status() -> dict:
         return status
     status["latency_ms"] = round((time.monotonic() - started) * 1000)
     status["reachable"] = True
+    status["rag_corpus"] = health.get("rag_corpus")  # which 衛教 corpus answers (v7.1 / v8), docs/HEALTH_RAG.md
     mine, theirs = database_identity(), health.get("database")
     status["database_match"] = None if not (mine and theirs) else mine == theirs
     status["message"] = "AI 服務正常" if status["database_match"] is not False else "AI 服務使用的是另一個資料庫"

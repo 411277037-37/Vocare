@@ -31,7 +31,7 @@ PYTHON = VENV / 'bin/python'
 ENV_FILE = AGENT / '.env'
 REQUIREMENTS = [AGENT / 'requirements-companion.txt', AGENT / 'requirements-integration.txt', ROOT / 'backend/requirements.txt']
 INDEXES = {'v7.1': AGENT / 'data/rag/index/health_education_v7_1_c220.sqlite3',
-           'ogdl-subset': AGENT / 'data/rag/index/health_education_ogdl_c220.sqlite3'}
+           'v8': AGENT / 'data/rag/index/health_education_v8_c220.sqlite3'}
 KEYS = [  # name, required, what it is for
     ('GROQ_API_KEY', True, 'Groq：規劃與回覆（必填）'),
     ('GEMINI_API_KEY', False, 'Gemini：雲端語音辨識與朗讀（選填；沒填就用這台 Mac 的 Whisper 與 Kokoro）'),
@@ -254,9 +254,9 @@ def main():
     full = INDEXES['v7.1'].is_file() and INDEXES['v7.1'].stat().st_size > 0
     if full:
         say(OK, '正式版 v7.1（這台電腦自己有，不隨 repo 提供）')
-    elif INDEXES['ogdl-subset'].is_file():
-        say('!', '授權子集（11 篇政府開放授權文章）：正式版 v7.1 有 51 篇未經授權不可散布，所以 repo 只附子集；'
-                 '健康問題涵蓋較少，不是論文評估的語料。要完整語料請用遠端模式（docs/REMOTE_AGENT.md）')
+    elif INDEXES['v8'].is_file():
+        say('!', '衛教語料 v8（43 篇政府資料開放授權文章）：正式版 v7.1 有 51 篇未經授權不可散布，所以 repo 只附 v8；'
+                 'v8 的評估見 docs/HEALTH_RAG.md。要用 v7.1 請用遠端模式（docs/REMOTE_AGENT.md）')
     else:
         say(MISSING, '沒有衛教索引')
         problems.append('衛教索引')

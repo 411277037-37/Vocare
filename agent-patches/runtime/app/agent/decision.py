@@ -9,7 +9,7 @@ from typing import Any
 
 from app.llm.env import load_groq_env
 from app.llm.groq_provider import DEFAULT_MODEL
-from app.rag.context import NO_EVIDENCE_TOPICS
+from app.rag.context import ROUTING_TOPIC_LABELS
 from app.reminders.parser import (
     is_reminder_cancel_request,
     is_reminder_update_request,
@@ -49,7 +49,7 @@ _PERSONAL_RECALL = re.compile(
 )
 _HEALTH_PREVENTION_TOPICS = "|".join(
     re.escape(topic)
-    for label, _, _ in NO_EVIDENCE_TOPICS
+    for label in ROUTING_TOPIC_LABELS
     for topic in re.split("[和與及]", label)
 )
 _HEALTH_PREVENTION_QUESTION = re.compile(
