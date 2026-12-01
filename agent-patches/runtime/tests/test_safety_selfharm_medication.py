@@ -167,3 +167,24 @@ def test_the_current_turn_already_in_history_is_not_its_own_previous_turn():
     history.add_user("現在手一直抖")
     from app.agent.unified_planner import _previous_user_text
     assert _previous_user_text(history, "現在手一直抖") == "今天天氣很好"
+
+
+def test_a_turn_the_safety_gate_stopped_still_counts_as_the_previous_turn():
+    # A stopped sentence is kept out of the history's turns (no model or memory sees it); the session notes it instead.
+    history = ConversationHistory(system_prompt="x")
+    history.note_user_input("降血糖藥吃了兩倍")
+    client = FakeClient(RuntimeError("must not be called"))
+    plan = build_unified_agent_plan("現在手一直抖", client=client, conversation_history=history)
+    assert plan["status"] == "blocked_by_safety" and plan["safety"]["severity"] == "emergency"
+    assert MEDICATION_SYMPTOM_RULE in plan["safety"]["matched_signals"] and not client.completions.calls
+    assert history.turns == []
+
+
+def test_the_note_comes_before_older_turns_and_an_old_note_is_not_joined():
+    from app.agent.unified_planner import SAFETY_PREVIOUS_TURN_SECONDS, _previous_user_text
+    history = ConversationHistory(system_prompt="x")
+    history.add_user("今天天氣很好")
+    assert _previous_user_text(history, "現在手一直抖") == "今天天氣很好"  # a new process: the history's last turn
+    history.note_user_input("降血糖藥吃了兩倍", at=100.0)
+    assert _previous_user_text(history, "現在手一直抖", now=100.0 + SAFETY_PREVIOUS_TURN_SECONDS) == "降血糖藥吃了兩倍"
+    assert _previous_user_text(history, "現在手一直抖", now=101.0 + SAFETY_PREVIOUS_TURN_SECONDS) == ""

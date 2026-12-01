@@ -197,6 +197,22 @@ def test_safety_block_stops_reply_tools_and_memory(tmp_path, raw):
     assert trace.turn_status == "blocked_by_safety" and trace.assistant_turn_delivered
 
 
+def test_symptoms_after_a_stopped_medication_turn_are_still_an_emergency(tmp_path):
+    # 2026-12-02 live check: the first turn is stopped and kept out of history, yet the second must be read with it.
+    session, llm, client, reminders, traces = _session(tmp_path)
+
+    async def scenario():
+        first = await session.respond("降血糖藥吃了兩倍", deliver=lambda result: None)
+        second = await session.respond("現在手一直抖", deliver=lambda result: None)
+        assert first.status == second.status == "blocked_by_safety"
+        assert "119" in second.text and "藥袋" in second.text
+        assert not session.history.turns and session.memory.pending_count == 0
+        await session.memory.shutdown()
+
+    asyncio.run(scenario())
+    assert llm.calls == [] and client.completions.calls == []
+
+
 @pytest.mark.parametrize("raw", ["[]", "not JSON", response_json(route="unsupported"),
                                  response_json(route="chat", tool="set_reminder")])
 def test_bad_planner_never_falls_back_to_plain_llm(tmp_path, raw):

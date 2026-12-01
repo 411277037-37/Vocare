@@ -159,7 +159,10 @@ class AgentTextSession:
                 begin_turn = getattr(self.executor, "begin_turn", None)
                 if photo_context is None and callable(begin_turn):
                     begin_turn(text)  # the loneliness judgement runs beside the planner
-                plan = await self._plan(text)
+                try:
+                    plan = await self._plan(text)
+                finally:
+                    self.history.note_user_input(text)  # read by the Safety Gate's next turn, even if this one is stopped
                 if photo_context is not None:
                     plan = enable_photo_memory(plan)
                 trace.record_plan(trace_id, plan, planning_ms=(time.perf_counter() - started) * 1000)
