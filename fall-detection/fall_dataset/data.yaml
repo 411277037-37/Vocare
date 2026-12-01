@@ -1,0 +1,8 @@
+train: train.txt
+val: val.txt
+test: test.txt
+
+names:
+  0: fall
+  1: walking
+  2: sitting

@@ -25,6 +25,7 @@ import "./family-snapshot-camera.css";
 import "./apple-health.css";
 import "./family-care-analytics.css";
 import "./family-alert-center.css";
+import "./family-fall-detection.css";
 import "./family-message-center.css";
 import "./agent-memory-dialog.css";
 import "./adaptive-insights.css";

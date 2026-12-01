@@ -53,8 +53,8 @@
     },
     {
       "path": "app/agent/safety.py",
-      "sha256": "43b32ac6f57f70160ad89f21e97030b4d212038c3767500d9a62d3988516c99f",
-      "bytes": 28690
+      "sha256": "e943c2f78c3f3248416310d488ce5dd18f19cf5838096c8f958bd1d7654df686",
+      "bytes": 41380
     },
     {
       "path": "app/agent/service.py",
@@ -98,8 +98,8 @@
     },
     {
       "path": "app/agent/unified_planner.py",
-      "sha256": "216dec7d6569ee0a81b069bfb2033585dbdaaaa679f522bfb73bb9ed47776046",
-      "bytes": 29034
+      "sha256": "a78b8e6bf657579e3a46789b3b3f8efdb7a8fe4408f2393685303dcd21ba659b",
+      "bytes": 29673
     },
     {
       "path": "app/audio/__init__.py",
@@ -2645,6 +2645,11 @@
       "path": "tests/test_safety_history_regressions.py",
       "sha256": "b04d088c9fdd1501ed4fc410f4d185a46a8a46d5ba205911083e7c5986edc06d",
       "bytes": 4510
+    },
+    {
+      "path": "tests/test_safety_selfharm_medication.py",
+      "sha256": "f628e11c9d5d9f0af92970765ccfdb239ae02d673de70f246185f0bb98ecf204",
+      "bytes": 9829
     },
     {
       "path": "tests/test_speech_fallback.py",

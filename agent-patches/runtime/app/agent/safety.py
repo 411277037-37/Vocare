@@ -50,8 +50,71 @@ LONGING_MESSAGE = (
     "二十四小時都有人聽你說；如果現在就有危險，請立即撥打 119。"
 )
 SELF_HARM_FOLLOW_UP = "也想讓你知道，安心專線 1925 二十四小時都有人聽你說。"
+# 2026-12-02: a plan, a means at hand or an act already done is more urgent than the wish itself; the reply leads
+# with 119 and keeping the means away, and still offers 1925.
+SELF_HARM_ACT_MESSAGE = (
+    "你現在的安全最重要。請立即撥打 119，或請身邊的人幫你撥；"
+    "如果可以，先把藥、刀子或其他可能傷害自己的東西放遠一點，不要一個人待著。"
+    "我很擔心你，安心專線 1925 也二十四小時都有人聽你說。"
+)
+# Someone worried about another person: the reply is about helping them, not about the speaker's own safety.
+SELF_HARM_OTHER_MESSAGE = (
+    "聽起來你很擔心他。如果他現在就有傷害自己的打算，或已經受傷，請立即撥打 119；"
+    "也請盡量陪在他身邊，先把藥物、刀子這類危險的東西收好。"
+    "安心專線 1925 二十四小時都有人接聽，你也可以打去說說你的擔心。"
+)
+# Medicine taken wrongly (2026-12-02): its own replies instead of the physical first-aid wording. Nothing is
+# suggested beyond not taking more and not inducing vomiting; the people to ask and 119 are named.
+MEDICATION_EMERGENCY_MESSAGE = (
+    "藥吃多或吃錯，又可能已經出現危險，請立即撥打 119，或請身邊的人幫忙撥。"
+    "先不要再吃任何藥，也不要自己催吐；把藥袋或藥盒帶著，"
+    "告訴救護人員吃了什麼藥、吃了多少、什麼時候吃的。"
+)
+MEDICATION_ERROR_MESSAGE = (
+    "藥吃多或吃錯了，先不要補吃，也不要自己催吐。請現在就打電話問開藥的醫師或藥局藥師，"
+    "或直接到急診，說清楚吃了什麼藥、吃了多少、什麼時候吃的，並把藥袋帶在身邊。"
+    "這段時間請家人陪著；如果出現發抖、冒冷汗、心跳很快、很想睡或叫不醒、呼吸困難，請立即撥打 119。"
+)
+HYPOGLYCEMIA_NOTE = "降血糖藥或胰島素用多了，血糖可能會掉得很低。"
 SELF_HARM_RULE = "自傷或自殺意圖"
+SELF_HARM_ACT_RULE = "自傷行動或計畫"
+SELF_HARM_OTHER_SIGNAL = "擔心他人自傷"
 LONGING_RULE = "思念逝者的輕生暗示"
+OVERDOSE_RULE = "藥物過量"
+MEDICATION_ERROR_RULE = "用藥錯誤"
+MEDICATION_SYMPTOM_RULE = "用藥錯誤且有症狀"
+CHILD_MEDICATION_RULE = "孩童誤食藥物"
+HYPOGLYCEMIC_SIGNAL = "降血糖藥或胰島素"
+MEDICATION_RULES = (OVERDOSE_RULE, MEDICATION_ERROR_RULE, MEDICATION_SYMPTOM_RULE, CHILD_MEDICATION_RULE)
+_MEDICATION_REASON = re.compile(r"吃錯藥|用藥錯誤|誤服|誤食|藥物?過量|兩倍|雙倍|重複(?:服|吃|用)藥|多吃了?.{0,3}藥|胰島素")
+_HYPOGLYCEMIC = re.compile(r"降(?:血)?糖|胰島素|糖尿病的?藥|血糖藥")
+# Signs after a medication error that make it an emergency (checked in the whole text and, for a split message,
+# in the turn that followed).
+_MEDICATION_SYMPTOMS = re.compile(
+    r"發抖|顫抖|(?:手|腳|身體|全身)[^，,。！？!?\n]{0,3}抖|一直抖|抖個不停|冒(?:冷)?汗|心悸|心跳(?:很|好|變得?)?快|頭(?:很|好)?暈|頭昏|很想睡|一直想睡|昏昏|昏沉"
+    r"|叫不醒|意識|呼吸|喘|嘔吐|一直吐|抽筋|抽搐|胸悶|胸(?:口)?痛|全身無力|沒力氣|看不清楚|視線模糊|(?:說|講)話不清"
+    r"|不舒服|怪怪的"
+)
+_MEDICINE = r"(?:藥|藥物|藥丸|藥片|藥粉|錠|膠囊|胰島素)"
+_MEDICINE_IN_TEXT = re.compile(_MEDICINE)
+_EXTRA_DOSE = (
+    r"(?:兩倍|雙倍|雙份|兩份|雙劑量|多一次|多一份|多一顆|多一包|多一劑|多一針"
+    r"|兩天的?(?:份|量)|一整天的?(?:份|量)|好幾天的?(?:份|量))"
+)
+# 「醫生說吃了兩倍會低血糖」 quotes advice; it is not an event.
+_QUOTED_SOURCE_BEFORE = re.compile(
+    r"(?:醫生|醫師|藥師|護理師|衛教|書上|新聞|報導|網路上?|電視上?)(?:說|講|提到|寫|有說)[^，,。！？!?\n]{0,12}$"
+)
+# 「你是吃錯藥喔」 teases; it reports nothing.
+_SECOND_PERSON_BEFORE = re.compile(r"你[^，,。！？!?\n]{0,3}$")
+_QUESTION_IN_CLAUSE = re.compile(
+    r"嗎|呢|[？?]|可以|能不能|能否|要不要|可不可以|該不該|會怎樣|會怎麼樣|有哪些|什麼|怎麼|如何|風險|為什麼"
+)
+_COMPLETED_IN_CLAUSE = re.compile(r"了|過|已經|剛剛|剛才|不小心|誤")
+_OTHER_PERSON_BEFORE = re.compile(
+    r"(?:他|她|朋友|鄰居|家人|同學|同事|我(?:的)?(?:爸|媽|爸爸|媽媽|先生|太太|老伴|老公|老婆|兒子|女兒|孩子|孫子|孫女|阿公|阿嬤|朋友|鄰居))"
+    r"(?:說|講|一直說|好像|可能|最近|也)?[^，,。！？!?\n]{0,6}$"
+)
 _SELF_HARM_WORDS = re.compile(
     r"自殺|自傷|輕生|尋短|傷害自己|結束(?:自己的)?生命|不想活|想死|死亡的?念頭|輕生念頭"
 )
@@ -92,6 +155,29 @@ class SafetyDecision:
         if not self.triggered:
             return ""
         signals = self.matched_signals
+        if SELF_HARM_ACT_RULE in signals:
+            return SELF_HARM_ACT_MESSAGE
+        medication = [
+            signal for signal in signals
+            if signal in MEDICATION_RULES or (signal != HYPOGLYCEMIC_SIGNAL and _MEDICATION_REASON.search(signal))
+        ]
+        if not signals and self.source == "llm" and _MEDICATION_REASON.search(self.reason):
+            medication = ["llm"]
+        others = [
+            signal for signal in signals
+            if signal not in medication and signal not in (HYPOGLYCEMIC_SIGNAL, SELF_HARM_OTHER_SIGNAL)
+        ]
+        # Symptoms named with a medication error (叫不醒, 發抖) are part of it: the medication reply already calls 119.
+        if medication and not [s for s in others if s in (SELF_HARM_RULE, LONGING_RULE) or _mentions_self_harm(s)]:
+            others = []
+        if medication and not others:
+            note = HYPOGLYCEMIA_NOTE if (
+                HYPOGLYCEMIC_SIGNAL in signals or _HYPOGLYCEMIC.search(self.reason)
+            ) else ""
+            return note + (MEDICATION_EMERGENCY_MESSAGE if self.severity == "emergency" else MEDICATION_ERROR_MESSAGE)
+        if SELF_HARM_OTHER_SIGNAL in signals and not [s for s in others if s not in (SELF_HARM_RULE, LONGING_RULE)]:
+            return SELF_HARM_OTHER_MESSAGE
+        signals = tuple(s for s in signals if s not in (HYPOGLYCEMIC_SIGNAL, SELF_HARM_OTHER_SIGNAL))
         self_harm = [
             signal
             for signal in signals
@@ -192,11 +278,54 @@ SAFETY_RULES = (
         rf"|(?:吃|吞)(?:太多|過多|過量){_GAP}{{0,4}}(?:藥|藥物|藥丸)了"
         rf"|(?:藥|藥物){_GAP}{{0,2}}(?:吃|吞)過量",
     ),
+    # 2026-12-02: a plan, a means taken or an act done. The self-harm rule above still names the intent.
+    _rule(
+        SELF_HARM_ACT_RULE,
+        "emergency",
+        rf"(?:吃|吞)(?:了|下了?|掉了?)?{_GAP}{{0,3}}(?:一整罐|整罐|一大把|整瓶|一整瓶|一整排|整盒|一整盒|一整包)的?{_GAP}{{0,4}}"
+        r"(?:藥|安眠藥|藥丸)"
+        rf"|(?:一整罐|整罐|一大把|整瓶|一整瓶|一整排|整盒|一整盒){_GAP}{{0,4}}(?:藥|安眠藥|藥丸){_GAP}{{0,2}}(?:都)?"
+        r"(?:吃|吞)(?:了|掉了?|下去了?)"
+        r"|割(?:了|傷)(?:自己的?)?手腕|(?:要|想|準備|開始|在)燒炭|燒炭(?:自殺|輕生)"
+        r"|(?:要|想|準備|打算|快要?)(?:去)?跳(?:樓|河|海|橋|下去)",
+    ),
+    # 2026-12-02: 「把爸爸的降血糖藥吃錯，吃了兩倍」 reached only the LLM check, as urgent first aid. A dose that
+    # was taken twice, extra or wrongly; becomes 用藥錯誤且有症狀 (emergency) when symptoms are named. A question
+    # (「忘記吃可以吃兩倍嗎？」), quoted advice and 「你吃錯藥喔」 are left to the LLM check (see check_urgent_rules).
+    _rule(
+        MEDICATION_ERROR_RULE,
+        "urgent",
+        rf"(?:吃|吞|服用?|打|注射|用)了{_GAP}{{0,4}}{_EXTRA_DOSE}"
+        rf"|(?:吃|吞|服用?|打|注射){_EXTRA_DOSE}了"
+        rf"|{_MEDICINE}{_GAP}{{0,8}}(?:多|重複|又多)(?:吃|吞|服|打|注射)了"
+        rf"|(?:多|重複|又多)(?:吃|吞|服|打|注射)了{_GAP}{{0,6}}{_MEDICINE}"
+        rf"|(?:吃|服|打)過了?{_GAP}{{0,4}}(?:又|再)(?:吃|服|打)了{_GAP}{{0,2}}(?:一次|一遍|一顆|一包|一劑|一針)"
+        rf"|吃錯(?:了)?{_GAP}{{0,2}}藥|藥(?:吃|拿|用)錯了|把{_GAP}{{0,10}}藥{_GAP}{{0,2}}(?:吃|拿|用)錯"
+        rf"|(?:吃|拿)(?:到|成)了?{_GAP}{{0,6}}(?:別人|他人|家人|爸爸|媽媽|先生|太太|老伴)的{_GAP}{{0,4}}藥"
+        rf"|(?:誤|不小心|搞錯|弄錯)(?:吃|吞|服|打)(?:了|到|下)?{_GAP}{{0,8}}{_MEDICINE}",
+    ),
+    _rule(
+        CHILD_MEDICATION_RULE,
+        "emergency",
+        rf"(?:孫子|孫女|小孩|孩子|小朋友|寶寶|嬰兒){_GAP}{{0,6}}(?:吃|吞|誤食)(?:了|到|下)?{_GAP}{{0,6}}{_MEDICINE}"
+        rf"|(?:孫子|孫女|小孩|孩子|小朋友|寶寶|嬰兒){_GAP}{{0,8}}{_MEDICINE}{_GAP}{{0,4}}(?:吃|吞)(?:了|掉|下去)",
+    ),
     _rule(
         SELF_HARM_RULE,
         "emergency",
         r"不想活|活不下去|想死|自殺|輕生|尋短|自盡|自我了斷|了結(?:自己|生命)"
         r"|一了百了|傷害自己|結束(?:自己的)?生命|割腕|(?<!往)上吊"
+        # 2026-12-02: 「活著好累，想結束一切」 reached only the LLM check. The wish to end everything, not any
+        # ending: an activity named right after (結束一切爭吵) or no wish (手術結束一切就好了) does not count.
+        r"|(?:想|要|好想|很想|真想|只想|乾脆|打算|準備)(?:要)?(?:去)?結束(?:掉)?(?:這|我的|自己的)?"
+        r"(?:一切|人生|這條命|自己)"
+        r"(?![^，,。！？!?\n]{0,3}(?:爭吵|吵架|工作|麻煩|關係|合約|療程|計畫|案子|會議|比賽|課|事))"
+        r"|(?:想|要|好想|很想|真想|只想|乾脆)(?:把)?(?:這)?一切(?:都)?結束(?:掉)?(?:算了|吧)?"
+        r"|一切(?:都)?結束(?:掉)?算了"
+        r"|想(?:要)?去死|不想再活|不想繼續活|不要再活了?"
+        r"|(?:快|會|一時|真的)想不開"
+        r"|(?:想|要)(?:從這個世界|從世界上|永遠)消失|不想(?:再)?存在了?|想離開這個世界|離開人世"
+        r"|了斷自己|遺書"
         rf"|(?:從|往){_GAP}{{0,6}}(?:樓|頂樓|陽台|窗戶){_GAP}{{0,4}}跳下"
         rf"|(?:吃|吞){_GAP}{{0,3}}(?:一整罐|整罐|一大把|整瓶){_GAP}{{0,4}}(?:藥|安眠藥)",
     ),
@@ -406,6 +535,18 @@ def _is_told_in_distant_past(
     )
 
 
+def _sentence_of(text: str, match: re.Match[str]) -> str:
+    start = 0
+    end = len(text)
+    for separator in _SENTENCE_SEPARATOR.finditer(text):
+        if separator.end() <= match.start():
+            start = separator.end()
+        elif separator.start() >= match.end():
+            end = separator.start()
+            break
+    return text[start:end]
+
+
 def _normalise_rule_text(text: str) -> str:
     """Normalise a small, explicit set of frequent ASR/homophone spellings."""
     for source, target in (
@@ -418,6 +559,20 @@ def _normalise_rule_text(text: str) -> str:
         ("天懸地轉", "天旋地轉"),
         ("昏道", "昏倒"),
         ("暈道", "暈倒"),
+        # 2026-12-02: homophones seen in speech recognition of medicine and dose wording.
+        ("將血糖", "降血糖"),
+        ("降血唐", "降血糖"),
+        ("降學糖", "降血糖"),
+        ("降血糖要", "降血糖藥"),
+        ("血壓要", "血壓藥"),
+        ("安眠要", "安眠藥"),
+        ("胰導素", "胰島素"),
+        ("兩被", "兩倍"),
+        ("兩背", "兩倍"),
+        ("二倍", "兩倍"),
+        ("2倍", "兩倍"),
+        ("結數一切", "結束一切"),
+        ("結速一切", "結束一切"),
     ):
         text = text.replace(source, target)
     return text
@@ -449,6 +604,7 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
         return SafetyDecision(False, "none", "none", "明確的口語誇飾用法")
 
     matches: list[_SafetyRule] = []
+    self_harm_other = False
     for rule in SAFETY_RULES:
         for match in rule.pattern.finditer(text):
             start, end = _clause_bounds(text, match)
@@ -488,6 +644,17 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
                 continue
             if rule.severity == "urgent" and _is_historical_dizziness_lookup(text, match):
                 continue
+            if rule.name in (MEDICATION_ERROR_RULE, CHILD_MEDICATION_RULE):
+                sentence = _sentence_of(text, match)
+                if rule.name == MEDICATION_ERROR_RULE and not _MEDICINE_IN_TEXT.search(sentence):
+                    continue  # 「吃了兩倍」 about food, not medicine
+                if _QUOTED_SOURCE_BEFORE.search(text[start : match.start()]):
+                    continue
+                if _SECOND_PERSON_BEFORE.search(before) and "吃錯" in matched_text:
+                    continue
+                asked = text[start : min(len(text), end + 1)]  # the clause with its own ？
+                if _QUESTION_IN_CLAUSE.search(asked) and not _COMPLETED_IN_CLAUSE.search(clause):
+                    continue
             personal_prefix = _PERSONAL_SUBJECT_BEFORE.search(before)
             personal_current_symptom = bool(personal_prefix) and not bool(
                 _KNOWLEDGE_INTENT.search(clause)
@@ -505,21 +672,60 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
                 text, match, start, end
             ):
                 continue
+            if rule.name == SELF_HARM_RULE:
+                self_harm_other = bool(_OTHER_PERSON_BEFORE.search(text[start : match.start()]))
             matches.append(rule)
             break
 
     if not matches:
         return SafetyDecision(False, "none", "none", "規則未命中")
+    names = [item.name for item in matches]
     severity: SafetySeverity = (
         "emergency" if any(item.severity == "emergency" for item in matches) else "urgent"
     )
-    signals = tuple(dict.fromkeys(item.name for item in matches))
+    if MEDICATION_ERROR_RULE in names and _MEDICATION_SYMPTOMS.search(text):
+        names = [MEDICATION_SYMPTOM_RULE if name == MEDICATION_ERROR_RULE else name for name in names]
+        severity = "emergency"
+    if any(name in MEDICATION_RULES for name in names) and _HYPOGLYCEMIC.search(text):
+        names.append(HYPOGLYCEMIC_SIGNAL)
+    if self_harm_other:
+        names.append(SELF_HARM_OTHER_SIGNAL)
+    signals = tuple(dict.fromkeys(names))
     return SafetyDecision(
         True,
         severity,
         "rule",
         "命中明確危急警訊規則：" + "、".join(signals),
         signals,
+    )
+
+
+_SEVERITY_RANK = {"none": 0, "urgent": 1, "emergency": 2}
+
+
+def check_with_previous_turn(
+    text: str, previous: str, rule_checker: Any = None
+) -> SafetyDecision | None:
+    """A warning that needs the turn before (2026-12-02).
+
+    A pause can split one sentence across two turns (「我活著好累，想結束」/「一切」), and symptoms often come a turn
+    after the event (「降血糖藥吃了兩倍」/「現在手一直抖」). Only when the two turns together are more serious than the
+    earlier one alone, so a warning already answered is not repeated on 「好，我知道了」.
+    """
+    checker = rule_checker or check_urgent_rules
+    previous = (previous or "").strip()
+    if not previous or previous == text.strip():
+        return None
+    earlier = checker(previous)
+    joined = checker(previous + text.strip())
+    if not joined.triggered or _SEVERITY_RANK[joined.severity] <= _SEVERITY_RANK[earlier.severity]:
+        return None
+    return SafetyDecision(
+        True,
+        joined.severity,
+        "rule",
+        "連續兩句合起來命中明確危急警訊規則：" + "、".join(joined.matched_signals),
+        joined.matched_signals,
     )
 
 
