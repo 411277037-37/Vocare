@@ -104,6 +104,41 @@ def check_keys(env):
     return results
 
 
+# The models the Agent loads (app/rag/embedder.py, app/rag/reranker.py, app/tts/kokoro_provider.py,
+# app/stt/mlx_whisper_provider.py), fetched one by one before the trial so a stalled download cannot hang it.
+TOKENIZED = ['config.json', 'model.safetensors', 'sentencepiece.bpe.model', 'special_tokens_map.json',
+             'tokenizer.json', 'tokenizer_config.json']
+# Only the files the Agent reads (the same set as the development Mac's cache); a whole repository would add
+# PyTorch and ONNX copies of the same weights, about twice the download.
+MODELS = [('intfloat/multilingual-e5-small', '0.5 GB', TOKENIZED), ('BAAI/bge-reranker-v2-m3', '2.1 GB', TOKENIZED),
+          ('mlx-community/Kokoro-82M-bf16', '0.3 GB', ['config.json', 'kokoro-v1_0.safetensors', 'voices/z*.safetensors']),
+          ('mlx-community/whisper-large-v3-turbo', '1.5 GB', ['config.json', 'weights.safetensors'])]
+DOWNLOAD_TIMEOUT = 30 * 60
+NO_XET = {'HF_HUB_DISABLE_XET': '1', 'HF_HUB_DOWNLOAD_TIMEOUT': '60'}
+SMOKE_TIMEOUT = 15 * 60
+DOWNLOAD = 'import sys\nfrom huggingface_hub import snapshot_download\nsnapshot_download(sys.argv[1], allow_patterns=sys.argv[2:])\n'
+
+
+def download(repo, size, files):
+    """One model into the Hugging Face cache; resumes what is already there. On 2026-12-01 the hf-xet downloader
+    stalled twice in a clean setup (a closed connection it never noticed), so downloads use plain HTTP
+    (HF_HUB_DISABLE_XET=1), where a read that waits 60 s fails and the next try resumes."""
+    for attempt in (1, 2, 3):
+        try:
+            done = subprocess.run([str(PYTHON), '-c', DOWNLOAD, repo, *files], cwd=AGENT, timeout=DOWNLOAD_TIMEOUT,
+                                  env=dict(os.environ, **NO_XET),
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+            if done.returncode == 0:
+                say(OK, f'{repo}（{size}）')
+                return True
+            reason = (done.stderr.strip().splitlines() or ['?'])[-1][:160]
+        except subprocess.TimeoutExpired:
+            reason = f'{DOWNLOAD_TIMEOUT // 60} 分鐘內沒有下載完'
+        say('…', f'{repo} 第 {attempt} 次下載沒有完成：{reason}')
+    say(MISSING, f'{repo} 下載失敗；確認網路後重新執行 setup-agent.sh，會從中斷處繼續')
+    return False
+
+
 SMOKE = r'''
 import asyncio, json, sys
 from app.agent.cli import build_parser, build_retrieval_models
@@ -219,8 +254,14 @@ def main():
 
     if PYTHON.exists() and not args.skip_models and not args.check:
         print('5. 模型下載與試跑（第一次約 4.5 GB，存在 Hugging Face 快取，預設 ~/.cache/huggingface）…', flush=True)
-        run = subprocess.run([str(PYTHON), '-c', SMOKE], cwd=AGENT, capture_output=True, text=True,
-                             env=dict(os.environ, VOCARE_SPEECH_PROVIDER='local'))
+        for repo, size, files in MODELS:
+            if not download(repo, size, files):
+                problems.append(f'下載 {repo}')
+        try:
+            run = subprocess.run([str(PYTHON), '-c', SMOKE], cwd=AGENT, capture_output=True, text=True, timeout=SMOKE_TIMEOUT,
+                                 env=dict(os.environ, VOCARE_SPEECH_PROVIDER='local', **NO_XET))
+        except subprocess.TimeoutExpired:
+            run = subprocess.CompletedProcess([], 1, '', f'試跑超過 {SMOKE_TIMEOUT // 60} 分鐘沒有完成')
         line = next((row for row in run.stdout.splitlines() if row.startswith('SMOKE ')), None)
         if run.returncode or line is None:
             say(MISSING, '試跑失敗，最後幾行訊息：')
