@@ -40,7 +40,7 @@ from .decision import (
 
 from .prompts import UNIFIED_AGENT_PLANNING_PROMPT
 from .router import ALLOWED_ROUTES
-from .safety import SafetyCheckError, SafetyDecision, check_urgent_input, check_urgent_rules
+from .safety import SafetyCheckError, SafetyDecision, check_urgent_input, check_urgent_rules, check_with_previous_turn
 
 
 DEFAULT_UNIFIED_PLANNER_MODEL = DEFAULT_MODEL
@@ -135,6 +135,16 @@ def _serialize_safety(decision: SafetyDecision) -> dict[str, Any]:
         "matched_signals": list(decision.matched_signals),
         "user_message": decision.user_message,
     }
+
+
+def _previous_user_text(history: ConversationHistory | None, current: str) -> str:
+    """The user's turn before this one (the history may already hold the current turn)."""
+    if history is None:
+        return ""
+    users = [str(turn.get("content") or "").strip() for turn in history.turns if turn.get("role") == "user"]
+    if users and users[-1] == current:
+        users.pop()
+    return users[-1] if users else ""
 
 
 def _blocked_plan(
@@ -321,6 +331,9 @@ def build_unified_agent_plan(
     planning_started = time.perf_counter()
     safety_started = planning_started
     rule_result = rule_checker(text)
+    if not rule_result.triggered:
+        joined = check_with_previous_turn(text, _previous_user_text(conversation_history, text), rule_checker)
+        rule_result = joined or rule_result
     safety_ms = (time.perf_counter() - safety_started) * 1000
     if rule_result.triggered:
         return _blocked_plan(
