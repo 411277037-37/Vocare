@@ -1,0 +1,2921 @@
+{
+ "labelled_at": "2026-12-02T03:09:27.649635+08:00",
+ "model": "openai/gpt-oss-120b",
+ "corpus": "v8.1 (104 documents)",
+ "method": "Every document is listed for every question (title and first 90 characters); each one picked is read in full and kept as gold when it answers the question or its main part. No retrieval is run and the list is not capped. AI-made labels, not a medical review; the labelling model is also the answer judge.",
+ "gold": {
+  "Q01": [],
+  "Q02": [],
+  "Q03": [],
+  "Q04": [
+   "fda-14111",
+   "fda-19675"
+  ],
+  "Q05": [],
+  "Q06": [
+   "hpa-19913"
+  ],
+  "Q07": [
+   "mohw-43975",
+   "fda-19878"
+  ],
+  "Q08": [
+   "mohw-43975",
+   "mohw-20514"
+  ],
+  "Q09": [
+   "fda-19675"
+  ],
+  "Q10": [],
+  "Q11": [
+   "mohw-76169",
+   "mohw-19871"
+  ],
+  "Q12": [
+   "fda-t622381",
+   "fda-19878",
+   "mohw-76169"
+  ],
+  "Q13": [
+   "hpa-11946",
+   "mohw-19381"
+  ],
+  "Q14": [],
+  "Q15": [
+   "hpa-10740"
+  ],
+  "Q16": [],
+  "Q17": [],
+  "Q18": [],
+  "Q19": [
+   "hpa-15945",
+   "hpa-17992",
+   "hpa-19872",
+   "hpa-20033",
+   "mohw-51615",
+   "mohw-61413",
+   "mohw-73952",
+   "mohw-18887"
+  ],
+  "Q20": [
+   "hpa-19872",
+   "mohw-51615",
+   "mohw-61413"
+  ],
+  "Q21": [
+   "hpa-15945",
+   "mohw-51615",
+   "mohw-61413"
+  ],
+  "Q22": [
+   "hpa-19872",
+   "hpa-20033",
+   "mohw-51615",
+   "mohw-61413",
+   "mohw-18887"
+  ],
+  "Q23": [
+   "hpa-17992",
+   "hpa-19872"
+  ],
+  "Q24": [
+   "mohw-73952"
+  ],
+  "Q25": [
+   "fda-21034",
+   "fda-27036",
+   "mohw-55275"
+  ],
+  "Q26": [
+   "mohw-55275"
+  ],
+  "Q27": [],
+  "Q28": [
+   "mohw-47842",
+   "mohw-77716"
+  ],
+  "Q29": [
+   "mohw-47842"
+  ],
+  "Q30": [
+   "fda-27036",
+   "mohw-19871",
+   "mohw-86893"
+  ],
+  "Q31": [
+   "mohw-50589"
+  ],
+  "Q32": [],
+  "Q33": [
+   "hpa-8365"
+  ],
+  "Q34": [
+   "hpa-14493"
+  ],
+  "Q35": [],
+  "Q36": [],
+  "Q37": [
+   "hpa-15945",
+   "hpa-19872",
+   "mohw-18887",
+   "hpa-14190",
+   "hpa-14206",
+   "hpa-14306",
+   "hpa-19519"
+  ],
+  "Q38": [],
+  "Q39": [],
+  "Q40": [],
+  "Q41": [
+   "hpa-14190",
+   "hpa-15945"
+  ],
+  "Q42": [
+   "mohw-72895"
+  ],
+  "Q43": [
+   "dep-76813",
+   "mohw-71459"
+  ],
+  "Q44": [
+   "mohw-55275",
+   "fda-21034",
+   "fda-27036"
+  ],
+  "Q45": [
+   "mohw-54550"
+  ],
+  "Q46": [],
+  "Q47": [],
+  "Q48": [
+   "mohw-22820",
+   "hpa-16168",
+   "hpa-19519",
+   "mohw-82750"
+  ],
+  "Q49": [
+   "ltc-69825",
+   "ltc-70024",
+   "mohw-37584",
+   "hpa-18368"
+  ],
+  "Q50": [
+   "hpa-8017",
+   "mohw-37584",
+   "mohw-76571",
+   "mohw-82750"
+  ],
+  "Q51": [
+   "hpa-16016"
+  ],
+  "Q52": [],
+  "Q53": [],
+  "Q54": [
+   "hpa-15615",
+   "hpa-17467",
+   "hpa-17705",
+   "hpa-18493",
+   "hpa-18504",
+   "hpa-18522",
+   "hpa-18815",
+   "hpa-18931",
+   "hpa-19042",
+   "hpa-19537",
+   "hpa-19913",
+   "hpa-20034",
+   "hpa-8215",
+   "hpa-15596",
+   "hpa-14190",
+   "hpa-14206",
+   "hpa-14306",
+   "hpa-8365",
+   "hpa-13140",
+   "hpa-14166",
+   "hpa-15099",
+   "hpa-15945",
+   "hpa-17992",
+   "hpa-20033",
+   "hpa-19519",
+   "hpa-16168",
+   "hpa-14579"
+  ],
+  "Q55": [],
+  "Q56": [
+   "mohw-51250",
+   "mohw-72895",
+   "mohw-4867"
+  ],
+  "Q57": [],
+  "Q58": [
+   "hpa-15945",
+   "hpa-17992",
+   "hpa-20033",
+   "mohw-51615",
+   "mohw-61413",
+   "mohw-73952",
+   "mohw-18887"
+  ],
+  "Q59": [],
+  "Q60": [],
+  "Q61": [
+   "hpa-15945",
+   "hpa-17992",
+   "hpa-18870",
+   "hpa-19872",
+   "hpa-20033",
+   "mohw-51615",
+   "mohw-61413",
+   "mohw-73952",
+   "mohw-18887",
+   "hpa-14190",
+   "hpa-14206",
+   "hpa-14306",
+   "hpa-14166"
+  ],
+  "Q62": [
+   "mohw-20514",
+   "mohw-43975"
+  ],
+  "Q63": [],
+  "Q64": [],
+  "Q65": [],
+  "Q66": [],
+  "Q67": [],
+  "Q68": [],
+  "Q69": [
+   "hpa-19042"
+  ],
+  "Q70": [],
+  "Q71": [
+   "hpa-14395",
+   "hpa-18981"
+  ],
+  "Q72": [],
+  "Q73": [],
+  "Q74": []
+ },
+ "detail": {
+  "Q01": {
+   "picked": [
+    "hpa-15615",
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-76169",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "hpa-15615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "partly",
+     "evidence": "民眾可適時注意長輩如何用藥，並給予長輩一些協助，例如協助標記個別藥品之用法及服藥時間，亦可善用藥盒、用藥紀錄等工具，以確保長輩按時正確服用藥品。"
+    },
+    "mohw-76169": {
+     "verdict": "partly",
+     "evidence": "民眾應依據醫囑或藥袋標示，按時服用藥品，切勿因症狀緩和而擅自停藥，可能導致病情惡化"
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q02": {
+   "picked": [
+    "hpa-14279",
+    "hpa-8215",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-17467",
+    "hpa-17705",
+    "hpa-18815",
+    "hpa-18931",
+    "hpa-19913",
+    "hpa-20034"
+   ],
+   "verdicts": {
+    "hpa-14279": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18931": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19913": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q03": {
+   "picked": [
+    "mohw-51250",
+    "mohw-72895",
+    "mohw-85748",
+    "mohw-80871",
+    "mohw-4867"
+   ],
+   "verdicts": {
+    "mohw-51250": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-72895": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-85748": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-80871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-4867": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q04": {
+   "picked": [
+    "fda-14111",
+    "fda-19675"
+   ],
+   "verdicts": {
+    "fda-14111": {
+     "verdict": "answers",
+     "evidence": "食藥署建議正在服藥之民眾，應儘量避免食用該類水果，如欲食用，淺嚐幾瓣即可，切勿大量食用"
+    },
+    "fda-19675": {
+     "verdict": "answers",
+     "evidence": "柚子、葡萄柚及柑橘類，因為含有豐富的「呋喃香豆素(furanocoumarin)」，會抑制人體肝臟中用來代謝特定藥物的酵素CYP3A4；當此酵素無法發揮作用時，人體分解藥物的速度就會減慢，使吃下的藥物在體內停留的時間被延長或導致血液中藥物濃度異常升高"
+    }
+   }
+  },
+  "Q05": {
+   "picked": [
+    "hpa-19042",
+    "hpa-18522",
+    "hpa-8215",
+    "hpa-17467",
+    "hpa-17705"
+   ],
+   "verdicts": {
+    "hpa-19042": {
+     "verdict": "partly",
+     "evidence": "避免過度攝取精製糖類（如蛋糕、小西點、冰淇淋等）或含糖食物，多選擇高纖食物以穩定血糖。"
+    },
+    "hpa-18522": {
+     "verdict": "partly",
+     "evidence": "健康飲食：保持均衡飲食為主，遵循少油、少鹽、少糖及高纖飲食原則，在醫事人員指導下，做好體重管理。"
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "partly",
+     "evidence": "建立健康飲食及規律運動的習慣"
+    }
+   }
+  },
+  "Q06": {
+   "picked": [
+    "hpa-19913",
+    "hpa-18931",
+    "hpa-17467",
+    "hpa-17705"
+   ],
+   "verdicts": {
+    "hpa-19913": {
+     "verdict": "answers",
+     "evidence": "每天補充足夠水分（約2,000 c.c.），幫助腎臟代謝、維持健康。"
+    },
+    "hpa-18931": {
+     "verdict": "partly",
+     "evidence": "一般健康成人建議每日攝取約2,000 c.c.的水，維持腎功能健康。"
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q07": {
+   "picked": [
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-76169",
+    "mohw-20153",
+    "mohw-19871",
+    "fda-19878",
+    "fda-t622381"
+   ],
+   "verdicts": {
+    "mohw-20514": {
+     "verdict": "partly",
+     "evidence": "社區藥局會透過雲端藥歷系統下載健保雲端藥歷，進行包含中、西藥及保健食品之用藥整合性評估，除協助解決民眾藥品使用問題，並可同時教育民眾所使用藥品的治療目的、用法、用量、副作用及注意事項是否清楚等，以維護用藥安全。"
+    },
+    "mohw-43975": {
+     "verdict": "answers",
+     "evidence": "亦可善用藥盒、用藥紀錄等工具，以確保長輩按時正確服用藥品"
+    },
+    "mohw-76169": {
+     "verdict": "partly",
+     "evidence": "四、「不共享」藥品給其他人使用"
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-19878": {
+     "verdict": "answers",
+     "evidence": "最好不要分裝，才能確保藥品的品質以免影響效用，同時要保留藥品完整保裝容器、藥袋或藥品說明書"
+    },
+    "fda-t622381": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q08": {
+   "picked": [
+    "mohw-43975",
+    "mohw-20514",
+    "mohw-20153",
+    "mohw-76169",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "mohw-43975": {
+     "verdict": "answers",
+     "evidence": "民眾可適時注意長輩如何用藥，並給予長輩一些協助，例如協助標記個別藥品之用法及服藥時間，亦可善用藥盒、用藥紀錄等工具，以確保長輩按時正確服用藥品。"
+    },
+    "mohw-20514": {
+     "verdict": "answers",
+     "evidence": "食藥署與中華藥學研究基金會合作推出手機APP「領藥快易通」，提供民眾用藥管理的新平台，此軟體包含...用藥時間提醒..."
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "partly",
+     "evidence": "民眾應依據醫囑或藥袋標示，按時服用藥品，切勿因症狀緩和而擅自停藥，可能導致病情惡化"
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q09": {
+   "picked": [
+    "fda-19675",
+    "fda-14111"
+   ],
+   "verdicts": {
+    "fda-19675": {
+     "verdict": "answers",
+     "evidence": "建議吃藥時應配適量溫開水( 約250~300ml) 一起服用，吞食後可分數次補充水分，確保藥物進入腸胃道，發揮藥品的療效。"
+    },
+    "fda-14111": {
+     "verdict": "partly",
+     "evidence": "柚子跟葡萄柚與某些藥物併用，可能增加藥物不良反應...服藥期間若有不尋常的症狀亦應立即就醫。"
+    }
+   }
+  },
+  "Q10": {
+   "picked": [
+    "mohw-43975",
+    "mohw-20514",
+    "mohw-76169",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "mohw-43975": {
+     "verdict": "partly",
+     "evidence": "觀察長輩用藥後的反應：應觀察長輩有無瞭解藥品可能之副作用，加以注意，並觀察用藥後有無不適的情形，以降低用藥之風險"
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "partly",
+     "evidence": "每個人的體質條件不同，即使出現相同的症狀，合適的藥品種類和劑量也可能不同。因此民眾不應將自己的處方藥提供給他人使用，以免延誤就醫或導致不良反應，傷了他人身體又傷感情。"
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q11": {
+   "picked": [
+    "mohw-43975",
+    "mohw-20514",
+    "mohw-76169",
+    "mohw-20153",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "mohw-43975": {
+     "verdict": "partly",
+     "evidence": "觀察長輩用藥後的反應：應觀察長輩有無瞭解藥品可能之副作用，加以注意，並觀察用藥後有無不適的情形，以降低用藥之風險，例如某些藥品使用後會有嗜睡、肌肉放鬆或降低血糖、血壓之作用，可能會伴隨增加跌倒風險，使用後需特別留意長輩狀況。"
+    },
+    "mohw-20514": {
+     "verdict": "partly",
+     "evidence": "並可同時教育民眾所使用藥品的治療目的、用法、用量、副作用及注意事項是否清楚等，以維護用藥安全"
+    },
+    "mohw-76169": {
+     "verdict": "answers",
+     "evidence": "民眾若有身體不適，應就醫治療或至藥局諮詢藥事人員"
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "answers",
+     "evidence": "副作用包含頭暈、頭痛、嗜睡及反應力下降等，...應循專業醫師診治，遵循醫囑服用鎮靜安眠藥"
+    }
+   }
+  },
+  "Q12": {
+   "picked": [
+    "fda-t622381",
+    "fda-19878",
+    "mohw-43975",
+    "mohw-76169",
+    "mohw-20514",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "fda-t622381": {
+     "verdict": "answers",
+     "evidence": "藥品應存放於兒童不易取得的地方，以免被兒童誤食。"
+    },
+    "fda-19878": {
+     "verdict": "answers",
+     "evidence": "藥品應存放於兒童不容易取得地方，以免兒童當糖果誤食。"
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "answers",
+     "evidence": "四、「不共享」藥品給其他人使用...因此民眾不應將自己的處方藥提供給他人使用，以免延誤就醫或導致不良反應，傷了他人身體又傷感情。"
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q13": {
+   "picked": [
+    "hpa-11946",
+    "hpa-15126",
+    "mohw-19381",
+    "hpa-14579"
+   ],
+   "verdicts": {
+    "hpa-11946": {
+     "verdict": "answers",
+     "evidence": "當出現胸悶、喘不過氣、冒冷汗等心肌梗塞症狀，應該立即撥打119緊急就醫"
+    },
+    "hpa-15126": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19381": {
+     "verdict": "answers",
+     "evidence": "當出現胸悶、喘不過氣、冒冷汗等心肌梗塞症狀，應立即就醫。一旦懷疑是心肌梗塞或中風的急性發作，應該打119，並以最快速到達醫院，由專業救護人員提供緝急送醫急救處理"
+    },
+    "hpa-14579": {
+     "verdict": "partly",
+     "evidence": "國民健康署吳昭軍署長提醒有三高或心血管疾病的民眾若發現胸悶、胸痛、心悸、呼吸困難、噁心、冒冷汗、頭暈或暈厥等心臟病徵時，...應把握黃金治療時間，才能增加復原機會。"
+    }
+   }
+  },
+  "Q14": {
+   "picked": [
+    "hpa-15126",
+    "hpa-18504",
+    "hpa-19537"
+   ],
+   "verdicts": {
+    "hpa-15126": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18504": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19537": {
+     "verdict": "partly",
+     "evidence": "中風發作的黃金搶救時間相當重要，可能症狀包含：突然發生頭暈不平衡及走路困難、半邊臉部手腳無力或麻木"
+    }
+   }
+  },
+  "Q15": {
+   "picked": [
+    "hpa-14279",
+    "hpa-10740",
+    "hpa-10744",
+    "hpa-10746",
+    "hpa-10751",
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952"
+   ],
+   "verdicts": {
+    "hpa-14279": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-10740": {
+     "verdict": "answers",
+     "evidence": "熱暈厥則是在熱環境久站後發生短暫意識喪失的情形，一般只需讓病患移到陰涼處平躺即可"
+    },
+    "hpa-10744": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-10746": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-10751": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15945": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17992": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20033": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-51615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "不要急著將長者拉起身，否則可能造成長者傷勢加重或有生命危險。"
+    }
+   }
+  },
+  "Q16": {
+   "picked": [
+    "dep-8715",
+    "hpa-11946"
+   ],
+   "verdicts": {
+    "dep-8715": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11946": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q17": {
+   "picked": [
+    "hpa-15126",
+    "hpa-18504",
+    "hpa-19537"
+   ],
+   "verdicts": {
+    "hpa-15126": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18504": {
+     "verdict": "partly",
+     "evidence": "「舉手」雙手伸直時，有一隻手會垂下來"
+    },
+    "hpa-19537": {
+     "verdict": "partly",
+     "evidence": "中風發作的黃金搶救時間相當重要，可能症狀包含：...半邊臉部手腳無力或麻木...如出現任一症狀，應立即撥打119送醫"
+    }
+   }
+  },
+  "Q18": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "Q19": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "「居家環境3部曲」營造安全的居家環境，預防跌倒的發生：1.充足照明…2.居家防滑…3.輔助扶手：樓梯、床邊、浴室與馬桶等安裝扶手輔助站立。"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "第三步:安全居家環境 留意環境照明、地板保持乾燥，避免地面不平整、走道堆放雜物，造成潛在的危機。"
+    },
+    "hpa-18870": {
+     "verdict": "partly",
+     "evidence": "設置座椅有扶手，或為了防止測量體重時跌倒，將體重計固定於安全位置"
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "第四步、打造安全的居家環境：保持走道明亮與暢通，浴室加裝防滑設施與扶手，妥善收納雜物與電線，降低滑倒與絆倒風險。"
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "第1點：地板乾淨又暢通 行走活動沒煩惱...第2點：居家照明要注意 看得清楚不跌倒...第3點：樓梯安全要顧好...第4點：浴廁防跌做得好...第5點：臥房環境規劃好"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "國民健康署提供居家防跌5妙招，呼籲民眾平時多注意居家環境安全，減少跌倒風險，也避免於疫情期間因跌倒就醫而須進出醫院，減少感染風險。"
+    },
+    "mohw-73952": {
+     "verdict": "answers",
+     "evidence": "舉凡從住家環境是否有充足照明、扶手固定是否牢固、助行器或拐杖是否合適、地板是否雜亂或濕滑、衣物及鞋子是否合身、住家通道是否妨礙步行及用藥安全等，才能預防或降低室內跌倒的風險。"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "二部曲：居家環境要注意 照明、防滑更小心... 1. 居家活動範圍維持適度照明... 2. 平常行徑路線清除障礙物... 3. 居家地板維持乾燥與防滑... 4. 浴廁要能防滑有扶手... 5. 樓梯要裝欄杆及防滑扶手"
+    }
+   }
+  },
+  "Q20": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "partly",
+     "evidence": "輔助扶手：樓梯、床邊、浴室與馬桶等安裝扶手輔助站立。"
+    },
+    "hpa-17992": {
+     "verdict": "partly",
+     "evidence": "提供老花眼鏡、輪椅與助行器等讓長者使用，同時注意室內光線充足、地面不濕滑、走道暢通；...第五步:合適穿著...選擇防滑、有充分固定(如:選擇沒有鞋帶的鞋子、有扣子、魔鬼氈等)的鞋子"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "第五步、選對鞋子與輔具：外出或在家行走時，選擇合腳、防滑且包覆性佳的鞋子；必要時使用手杖或助行器等輔具，提升行走安全。"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "並在浴室及樓梯加裝穩固扶手"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "於洗臉盆及馬桶旁加裝扶手。浴室放置防滑墊。床邊應有放置助行器或拐杖的地方，以便長輩上下床時拿取。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "可加裝沙發椅或床邊起身扶手，讓長者起身及坐下、躺下時更安全。"
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "如住家環境是否有充足照明、扶手固定是否牢固、助行器或拐杖是否合適、地板是否雜亂或濕滑、衣物及鞋子是否合身、住家通道是否妨礙步行及用藥安全等，才能預防或降低室內跌倒的風險。"
+    },
+    "mohw-18887": {
+     "verdict": "partly",
+     "evidence": "浴室設置的止滑墊要鋪滿整個浴室；在馬桶及浴缸旁加裝扶手；樓梯要裝欄杆及防滑扶手"
+    }
+   }
+  },
+  "Q21": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "居家防滑：地毯踏墊下方加上防滑墊、樓梯階梯邊緣加上夜光防滑條、浴室地磚防滑處理及室內保持乾燥，都可以降低滑倒的風險。... 輔助扶手：樓梯、床邊、浴室與馬桶等安裝扶手輔助站立。"
+    },
+    "hpa-17992": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18870": {
+     "verdict": "partly",
+     "evidence": "如設置座椅有扶手"
+    },
+    "hpa-19872": {
+     "verdict": "partly",
+     "evidence": "浴室加裝防滑設施與扶手"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "並在浴室及樓梯加裝穩固扶手"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "浴室放置防滑墊。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "浴室放置防滑墊。"
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "...住家環境是否有充足照明、扶手固定是否牢固、...地板是否雜亂或濕滑...才能預防或降低室內跌倒的風險。"
+    }
+   }
+  },
+  "Q22": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "partly",
+     "evidence": "充足照明：室內燈光如樓梯、廚房及流理台等具備充足照明。輔助扶手：樓梯、床邊、浴室與馬桶等安裝扶手輔助站立。"
+    },
+    "hpa-17992": {
+     "verdict": "partly",
+     "evidence": "同時注意室內光線充足、地面不濕滑、走道暢通；... 第三步:安全居家環境 留意環境照明、地板保持乾燥，避免地面不平整、走道堆放雜物"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "夜晚起床上廁所時沒有確保充足照明"
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "• 注意室內燈光是否足夠明亮，可加裝小夜燈增加亮度。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "注意室內燈光是否足夠明亮，可加裝小夜燈增加亮度。"
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "住家環境是否有充足照明、扶手固定是否牢固、助行器或拐杖是否合適、地板是否雜亂或濕滑"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "居家活動範圍維持適度照明：居家活動範圍內保持適當的亮度。如設置床邊小燈，至廁所通道設夜間壁燈，並備妥緊急備用照明。"
+    }
+   }
+  },
+  "Q23": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "選擇防滑、有充分固定(如:選擇沒有鞋帶的鞋子、有扣子、魔鬼氈等)的鞋子。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "選擇合腳、防滑且包覆性佳的鞋子"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "穿著合適防滑鞋"
+    },
+    "mohw-51615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-18887": {
+     "verdict": "partly",
+     "evidence": "外出時注意穿著保暖衣物及防滑鞋"
+    }
+   }
+  },
+  "Q24": {
+   "picked": [
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "hpa-15945",
+    "hpa-15101",
+    "hpa-18981",
+    "mohw-70145"
+   ],
+   "verdicts": {
+    "hpa-17992": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "partly",
+     "evidence": "若長輩同時服用多種藥物...避免自行調整藥量，並請醫師協助評估長者用藥情形。"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "鼓勵長輩們及家屬，平時除了做好居家防跌，更要一起來參與「長者量六力」，了解長者「認知、行動、營養、視力、聽力及憂鬱（情緒）」等六大關鍵能力的狀況，及早發現、及早介入改善"
+    },
+    "mohw-51615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "answers",
+     "evidence": "如自評結果異常，務必前往醫療院所進一步評估與檢查！"
+    },
+    "hpa-15945": {
+     "verdict": "partly",
+     "evidence": "若評估後的結果顯示異常，可於回診時請教醫師，亦可參考健康資訊與社區資源，及早發現失能的風險因子"
+    },
+    "hpa-15101": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18981": {
+     "verdict": "partly",
+     "evidence": "透過功能選單中的「六力資源站」搜尋住家附近相關社區資源據點或醫療院所，進一步照顧身心健康。"
+    },
+    "mohw-70145": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q25": {
+   "picked": [
+    "dep-54077",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871",
+    "mohw-55275",
+    "mohw-47842",
+    "mohw-77716"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "answers",
+     "evidence": "食品藥物管理署在此提醒，安眠藥不是萬靈丹，應搭配正常規律的生活作息及運動(如按時起床就寢、午睡不宜過久等)，並遵照醫囑服藥"
+    },
+    "fda-27036": {
+     "verdict": "answers",
+     "evidence": "如果有失眠問題，應先諮詢醫師，由醫師進行全面檢查，並協助改善睡眠問題，必要時，醫師會開立鎮靜安眠類藥物，請依醫師指示用藥，切勿自行增減劑量。"
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-55275": {
+     "verdict": "answers",
+     "evidence": "有不少良好的睡眠衛生習慣可讓我們夜夜好眠，比如：有安靜舒適的睡眠情境…固定的生活作息及就寢、起床時間。避免午睡、或午睡不超過半小時。培養固定的運動習慣，但睡前避免做劇烈運動。少喝含咖啡因的飲料，培養放鬆的休閒活動。避免睡前滑手機、上網及看電視。"
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "partly",
+     "evidence": "高齡長者的症狀以失眠與無症狀者較多"
+    }
+   }
+  },
+  "Q26": {
+   "picked": [
+    "mohw-55275",
+    "mohw-47842",
+    "mohw-77716",
+    "mohw-86893",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "mohw-55275": {
+     "verdict": "answers",
+     "evidence": "避免午睡、或午睡不超過半小時。"
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-86893": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q27": {
+   "picked": [
+    "mohw-55275",
+    "mohw-47842",
+    "mohw-77716",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "mohw-55275": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q28": {
+   "picked": [
+    "mohw-47842",
+    "mohw-55275",
+    "mohw-77716"
+   ],
+   "verdicts": {
+    "mohw-47842": {
+     "verdict": "answers",
+     "evidence": "阻塞性睡眠呼吸中止...臨床上的症狀可能包括打鼾...可能導致睡眠中驚醒而嚴重影響睡眠品質"
+    },
+    "mohw-55275": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "answers",
+     "evidence": "睡眠呼吸中止症對健康的影響很大，除提高心血管疾病、腦血管疾病的風險之外，也與認知功能退化、白天精神不濟導致意外有關，是高齡長者健康的一大威脅。"
+    }
+   }
+  },
+  "Q29": {
+   "picked": [
+    "hpa-17467",
+    "hpa-17705",
+    "hpa-18931",
+    "hpa-19913",
+    "hpa-20034",
+    "mohw-47842",
+    "mohw-55275",
+    "mohw-77716",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18931": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19913": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-47842": {
+     "verdict": "answers",
+     "evidence": "臨床上的症狀可能包括打鼾、夜間頻尿、睡醒時口乾舌燥、頭痛、日間疲倦嗜睡、注意力不集中等"
+    },
+    "mohw-55275": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q30": {
+   "picked": [
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871",
+    "mohw-86893"
+   ],
+   "verdicts": {
+    "fda-21034": {
+     "verdict": "partly",
+     "evidence": "安眠藥的服用，應該遵照醫師的處方劑量，絕對不能有「吃了沒效再吃一顆」的心態。"
+    },
+    "fda-27036": {
+     "verdict": "answers",
+     "evidence": "若已出現成癮或耐受現象者，也應儘速尋求相關醫療單位協助。"
+    },
+    "mohw-19871": {
+     "verdict": "answers",
+     "evidence": "長期使用會產生藥物依賴及成癮之情形"
+    },
+    "mohw-86893": {
+     "verdict": "answers",
+     "evidence": "由於長期或多重使用安眠鎮靜藥物，可能增加跌倒、認知功能受損及其他不良事件發生。"
+    }
+   }
+  },
+  "Q31": {
+   "picked": [
+    "mohw-38925",
+    "mohw-50589",
+    "mohw-63474",
+    "hpa-11931",
+    "mohw-37658"
+   ],
+   "verdicts": {
+    "mohw-38925": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-50589": {
+     "verdict": "answers",
+     "evidence": "利用家中常用的筷子、湯匙和叉子等餐具，就可以輕鬆瞭解食物軟硬度是不是有符合長者需求，並可透過肉槌、冷凍等技巧軟化食材，使長者較不易噁心。"
+    },
+    "mohw-63474": {
+     "verdict": "partly",
+     "evidence": "透過食材的挑選、切割烹煮技巧等，改變食材的軟硬度及適口性，就可以製備適合長者的餐食，讓長者不再只是看得到吃不下"
+    },
+    "hpa-11931": {
+     "verdict": "partly",
+     "evidence": "透過食材的挑選、改變切割烹煮技巧，就可自己做出適合高齡者「軟硬度」的飲食，並且首度輔導飯店等業者，希望他們從中學到相關專業知識，進而研發出適合長輩食用的餐點，讓長者或照護者有更多元的選擇"
+    },
+    "mohw-37658": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q32": {
+   "picked": [
+    "hpa-8215",
+    "hpa-14279",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-19913"
+   ],
+   "verdicts": {
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14279": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19913": {
+     "verdict": "partly",
+     "evidence": "飲水要充足：每天補充足夠水分（約2,000 c.c.），幫助腎臟代謝、維持健康。"
+    }
+   }
+  },
+  "Q33": {
+   "picked": [
+    "hpa-8365",
+    "mohw-37658",
+    "hpa-11677"
+   ],
+   "verdicts": {
+    "hpa-8365": {
+     "verdict": "answers",
+     "evidence": "多選用高纖維食物，促進腸道的生理健康"
+    },
+    "mohw-37658": {
+     "verdict": "partly",
+     "evidence": "水果類每日要吃足2份"
+    },
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q34": {
+   "picked": [
+    "hpa-10740",
+    "hpa-10744",
+    "hpa-10746",
+    "hpa-10751",
+    "hpa-14493"
+   ],
+   "verdicts": {
+    "hpa-10740": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-10744": {
+     "verdict": "partly",
+     "evidence": "本來中暑的最早症狀是大量出汗、心煩、口渴、疲倦"
+    },
+    "hpa-10746": {
+     "verdict": "partly",
+     "evidence": "熱衰竭的原因為：水分流失與鈉離子流失"
+    },
+    "hpa-10751": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14493": {
+     "verdict": "answers",
+     "evidence": "不要等到口渴才喝，且分多次喝、慢慢喝...尿液顏色...烏龍茶色：表示身體可能已出現缺水狀態，要立即補充水分。"
+    }
+   }
+  },
+  "Q35": {
+   "picked": [
+    "hpa-15615",
+    "hpa-17467",
+    "hpa-19913",
+    "hpa-20034",
+    "hpa-19537",
+    "hpa-18931"
+   ],
+   "verdicts": {
+    "hpa-15615": {
+     "verdict": "partly",
+     "evidence": "養成健康生活型態，如採低油、低糖、低鹽及高纖的飲食"
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19913": {
+     "verdict": "partly",
+     "evidence": "避免高油、高糖、高鹽飲食，減輕腎臟負擔。"
+    },
+    "hpa-20034": {
+     "verdict": "partly",
+     "evidence": "低油、低鹽、低糖"
+    },
+    "hpa-19537": {
+     "verdict": "partly",
+     "evidence": "健康飲食遵守「三低一高」飲食原則（低油、低鹽、低糖、高纖）"
+    },
+    "hpa-18931": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q36": {
+   "picked": [
+    "mohw-38925",
+    "mohw-50589",
+    "hpa-11931"
+   ],
+   "verdicts": {
+    "mohw-38925": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-50589": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11931": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q37": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-18887",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "hpa-14190",
+    "hpa-14206",
+    "hpa-14306",
+    "hpa-15596",
+    "hpa-9777",
+    "hpa-14166",
+    "hpa-16168",
+    "hpa-19519",
+    "hpa-15099"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "「運動3處方」增加長輩身體適能，以下動作請重複做10次：1.肢體柔軟度訓練...2.平衡訓練...3.肌力訓練..."
+    },
+    "hpa-17992": {
+     "verdict": "partly",
+     "evidence": "第二步:規律運動\n定期運動，練習肌力，提升長者日常獨立活動功能，提高跌倒時的自我防衛能力。"
+    },
+    "hpa-18870": {
+     "verdict": "partly",
+     "evidence": "定期運動，增強肌力的訓練，提升長者日常獨立活動功能，有助於提高跌倒時的自我防衛能力。"
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "長者可在家中進行簡單、安全的防跌運動，例如坐在穩固的椅子上，輪流將雙腳「抬起、放下」動作；站立時扶著桌邊或牆面練習踮腳，或單腳短暫站立訓練平衡等，有助於維持下肢肌力與身體穩定度。"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "建議每週規律運動提升肌力與平衡感"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "規律運動，定期進行加強下肢肌力、身體柔軟度和平衡的運動。"
+    },
+    "mohw-51615": {
+     "verdict": "partly",
+     "evidence": "防跌要從生活小細節做起，規律運動、維持居家環境及用藥安全，都是防跌的好方法。"
+    },
+    "mohw-61413": {
+     "verdict": "partly",
+     "evidence": "鼓勵防跌運動，以增進步態、肌力與平衡能力"
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "包括平衡能力及下肢肌力不足、認知障礙、視力異常、足部問題與不合腳的鞋子、增加跌倒風險藥物的使用等，如何兼顧自身健康與環境安全，才是防跌的重點。"
+    },
+    "hpa-14190": {
+     "verdict": "answers",
+     "evidence": "建議長者在家仍可穿合腳的平底鞋或赤腳，慢慢訓練自己下肢的肌力及腳趾對地面抓地力或是身體移動所需的平衡力，以減少身體活動時發生跌倒的風險。"
+    },
+    "hpa-14206": {
+     "verdict": "answers",
+     "evidence": "合併有氧運動與肌力訓練最適合長者採用...此外，傳統的氣功、太極拳運動...對於老年人的跌倒預防..."
+    },
+    "hpa-14306": {
+     "verdict": "answers",
+     "evidence": "像是練習從坐姿到站姿所需的肌力及移動時所需的平衡力，以減少身體活動時可能發生跌倒的情形。"
+    },
+    "hpa-15596": {
+     "verdict": "partly",
+     "evidence": "國民健康署提供6個生活化的動作，從起床做起，讓運動融入日常生活中，讓運動生活化，生活運動化。"
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "partly",
+     "evidence": "長者防跌三部曲... 首部曲：由自己做到規律運動、遵循醫囑用藥。"
+    },
+    "hpa-16168": {
+     "verdict": "partly",
+     "evidence": "提供正確、規律且安全的運動建議"
+    },
+    "hpa-19519": {
+     "verdict": "answers",
+     "evidence": "參與使用的長者逾9成反映「走路更穩、有力氣、不易跌倒」"
+    },
+    "hpa-15099": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q38": {
+   "picked": [
+    "hpa-13140",
+    "hpa-14190",
+    "hpa-11677",
+    "hpa-8365"
+   ],
+   "verdicts": {
+    "hpa-13140": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q39": {
+   "picked": [
+    "hpa-14206",
+    "hpa-14306",
+    "hpa-15596",
+    "hpa-14190",
+    "hpa-9777",
+    "hpa-14166"
+   ],
+   "verdicts": {
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q40": {
+   "picked": [
+    "mohw-71459",
+    "hpa-15945",
+    "mohw-54550",
+    "hpa-14190"
+   ],
+   "verdicts": {
+    "mohw-71459": {
+     "verdict": "partly",
+     "evidence": "衰弱症為身體老化時，出現體重減輕、肌力減動、活動下降，動作遲緩、疲憊等症狀。"
+    },
+    "hpa-15945": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-54550": {
+     "verdict": "partly",
+     "evidence": "有衰弱狀態的長者更容因為視力、聽力、肌力、平衡感變差，或服用鎮定藥物、多種藥物，而增加跌倒的機會"
+    },
+    "hpa-14190": {
+     "verdict": "partly",
+     "evidence": "長者的肌力對維持日常生活機能及維持生活品質至為重要...以減少身體活動時發生跌倒的風險"
+    }
+   }
+  },
+  "Q41": {
+   "picked": [
+    "hpa-14190",
+    "hpa-9777",
+    "hpa-14206",
+    "hpa-15596",
+    "hpa-15945",
+    "hpa-14166"
+   ],
+   "verdicts": {
+    "hpa-14190": {
+     "verdict": "answers",
+     "evidence": "二、深蹲如廁自己來：雙腳打開與肩同寬，...可訓練雙腳肌力、肌耐力和身體平衡。"
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "partly",
+     "evidence": "肌力訓練（核心肌群訓練與阻力運動.. 等）可以改善代謝疾病，增進體能與肌力、肌肉量，改善疼痛、預防跌倒"
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "站姿腿後抬：手扶椅背，輪流將腳往後抬起；坐姿抬腳：坐在椅子上，輪流將雙腳抬起；"
+    },
+    "hpa-14166": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q42": {
+   "picked": [
+    "mohw-51250",
+    "mohw-72895",
+    "mohw-80871",
+    "hpa-9777"
+   ],
+   "verdicts": {
+    "mohw-51250": {
+     "verdict": "partly",
+     "evidence": "適時增添衣服，外出要戴上帽子、口罩、手套及保暖衣物，確實做好保暖措施"
+    },
+    "mohw-72895": {
+     "verdict": "answers",
+     "evidence": "國民健康署吳昭軍署長呼籲，民眾外出或從事戶外活動時，需穿著禦寒衣物，要注意頭頸部及四肢末端的保暖，如帽子、口罩、圍巾、手套、襪子，可以多層次穿著（例如洋蔥式穿法），方便隨著進出室內外及室外溫度的變化來穿脫衣物，注意保暖。"
+    },
+    "mohw-80871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q43": {
+   "picked": [
+    "dep-54077",
+    "dep-76813",
+    "dep-8715",
+    "mohw-71459",
+    "mohw-22820",
+    "hpa-15101",
+    "hpa-18981"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-76813": {
+     "verdict": "answers",
+     "evidence": "您是否常常感到無論做什麼事，都沒有用?"
+    },
+    "dep-8715": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-71459": {
+     "verdict": "answers",
+     "evidence": "憂鬱症是一種常見的精神疾病，約有十分之一的人口有憂鬱症狀。"
+    },
+    "mohw-22820": {
+     "verdict": "partly",
+     "evidence": "老人最在意的是周遭親友的關心，全國民眾應一起關心老人心理健康問題，以「一通電話、一個問候、一個探訪、一個幫助、一個擁抱」將關心化為實際行動"
+    },
+    "hpa-15101": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18981": {
+     "verdict": "partly",
+     "evidence": "...包含認知、行動、營養、視力、聽力及憂鬱等六大身體功能指標，以利及早提供衛教介入或醫療轉介。"
+    }
+   }
+  },
+  "Q44": {
+   "picked": [
+    "mohw-55275",
+    "mohw-77716",
+    "mohw-47842",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "mohw-55275": {
+     "verdict": "answers",
+     "evidence": "有不少良好的睡眠衛生習慣可讓我們夜夜好眠，比如：有安靜舒適的睡眠情境（燈光柔和、溫度適中、隔絕噪音…）。固定的生活作息及就寢、起床時間。避免午睡、或午睡不超過半小時。培養固定的運動習慣，但睡前避免做劇烈運動。少喝含咖啡因的飲料，培養放鬆的休閒活動。避免睡前滑手機、上網及看電視。"
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "answers",
+     "evidence": "安眠藥不是萬靈丹，應搭配正常規律的生活作息及運動(如按時起床就寢、午睡不宜過久等)，並遵照醫囑服藥"
+    },
+    "fda-27036": {
+     "verdict": "answers",
+     "evidence": "若有失眠問題，應先諮詢醫師，由醫師進行全面檢查，並協助改善睡眠問題，必要時，醫師會開立鎮靜安眠類藥物，請依醫師指示用藥，切勿自行增減劑量。"
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q45": {
+   "picked": [
+    "dep-76813",
+    "mohw-71459",
+    "mohw-22820",
+    "mohw-54550",
+    "hpa-15101",
+    "hpa-18981"
+   ],
+   "verdicts": {
+    "dep-76813": {
+     "verdict": "partly",
+     "evidence": "文章列出老年憂鬱症量表(GDS-15)的題目，其中包括「您是否覺得現在有記憶力不好的困擾？」以及其他憂鬱相關的問題，並提供分數切點以判斷憂鬱程度。"
+    },
+    "mohw-71459": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-22820": {
+     "verdict": "partly",
+     "evidence": "並辦理老人憂鬱症篩檢，並藉由憂鬱症篩檢服務，提早發現患者、早期轉介治療。"
+    },
+    "mohw-54550": {
+     "verdict": "answers",
+     "evidence": "憂鬱情形如過去2週覺得心情低落沮喪、沒有希望等"
+    },
+    "hpa-15101": {
+     "verdict": "partly",
+     "evidence": "國民健康署同步推出電子版功能自評工具「國健署HPA長者量六力」LINE官方帳號，可以透過LINE ID搜尋「@hpaicope」，或是掃描下面QR code加入好友並註冊後，進行自我檢測。"
+    },
+    "hpa-18981": {
+     "verdict": "partly",
+     "evidence": "透過手機可自我評估認知、行動、營養、視力、聽力及憂鬱等六大功能，預防失能更便利"
+    }
+   }
+  },
+  "Q46": {
+   "picked": [
+    "mohw-22820",
+    "mohw-71459",
+    "hpa-14190",
+    "hpa-14206",
+    "hpa-14306",
+    "hpa-15596",
+    "hpa-14166"
+   ],
+   "verdicts": {
+    "mohw-22820": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-71459": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "partly",
+     "evidence": "活躍老化不僅是一種生活態度，也成為全球性社會運動，也是老人福利政策的核心價值和目標...包括健康體能、飲食、防跌、口腔保健、戒菸、心理健康、社會參與、預防保健、慢性病防治與血壓量測等健康議題"
+    }
+   }
+  },
+  "Q47": {
+   "picked": [
+    "dep-54077",
+    "dep-8715",
+    "mohw-22820",
+    "mohw-71459",
+    "dep-76813",
+    "mohw-14706"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-8715": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-22820": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-71459": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-76813": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q48": {
+   "picked": [
+    "dep-54077",
+    "dep-76813",
+    "mohw-22820",
+    "mohw-71459",
+    "hpa-17767",
+    "hpa-14166",
+    "hpa-14190",
+    "hpa-15596",
+    "hpa-16168",
+    "hpa-19519",
+    "mohw-82750"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-76813": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-22820": {
+     "verdict": "answers",
+     "evidence": "衛福部提醒，老人最在意的是周遭親友的關心，全國民眾應一起關心老人心理健康問題，以「一通電話、一個問候、一個探訪、一個幫助、一個擁抱」將關心化為實際行動，溫暖周遭長者，共同營造長者幸福、健康、快樂的氛圍。"
+    },
+    "mohw-71459": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17767": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16168": {
+     "verdict": "answers",
+     "evidence": "長輩回饋參加課程後滿意度高達9成以上，不僅能增加身體活動延緩老化，也找到了心理支持與陪伴，成為長者第二個家。"
+    },
+    "hpa-19519": {
+     "verdict": "answers",
+     "evidence": "據點除運動課程外，也融入營養衛教、手作與遊戲互動，增進社交交流與心理支持，讓據點成為長者的健康、快樂、陪伴新天地。"
+    },
+    "mohw-82750": {
+     "verdict": "answers",
+     "evidence": "建議政府與長照機構應將孤獨感視為重要的認知退化風險因子納入常規評估，並設計結合語言訓練與社交介入的多元策略。例如透過團體討論、主題式語言練習，幫助長者維持語言能力與社交參與，進一步延緩認知老化、提升生活品質。"
+    }
+   }
+  },
+  "Q49": {
+   "picked": [
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "mohw-37584",
+    "mohw-76571",
+    "mohw-82750",
+    "hpa-16016",
+    "hpa-8017",
+    "hpa-18368",
+    "hpa-15101"
+   ],
+   "verdicts": {
+    "ltc-69825": {
+     "verdict": "answers",
+     "evidence": "盡速就醫，由專業醫師提供診斷與建議"
+    },
+    "ltc-70024": {
+     "verdict": "answers",
+     "evidence": "對未確立診斷之疑似個案，協助完成就醫診斷。"
+    },
+    "mohw-14706": {
+     "verdict": "partly",
+     "evidence": "衛福部呼籲有失智家人的照顧者，可善用失智症關懷專線0800-474-580(失智時，我幫您)，洽詢可使用的相關服務。"
+    },
+    "mohw-37584": {
+     "verdict": "answers",
+     "evidence": "建議應立即尋求醫院神經內科或精神科門診或醫院進行完整檢查和診斷"
+    },
+    "mohw-76571": {
+     "verdict": "partly",
+     "evidence": "若發現自身或親友有以上十大徵兆的現象，應及早就醫診斷。"
+    },
+    "mohw-82750": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "answers",
+     "evidence": "若發覺自己或家人有健康問題，應立即到醫院接受評估及診斷。"
+    },
+    "hpa-15101": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q50": {
+   "picked": [
+    "hpa-8017",
+    "mohw-37584",
+    "mohw-76571",
+    "hpa-15596",
+    "hpa-14190",
+    "hpa-14306",
+    "hpa-16016",
+    "mohw-82750"
+   ],
+   "verdicts": {
+    "hpa-8017": {
+     "verdict": "answers",
+     "evidence": "●預防失智 不菸不酒不偏食 不吸菸...要增加腦部活動、要增加身體活動、要增加社會參與"
+    },
+    "mohw-37584": {
+     "verdict": "answers",
+     "evidence": "國民健康署王英偉署長提醒民眾，預防失智可以從健康生活做起，教您健康五招，遠離失智症，也可以降低心血管疾病風險。"
+    },
+    "mohw-76571": {
+     "verdict": "answers",
+     "evidence": "吳昭軍署長也呼籲大眾，尤其是長者一起力行「護腦5招」防失智，要「多動腦」、「多運動」、「多社會互動」、「均衡飲食」和「維持健康體重」，可以增加大腦保護因子就能預防或延緲失智。"
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-82750": {
+     "verdict": "answers",
+     "evidence": "建議政府與長照機構應將孤獨感視為重要的認知退化風險因子納入常規評估，並設計結合語言訓練與社交介入的多元策略。例如透過團體討論、主題式語言練習，幫助長者維持語言能力與社交參與，進一步延緩認知老化、提升生活品質。"
+    }
+   }
+  },
+  "Q51": {
+   "picked": [
+    "hpa-16016",
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "hpa-8017",
+    "hpa-18368"
+   ],
+   "verdicts": {
+    "hpa-16016": {
+     "verdict": "answers",
+     "evidence": "雲林縣極具巧思，結合IoT感測之天倫D+卡，守護長者不迷途；嘉義市則推出結合失智協尋載具的平安符，身心都能兼顧"
+    },
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "partly",
+     "evidence": "發展失智症安全看視服務"
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q52": {
+   "picked": [
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "ltc-75309"
+   ],
+   "verdicts": {
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q53": {
+   "picked": [
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "mohw-37584",
+    "mohw-76571",
+    "hpa-16016",
+    "hpa-18368",
+    "hpa-8017"
+   ],
+   "verdicts": {
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": "失智症雖然是一個不可逆的疾病"
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37584": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76571": {
+     "verdict": "no",
+     "evidence": "預防及延緲失智永遠不會太遲"
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "no",
+     "evidence": "失智症並非正常老化，而是腦部病變的疾病"
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q54": {
+   "picked": [
+    "hpa-15615",
+    "hpa-17467",
+    "hpa-17705",
+    "hpa-18493",
+    "hpa-18504",
+    "hpa-18522",
+    "hpa-18815",
+    "hpa-18931",
+    "hpa-19042",
+    "hpa-19537",
+    "hpa-19913",
+    "hpa-20034",
+    "hpa-8215",
+    "hpa-14279",
+    "hpa-15596",
+    "hpa-14190",
+    "hpa-14206",
+    "hpa-14306",
+    "hpa-9777",
+    "hpa-11677",
+    "hpa-8365",
+    "hpa-13140",
+    "hpa-14166",
+    "hpa-14493",
+    "hpa-15099",
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "hpa-19519",
+    "hpa-16168",
+    "hpa-15101",
+    "hpa-18981",
+    "hpa-14579",
+    "hpa-11946",
+    "hpa-15126"
+   ],
+   "verdicts": {
+    "hpa-15615": {
+     "verdict": "answers",
+     "evidence": "提醒民眾應從源頭做起，養成健康生活型態，如採低油、低糖、低鹽及高纖的飲食(三低一高飲食)、拒菸酒檳榔、適度運動(1天至少運動30分鐘)，是做好血壓管理的重要關鍵。"
+    },
+    "hpa-17467": {
+     "verdict": "answers",
+     "evidence": "國民健康署呼籲，建立良好的飲食及運動習慣，落實健康生活，定期健康檢查，並依醫囑控制三高，切勿服用偏方、草藥或來路不明藥品，才能掌握「腎」利人生!"
+    },
+    "hpa-17705": {
+     "verdict": "answers",
+     "evidence": "二、建立健康飲食及規律運動的習慣，三、糖尿病患者應定期就醫並遵照醫囑規律服藥，才可避免因長期血糖過高而導致早期腎病變。"
+    },
+    "hpa-18493": {
+     "verdict": "answers",
+     "evidence": "規律運動訓練...、攝取健康飲食...、良好生活習慣...，可延緩骨質疏鬆的發生"
+    },
+    "hpa-18504": {
+     "verdict": "answers",
+     "evidence": "國民健康署提供6項建議：定期健康檢查、722血壓量測、控制三高、進行慢性病風險評估、健康生活習慣、警覺中風的跡象，以有效降低罹患中風的風險。"
+    },
+    "hpa-18522": {
+     "verdict": "answers",
+     "evidence": "健康飲食：保持均衡飲食為主，遵循少油、少鹽、少糖及高纖飲食原則，在醫事人員指導下，做好體重管理。規律運動：維持每次30分鐘，每週累積150分鐘的身體活動。如走路、慢跑、游泳、韻律體操等。"
+    },
+    "hpa-18815": {
+     "verdict": "answers",
+     "evidence": "透過生活型態的改變，來改善心腦血管疾病風險因子，控脂4招如下：...3.改善生活型態：規律有氧運動可以降低三酸甘油酯、增加高密度脂蛋白膽固醇；遵循「三低一高」飲食原則，養成飲食均衡好習慣。4.戒菸改善血脂異常"
+    },
+    "hpa-18931": {
+     "verdict": "answers",
+     "evidence": "■均衡飲食…■規律運動…■控制體重…■戒菸保健康…■謹慎用藥…■控制三高：控制高血糖、高血壓、高血脂危險因子，培養健康生活習慣，並配合醫師服用藥物與治療，延緩慢性腎臟病發生。"
+    },
+    "hpa-19042": {
+     "verdict": "answers",
+     "evidence": "均衡六大類飲食...、保持規律運動，穩定血糖強健筋骨、善用資源戒菸，降低心血管風險"
+    },
+    "hpa-19537": {
+     "verdict": "answers",
+     "evidence": "建立健康生活習慣：健康飲食遵守「三低一高」飲食原則（低油、低鹽、低糖、高纖）、規律運動每周進行至少150分鐘的中強度運動、體重維持BMI 18.5~24、戒菸、節酒及治療慢性疾病。"
+    },
+    "hpa-19913": {
+     "verdict": "answers",
+     "evidence": "國民健康署呼籲養成8項「護腎好習慣」，包括規律運動、健康飲食、飲水充足、戒菸、體重管理、定期量血壓、依醫囑用藥及控制三高等，降低腎臟病發生風險"
+    },
+    "hpa-20034": {
+     "verdict": "answers",
+     "evidence": "除了飲食，維持理想體重、保持規律運動是基本功。此外，徹底「戒菸、戒酒」，並學習調適生活壓力、保持心情愉快，都是遠離三高危害不可或缺的重要防線。"
+    },
+    "hpa-8215": {
+     "verdict": "answers",
+     "evidence": "規律運動、飲食控制及維持正常體重等健康生活型態，配合自我血糖監測及醫師指示正確用藥，可有效控制血糖，預防或減緩糖尿病併發症"
+    },
+    "hpa-14279": {
+     "verdict": "partly",
+     "evidence": "適度的運動可以促進血液循環，降低血糖、血脂及血壓。建議每周可有至少有三天以上的運動，每周累積的運動時間至少150分鐘，可搭配不同的運動種類，例如阻力運動以增加肌耐力。"
+    },
+    "hpa-15596": {
+     "verdict": "answers",
+     "evidence": "養成運動的好習慣，搭配健康的飲食與良好的生活型態，才能遠離疾病。"
+    },
+    "hpa-14190": {
+     "verdict": "answers",
+     "evidence": "國民健康署提供5招以坐站為基礎訓練長者肌力、平衡感的運動，讓長者於日常生活可隨時運用。"
+    },
+    "hpa-14206": {
+     "verdict": "answers",
+     "evidence": "建議老年人的運動以合併有氧運動與肌力訓練來減重，有氧運動如走路、慢跑、游泳、騎腳踏車、跳舞等，能有效增加心肺適能、維持體重，而肌力訓練...可以改善代謝疾病，增進體能與肌力、肌肉量，改善疼痛、預防跌倒"
+    },
+    "hpa-14306": {
+     "verdict": "answers",
+     "evidence": "國民健康署呼籲，防疫期間長者在家運動的強度，以不疼痛為原則，體能提升後再逐漸增加活動的類型、強度及次數。...以減少疾病的發生，並延緩身體功能的退化。"
+    },
+    "hpa-9777": {
+     "verdict": "partly",
+     "evidence": "規律運動可促進健康、增加生活情趣與活力。"
+    },
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "answers",
+     "evidence": "維持多活動的生活習慣，每週累積至少150分鐘中等費力身體活動，或是75 分鐘的費力身體活動。"
+    },
+    "hpa-13140": {
+     "verdict": "answers",
+     "evidence": "養成良好生活型態，才能「健康吃百二」喔!"
+    },
+    "hpa-14166": {
+     "verdict": "answers",
+     "evidence": "規律運動、戒菸酒、少油、少鹽、少調味料的飲食習慣，並定期接受健康檢查，規律就醫、遵從醫囑，才能有效控制慢性病與預防慢性病所帶來的不良影響"
+    },
+    "hpa-14493": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15099": {
+     "verdict": "answers",
+     "evidence": "透過功能評估量表、健康促進的介入措施，延緩功能的衰退速度，維持或提升身心功能，讓長者們接受並享受健康老化的過程。"
+    },
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "透過環境安全、規律運動等日常生活，就能降低長輩在家中跌倒的風險，並增加身體適能，達到預防失能的目的。"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "第二步:規律運動\n定期運動，練習肌力，提升長者日常獨立活動功能，提高跌倒時的自我防衛能力。"
+    },
+    "hpa-18870": {
+     "verdict": "partly",
+     "evidence": "第一步:充足營養、規律運動"
+    },
+    "hpa-19872": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "日常生活中預防跌倒，建議每週規律運動提升肌力與平衡感，並注意以下重點：... 及早介入改善，就能有效延緩失能、降低跌倒風險。"
+    },
+    "hpa-19519": {
+     "verdict": "answers",
+     "evidence": "國民健康署自110年起補助設立「銀髮健身俱樂部」，推動長者規律運動，... 亦融入營養衛教、手作與遊戲互動，增進社交交流與心理支持"
+    },
+    "hpa-16168": {
+     "verdict": "answers",
+     "evidence": "提供正確、規律且安全的運動建議... 透過持續運動及評估來自我健康管理，為健康存資本"
+    },
+    "hpa-15101": {
+     "verdict": "partly",
+     "evidence": "透過簡易的問題檢測，了解六大能力的狀況，及早介入處理，以預防及延緩失能，提升老年生活品質。"
+    },
+    "hpa-18981": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14579": {
+     "verdict": "answers",
+     "evidence": "時常關心自己與親友，彼此都要保持健康飲食，適量多次飲水、規律運動、遠離菸酒、定期健檢，做好自主健康管理。"
+    },
+    "hpa-11946": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15126": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q55": {
+   "picked": [
+    "hpa-8365",
+    "hpa-11677",
+    "hpa-13140",
+    "hpa-15615",
+    "hpa-17467",
+    "hpa-17705",
+    "hpa-18815",
+    "hpa-19042",
+    "hpa-19913",
+    "hpa-20034",
+    "hpa-8215"
+   ],
+   "verdicts": {
+    "hpa-8365": {
+     "verdict": "partly",
+     "evidence": "口味清淡、不吃太鹹、少吃醃漬品、沾醬酌量。"
+    },
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-13140": {
+     "verdict": "partly",
+     "evidence": "成人每天建議攝取每公斤體重 1.1 公克的蛋白質，70歲以上長者則建議每天每公斤體重攝取1.2公克。過多攝取可能會導致腎臟負擔增加"
+    },
+    "hpa-15615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17467": {
+     "verdict": "partly",
+     "evidence": "(2)健康飲食"
+    },
+    "hpa-17705": {
+     "verdict": "partly",
+     "evidence": "二、建立健康飲食及規律運動的習慣"
+    },
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "partly",
+     "evidence": "均衡六大類飲食，原型食物更健康：每天適量攝取六大類食物，遵循...避免過度攝取精製糖類...多選擇高纖食物以穩定血糖。"
+    },
+    "hpa-19913": {
+     "verdict": "partly",
+     "evidence": "飲食要均衡：以六大類原型食物為主，多攝取蔬果、全穀類等植物性食物，避免高油、高糖、高鹽飲食，減輕腎臟負擔。"
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q56": {
+   "picked": [
+    "mohw-51250",
+    "mohw-72895",
+    "mohw-80871",
+    "mohw-4867",
+    "mohw-85748"
+   ],
+   "verdicts": {
+    "mohw-51250": {
+     "verdict": "answers",
+     "evidence": "外出要戴上帽子、口罩、手套及保暖衣物，確實做好保暖措施，以嚴防因低溫及溫差過大促發心血管疾病之發生"
+    },
+    "mohw-72895": {
+     "verdict": "answers",
+     "evidence": "民眾外出或從事戶外活動時，需穿著禦寒衣物，要注意頭頸部及四肢末端的保暖，如帽子、口罩、圍巾、手套、襪子，可以多層次穿著（例如洋蔥式穿法）"
+    },
+    "mohw-80871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-4867": {
+     "verdict": "answers",
+     "evidence": "國民健康署提醒，春季氣溫變化大，保暖冬衣先別急著收，尤其要注意日夜溫差大，特別提醒心血管疾病患者，注意三高控制及春季氣候濕冷，適時增減衣服，特別在冷氣團來襲的時候要增加衣服，外出要戴上帽子、口罩、手套及保暖衣物等，務必做好保暖措施，防止因低溫及溫差過大促發心血管疾病之發生。"
+    },
+    "mohw-85748": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q57": {
+   "picked": [
+    "hpa-9777",
+    "hpa-15596",
+    "hpa-14306",
+    "hpa-14190"
+   ],
+   "verdicts": {
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "partly",
+     "evidence": "向左右彎腰：一手高舉過頭向對側彎，向左邊及右邊彎腰伸展腰部，預防腰痠背痛。"
+    },
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q58": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "居家防滑：地毯踏墊下方加上防滑墊、樓梯階梯邊緣加上夜光防滑條、浴室地磚防滑處理及室內保持乾燥，都可以降低滑倒的風險。"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "第三步:安全居家環境\n留意環境照明、地板保持乾燥，避免地面不平整、走道堆放雜物，造成潛在的危機。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "partly",
+     "evidence": "第四步、打造安全的居家環境：保持走道明亮與暢通，浴室加裝防滑設施與扶手，妥善收納雜物與電線，降低滑倒與絆倒風險。"
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "地板保持乾燥，避免滑倒。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "1. 地板保持乾燥，避免滑倒。"
+    },
+    "mohw-73952": {
+     "verdict": "answers",
+     "evidence": "地板是否雜亂或濕滑、...才能預防或降低室內跌倒的風險"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "居家地板維持乾燥與防滑：地面維持乾燥，避免潮濕與光滑，長者臥室可採用木質地板，或鋪設防跌軟墊，以預防跌傷。"
+    }
+   }
+  },
+  "Q59": {
+   "picked": [
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-8215",
+    "hpa-17467",
+    "hpa-17705"
+   ],
+   "verdicts": {
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q60": {
+   "picked": [
+    "mohw-55275",
+    "mohw-77716",
+    "mohw-47842",
+    "mohw-19871",
+    "fda-21034",
+    "fda-27036"
+   ],
+   "verdicts": {
+    "mohw-55275": {
+     "verdict": "partly",
+     "evidence": "當您發現生活作息及環境已經改善，但仍出現失眠狀況，應就醫尋求醫師的專業協助，並依照醫師處方，正確使用鎮靜安眠藥。"
+    },
+    "mohw-77716": {
+     "verdict": "partly",
+     "evidence": "高齡長者的睡眠障礙非常普遍... 干擾睡眠品質的一個重要因素是睡眠呼吸中止症... 也與認知功能退化、白天精神不濟導致意外有關"
+    },
+    "mohw-47842": {
+     "verdict": "partly",
+     "evidence": "臨床上的症狀可能包括...日間疲倦嗜睡"
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q61": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887",
+    "hpa-15099",
+    "hpa-14190",
+    "hpa-14206",
+    "hpa-14306",
+    "hpa-15596",
+    "hpa-14166",
+    "hpa-15101",
+    "hpa-18981"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "透過環境安全、規律運動等日常生活，就能降低長輩在家中跌倒的風險，國民健康署整理出以下「居家環境3部曲」與「運動3處方」，讓危險因子無所遁形。"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "掌握日常防跌「5」撇步...第一步:充足營養...第二步:規律運動...第三步:安全居家環境...第四步:用藥安全...第五步:合適穿著"
+    },
+    "hpa-18870": {
+     "verdict": "answers",
+     "evidence": "長者防跌三步驟\n第一步:充足營養、規律運動\n第二步:慢性病管理、定期量測\n第三步:用藥安全、自我評估"
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "國民健康署提出「防跌五部曲」，幫助長者從生活中建立防跌觀念，打造安全的生活環境與習慣。"
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "日常生活中預防跌倒，建議每週規律運動提升肌力與平衡感，並注意以下重點：\n(1) 環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。\n(2) 個人習慣：起身動作放慢、穿著合適防滑鞋，看診時攜帶藥單請醫師評估用藥安全。"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "規律運動、維持居家環境及用藥安全，都是防跌的好方法。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "國民健康署提供居家防跌5妙招，呼籲民眾平時多注意居家環境安全，減少跌倒風險，也避免於疫情期間因跌倒就醫而須進出醫院，減少感染風險。"
+    },
+    "mohw-73952": {
+     "verdict": "answers",
+     "evidence": "長者及其親友可參考國民健康署出版的《長者防跌妙招手冊（民眾版）》，提供居家環境檢核表、防跌習慣提醒表、防跌處方、長者身體機能評估方式等自我評核表單，...才能預防或降低室內跌倒的風險。"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "國民健康署呼籲長者防跌要從生活小細節做起，居家環境、規律運動及用藥，都是可以預防的方法"
+    },
+    "hpa-15099": {
+     "verdict": "partly",
+     "evidence": "南投縣有一位76歲莊阿嬤...近日家人...發現...走路變慢...建議...運用「長者功能自評量表」進行自我檢測，並查找住家附近可利用的社區資源及課程"
+    },
+    "hpa-14190": {
+     "verdict": "answers",
+     "evidence": "建議長者在家仍可穿合腳的平底鞋或赤腳，慢慢訓練自己下肢的肌力及腳趾對地面抓地力或是身體移動所需的平衡力，以減少身體活動時發生跌倒的風險。"
+    },
+    "hpa-14206": {
+     "verdict": "answers",
+     "evidence": "肌力訓練（核心肌群訓練與阻力運動.. 等）...改善疼痛、預防跌倒。因此，為了能兼顧心肺適能與肌肉量能，合併有氧運動與肌力訓練最適合長者採用"
+    },
+    "hpa-14306": {
+     "verdict": "answers",
+     "evidence": "像是練習從坐姿到站姿所需的肌力及移動時所需的平衡力，以減少身體活動時可能發生跌倒的情形。"
+    },
+    "hpa-15596": {
+     "verdict": "partly",
+     "evidence": "只要適度地增加動作的幅度、力道及時間，不但可以協助肌力的提升，還可以降低長者衰弱風險，搭配均衡飲食...減少肌少症的發生。"
+    },
+    "hpa-14166": {
+     "verdict": "answers",
+     "evidence": "長者防跌...國民健康署倡導「長者防跌三部曲」，讓長輩做個快樂的不倒翁！首部曲：由自己做到規律運動、遵循醫囑用藥。二部曲：從環境改善居家安全、照明防滑。三部曲：外出需注意穿著合身、善用助行器。"
+    },
+    "hpa-15101": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18981": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q62": {
+   "picked": [
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-76169",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "mohw-20514": {
+     "verdict": "answers",
+     "evidence": "食藥署與中華藥學研究基金會合作推出手機APP「領藥快易通」，提供民眾用藥管理的新平台，此軟體包含...用藥時間提醒..."
+    },
+    "mohw-43975": {
+     "verdict": "answers",
+     "evidence": "亦可善用藥盒、用藥紀錄等工具，以確保長輩按時正確服用藥品"
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q63": {
+   "picked": [
+    "ltc-70777",
+    "ltc-75309"
+   ],
+   "verdicts": {
+    "ltc-70777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q64": {
+   "picked": [
+    "ltc-75309",
+    "ltc-70777"
+   ],
+   "verdicts": {
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q65": {
+   "picked": [
+    "ltc-70777",
+    "ltc-75309"
+   ],
+   "verdicts": {
+    "ltc-70777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q66": {
+   "picked": [
+    "mohw-51250",
+    "mohw-72895",
+    "hpa-18493"
+   ],
+   "verdicts": {
+    "mohw-51250": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-72895": {
+     "verdict": "partly",
+     "evidence": "提醒長者們因夜間或清晨溫度較低，身體對溫度變化反應較不敏銳，晚上睡覺時，要先備妝保暖衣物...先在床上活動一下四肢或進行伸展暖身運動，促進身體的血液循環"
+    },
+    "hpa-18493": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q67": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "Q68": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "Q69": {
+   "picked": [
+    "hpa-14279",
+    "hpa-19042",
+    "hpa-18522",
+    "hpa-8215"
+   ],
+   "verdicts": {
+    "hpa-14279": {
+     "verdict": "partly",
+     "evidence": "低血糖指血糖濃度低於70 mg/dL，會有虛弱、嗜睡、頭暈、冒冷汗、抽筋等症狀"
+    },
+    "hpa-19042": {
+     "verdict": "answers",
+     "evidence": "若檢查報告顯示空腹血糖值介於100至125 mg/dL，或糖化血色素（HbA1c）介於5.7%至6.4%，即表示處於糖尿病前期。"
+    },
+    "hpa-18522": {
+     "verdict": "partly",
+     "evidence": "檢查發現為血糖異常民眾，應定期量測血糖，確保空腹血糖在正常控制範圍內(70-99mg/dL)。"
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q70": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "Q71": {
+   "picked": [
+    "hpa-14395",
+    "mohw-75997",
+    "hpa-17767",
+    "hpa-15101",
+    "hpa-18981"
+   ],
+   "verdicts": {
+    "hpa-14395": {
+     "verdict": "answers",
+     "evidence": "因此若發現長者有上述之情況，應儘快找耳鼻喉科醫師及聽力師進一步檢查確認"
+    },
+    "mohw-75997": {
+     "verdict": "partly",
+     "evidence": "聽力健康有助於人與人的正常溝通，避免自卑或孤獨感，降低社會孤立的風險"
+    },
+    "hpa-17767": {
+     "verdict": "partly",
+     "evidence": "個人的聽力問題長期以來較容易被忽略"
+    },
+    "hpa-15101": {
+     "verdict": "partly",
+     "evidence": "世界衛生組織(WHO)提出延緩失能的關鍵，需要管理六大能力：「認知、行動、營養、視力、聽力及憂鬱」"
+    },
+    "hpa-18981": {
+     "verdict": "answers",
+     "evidence": "包含認知、行動、營養、視力、聽力及憂鬱等六大身體功能指標，以利及早提供衛教介入或醫療轉介。"
+    }
+   }
+  },
+  "Q72": {
+   "picked": [
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-76169",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "Q73": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "Q74": {
+   "picked": [],
+   "verdicts": {}
+  }
+ },
+ "tokens": {
+  "pick": {
+   "prompt": 869046,
+   "completion": 35140
+  },
+  "confirm": {
+   "prompt": 513504,
+   "completion": 35427
+  }
+ }
+}

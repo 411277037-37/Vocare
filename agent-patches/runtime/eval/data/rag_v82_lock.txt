@@ -1,0 +1,12 @@
+locked_at 2026-12-02T04:51:57.046539+08:00
+candidate F
+# F (gate + prompt v1 + verification): lower two-run mean of unsupported content on the development set
+# (E 13.6% / 9.1%, F 4.5% / 8.9%), as eval/data/rag_v82_rule.md says. Held-out set not run before this lock.
+4d9d89846c1337bb575ac97a3906204d58dd337cb489ddb3c1aa6ace99367b7b  eval/data/rag_v82_rule.md
+c23f3303c74261680a41131b79e6b85d3dda5d5a59bd1ebcedce8cde8ca1bd6c  eval/data/rag_v82_holdout.json
+fe64b7ad371ede50558ee01d8abcd2aa3f701048413618cee6b5e09259f761aa  eval/data/rag_v82_holdout_gold.json
+4a6a4c657827ce94f8fe6043a2411ff5da018c6a2efc6c03b392e7d1b0a2000f  app/rag/evidence.py
+07736b560db5738d57eb69b9bdda9cd0a886c8dbe0c54a0b0d7ef4ec77e9f094  app/agent/executor.py
+c87e73138217dc2dbd5d3e1f9f91f7368da2bac781a682958c37ee2eee0a3590  app/rag/context.py
+cc40f62aed308a267304650426cba618391dece586864bb0e1934ec93c15fc14  app/rag/grounding.py
+44fa2d37bbba4b9eca1b94b3a246fed5865dff44431f6cfc0a5e77e933531219  eval/rag_v82_eval.py
