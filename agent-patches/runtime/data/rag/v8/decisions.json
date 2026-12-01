@@ -1,0 +1,98 @@
+{
+ "reviewer": "Claude（AI）依網站宣告與逐篇內文審查；未經法律專業人員複核",
+ "reviewed_at": "2026-12-01",
+ "decisions": {
+  "hpa-2031": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-1188": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "fda-t601939": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-3085": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-13410": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-15999": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-8629": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-8068": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-15794": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "ltc-44184": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "hpa-7087": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時沒有文章內容（導回網站首頁或已下架），無法審查，不收錄"
+  },
+  "fda-1533-4938": {
+   "decision": "excluded_license",
+   "reason": "頁面內有機關特別聲明：「如需引用本署圖文，請原圖文轉載並註明出處，請勿重製、刪減或修改內容」。RAG 會切段並只引用部分，屬於刪減，落在政府資料開放授權條款「經機關特別聲明須經同意方可使用」的例外，不收錄"
+  },
+  "fda-1576-5282": {
+   "decision": "excluded_license",
+   "reason": "頁面內有機關特別聲明：「如需引用本署圖文，請原圖文轉載並註明出處，請勿重製、刪減或修改內容」。RAG 會切段並只引用部分，屬於刪減，落在政府資料開放授權條款「經機關特別聲明須經同意方可使用」的例外，不收錄"
+  },
+  "fda-1484-4543": {
+   "decision": "excluded_license",
+   "reason": "頁面內有機關特別聲明：「如需引用本署圖文，請原圖文轉載並註明出處，請勿重製、刪減或修改內容」。RAG 會切段並只引用部分，屬於刪減，落在政府資料開放授權條款「經機關特別聲明須經同意方可使用」的例外，不收錄"
+  },
+  "fda-1542-5003": {
+   "decision": "excluded_license",
+   "reason": "頁面內有機關特別聲明：「如需引用本署圖文，請原圖文轉載並註明出處，請勿重製、刪減或修改內容」。RAG 會切段並只引用部分，屬於刪減，落在政府資料開放授權條款「經機關特別聲明須經同意方可使用」的例外，不收錄"
+  },
+  "hpa-15126": {
+   "decision": "approved_with_note",
+   "reason": "單張，內文只有 76 字（判別中風「微笑、舉手、說你好」與撥 119），與 v7.1 相同；短但完整"
+  },
+  "hpa-11946": {
+   "decision": "approved_with_note",
+   "reason": "文末「資料來源：諮詢心臟學會、國民健康署慢性疾病防治組新聞稿」：學會為諮詢對象，文章由國健署發布，不是第三方撰文"
+  },
+  "dep-54077": {
+   "decision": "approved_with_note",
+   "reason": "內容多為服務說明（電話與服務時間），篩檢的內容過短警示為誤判；心理健康司頁尾連結衛福部的開放宣告"
+  },
+  "hpa-18454": {
+   "decision": "excluded_quality",
+   "reason": "LINE 服務改版新聞，衛教內容與 hpa-18981（同主題、較完整）重複"
+  },
+  "hpa-19644": {
+   "decision": "excluded_quality",
+   "reason": "各醫療院所推動成果的新聞，主要是機構名稱與流程，衛教內容少，且與 hpa-18981 重複"
+  },
+  "mohw-57989": {
+   "decision": "excluded_quality",
+   "reason": "110 年春節期間的服務措施公告，時效已過；1925 專線資訊由 dep-54077（114 年更新）提供"
+  },
+  "mohw-71459": {
+   "decision": "approved_with_note",
+   "reason": "衛福部轉述國衛院研究成果的新聞（高齡憂鬱常見、及早就醫療效好）；屬研究摘要而非自我照護步驟，文末論文連結已移除"
+  },
+  "mohw-20514": {
+   "decision": "approved_with_note",
+   "reason": "衛福部藥事照護新聞；文末「資料來源」列的是無關的手機普及率統計，已在清理時移除"
+  }
+ }
+}

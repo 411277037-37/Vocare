@@ -1,29 +1,27 @@
-# 衛教檢索語料：授權狀態與使用方式（2026-12-01 查核）
+# 衛教檢索語料（2026-12-01 起：v8）
 
-讀者：使用或分享 VoCare Agent 的組員。查核依據是各網站自己的條款頁（原文摘錄如下），不是「私人 repo」或「已註明來源」。
-
-| 來源 | v7.1 篇數 | 網站條款（原文） | 能否放進 repo 分享 |
-|---|---|---|---|
-| 臺中榮民總醫院 衛教資訊網 ihealth.vghtc.gov.tw | 51 | 頁尾：「本站內容為臺中榮民總醫院所有，未經允許請勿任意轉載、複製或做商業用途」；「臺中榮民總醫院護理部 著作權所有」 | **不可以**，需先取得醫院書面同意 |
-| 衛生福利部國民健康署 www.hpa.gov.tw | 6 | 政府網站資料開放宣告：「採政府資料開放授權條款-第1版發布」「使用時應註明出處」（https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141）；頁尾另有「請勿任意轉載作商業用途」 | 可以：非商業、註明出處、不竄改 |
-| 衛生福利部 www.mohw.gov.tw | 5 | 政府網站資料開放宣告：「採政府資料開放授權條款-第1版發布」「使用時應註明出處」（https://www.mohw.gov.tw/cp-81-155-1.html） | 可以：註明出處、不竄改 |
+讀者：使用或分享 VoCare Agent 的組員。授權審查與逐篇結果：VoCare repo 的 `docs/HEALTH_CORPUS_LICENSE.md`；
+知識庫說明、評估與切換建議：`docs/HEALTH_RAG.md`；來源清單：`docs/HEALTH_CORPUS_SOURCES.md`。
 
 ## 這個資料夾有什麼
 
-- `sources_ogdl.json`、`documents_v7_1/`（只有這 11 篇）、`index/health_education_ogdl_c220.sqlite3`：**授權子集**，只有國健署與衛福部的 11 篇（77 段），
-  依政府資料開放授權條款第 1 版提供；Agent 回答時列出來源網址即為出處標示。
+- `sources_v8.json`、`documents_v8/`、`index/health_education_v8_c220.sqlite3`：**v8**，43 篇、362 段，全部來自網站宣告採
+  政府資料開放授權條款第 1 版的機關網站（國健署、衛福部、長照專區、心理健康司、食藥署），且逐篇審查。每篇有授權、日期、
+  適用對象、審查狀態等欄位，並保存擷取原文與處理步驟。使用時註明出處（Agent 回答會列出機關與原文網址）。
+- `v8/`：候選清單、逐篇審查紀錄、人工判斷與去重結果；`v8/raw/`（原始 HTML）只留在本機，不進 git。
 - `sources_v7_1.json`：正式版 v7.1 的 62 篇目錄（標題、分類、網址），沒有內文。
-- **沒有**正式版 v7.1 的內文與索引。開發機（Agent 主機）保留自己的完整 v7.1，論文的衛教評估都是用它。
+- `documents_v7_1/`：只有 v7.1 中有開放授權的 11 篇（測試用；內容也在 v8）。
+- **沒有** v7.1 的 51 篇臺中榮總全文與 v7.1 索引：該網站寫明「未經允許請勿任意轉載、複製或做商業用途」。
 
 ## Agent 用哪一份
 
-`app/integration/server.py` 的 `rag_index()`：有 `data/rag/index/health_education_v7_1_c220.sqlite3` 就用 v7.1，否則用授權子集；
-Agent 的 `/health` 回報 `rag_corpus`（`v7.1`／`ogdl-subset`），啟動時用子集會寫警告。**授權子集不是論文評估的語料**，
-健康問題的涵蓋範圍比較小，不能拿它的回答當成 v7.1 的結果。
+`app/rag/corpus.py`：`VOCARE_RAG_INDEX` 指定 → 有完整 v7.1 就用 v7.1（開發機）→ 否則 v8。Agent 的 `/health` 回報 `rag_corpus`；
+沒有證據時列出的主題只會是該語料實際有的。**v8 不是論文評估 v7.1 時用的語料**，兩者結果不可混用。
 
-組員不需要語料：使用遠端模式或主機模式（`docs/REMOTE_AGENT.md`），語料只在 Agent 主機上。
+## 重建
 
-## 待決定（專案負責人）
-
-1. 向臺中榮總護理部申請書面同意（說明：非商業的大學專題、AI 回答會標示出處），或把這 51 篇換成有開放授權的來源（會改變語料，需重新評估）。
-2. `demo/vocare-final` 分支與它的 git 歷史仍有 v7.1 的內文與索引（2026-12-01 推送到私人 repo）。要從歷史中移除需要改寫歷史並強制推送，須由負責人決定。
+```bash
+python scripts/health_corpus_v8.py review && python scripts/health_corpus_v8.py build
+HF_HUB_OFFLINE=1 python -m app.rag.cli build --offline --catalog data/rag/sources_v8.json \
+    --documents-dir data/rag/documents_v8 --index data/rag/index/health_education_v8_c220.sqlite3
+```

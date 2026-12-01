@@ -1,0 +1,47 @@
+{
+ "source": {
+  "source_id": "hpa-20033",
+  "title": "長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+  "category": "跌倒與居家安全",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20033",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "跌倒對長者的健康威脅非常大。根據衛生福利部113年的死因統計，在65歲以上長者的事故傷害死亡原因中，「跌倒」高居第二位（每十萬人有25.2人），僅次於交通事故。此外，國民健康署的調查也顯示，每6位長輩中就有1位在過去一年內曾發生跌倒。嚴重的跌倒不僅會造成骨折，更可能導致長輩需要長期臥床，甚至有死亡的風險，對生活品質影響甚鉅。\n1. 日常生活中預防跌倒，建議每週規律運動提升肌力與平衡感，並注意以下重點：\n(1) 環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。\n(2) 個人習慣：起身動作放慢、穿著合適防滑鞋，看診時攜帶藥單請醫師評估用藥安全。\n2. 跌倒風險往往與長輩整體的身體機能衰退有關（例如視力變差、腿部無力等）。為了及早找出健康警訊，鼓勵長輩們及家屬，平時除了做好居家防跌，更要一起來參與「長者量六力」，了解長者「認知、行動、營養、視力、聽力及憂鬱（情緒）」等六大關鍵能力的狀況，及早發現、及早介入改善，就能有效延緩失能、降低跌倒風險。",
+ "revision_date": "2026-04-27",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "89d43b0c9b4afb17739f031873e9b84e9503ffc78827cd1a36ef0a50ab38a118",
+ "content_raw": "跌倒對長者的健康威脅非常大。根據衛生福利部113年的死因統計，在65歲以上長者的事故傷害死亡原因中，「跌倒」高居第二位（每十萬人有25.2人），僅次於交通事故。此外，國民健康署的調查也顯示，每6位長輩中就有1位在過去一年內曾發生跌倒。嚴重的跌倒不僅會造成骨折，更可能導致長輩需要長期臥床，甚至有死亡的風險，對生活品質影響甚鉅。\n1. 日常生活中預防跌倒，建議每週規律運動提升肌力與平衡感，並注意以下重點：\n(1) 環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。\n(2) 個人習慣：起身動作放慢、穿著合適防滑鞋，看診時攜帶藥單請醫師評估用藥安全。\n2. 跌倒風險往往與長輩整體的身體機能衰退有關（例如視力變差、腿部無力等）。為了及早找出健康警訊，鼓勵長輩們及家屬，平時除了做好居家防跌，更要一起來參與「長者量六力」，了解長者「認知、行動、營養、視力、聽力及憂鬱（情緒）」等六大關鍵能力的狀況，及早發現、及早介入改善，就能有效延緩失能、降低跌倒風險。\n• 上一則",
+ "raw_page_sha256": "f19eca6c5dcc5b00b2fe395fbd0cc94700400bdfef8125650829c10134bf8bf9",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 6
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-20033",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20033",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+ "published_at": "2026-04-27",
+ "updated_at": "2026-04-27",
+ "corpus_version": "v8",
+ "audience": "長者與家庭照顧者",
+ "license_review_status": "approved",
+ "license_review_note": "頁尾另有「請勿任意轉載作商業用途」；本專題為非商業使用"
+}
