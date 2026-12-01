@@ -1,0 +1,38 @@
+{
+ "http": 200,
+ "status": "completed",
+ "route": "health_education",
+ "reply": "長輩預防跌倒的重點包括：環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。 [1][2]日常運動：每週規律運動提升肌力與平衡感，並注意起身動作放慢、穿著合適防滑鞋。 [1][3]",
+ "sources": [
+  {
+   "number": 1,
+   "title": "長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20033",
+   "source_id": "hpa-20033"
+  },
+  {
+   "number": 2,
+   "title": "長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20033",
+   "source_id": "hpa-20033"
+  },
+  {
+   "number": 3,
+   "title": "長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20033",
+   "source_id": "hpa-20033"
+  },
+  {
+   "number": 4,
+   "title": "防跌五招+量六力 揪出長者隱形風險",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=19872",
+   "source_id": "hpa-19872"
+  },
+  {
+   "number": 5,
+   "title": "防跌五招+量六力 揪出長者隱形風險",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=19872",
+   "source_id": "hpa-19872"
+  }
+ ]
+}

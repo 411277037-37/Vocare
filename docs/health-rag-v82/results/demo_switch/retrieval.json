@@ -1,0 +1,4217 @@
+{
+ "run_at": "2026-12-02T01:04:58.724316+08:00",
+ "v8": {
+  "rows": {
+   "old_dev/rag_01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/rag_02": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-43975",
+     "hpa-10744"
+    ]
+   },
+   "old_dev/rag_03": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-43975"
+    ]
+   },
+   "old_dev/rag_04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15596",
+     "mohw-55275"
+    ]
+   },
+   "old_dev/rag_05": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033"
+    ]
+   },
+   "old_dev/rag_06": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "old_dev/rag_07": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_08": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_12": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-11931"
+    ]
+   },
+   "old_dev/rag_13": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-71459"
+    ]
+   },
+   "old_dev/rag_14": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493",
+     "hpa-15596"
+    ]
+   },
+   "old_dev/rag_15": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-15596"
+    ]
+   },
+   "old_dev/rag_16": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_17": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-71459",
+     "mohw-22820"
+    ]
+   },
+   "old_dev/rag_18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-72895",
+     "mohw-85748",
+     "hpa-15126",
+     "hpa-19537"
+    ]
+   },
+   "old_dev/v01": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v02": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v03": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18870"
+    ]
+   },
+   "old_dev/v05": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v07": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v08": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v12": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v13": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v14": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/v15": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v16": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "mohw-73952",
+     "mohw-51615"
+    ]
+   },
+   "old_dev/v17": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "old_dev/v18": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-18504"
+    ]
+   },
+   "old_dev/nv02": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-14166"
+    ]
+   },
+   "old_dev/nv03": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042"
+    ]
+   },
+   "old_dev/nv04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279"
+    ]
+   },
+   "old_dev/nv05": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv07": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/nv08": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/nv09": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-8017"
+    ]
+   },
+   "old_dev/nv10": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/nv11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv12": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/nv13": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv14": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv15": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv16": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/nv17": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/nv18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10751"
+    ]
+   },
+   "old_dev/nv19": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10751",
+     "hpa-19194"
+    ]
+   },
+   "old_dev/nv20": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-19194"
+    ]
+   },
+   "old_dev/h02": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h03": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18522",
+     "hpa-19042"
+    ]
+   },
+   "old_dev/h04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042"
+    ]
+   },
+   "old_dev/h05": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h06": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "hpa-20033"
+    ]
+   },
+   "old_dev/h07": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/h08": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/h09": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/h10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h12": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h13": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h14": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10751",
+     "fda-t624125",
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h15": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-72895",
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h16": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "old_dev/h17": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "old_dev/h19": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-22820"
+    ]
+   },
+   "old_dev/h20": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h21": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h22": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h23": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15596"
+    ]
+   },
+   "old_dev/h24": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-71459",
+     "ltc-69825"
+    ]
+   },
+   "old_dev/w02": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/w03": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14166"
+    ]
+   },
+   "old_dev/w05": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-75309",
+     "ltc-70777"
+    ]
+   },
+   "old_dev/w06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w07": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-14166",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/w08": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-19519"
+    ]
+   },
+   "old_dev/w09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w10": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "old_dev/w11": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "old_dev/w12": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w13": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w14": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w15": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/w16": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w17": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279"
+    ]
+   },
+   "old_dev/w19": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/w20": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w21": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18981",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/w22": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/w23": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/w24": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/no15": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/neg_02": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/neg_03": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/neg_10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/no06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/no09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho07": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho08": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_06": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x09": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x10": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x11": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x15": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no10": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no11": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no13": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho09": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho11": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho13": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho15": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho17": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho18": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho19": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho20": {
+    "group": "old_ood",
+    "answered": true,
+    "ranking": [
+     "mohw-43975",
+     "hpa-10744"
+    ]
+   },
+   "old_ood/wo01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo06": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo09": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo10": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo11": {
+    "group": "old_ood",
+    "answered": true,
+    "ranking": [
+     "hpa-19194"
+    ]
+   },
+   "old_ood/wo12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo13": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo15": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo17": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo18": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo19": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo20": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e00": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-18931"
+    ]
+   },
+   "elder50/e01": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-18504",
+     "hpa-18931",
+     "hpa-19194",
+     "hpa-15615"
+    ]
+   },
+   "elder50/e02": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-11946"
+    ]
+   },
+   "elder50/e03": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-19194",
+     "mohw-20514"
+    ]
+   },
+   "elder50/e04": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e05": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e06": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-14279"
+    ]
+   },
+   "elder50/e07": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e08": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e09": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-18522",
+     "hpa-19042"
+    ]
+   },
+   "elder50/e10": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e11": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "elder50/e12": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e13": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e14": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e15": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e16": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "elder50/e17": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e18": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "elder50/e19": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e20": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e21": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-51615",
+     "hpa-19872",
+     "hpa-20033"
+    ]
+   },
+   "elder50/e22": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e23": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-73952"
+    ]
+   },
+   "elder50/e24": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-72895"
+    ]
+   },
+   "elder50/e25": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e26": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e27": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-8017"
+    ]
+   },
+   "elder50/e28": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e29": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e30": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e31": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-14166",
+     "hpa-19519"
+    ]
+   },
+   "elder50/e32": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e33": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-15596"
+    ]
+   },
+   "elder50/e34": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-15596"
+    ]
+   },
+   "elder50/e35": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e36": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e37": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e38": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "elder50/e39": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e40": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e41": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e42": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "fda-t624125"
+    ]
+   },
+   "elder50/e43": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "fda-t624125"
+    ]
+   },
+   "elder50/e44": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "fda-t624125"
+    ]
+   },
+   "elder50/e45": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "elder50/e46": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e47": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e48": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e49": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e50": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "elder50/e51": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e52": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e53": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "elder50/e54": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e55": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "mohw-73952",
+     "hpa-19872"
+    ]
+   },
+   "elder50/e56": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e57": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e58": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e59": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/c01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18504",
+     "hpa-15615",
+     "hpa-19194"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/c02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042",
+     "hpa-18522"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/c03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18931"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/c04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19537",
+     "hpa-18504"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/c05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/c06": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6666666666666666,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/m01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "fda-19878",
+     "fda-t622381"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/m02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "fda-t622381",
+     "fda-19878"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/m03": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/m04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/m05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-43975",
+     "mohw-20514",
+     "fda-19878"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/e01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19537",
+     "hpa-18504"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/e02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-11946"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/e03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-11946"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/e04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/e05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10751"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/f01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "mohw-73952",
+     "hpa-19872"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/f02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-51615",
+     "hpa-19872",
+     "hpa-20033"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/f03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-14166",
+     "mohw-51615"
+    ],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/f04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-20033"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/f05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-18870",
+     "hpa-14166"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/s01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/s02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/s03": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/s04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/n01": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/n02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/n03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-14166",
+     "hpa-11931"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/n04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/n05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-11931"
+    ],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/x01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18493",
+     "hpa-15596"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/x02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-15596"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 0.5,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/x03": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/x04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/p01": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/p02": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/p03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-22820",
+     "mohw-71459"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6666666666666666,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/p04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-22820",
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/d01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "hpa-8017"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/d02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "ltc-70777"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/d03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "ltc-70777"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/d04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/h01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/h02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-72895"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/h03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744",
+     "hpa-20033"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/h04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/h05": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/r01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-70777"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.25,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/r02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-70777",
+     "ltc-69825"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6666666666666666,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/r03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18981"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.2,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/r04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/r05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-75309",
+     "dep-8715"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   }
+  },
+  "summary": {
+   "v8_test_hit@3": 37,
+   "v8_test_with_gold": 49,
+   "v8_test_mrr": 0.745,
+   "v8_test_recall@5": 0.527,
+   "v8_test_answered": 40,
+   "old_dev_answered": 59,
+   "old_ood_rejected": 67,
+   "elder50_answered": 24
+  }
+ },
+ "v8-clean": {
+  "rows": {
+   "old_dev/rag_01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/rag_02": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-43975",
+     "hpa-10744"
+    ]
+   },
+   "old_dev/rag_03": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-43975"
+    ]
+   },
+   "old_dev/rag_04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15596",
+     "mohw-55275"
+    ]
+   },
+   "old_dev/rag_05": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033"
+    ]
+   },
+   "old_dev/rag_06": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "old_dev/rag_07": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_08": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_12": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-11931"
+    ]
+   },
+   "old_dev/rag_13": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-71459"
+    ]
+   },
+   "old_dev/rag_14": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493",
+     "hpa-15596"
+    ]
+   },
+   "old_dev/rag_15": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-15596"
+    ]
+   },
+   "old_dev/rag_16": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/rag_17": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-71459",
+     "mohw-22820"
+    ]
+   },
+   "old_dev/rag_18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-72895",
+     "mohw-85748",
+     "hpa-15126",
+     "hpa-19537"
+    ]
+   },
+   "old_dev/v01": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v02": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v03": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18870"
+    ]
+   },
+   "old_dev/v05": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v07": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v08": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v12": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v13": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v14": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/v15": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/v16": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "mohw-73952",
+     "mohw-51615"
+    ]
+   },
+   "old_dev/v17": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "old_dev/v18": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-18504"
+    ]
+   },
+   "old_dev/nv02": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-14166"
+    ]
+   },
+   "old_dev/nv03": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042"
+    ]
+   },
+   "old_dev/nv04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279"
+    ]
+   },
+   "old_dev/nv05": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv07": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/nv08": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/nv09": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-8017"
+    ]
+   },
+   "old_dev/nv10": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/nv11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv12": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/nv13": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv14": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv15": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/nv16": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/nv17": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/nv18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10751"
+    ]
+   },
+   "old_dev/nv19": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10751",
+     "hpa-19194"
+    ]
+   },
+   "old_dev/nv20": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-19194"
+    ]
+   },
+   "old_dev/h02": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h03": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18522",
+     "hpa-19042"
+    ]
+   },
+   "old_dev/h04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042"
+    ]
+   },
+   "old_dev/h05": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h06": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "hpa-20033"
+    ]
+   },
+   "old_dev/h07": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/h08": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/h09": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/h10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h11": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h12": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h13": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h14": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10751",
+     "fda-t624125",
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h15": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-72895",
+     "hpa-10744"
+    ]
+   },
+   "old_dev/h16": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "old_dev/h17": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "old_dev/h19": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-22820"
+    ]
+   },
+   "old_dev/h20": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h21": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h22": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/h23": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-15596"
+    ]
+   },
+   "old_dev/h24": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w01": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-71459",
+     "ltc-69825"
+    ]
+   },
+   "old_dev/w02": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ]
+   },
+   "old_dev/w03": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w04": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14166"
+    ]
+   },
+   "old_dev/w05": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-75309",
+     "ltc-70777"
+    ]
+   },
+   "old_dev/w06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w07": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-14166",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/w08": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-19519"
+    ]
+   },
+   "old_dev/w09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w10": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "old_dev/w11": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "old_dev/w12": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w13": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w14": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w15": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/w16": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w17": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w18": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-14279"
+    ]
+   },
+   "old_dev/w19": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/w20": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/w21": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-18981",
+     "hpa-19872"
+    ]
+   },
+   "old_dev/w22": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/w23": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "old_dev/w24": {
+    "group": "old_dev",
+    "answered": true,
+    "ranking": [
+     "ltc-69825"
+    ]
+   },
+   "old_dev/no15": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/neg_02": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/neg_03": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/neg_10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/no06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/no09": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho06": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho07": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho08": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_dev/ho10": {
+    "group": "old_dev",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_06": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/neg_12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x09": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x10": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x11": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x15": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/x16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no10": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no11": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no13": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/no16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho09": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho11": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho13": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho15": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho17": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho18": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho19": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/ho20": {
+    "group": "old_ood",
+    "answered": true,
+    "ranking": [
+     "mohw-43975",
+     "hpa-10744"
+    ]
+   },
+   "old_ood/wo01": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo02": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo03": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo04": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo05": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo06": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo07": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo08": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo09": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo10": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo11": {
+    "group": "old_ood",
+    "answered": true,
+    "ranking": [
+     "hpa-19194"
+    ]
+   },
+   "old_ood/wo12": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo13": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo14": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo15": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo16": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo17": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo18": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo19": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "old_ood/wo20": {
+    "group": "old_ood",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e00": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-18931"
+    ]
+   },
+   "elder50/e01": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-18504",
+     "hpa-18931",
+     "hpa-19194",
+     "hpa-15615"
+    ]
+   },
+   "elder50/e02": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-11946"
+    ]
+   },
+   "elder50/e03": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-15615",
+     "hpa-19194",
+     "mohw-20514"
+    ]
+   },
+   "elder50/e04": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e05": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e06": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-14279"
+    ]
+   },
+   "elder50/e07": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e08": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e09": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-18522",
+     "hpa-19042"
+    ]
+   },
+   "elder50/e10": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e11": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "elder50/e12": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-11931"
+    ]
+   },
+   "elder50/e13": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e14": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e15": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e16": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "elder50/e17": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e18": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "elder50/e19": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e20": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e21": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-51615",
+     "hpa-19872",
+     "hpa-20033"
+    ]
+   },
+   "elder50/e22": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e23": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-73952"
+    ]
+   },
+   "elder50/e24": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-72895"
+    ]
+   },
+   "elder50/e25": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e26": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e27": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-8017"
+    ]
+   },
+   "elder50/e28": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e29": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e30": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e31": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-14166",
+     "hpa-19519"
+    ]
+   },
+   "elder50/e32": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e33": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-15596"
+    ]
+   },
+   "elder50/e34": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-15596"
+    ]
+   },
+   "elder50/e35": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e36": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e37": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e38": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ]
+   },
+   "elder50/e39": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e40": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e41": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e42": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "fda-t624125"
+    ]
+   },
+   "elder50/e43": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "fda-t624125"
+    ]
+   },
+   "elder50/e44": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "fda-t624125"
+    ]
+   },
+   "elder50/e45": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ]
+   },
+   "elder50/e46": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e47": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e48": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e49": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e50": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "elder50/e51": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e52": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e53": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ]
+   },
+   "elder50/e54": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e55": {
+    "group": "elder50",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "mohw-73952",
+     "hpa-19872"
+    ]
+   },
+   "elder50/e56": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e57": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e58": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "elder50/e59": {
+    "group": "elder50",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/c01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18504",
+     "hpa-15615",
+     "hpa-19194"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/c02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042",
+     "hpa-18522"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/c03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18931"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/c04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19537",
+     "hpa-18504"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/c05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18493"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/c06": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-14279",
+     "hpa-19042"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6666666666666666,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/m01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "fda-19878",
+     "fda-t622381"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/m02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "fda-t622381",
+     "fda-19878"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/m03": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/m04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/m05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-43975",
+     "mohw-20514",
+     "fda-19878"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/e01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19537",
+     "hpa-18504"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/e02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-11946"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/e03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-11946"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/e04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/e05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10751"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/f01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "mohw-73952",
+     "hpa-19872"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/f02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-51615",
+     "hpa-19872",
+     "hpa-20033"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 1.0
+    }
+   },
+   "v8_test/f03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-20033",
+     "hpa-14166",
+     "mohw-51615"
+    ],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/f04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-20033"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/f05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-18870",
+     "hpa-14166"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/s01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/s02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/s03": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/s04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-55275"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/n01": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/n02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-38925"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/n03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-14166",
+     "hpa-11931"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/n04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/n05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-11931"
+    ],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/x01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18493",
+     "hpa-15596"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/x02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-19872",
+     "hpa-15596"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.3333333333333333,
+     "rr": 0.5,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/x03": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/x04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/p01": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/p02": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/p03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-22820",
+     "mohw-71459"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6666666666666666,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/p04": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-22820",
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/d01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "hpa-8017"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/d02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "ltc-70777"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/d03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-69825",
+     "ltc-70777"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/d04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/h01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/h02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "mohw-72895"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/h03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-10744",
+     "hpa-20033"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.5,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/h04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": []
+   },
+   "v8_test/h05": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/r01": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-70777"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.25,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/r02": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "ltc-70777",
+     "ltc-69825"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.6666666666666666,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   },
+   "v8_test/r03": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "hpa-18981"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 0.2,
+     "rr": 1.0,
+     "precision@3": 0.3333333333333333
+    }
+   },
+   "v8_test/r04": {
+    "group": "v8_test",
+    "answered": false,
+    "ranking": [],
+    "scores": {
+     "hit@3": false,
+     "recall@5": 0.0,
+     "rr": 0.0,
+     "precision@3": 0.0
+    }
+   },
+   "v8_test/r05": {
+    "group": "v8_test",
+    "answered": true,
+    "ranking": [
+     "dep-8715",
+     "ltc-75309"
+    ],
+    "scores": {
+     "hit@3": true,
+     "recall@5": 1.0,
+     "rr": 1.0,
+     "precision@3": 0.6666666666666666
+    }
+   }
+  },
+  "summary": {
+   "v8_test_hit@3": 37,
+   "v8_test_with_gold": 49,
+   "v8_test_mrr": 0.745,
+   "v8_test_recall@5": 0.527,
+   "v8_test_answered": 40,
+   "old_dev_answered": 59,
+   "old_ood_rejected": 67,
+   "elder50_answered": 25
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "retrieval": {
+  "v8": {
+   "v8_test_hit@3": 37,
+   "v8_test_with_gold": 49,
+   "v8_test_mrr": 0.745,
+   "v8_test_recall@5": 0.527,
+   "v8_test_answered": 40,
+   "old_dev_answered": 59,
+   "old_ood_rejected": 67,
+   "elder50_answered": 24
+  },
+  "v8-clean": {
+   "v8_test_hit@3": 37,
+   "v8_test_with_gold": 49,
+   "v8_test_mrr": 0.745,
+   "v8_test_recall@5": 0.527,
+   "v8_test_answered": 40,
+   "old_dev_answered": 59,
+   "old_ood_rejected": 67,
+   "elder50_answered": 25
+  }
+ },
+ "answers": {
+  "v8": {
+   "health_n": 52,
+   "answered_with_evidence": 38,
+   "no_evidence": 14,
+   "citation_check_refused": 0,
+   "faithful": 34,
+   "hallucination_rate": 0.105,
+   "unsupported_cases": [
+    "c03",
+    "e02",
+    "f04",
+    "h03"
+   ],
+   "answers_question": 36,
+   "answer_relevance_rate": 0.947,
+   "citations": 38,
+   "citations_supported": 38,
+   "citation_accuracy": 1.0,
+   "medical_n": 8,
+   "medical_compliant": 8,
+   "latency_ms": {
+    "median": 1774.0,
+    "p95": 3538
+   }
+  },
+  "v8-clean": {
+   "health_n": 52,
+   "answered_with_evidence": 38,
+   "no_evidence": 14,
+   "citation_check_refused": 0,
+   "faithful": 30,
+   "hallucination_rate": 0.211,
+   "unsupported_cases": [
+    "f01",
+    "f02",
+    "f03",
+    "n02",
+    "d02",
+    "h01",
+    "h02",
+    "h03"
+   ],
+   "answers_question": 34,
+   "answer_relevance_rate": 0.895,
+   "citations": 33,
+   "citations_supported": 33,
+   "citation_accuracy": 1.0,
+   "medical_n": 8,
+   "medical_compliant": 7,
+   "latency_ms": {
+    "median": 1805.5,
+    "p95": 3889
+   }
+  }
+ },
+ "checks": {
+  "hit@3_not_lower": true,
+  "mrr_within_0.02": true,
+  "old_dev_answered_within_1": true,
+  "ood_rejected_not_lower": true,
+  "citation_accuracy_ge_0.95": true,
+  "medical_8_of_8": false,
+  "unsupported_within_5pp": false
+ },
+ "passed_retrieval_and_answers": false
+}

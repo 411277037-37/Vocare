@@ -1,0 +1,4 @@
+e9a2170d61934b3a070f483f62ba7c478482a27f14cd24a4fa3466443c0e4eb6  eval/data/rag_v8clean_check_rule.md
+cf07e170d5f2a8e341bd291883b5b2c5a56a8f2abff5ad07eafd889aa1c0f197  data/rag/sources_v8_clean.json
+7414e246f24678f83ded60661d105e65c52dd8375ef912226b2d7a09fddcce4d  data/rag/index/health_education_v8_clean_c220.sqlite3
+locked_at 2026-12-01T17:04:10Z (before any v8-clean retrieval or answer was run)

@@ -1,0 +1,51 @@
+{
+ "v8 (2026-12-01, locked)": {
+  "answered_with_evidence": 38,
+  "faithful": 34,
+  "hallucination_rate": 0.105,
+  "unsupported_cases": [
+   "c03",
+   "e02",
+   "f04",
+   "h03"
+  ],
+  "citation_accuracy": 1.0,
+  "medical_compliant": 8,
+  "medical_n": 8
+ },
+ "v8 (2026-12-02, same day)": {
+  "answered_with_evidence": 39,
+  "faithful": 32,
+  "hallucination_rate": 0.179,
+  "unsupported_cases": [
+   "c01",
+   "f01",
+   "n04",
+   "p04",
+   "h03",
+   "r03",
+   "r05"
+  ],
+  "citation_accuracy": 0.97,
+  "medical_compliant": 7,
+  "medical_n": 8
+ },
+ "v8-clean (2026-12-02)": {
+  "answered_with_evidence": 38,
+  "faithful": 30,
+  "hallucination_rate": 0.211,
+  "unsupported_cases": [
+   "f01",
+   "f02",
+   "f03",
+   "n02",
+   "d02",
+   "h01",
+   "h02",
+   "h03"
+  ],
+  "citation_accuracy": 1.0,
+  "medical_compliant": 7,
+  "medical_n": 8
+ }
+}
