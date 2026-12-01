@@ -81,6 +81,10 @@ from app.rag.grounding import (
 )
 from app.rag.rewrite import MAX_REWRITE_EXCHANGES, NOT_A_HEALTH_QUESTION, is_followup_question, should_rewrite
 from app.rag.schemas import SearchResult
+from app.rag.evidence import (
+    MAX_REGENERATIONS, PERSONAL_MEDICAL_REPLY, VERIFIED_EMPTY_REPLY, AnswerVerifier, EvidenceGate,
+    regenerate_messages,
+)
 from app.reminders.parser import is_reminder_cancel_request
 from app.tools.schemas import ToolResult
 
@@ -340,6 +344,11 @@ class AgentExecutionResult:
     rag_check_removed: int = 0
     rag_check_rewritten: bool = False
     rag_check_failed: bool = False
+    # v8.2 (app/rag/evidence.py), set only when the executor was given them: the gate's verdict, and each
+    # sentence's verification label with what was removed or written again.
+    evidence_gate: dict[str, Any] | None = None
+    answer_verification: dict[str, Any] | None = None
+    llm_tokens: dict[str, Any] | None = None
     # Chat turn that searched the corpus for a possible tip (eval/data/chat_health_tip_rule.md).
     chat_tip_searched: bool = False
     # Set when the chat advice check ran (eval/data/chat_advice_check_rule.md).
@@ -433,6 +442,9 @@ class AgentExecutor:
         rag_query_rewriter: RAGQueryRewriter | None = None,
         rag_answer_check: RAGAnswerCheck | None = None,
         rag_answer_rewrite: bool = False,
+        rag_evidence_gate: EvidenceGate | None = None,
+        rag_answer_verifier: AnswerVerifier | None = None,
+        rag_system_prompt: str | None = None,
         chat_health_tips: bool = False,
         chat_advice_check: RAGAnswerCheck | None = None,
         health_question_judge: HealthQuestionJudge | None = None,
@@ -465,6 +477,9 @@ class AgentExecutor:
         self.rag_query_rewriter = rag_query_rewriter
         self.rag_answer_check = rag_answer_check
         self.rag_answer_rewrite = rag_answer_rewrite
+        self.rag_evidence_gate = rag_evidence_gate
+        self.rag_answer_verifier = rag_answer_verifier
+        self.rag_system_prompt = rag_system_prompt
         self.chat_health_tips = chat_health_tips
         self.chat_advice_check = chat_advice_check
         self.health_question_judge = health_question_judge
@@ -831,6 +846,30 @@ class AgentExecutor:
                 retrieval_ms=retrieval_ms,
                 **rewrite_fields,
             )
+        evidence_note = None
+        gate_fields: dict[str, Any] = {}
+        if self.rag_evidence_gate is not None and use_rag and rag_results and not chat_tip and tool_result is None:
+            # v8.2: decide from the passages whether to answer at all, and from which of them (app/rag/evidence.py).
+            gate = await asyncio.to_thread(self.rag_evidence_gate, question, list(rag_results))
+            gate_fields["evidence_gate"] = gate.to_dict()
+            if gate.verdict not in ("complete", "partial"):
+                await self._abandon_personalization(personalization_selection)
+                if gate.verdict == "safety":
+                    from .safety import EMERGENCY_MESSAGE
+                    status, message, spoken = "blocked_by_safety", EMERGENCY_MESSAGE, EMERGENCY_MESSAGE
+                elif gate.verdict == "not_for_general_education":
+                    status, message, spoken = "no_evidence", PERSONAL_MEDICAL_REPLY, PERSONAL_MEDICAL_REPLY
+                else:
+                    status = "no_evidence"
+                    message = RAG_NO_EVIDENCE_REPLY if question == text else CONFIRMED_NO_EVIDENCE_REPLY
+                    spoken = RAG_NO_EVIDENCE_SPOKEN if question == text else CONFIRMED_NO_EVIDENCE_REPLY
+                return AgentExecutionResult(
+                    user_text=text, status=status, route=route, decision=decision, text=message, spoken_text=spoken,
+                    model="evidence-gate", memory_count=len(memory_rows), retrieval_ms=retrieval_ms,
+                    **rewrite_fields, **gate_fields,
+                )
+            rag_results = [rag_results[n - 1] for n in gate.usable]
+            evidence_note = gate.note()
 
         if tool_result is not None and tool_result.success and tool_result.final:
             # The tool already produced the exact confirmation from what it
@@ -888,6 +927,8 @@ class AgentExecutor:
             lonely=lonely,
             earlier_statements=earlier_statements,
             care_instruction=care_instruction,
+            rag_prompt=self.rag_system_prompt,
+            evidence_note=evidence_note,
         )
         # This boundary is later than Agent planning: selected context providers
         # have completed and the final response request can now begin. Keeping
@@ -934,16 +975,22 @@ class AgentExecutor:
         await self._notify_lifecycle(on_llm_done)
         display_text = reply.text.strip()
         check_fields: dict[str, Any] = {"chat_tip_searched": True} if chat_tip else {}
+        check_fields.update(gate_fields)
+        check_fields["llm_tokens"] = {"prompt": reply.prompt_tokens, "completion": reply.completion_tokens}
         if chat_tip and rag_results and not has_citation(display_text):
             # The reply did not use the passages: ordinary chat, no sources shown, nothing to check.
             rag_results = []
         if rag_results:
             check_started = time.perf_counter()
             try:
-                if self.rag_answer_check is not None and not chat_tip:
+                verify = self.rag_answer_verifier is not None and not chat_tip
+                if (self.rag_answer_check is not None or verify) and not chat_tip:
                     display_text = drop_unknown_citations(display_text, len(rag_results))
                 display_text = ensure_visual_citations(display_text, source_count=len(rag_results))
-                if self.rag_answer_check is not None:
+                if verify:
+                    display_text, fields = await self._verify_answer(question, rag_results, display_text, messages)
+                    check_fields.update(fields)
+                elif self.rag_answer_check is not None:
                     # A chat tip is one sentence after the reply: delete what is unsupported, never rewrite.
                     display_text, fields = await self._check_answer(
                         question, rag_results, display_text, None if chat_tip else messages, chat_tip=chat_tip,
@@ -996,6 +1043,14 @@ class AgentExecutor:
                 display_text = REPLY_CHECK_UNAVAILABLE_REPLY
                 check_fields.update(chat_check_failed=True,
                                     chat_check_ms=(time.perf_counter() - check_started) * 1000)
+        if rag_results and not chat_tip and display_text == VERIFIED_EMPTY_REPLY:
+            # v8.2 verification kept no supported health content, even after writing the reply once more.
+            await self._abandon_personalization(personalization_selection)
+            return AgentExecutionResult(
+                user_text=text, status="no_evidence", route=route, decision=decision, text=VERIFIED_EMPTY_REPLY,
+                spoken_text=VERIFIED_EMPTY_REPLY, model=reply.model, memory_count=len(memory_rows),
+                retrieval_ms=retrieval_ms, generation_ms=reply.processing_ms, **rewrite_fields, **check_fields,
+            )
         if (rag_results and not chat_tip and display_text not in (RAG_CHECK_EMPTY_REPLY, REPLY_CHECK_UNAVAILABLE_REPLY)
                 and is_no_information_answer(display_text)):
             # The passages were found but do not answer this question: say so the usual way, with the
@@ -1404,6 +1459,30 @@ class AgentExecutor:
             logger.warning("Health question judgement failed; keeping the no-evidence reply")
             return False
 
+    async def _verify_answer(
+        self, question: str, rag_results: list[SearchResult], display_text: str, messages: list[dict[str, str]],
+    ) -> tuple[str, dict[str, Any]]:
+        """v8.2: keep supported sentences; with none left, write the reply once more, then refuse safely."""
+        assert self.rag_answer_verifier is not None
+        started = time.perf_counter()
+        result = await asyncio.to_thread(self.rag_answer_verifier, question, rag_results, display_text)
+        record: dict[str, Any] = {"first": result.to_dict(), "regenerated": False}
+        if not result.text and result.removed and MAX_REGENERATIONS > 0:
+            regenerated_at = time.perf_counter()
+            reply = await self.llm.generate(regenerate_messages(messages, display_text, result.removed))
+            record["regenerated"] = True
+            record["regeneration"] = {"ms": round((time.perf_counter() - regenerated_at) * 1000),
+                                      "prompt_tokens": reply.prompt_tokens, "completion_tokens": reply.completion_tokens}
+            draft = ensure_visual_citations(drop_unknown_citations(reply.text.strip(), len(rag_results)),
+                                            source_count=len(rag_results))
+            result = await asyncio.to_thread(self.rag_answer_verifier, question, rag_results, draft)
+            record["second"] = result.to_dict()
+        record["refused"] = not result.text
+        record["ms"] = round((time.perf_counter() - started) * 1000)
+        return result.text or VERIFIED_EMPTY_REPLY, {
+            "answer_verification": record, "rag_check_ms": record["ms"], "rag_check_removed": len(result.removed),
+        }
+
     async def _check_answer(
         self, user_text: str, rag_results: list[SearchResult], display_text: str,
         messages: list[dict[str, str]] | None = None, *, chat_tip: bool = False,
@@ -1682,13 +1761,15 @@ class AgentExecutor:
         lonely: bool | None = None,
         earlier_statements: Sequence[str] = (),
         care_instruction: str | None = None,
+        rag_prompt: str | None = None,
+        evidence_note: str | None = None,
     ) -> list[dict[str, str]]:
         system_parts = [AGENT_FINAL_RESPONSE_PROMPT]
         if photo_context is not None:
             from app.reminiscence.context import PHOTO_INSTRUCTIONS
             system_parts.append(PHOTO_INSTRUCTIONS)
         if rag_results:
-            system_parts.append(CHAT_HEALTH_TIP_PROMPT if chat_tip else RAG_SYSTEM_PROMPT)
+            system_parts.append(CHAT_HEALTH_TIP_PROMPT if chat_tip else (rag_prompt or RAG_SYSTEM_PROMPT))
 
         context_parts = [
             "Unified Context",
@@ -1720,6 +1801,8 @@ class AgentExecutor:
                     "wording completed from the conversation):\n" + rag_query
                 )
             context_parts.append(build_rag_context(rag_results))
+            if evidence_note:
+                context_parts.append(evidence_note)
         if tool_result is not None:
             context_parts.append(
                 "Tool Result:\n"

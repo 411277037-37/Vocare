@@ -28,8 +28,8 @@
     },
     {
       "path": "app/agent/executor.py",
-      "sha256": "bfd2ac2613312a95b02f93f6b4f2f3b8ba63a03149385be1a6b83441c97f35b5",
-      "bytes": 92993
+      "sha256": "381e6b5411bcb463cadda29be4f397f4191c405c5993e30bf30edc7d471248b9",
+      "bytes": 98510
     },
     {
       "path": "app/agent/jokes.py",
@@ -605,6 +605,11 @@
       "path": "app/rag/embedder.py",
       "sha256": "0906811481428f1996d183282c400d08a99e13fc0313370ee84241798abfc85b",
       "bytes": 5389
+    },
+    {
+      "path": "app/rag/evidence.py",
+      "sha256": "326de56b7dca1d6c7b4d74842c5c6e8be20f5e5591ed2e26bd5d34b005910d09",
+      "bytes": 28747
     },
     {
       "path": "app/rag/grounding.py",
@@ -2410,6 +2415,11 @@
       "path": "tests/test_rag_corpus_v8_clean.py",
       "sha256": "0cb15d24ae05e0770a256088fbb6dded0aac64d2312b947b9c212143e14aa293",
       "bytes": 5754
+    },
+    {
+      "path": "tests/test_rag_evidence_v82.py",
+      "sha256": "2398b9cb6cb09e0e944bd479a63e482c582eefc91aa6955bfae42512782426f3",
+      "bytes": 14079
     },
     {
       "path": "tests/test_rag_gating.py",
