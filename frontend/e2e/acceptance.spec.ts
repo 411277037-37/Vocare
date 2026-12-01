@@ -587,11 +587,20 @@ for (const action of ["taken", "snoozed", "skipped"] as const) {
     await expect(dialog).toBeVisible();
     await senior.page.keyboard.press("Escape");
     await expect(dialog).toBeVisible();
+    const actionResponse = senior.page.waitForResponse(response =>
+      response.request().method() === "PATCH" &&
+      new URL(response.url()).pathname.match(/\/api\/v1\/reminder-notifications\/\d+$/) !== null,
+    );
     await dialog.getByRole("button", { name: { taken: "已服用", snoozed: "10 分鐘後提醒", skipped: "略過" }[action], exact: true }).click();
+    const actionResult = await actionResponse;
+    expect(actionResult.status()).toBe(200);
+    expect(await actionResult.json()).toMatchObject({ action });
     await expect(dialog).toHaveCount(0);
     await login(family.page, family);
     await family.page.getByRole("button", { name: "健康與用藥", exact: true }).click();
-    await expect(family.page.getByText({ taken: "已服用", snoozed: "稍後提醒", skipped: "本人已略過" }[action], { exact: true })).toBeVisible();
+    const medicationRow = family.page.locator(".family-health-medication-list li").filter({ hasText: "驗收用藥" });
+    await expect(medicationRow).toHaveCount(1);
+    await expect(medicationRow.locator(".family-health-med-status")).toHaveText({ taken: "已服用", snoozed: "稍後提醒", skipped: "本人已略過" }[action]);
     const path = `seniors/${senior.id}/reminder-notifications`;
     const first = await value<{ id: number; action: string; snoozed_until: string | null }[]>(path, senior.token);
     const again = await value<{ id: number; action: string }[]>(path, senior.token);
