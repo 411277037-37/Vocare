@@ -50,6 +50,7 @@
 | 逾時 | `VOCARE_AGENT_CONNECT_TIMEOUT_SECONDS`（預設 5）、`VOCARE_AGENT_TIMEOUT_SECONDS`（預設 240）；工具請求不自動重試（避免重複執行） |
 | 健康檢查 | `GET /api/v1/assistant/status`（需登入）：模式、主機、延遲、是否同一資料庫；`scripts/check_remote_agent.py`、`check-avatar.sh` |
 | 錯誤 | 全部是明確錯誤，不用假資料：`agent_unreachable`、`agent_timeout`、`agent_tls_failed`、`agent_auth_failed`、`agent_database_mismatch`、`agent_not_configured`；網頁直接顯示中文原因，AI 以外的功能照常 |
+| 展示模式 | `start-integration.sh` 固定開啟展示模式：主機模式下，能連到網頁的每個人都能一鍵登入展示長者與家屬。**主機上只能放示範資料**；要放真實長者資料，必須先關閉展示模式並改用正式帳號（目前啟動器沒有這個選項，屬待辦） |
 | Anam 金鑰 | 只放在 Agent 主機。瀏覽器拿到的是 Agent 主機向 Anam 申請的短期 session token（Anam 的 `/v1/auth/session-token`）；組員不需要、也拿不到永久金鑰。陪伴員形象與「只限長者本人、先同意」的規則不變 |
 
 ## 5. 操作
