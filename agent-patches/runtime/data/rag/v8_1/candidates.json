@@ -1,0 +1,450 @@
+{
+ "note": "v8.1 candidates found 2026-12-01 by topic searches (priority: 睡眠、用藥、日常照護、認知、運動安全), after the held-out questions were locked. The 43 v8 documents are carried over unchanged and are not listed here. Inclusion is decided per article by the license review; the topic is a starting point and decisions.json may correct it.",
+ "topics": [
+  "睡眠健康",
+  "用藥安全",
+  "運動及肌少症",
+  "認知健康及失智症",
+  "日常生活照護",
+  "心理健康",
+  "飲食、營養及飲水",
+  "慢性疾病",
+  "醫療及長照資源",
+  "緊急健康警訊",
+  "跌倒與居家安全"
+ ],
+ "candidates": [
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.mohw.gov.tw/cp-16-77716-1.html"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.mohw.gov.tw/cp-4256-47842-1.html"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.mohw.gov.tw/cp-2650-19871-1.html"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.mohw.gov.tw/cp-2624-19491-1.html"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.mohw.gov.tw/cp-2704-86893-1.html"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27036"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=21034"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27307"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=25797"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.fda.gov.tw/tc/newsContent.aspx?id=19675"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.fda.gov.tw/tc/newsContent.aspx?id=14111"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.mohw.gov.tw/cp-2648-20153-1.html"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.mohw.gov.tw/cp-3205-21642-1.html"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.mohw.gov.tw/cp-16-76169-1.html"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.mohw.gov.tw/cp-3216-23005-1.html"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14306"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14190"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=9777"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1130&pid=2173"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=825&pid=14206"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=15751"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1667&pid=9754"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1133&pid=2610"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=16168"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.mohw.gov.tw/cp-5017-61445-1.html"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://www.mohw.gov.tw/cp-5269-70145-1.html"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.mohw.gov.tw/cp-2632-14706-1.html"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.mohw.gov.tw/cp-16-37584-1.html"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.mohw.gov.tw/cp-6558-76571-1.html"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.mohw.gov.tw/cp-16-82750-1.html"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://1966.gov.tw/LTC/cp-6456-70024-207.html"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://1966.gov.tw/LTC/cp-3977-42249-201.html"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=871&pid=4875"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4809&pid=18368"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=871&pid=8016"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1136&pid=3158"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4141&pid=12403"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=17767"
+  },
+  {
+   "topic": "認知健康及失智症",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=16016"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.mohw.gov.tw/cp-6560-75997-1.html"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.mohw.gov.tw/cp-5266-67608-1.html"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.mohw.gov.tw/cp-6648-79542-1.html"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.mohw.gov.tw/cp-4636-51250-1.html"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.mohw.gov.tw/cp-16-80871-1.html"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=13961"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=15099"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14610"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1133&pid=2531"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=14395"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14004"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=577&pid=10740"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://dep.mohw.gov.tw/DOOH/cp-6545-72339-124.html"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.cdc.gov.tw/Category/QAPage/ulaTihAlZvJpKgnS0fwLlA"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.cdc.gov.tw/Category/Page/sc9enn8wcrLIufbqD9MFpw"
+  },
+  {
+   "topic": "心理健康",
+   "url": "https://dep.mohw.gov.tw/DOMHAOH/cp-4912-76813-107.html"
+  },
+  {
+   "topic": "心理健康",
+   "url": "https://dep.mohw.gov.tw/DOMHAOH/cp-4912-78611-107.html"
+  },
+  {
+   "topic": "心理健康",
+   "url": "https://www.mohw.gov.tw/cp-2646-20332-1.html"
+  },
+  {
+   "topic": "心理健康",
+   "url": "https://www.mohw.gov.tw/cp-2704-23032-1.html"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1137&pid=7766"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=13140"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4687&pid=11677"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=543&pid=8365"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=544&pid=728"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14493"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.mohw.gov.tw/cp-16-37658-1.html"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.mohw.gov.tw/cp-4250-50589-1.html"
+  },
+  {
+   "topic": "飲食、營養及飲水",
+   "url": "https://www.mohw.gov.tw/cp-5021-63474-1.html"
+  },
+  {
+   "topic": "慢性疾病",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=19913"
+  },
+  {
+   "topic": "慢性疾病",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4705&pid=17467"
+  },
+  {
+   "topic": "慢性疾病",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4705&pid=17705"
+  },
+  {
+   "topic": "慢性疾病",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4878&pid=18815"
+  },
+  {
+   "topic": "慢性疾病",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20034"
+  },
+  {
+   "topic": "慢性疾病",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=3804&pid=10503"
+  },
+  {
+   "topic": "慢性疾病",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=13689"
+  },
+  {
+   "topic": "醫療及長照資源",
+   "url": "https://1966.gov.tw/LTC/cp-4495-48857-201.html"
+  },
+  {
+   "topic": "醫療及長照資源",
+   "url": "https://1966.gov.tw/LTC/cp-3641-52365-201.html"
+  },
+  {
+   "topic": "醫療及長照資源",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4602&pid=15101"
+  },
+  {
+   "topic": "醫療及長照資源",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4625&pid=15778"
+  },
+  {
+   "topic": "醫療及長照資源",
+   "url": "https://www.mohw.gov.tw/cp-6568-73224-1.html"
+  },
+  {
+   "topic": "醫療及長照資源",
+   "url": "https://www.mohw.gov.tw/cp-4631-54550-1.html"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.mohw.gov.tw/cp-2625-19381-1.html"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.mohw.gov.tw/cp-3204-4867-1.html"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.mohw.gov.tw/cp-16-77776-1.html"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.mohw.gov.tw/cp-3160-24902-1.html"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.mohw.gov.tw/cp-6562-75277-1.html"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.mohw.gov.tw/cp-3218-22792-1.html"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14579"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1405&pid=8116"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=577&pid=10747"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=577&pid=10746"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1137&pid=6499"
+  },
+  {
+   "topic": "緊急健康警訊",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1135&pid=3031"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1253&pid=7664"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=15945"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1128&pid=1898"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.mohw.gov.tw/cp-16-70698-1.html"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.mohw.gov.tw/cp-5017-61413-1.html"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.mohw.gov.tw/cp-2630-18887-1.html"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.mohw.gov.tw/cp-7396-85653-1.html"
+  },
+  {
+   "topic": "跌倒與居家安全",
+   "url": "https://www.mohw.gov.tw/cp-3539-28818-1.html"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://www.typc.mohw.gov.tw/?aid=509&iid=569&page_name=detail&pid=84"
+  },
+  {
+   "topic": "睡眠健康",
+   "url": "https://article-consumer.fda.gov.tw/subject.aspx?subjectid=2&id=3696"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://article-consumer.fda.gov.tw/subject.aspx?subjectid=2&id=3666"
+  },
+  {
+   "topic": "用藥安全",
+   "url": "https://www.typc.mohw.gov.tw/?aid=302&pid=0&page_name=detail&iid=314"
+  },
+  {
+   "topic": "心理健康",
+   "url": "https://wellbeing.mohw.gov.tw/nor/pstunt/1/1288"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://www.puzih.mohw.gov.tw/?aid=509&iid=873&page_name=detail&pid=62"
+  },
+  {
+   "topic": "日常生活照護",
+   "url": "https://nant.mohw.gov.tw/?aid=509&iid=435&page_name=detail&pid=68"
+  },
+  {
+   "topic": "運動及肌少症",
+   "url": "https://health99.hpa.gov.tw/article/18856"
+  }
+ ]
+}

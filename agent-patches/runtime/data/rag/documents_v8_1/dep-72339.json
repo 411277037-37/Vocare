@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "dep-72339",
+  "title": "牙周病預防(海報、懶人包及宣導短片)- 口腔健康司",
+  "category": "日常生活照護",
+  "url": "https://dep.mohw.gov.tw/DOOH/cp-6545-72339-124.html",
+  "organization": "衛生福利部口腔健康司"
+ },
+ "content": "牙周病預防(海報、懶人包及宣導短片)\n牙周病是成年人常見的口腔疾病！根據研究顯示，我國牙周病盛行率高達8成，其中有5成處於嚴重的狀態，而且牙周病會隨著年齡增長漸漸惡化。\n牙周病預防海報，海報中間有四顆牙齒，其中一顆牙齒畫有不舒服的表情、發黃、長斑點，並牙齦出血，在生病的牙齒上方有一支牙刷。\n一刷牙就見血? 8成國人有牙周病!?\n一般人在牙疼時會去看牙醫，卻常忽略刷牙時的牙齦出血...\n• 牙周病成因：口腔清潔不良造成牙菌斑產生、牙結石形成，沒有定期洗牙，逐漸形成牙周病\n• 牙周病預防：\n• 餐後睡前要刷牙，每次至少2分鐘\n• 使用含氟量超過1000ppm以上的牙膏\n• 定期口腔檢查，全民健保給付滿12歲民眾每6個月洗牙一次\n更多牙周病預防資訊：\n• 牙周病預防宣導短片|30秒、2分鐘\n• 「從齒健康 牙周病徵兆與預防-懶人包」內容包含牙周病發生原因、演變、症狀說明，並提供自我照護及清潔方式、牙醫師建議，及整理健保及相關醫療資源，詳請見附件下載。\n附件下載\n• 從齒健康 牙周病徵兆與預防-懶人包.pdf",
+ "revision_date": "2022-11-10",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "35ae31825640bd9b9526410d552437eed56a4ca780725166f438efde50ce05e9",
+ "content_raw": "牙周病預防(海報、懶人包及宣導短片)\n• 資料來源：口腔健康司\n• 建檔日期：111-11-10\n• 更新時間：111-11-10\n牙周病是成年人常見的口腔疾病！根據研究顯示，我國牙周病盛行率高達8成，其中有5成處於嚴重的狀態，而且牙周病會隨著年齡增長漸漸惡化。\n牙周病預防海報，海報中間有四顆牙齒，其中一顆牙齒畫有不舒服的表情、發黃、長斑點，並牙齦出血，在生病的牙齒上方有一支牙刷。\n一刷牙就見血? 8成國人有牙周病!?\n一般人在牙疼時會去看牙醫，卻常忽略刷牙時的牙齦出血...\n• 牙周病成因：口腔清潔不良造成牙菌斑產生、牙結石形成，沒有定期洗牙，逐漸形成牙周病\n• 牙周病預防：\n• 餐後睡前要刷牙，每次至少2分鐘\n• 使用含氟量超過1000ppm以上的牙膏\n• 定期口腔檢查，全民健保給付滿12歲民眾每6個月洗牙一次\n更多牙周病預防資訊：\n• 牙周病預防宣導短片|30秒、2分鐘\n• 「從齒健康 牙周病徵兆與預防-懶人包」內容包含牙周病發生原因、演變、症狀說明，並提供自我照護及清潔方式、牙醫師建議，及整理健保及相關醫療資源，詳請見附件下載。\n附件下載\n• 從齒健康 牙周病徵兆與預防-懶人包.pdf\n• 回上一頁( alt + ← 回上一頁)",
+ "raw_page_sha256": "9e953a1f031e6523ab326b988f840a4c483a3dc73b462cbc50b6f677a25867fd",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 1
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 47
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "dep-72339",
+ "publisher": "衛生福利部口腔健康司",
+ "source_url": "https://dep.mohw.gov.tw/DOOH/cp-6545-72339-124.html",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.mohw.gov.tw/cp-81-155-1.html",
+ "attribution": "衛生福利部口腔健康司：牙周病預防(海報、懶人包及宣導短片)- 口腔健康司",
+ "published_at": "2022-11-10",
+ "updated_at": "2022-11-10",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "口腔健康司（2022）：牙周病成因與預防；頁尾連結衛福部的政府網站資料開放宣告（與心理健康司相同）；文中一段為海報的無障礙圖片描述",
+ "added_in": "v8.1"
+}

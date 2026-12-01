@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "dep-8715",
+  "title": "全國諮詢及救援服務專線",
+  "category": "心理健康",
+  "url": "https://dep.mohw.gov.tw/DOMHAOH/cp-327-8715-107.html",
+  "organization": "衛生福利部心理健康司"
+ },
+ "content": "全國諮詢及救援服務專線\n全國諮詢及救援服務專線\n名稱\n電話號碼\n安心專線\n1925（依舊愛我）\n生命線\n1995\n張老師\n1980\n各縣市警察局勤務指揮中心報案電話\n110\n各縣市消防局勤務指揮中心報案電話\n119\n113保護專線\n113\n社福專線\n1957\n老朋友專線\n0800-228-585\n男性關懷專線\n0800-013-999\n外來人士在台生活諮詢服務熱線\n1990\n反詐騙諮詢專線\n165\n毒品危害防制中心諮詢專線\n0800-770-885\n家庭教育諮詢專線\n412-8185\n台灣就業通\n0800-777-888\n康復之友聯盟\n(02)2585-0810\n犯罪被害人保護協會\n0800-005-850\n全國自殺防治中心\n(02)2381-7995\n長照專線\n1966\n失智症關懷專線\n0800-474-580\n家庭照顧者關懷專線\n0800-507-272\n國民健康署孕產婦關懷諮詢專線\n0800-870-870\n國民健康署戒菸專線\n0800-636-363\n健保諮詢服務專線\n0800-030-598\n國民健康署更年期諮詢專線\n0800-005-107",
+ "revision_date": "2025-07-09",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "baf6abfd4b75b6c5d4cb2a99cf7f84c1b61c9d3f1cdb2e9cce14e1cb03968752",
+ "content_raw": "全國諮詢及救援服務專線\n• 資料來源：心理健康司\n• 建檔日期：103-11-12\n• 更新時間：114-07-09\n全國諮詢及救援服務專線\n名稱\n電話號碼\n安心專線\n1925（依舊愛我）\n生命線\n1995\n張老師\n1980\n各縣市警察局勤務指揮中心報案電話\n110\n各縣市消防局勤務指揮中心報案電話\n119\n113保護專線\n113\n社福專線\n1957\n老朋友專線\n0800-228-585\n男性關懷專線\n0800-013-999\n外來人士在台生活諮詢服務熱線\n1990\n反詐騙諮詢專線\n165\n毒品危害防制中心諮詢專線\n0800-770-885\n家庭教育諮詢專線\n412-8185\n台灣就業通\n0800-777-888\n康復之友聯盟\n(02)2585-0810\n犯罪被害人保護協會\n0800-005-850\n全國自殺防治中心\n(02)2381-7995\n長照專線\n1966\n失智症關懷專線\n0800-474-580\n家庭照顧者關懷專線\n0800-507-272\n國民健康署孕產婦關懷諮詢專線\n0800-870-870\n國民健康署戒菸專線\n0800-636-363\n健保諮詢服務專線\n0800-030-598\n國民健康署更年期諮詢專線\n0800-005-107\n• 回上一頁( alt + ← 回上一頁)",
+ "raw_page_sha256": "a4b0d215477e84eaedf14e36fc5fc2f6871ed0304af2c0a01bd151032ab30485",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 47
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  },
+  {
+   "step": "v8.1 erratum: inline scripts/styles and back links removed (re-extracted without <script>/<style>)",
+   "removed_chars": 664
+  }
+ ],
+ "document_id": "dep-8715",
+ "publisher": "衛生福利部心理健康司",
+ "source_url": "https://dep.mohw.gov.tw/DOMHAOH/cp-327-8715-107.html",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.mohw.gov.tw/cp-81-155-1.html",
+ "attribution": "衛生福利部心理健康司：全國諮詢及救援服務專線",
+ "published_at": "2014-11-12",
+ "updated_at": "2025-07-09",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "頁尾連結到衛生福利部的宣告",
+ "added_in": "v8"
+}

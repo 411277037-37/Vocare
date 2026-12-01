@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "mohw-19871",
+  "title": "高齡服藥多留心 鎮靜安眠”藥”小心",
+  "category": "睡眠健康",
+  "url": "https://www.mohw.gov.tw/cp-2650-19871-1.html",
+  "organization": "衛生福利部"
+ },
+ "content": "人人都有過失眠的經驗，它會影響你的情緒、睡眠及生活。依據衛生福利部食品藥物管理署(以下簡稱食藥署)104年委託研究結果推估，我國102年65歲以上269萬高齡族群人口中，約有109萬人曾因失眠問題而服用鎮靜安眠藥，而常因非經醫師處方自行購買與自已加量等不適當用藥，以及服用鎮靜安眠藥(BZDs、Z-drugs)後副作用影響，有較高的跌倒及骨折的風險值，值得注意。\n另，根據我國健保統計資料顯示，102年高齡族群鎮靜安眠藥的使用盛行率為25至44歲年齡族群的3倍，45至64歲年齡族群的1.5倍，再再顯示我國高齡族群鎮使用鎮靜安眠藥物問題嚴重。為此，食藥署特別邀請長庚紀念醫院精神科張家銘醫師共同與會，透過案例解說，使大家對高齡族群使用鎮靜安眠藥有更深一層的認識，記者會現場除說明我國目前高齡族群使用鎮靜安眠藥物現況及常見鎮靜安眠藥種類外，並就高齡族群使用鎮靜安眠藥需注意的事項做說明。\n有了正確用藥觀念，才能有好的生活品質。\n臨床上苯二氮平類鎮靜安眠藥(Benzodiazepines，簡稱BZD，如:Diazepam、Estazolam及Lorazepam)及Z-drug(包含Zolpidem、Zopiclone及Zaleplon)，常用於安眠、鎮靜及抗焦慮等症狀，副作用包含頭暈、頭痛、嗜睡及反應力下降等，長期使用會產生藥物依賴及成癮之情形。以高齡族群而言，更可能引起跌倒或產生骨折等意外，醫師於開立處方箋時要謹慎，民眾服用藥物時亦要小心。食藥署在此呼籲，失眠問題與我們生活息息相關，失眠原因複雜，若有焦慮或睡眠障礙等問題，需服用鎮靜安眠藥時務必要小心，應循專業醫師診治，遵循醫囑服用鎮靜安眠藥，切勿自行購買藥品服用以及增加或減少用藥劑量，且服用藥品後應做適當的休息，才能避免不必要的風險。",
+ "revision_date": "2015-11-10",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "ab8dc9480a581d9698d8e7969085d19e1644f2c792ec2bea0b1ff322368b2603",
+ "content_raw": "人人都有過失眠的經驗，它會影響你的情緒、睡眠及生活。依據衛生福利部食品藥物管理署(以下簡稱食藥署)104年委託研究結果推估，我國102年65歲以上269萬高齡族群人口中，約有109萬人曾因失眠問題而服用鎮靜安眠藥，而常因非經醫師處方自行購買與自已加量等不適當用藥，以及服用鎮靜安眠藥(BZDs、Z-drugs)後副作用影響，有較高的跌倒及骨折的風險值，值得注意。\n另，根據我國健保統計資料顯示，102年高齡族群鎮靜安眠藥的使用盛行率為25至44歲年齡族群的3倍，45至64歲年齡族群的1.5倍，再再顯示我國高齡族群鎮使用鎮靜安眠藥物問題嚴重。為此，食藥署特別邀請長庚紀念醫院精神科張家銘醫師共同與會，透過案例解說，使大家對高齡族群使用鎮靜安眠藥有更深一層的認識，記者會現場除說明我國目前高齡族群使用鎮靜安眠藥物現況及常見鎮靜安眠藥種類外，並就高齡族群使用鎮靜安眠藥需注意的事項做說明。\n有了正確用藥觀念，才能有好的生活品質。\n臨床上苯二氮平類鎮靜安眠藥(Benzodiazepines，簡稱BZD，如:Diazepam、Estazolam及Lorazepam)及Z-drug(包含Zolpidem、Zopiclone及Zaleplon)，常用於安眠、鎮靜及抗焦慮等症狀，副作用包含頭暈、頭痛、嗜睡及反應力下降等，長期使用會產生藥物依賴及成癮之情形。以高齡族群而言，更可能引起跌倒或產生骨折等意外，醫師於開立處方箋時要謹慎，民眾服用藥物時亦要小心。食藥署在此呼籲，失眠問題與我們生活息息相關，失眠原因複雜，若有焦慮或睡眠障礙等問題，需服用鎮靜安眠藥時務必要小心，應循專業醫師診治，遵循醫囑服用鎮靜安眠藥，切勿自行購買藥品服用以及增加或減少用藥劑量，且服用藥品後應做適當的休息，才能避免不必要的風險。",
+ "raw_page_sha256": "db2731f3354c8c124f7e3607b696e753f12eaa11dfac1b2328f890dde7e6bb10",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 0
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "mohw-19871",
+ "publisher": "衛生福利部",
+ "source_url": "https://www.mohw.gov.tw/cp-2650-19871-1.html",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.mohw.gov.tw/cp-81-155-1.html",
+ "attribution": "衛生福利部：高齡服藥多留心 鎮靜安眠”藥”小心",
+ "published_at": "2015-11-10",
+ "updated_at": "2015-11-10",
+ "corpus_version": "v8.1",
+ "audience": "長者",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "食藥署（2015）：高齡者使用鎮靜安眠藥的跌倒與骨折風險、依醫囑使用；文中統計為 102 年資料（時效），安全建議仍適用。適用：長者與家屬",
+ "added_in": "v8.1"
+}

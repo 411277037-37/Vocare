@@ -1,0 +1,48 @@
+{
+ "source": {
+  "source_id": "hpa-15126",
+  "title": "這樣做判別腦中風 (單張)",
+  "category": "緊急健康警訊",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=631&pid=15126",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "這樣做判別腦中風 (單張)\n這樣做判別腦中風：微笑 (嘴角歪斜臉不對稱)；舉手 (手部 無力下垂)；說你好 (說話不清楚)，無法做到任何動作，快打119",
+ "revision_date": "2023-09-21",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "b4e9dafd6d7c80deaab0ee0948520e05ed6fd069753643584c0e0b0a39ef2f33",
+ "content_raw": "這樣做判別腦中風 (單張)\n這樣做判別腦中風：微笑 (嘴角歪斜臉不對稱)；舉手 (手部 無力下垂)；說你好 (說話不清楚)，無法做到任何動作，快打119\n• 上一則",
+ "raw_page_sha256": "b216c846ca4162ef0d07a993c5bc0a92a7be0d39a1020c20f245d416a4d7606f",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 6
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-15126",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=631&pid=15126",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：這樣做判別腦中風 (單張)",
+ "published_at": "2022-03-21",
+ "updated_at": "2023-09-21",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "單張，內文只有 76 字（判別中風「微笑、舉手、說你好」與撥 119），與 v7.1 相同；短但完整",
+ "added_in": "v8"
+}

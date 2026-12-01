@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "hpa-13140",
+  "title": "老年人容易營養不良，應該多吃高蛋白粉補充營養?",
+  "category": "飲食、營養及飲水",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=13140",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "1.成人每天建議攝取每公斤體重 1.1 公克的蛋白質，70歲以上長者則建議每天每公斤體重攝取1.2公克。過多攝取可能會導致腎臟負擔增加，因為蛋白質代謝後產生的尿毒素等廢物，大部分由腎臟處理後隨尿液排出。老年人身體器官隨年齡增加而退化，容易出現腎功能退化情形，若在腎功能已經變差的情況下，攝取過多蛋白質或高蛋白粉，長時間下來，恐怕會增加腎臟的負擔，進而可能影響腎臟功能。\n2.為預防老年人營養不良，可按照國民健康署「每日飲食指南手冊」建議的份量攝取，以補足身體所需的營養。此外，國民健康署免費提供40歲至64歲每3年1次、65歲以上每年1次的免費成人健康檢查，來幫助民眾了解自我的營養及腎功能情形，養成良好生活型態，才能「健康吃百二」喔!",
+ "revision_date": "2020-10-06",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "ad723dcabf9f5ed1acb1734065f352f66c91170baf5e363a49a0c96a81dec3d7",
+ "content_raw": "1.成人每天建議攝取每公斤體重 1.1 公克的蛋白質，70歲以上長者則建議每天每公斤體重攝取1.2公克。過多攝取可能會導致腎臟負擔增加，因為蛋白質代謝後產生的尿毒素等廢物，大部分由腎臟處理後隨尿液排出。老年人身體器官隨年齡增加而退化，容易出現腎功能退化情形，若在腎功能已經變差的情況下，攝取過多蛋白質或高蛋白粉，長時間下來，恐怕會增加腎臟的負擔，進而可能影響腎臟功能。\n2.為預防老年人營養不良，可按照國民健康署「每日飲食指南手冊」建議的份量攝取，以補足身體所需的營養。此外，國民健康署免費提供40歲至64歲每3年1次、65歲以上每年1次的免費成人健康檢查，來幫助民眾了解自我的營養及腎功能情形，養成良好生活型態，才能「健康吃百二」喔!\n資料來源：慢性腎臟病健康管理手冊\n• 上一則\n• 下一則",
+ "raw_page_sha256": "1b05c4e5366b0408bc6bb307b1c78848e81ad0eea101fea37234d2747506a65b",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 29
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-13140",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=13140",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：老年人容易營養不良，應該多吃高蛋白粉補充營養?",
+ "published_at": "2020-10-06",
+ "updated_at": "2020-10-06",
+ "corpus_version": "v8.1",
+ "audience": "長者",
+ "license_review_status": "approved",
+ "license_review_note": "國健署問答（2020）：長者蛋白質建議量（每公斤 1.2 公克）、蛋白粉與腎臟負擔",
+ "added_in": "v8.1"
+}

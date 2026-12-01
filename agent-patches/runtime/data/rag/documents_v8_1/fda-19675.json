@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "fda-19675",
+  "title": "吃藥時配果汁應該沒關係吧？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+  "category": "用藥安全",
+  "url": "https://www.fda.gov.tw/tc/newsContent.aspx?id=19675",
+  "organization": "衛生福利部食品藥物管理署"
+ },
+ "content": "解答：\n常常有民眾為求方便，服藥時隨手拿起手邊的果汁併用，這不僅會影響藥物性質，\n也會影響藥品原有的療效，甚至造成嚴重的副作用。\n• 柚子、葡萄柚及柑橘類，因為含有豐富的「呋喃香豆素(furanocoumarin)」，會抑制人體肝臟中用來代謝特定藥物的酵素CYP3A4；當此酵素無法發揮作用時，人體分解藥物的速度就會減慢，使吃下的藥物在體內停留的時間被延長或導致血液中藥物濃度異常升高，就像服下過量的藥一樣，進而出現副作用或是產生毒性。\n•\n建議吃藥時應配適量溫開水( 約250~300ml) 一起服用，吞食後可分數次補充水分，確保藥物進入腸胃道，發揮藥品的療效。",
+ "revision_date": "2026-10-22",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "73671780d1d68e43513a0d6be18c8cb1cb76272654b32b66014986edc777f421",
+ "content_raw": "解答：\n常常有民眾為求方便，服藥時隨手拿起手邊的果汁併用，這不僅會影響藥物性質，\n也會影響藥品原有的療效，甚至造成嚴重的副作用。\n• 柚子、葡萄柚及柑橘類，因為含有豐富的「呋喃香豆素(furanocoumarin)」，會抑制人體肝臟中用來代謝特定藥物的酵素CYP3A4；當此酵素無法發揮作用時，人體分解藥物的速度就會減慢，使吃下的藥物在體內停留的時間被延長或導致血液中藥物濃度異常升高，就像服下過量的藥一樣，進而出現副作用或是產生毒性。\n•\n建議吃藥時應配適量溫開水( 約250~300ml) 一起服用，吞食後可分數次補充水分，確保藥物進入腸胃道，發揮藥品的療效。",
+ "raw_page_sha256": "5c54a6a93cfe4bc87aa348282352f9cd0703143a430dccbb587e5de29dbc668f",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 0
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "fda-19675",
+ "publisher": "衛生福利部食品藥物管理署",
+ "source_url": "https://www.fda.gov.tw/tc/newsContent.aspx?id=19675",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.fda.gov.tw/TC/opendata.aspx",
+ "attribution": "衛生福利部食品藥物管理署：吃藥時配果汁應該沒關係吧？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+ "published_at": "2016-03-10",
+ "updated_at": "2026-10-22",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "食藥闢謠專區（2026 維護）：服藥不配果汁、柚子類交互作用、配溫開水",
+ "added_in": "v8.1"
+}

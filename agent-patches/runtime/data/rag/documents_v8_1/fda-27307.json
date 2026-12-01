@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "fda-27307",
+  "title": "聽說吃止痛藥會傷肝，這是真的嗎？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+  "category": "用藥安全",
+  "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27307",
+  "organization": "衛生福利部食品藥物管理署"
+ },
+ "content": "解答：\n聽說吃止痛藥會傷肝，這是真的嗎？\n• 含乙醯胺酚（acetaminophen）之止痛藥，在建議用法用量下使用，並不會對肝臟產生危害，但若過量使用 (每日超過4,000毫克)、有肝臟疾病或同時併服酒精，可能會造成肝臟損傷，而出現噁心、嘔吐、胃腸道不適、蒼白、出汗等症狀。如出現上述症狀，請立即停止使用，並儘速就醫。\n• 食藥署提醒，一般市售的止痛藥，可能含有乙醯胺酚，使用時，請遵循藥品說明書(仿單)，亦可諮詢醫師、藥事人員。若為肝臟疾病之病人，使用該類止痛藥品前，應先經過醫師診治。另外提醒民眾，於服藥期間，不得併服含酒精飲料，以免造成肝臟負擔。",
+ "revision_date": "2024-12-31",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "503d7181a61a544a88880918b9be8750d96aaa65c79a36198784db5a28ef22ba",
+ "content_raw": "解答：\n聽說吃止痛藥會傷肝，這是真的嗎？\n• 含乙醯胺酚（acetaminophen）之止痛藥，在建議用法用量下使用，並不會對肝臟產生危害，但若過量使用 (每日超過4,000毫克)、有肝臟疾病或同時併服酒精，可能會造成肝臟損傷，而出現噁心、嘔吐、胃腸道不適、蒼白、出汗等症狀。如出現上述症狀，請立即停止使用，並儘速就醫。\n• 食藥署提醒，一般市售的止痛藥，可能含有乙醯胺酚，使用時，請遵循藥品說明書(仿單)，亦可諮詢醫師、藥事人員。若為肝臟疾病之病人，使用該類止痛藥品前，應先經過醫師診治。另外提醒民眾，於服藥期間，不得併服含酒精飲料，以免造成肝臟負擔。",
+ "raw_page_sha256": "13ea8fb486875eea15e19174bb17c953cb2644899f2c3ee3b85e384297de51be",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 0
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "fda-27307",
+ "publisher": "衛生福利部食品藥物管理署",
+ "source_url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27307",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.fda.gov.tw/TC/opendata.aspx",
+ "attribution": "衛生福利部食品藥物管理署：聽說吃止痛藥會傷肝，這是真的嗎？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+ "published_at": "2021-09-14",
+ "updated_at": "2024-12-31",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "食藥闢謠專區（2024 維護）：乙醯胺酚在建議用量下不傷肝；含每日上限數字（4,000 毫克）。列為人工審查重點：回答不得轉成個人用藥劑量建議",
+ "added_in": "v8.1"
+}

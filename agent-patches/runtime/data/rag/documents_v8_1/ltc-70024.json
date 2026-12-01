@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "ltc-70024",
+  "title": "失智照護服務計畫",
+  "category": "認知健康及失智症",
+  "url": "https://1966.gov.tw/LTC/cp-6456-70024-207.html",
+  "organization": "衛生福利部長照專區（1966）"
+ },
+ "content": "失智照護服務計畫\n失智共同照護中心\n為協助失智者及其家庭，提供確診到失智症照護資源使用及相關專業諮詢，各縣市政府已結合醫療院所，成立失智共照中心，提供\n• 個案服務\n• 對未確立診斷之疑似個案，協助完成就醫診斷。\n• 提供失智症及照顧者於失智不同階段，提供所需長期照顧與醫療照 護服務之諮詢、協調、轉介與追蹤服務使用情形。\n• 連結轉介服務\n協助個案轉銜適切長照服務或其他社會資源。\n• 失智照護人才培訓\n失智共同照護中心可接受地方政府委託辦理失智照護人才培訓，對象包含包括長照人員、醫事人員、照顧服務員及失智據點內之服務人員等。\n失智社區服務據點\n提供疑似失智、極輕度至輕度失智者之認知功能促進、共餐及社會參與等長照預防服務，功能類同巷弄長照站等社區型學習場所；並針對失智者之照顧者，提供照顧者支持團體及照顧者照顧訓練課程。\n本部編纂失智共同照護中心及失智社區服務據點參考手冊，以作為新成立共照中心於運作及輔導失智社區服務據點布建時之參考，以提升整體失智照護服務量能及品質。\n附件下載\n• 失智共同照護中心及社區服務據點參考手冊.pdf111-06-15",
+ "revision_date": "2025-10-08",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "b64071ef490ee53e1dba190c28094c3fa75446d2e4a867fa3716c4896f5e38a2",
+ "content_raw": "失智照護服務計畫\n• 資料來源：長期照顧司\n• 建檔日期：111-06-15\n• 更新時間：114-10-08\n失智共同照護中心\n為協助失智者及其家庭，提供確診到失智症照護資源使用及相關專業諮詢，各縣市政府已結合醫療院所，成立失智共照中心，提供\n• 個案服務\n• 對未確立診斷之疑似個案，協助完成就醫診斷。\n• 提供失智症及照顧者於失智不同階段，提供所需長期照顧與醫療照 護服務之諮詢、協調、轉介與追蹤服務使用情形。\n• 連結轉介服務\n協助個案轉銜適切長照服務或其他社會資源。\n• 失智照護人才培訓\n失智共同照護中心可接受地方政府委託辦理失智照護人才培訓，對象包含包括長照人員、醫事人員、照顧服務員及失智據點內之服務人員等。\n失智社區服務據點\n提供疑似失智、極輕度至輕度失智者之認知功能促進、共餐及社會參與等長照預防服務，功能類同巷弄長照站等社區型學習場所；並針對失智者之照顧者，提供照顧者支持團體及照顧者照顧訓練課程。\n本部編纂失智共同照護中心及失智社區服務據點參考手冊，以作為新成立共照中心於運作及輔導失智社區服務據點布建時之參考，以提升整體失智照護服務量能及品質。\n附件下載\n• 失智共同照護中心及社區服務據點參考手冊.pdf111-06-15",
+ "raw_page_sha256": "91c984ffefb3e47874d35279db21ba825339c252581e9fd5094f4264bf5faf79",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 47
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "ltc-70024",
+ "publisher": "衛生福利部長照專區（1966）",
+ "source_url": "https://1966.gov.tw/LTC/cp-6456-70024-207.html",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://1966.gov.tw/ltc/cp-6476-70761-207.html",
+ "attribution": "衛生福利部長照專區（1966）：失智照護服務計畫",
+ "published_at": "2022-06-15",
+ "updated_at": "2025-10-08",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "長照司（2025 更新）：失智共同照護中心與失智社區服務據點",
+ "added_in": "v8.1"
+}

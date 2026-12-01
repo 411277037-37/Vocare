@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "hpa-17767",
+  "title": "聽力下降與失智風險無關?",
+  "category": "認知健康及失智症",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=17767",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "聽力受損的人們較可能遇到四種狀況：第一、可能減少或拒絕社交活動，因而減少接觸到生活中，各種對大腦健康有益的刺激；第二、聽力受損者的大腦可能需花費更多的認知處理運作，以順利理解他人的話語，因而增加大腦的認知負荷，並降低其他的認知功能；第三、因年齡老化伴隨而來的聽力損失；第四、個人的聽力問題長期以來較容易被忽略。研究表示，透過治療改善聽力可以提升溝通及生活品質，並增強認知能力，聽力損失、大腦認知功能及失智症互具關聯性，因此保護您的聽力非常重要，因為「有更好的聽力方能有更好地思考」！\n1.資料來源：\nJan Blustein,MD,PhD1,2;Barbara E.Weinstein,PhD1,3;Joshua Chodosh,MD,MSHS1\nMessaging Clearly and Effectively About Hearing Loss and Increased Dementia Risk. August 24, 2023 (JAMA Otolaryngol Head Neck Surg. 2023;149(10):862-863. doi:10.1001/jamaoto.2023.2561)",
+ "revision_date": "2024-04-16",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "dd3041ba0dda58e13d0f765277f563e46764c3879dfbd07071ae97f10410c748",
+ "content_raw": "聽力受損的人們較可能遇到四種狀況：第一、可能減少或拒絕社交活動，因而減少接觸到生活中，各種對大腦健康有益的刺激；第二、聽力受損者的大腦可能需花費更多的認知處理運作，以順利理解他人的話語，因而增加大腦的認知負荷，並降低其他的認知功能；第三、因年齡老化伴隨而來的聽力損失；第四、個人的聽力問題長期以來較容易被忽略。研究表示，透過治療改善聽力可以提升溝通及生活品質，並增強認知能力，聽力損失、大腦認知功能及失智症互具關聯性，因此保護您的聽力非常重要，因為「有更好的聽力方能有更好地思考」！\n1.資料來源：\nJan Blustein,MD,PhD1,2;Barbara E.Weinstein,PhD1,3;Joshua Chodosh,MD,MSHS1\nMessaging Clearly and Effectively About Hearing Loss and Increased Dementia Risk. August 24, 2023 (JAMA Otolaryngol Head Neck Surg. 2023;149(10):862-863. doi:10.1001/jamaoto.2023.2561)\n• 上一則\n• 下一則",
+ "raw_page_sha256": "3e209bf5c2a1b354edf409119d234fc226fd1910cc77978c38d230a36e735727",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 12
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-17767",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=17767",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：聽力下降與失智風險無關?",
+ "published_at": "2024-04-16",
+ "updated_at": "2024-04-16",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "國健署問答（2024）：聽力損失與失智風險；資料來源為 JAMA 期刊（英文書目保留在文中）",
+ "added_in": "v8.1"
+}

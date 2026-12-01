@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "hpa-15101",
+  "title": "長者功能自評量表",
+  "category": "醫療及長照資源",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4602&pid=15101",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "千萬別將功能退化視為自然老化而置之不理，世界衛生組織(WHO)提出延緩失能的關鍵，需要管理六大能力：「認知、行動、營養、視力、聽力及憂鬱」，國民健康署據以發展「長者功能自評量表」(請點選下方主題文章連結)，透過簡易的問題檢測，了解六大能力的狀況，及早介入處理，以預防及延緩失能，提升老年生活品質。\n國民健康署同步推出電子版功能自評工具「國健署HPA長者量六力」LINE官方帳號，可以透過LINE ID搜尋「@hpaicope」，或是掃描下面QR code加入好友並註冊後，進行自我檢測。其他功能還包括：瀏覽六大能力健康資訊，也可以搜尋居家附近據點，主動參與社區活動。",
+ "revision_date": "2025-04-28",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "c5b37cef2e58d38b6c0ae976d35d109fca3118027f20a7ee07c2a5c142072cde",
+ "content_raw": "千萬別將功能退化視為自然老化而置之不理，世界衛生組織(WHO)提出延緩失能的關鍵，需要管理六大能力：「認知、行動、營養、視力、聽力及憂鬱」，國民健康署據以發展「長者功能自評量表」(請點選下方主題文章連結)，透過簡易的問題檢測，了解六大能力的狀況，及早介入處理，以預防及延緩失能，提升老年生活品質。\n國民健康署同步推出電子版功能自評工具「國健署HPA長者量六力」LINE官方帳號，可以透過LINE ID搜尋「@hpaicope」，或是掃描下面QR code加入好友並註冊後，進行自我檢測。其他功能還包括：瀏覽六大能力健康資訊，也可以搜尋居家附近據點，主動參與社區活動。\n• 上一則",
+ "raw_page_sha256": "fb75829d64bbebdc4c3983dd579af66b6a2b81d1747604e7c12a4b5a42f2e790",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 6
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-15101",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4602&pid=15101",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：長者功能自評量表",
+ "published_at": "2022-03-14",
+ "updated_at": "2025-04-28",
+ "corpus_version": "v8.1",
+ "audience": "長者",
+ "license_review_status": "approved",
+ "license_review_note": "國健署（2025 維護）：長者功能自評量表與量六力 LINE",
+ "added_in": "v8.1"
+}

@@ -1,0 +1,48 @@
+{
+ "source": {
+  "source_id": "hpa-8017",
+  "title": "失智症十大警訊/三折頁",
+  "category": "認知健康及失智症",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=871&pid=8017",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "失智症十大警訊icon版折頁(反面)\n失智症十大警訊icon版折頁(正面)\n▲預防失智 快行動!\n護腦強心，降低失智風險；保護你的心，就能保護你的腦\n●預防失智 不菸不酒不偏食 不吸菸\n1.不吸菸\n2.不喝酒過量 (減少酒精的攝取)\n3.不偏食 (均衡適量飲食習慣)\n▲預防心血管疾病，降低失智症風險：\n腦中風或慢性腦血管病變，會造成腦部血液循環不良，導致腦細胞死亡造成智力減退的血管性失智症，是造成失智症的第二大原因。因此，預防心血管疾病，可以有效降低罹患失智症的風險!\n遠離心血管疾病和憂鬱：\n●預防三高 (高血壓、高血糖、高血脂)\n●預防憂鬱\n▲預防失智 要運動、要參與、要動腦\n1.要增加腦部活動\n2.要增加身體活動\n3.要增加社會參與\n▲失智症關懷專線 0800-474-580",
+ "revision_date": "2021-06-30",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "edb6d5a3097d3bbf03053c00529d17f129c6771baba34986799f6d824463b438",
+ "content_raw": "失智症十大警訊icon版折頁(反面)\n失智症十大警訊icon版折頁(正面)\n▲預防失智 快行動!\n護腦強心，降低失智風險；保護你的心，就能保護你的腦\n●預防失智 不菸不酒不偏食 不吸菸\n1.不吸菸\n2.不喝酒過量 (減少酒精的攝取)\n3.不偏食 (均衡適量飲食習慣)\n▲預防心血管疾病，降低失智症風險：\n腦中風或慢性腦血管病變，會造成腦部血液循環不良，導致腦細胞死亡造成智力減退的血管性失智症，是造成失智症的第二大原因。因此，預防心血管疾病，可以有效降低罹患失智症的風險!\n遠離心血管疾病和憂鬱：\n●預防三高 (高血壓、高血糖、高血脂)\n●預防憂鬱\n▲預防失智 要運動、要參與、要動腦\n1.要增加腦部活動\n2.要增加身體活動\n3.要增加社會參與\n▲失智症關懷專線 0800-474-580\n• 上一則\n• 下一則",
+ "raw_page_sha256": "2ef8c0d43558de234f5f12b00f48f681a4d1c0b28a3f18574087b92d7e8a597c",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 12
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-8017",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=871&pid=8017",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：失智症十大警訊/三折頁",
+ "published_at": "2017-12-13",
+ "updated_at": "2021-06-30",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "頁尾另有「請勿任意轉載作商業用途」；本專題為非商業使用",
+ "added_in": "v8"
+}

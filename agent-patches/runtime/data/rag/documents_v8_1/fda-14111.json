@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "fda-14111",
+  "title": "中秋吃柚，小心藥物交互作用",
+  "category": "用藥安全",
+  "url": "https://www.fda.gov.tw/tc/newsContent.aspx?id=14111",
+  "organization": "衛生福利部食品藥物管理署"
+ },
+ "content": "中秋佳節月圓人團圓，柚子禮盒為民眾常見贈禮選擇。衛生福利部食品藥物管理署(簡稱:食藥署)提醒民眾，柚子跟葡萄柚與某些藥物併用，可能增加藥物不良反應(風險)發生之機率，例如某些降血壓藥、statin類降血脂藥、抗心律不整藥、免疫抑制劑等(常見成分如附件)，故建議正在服藥之民眾，可應景淺嚐幾瓣無妨，但切勿大量食用，如有交互作用之疑問，可諮詢藥師，以避免不良反應之發生。\n柚子和葡萄柚一樣都富含「呋喃香豆素(furanocoumarin)」成分，該成分會不可逆地抑制小腸及肝臟中的代謝酵素CYP450 3A4，由於許多藥物皆由該酵素代謝，所以可能導致藥物血中濃度升高之情形，而增加發生不良反應(毒性)之機率，且特別注意的是，其抑制藥物代謝的作用可長達數小時甚至兩三天，即使間隔服藥也無法完全避免。\n食藥署建議正在服藥之民眾，應儘量避免食用該類水果，如欲食用，淺嚐幾瓣即可，切勿大量食用，或是於食用前，詳閱藥品仿單(說明書)或諮詢藥師，確認是否有藥物交互作用之風險，服藥期間若有不尋常的症狀亦應立即就醫。最後，祝大家中秋佳節愉快。",
+ "revision_date": "2015-09-27",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "0572b001a6e794b545afa81dabc02efcfc8b24a1dbc0039d3fbd6ce84b4b90b9",
+ "content_raw": "中秋佳節月圓人團圓，柚子禮盒為民眾常見贈禮選擇。衛生福利部食品藥物管理署(簡稱:食藥署)提醒民眾，柚子跟葡萄柚與某些藥物併用，可能增加藥物不良反應(風險)發生之機率，例如某些降血壓藥、statin類降血脂藥、抗心律不整藥、免疫抑制劑等(常見成分如附件)，故建議正在服藥之民眾，可應景淺嚐幾瓣無妨，但切勿大量食用，如有交互作用之疑問，可諮詢藥師，以避免不良反應之發生。\n柚子和葡萄柚一樣都富含「呋喃香豆素(furanocoumarin)」成分，該成分會不可逆地抑制小腸及肝臟中的代謝酵素CYP450 3A4，由於許多藥物皆由該酵素代謝，所以可能導致藥物血中濃度升高之情形，而增加發生不良反應(毒性)之機率，且特別注意的是，其抑制藥物代謝的作用可長達數小時甚至兩三天，即使間隔服藥也無法完全避免。\n食藥署建議正在服藥之民眾，應儘量避免食用該類水果，如欲食用，淺嚐幾瓣即可，切勿大量食用，或是於食用前，詳閱藥品仿單(說明書)或諮詢藥師，確認是否有藥物交互作用之風險，服藥期間若有不尋常的症狀亦應立即就醫。最後，祝大家中秋佳節愉快。",
+ "raw_page_sha256": "3800c8a5b1b62be631390bc4820be3fc5fc86928289a4fc70cb49e7058702107",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 0
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "fda-14111",
+ "publisher": "衛生福利部食品藥物管理署",
+ "source_url": "https://www.fda.gov.tw/tc/newsContent.aspx?id=14111",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.fda.gov.tw/TC/opendata.aspx",
+ "attribution": "衛生福利部食品藥物管理署：中秋吃柚，小心藥物交互作用",
+ "published_at": "2015-09-27",
+ "updated_at": "2015-09-27",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "食藥署新聞（2015）：柚子與葡萄柚的藥物交互作用；內容不隨年份失效",
+ "added_in": "v8.1"
+}

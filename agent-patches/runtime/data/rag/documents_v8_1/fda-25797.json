@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "fda-25797",
+  "title": "聽說感冒藥加咖啡效果會更強，是真的嗎？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+  "category": "用藥安全",
+  "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=25797",
+  "organization": "衛生福利部食品藥物管理署"
+ },
+ "content": "解答：\n聽說感冒藥加咖啡效果會更強，是真的嗎？\n• 感冒是常見的上呼吸道感染疾病，大部份是由病毒所引起，一般感冒通常只需支持性療法及症狀治療即可。咖啡是常見的飲品，會與某些藥物形成交互作用，不宜與藥品同時併服，咖啡過量可能會導致心悸及影響睡眠。\n• 當感冒藥加咖啡同時使用時，若感冒藥中有麻黃素類藥品會與咖啡產生交互作用，更易造成心悸、失眠等情形，加上感冒本身需要多睡眠休息，喝了咖啡反而具有興奮、利尿作用不利睡眠，因此兩者同時使用並不會使感冒更快好，反而使身體可能產生不適感。\n• 食藥署提醒，對抗感冒還是要靠自我免疫力，喝咖啡並不能增加免疫能力，感冒藥也只是症狀治療，不能殺死病毒或縮短感冒。民眾應該保持均衡飲食，養成健康的生活習慣，適當運動並建立正確的營養攝取觀念，才能維持身體健康。如有身體不適，應適時就醫並遵醫囑治療，切勿聽信偏方而延誤就醫時機。\n• 此外，有些食物會與藥品產生交互作用，例如柚子跟葡萄柚與某些藥物併用，可能會增加藥物不良反應風險，若有疑慮，可向藥師諮詢，以避免不良反應之發生。",
+ "revision_date": "2023-01-18",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "886c60f5ac36a8b0e395db7537823b178971e5b70e63b1cde44695a097aa4ca4",
+ "content_raw": "解答：\n聽說感冒藥加咖啡效果會更強，是真的嗎？\n• 感冒是常見的上呼吸道感染疾病，大部份是由病毒所引起，一般感冒通常只需支持性療法及症狀治療即可。咖啡是常見的飲品，會與某些藥物形成交互作用，不宜與藥品同時併服，咖啡過量可能會導致心悸及影響睡眠。\n• 當感冒藥加咖啡同時使用時，若感冒藥中有麻黃素類藥品會與咖啡產生交互作用，更易造成心悸、失眠等情形，加上感冒本身需要多睡眠休息，喝了咖啡反而具有興奮、利尿作用不利睡眠，因此兩者同時使用並不會使感冒更快好，反而使身體可能產生不適感。\n• 食藥署提醒，對抗感冒還是要靠自我免疫力，喝咖啡並不能增加免疫能力，感冒藥也只是症狀治療，不能殺死病毒或縮短感冒。民眾應該保持均衡飲食，養成健康的生活習慣，適當運動並建立正確的營養攝取觀念，才能維持身體健康。如有身體不適，應適時就醫並遵醫囑治療，切勿聽信偏方而延誤就醫時機。\n• 此外，有些食物會與藥品產生交互作用，例如柚子跟葡萄柚與某些藥物併用，可能會增加藥物不良反應風險，若有疑慮，可向藥師諮詢，以避免不良反應之發生。\n參考資料:\n• 中華民國藥師公會全國聯合會(2018)。與藥師做朋友：讓藥師告訴你如何安全用藥。台北：洪葉文化\n• 財團法人中華景康藥學基金會(2013)。小藥丸，大學問(I) 台北：馥林文化",
+ "raw_page_sha256": "8d7daedaab9e34d4d24b4afefdc273b10f93c2609a219dafd83949db4566c9c0",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 97
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "fda-25797",
+ "publisher": "衛生福利部食品藥物管理署",
+ "source_url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=25797",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.fda.gov.tw/TC/opendata.aspx",
+ "attribution": "衛生福利部食品藥物管理署：聽說感冒藥加咖啡效果會更強，是真的嗎？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+ "published_at": "2019-12-17",
+ "updated_at": "2023-01-18",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "食藥闢謠專區（2023 維護）：感冒藥不宜配咖啡、柚子類交互作用；文末參考書目由清理移除",
+ "added_in": "v8.1"
+}

@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "hpa-14395",
+  "title": "年紀大了，聽不清楚是聽覺功能自然退化，不理會沒關係？",
+  "category": "日常生活照護",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=14395",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "長者在生活中，如經常出現與人交談聽不清楚、沒聽到鈴聲漏接電話、看電視或聽收音機被認為太大聲、需要對方提高說話音量或再說一次導致心情不佳，甚至不想去參加聚會或活動等情形，有可能是聽力損失問題。老化導致聽力損失是老年人常見的功能衰退狀況，且國外研究顯示，聽力退化的長者因溝通困難，容易變得較為封閉，拒絕社交活動及情緒低落，進一步使大腦認知功能減退，因此，及早介入處理是有必要的。\n因此若發現長者有上述之情況，應儘快找耳鼻喉科醫師及聽力師進一步檢查確認，評估是否需配戴助聽設備，生活上仍盡量維持社交活動及與人溝通；家人或朋友與長者說話時，可簡化內容，一字一字慢慢說，讓長者看到臉和嘴唇，並避免露出不耐煩的表情而影響長者溝通的意願。\n老化不可避免地會發生功能衰退的情形，除了聽力，還包含認知、行動、營養、視力與憂鬱等，且各功能彼此間相互影響，請參考國民健康署推廣之長者健康整合式評估，檢視長者身體核心功能，有異常時主動尋求醫師協助並善用社區營養、運動及社會參與活動等資源，可預防及延緩失能情形。\n資料來源\n1.什麼是長者健康整合式評估？\n(國語版) https://www.youtube.com/watch?v=A4rVWXvP2j4\n(臺語版) https://www.youtube.com/watch?v=T62wYxVtx_Y\n2.尋找社區資源 https://healthhub.hpa.gov.tw/\n3.「預防及延緩失能之長者功能評估服務試辦計畫」工作手冊。\n4.台灣聽力語言學會提供之建議。",
+ "revision_date": "2021-08-24",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "523bfdc073e6144d41fbf84062074962050f478a598519ef13e388e4b44c56c6",
+ "content_raw": "長者在生活中，如經常出現與人交談聽不清楚、沒聽到鈴聲漏接電話、看電視或聽收音機被認為太大聲、需要對方提高說話音量或再說一次導致心情不佳，甚至不想去參加聚會或活動等情形，有可能是聽力損失問題。老化導致聽力損失是老年人常見的功能衰退狀況，且國外研究顯示，聽力退化的長者因溝通困難，容易變得較為封閉，拒絕社交活動及情緒低落，進一步使大腦認知功能減退，因此，及早介入處理是有必要的。\n因此若發現長者有上述之情況，應儘快找耳鼻喉科醫師及聽力師進一步檢查確認，評估是否需配戴助聽設備，生活上仍盡量維持社交活動及與人溝通；家人或朋友與長者說話時，可簡化內容，一字一字慢慢說，讓長者看到臉和嘴唇，並避免露出不耐煩的表情而影響長者溝通的意願。\n老化不可避免地會發生功能衰退的情形，除了聽力，還包含認知、行動、營養、視力與憂鬱等，且各功能彼此間相互影響，請參考國民健康署推廣之長者健康整合式評估，檢視長者身體核心功能，有異常時主動尋求醫師協助並善用社區營養、運動及社會參與活動等資源，可預防及延緩失能情形。\n資料來源\n1.什麼是長者健康整合式評估？\n(國語版) https://www.youtube.com/watch?v=A4rVWXvP2j4\n(臺語版) https://www.youtube.com/watch?v=T62wYxVtx_Y\n2.尋找社區資源 https://healthhub.hpa.gov.tw/\n3.「預防及延緩失能之長者功能評估服務試辦計畫」工作手冊。\n4.台灣聽力語言學會提供之建議。\n• 上一則\n• 下一則",
+ "raw_page_sha256": "5d6bda3f42b2fbce1a89d3e1b42b59e05cdfebd9967776ba736ddaeb013ad5d1",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 12
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-14395",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=14395",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：年紀大了，聽不清楚是聽覺功能自然退化，不理會沒關係？",
+ "published_at": "2021-08-24",
+ "updated_at": "2021-08-24",
+ "corpus_version": "v8.1",
+ "audience": "長者與家庭照顧者",
+ "license_review_status": "approved",
+ "license_review_note": "國健署問答（2021）：長者聽力損失的徵兆、就醫與溝通方式",
+ "added_in": "v8.1"
+}

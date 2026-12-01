@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "fda-21034",
+  "title": "吃了安眠藥還是睡不著，再吃一顆安眠藥應該沒關係吧？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+  "category": "睡眠健康",
+  "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=21034",
+  "organization": "衛生福利部食品藥物管理署"
+ },
+ "content": "解答：\n不知道為什麼，吃了安眠藥後還是睡不著，在床上一直輾轉反側，這時候再吃一顆安眠藥助眠應該沒關係吧？\n(1) 安眠藥的服用，應該遵照醫師的處方劑量，絕對不能有「吃了沒效再吃一顆」的心態。\n(2) 依醫師處方，使用安眠藥後仍睡不著，可能是有其他導致失眠的原因，如身體或精神疾病引起，而且依據病人失眠型態不同(如入睡困難、早醒或無法維持睡眠等)，醫師亦會考量調整合適的安眠藥治療；所以應將「使用安眠藥仍睡不著」的現象及失眠型態告知醫師，由根本解決失眠問題。\n(3) 食品藥物管理署在此提醒，安眠藥不是萬靈丹，應搭配正常規律的生活作息及運動(如按時起床就寢、午睡不宜過久等)，並遵照醫囑服藥，絕對不可以自行購買、任意增減劑量，導致安眠藥誤用或濫用，反而造成身體傷害。\n參考資料：\n食品藥物管理署「2014物質濫用專書-物質濫用之防制、危害、戒治」\nhttp://consumer.fda.gov.tw/AntiPoison/Detail.aspx?nodeID=479&pid=9251\n食品藥物管理署「守護居家長者好眠-居服員手冊」http://consumer.fda.gov.tw/AntiPoison/Detail.aspx?nodeID=479&pid=9358\n食品藥物管理署「正確使用鎮靜安眠藥」單張\nhttp://consumer.fda.gov.tw/AntiPoison/Detail.aspx?nodeID=486&pid=7960",
+ "revision_date": "2016-07-04",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "842da470e94d28fe4f70616d7911c5031cc274661666273843bc20f2e01162ca",
+ "content_raw": "解答：\n不知道為什麼，吃了安眠藥後還是睡不著，在床上一直輾轉反側，這時候再吃一顆安眠藥助眠應該沒關係吧？\n(1) 安眠藥的服用，應該遵照醫師的處方劑量，絕對不能有「吃了沒效再吃一顆」的心態。\n(2) 依醫師處方，使用安眠藥後仍睡不著，可能是有其他導致失眠的原因，如身體或精神疾病引起，而且依據病人失眠型態不同(如入睡困難、早醒或無法維持睡眠等)，醫師亦會考量調整合適的安眠藥治療；所以應將「使用安眠藥仍睡不著」的現象及失眠型態告知醫師，由根本解決失眠問題。\n(3) 食品藥物管理署在此提醒，安眠藥不是萬靈丹，應搭配正常規律的生活作息及運動(如按時起床就寢、午睡不宜過久等)，並遵照醫囑服藥，絕對不可以自行購買、任意增減劑量，導致安眠藥誤用或濫用，反而造成身體傷害。\n參考資料：\n食品藥物管理署「2014物質濫用專書-物質濫用之防制、危害、戒治」\nhttp://consumer.fda.gov.tw/AntiPoison/Detail.aspx?nodeID=479&pid=9251\n食品藥物管理署「守護居家長者好眠-居服員手冊」http://consumer.fda.gov.tw/AntiPoison/Detail.aspx?nodeID=479&pid=9358\n食品藥物管理署「正確使用鎮靜安眠藥」單張\nhttp://consumer.fda.gov.tw/AntiPoison/Detail.aspx?nodeID=486&pid=7960",
+ "raw_page_sha256": "86f7c4beec3ef19339d0099747768df91bfacc479953f2eb0ff7342d861368c3",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 0
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "fda-21034",
+ "publisher": "衛生福利部食品藥物管理署",
+ "source_url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=21034",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.fda.gov.tw/TC/opendata.aspx",
+ "attribution": "衛生福利部食品藥物管理署：吃了安眠藥還是睡不著，再吃一顆安眠藥應該沒關係吧？ - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+ "published_at": "2016-07-04",
+ "updated_at": "2016-07-04",
+ "corpus_version": "v8.1",
+ "audience": "長者",
+ "license_review_status": "approved",
+ "license_review_note": "食藥闢謠專區（2016）：安眠藥無效時不可自行加量、應回診。適用：一般民眾（含長者）",
+ "added_in": "v8.1"
+}

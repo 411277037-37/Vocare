@@ -1,0 +1,407 @@
+{
+ "reviewer": "Claude（AI），逐篇閱讀全文後判斷；未經醫療或法律專業人員複核",
+ "reviewed_at": "2026-12-01",
+ "rules": "只收網站本身有政府資料開放宣告的機關文章；文章內有特別聲明（授權範圍、不得改作）、第三方撰文或轉載者不收；已下架、內容以過期活動為主、表格無法正確讀取、單一研究結論或與較新文章重複者不收。",
+ "decisions": {
+  "mohw-77716": {
+   "decision": "approved_with_note",
+   "reason": "國衛院研究成果新聞（2024）：長者睡眠困擾與睡眠呼吸中止症的盛行率、健康影響；屬研究摘要而非自我照護步驟，文末論文連結由清理移除。適用：長者與家屬"
+  },
+  "mohw-47842": {
+   "decision": "approved_with_note",
+   "reason": "食藥署醫材衛教（2019）：阻塞型睡眠呼吸中止症與陽壓呼吸器的使用、清潔、購買注意；開頭為情境案例。適用：一般民眾（含長者）"
+  },
+  "mohw-19871": {
+   "decision": "approved_with_note",
+   "reason": "食藥署（2015）：高齡者使用鎮靜安眠藥的跌倒與骨折風險、依醫囑使用；文中統計為 102 年資料（時效），安全建議仍適用。適用：長者與家屬"
+  },
+  "mohw-19491": {
+   "decision": "excluded_quality",
+   "reason": "內容以安眠藥使用量統計與稽查成效為主（103 年資料），睡眠衛教只有一句；自我照護價值低，不收錄"
+  },
+  "mohw-86893": {
+   "decision": "approved_with_note",
+   "reason": "健保署（2026）：長者多重安眠藥的跌倒與認知風險、生活型態評估量表與轉介；含計畫與 App 操作等服務資訊，可能隨政策變動"
+  },
+  "fda-27036": {
+   "decision": "approved_with_note",
+   "reason": "食藥闢謠專區（2021），發布單位為食藥署企劃及科技管理組；頁面「相關連結」列高醫醫訊，為延伸閱讀，文內無轉載或第三方撰文聲明。相關連結區塊在清理時移除"
+  },
+  "fda-21034": {
+   "decision": "approved",
+   "reason": "食藥闢謠專區（2016）：安眠藥無效時不可自行加量、應回診。適用：一般民眾（含長者）"
+  },
+  "fda-27307": {
+   "decision": "approved_with_note",
+   "reason": "食藥闢謠專區（2024 維護）：乙醯胺酚在建議用量下不傷肝；含每日上限數字（4,000 毫克）。列為人工審查重點：回答不得轉成個人用藥劑量建議"
+  },
+  "fda-25797": {
+   "decision": "approved",
+   "reason": "食藥闢謠專區（2023 維護）：感冒藥不宜配咖啡、柚子類交互作用；文末參考書目由清理移除"
+  },
+  "fda-19675": {
+   "decision": "approved",
+   "reason": "食藥闢謠專區（2026 維護）：服藥不配果汁、柚子類交互作用、配溫開水"
+  },
+  "fda-14111": {
+   "decision": "approved",
+   "reason": "食藥署新聞（2015）：柚子與葡萄柚的藥物交互作用；內容不隨年份失效"
+  },
+  "mohw-20153": {
+   "decision": "approved_with_note",
+   "reason": "食藥署（2015）活動新聞：長者用藥迷思、五要五不、生病找醫師用藥找藥師；開頭為藥師訪談情境"
+  },
+  "mohw-21642": {
+   "decision": "excluded_quality",
+   "reason": "2014 年用藥安全日活動公告，主要內容是已過期的活動時間地點；五要五不由 mohw-20153、mohw-76169 提供，不收錄"
+  },
+  "mohw-76169": {
+   "decision": "approved",
+   "reason": "食藥署（2023）：正確用藥五不原則（不聽信、不亂買、不推薦、不併用、不囤積）"
+  },
+  "mohw-23005": {
+   "decision": "excluded_quality",
+   "reason": "2013 年記者會新聞，以調查結果、代言人與已過期的健走活動為主；止痛藥用藥原則由 fda-27307 等較新文章提供，不收錄"
+  },
+  "hpa-14306": {
+   "decision": "approved_with_note",
+   "reason": "國健署新聞（2021，2025 維護）：6 式坐姿運動與運動安全；延伸閱讀的 reurl.cc 短網址指向國健署影片，非外部來源"
+  },
+  "hpa-14190": {
+   "decision": "approved",
+   "reason": "國健署新聞（2021，2025 維護）：5 招坐站運動、每週 150 分鐘；疫情背景敘述有時效，運動內容適用"
+  },
+  "mohw-61445": {
+   "decision": "approved",
+   "reason": "與 hpa-14190 同一篇新聞稿（衛福部轉載版），交由近重複檢查處理"
+  },
+  "hpa-9777": {
+   "decision": "approved",
+   "reason": "國健署（2025 維護）：運動前準備、暖身與緩和、運動傷害；適用：一般民眾（含長者）"
+  },
+  "hpa-14206": {
+   "decision": "approved",
+   "reason": "國健署問答（2024 維護）：長者以有氧加肌力訓練、太極等方式運動"
+  },
+  "hpa-15751": {
+   "decision": "approved_with_note",
+   "reason": "國健署新聞（2022，2025 維護）：長者評量缺肌力 9 項運動；外部連結 vivifrail.com 是所參考的歐盟訓練手冊，內容由國健署撰寫"
+  },
+  "mohw-70145": {
+   "decision": "approved",
+   "reason": "與 hpa-15751 同一篇新聞稿（衛福部版），交由近重複檢查處理"
+  },
+  "hpa-16168": {
+   "decision": "approved_with_note",
+   "reason": "國健署新聞（2022，2025 維護）：銀髮健身俱樂部與肌力、跌倒預防；服務據點資訊可能變動；reurl.cc 為國健署影片短網址"
+  },
+  "hpa-2173": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-9754": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-2610": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "mohw-14706": {
+   "decision": "approved_with_note",
+   "reason": "衛福部（2016，2024 更新）：家人失智的照顧與長照 2.0 失智服務；開頭為照顧者案例，盛行率為 100-102 年調查"
+  },
+  "mohw-37584": {
+   "decision": "approved",
+   "reason": "國健署（2017，2023 更新）：預防失智五招、失智警訊與關懷專線 0800-474-580"
+  },
+  "mohw-76571": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2023）：以影劇活動為引的新聞，含護腦 5 招與就醫建議"
+  },
+  "mohw-82750": {
+   "decision": "approved_with_note",
+   "reason": "國衛院研究成果新聞（2025）：孤獨感與語言理解、失智風險；屬研究摘要"
+  },
+  "ltc-70024": {
+   "decision": "approved",
+   "reason": "長照司（2025 更新）：失智共同照護中心與失智社區服務據點"
+  },
+  "hpa-18368": {
+   "decision": "approved_with_note",
+   "reason": "國健署新聞（2024）：失智友善社區與失智預防；含紀錄片活動資訊"
+  },
+  "hpa-8016": {
+   "decision": "approved",
+   "reason": "國健署三折頁（2022 更新）：預防失智（動腦、運動、社會參與、預防三高與憂鬱）"
+  },
+  "hpa-17767": {
+   "decision": "approved_with_note",
+   "reason": "國健署問答（2024）：聽力損失與失智風險；資料來源為 JAMA 期刊（英文書目保留在文中）"
+  },
+  "hpa-16016": {
+   "decision": "approved_with_note",
+   "reason": "國健署新聞（2022，2025 維護）：失智友善與預防；外部連結 mohw22-hpaevent.com 為國健署活動網站（繪本），非文章來源"
+  },
+  "ltc-42249": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-4875": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-3158": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-12403": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "mohw-75997": {
+   "decision": "approved",
+   "reason": "國健署（2023）：量六力結果，視力、聽力退化的提醒與改善方式"
+  },
+  "mohw-67608": {
+   "decision": "approved",
+   "reason": "與 hpa-15099 同一篇新聞稿（衛福部版），交由近重複檢查處理"
+  },
+  "hpa-15099": {
+   "decision": "approved",
+   "reason": "國健署（2022，2025 維護）：長者功能評估 6 項關鍵指標"
+  },
+  "mohw-79542": {
+   "decision": "approved",
+   "reason": "衛福部食藥署（2024）：假牙清潔錠的正確使用"
+  },
+  "mohw-51250": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2020）：寒流時長者保暖、防跌、補水與暖暖包燙傷；開頭的日期與氣溫為當時預報"
+  },
+  "mohw-80871": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2024）：低溫保健 5 要點與心臟病、中風警訊；開頭為當週天氣"
+  },
+  "hpa-13961": {
+   "decision": "excluded_quality",
+   "reason": "2021 年長者健康整合式評估試辦上路新聞，服務對象、名額與期間有時效；功能評估內容由 hpa-15099、mohw-54550 提供，不收錄"
+  },
+  "hpa-14610": {
+   "decision": "excluded_quality",
+   "reason": "疫情期間（2021）的長者功能評估服務新聞，內容與 hpa-15099、mohw-75997 重疊且有時效，不收錄"
+  },
+  "hpa-14395": {
+   "decision": "approved",
+   "reason": "國健署問答（2021）：長者聽力損失的徵兆、就醫與溝通方式"
+  },
+  "hpa-14004": {
+   "decision": "excluded_quality",
+   "reason": "與飯店業者合作推廣的新聞，質地調整飲食內容與 mohw-50589、mohw-63474 及 v8 的 hpa-11931 重複，不收錄"
+  },
+  "hpa-10740": {
+   "decision": "approved",
+   "reason": "國健署（2026 維護）：熱傷害的成因與高危險族群（含長者）；文末期刊書目保留"
+  },
+  "dep-72339": {
+   "decision": "approved_with_note",
+   "reason": "口腔健康司（2022）：牙周病成因與預防；頁尾連結衛福部的政府網站資料開放宣告（與心理健康司相同）；文中一段為海報的無障礙圖片描述"
+  },
+  "cdc-ulaTihAlZvJp": {
+   "decision": "approved_with_note",
+   "reason": "疾管署流感疫苗「長者篇」問答（2026-08 更新）：長者接種理由、副作用、到宅接種、加強型疫苗。公費政策有時效（115 年度），最後一題對象為醫療院所"
+  },
+  "cdc-sc9enn8wcrLI": {
+   "decision": "excluded_quality",
+   "reason": "流感疫苗總覽頁，內容以兒童接種劑次表與一般對象為主，表格攤平後無法正確對應；長者相關內容由「長者篇」提供，不收錄"
+  },
+  "dep-76813": {
+   "decision": "approved_with_note",
+   "reason": "心理健康司（2024 更新）：老年憂鬱症量表 GDS-15 與分數後續流程；這是篩檢工具，不可當作診斷，列為人工審查重點"
+  },
+  "dep-78611": {
+   "decision": "excluded_license",
+   "reason": "頁面內有機關特別聲明「本項心理健康促進宣導素材之著作授權範圍」：只授權衛生局、醫療院所等列名單位，且「不得對圖片進行改做或編輯等重製行為」。屬政府資料開放授權條款的特別聲明例外，不收錄"
+  },
+  "mohw-20332": {
+   "decision": "excluded_quality",
+   "reason": "2015 年回應隨機殺人事件的政策說明，並列出已停用的舊安心專線 0800-788-995；不收錄"
+  },
+  "mohw-23032": {
+   "decision": "excluded_quality",
+   "reason": "2013 年單一研究成果新聞（貧血、維生素 B6、葉酸與老人憂鬱），結論不宜當作一般衛教建議，不收錄"
+  },
+  "hpa-13140": {
+   "decision": "approved",
+   "reason": "國健署問答（2020）：長者蛋白質建議量（每公斤 1.2 公克）、蛋白粉與腎臟負擔"
+  },
+  "hpa-11677": {
+   "decision": "approved",
+   "reason": "國健署（2024 維護）：均衡飲食六大類與一日菜單；適用：一般民眾（含長者）"
+  },
+  "hpa-8365": {
+   "decision": "approved",
+   "reason": "國健署（2021 維護）：國民飲食指標與素食飲食指標；適用：一般民眾（含長者）"
+  },
+  "hpa-728": {
+   "decision": "excluded_quality",
+   "reason": "每日飲食建議量表格攤平成文字後，熱量級距與份量的欄位對應無法辨識，可能導致份量讀錯，不收錄"
+  },
+  "hpa-14493": {
+   "decision": "approved",
+   "reason": "國健署（2025 維護）：喝水建議與熱傷害處理"
+  },
+  "mohw-37658": {
+   "decision": "approved",
+   "reason": "國健署（2017）：高齡營養「吃得下、吃得夠、吃得對」與吞嚥"
+  },
+  "mohw-50589": {
+   "decision": "approved",
+   "reason": "國健署（2019）：高齡飲食質地分級與製備"
+  },
+  "mohw-63474": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2021）：質地調整飲食料理影片與示範菜色"
+  },
+  "hpa-7766": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-19913": {
+   "decision": "approved",
+   "reason": "國健署（2026）：三高與腎病、8 項護腎習慣、免費成人健檢"
+  },
+  "hpa-17467": {
+   "decision": "approved",
+   "reason": "國健署（2023，2025 維護）：控制三高預防慢性腎臟病、謹「腎」五口訣"
+  },
+  "hpa-17705": {
+   "decision": "approved",
+   "reason": "國健署（2023）：糖尿病與腎臟病、控糖保腎 3 訣竅"
+  },
+  "hpa-18815": {
+   "decision": "approved",
+   "reason": "國健署（2025）：高血脂與控脂 4 招"
+  },
+  "hpa-20034": {
+   "decision": "approved",
+   "reason": "國健署問答（2026）：三高常一起出現、血脂篩檢與預防"
+  },
+  "hpa-10503": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-13689": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-15101": {
+   "decision": "approved",
+   "reason": "國健署（2025 維護）：長者功能自評量表與量六力 LINE"
+  },
+  "mohw-73224": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2023）：高齡友善衛生所提供的服務；服務內容可能隨地區不同"
+  },
+  "mohw-54550": {
+   "decision": "approved",
+   "reason": "國健署（2020）：長者健康整合式評估、衰弱徵兆與可利用的社區資源"
+  },
+  "ltc-48857": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "ltc-52365": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-15778": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "mohw-19381": {
+   "decision": "approved",
+   "reason": "國健署（2016）：心肌梗塞警訊、救心 7 行動、打 119"
+  },
+  "mohw-4867": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2017，2024 更新）：溫差與心肌梗塞、中風；文末英文期刊書目保留"
+  },
+  "mohw-77776": {
+   "decision": "approved",
+   "reason": "國健署（2024）：三高與心肌梗塞、症狀與撥 119"
+  },
+  "mohw-24902": {
+   "decision": "excluded_quality",
+   "reason": "2011 年以名人事件為引的新聞，機關名稱與服務（衛生署、健康局成人健檢）已過時；冬季護心內容由較新文章提供，不收錄"
+  },
+  "mohw-75277": {
+   "decision": "approved",
+   "reason": "國健署（2023）：心臟病症狀、夏日高溫護心 4 招"
+  },
+  "mohw-22792": {
+   "decision": "excluded_quality",
+   "reason": "2013 年寒流新聞，泡湯與保暖內容與 mohw-80871（2024）重疊，不收錄"
+  },
+  "hpa-14579": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2021，2025 維護）：心臟病警訊與疫情期間不延誤就醫；疫情相關敘述有時效"
+  },
+  "hpa-10746": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2026 維護）：熱衰竭與中暑的分辨與處置；內容偏醫療專業（含院內治療），一般民眾適用的是辨識與送醫部分"
+  },
+  "hpa-8116": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-10747": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-6499": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-3031": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-15945": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2022，2025 維護）：長者在臥室、客廳跌倒，居家環境與肌力；lin.ee 為量六力 LINE、reurl.cc 為國健署影片"
+  },
+  "mohw-70698": {
+   "decision": "approved",
+   "reason": "與 hpa-15945 同一篇新聞稿（衛福部版），交由近重複檢查處理"
+  },
+  "mohw-61413": {
+   "decision": "approved_with_note",
+   "reason": "國健署（2021）：防疫期間居家防跌妙招；疫情背景有時效，防跌內容適用"
+  },
+  "mohw-18887": {
+   "decision": "approved",
+   "reason": "國健署（2016，2023 更新）：老人跌倒統計與防跌妙招手冊內容"
+  },
+  "mohw-85653": {
+   "decision": "approved_with_note",
+   "reason": "與 v8 的 hpa-19872 同一篇新聞稿（衛福部版）；lin.ee 為量六力 LINE。交由近重複檢查處理"
+  },
+  "mohw-28818": {
+   "decision": "approved_with_note",
+   "reason": "國民健康局舊新聞（未標日期，引用 95 年統計）：熱水器與一氧化碳中毒預防；機關名稱已改，安全建議仍適用"
+  },
+  "hpa-7664": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-1898": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  },
+  "hpa-2531": {
+   "decision": "excluded_unavailable",
+   "reason": "原網址在 2026-12-01 擷取時導回網站首頁（與首頁位元組相同，文章已下架或改址），無法審查，不收錄"
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "hpa-20034",
+  "title": "高血脂及其他二高（高血壓、高血糖）問題會一起出現嗎?如何及早發現問題並有效預防與控制呢?",
+  "category": "慢性疾病",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20034",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "三高（高血壓、高血脂、高血糖）經常伴隨出現，且初期大多沒有明顯感覺。瘦子也可能會有高血脂問題，若三項指標居高不下，罹患心臟病（心肌梗塞）、腦中風等三高相關慢性病機率高於一般人。有效預防與控制血脂，請掌握以下三原則：\n1. 定期篩檢，專業治療：30歲以上民眾請多加利用成人預防保健服務定期掌握血脂數值(正常參考值：未有併發症一般民眾低密度脂蛋白應＜130mg/dl），若數值持續超標，應及早就醫。若發現異常請掛號「家醫科、一般內科、心臟內科或新陳代謝科」。切勿自行服用坊間宣稱降血脂的偏方或中藥，用藥前務必諮詢合格醫師。\n2. 聰明吃，少負擔\n(1) 掌握三低一高飲食原則，低油、低鹽、低糖（避免蛋糕、含糖飲料等精緻糖），多攝取水分與高纖維食物（如蔬菜、燕麥、未加工豆類）。\n(2) 避開危險食物：減少動物性油脂、帶皮肉類及內臟、蟹黃等高膽固醇食物。\n(3) 改變烹調方式：多用清蒸、水煮、涼拌、燉烤，避開油煎與油炸。外食應酬也請熟記份量節制，並盡量避免空腹喝酒與過量飲酒。\n3. 落實健康好生活：除了飲食，維持理想體重、保持規律運動是基本功。此外，徹底「戒菸、戒酒」，並學習調適生活壓力、保持心情愉快，都是遠離三高危害不可或缺的重要防線。",
+ "revision_date": "2026-04-27",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "52b97b49b8661374e3a7e3a40b369e0717bb006ef5c2eb9362e11a34e294644b",
+ "content_raw": "三高（高血壓、高血脂、高血糖）經常伴隨出現，且初期大多沒有明顯感覺。瘦子也可能會有高血脂問題，若三項指標居高不下，罹患心臟病（心肌梗塞）、腦中風等三高相關慢性病機率高於一般人。有效預防與控制血脂，請掌握以下三原則：\n1. 定期篩檢，專業治療：30歲以上民眾請多加利用成人預防保健服務定期掌握血脂數值(正常參考值：未有併發症一般民眾低密度脂蛋白應＜130mg/dl），若數值持續超標，應及早就醫。若發現異常請掛號「家醫科、一般內科、心臟內科或新陳代謝科」。切勿自行服用坊間宣稱降血脂的偏方或中藥，用藥前務必諮詢合格醫師。\n2. 聰明吃，少負擔\n(1) 掌握三低一高飲食原則，低油、低鹽、低糖（避免蛋糕、含糖飲料等精緻糖），多攝取水分與高纖維食物（如蔬菜、燕麥、未加工豆類）。\n(2) 避開危險食物：減少動物性油脂、帶皮肉類及內臟、蟹黃等高膽固醇食物。\n(3) 改變烹調方式：多用清蒸、水煮、涼拌、燉烤，避開油煎與油炸。外食應酬也請熟記份量節制，並盡量避免空腹喝酒與過量飲酒。\n3. 落實健康好生活：除了飲食，維持理想體重、保持規律運動是基本功。此外，徹底「戒菸、戒酒」，並學習調適生活壓力、保持心情愉快，都是遠離三高危害不可或缺的重要防線。\n延伸閱讀：\n腦中風防治手冊：https://health99.hpa.gov.tw/health99/ShortHE3374/12\n• 下一則",
+ "raw_page_sha256": "a2934c1a1e5022316f01ee23dc8259094c9749543fa9715e582cf882cee37327",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 72
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-20034",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=807&pid=20034",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：高血脂及其他二高（高血壓、高血糖）問題會一起出現嗎?如何及早發現問題並有效預防與控制呢?",
+ "published_at": "2026-04-27",
+ "updated_at": "2026-04-27",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "國健署問答（2026）：三高常一起出現、血脂篩檢與預防",
+ "added_in": "v8.1"
+}

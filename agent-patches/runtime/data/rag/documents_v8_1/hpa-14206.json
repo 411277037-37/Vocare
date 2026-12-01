@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "hpa-14206",
+  "title": "老年人可以做什麼運動減重？",
+  "category": "運動及肌少症",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=825&pid=14206",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "【專家認為】建議老年人的運動以合併有氧運動與肌力訓練來減重，有氧運動如走路、慢跑、游泳、騎腳踏車、跳舞等，能有效增加心肺適能、維持體重，而肌力訓練（核心肌群訓練與阻力運動.. 等）可以改善代謝疾病，增進體能與肌力、肌肉量，改善疼痛、預防跌倒。因此，為了能兼顧心肺適能與肌肉量能，合併有氧運動與肌力訓練最適合長者採用。不過，肌力訓練應在運動指導員的協助下進行，以避免受傷。\n此外，傳統的氣功、太極拳運動、元極舞等社區中常見晨運的項目，也都有一些研究證實對於老年人的跌倒預防、代謝性疾病有所幫助，是經常推薦的運動。\n【可這麼做】長者可嘗試多元化的運動方式，合併有氧運動、肌力訓練，以及穩固下盤的氣功、太極拳等。",
+ "revision_date": "2024-11-19",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "48a96f39a6daf14fef31f98d9bcb901db310dbf899d721fe2f9f7118fa840355",
+ "content_raw": "【專家認為】建議老年人的運動以合併有氧運動與肌力訓練來減重，有氧運動如走路、慢跑、游泳、騎腳踏車、跳舞等，能有效增加心肺適能、維持體重，而肌力訓練（核心肌群訓練與阻力運動.. 等）可以改善代謝疾病，增進體能與肌力、肌肉量，改善疼痛、預防跌倒。因此，為了能兼顧心肺適能與肌肉量能，合併有氧運動與肌力訓練最適合長者採用。不過，肌力訓練應在運動指導員的協助下進行，以避免受傷。\n此外，傳統的氣功、太極拳運動、元極舞等社區中常見晨運的項目，也都有一些研究證實對於老年人的跌倒預防、代謝性疾病有所幫助，是經常推薦的運動。\n【可這麼做】長者可嘗試多元化的運動方式，合併有氧運動、肌力訓練，以及穩固下盤的氣功、太極拳等。\n• 上一則",
+ "raw_page_sha256": "e03f8079da9ebb512d55a3713824995f345213627d5dec18f246aa19ce76a7f6",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 0
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 6
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-14206",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=825&pid=14206",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：老年人可以做什麼運動減重？",
+ "published_at": "2021-06-18",
+ "updated_at": "2024-11-19",
+ "corpus_version": "v8.1",
+ "audience": "長者",
+ "license_review_status": "approved",
+ "license_review_note": "國健署問答（2024 維護）：長者以有氧加肌力訓練、太極等方式運動",
+ "added_in": "v8.1"
+}

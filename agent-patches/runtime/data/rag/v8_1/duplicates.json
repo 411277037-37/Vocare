@@ -1,0 +1,32 @@
+[
+ {
+  "removed": "mohw-85653",
+  "kept": "hpa-19872",
+  "jaccard": 1.0
+ },
+ {
+  "removed": "hpa-15751",
+  "kept": "mohw-70145",
+  "jaccard": 1.0
+ },
+ {
+  "removed": "mohw-70698",
+  "kept": "hpa-15945",
+  "jaccard": 0.99
+ },
+ {
+  "removed": "hpa-8016",
+  "kept": "hpa-8017",
+  "jaccard": 0.85
+ },
+ {
+  "removed": "mohw-67608",
+  "kept": "hpa-15099",
+  "jaccard": 1.0
+ },
+ {
+  "removed": "mohw-61445",
+  "kept": "hpa-14190",
+  "jaccard": 0.97
+ }
+]

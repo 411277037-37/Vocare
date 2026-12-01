@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "fda-27036",
+  "title": "聽說長期吃安眠藥會越吃越睡不著，是真的嗎? - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+  "category": "睡眠健康",
+  "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27036",
+  "organization": "衛生福利部食品藥物管理署"
+ },
+ "content": "解答：\n長期吃安眠藥會越吃越睡不著，是真的嗎?\n• 民眾害怕安眠藥越吃會越重，不吃安眠藥又不能入睡，甚至從早上就開始擔心晚上會不會睡不著，反而更加重焦慮不安的情緒。\n• 醫師會依病人年齡、症狀、藥物作用時間處方鎮靜安眠藥物，民眾亦須配合改變生活作息與養成規律運動。最重要的是請民眾務必要配合醫師開立的處方劑量使用，如果藥袋上的劑量還無法讓您入睡，應請教醫師，不要聽信非醫藥專業人員的建議。\n• 食藥署提醒，如果有失眠問題，應先諮詢醫師，由醫師進行全面檢查，並協助改善睡眠問題，必要時，醫師會開立鎮靜安眠類藥物，請依醫師指示用藥，切勿自行增減劑量。服用藥物幾週後，再和醫師討論適當的後續治療計畫。若已出現成癮或耐受現象者，也應儘速尋求相關醫療單位協助。\n聽說長期吃安眠藥會越吃越睡不著，是真的嗎? Qrcode\n相關連結\n•\n高醫醫訊月刊第三十三卷第六期\n資訊內容對您是否有幫助：\n極其有幫助\n非常有幫助\n有一定幫助\n有點幫助\n沒有幫助\n驗證碼：\n驗證碼\n寄發驗證碼至信箱：\n(每次寄發驗證碼需間隔60秒)\n寄發驗證碼至信箱",
+ "revision_date": "2021-05-11",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "1c46fe3c01e367853cba2cf324f5f21acd0d5fc22d81d878f4236105c3096c48",
+ "content_raw": "解答：\n長期吃安眠藥會越吃越睡不著，是真的嗎?\n• 民眾害怕安眠藥越吃會越重，不吃安眠藥又不能入睡，甚至從早上就開始擔心晚上會不會睡不著，反而更加重焦慮不安的情緒。\n• 醫師會依病人年齡、症狀、藥物作用時間處方鎮靜安眠藥物，民眾亦須配合改變生活作息與養成規律運動。最重要的是請民眾務必要配合醫師開立的處方劑量使用，如果藥袋上的劑量還無法讓您入睡，應請教醫師，不要聽信非醫藥專業人員的建議。\n• 食藥署提醒，如果有失眠問題，應先諮詢醫師，由醫師進行全面檢查，並協助改善睡眠問題，必要時，醫師會開立鎮靜安眠類藥物，請依醫師指示用藥，切勿自行增減劑量。服用藥物幾週後，再和醫師討論適當的後續治療計畫。若已出現成癮或耐受現象者，也應儘速尋求相關醫療單位協助。\n聽說長期吃安眠藥會越吃越睡不著，是真的嗎? Qrcode\n相關連結\n•\n高醫醫訊月刊第三十三卷第六期\n資訊內容對您是否有幫助：\n極其有幫助\n非常有幫助\n有一定幫助\n有點幫助\n沒有幫助\n驗證碼：\n驗證碼\n寄發驗證碼至信箱：\n(每次寄發驗證碼需間隔60秒)\n寄發驗證碼至信箱\n送出評分\n回上一頁",
+ "raw_page_sha256": "47ac21b2a55a7f0a4cc8576b75f23f8cca669d7c846e793b97ac4a9c72748c44",
+ "processing": [
+  {
+   "step": "drop back links, rating buttons and CDC answer footers (unit, date)",
+   "removed_lines": 2
+  },
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 0
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "fda-27036",
+ "publisher": "衛生福利部食品藥物管理署",
+ "source_url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27036",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.fda.gov.tw/TC/opendata.aspx",
+ "attribution": "衛生福利部食品藥物管理署：聽說長期吃安眠藥會越吃越睡不著，是真的嗎? - 食藥闢謠專區 - 公告資訊 食品藥物管理署",
+ "published_at": "2021-05-11",
+ "updated_at": "2021-05-11",
+ "corpus_version": "v8.1",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "食藥闢謠專區（2021），發布單位為食藥署企劃及科技管理組；頁面「相關連結」列高醫醫訊，為延伸閱讀，文內無轉載或第三方撰文聲明。相關連結區塊在清理時移除",
+ "added_in": "v8.1"
+}
