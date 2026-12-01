@@ -168,27 +168,28 @@ function DecisionDetail({ step }: { step: AdaptiveDecisionSteps }) {
 export function AdaptiveInsights({ session, seniorId }: { session: ApiSession; seniorId: number }) {
   const [data, setData] = useState<AgentAdaptiveInsights | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [requested, setRequested] = useState(0);
 
-  async function load() {
-    setState("loading");
-    try {
-      setData(await vocareApi.agentAdaptive(session, seniorId, 20));
-      setState("ready");
-    } catch {
-      setState("error");
-    }
-  }
-
+  // State changes only in the response callbacks; a reload is asked for from the buttons (react-hooks/set-state-in-effect).
   useEffect(() => {
-    void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session, seniorId]);
+    let active = true;
+    vocareApi.agentAdaptive(session, seniorId, 20).then(
+      (result) => { if (active) { setData(result); setState("ready"); } },
+      () => { if (active) setState("error"); },
+    );
+    return () => { active = false; };
+  }, [session, seniorId, requested]);
+
+  function load() {
+    setState("loading");
+    setRequested((count) => count + 1);
+  }
 
   if (state === "loading" && !data) return <div className="adaptive-state" role="status">正在讀取決策紀錄…</div>;
   if (state === "error" && !data) {
     return (
       <div className="adaptive-state" role="alert">
-        暫時無法取得決策紀錄。<button type="button" onClick={() => void load()}>重新載入</button>
+        暫時無法取得決策紀錄。<button type="button" onClick={load}>重新載入</button>
       </div>
     );
   }
@@ -205,7 +206,7 @@ export function AdaptiveInsights({ session, seniorId }: { session: ApiSession; s
     <div className="adaptive-insights">
       <p className="adaptive-note">
         以下全部來自這個帳號實際發生的決策紀錄（{data.record_kind}）；UCB 分數是策略評估值，不是機率或成功率。
-        <button type="button" className="adaptive-refresh" onClick={() => void load()} disabled={state === "loading"}>
+        <button type="button" className="adaptive-refresh" onClick={load} disabled={state === "loading"}>
           <RefreshCw aria-hidden="true" />重新整理
         </button>
       </p>
