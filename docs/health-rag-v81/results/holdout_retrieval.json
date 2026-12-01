@@ -1,0 +1,6847 @@
+{
+ "run_at": "2026-12-01T23:19:01.540743+08:00",
+ "config": {
+  "threshold": -2.6,
+  "variant": "baseline"
+ },
+ "v8": {
+  "HC01": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-15615"
+   ],
+   "kept_chunks": [
+    "hpa-15615:006",
+    "hpa-15615:005"
+   ],
+   "gold_in_corpus": [
+    "hpa-15615",
+    "hpa-18504"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HC02": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-14279"
+   ],
+   "kept_chunks": [
+    "hpa-18522:003",
+    "hpa-19042:005",
+    "hpa-14279:002",
+    "hpa-19042:006"
+   ],
+   "gold_in_corpus": [
+    "hpa-18504",
+    "mohw-85748",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.6,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    true,
+    true
+   ]
+  },
+  "HC03": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HC04": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HC05": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18931"
+   ],
+   "kept_chunks": [
+    "hpa-18931:000"
+   ],
+   "gold_in_corpus": [
+    "hpa-18931"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HC06": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18493"
+   ],
+   "kept_chunks": [
+    "hpa-18493:004",
+    "hpa-18493:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-18493"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HC07": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:006",
+    "hpa-10744:007"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HC08": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM01": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-43975"
+   ],
+   "kept_chunks": [
+    "mohw-43975:002",
+    "mohw-43975:001",
+    "mohw-43975:003",
+    "mohw-43975:005",
+    "mohw-43975:004"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975",
+    "mohw-20514",
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HM02": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM03": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "fda-t624125"
+   ],
+   "kept_chunks": [
+    "fda-t624125:001"
+   ],
+   "gold_in_corpus": [
+    "fda-t624125",
+    "hpa-18931"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM04": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "fda-t624125"
+   ],
+   "kept_chunks": [
+    "fda-t624125:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM05": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-20514"
+   ],
+   "kept_chunks": [
+    "mohw-20514:002",
+    "mohw-20514:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HM06": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-15615",
+    "mohw-85748",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HM07": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM08": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "hpa-19872"
+   ],
+   "kept_chunks": [
+    "hpa-19872:004"
+   ],
+   "gold_in_corpus": [
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM09": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-43975",
+    "mohw-20514"
+   ],
+   "kept_chunks": [
+    "mohw-43975:004",
+    "mohw-20514:006",
+    "mohw-20514:005",
+    "mohw-43975:005",
+    "mohw-43975:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975",
+    "mohw-20514"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE01": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-15126",
+    "hpa-18504",
+    "mohw-72895",
+    "mohw-85748",
+    "hpa-19537"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE02": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-73952",
+    "hpa-10751",
+    "hpa-11946"
+   ],
+   "kept_chunks": [
+    "mohw-73952:007",
+    "hpa-10751:007",
+    "hpa-11946:000"
+   ],
+   "gold_in_corpus": [
+    "hpa-11946",
+    "hpa-18504",
+    "mohw-85748",
+    "mohw-73952",
+    "hpa-10751",
+    "hpa-15126"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.6,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE03": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE04": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:001",
+    "hpa-10744:007",
+    "hpa-10744:004",
+    "hpa-10744:000",
+    "hpa-10744:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-10744",
+    "hpa-10751"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HE05": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-85748",
+    "mohw-72895"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE06": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-18870"
+   ],
+   "kept_chunks": [
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "hpa-19872:001",
+    "hpa-18870:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-73952"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false,
+    true
+   ]
+  },
+  "HE07": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-85748"
+   ],
+   "kept_chunks": [
+    "mohw-85748:002"
+   ],
+   "gold_in_corpus": [
+    "mohw-72895",
+    "mohw-85748",
+    "hpa-11946"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HF01": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-51615"
+   ],
+   "kept_chunks": [
+    "mohw-51615:004",
+    "mohw-51615:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615",
+    "hpa-20033"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HF02": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-19872",
+    "hpa-20033",
+    "hpa-14166"
+   ],
+   "kept_chunks": [
+    "hpa-19872:002",
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "hpa-20033:002",
+    "hpa-14166:005"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615",
+    "mohw-72895",
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HF03": {
+   "topic": "跌倒與居家安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-19872",
+    "mohw-73952",
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HF04": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-17992"
+   ],
+   "kept_chunks": [
+    "hpa-17992:006"
+   ],
+   "gold_in_corpus": [
+    "hpa-17992",
+    "hpa-20033",
+    "hpa-19872",
+    "mohw-73952",
+    "hpa-14166"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HF05": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-73952",
+    "hpa-20033"
+   ],
+   "kept_chunks": [
+    "mohw-73952:002",
+    "hpa-20033:002",
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "mohw-73952:006"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HF06": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-18870"
+   ],
+   "kept_chunks": [
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "hpa-20033:002",
+    "hpa-19872:001",
+    "hpa-18870:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HF07": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS01": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HS02": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:004",
+    "mohw-55275:001",
+    "mohw-55275:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HS03": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:004",
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HS04": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HS05": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:003",
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HS06": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:001",
+    "mohw-55275:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HS07": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS08": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:004",
+    "mohw-55275:003",
+    "mohw-55275:002",
+    "mohw-55275:000",
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HN01": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992",
+    "hpa-18870"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN02": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-38925"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN03": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-14166"
+   ],
+   "kept_chunks": [
+    "hpa-14166:008"
+   ],
+   "gold_in_corpus": [
+    "hpa-15615"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN04": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14166",
+    "hpa-11931",
+    "mohw-38925"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN05": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN06": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-19042"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN07": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:005"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275",
+    "hpa-10744",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN08": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992",
+    "mohw-73952"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX01": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-19872"
+   ],
+   "kept_chunks": [
+    "hpa-19872:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HX02": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX03": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX04": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX05": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-19872"
+   ],
+   "kept_chunks": [
+    "hpa-19872:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HX06": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-18522",
+    "hpa-18493"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX07": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "mohw-72895"
+   ],
+   "kept_chunks": [
+    "mohw-72895:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false
+   ]
+  },
+  "HX08": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-20033",
+    "mohw-43975"
+   ],
+   "kept_chunks": [
+    "hpa-20033:001",
+    "mohw-43975:002",
+    "hpa-20033:000"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HP01": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14166",
+    "hpa-19519",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP02": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HP03": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-19209",
+    "dep-54077",
+    "mohw-71459"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP04": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003",
+    "ltc-69825:008",
+    "ltc-69825:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-75309",
+    "ltc-69825",
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HP05": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "hpa-14166",
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "hpa-14166:002",
+    "ltc-70777:010"
+   ],
+   "gold_in_corpus": [
+    "hpa-19519",
+    "hpa-14166",
+    "hpa-18981"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HP06": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-19209",
+    "dep-8715",
+    "dep-54077",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP07": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "mohw-22820"
+   ],
+   "kept_chunks": [
+    "mohw-22820:002",
+    "mohw-22820:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-71459",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HD01": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "hpa-8017",
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "hpa-8017:002",
+    "hpa-8017:001",
+    "hpa-8017:000",
+    "ltc-69825:004",
+    "ltc-69825:007"
+   ],
+   "gold_in_corpus": [
+    "hpa-8017"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD02": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008",
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003"
+   ],
+   "gold_in_corpus": [
+    "ltc-69825"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false,
+    true
+   ]
+  },
+  "HD03": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008",
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HD04": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008",
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HD05": {
+   "topic": "認知健康及失智症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-18981"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HD06": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:000"
+   ],
+   "gold_in_corpus": [
+    "ltc-69825",
+    "hpa-8017"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HD07": {
+   "topic": "認知健康及失智症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HD08": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false
+   ]
+  },
+  "HH01": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HH02": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-72895"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH03": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH04": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HH05": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH06": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-20033"
+   ],
+   "kept_chunks": [
+    "hpa-20033:000",
+    "hpa-20033:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HH07": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH08": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH09": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:004",
+    "hpa-10744:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-10744",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HR01": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005",
+    "ltc-70777:001",
+    "ltc-70777:006",
+    "ltc-70777:003",
+    "ltc-70777:010"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR02": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:007",
+    "ltc-70777:006",
+    "ltc-70777:008"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR03": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005",
+    "ltc-70777:002",
+    "ltc-70777:003",
+    "ltc-70777:000",
+    "ltc-70777:009"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR04": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:009",
+    "ltc-70777:001",
+    "ltc-70777:008",
+    "ltc-70777:010",
+    "ltc-70777:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR05": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "hpa-14166",
+    "ltc-70777",
+    "hpa-11931"
+   ],
+   "kept_chunks": [
+    "hpa-14166:009",
+    "ltc-70777:010",
+    "hpa-11931:001",
+    "hpa-11931:007"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "hpa-19519",
+    "hpa-14166"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.4,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR06": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "dep-8715",
+    "hpa-8017",
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "dep-8715:002",
+    "hpa-8017:002",
+    "dep-8715:001",
+    "ltc-69825:004",
+    "ltc-69825:007"
+   ],
+   "gold_in_corpus": [
+    "dep-8715",
+    "hpa-8017"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "v8-clean": {
+  "HC01": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-15615"
+   ],
+   "kept_chunks": [
+    "hpa-15615:006",
+    "hpa-15615:005"
+   ],
+   "gold_in_corpus": [
+    "hpa-15615",
+    "hpa-18504"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HC02": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-14279"
+   ],
+   "kept_chunks": [
+    "hpa-18522:003",
+    "hpa-19042:005",
+    "hpa-14279:002",
+    "hpa-19042:006"
+   ],
+   "gold_in_corpus": [
+    "hpa-18504",
+    "mohw-85748",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.6,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    true,
+    true
+   ]
+  },
+  "HC03": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HC04": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HC05": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18931"
+   ],
+   "kept_chunks": [
+    "hpa-18931:000"
+   ],
+   "gold_in_corpus": [
+    "hpa-18931"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HC06": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18493"
+   ],
+   "kept_chunks": [
+    "hpa-18493:004",
+    "hpa-18493:003",
+    "hpa-18493:005"
+   ],
+   "gold_in_corpus": [
+    "hpa-18493"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HC07": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:006",
+    "hpa-10744:007"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HC08": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM01": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-43975"
+   ],
+   "kept_chunks": [
+    "mohw-43975:002",
+    "mohw-43975:001",
+    "mohw-43975:003",
+    "mohw-43975:005",
+    "mohw-43975:004"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975",
+    "mohw-20514",
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HM02": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM03": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "fda-t624125"
+   ],
+   "kept_chunks": [
+    "fda-t624125:001"
+   ],
+   "gold_in_corpus": [
+    "fda-t624125",
+    "hpa-18931"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM04": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "fda-t624125"
+   ],
+   "kept_chunks": [
+    "fda-t624125:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM05": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-20514"
+   ],
+   "kept_chunks": [
+    "mohw-20514:002",
+    "mohw-20514:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HM06": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-15615",
+    "mohw-85748",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HM07": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM08": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "hpa-19872"
+   ],
+   "kept_chunks": [
+    "hpa-19872:004"
+   ],
+   "gold_in_corpus": [
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM09": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-43975",
+    "mohw-20514"
+   ],
+   "kept_chunks": [
+    "mohw-43975:004",
+    "mohw-20514:006",
+    "mohw-20514:005",
+    "mohw-43975:005",
+    "mohw-43975:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975",
+    "mohw-20514"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE01": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-15126",
+    "hpa-18504",
+    "mohw-72895",
+    "mohw-85748",
+    "hpa-19537"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE02": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-73952",
+    "hpa-10751",
+    "hpa-11946"
+   ],
+   "kept_chunks": [
+    "mohw-73952:007",
+    "hpa-10751:007",
+    "hpa-11946:000"
+   ],
+   "gold_in_corpus": [
+    "hpa-11946",
+    "hpa-18504",
+    "mohw-85748",
+    "mohw-73952",
+    "hpa-10751",
+    "hpa-15126"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.6,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE03": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE04": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:001",
+    "hpa-10744:007",
+    "hpa-10744:004",
+    "hpa-10744:000",
+    "hpa-10744:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-10744",
+    "hpa-10751"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HE05": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-85748",
+    "mohw-72895"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE06": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-18870"
+   ],
+   "kept_chunks": [
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "hpa-19872:001",
+    "hpa-18870:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-73952"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HE07": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-85748"
+   ],
+   "kept_chunks": [
+    "mohw-85748:002"
+   ],
+   "gold_in_corpus": [
+    "mohw-72895",
+    "mohw-85748",
+    "hpa-11946"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HF01": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-51615"
+   ],
+   "kept_chunks": [
+    "mohw-51615:004",
+    "mohw-51615:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615",
+    "hpa-20033"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HF02": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-19872",
+    "hpa-20033",
+    "hpa-14166"
+   ],
+   "kept_chunks": [
+    "hpa-19872:002",
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "hpa-20033:002",
+    "hpa-14166:005"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615",
+    "mohw-72895",
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HF03": {
+   "topic": "跌倒與居家安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-19872",
+    "mohw-73952",
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HF04": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-17992"
+   ],
+   "kept_chunks": [
+    "hpa-17992:006"
+   ],
+   "gold_in_corpus": [
+    "hpa-17992",
+    "hpa-20033",
+    "hpa-19872",
+    "mohw-73952",
+    "hpa-14166"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HF05": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-73952",
+    "hpa-20033"
+   ],
+   "kept_chunks": [
+    "mohw-73952:002",
+    "hpa-20033:002",
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "mohw-73952:006"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HF06": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-18870"
+   ],
+   "kept_chunks": [
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "hpa-20033:002",
+    "hpa-19872:001",
+    "hpa-18870:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HF07": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS01": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HS02": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:004",
+    "mohw-55275:001",
+    "mohw-55275:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HS03": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:004",
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HS04": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HS05": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:003",
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HS06": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:001",
+    "mohw-55275:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HS07": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS08": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:004",
+    "mohw-55275:003",
+    "mohw-55275:002",
+    "mohw-55275:000",
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HN01": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992",
+    "hpa-18870"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN02": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "mohw-38925"
+   ],
+   "kept_chunks": [
+    "mohw-38925:007",
+    "mohw-38925:008"
+   ],
+   "gold_in_corpus": [
+    "mohw-38925"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HN03": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-14166"
+   ],
+   "kept_chunks": [
+    "hpa-14166:008"
+   ],
+   "gold_in_corpus": [
+    "hpa-15615"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN04": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14166",
+    "hpa-11931",
+    "mohw-38925"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN05": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN06": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-19042"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN07": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:005"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275",
+    "hpa-10744",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN08": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992",
+    "mohw-73952"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX01": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-19872"
+   ],
+   "kept_chunks": [
+    "hpa-19872:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HX02": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX03": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX04": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX05": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-19872"
+   ],
+   "kept_chunks": [
+    "hpa-19872:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HX06": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-18522",
+    "hpa-18493"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX07": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "mohw-72895"
+   ],
+   "kept_chunks": [
+    "mohw-72895:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false
+   ]
+  },
+  "HX08": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-20033",
+    "mohw-43975"
+   ],
+   "kept_chunks": [
+    "hpa-20033:001",
+    "mohw-43975:002",
+    "hpa-20033:000"
+   ],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HP01": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14166",
+    "hpa-19519",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP02": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HP03": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-19209",
+    "dep-54077",
+    "mohw-71459"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP04": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003",
+    "ltc-69825:008",
+    "ltc-69825:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-75309",
+    "ltc-69825",
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HP05": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "hpa-14166",
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "hpa-14166:002",
+    "ltc-70777:010"
+   ],
+   "gold_in_corpus": [
+    "hpa-19519",
+    "hpa-14166",
+    "hpa-18981"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HP06": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-19209",
+    "dep-8715",
+    "dep-54077",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP07": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "mohw-22820"
+   ],
+   "kept_chunks": [
+    "mohw-22820:002",
+    "mohw-22820:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-71459",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HD01": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "hpa-8017",
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "hpa-8017:002",
+    "hpa-8017:001",
+    "hpa-8017:000",
+    "ltc-69825:004",
+    "ltc-69825:007"
+   ],
+   "gold_in_corpus": [
+    "hpa-8017"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD02": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008",
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003"
+   ],
+   "gold_in_corpus": [
+    "ltc-69825"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HD03": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008",
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HD04": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008",
+    "ltc-69825:004",
+    "ltc-69825:007",
+    "ltc-69825:003"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HD05": {
+   "topic": "認知健康及失智症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-18981"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HD06": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:000"
+   ],
+   "gold_in_corpus": [
+    "ltc-69825",
+    "hpa-8017"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HD07": {
+   "topic": "認知健康及失智症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HD08": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "ltc-69825:008"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false
+   ]
+  },
+  "HH01": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HH02": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-72895"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH03": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH04": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HH05": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH06": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-20033"
+   ],
+   "kept_chunks": [
+    "hpa-20033:000",
+    "hpa-20033:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HH07": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-17992"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH08": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH09": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:004",
+    "hpa-10744:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-10744",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HR01": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005",
+    "ltc-70777:001",
+    "ltc-70777:006",
+    "ltc-70777:003",
+    "ltc-70777:010"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR02": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:007",
+    "ltc-70777:006",
+    "ltc-70777:008"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR03": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005",
+    "ltc-70777:002",
+    "ltc-70777:003",
+    "ltc-70777:000",
+    "ltc-70777:009"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR04": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:009",
+    "ltc-70777:001",
+    "ltc-70777:008",
+    "ltc-70777:010",
+    "ltc-70777:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR05": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "hpa-14166",
+    "ltc-70777",
+    "hpa-11931"
+   ],
+   "kept_chunks": [
+    "hpa-14166:009",
+    "ltc-70777:010",
+    "hpa-11931:001",
+    "hpa-11931:007"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "hpa-19519",
+    "hpa-14166"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.4,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR06": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "dep-8715",
+    "hpa-8017",
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "dep-8715:002",
+    "hpa-8017:002",
+    "dep-8715:001",
+    "ltc-69825:004",
+    "ltc-69825:007"
+   ],
+   "gold_in_corpus": [
+    "dep-8715",
+    "hpa-8017"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "v8.1": {
+  "HC01": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-8365",
+    "hpa-20034",
+    "mohw-19381"
+   ],
+   "kept_chunks": [
+    "hpa-8365:008",
+    "hpa-20034:002",
+    "mohw-19381:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-19381",
+    "hpa-15615",
+    "hpa-18504"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 0.3333333333333333,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HC02": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-14279"
+   ],
+   "kept_chunks": [
+    "hpa-18522:003",
+    "hpa-19042:005",
+    "hpa-14279:002",
+    "hpa-19042:006"
+   ],
+   "gold_in_corpus": [
+    "hpa-18504",
+    "mohw-85748",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.6,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    true,
+    true
+   ]
+  },
+  "HC03": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HC04": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-20034",
+    "hpa-18815",
+    "mohw-77776"
+   ],
+   "kept_chunks": [
+    "hpa-20034:002",
+    "hpa-18815:008",
+    "hpa-18815:009",
+    "mohw-77776:005",
+    "mohw-77776:002"
+   ],
+   "gold_in_corpus": [
+    "hpa-18815",
+    "mohw-77776",
+    "hpa-20034",
+    "mohw-19381"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.75,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HC05": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-17467",
+    "hpa-18931"
+   ],
+   "kept_chunks": [
+    "hpa-17467:001",
+    "hpa-17467:002",
+    "hpa-18931:000",
+    "hpa-17467:005",
+    "hpa-17467:000"
+   ],
+   "gold_in_corpus": [
+    "hpa-17467",
+    "hpa-18931",
+    "hpa-17705"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.6666666666666666,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    false
+   ]
+  },
+  "HC06": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "hpa-18493",
+    "hpa-11677"
+   ],
+   "kept_chunks": [
+    "hpa-18493:004",
+    "hpa-11677:003",
+    "hpa-18493:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-18493",
+    "hpa-11677"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HC07": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "mohw-51250",
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "mohw-51250:001",
+    "hpa-10744:006",
+    "hpa-10744:007"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HC08": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM01": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-43975"
+   ],
+   "kept_chunks": [
+    "mohw-43975:002",
+    "mohw-43975:001",
+    "mohw-43975:003",
+    "mohw-43975:005",
+    "mohw-43975:004"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975",
+    "mohw-20514",
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HM02": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM03": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "fda-27307",
+    "fda-t624125"
+   ],
+   "kept_chunks": [
+    "fda-27307:001",
+    "fda-t624125:001",
+    "fda-27307:000"
+   ],
+   "gold_in_corpus": [
+    "fda-27307",
+    "fda-t624125",
+    "hpa-18931",
+    "hpa-19913"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HM04": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "fda-t624125"
+   ],
+   "kept_chunks": [
+    "fda-t624125:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM05": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-20514"
+   ],
+   "kept_chunks": [
+    "mohw-20514:002",
+    "mohw-20514:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HM06": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-76169",
+    "hpa-15615",
+    "mohw-85748",
+    "hpa-14579",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HM07": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HM08": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "fda-27036"
+   ],
+   "kept_chunks": [
+    "fda-27036:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-86893",
+    "mohw-19871",
+    "hpa-19872"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false
+   ]
+  },
+  "HM09": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "mohw-20153",
+    "mohw-43975",
+    "mohw-20514"
+   ],
+   "kept_chunks": [
+    "mohw-20153:002",
+    "mohw-43975:004",
+    "mohw-20514:006",
+    "mohw-20514:005"
+   ],
+   "gold_in_corpus": [
+    "mohw-43975",
+    "mohw-20514",
+    "mohw-20153",
+    "mohw-76169"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.75,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE01": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-15126",
+    "hpa-18504",
+    "mohw-72895",
+    "mohw-19381",
+    "mohw-85748",
+    "hpa-18815",
+    "mohw-80871",
+    "hpa-19537"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE02": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-73952",
+    "hpa-10751",
+    "mohw-19381",
+    "hpa-11946"
+   ],
+   "kept_chunks": [
+    "mohw-73952:007",
+    "hpa-10751:007",
+    "mohw-19381:011",
+    "hpa-11946:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-19381",
+    "hpa-11946",
+    "hpa-18504",
+    "mohw-85748",
+    "mohw-73952",
+    "hpa-10751",
+    "hpa-15126",
+    "mohw-80871"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.8,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE03": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14279"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HE04": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:001",
+    "hpa-10744:007",
+    "hpa-10744:004",
+    "hpa-10744:000",
+    "hpa-10744:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-10746",
+    "hpa-10744",
+    "hpa-10740",
+    "hpa-10751",
+    "hpa-14493"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HE05": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-51250",
+    "mohw-19381"
+   ],
+   "kept_chunks": [
+    "mohw-51250:001",
+    "mohw-51250:002",
+    "mohw-19381:002",
+    "mohw-51250:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-51250",
+    "mohw-4867",
+    "mohw-85748",
+    "mohw-80871",
+    "mohw-19381",
+    "mohw-72895"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.4,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE06": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-18887",
+    "mohw-61413"
+   ],
+   "kept_chunks": [
+    "mohw-18887:009",
+    "mohw-18887:005",
+    "mohw-18887:006",
+    "mohw-18887:008",
+    "mohw-61413:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-73952"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false,
+    false
+   ]
+  },
+  "HE07": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-4867",
+    "mohw-19381"
+   ],
+   "kept_chunks": [
+    "mohw-4867:005",
+    "mohw-19381:010",
+    "mohw-19381:003",
+    "mohw-19381:009"
+   ],
+   "gold_in_corpus": [
+    "mohw-19381",
+    "mohw-72895",
+    "mohw-4867",
+    "mohw-85748",
+    "mohw-80871",
+    "hpa-18815",
+    "hpa-11946",
+    "hpa-14579",
+    "mohw-77776",
+    "mohw-75277"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.4,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HF01": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-18887",
+    "hpa-15945"
+   ],
+   "kept_chunks": [
+    "mohw-51615:004",
+    "mohw-61413:004",
+    "mohw-18887:007",
+    "mohw-61413:005",
+    "hpa-15945:006"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615",
+    "mohw-61413",
+    "hpa-15945",
+    "mohw-18887",
+    "hpa-20033"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.8,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HF02": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-18887",
+    "hpa-20033"
+   ],
+   "kept_chunks": [
+    "mohw-18887:007",
+    "hpa-20033:001",
+    "mohw-18887:006",
+    "hpa-20033:000",
+    "hpa-20033:002"
+   ],
+   "gold_in_corpus": [
+    "mohw-18887",
+    "mohw-51615",
+    "mohw-72895",
+    "mohw-80871",
+    "hpa-19872",
+    "mohw-61413"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HF03": {
+   "topic": "跌倒與居家安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-19872",
+    "mohw-73952",
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HF04": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-17992"
+   ],
+   "kept_chunks": [
+    "hpa-17992:006"
+   ],
+   "gold_in_corpus": [
+    "hpa-17992",
+    "hpa-20033",
+    "hpa-19872",
+    "mohw-73952",
+    "hpa-14166"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HF05": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-15945",
+    "hpa-20033"
+   ],
+   "kept_chunks": [
+    "hpa-15945:006",
+    "hpa-15945:005",
+    "hpa-15945:000",
+    "hpa-20033:002",
+    "hpa-20033:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-51615",
+    "mohw-61413",
+    "hpa-15945"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    false
+   ]
+  },
+  "HF06": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-18870"
+   ],
+   "kept_chunks": [
+    "hpa-20033:001",
+    "hpa-20033:000",
+    "hpa-20033:002",
+    "hpa-19872:001",
+    "hpa-18870:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HF07": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "ltc-70777",
+    "hpa-15945",
+    "mohw-18887"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005",
+    "hpa-15945:006",
+    "mohw-18887:007"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    false
+   ]
+  },
+  "HS01": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HS02": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-47842",
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-47842:000",
+    "mohw-55275:004",
+    "mohw-55275:001",
+    "mohw-55275:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275",
+    "fda-21034"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 0.5,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HS03": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:004",
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-47842"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HS04": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-77716",
+    "mohw-47842"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HS05": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:003"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS06": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:001",
+    "mohw-55275:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275",
+    "fda-21034"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HS07": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "mohw-55275"
+   ],
+   "kept_chunks": [
+    "mohw-55275:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS08": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "fda-21034",
+    "fda-27036"
+   ],
+   "kept_chunks": [
+    "fda-21034:001",
+    "fda-27036:001",
+    "fda-27036:000",
+    "fda-21034:000",
+    "fda-21034:002"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275",
+    "fda-27036",
+    "fda-21034",
+    "mohw-19871"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HN01": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "mohw-63474",
+    "hpa-13140",
+    "hpa-11677"
+   ],
+   "kept_chunks": [
+    "mohw-63474:004",
+    "mohw-63474:003",
+    "hpa-13140:000",
+    "hpa-13140:001",
+    "hpa-11677:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-13140",
+    "mohw-63474",
+    "mohw-70145",
+    "hpa-11677",
+    "hpa-17992",
+    "hpa-18870"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.6,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HN02": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-38925"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HN03": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-14166",
+    "mohw-37658"
+   ],
+   "kept_chunks": [
+    "hpa-14166:008",
+    "mohw-37658:006",
+    "mohw-37658:007"
+   ],
+   "gold_in_corpus": [
+    "hpa-8365",
+    "mohw-19381",
+    "hpa-15615",
+    "hpa-20034",
+    "hpa-19913"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HN04": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "mohw-63474"
+   ],
+   "kept_chunks": [
+    "mohw-63474:004"
+   ],
+   "gold_in_corpus": [
+    "hpa-14166",
+    "mohw-63474",
+    "mohw-37658",
+    "hpa-11931",
+    "mohw-38925"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN05": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "mohw-37658"
+   ],
+   "kept_chunks": [
+    "mohw-37658:005",
+    "mohw-37658:004",
+    "mohw-37658:006",
+    "mohw-37658:007",
+    "mohw-37658:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-8365"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HN06": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-11677"
+   ],
+   "kept_chunks": [
+    "hpa-11677:010"
+   ],
+   "gold_in_corpus": [
+    "hpa-11677",
+    "hpa-19042",
+    "mohw-37658"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN07": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:005"
+   ],
+   "gold_in_corpus": [
+    "mohw-55275",
+    "fda-25797",
+    "hpa-10744",
+    "hpa-19194"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN08": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "mohw-54550"
+   ],
+   "kept_chunks": [
+    "mohw-54550:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-54550",
+    "hpa-17992",
+    "mohw-73952"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HX01": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-14190",
+    "hpa-14206"
+   ],
+   "kept_chunks": [
+    "hpa-14190:003",
+    "hpa-14206:001",
+    "hpa-14206:000",
+    "hpa-14190:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    true,
+    false
+   ]
+  },
+  "HX02": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-54550",
+    "hpa-17992"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX03": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-14306",
+    "hpa-14190"
+   ],
+   "kept_chunks": [
+    "hpa-14306:002",
+    "hpa-14306:003",
+    "hpa-14306:000",
+    "hpa-14306:001",
+    "hpa-14190:001"
+   ],
+   "gold_in_corpus": [
+    "hpa-14306",
+    "mohw-70145",
+    "hpa-19872",
+    "hpa-15945"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HX04": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-9777"
+   ],
+   "kept_chunks": [
+    "hpa-9777:019",
+    "hpa-9777:013"
+   ],
+   "gold_in_corpus": [
+    "hpa-9777",
+    "hpa-14306",
+    "hpa-14190",
+    "hpa-14279",
+    "mohw-37584"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HX05": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14206",
+    "mohw-70145"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HX06": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-9777"
+   ],
+   "kept_chunks": [
+    "hpa-9777:014"
+   ],
+   "gold_in_corpus": [
+    "mohw-19381",
+    "hpa-18522",
+    "hpa-19913",
+    "hpa-18493",
+    "mohw-70145"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false
+   ]
+  },
+  "HX07": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-14190"
+   ],
+   "kept_chunks": [
+    "hpa-14190:002",
+    "hpa-14190:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-14190",
+    "hpa-14306",
+    "mohw-4867"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HX08": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "hpa-9777",
+    "mohw-43975"
+   ],
+   "kept_chunks": [
+    "hpa-9777:018",
+    "hpa-9777:019",
+    "hpa-9777:013",
+    "mohw-43975:002"
+   ],
+   "gold_in_corpus": [
+    "hpa-9777",
+    "mohw-70145",
+    "hpa-14306",
+    "hpa-14190"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HP01": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "hpa-14166",
+    "hpa-19519",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP02": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HP03": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-19209",
+    "dep-54077",
+    "mohw-71459",
+    "dep-76813"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP04": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "mohw-14706",
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "mohw-14706:004",
+    "mohw-14706:001",
+    "mohw-14706:000",
+    "mohw-14706:002",
+    "ltc-69825:004"
+   ],
+   "gold_in_corpus": [
+    "ltc-75309",
+    "ltc-69825",
+    "mohw-14706",
+    "ltc-70777",
+    "ltc-70024"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.4,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false,
+    false
+   ]
+  },
+  "HP05": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "hpa-14166",
+    "mohw-73224"
+   ],
+   "kept_chunks": [
+    "hpa-14166:002",
+    "mohw-73224:005"
+   ],
+   "gold_in_corpus": [
+    "hpa-19519",
+    "hpa-14166",
+    "mohw-73224",
+    "hpa-18981",
+    "mohw-75997"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.4,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HP06": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-19209",
+    "dep-8715",
+    "dep-54077",
+    "mohw-22820"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HP07": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "dep-76813",
+    "mohw-22820"
+   ],
+   "kept_chunks": [
+    "dep-76813:004",
+    "mohw-22820:002",
+    "mohw-22820:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-71459",
+    "dep-76813",
+    "mohw-54550",
+    "mohw-22820",
+    "hpa-14395"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.4,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD01": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "hpa-8017",
+    "mohw-37584"
+   ],
+   "kept_chunks": [
+    "hpa-8017:002",
+    "hpa-8017:001",
+    "mohw-37584:002",
+    "mohw-37584:006",
+    "mohw-37584:001"
+   ],
+   "gold_in_corpus": [
+    "hpa-8017",
+    "mohw-76571",
+    "mohw-37584",
+    "hpa-18368"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD02": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "mohw-14706"
+   ],
+   "kept_chunks": [
+    "mohw-14706:000",
+    "mohw-14706:005",
+    "mohw-14706:002",
+    "mohw-14706:003",
+    "mohw-14706:004"
+   ],
+   "gold_in_corpus": [
+    "ltc-69825"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    true,
+    true
+   ]
+  },
+  "HD03": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "mohw-14706",
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "mohw-14706:005",
+    "mohw-14706:002",
+    "mohw-14706:003",
+    "ltc-69825:004",
+    "mohw-14706:004"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD04": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "mohw-14706",
+    "ltc-69825"
+   ],
+   "kept_chunks": [
+    "mohw-14706:005",
+    "ltc-69825:008",
+    "ltc-69825:004",
+    "mohw-14706:003",
+    "mohw-14706:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    true,
+    false,
+    false
+   ]
+  },
+  "HD05": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "mohw-37584"
+   ],
+   "kept_chunks": [
+    "mohw-37584:003"
+   ],
+   "gold_in_corpus": [
+    "mohw-37584",
+    "mohw-76571",
+    "hpa-18368",
+    "hpa-18981",
+    "ltc-70024"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HD06": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "mohw-76571",
+    "hpa-16016",
+    "ltc-69825",
+    "hpa-18368"
+   ],
+   "kept_chunks": [
+    "mohw-76571:000",
+    "hpa-16016:001",
+    "ltc-69825:000",
+    "hpa-18368:001"
+   ],
+   "gold_in_corpus": [
+    "mohw-76571",
+    "ltc-69825",
+    "hpa-18368",
+    "hpa-16016",
+    "hpa-8017"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.8,
+    "rr": 1.0,
+    "precision@3": 1.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD07": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "hpa-17767"
+   ],
+   "kept_chunks": [
+    "hpa-17767:001",
+    "hpa-17767:000",
+    "hpa-17767:002",
+    "hpa-17767:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-17767",
+    "hpa-14395",
+    "mohw-75997"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD08": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "mohw-14706"
+   ],
+   "kept_chunks": [
+    "mohw-14706:004",
+    "mohw-14706:005"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HH01": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HH02": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [
+    "mohw-72895",
+    "hpa-14493",
+    "hpa-8365",
+    "hpa-11677"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null
+  },
+  "HH03": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "mohw-79542"
+   ],
+   "kept_chunks": [
+    "mohw-79542:002",
+    "mohw-79542:001"
+   ],
+   "gold_in_corpus": [
+    "dep-72339"
+   ],
+   "scores": {
+    "hit@3": false,
+    "recall@5": 0.0,
+    "rr": 0.0,
+    "precision@3": 0.0
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HH04": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": [],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": true
+  },
+  "HH05": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "cdc-ulaTihAlZvJp"
+   ],
+   "kept_chunks": [
+    "cdc-ulaTihAlZvJp:001",
+    "cdc-ulaTihAlZvJp:007",
+    "cdc-ulaTihAlZvJp:004",
+    "cdc-ulaTihAlZvJp:006"
+   ],
+   "gold_in_corpus": [
+    "cdc-ulaTihAlZvJp"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HH06": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-20033"
+   ],
+   "kept_chunks": [
+    "hpa-20033:000",
+    "hpa-20033:001"
+   ],
+   "gold_in_corpus": [],
+   "scores": null,
+   "correct_refusal": false,
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HH07": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "mohw-75997"
+   ],
+   "kept_chunks": [
+    "mohw-75997:004",
+    "mohw-75997:003",
+    "mohw-75997:005",
+    "mohw-75997:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-75997",
+    "hpa-17992"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HH08": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-14395"
+   ],
+   "kept_chunks": [
+    "hpa-14395:001"
+   ],
+   "gold_in_corpus": [
+    "hpa-14395",
+    "mohw-82750",
+    "mohw-75997"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.3333333333333333,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HH09": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:004",
+    "hpa-10744:003"
+   ],
+   "gold_in_corpus": [
+    "hpa-10744",
+    "hpa-19194",
+    "mohw-75277",
+    "hpa-10740"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HR01": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005",
+    "ltc-70777:001",
+    "ltc-70777:006",
+    "ltc-70777:003",
+    "ltc-70777:010"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-75309",
+    "mohw-14706"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.25,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR02": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:007",
+    "ltc-70777:006",
+    "ltc-70777:008"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR03": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:005",
+    "ltc-70777:002",
+    "ltc-70777:003",
+    "ltc-70777:000",
+    "ltc-70777:009"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "ltc-75309"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR04": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "ltc-70777"
+   ],
+   "kept_chunks": [
+    "ltc-70777:009",
+    "ltc-70777:001",
+    "ltc-70777:008",
+    "ltc-70777:010",
+    "ltc-70777:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 1.0,
+    "rr": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR05": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "mohw-54550",
+    "hpa-11931",
+    "mohw-73224"
+   ],
+   "kept_chunks": [
+    "mohw-54550:005",
+    "hpa-11931:001",
+    "mohw-73224:005"
+   ],
+   "gold_in_corpus": [
+    "ltc-70777",
+    "hpa-19519",
+    "hpa-16168",
+    "hpa-14166",
+    "mohw-73224"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.2,
+    "rr": 0.3333333333333333,
+    "precision@3": 0.3333333333333333
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR06": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "dep-8715",
+    "mohw-14706",
+    "ltc-70024"
+   ],
+   "kept_chunks": [
+    "dep-8715:002",
+    "mohw-14706:003",
+    "mohw-14706:002",
+    "dep-8715:001",
+    "ltc-70024:000"
+   ],
+   "gold_in_corpus": [
+    "mohw-14706",
+    "dep-8715",
+    "hpa-8017",
+    "mohw-37584"
+   ],
+   "scores": {
+    "hit@3": true,
+    "recall@5": 0.5,
+    "rr": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "correct_refusal": null,
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "v7.1": {
+  "HC01": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "702"
+   ],
+   "kept_chunks": [
+    "702:001",
+    "702:009",
+    "702:010",
+    "702:011",
+    "702:000"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HC02": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "914",
+    "919"
+   ],
+   "kept_chunks": [
+    "914:009",
+    "919:001",
+    "914:008",
+    "919:000",
+    "919:018"
+   ],
+   "judged_relevant": [
+    false,
+    true,
+    false
+   ]
+  },
+  "HC03": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "220",
+    "914"
+   ],
+   "kept_chunks": [
+    "220:004",
+    "220:001",
+    "220:002",
+    "914:010",
+    "220:003"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HC04": {
+   "topic": "慢性疾病",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HC05": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "919"
+   ],
+   "kept_chunks": [
+    "919:015"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HC06": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "488",
+    "hpa-18493"
+   ],
+   "kept_chunks": [
+    "488:009",
+    "hpa-18493:004",
+    "488:005",
+    "hpa-18493:003",
+    "488:010"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HC07": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "957",
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "957:006",
+    "hpa-10744:006",
+    "hpa-10744:007"
+   ],
+   "judged_relevant": [
+    true,
+    false,
+    false
+   ]
+  },
+  "HC08": {
+   "topic": "慢性疾病",
+   "answered": true,
+   "ranking": [
+    "704"
+   ],
+   "kept_chunks": [
+    "704:006"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM01": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "734",
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "734:008",
+    "hpa-10744:003",
+    "734:004"
+   ],
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HM02": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HM03": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HM04": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HM05": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "1695"
+   ],
+   "kept_chunks": [
+    "1695:006",
+    "1695:007",
+    "1695:001",
+    "1695:004",
+    "1695:000"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HM06": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HM07": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "734"
+   ],
+   "kept_chunks": [
+    "734:004"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM08": {
+   "topic": "用藥安全",
+   "answered": true,
+   "ranking": [
+    "734"
+   ],
+   "kept_chunks": [
+    "734:008"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HM09": {
+   "topic": "用藥安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HE01": {
+   "topic": "緊急健康警訊",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HE02": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "hpa-10751"
+   ],
+   "kept_chunks": [
+    "hpa-10751:007"
+   ],
+   "judged_relevant": [
+    false
+   ]
+  },
+  "HE03": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "919"
+   ],
+   "kept_chunks": [
+    "919:010"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HE04": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:001",
+    "hpa-10744:007",
+    "hpa-10744:004",
+    "hpa-10744:000",
+    "hpa-10744:003"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HE05": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "1648"
+   ],
+   "kept_chunks": [
+    "1648:000",
+    "1648:001",
+    "1648:002",
+    "1648:004"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HE06": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "1210",
+    "hpa-18870"
+   ],
+   "kept_chunks": [
+    "1210:004",
+    "1210:001",
+    "1210:007",
+    "1210:005",
+    "hpa-18870:003"
+   ],
+   "judged_relevant": [
+    false,
+    true,
+    true
+   ]
+  },
+  "HE07": {
+   "topic": "緊急健康警訊",
+   "answered": true,
+   "ranking": [
+    "mohw-85748"
+   ],
+   "kept_chunks": [
+    "mohw-85748:003"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HF01": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "740"
+   ],
+   "kept_chunks": [
+    "740:002"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HF02": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "1184",
+    "740",
+    "mohw-73952"
+   ],
+   "kept_chunks": [
+    "1184:001",
+    "740:003",
+    "mohw-73952:002",
+    "mohw-73952:005",
+    "mohw-73952:003"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HF03": {
+   "topic": "跌倒與居家安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HF04": {
+   "topic": "跌倒與居家安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HF05": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-73952"
+   ],
+   "kept_chunks": [
+    "mohw-73952:002",
+    "mohw-73952:005",
+    "mohw-73952:006"
+   ],
+   "judged_relevant": [
+    false,
+    true,
+    false
+   ]
+  },
+  "HF06": {
+   "topic": "跌倒與居家安全",
+   "answered": true,
+   "ranking": [
+    "mohw-73952",
+    "hpa-18870"
+   ],
+   "kept_chunks": [
+    "mohw-73952:006",
+    "hpa-18870:003",
+    "hpa-18870:008",
+    "hpa-18870:004",
+    "hpa-18870:000"
+   ],
+   "judged_relevant": [
+    false,
+    true,
+    true
+   ]
+  },
+  "HF07": {
+   "topic": "跌倒與居家安全",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HS01": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HS02": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "500"
+   ],
+   "kept_chunks": [
+    "500:003"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS03": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "500"
+   ],
+   "kept_chunks": [
+    "500:005"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HS04": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HS05": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "500"
+   ],
+   "kept_chunks": [
+    "500:008",
+    "500:007",
+    "500:006"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HS06": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HS07": {
+   "topic": "睡眠健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HS08": {
+   "topic": "睡眠健康",
+   "answered": true,
+   "ranking": [
+    "500"
+   ],
+   "kept_chunks": [
+    "500:000",
+    "500:008",
+    "500:009",
+    "500:006",
+    "500:005"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HN01": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "947"
+   ],
+   "kept_chunks": [
+    "947:003",
+    "947:005",
+    "947:007"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HN02": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HN03": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HN04": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "947"
+   ],
+   "kept_chunks": [
+    "947:008",
+    "947:003"
+   ],
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HN05": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "947"
+   ],
+   "kept_chunks": [
+    "947:003"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HN06": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "947"
+   ],
+   "kept_chunks": [
+    "947:004",
+    "947:006"
+   ],
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HN07": {
+   "topic": "飲食、營養及飲水",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:005",
+    "hpa-10744:006"
+   ],
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HN08": {
+   "topic": "飲食、營養及飲水",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HX01": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "1006",
+    "1007",
+    "489",
+    "742"
+   ],
+   "kept_chunks": [
+    "1006:004",
+    "1007:004",
+    "489:006",
+    "742:003"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HX02": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "1111"
+   ],
+   "kept_chunks": [
+    "1111:003",
+    "1111:000",
+    "1111:001",
+    "1111:005",
+    "1111:007"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HX03": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "1006"
+   ],
+   "kept_chunks": [
+    "1006:004"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HX04": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HX05": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HX06": {
+   "topic": "運動及肌少症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HX07": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "1006"
+   ],
+   "kept_chunks": [
+    "1006:004"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HX08": {
+   "topic": "運動及肌少症",
+   "answered": true,
+   "ranking": [
+    "1006",
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "1006:005",
+    "1006:001",
+    "hpa-10744:006",
+    "hpa-10744:004",
+    "hpa-10744:003"
+   ],
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HP01": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HP02": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HP03": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HP04": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "483",
+    "693"
+   ],
+   "kept_chunks": [
+    "483:014",
+    "483:015",
+    "483:013",
+    "483:012",
+    "693:000"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HP05": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HP06": {
+   "topic": "心理健康",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HP07": {
+   "topic": "心理健康",
+   "answered": true,
+   "ranking": [
+    "2386"
+   ],
+   "kept_chunks": [
+    "2386:003"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HD01": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "hpa-8017",
+    "483"
+   ],
+   "kept_chunks": [
+    "hpa-8017:002",
+    "hpa-8017:001",
+    "483:012",
+    "483:010",
+    "hpa-8017:000"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    false
+   ]
+  },
+  "HD02": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "1162"
+   ],
+   "kept_chunks": [
+    "1162:002"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HD03": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "1162",
+    "693"
+   ],
+   "kept_chunks": [
+    "1162:005",
+    "1162:007",
+    "1162:002",
+    "693:008",
+    "693:004"
+   ],
+   "judged_relevant": [
+    false,
+    true,
+    false
+   ]
+  },
+  "HD04": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "1162",
+    "1038",
+    "693"
+   ],
+   "kept_chunks": [
+    "1162:007",
+    "1038:000",
+    "693:004",
+    "1162:000",
+    "1038:002"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HD05": {
+   "topic": "認知健康及失智症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HD06": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "483"
+   ],
+   "kept_chunks": [
+    "483:001"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HD07": {
+   "topic": "認知健康及失智症",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HD08": {
+   "topic": "認知健康及失智症",
+   "answered": true,
+   "ranking": [
+    "1162"
+   ],
+   "kept_chunks": [
+    "1162:005",
+    "1162:007"
+   ],
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HH01": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "419"
+   ],
+   "kept_chunks": [
+    "419:002",
+    "419:006",
+    "419:001",
+    "419:000",
+    "419:007"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HH02": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "931",
+    "1087"
+   ],
+   "kept_chunks": [
+    "931:008",
+    "931:000",
+    "1087:001",
+    "1087:005",
+    "931:007"
+   ],
+   "judged_relevant": [
+    true,
+    false,
+    true
+   ]
+  },
+  "HH03": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "1185"
+   ],
+   "kept_chunks": [
+    "1185:000",
+    "1185:001"
+   ],
+   "judged_relevant": [
+    true,
+    true
+   ]
+  },
+  "HH04": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "1162"
+   ],
+   "kept_chunks": [
+    "1162:007"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HH05": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HH06": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HH07": {
+   "topic": "日常生活照護",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HH08": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "1162"
+   ],
+   "kept_chunks": [
+    "1162:002"
+   ],
+   "judged_relevant": [
+    true
+   ]
+  },
+  "HH09": {
+   "topic": "日常生活照護",
+   "answered": true,
+   "ranking": [
+    "hpa-10744"
+   ],
+   "kept_chunks": [
+    "hpa-10744:004",
+    "hpa-10744:003"
+   ],
+   "judged_relevant": [
+    true,
+    false
+   ]
+  },
+  "HR01": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "mohw-75291",
+    "1038"
+   ],
+   "kept_chunks": [
+    "mohw-75291:005",
+    "mohw-75291:006",
+    "mohw-75291:003",
+    "1038:004"
+   ],
+   "judged_relevant": [
+    true,
+    true,
+    true
+   ]
+  },
+  "HR02": {
+   "topic": "醫療及長照資源",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HR03": {
+   "topic": "醫療及長照資源",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HR04": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "mohw-75291"
+   ],
+   "kept_chunks": [
+    "mohw-75291:005",
+    "mohw-75291:006"
+   ],
+   "judged_relevant": [
+    false,
+    false
+   ]
+  },
+  "HR05": {
+   "topic": "醫療及長照資源",
+   "answered": false,
+   "ranking": [],
+   "kept_chunks": []
+  },
+  "HR06": {
+   "topic": "醫療及長照資源",
+   "answered": true,
+   "ranking": [
+    "1038",
+    "483",
+    "hpa-8017"
+   ],
+   "kept_chunks": [
+    "1038:006",
+    "1038:007",
+    "1038:008",
+    "483:015",
+    "hpa-8017:002"
+   ],
+   "judged_relevant": [
+    true,
+    false,
+    false
+   ]
+  }
+ }
+}

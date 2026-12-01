@@ -1,0 +1,575 @@
+{
+ "v8": {
+  "corpus": "v8",
+  "articles": 43,
+  "chunks": 362,
+  "han_chars": 34030,
+  "chunks_per_article_median": 7,
+  "largest_articles": [
+   {
+    "source_id": "hpa-11931",
+    "chunks": 82,
+    "share": 0.227
+   },
+   {
+    "source_id": "hpa-14166",
+    "chunks": 15,
+    "share": 0.041
+   },
+   {
+    "source_id": "hpa-10751",
+    "chunks": 13,
+    "share": 0.036
+   },
+   {
+    "source_id": "ltc-70777",
+    "chunks": 12,
+    "share": 0.033
+   },
+   {
+    "source_id": "ltc-69825",
+    "chunks": 11,
+    "share": 0.03
+   }
+  ],
+  "publishers": {
+   "衛生福利部國民健康署": 24,
+   "衛生福利部": 11,
+   "衛生福利部食品藥物管理署": 3,
+   "衛生福利部長照專區（1966）": 3,
+   "衛生福利部心理健康司": 2
+  },
+  "date_years": {
+   "2013": 1,
+   "2016": 1,
+   "2018": 1,
+   "2020": 1,
+   "2021": 1,
+   "2022": 2,
+   "2023": 8,
+   "2024": 6,
+   "2025": 13,
+   "2026": 8,
+   "未標示": 1
+  },
+  "audience": {
+   "一般民眾（含長者）": 18,
+   "長者": 14,
+   "長者與家庭照顧者": 11
+  },
+  "added_in": {
+   "v8": 43
+  },
+  "review_status": {
+   "approved_with_note": 5,
+   "approved": 38
+  },
+  "topics": {
+   "慢性疾病": {
+    "target": 18,
+    "articles": 9,
+    "gap": 9,
+    "chunks": 56,
+    "han_chars": 6038,
+    "largest": [
+     9,
+     "hpa-19042"
+    ]
+   },
+   "跌倒與居家安全": {
+    "target": 10,
+    "articles": 6,
+    "gap": 4,
+    "chunks": 42,
+    "han_chars": 4973,
+    "largest": [
+     9,
+     "hpa-18870"
+    ]
+   },
+   "用藥安全": {
+    "target": 12,
+    "articles": 5,
+    "gap": 7,
+    "chunks": 28,
+    "han_chars": 3663,
+    "largest": [
+     7,
+     "mohw-20514"
+    ]
+   },
+   "心理健康": {
+    "target": 10,
+    "articles": 5,
+    "gap": 5,
+    "chunks": 29,
+    "han_chars": 2440,
+    "largest": [
+     7,
+     "mohw-71459"
+    ]
+   },
+   "緊急健康警訊": {
+    "target": 10,
+    "articles": 4,
+    "gap": 6,
+    "chunks": 20,
+    "han_chars": 2371,
+    "largest": [
+     13,
+     "hpa-10751"
+    ]
+   },
+   "飲食、營養及飲水": {
+    "target": 12,
+    "articles": 3,
+    "gap": 9,
+    "chunks": 106,
+    "han_chars": 4929,
+    "largest": [
+     82,
+     "hpa-11931"
+    ]
+   },
+   "日常生活照護": {
+    "target": 14,
+    "articles": 3,
+    "gap": 11,
+    "chunks": 21,
+    "han_chars": 2745,
+    "largest": [
+     8,
+     "hpa-10744"
+    ]
+   },
+   "醫療及長照資源": {
+    "target": 6,
+    "articles": 3,
+    "gap": 3,
+    "chunks": 28,
+    "han_chars": 3112,
+    "largest": [
+     12,
+     "ltc-70777"
+    ]
+   },
+   "運動及肌少症": {
+    "target": 10,
+    "articles": 2,
+    "gap": 8,
+    "chunks": 13,
+    "han_chars": 1634,
+    "largest": [
+     8,
+     "hpa-19519"
+    ]
+   },
+   "認知健康及失智症": {
+    "target": 10,
+    "articles": 2,
+    "gap": 8,
+    "chunks": 14,
+    "han_chars": 1521,
+    "largest": [
+     11,
+     "ltc-69825"
+    ]
+   },
+   "睡眠健康": {
+    "target": 8,
+    "articles": 1,
+    "gap": 7,
+    "chunks": 5,
+    "han_chars": 604,
+    "largest": [
+     5,
+     "mohw-55275"
+    ]
+   }
+  }
+ },
+ "v8-clean": {
+  "corpus": "v8-clean",
+  "articles": 43,
+  "chunks": 293,
+  "han_chars": 34014,
+  "chunks_per_article_median": 7,
+  "largest_articles": [
+   {
+    "source_id": "hpa-11931",
+    "chunks": 21,
+    "share": 0.072
+   },
+   {
+    "source_id": "hpa-14166",
+    "chunks": 15,
+    "share": 0.051
+   },
+   {
+    "source_id": "hpa-10751",
+    "chunks": 13,
+    "share": 0.044
+   },
+   {
+    "source_id": "ltc-70777",
+    "chunks": 12,
+    "share": 0.041
+   },
+   {
+    "source_id": "ltc-69825",
+    "chunks": 11,
+    "share": 0.038
+   }
+  ],
+  "publishers": {
+   "衛生福利部國民健康署": 24,
+   "衛生福利部": 11,
+   "衛生福利部食品藥物管理署": 3,
+   "衛生福利部長照專區（1966）": 3,
+   "衛生福利部心理健康司": 2
+  },
+  "date_years": {
+   "2013": 1,
+   "2016": 1,
+   "2018": 1,
+   "2020": 1,
+   "2021": 1,
+   "2022": 2,
+   "2023": 8,
+   "2024": 6,
+   "2025": 13,
+   "2026": 8,
+   "未標示": 1
+  },
+  "audience": {
+   "一般民眾（含長者）": 18,
+   "長者": 14,
+   "長者與家庭照顧者": 11
+  },
+  "added_in": {
+   "v8": 43
+  },
+  "review_status": {
+   "approved_with_note": 5,
+   "approved": 38
+  },
+  "topics": {
+   "慢性疾病": {
+    "target": 18,
+    "articles": 9,
+    "gap": 9,
+    "chunks": 56,
+    "han_chars": 6038,
+    "largest": [
+     9,
+     "hpa-19042"
+    ]
+   },
+   "跌倒與居家安全": {
+    "target": 10,
+    "articles": 6,
+    "gap": 4,
+    "chunks": 42,
+    "han_chars": 4973,
+    "largest": [
+     9,
+     "hpa-18870"
+    ]
+   },
+   "用藥安全": {
+    "target": 12,
+    "articles": 5,
+    "gap": 7,
+    "chunks": 28,
+    "han_chars": 3663,
+    "largest": [
+     7,
+     "mohw-20514"
+    ]
+   },
+   "心理健康": {
+    "target": 10,
+    "articles": 5,
+    "gap": 5,
+    "chunks": 21,
+    "han_chars": 2424,
+    "largest": [
+     7,
+     "mohw-71459"
+    ]
+   },
+   "緊急健康警訊": {
+    "target": 10,
+    "articles": 4,
+    "gap": 6,
+    "chunks": 20,
+    "han_chars": 2371,
+    "largest": [
+     13,
+     "hpa-10751"
+    ]
+   },
+   "飲食、營養及飲水": {
+    "target": 12,
+    "articles": 3,
+    "gap": 9,
+    "chunks": 45,
+    "han_chars": 4929,
+    "largest": [
+     21,
+     "hpa-11931"
+    ]
+   },
+   "日常生活照護": {
+    "target": 14,
+    "articles": 3,
+    "gap": 11,
+    "chunks": 21,
+    "han_chars": 2745,
+    "largest": [
+     8,
+     "hpa-10744"
+    ]
+   },
+   "醫療及長照資源": {
+    "target": 6,
+    "articles": 3,
+    "gap": 3,
+    "chunks": 28,
+    "han_chars": 3112,
+    "largest": [
+     12,
+     "ltc-70777"
+    ]
+   },
+   "運動及肌少症": {
+    "target": 10,
+    "articles": 2,
+    "gap": 8,
+    "chunks": 13,
+    "han_chars": 1634,
+    "largest": [
+     8,
+     "hpa-19519"
+    ]
+   },
+   "認知健康及失智症": {
+    "target": 10,
+    "articles": 2,
+    "gap": 8,
+    "chunks": 14,
+    "han_chars": 1521,
+    "largest": [
+     11,
+     "ltc-69825"
+    ]
+   },
+   "睡眠健康": {
+    "target": 8,
+    "articles": 1,
+    "gap": 7,
+    "chunks": 5,
+    "han_chars": 604,
+    "largest": [
+     5,
+     "mohw-55275"
+    ]
+   }
+  }
+ },
+ "v8.1": {
+  "corpus": "v8.1",
+  "articles": 104,
+  "chunks": 731,
+  "han_chars": 84521,
+  "chunks_per_article_median": 6.5,
+  "largest_articles": [
+   {
+    "source_id": "hpa-11931",
+    "chunks": 21,
+    "share": 0.029
+   },
+   {
+    "source_id": "hpa-16016",
+    "chunks": 20,
+    "share": 0.027
+   },
+   {
+    "source_id": "hpa-9777",
+    "chunks": 20,
+    "share": 0.027
+   },
+   {
+    "source_id": "hpa-8365",
+    "chunks": 18,
+    "share": 0.025
+   },
+   {
+    "source_id": "hpa-11677",
+    "chunks": 15,
+    "share": 0.021
+   }
+  ],
+  "publishers": {
+   "衛生福利部國民健康署": 48,
+   "衛生福利部": 38,
+   "衛生福利部食品藥物管理署": 9,
+   "衛生福利部長照專區（1966）": 4,
+   "衛生福利部心理健康司": 3,
+   "衛生福利部疾病管制署": 1,
+   "衛生福利部口腔健康司": 1
+  },
+  "date_years": {
+   "2013": 1,
+   "2015": 3,
+   "2016": 3,
+   "2017": 1,
+   "2018": 1,
+   "2019": 2,
+   "2020": 4,
+   "2021": 6,
+   "2022": 3,
+   "2023": 17,
+   "2024": 18,
+   "2025": 27,
+   "2026": 16,
+   "未標示": 2
+  },
+  "audience": {
+   "長者": 42,
+   "一般民眾（含長者）": 38,
+   "長者與家庭照顧者": 24
+  },
+  "added_in": {
+   "v8": 43,
+   "v8.1": 61
+  },
+  "review_status": {
+   "approved_with_note": 33,
+   "approved": 71
+  },
+  "topics": {
+   "慢性疾病": {
+    "target": 18,
+    "articles": 14,
+    "gap": 4,
+    "chunks": 93,
+    "han_chars": 9796,
+    "largest": [
+     11,
+     "hpa-18815"
+    ]
+   },
+   "跌倒與居家安全": {
+    "target": 10,
+    "articles": 10,
+    "gap": 0,
+    "chunks": 75,
+    "han_chars": 8871,
+    "largest": [
+     11,
+     "mohw-18887"
+    ]
+   },
+   "用藥安全": {
+    "target": 12,
+    "articles": 11,
+    "gap": 1,
+    "chunks": 50,
+    "han_chars": 6168,
+    "largest": [
+     7,
+     "mohw-20514"
+    ]
+   },
+   "心理健康": {
+    "target": 10,
+    "articles": 6,
+    "gap": 4,
+    "chunks": 26,
+    "han_chars": 3025,
+    "largest": [
+     7,
+     "mohw-71459"
+    ]
+   },
+   "緊急健康警訊": {
+    "target": 10,
+    "articles": 10,
+    "gap": 0,
+    "chunks": 77,
+    "han_chars": 8609,
+    "largest": [
+     13,
+     "hpa-10751"
+    ]
+   },
+   "飲食、營養及飲水": {
+    "target": 12,
+    "articles": 10,
+    "gap": 2,
+    "chunks": 111,
+    "han_chars": 13163,
+    "largest": [
+     21,
+     "hpa-11931"
+    ]
+   },
+   "日常生活照護": {
+    "target": 14,
+    "articles": 12,
+    "gap": 2,
+    "chunks": 80,
+    "han_chars": 9639,
+    "largest": [
+     13,
+     "cdc-ulaTihAlZvJp"
+    ]
+   },
+   "醫療及長照資源": {
+    "target": 6,
+    "articles": 6,
+    "gap": 0,
+    "chunks": 45,
+    "han_chars": 5214,
+    "largest": [
+     12,
+     "ltc-70777"
+    ]
+   },
+   "運動及肌少症": {
+    "target": 10,
+    "articles": 8,
+    "gap": 2,
+    "chunks": 52,
+    "han_chars": 6692,
+    "largest": [
+     20,
+     "hpa-9777"
+    ]
+   },
+   "認知健康及失智症": {
+    "target": 10,
+    "articles": 10,
+    "gap": 0,
+    "chunks": 81,
+    "han_chars": 8858,
+    "largest": [
+     20,
+     "hpa-16016"
+    ]
+   },
+   "睡眠健康": {
+    "target": 8,
+    "articles": 7,
+    "gap": 1,
+    "chunks": 41,
+    "han_chars": 4486,
+    "largest": [
+     10,
+     "mohw-47842"
+    ]
+   }
+  }
+ }
+}

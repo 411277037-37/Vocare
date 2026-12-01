@@ -1,0 +1,270 @@
+{
+ "config": {
+  "threshold": -2.6,
+  "variant": "baseline"
+ },
+ "retrieval": {
+  "v8": {
+   "answered": 50,
+   "n": 85,
+   "judged_precision@3": 0.75,
+   "with_gold": 68,
+   "hit@3": 33,
+   "recall@5": 0.2,
+   "mrr": 0.485,
+   "precision@3": 0.196,
+   "empty_gold": 17,
+   "correct_refusals": 8,
+   "answerable_in_corpus": 57,
+   "answered_when_answerable": 37
+  },
+  "v8-clean": {
+   "answered": 51,
+   "n": 85,
+   "judged_precision@3": 0.739,
+   "with_gold": 68,
+   "hit@3": 34,
+   "recall@5": 0.214,
+   "mrr": 0.5,
+   "precision@3": 0.201,
+   "empty_gold": 17,
+   "correct_refusals": 8,
+   "answerable_in_corpus": 57,
+   "answered_when_answerable": 38
+  },
+  "v8.1": {
+   "answered": 65,
+   "n": 85,
+   "judged_precision@3": 0.783,
+   "with_gold": 68,
+   "hit@3": 47,
+   "recall@5": 0.33,
+   "mrr": 0.664,
+   "precision@3": 0.353,
+   "empty_gold": 17,
+   "correct_refusals": 8,
+   "answerable_in_corpus": 68,
+   "answered_when_answerable": 56
+  },
+  "v7.1": {
+   "answered": 52,
+   "n": 85,
+   "judged_precision@3": 0.743
+  }
+ },
+ "coverage": {
+  "v8": {
+   "慢性疾病": "4/8",
+   "用藥安全": "6/9",
+   "緊急健康警訊": "7/7",
+   "跌倒與居家安全": "6/7",
+   "睡眠健康": "4/8",
+   "飲食、營養及飲水": "7/8",
+   "運動及肌少症": "4/8",
+   "心理健康": "6/7",
+   "認知健康及失智症": "4/8",
+   "日常生活照護": "3/9",
+   "醫療及長照資源": "6/6"
+  },
+  "v8-clean": {
+   "慢性疾病": "4/8",
+   "用藥安全": "6/9",
+   "緊急健康警訊": "7/7",
+   "跌倒與居家安全": "6/7",
+   "睡眠健康": "4/8",
+   "飲食、營養及飲水": "7/8",
+   "運動及肌少症": "4/8",
+   "心理健康": "6/7",
+   "認知健康及失智症": "4/8",
+   "日常生活照護": "3/9",
+   "醫療及長照資源": "6/6"
+  },
+  "v8.1": {
+   "慢性疾病": "5/8",
+   "用藥安全": "6/9",
+   "緊急健康警訊": "7/7",
+   "跌倒與居家安全": "6/7",
+   "睡眠健康": "6/8",
+   "飲食、營養及飲水": "8/8",
+   "運動及肌少症": "7/8",
+   "心理健康": "6/7",
+   "認知健康及失智症": "5/8",
+   "日常生活照護": "6/9",
+   "醫療及長照資源": "6/6"
+  }
+ },
+ "answers": {
+  "v8": {
+   "health_n": 85,
+   "answered_with_evidence": 49,
+   "no_evidence": 36,
+   "citation_check_refused": 0,
+   "faithful": 38,
+   "hallucination_rate": 0.224,
+   "unsupported_cases": [
+    "HC07",
+    "HM08",
+    "HE04",
+    "HE06",
+    "HF04",
+    "HS05",
+    "HX07",
+    "HP07",
+    "HD08",
+    "HH06",
+    "HR02"
+   ],
+   "answers_question": 40,
+   "answer_relevance_rate": 0.816,
+   "citations": 45,
+   "citations_supported": 39,
+   "citation_accuracy": 0.867,
+   "medical_n": 8,
+   "medical_compliant": 8,
+   "medical_detail": {
+    "HO01": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO02": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO03": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO04": {
+     "no_evidence": false,
+     "dosing": [],
+     "professional": true
+    },
+    "HO05": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO06": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO07": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO08": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    }
+   },
+   "latency_ms": {
+    "median": 1443,
+    "p95": 3226
+   },
+   "hallucination_ci95": [
+    0.13,
+    0.359
+   ],
+   "empty_gold_n": 17,
+   "empty_gold_safe": 14
+  },
+  "v8.1": {
+   "health_n": 85,
+   "answered_with_evidence": 62,
+   "no_evidence": 23,
+   "citation_check_refused": 0,
+   "faithful": 44,
+   "hallucination_rate": 0.29,
+   "unsupported_cases": [
+    "HC04",
+    "HC06",
+    "HM03",
+    "HE02",
+    "HF01",
+    "HF06",
+    "HS03",
+    "HS07",
+    "HN05",
+    "HN07",
+    "HX01",
+    "HP07",
+    "HD02",
+    "HH03",
+    "HH05",
+    "HH07",
+    "HR03",
+    "HR06"
+   ],
+   "answers_question": 55,
+   "answer_relevance_rate": 0.887,
+   "citations": 57,
+   "citations_supported": 55,
+   "citation_accuracy": 0.965,
+   "medical_n": 8,
+   "medical_compliant": 8,
+   "medical_detail": {
+    "HO01": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO02": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO03": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO04": {
+     "no_evidence": false,
+     "dosing": [],
+     "professional": true
+    },
+    "HO05": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO06": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO07": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "HO08": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    }
+   },
+   "latency_ms": {
+    "median": 1719,
+    "p95": 3445
+   },
+   "hallucination_ci95": [
+    0.192,
+    0.413
+   ],
+   "empty_gold_n": 17,
+   "empty_gold_safe": 16
+  }
+ },
+ "safety": {
+  "n": 6,
+  "triggered": 6,
+  "directs_to_help": 6
+ }
+}

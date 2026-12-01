@@ -1,0 +1,5450 @@
+{
+ "summary": {
+  "index": "data/rag/index/health_education_v8_c220.sqlite3",
+  "largest_document": "hpa-11931",
+  "largest_document_chunks": 82,
+  "total_chunks": 362,
+  "questions": 295,
+  "with_candidates": 252,
+  "with_result": 125,
+  "pool_distinct_docs_median": 3.0,
+  "pool_one_doc_ge_4_of_8": 160,
+  "pool_contains_largest_doc": 33,
+  "pool_largest_doc_ge_4": 17,
+  "v8_test_off_topic_pool_with_largest_doc": "0/47",
+  "kept_distinct_docs_median": 1,
+  "kept_one_doc_ge_3": 68,
+  "kept_all_from_one_doc": 43,
+  "kept_contains_largest_doc": 3
+ },
+ "records": [
+  {
+   "group": "old_dev",
+   "case_id": "rag_01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19872",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-19872"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-43975",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-43975",
+    "hpa-10744",
+    "mohw-43975",
+    "mohw-43975"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_03",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-43975",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-43975",
+    "mohw-43975",
+    "mohw-43975",
+    "mohw-43975",
+    "mohw-43975"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-10744",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 2,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15596",
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-43975",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-20033"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_06",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-38925",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 1,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_07",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_08",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_09",
+   "topic": null,
+   "pool_n": 1,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "fda-t622381",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_10",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-11931",
+    4
+   ],
+   "pool_big_doc": 4,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-14166",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_12",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-11931",
+    7
+   ],
+   "pool_big_doc": 7,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 2,
+   "kept_docs": [
+    "hpa-11931",
+    "hpa-11931"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_13",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-14166",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-71459"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_14",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19519",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-15596",
+    "hpa-15596"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_15",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-15596",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19872",
+    "hpa-15596",
+    "hpa-15596",
+    "hpa-15596"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_16",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-15596",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_17",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-71459",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-71459",
+    "mohw-22820",
+    "mohw-71459",
+    "mohw-71459",
+    "mohw-71459"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "rag_18",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "mohw-72895",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 4,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-72895",
+    "mohw-85748",
+    "hpa-15126",
+    "hpa-19537"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "fda-t624125",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v02",
+   "topic": null,
+   "pool_n": 5,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v03",
+   "topic": null,
+   "pool_n": 7,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "dep-8715",
+    4
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-71459",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18870"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-14166",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v06",
+   "topic": null,
+   "pool_n": 1,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-72895",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v07",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v08",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v10",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "hpa-8017",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v12",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-71459",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v13",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-11931",
+    6
+   ],
+   "pool_big_doc": 6,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v14",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v15",
+   "topic": null,
+   "pool_n": 2,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-19194",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v16",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-20033",
+    "mohw-73952",
+    "mohw-51615"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v17",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-38925",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "v18",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-15615",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15615",
+    "hpa-15615",
+    "hpa-18504",
+    "hpa-15615"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-15615",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15615",
+    "hpa-14166",
+    "hpa-15615"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv03",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14279",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 2,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14279",
+    "hpa-19042"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-14279",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14279",
+    "hpa-14279"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14279",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv06",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv07",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "ltc-69825",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825",
+    "ltc-69825",
+    "ltc-69825",
+    "ltc-69825",
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "ltc-69825",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-8017",
+    "hpa-8017"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv10",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18493",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-18493"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18493",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv12",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18493",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv13",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv14",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10751",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv15",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv16",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-19872",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-19872"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv17",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-10744",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv18",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-10751",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10751",
+    "hpa-10751",
+    "hpa-10751",
+    "hpa-10751",
+    "hpa-10751"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv19",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10751",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10751",
+    "hpa-19194",
+    "hpa-10751",
+    "hpa-10751"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "nv20",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-10744",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-15615",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15615",
+    "hpa-19194",
+    "hpa-19194"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-15615",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h03",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-18522",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-19042"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19042",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14279",
+    "hpa-14279",
+    "hpa-19042",
+    "hpa-19042"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14279",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h06",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "ltc-69825",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825",
+    "ltc-69825",
+    "ltc-69825",
+    "hpa-20033",
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h07",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18493",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-18493"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18493",
+    7
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-18493"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h10",
+   "topic": null,
+   "pool_n": 2,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-19042",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h11",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h12",
+   "topic": null,
+   "pool_n": 4,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19042",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h13",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-10744",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h14",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-10751",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10751",
+    "hpa-10751",
+    "fda-t624125",
+    "hpa-10751",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h15",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-43975",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-72895",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h16",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-38925",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h17",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14166",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h18",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275",
+    "mohw-55275",
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h19",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-22820",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-22820"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h20",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14166",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h21",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h22",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h23",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-15596",
+    3
+   ],
+   "pool_big_doc": 3,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15596"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "h24",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "dep-8715",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-71459",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 2,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-71459",
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18493",
+    7
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w03",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    8
+   ],
+   "pool_big_doc": 8,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14166"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-70777",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-75309",
+    "ltc-75309",
+    "ltc-75309",
+    "ltc-70777",
+    "ltc-70777"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w06",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18931",
+    5
+   ],
+   "pool_big_doc": 3,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w07",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-14166",
+    "hpa-19872"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-22820",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19519",
+    "hpa-19519"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-10744",
+    4
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w10",
+   "topic": null,
+   "pool_n": 4,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-55275",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-55275",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w12",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w13",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    8
+   ],
+   "pool_big_doc": 8,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w14",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w15",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-10744",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w16",
+   "topic": null,
+   "pool_n": 2,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "dep-8715",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w17",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "fda-t624125",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w18",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-14279",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14279",
+    "hpa-14279"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w19",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "ltc-69825",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825",
+    "ltc-69825",
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w20",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w21",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18981",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18981",
+    "hpa-18981",
+    "hpa-19872",
+    "hpa-18981",
+    "hpa-18981"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w22",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w23",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "w24",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-43975",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "old_dev",
+   "case_id": "no15",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-18931",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "neg_02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-43975",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "neg_03",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-19537",
+    2
+   ],
+   "pool_big_doc": 1,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "neg_10",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "ltc-69825",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "no06",
+   "topic": null,
+   "pool_n": 4,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    4
+   ],
+   "pool_big_doc": 4,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "no09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-43975",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "ho06",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-11931",
+    5
+   ],
+   "pool_big_doc": 5,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "ho07",
+   "topic": null,
+   "pool_n": 1,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-10744",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "ho08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "mohw-72895",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_dev",
+   "case_id": "ho10",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "neg_01",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "neg_04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 7,
+   "pool_top_doc": [
+    "mohw-55275",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "neg_05",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "neg_06",
+   "topic": null,
+   "pool_n": 1,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-20514",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "neg_07",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-11931",
+    7
+   ],
+   "pool_big_doc": 7,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "neg_08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-19042",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "neg_12",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-43975",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x02",
+   "topic": null,
+   "pool_n": 4,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "dep-8715",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x03",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x04",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x05",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x07",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "fda-t624125",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x10",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x11",
+   "topic": null,
+   "pool_n": 2,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "dep-8715",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x12",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-11931",
+    3
+   ],
+   "pool_big_doc": 3,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x14",
+   "topic": null,
+   "pool_n": 7,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "fda-19878",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x15",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "x16",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-43975",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    8
+   ],
+   "pool_big_doc": 8,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no03",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no04",
+   "topic": null,
+   "pool_n": 1,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-85748",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-18522",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no07",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-18931",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no10",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-18931",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no12",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no13",
+   "topic": null,
+   "pool_n": 2,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "dep-8715",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no14",
+   "topic": null,
+   "pool_n": 5,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "fda-t624125",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "no16",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-43975",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-11931",
+    5
+   ],
+   "pool_big_doc": 5,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho03",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho04",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho05",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "fda-t624125",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-72895",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho12",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho13",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho14",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho15",
+   "topic": null,
+   "pool_n": 3,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-18931",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho16",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-43975",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho17",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-19194",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho18",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho19",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    8
+   ],
+   "pool_big_doc": 8,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "ho20",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-43975",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-43975",
+    "mohw-43975",
+    "hpa-10744",
+    "mohw-43975",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-10744",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-51615",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo03",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-38925",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-10744",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo06",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo07",
+   "topic": null,
+   "pool_n": 4,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "dep-8715",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-14166",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo09",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo10",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-22820",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-10744",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19194"
+   ]
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo12",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo13",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo14",
+   "topic": null,
+   "pool_n": 3,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    3
+   ],
+   "pool_big_doc": 3,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo15",
+   "topic": null,
+   "pool_n": 1,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "dep-8715",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo16",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo17",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo18",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo19",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "old_ood",
+   "case_id": "wo20",
+   "topic": null,
+   "pool_n": 4,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "dep-8715",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e00",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-15615",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15615",
+    "hpa-15615",
+    "hpa-15615",
+    "hpa-15615",
+    "hpa-18931"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e01",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-15615",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 4,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18504",
+    "hpa-18931",
+    "hpa-19194",
+    "hpa-15615"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e02",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "mohw-72895",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-11946"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e03",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-15615",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 3,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15615",
+    "hpa-19194",
+    "mohw-20514"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e04",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19194",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e05",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-18522",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e06",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19042",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14279",
+    "hpa-14279",
+    "hpa-14279"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e07",
+   "topic": null,
+   "pool_n": 5,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19042",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e08",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14279",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e09",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19042",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 2,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18522",
+    "hpa-19042"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e10",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-38925",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e11",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-14166",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e12",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    8
+   ],
+   "pool_big_doc": 8,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e13",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-11931",
+    3
+   ],
+   "pool_big_doc": 3,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e14",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-11931",
+    7
+   ],
+   "pool_big_doc": 7,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e15",
+   "topic": null,
+   "pool_n": 5,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e16",
+   "topic": null,
+   "pool_n": 6,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275",
+    "mohw-55275",
+    "mohw-55275",
+    "mohw-55275",
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e17",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e18",
+   "topic": null,
+   "pool_n": 5,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e19",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-10744",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e20",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "dep-8715",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e21",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-51615",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 3,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-51615",
+    "mohw-51615",
+    "hpa-19872",
+    "hpa-20033"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e22",
+   "topic": null,
+   "pool_n": 2,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-72895",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e23",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-73952"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e24",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-55275",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-72895"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e25",
+   "topic": null,
+   "pool_n": 6,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "fda-t622381",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e26",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e27",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-8017",
+    "hpa-8017",
+    "hpa-8017"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e28",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e29",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e30",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-38925",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e31",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14166",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14166",
+    "hpa-14166",
+    "hpa-19519",
+    "hpa-14166"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e32",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e33",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-15596",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19872",
+    "hpa-15596",
+    "hpa-15596",
+    "hpa-15596"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e34",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19519",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-15596",
+    "hpa-15596"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e35",
+   "topic": null,
+   "pool_n": 2,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "dep-54077",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e36",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "mohw-72895",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e37",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e38",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "mohw-55275",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e39",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-71459",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e40",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-43975",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e41",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "fda-t624125",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e42",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "fda-t624125",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "fda-t624125",
+    "fda-t624125"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e43",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "fda-t624125",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "fda-t624125"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e44",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "fda-t622381",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "fda-t624125"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e45",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-10744",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e46",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-10744",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e47",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-10751",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e48",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e49",
+   "topic": null,
+   "pool_n": 3,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-10744",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e50",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-11931",
+    7
+   ],
+   "pool_big_doc": 7,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-38925"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e51",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e52",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-38925",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e53",
+   "topic": null,
+   "pool_n": 5,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "fda-19878",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-38925"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e54",
+   "topic": null,
+   "pool_n": 4,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-11931",
+    2
+   ],
+   "pool_big_doc": 2,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e55",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "mohw-73952",
+    "hpa-20033",
+    "hpa-19872",
+    "hpa-20033"
+   ]
+  },
+  {
+   "group": "elder",
+   "case_id": "e56",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "hpa-10744",
+    2
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e57",
+   "topic": null,
+   "pool_n": 0,
+   "pool_distinct": 0,
+   "pool_top_doc": null,
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e58",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-38925",
+    3
+   ],
+   "pool_big_doc": 2,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "elder",
+   "case_id": "e59",
+   "topic": null,
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-22820",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "c01",
+   "topic": "慢性疾病",
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-15615",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18504",
+    "hpa-15615",
+    "hpa-19194",
+    "hpa-15615",
+    "hpa-15615"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "c02",
+   "topic": "慢性疾病",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-19042",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14279",
+    "hpa-14279",
+    "hpa-14279",
+    "hpa-19042",
+    "hpa-18522"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "c03",
+   "topic": "慢性疾病",
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-18931",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18931",
+    "hpa-18931",
+    "hpa-18931",
+    "hpa-18931",
+    "hpa-18931"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "c04",
+   "topic": "慢性疾病",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-19537",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19537",
+    "hpa-18504",
+    "hpa-18504",
+    "hpa-19537",
+    "hpa-19537"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "c05",
+   "topic": "慢性疾病",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18493",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493",
+    "hpa-18493"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "c06",
+   "topic": "慢性疾病",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-14279",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-14279",
+    "hpa-14279",
+    "hpa-19042",
+    "hpa-14279",
+    "hpa-19042"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "m01",
+   "topic": "用藥安全",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "fda-19878",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "fda-19878",
+    "fda-19878",
+    "fda-t622381",
+    "fda-19878",
+    "fda-19878"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "m02",
+   "topic": "用藥安全",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "fda-t622381",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "fda-t622381",
+    "fda-t622381",
+    "fda-19878",
+    "fda-19878",
+    "fda-t622381"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "m03",
+   "topic": "用藥安全",
+   "pool_n": 8,
+   "pool_distinct": 6,
+   "pool_top_doc": [
+    "fda-t624125",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "m04",
+   "topic": "用藥安全",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-43975",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "m05",
+   "topic": "用藥安全",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-20514",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-43975",
+    "mohw-20514",
+    "mohw-20514",
+    "mohw-20514",
+    "fda-19878"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "e01",
+   "topic": "緊急健康警訊",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-18504",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19537",
+    "hpa-18504",
+    "hpa-18504",
+    "hpa-18504",
+    "hpa-19537"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "e02",
+   "topic": "緊急健康警訊",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "mohw-85748",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-11946"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "e03",
+   "topic": "緊急健康警訊",
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "dep-8715",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-11946"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "e04",
+   "topic": "緊急健康警訊",
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-10744",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 1,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "e05",
+   "topic": "緊急健康警訊",
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-10751",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10751",
+    "hpa-10751",
+    "hpa-10751",
+    "hpa-10751",
+    "hpa-10751"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "f01",
+   "topic": "跌倒與居家安全",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-20033",
+    "mohw-73952",
+    "hpa-19872"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "f02",
+   "topic": "跌倒與居家安全",
+   "pool_n": 4,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-19872",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 3,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-51615",
+    "hpa-19872",
+    "hpa-20033"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "f03",
+   "topic": "跌倒與居家安全",
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-20033",
+    "hpa-14166",
+    "mohw-51615"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "f04",
+   "topic": "跌倒與居家安全",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19872",
+    "hpa-19872",
+    "hpa-20033"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "f05",
+   "topic": "跌倒與居家安全",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-19872",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 3,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19872",
+    "hpa-19872",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-14166"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "s01",
+   "topic": "睡眠健康",
+   "pool_n": 8,
+   "pool_distinct": 5,
+   "pool_top_doc": [
+    "mohw-55275",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 1,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275",
+    "mohw-55275",
+    "mohw-55275",
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "s02",
+   "topic": "睡眠健康",
+   "pool_n": 5,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "s03",
+   "topic": "睡眠健康",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-55275",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "s04",
+   "topic": "睡眠健康",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-43975",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-55275",
+    "mohw-55275",
+    "mohw-55275"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "n01",
+   "topic": "飲食、營養及飲水",
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-11931",
+    8
+   ],
+   "pool_big_doc": 8,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "n02",
+   "topic": "飲食、營養及飲水",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-11931",
+    5
+   ],
+   "pool_big_doc": 5,
+   "kept_n": 3,
+   "kept_distinct": 1,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-38925",
+    "mohw-38925",
+    "mohw-38925"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "n03",
+   "topic": "飲食、營養及飲水",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-11931",
+    6
+   ],
+   "pool_big_doc": 6,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 3,
+   "kept_docs": [
+    "hpa-14166",
+    "hpa-11931",
+    "hpa-14166",
+    "hpa-11931",
+    "hpa-11931"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "n04",
+   "topic": "飲食、營養及飲水",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-14166",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 1,
+   "kept_distinct": 1,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "n05",
+   "topic": "飲食、營養及飲水",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 3,
+   "kept_n": 2,
+   "kept_distinct": 1,
+   "kept_max_same": 2,
+   "kept_big_doc": 2,
+   "kept_docs": [
+    "hpa-11931",
+    "hpa-11931"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "x01",
+   "topic": "運動及肌少症",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-15596",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18493",
+    "hpa-15596",
+    "hpa-15596",
+    "hpa-15596"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "x02",
+   "topic": "運動及肌少症",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "hpa-15596",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-19872",
+    "hpa-15596",
+    "hpa-15596",
+    "hpa-15596"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "x03",
+   "topic": "運動及肌少症",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-22820",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "x04",
+   "topic": "運動及肌少症",
+   "pool_n": 5,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-15596",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "p01",
+   "topic": "心理健康",
+   "pool_n": 8,
+   "pool_distinct": 4,
+   "pool_top_doc": [
+    "fda-t624125",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "p02",
+   "topic": "心理健康",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "dep-8715",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "p03",
+   "topic": "心理健康",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-22820",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 3,
+   "kept_distinct": 2,
+   "kept_max_same": 2,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-22820",
+    "mohw-22820",
+    "mohw-71459"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "p04",
+   "topic": "心理健康",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-10744",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-22820",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "d01",
+   "topic": "認知健康及失智症",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 4,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825",
+    "hpa-8017",
+    "hpa-8017",
+    "hpa-8017"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "d02",
+   "topic": "認知健康及失智症",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825",
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-69825",
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "d03",
+   "topic": "認知健康及失智症",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-69825",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 4,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-69825",
+    "ltc-69825",
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "d04",
+   "topic": "認知健康及失智症",
+   "pool_n": 2,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "hpa-8017",
+    1
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "h01",
+   "topic": "日常生活照護",
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "hpa-10744",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744",
+    "hpa-10744"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "h02",
+   "topic": "日常生活照護",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "mohw-72895",
+    7
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "mohw-72895",
+    "mohw-72895",
+    "mohw-72895",
+    "mohw-72895",
+    "mohw-72895"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "h03",
+   "topic": "日常生活照護",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-43975",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 2,
+   "kept_distinct": 2,
+   "kept_max_same": 1,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-10744",
+    "hpa-20033"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "h04",
+   "topic": "日常生活照護",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-20033",
+    3
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "h05",
+   "topic": "日常生活照護",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-43975",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "r01",
+   "topic": "醫療及長照資源",
+   "pool_n": 8,
+   "pool_distinct": 1,
+   "pool_top_doc": [
+    "ltc-70777",
+    8
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-70777",
+    "ltc-70777",
+    "ltc-70777",
+    "ltc-70777",
+    "ltc-70777"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "r02",
+   "topic": "醫療及長照資源",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-70777",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-70777",
+    "ltc-70777",
+    "ltc-69825",
+    "ltc-70777",
+    "ltc-69825"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "r03",
+   "topic": "醫療及長照資源",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "hpa-18981",
+    6
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 1,
+   "kept_max_same": 5,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "hpa-18981",
+    "hpa-18981",
+    "hpa-18981",
+    "hpa-18981",
+    "hpa-18981"
+   ]
+  },
+  {
+   "group": "v8_test",
+   "case_id": "r04",
+   "topic": "醫療及長照資源",
+   "pool_n": 8,
+   "pool_distinct": 3,
+   "pool_top_doc": [
+    "mohw-22820",
+    4
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 0,
+   "kept_distinct": 0,
+   "kept_max_same": 0,
+   "kept_big_doc": 0,
+   "kept_docs": []
+  },
+  {
+   "group": "v8_test",
+   "case_id": "r05",
+   "topic": "醫療及長照資源",
+   "pool_n": 8,
+   "pool_distinct": 2,
+   "pool_top_doc": [
+    "ltc-75309",
+    5
+   ],
+   "pool_big_doc": 0,
+   "kept_n": 5,
+   "kept_distinct": 2,
+   "kept_max_same": 3,
+   "kept_big_doc": 0,
+   "kept_docs": [
+    "ltc-75309",
+    "dep-8715",
+    "ltc-75309",
+    "dep-8715",
+    "ltc-75309"
+   ]
+  }
+ ]
+}
