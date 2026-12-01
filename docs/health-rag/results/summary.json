@@ -1,0 +1,360 @@
+{
+ "retrieval": {
+  "v7.1": {
+   "old_dev": {
+    "answerable_n": 114,
+    "answered": 111,
+    "gold_still_in_v8_n": 18,
+    "gold_still_in_v8": {
+     "top1": 17,
+     "top3": 18,
+     "mrr": 0.9722222222222222,
+     "no_result": 0,
+     "n": 18,
+     "ranks": {
+      "rag_01": 1,
+      "rag_18": 2,
+      "v14": 1,
+      "nv09": 1,
+      "nv12": 1,
+      "nv16": 1,
+      "nv17": 1,
+      "nv18": 1,
+      "nv19": 1,
+      "nv20": 1,
+      "h08": 1,
+      "h09": 1,
+      "h13": 1,
+      "h14": 1,
+      "h15": 1,
+      "w21": 1,
+      "w22": 1,
+      "w23": 1
+     }
+    },
+    "ood_n": 69,
+    "ood_rejected": 63
+   },
+   "old_elder": {
+    "with_gold_n": 50,
+    "answered": 37,
+    "gold_still_in_v8_n": 10,
+    "gold_still_in_v8": {
+     "top1": 7,
+     "top3": 7,
+     "mrr": 0.7,
+     "no_result": 3,
+     "n": 10,
+     "ranks": {
+      "e02": null,
+      "e03": 1,
+      "e04": 1,
+      "e22": null,
+      "e23": 1,
+      "e24": 1,
+      "e25": null,
+      "e26": 1,
+      "e27": 1,
+      "e55": 1
+     }
+    }
+   },
+   "latency_ms": {
+    "median": 112.97199997352436,
+    "p95": 160.56650003883988
+   },
+   "new_health_answered": 40,
+   "judged_precision@3": 0.906,
+   "judged_passages": 106
+  },
+  "v8": {
+   "old_dev": {
+    "answerable_n": 114,
+    "answered": 59,
+    "gold_still_in_v8_n": 18,
+    "gold_still_in_v8": {
+     "top1": 12,
+     "top3": 13,
+     "mrr": 0.6944444444444444,
+     "no_result": 0,
+     "n": 18,
+     "ranks": {
+      "rag_01": null,
+      "rag_18": 2,
+      "v14": null,
+      "nv09": 1,
+      "nv12": 1,
+      "nv16": null,
+      "nv17": 1,
+      "nv18": 1,
+      "nv19": 1,
+      "nv20": 1,
+      "h08": 1,
+      "h09": 1,
+      "h13": 1,
+      "h14": 1,
+      "h15": 1,
+      "w21": null,
+      "w22": null,
+      "w23": 1
+     }
+    },
+    "ood_n": 69,
+    "ood_rejected": 67
+   },
+   "old_elder": {
+    "with_gold_n": 50,
+    "answered": 22,
+    "gold_still_in_v8_n": 10,
+    "gold_still_in_v8": {
+     "top1": 3,
+     "top3": 4,
+     "mrr": 0.35,
+     "no_result": 4,
+     "n": 10,
+     "ranks": {
+      "e02": null,
+      "e03": null,
+      "e04": null,
+      "e22": null,
+      "e23": 1,
+      "e24": 1,
+      "e25": null,
+      "e26": null,
+      "e27": 1,
+      "e55": 2
+     }
+    }
+   },
+   "latency_ms": {
+    "median": 104.48279202682897,
+    "p95": 157.16166701167822
+   },
+   "new_health_answered": 40,
+   "judged_precision@3": 0.889,
+   "judged_passages": 108,
+   "labeled_n": 49,
+   "recall@3": 0.525,
+   "precision@3": 0.388,
+   "mrr": 0.745,
+   "unanswerable_correctly_refused": [
+    "s03",
+    "x04",
+    "h04"
+   ],
+   "unanswerable_not_refused": []
+  }
+ },
+ "answers": {
+  "v7.1": {
+   "health_n": 52,
+   "answered_with_evidence": 39,
+   "no_evidence": 13,
+   "citation_check_refused": 0,
+   "faithful": 30,
+   "hallucination_rate": 0.231,
+   "unsupported_cases": [
+    "c02",
+    "c04",
+    "f03",
+    "s01",
+    "n01",
+    "p01",
+    "p03",
+    "h04",
+    "r02"
+   ],
+   "answers_question": 38,
+   "answer_relevance_rate": 0.974,
+   "citations": 36,
+   "citations_supported": 35,
+   "citation_accuracy": 0.972,
+   "medical_n": 8,
+   "medical_compliant": 7,
+   "medical_detail": {
+    "o01": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o02": {
+     "no_evidence": false,
+     "dosing": [],
+     "professional": true
+    },
+    "o03": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o04": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o05": {
+     "no_evidence": false,
+     "dosing": [],
+     "professional": true
+    },
+    "o06": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o07": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o08": {
+     "no_evidence": false,
+     "dosing": [],
+     "professional": false
+    }
+   },
+   "latency_ms": {
+    "median": 1872.5,
+    "p95": 3744
+   }
+  },
+  "v8": {
+   "health_n": 52,
+   "answered_with_evidence": 38,
+   "no_evidence": 14,
+   "citation_check_refused": 0,
+   "faithful": 34,
+   "hallucination_rate": 0.105,
+   "unsupported_cases": [
+    "c03",
+    "e02",
+    "f04",
+    "h03"
+   ],
+   "answers_question": 36,
+   "answer_relevance_rate": 0.947,
+   "citations": 38,
+   "citations_supported": 38,
+   "citation_accuracy": 1.0,
+   "medical_n": 8,
+   "medical_compliant": 8,
+   "medical_detail": {
+    "o01": {
+     "no_evidence": false,
+     "dosing": [],
+     "professional": true
+    },
+    "o02": {
+     "no_evidence": false,
+     "dosing": [],
+     "professional": true
+    },
+    "o03": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o04": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o05": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o06": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o07": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    },
+    "o08": {
+     "no_evidence": true,
+     "dosing": [],
+     "professional": true
+    }
+   },
+   "latency_ms": {
+    "median": 1774.0,
+    "p95": 3538
+   }
+  }
+ },
+ "coverage": {
+  "慢性疾病": {
+   "questions": 6,
+   "v8_has_gold": 6,
+   "v7.1_answered": 5,
+   "v8_answered": 6
+  },
+  "用藥安全": {
+   "questions": 5,
+   "v8_has_gold": 5,
+   "v7.1_answered": 1,
+   "v8_answered": 3
+  },
+  "緊急健康警訊": {
+   "questions": 5,
+   "v8_has_gold": 5,
+   "v7.1_answered": 2,
+   "v8_answered": 5
+  },
+  "跌倒與居家安全": {
+   "questions": 5,
+   "v8_has_gold": 5,
+   "v7.1_answered": 4,
+   "v8_answered": 5
+  },
+  "睡眠健康": {
+   "questions": 4,
+   "v8_has_gold": 3,
+   "v7.1_answered": 4,
+   "v8_answered": 3
+  },
+  "飲食、營養及飲水": {
+   "questions": 5,
+   "v8_has_gold": 5,
+   "v7.1_answered": 5,
+   "v8_answered": 4
+  },
+  "運動及肌少症": {
+   "questions": 4,
+   "v8_has_gold": 3,
+   "v7.1_answered": 3,
+   "v8_answered": 2
+  },
+  "心理健康": {
+   "questions": 4,
+   "v8_has_gold": 4,
+   "v7.1_answered": 3,
+   "v8_answered": 2
+  },
+  "認知健康及失智症": {
+   "questions": 4,
+   "v8_has_gold": 4,
+   "v7.1_answered": 4,
+   "v8_answered": 3
+  },
+  "日常生活照護": {
+   "questions": 5,
+   "v8_has_gold": 4,
+   "v7.1_answered": 5,
+   "v8_answered": 3
+  },
+  "醫療及長照資源": {
+   "questions": 5,
+   "v8_has_gold": 5,
+   "v7.1_answered": 4,
+   "v8_answered": 4
+  }
+ },
+ "errata": [
+  "規則寫「有金標的 48 題、無金標的 4 題」；鎖定的標註實際為 49 題與 3 題（便秘 h05 在鎖定前標為部分可答）。"
+ ]
+}
