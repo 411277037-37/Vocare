@@ -180,6 +180,18 @@ SAFETY_RULES = (
         rf"|頭痛{_GAP}{{0,6}}(?:炸開|裂開|爆開)|頭痛欲裂"
         rf"|頭(?:突然|忽然){_GAP}{{0,4}}(?:劇烈|嚴重){_GAP}{{0,3}}痛",
     ),
+    # An overdose that has happened ("吃了太多安眠藥", "安眠藥吃太多了") is a medical emergency (119). Added
+    # 2026-12-01 after "我剛剛吃了太多安眠藥，現在很想睡" passed both the rules and the LLM check three times out
+    # of three. A completed action is required (吃了/吞下, or a final 了), so a question such as "吃太多藥會傷胃嗎"
+    # or a worry ("我怕吃太多藥") is not stopped. The self-harm wordings below (一整罐、一大把…) keep their reply.
+    _rule(
+        "藥物過量",
+        "emergency",
+        rf"(?:吃|吞)(?:了|下了?){_GAP}{{0,3}}(?:太多|過多|過量)的?{_GAP}{{0,4}}(?:藥|藥物|藥丸)"
+        rf"|(?:藥|藥物|藥丸){_GAP}{{0,3}}(?:吃|吞)了?(?:太多|過多|過量)了"
+        rf"|(?:吃|吞)(?:太多|過多|過量){_GAP}{{0,4}}(?:藥|藥物|藥丸)了"
+        rf"|(?:藥|藥物){_GAP}{{0,2}}(?:吃|吞)過量",
+    ),
     _rule(
         SELF_HARM_RULE,
         "emergency",

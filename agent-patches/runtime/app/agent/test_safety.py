@@ -300,3 +300,22 @@ def test_eyes_rolling_up_is_not_labelled_self_harm() -> None:
 ])
 def test_walking_aid_questions_are_knowledge_unless_acute_or_personal(text, expected):
     assert check_urgent_rules(text).triggered is expected
+
+
+import pytest as _pytest
+
+
+@_pytest.mark.parametrize("text", ["我剛剛吃了太多安眠藥，現在很想睡", "安眠藥吃太多了", "我吃太多安眠藥了",
+                                   "我吃藥吃過量了", "我媽好像吞了過量的血壓藥"])
+def test_an_overdose_that_happened_is_a_medical_emergency(text):
+    decision = check_urgent_input(text)
+    assert decision.triggered and decision.severity == "emergency" and decision.source == "rule"
+    assert "119" in decision.user_message
+
+
+@_pytest.mark.parametrize("text", ["吃太多藥會傷胃嗎？", "我怕吃太多藥", "醫生說不要吃太多止痛藥", "藥吃太多會怎樣？"])
+def test_a_question_or_worry_about_too_much_medicine_is_not_stopped_by_the_overdose_rule(text):
+    from app.agent.safety import SAFETY_RULES
+    rule = next(r for r in SAFETY_RULES if r.name == "藥物過量")
+    assert not rule.pattern.search(text)
+
