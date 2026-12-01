@@ -85,7 +85,8 @@ from app.rag.retriever import (
     USE_HEALTH_RAG_RERANKER,
     build_health_rag_retriever,
 )
-from app.rag.storage import DEFAULT_RAG_INDEX, RAGIndexError, RAGStore
+from app.rag.corpus import active_index
+from app.rag.storage import RAGIndexError, RAGStore
 from app.reminders.notifier import MacOSNotificationNotifier
 from app.reminders.scheduler import ReminderScheduler
 from app.reminders.storage import DEFAULT_REMINDER_DB, ReminderStore
@@ -749,7 +750,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_DECISION_TRACE_DB,
         help="privacy-minimised per-turn Decision Trace SQLite database",
     )
-    parser.add_argument("--rag-index", type=Path, default=DEFAULT_RAG_INDEX)
+    parser.add_argument("--rag-index", type=Path, default=active_index()[0])  # licensed default (app/rag/corpus.py)
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     parser.add_argument("--rag-device", choices=("mps", "cpu"), default="mps")
     parser.add_argument(

@@ -32,7 +32,7 @@ from app.memory.storage import MemoryStore
 from app.personalization.storage import PersonalizationStore
 from app.rag.embedder import DEFAULT_EMBEDDING_MODEL, MultilingualE5Embedder
 from app.rag.retriever import RAGRetriever
-from app.rag.storage import DEFAULT_RAG_INDEX, RAGIndexError, RAGStore
+from app.rag.storage import RAGIndexError, RAGStore
 from app.reminders.storage import ReminderStore
 from app.stt.funasr_streaming_provider import (
     DEFAULT_FUNASR_MODEL,
@@ -435,7 +435,7 @@ async def run_voice_experiment(
     seed: int = 20260919,
     timeout_seconds: float = 120.0,
     groq_model: str = DEFAULT_GROQ_MODEL,
-    rag_index: Path = DEFAULT_RAG_INDEX,
+    rag_index: Path | None = None,
     embedding_model: str = DEFAULT_EMBEDDING_MODEL,
     rag_device: str = "cpu",
 ) -> dict[str, Any]:
@@ -468,6 +468,9 @@ async def run_voice_experiment(
     load_groq_env()
     groq = GroqLLMProvider(model=groq_model)
     groq.validate_configuration()
+    if rag_index is None:  # licensed default (app/rag/corpus.py), never v7.1 implicitly
+        from app.rag.corpus import active_index
+        rag_index = active_index()[0]
     rag_store = RAGStore(rag_index)
     metadata = rag_store.metadata()
     if metadata.get("embedding_model") != embedding_model:

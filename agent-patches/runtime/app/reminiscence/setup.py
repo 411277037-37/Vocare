@@ -42,7 +42,9 @@ def cloud_key_state(env_path: Path, environ=None) -> str:
 
 
 def readiness(runtime, *, env_path=None, rag_path=None, environ=None) -> dict:
-    rag_path = rag_path if rag_path is not None else PROJECT_ROOT / "data/rag/index/health_education_v7_1_c220.sqlite3"
+    if rag_path is None:  # the corpus the Agent answers from (app/rag/corpus.py), never v7.1 by default
+        from app.rag.corpus import active_index
+        rag_path = active_index()[0]
     try:
         index_present = rag_path.is_file()
     except OSError:

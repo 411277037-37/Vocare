@@ -10,14 +10,17 @@ outputs/
 eval/results/
 evaluation/results/
 external/
-# The production health-education corpus (v7.1, 62 public government pages) and its index ship with the
-# snapshot so a fresh clone answers health questions like the development Mac (see data/rag/README.md).
+# 衛教 corpus: only the openly licensed v8-clean ships (data/rag/README.md). The v7.1 pages of 臺中榮總 may not be
+# copied or redistributed without that hospital's permission, so they and the v7.1 index stay local (2026-12-02).
 !data/rag/
 data/rag/*
 !data/rag/README.md
 !data/rag/sources_v7_1.json
 !data/rag/documents_v7_1/
+!data/rag/sources_v8_clean.json
+!data/rag/documents_v8_clean/
+!data/rag/v8_clean/
 !data/rag/index/
 data/rag/index/*
-!data/rag/index/health_education_v7_1_c220.sqlite3
+!data/rag/index/health_education_v8_clean_c220.sqlite3
 

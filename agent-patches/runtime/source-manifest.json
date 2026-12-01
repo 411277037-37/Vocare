@@ -18,13 +18,13 @@
     },
     {
       "path": "app/agent/cli.py",
-      "sha256": "13df1f5c9f1aea2fd7f39d9fc63d122b1ed12ebb9edb37789d27f18a200efa7c",
-      "bytes": 15668
+      "sha256": "89390456b36d8f78413dab59743b3e2154b3881c68689c018fd9273dc9d41c6e",
+      "bytes": 15729
     },
     {
       "path": "app/agent/decision.py",
-      "sha256": "8b3dd44d89308f371012f3bfd9946b8e2e0916fd983811a3e2ed9336c7661604",
-      "bytes": 15366
+      "sha256": "2a41bf133559762ae3c2000968fa113d62427224e65cf823add43d68f779c94c",
+      "bytes": 15364
     },
     {
       "path": "app/agent/executor.py",
@@ -233,8 +233,8 @@
     },
     {
       "path": "app/conversation/agent_voice_cli.py",
-      "sha256": "4b3aefeeb15c5ab26c4e80c8b29d8830708f0eb68bdb3b1d104d0a2948a97718",
-      "bytes": 36270
+      "sha256": "7989224e824516cf1a3c082d24c3c44f41b8b49d75eed7b3c980b7a4f064f9ba",
+      "bytes": 36331
     },
     {
       "path": "app/conversation/agent_voice_pipeline.py",
@@ -348,8 +348,8 @@
     },
     {
       "path": "app/experiments/voice_experiment.py",
-      "sha256": "962b6e0d9d4c8a8edabdd5e4e2a2545ee96476964d8f419f46d36d979513dd76",
-      "bytes": 27693
+      "sha256": "259b682a0aa67004909544806c0da851581c013d119dddf81bc423924c537415",
+      "bytes": 27843
     },
     {
       "path": "app/health/__init__.py",
@@ -418,8 +418,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "6f2bb435774d90845086cbca0a3bb1d6a754c8348d913766507222818d54b210",
-      "bytes": 41793
+      "sha256": "6ca5594b76584f35d8a4c7e0bf8e1025c72850fb766b04d109504cac028b3c43",
+      "bytes": 44044
     },
     {
       "path": "app/llm/__init__.py",
@@ -588,13 +588,18 @@
     },
     {
       "path": "app/rag/cli.py",
-      "sha256": "fba11d4cc7cbf559b0eb3a691dd8569bbe415d9f32b901e7f8495bb35be75d0c",
-      "bytes": 9056
+      "sha256": "5df016eb4ffd0f9c9a7ac0ef38cfd6f2f969b9e7715531b70a3feed4568cfcd8",
+      "bytes": 9070
     },
     {
       "path": "app/rag/context.py",
-      "sha256": "c04611435e024e41be0659a3d0a3575e1dff813bed9b02137bb7c51924181f6f",
-      "bytes": 17625
+      "sha256": "f35c4f2be7cfef8102d63955bd70cf8f634801722f0e2ce9173b86cb93abaa67",
+      "bytes": 19501
+    },
+    {
+      "path": "app/rag/corpus.py",
+      "sha256": "be1f27b182c16ce2984967076ab3960a9908b1e7ef69665beed4e945e9590b0a",
+      "bytes": 3930
     },
     {
       "path": "app/rag/embedder.py",
@@ -758,8 +763,8 @@
     },
     {
       "path": "app/reminiscence/setup.py",
-      "sha256": "f843a286285e0e1e0718d7c20ec03cc46c336f72917a7ab2fcbb688591733725",
-      "bytes": 2881
+      "sha256": "b9984504b46823771d914008abf59010a0148aeae7f7209c47162fa688a605c5",
+      "bytes": 2951
     },
     {
       "path": "app/reminiscence/storage.py",
@@ -1738,8 +1743,8 @@
     },
     {
       "path": "pytest.ini",
-      "sha256": "80d0de83c7a673464e9895ba32994f105f81c29c1d7148234feb366b71486973",
-      "bytes": 45
+      "sha256": "a0835626102c457ac9557b4315a6097b2c608da8d92e03d7ea1d5cf87a2b5e88",
+      "bytes": 356
     },
     {
       "path": "requirements-companion.txt",
@@ -1940,6 +1945,11 @@
       "path": "scripts/ui_showcase/generate.py",
       "sha256": "13adf06fdd8563ca0005fd15db9eb3fac9396598b3e7a1edb1160f641f5d8897",
       "bytes": 18623
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "e3470eea0aa85dfcf94395592b573c4de9102e31fb9dc1e8799c686871845b1a",
+      "bytes": 3289
     },
     {
       "path": "tests/old_web.py",
@@ -2392,6 +2402,11 @@
       "bytes": 5811
     },
     {
+      "path": "tests/test_rag_corpus_v8_clean.py",
+      "sha256": "375770c7175b0340d9f60c30e313c256a788d0c2e5c0582cbc6b542d8155c1a9",
+      "bytes": 4607
+    },
+    {
       "path": "tests/test_rag_gating.py",
       "sha256": "6982ab3303b03ecf926d068c9c619b19c566411ac499da9b8a52e20fc9532b68",
       "bytes": 13246
@@ -2403,8 +2418,8 @@
     },
     {
       "path": "tests/test_rag_no_evidence_reply.py",
-      "sha256": "741e11bb8e254e126cbd424462081899d1555bb96313c89a7af49a3cc03e8581",
-      "bytes": 5872
+      "sha256": "0de66cebe34dd36be78fe6d25be94aa71327f1d9582aa490491526af272253a5",
+      "bytes": 7303
     },
     {
       "path": "tests/test_rag_passage_context.py",

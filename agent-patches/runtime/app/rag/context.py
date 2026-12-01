@@ -59,7 +59,9 @@ CITATION_UNVERIFIED_REPLY = "這次回覆的引用無法對上衛教來源，先
 # Topics named when nothing passes the evidence gates: (label, catalog category, a word
 # in one of that category's titles). tests/test_rag_no_evidence_reply.py checks each
 # one against the production catalog, so the list cannot promise a topic it lacks.
-NO_EVIDENCE_TOPICS = (
+# Per corpus, because the reply must not promise a topic the corpus in use lacks (app/rag/corpus.py, 2026-12-02).
+TOPICS_BY_CORPUS = {
+    "v7.1": (
     ("高血壓", "慢性病", "高血壓"), ("糖尿病", "慢性病", "糖尿病"), ("失智症", "失智", "失智"),
     ("跌倒和頭暈", "跌倒", "頭暈"), ("失眠", "睡眠", "失眠"), ("用藥安全", "用藥", "用藥"),
     ("吞嚥和嗆到", "吞嚥", "嗆咳"), ("便秘", "排便", "便秘"), ("營養飲食", "飲食", "營養"),
@@ -71,7 +73,31 @@ NO_EVIDENCE_TOPICS = (
     ("痛風", "慢性病", "痛風"), ("氣喘", "慢性病", "氣喘"), ("巴金森氏症", "慢性病", "巴金森"),
     ("帶狀皰疹（皮蛇）", "皮膚", "帶狀皰疹"), ("泌尿道感染", "泌尿", "泌尿道感染"),
     ("壓傷和臥床照顧", "居家照護", "壓力性損傷"), ("鼻胃管", "居家照護", "鼻胃管"),
-)
+),
+    # v8-clean (2026-12-02): v8's 43 openly licensed government pages; the 51 臺中榮總 pages and their topics
+    # (痛風、巴金森、鼻胃管、帶狀皰疹、氣喘、泌尿道感染、便秘按摩、假牙…) are not in it.
+    "v8-clean": (
+        ("高血壓", "慢性疾病", "血壓"), ("糖尿病和低血糖", "慢性疾病", "糖"), ("腎臟保健", "慢性疾病", "腎"),
+        ("中風預防", "慢性疾病", "中風"), ("骨質疏鬆", "慢性疾病", "骨質疏鬆"), ("用藥安全", "用藥安全", "藥"),
+        ("中風和心臟警訊", "緊急健康警訊", "中風"), ("中暑急救", "緊急健康警訊", "熱傷害"), ("跌倒預防", "跌倒與居家安全", "跌"),
+        ("失眠", "睡眠健康", "好眠"), ("吞嚥和營養", "飲食、營養及飲水", "吞嚥"), ("運動和肌力", "運動及肌少症", "動"),
+        ("情緒和憂鬱", "心理健康", "憂鬱"), ("失智症", "認知健康及失智症", "失智"), ("天熱和天冷保健", "日常生活照護", "寒流"),
+        ("長照服務", "醫療及長照資源", "長照"), ("長者量六力", "醫療及長照資源", "量六力"),
+    ),
+}
+
+
+def _active_corpus() -> str:
+    from .corpus import DEFAULT_CORPUS, active_index
+    label = active_index()[1]
+    return label if label in TOPICS_BY_CORPUS else DEFAULT_CORPUS
+
+
+ACTIVE_CORPUS = _active_corpus()
+NO_EVIDENCE_TOPICS = TOPICS_BY_CORPUS[ACTIVE_CORPUS]
+# Health questions on any of these go to health education whatever the corpus, so a topic the active corpus lacks
+# (e.g. 氣喘 under v8-clean) gets the honest no-evidence reply instead of a chat answer.
+ROUTING_TOPIC_LABELS = tuple(dict.fromkeys(label for topics in TOPICS_BY_CORPUS.values() for label, _, _ in topics))
 # The example must itself find evidence in production (eval/verify_production_rag.py checks it).
 NO_EVIDENCE_EXAMPLE = "長輩頭暈要注意什麼？"
 NO_EVIDENCE_REPLY = (

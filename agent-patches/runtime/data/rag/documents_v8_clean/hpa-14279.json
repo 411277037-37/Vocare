@@ -1,0 +1,48 @@
+{
+ "source": {
+  "source_id": "hpa-14279",
+  "title": "曾發生低血糖的糖尿病患者，平時不建議運動?",
+  "category": "慢性疾病",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=14279",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "一、低血糖指血糖濃度低於70 mg/dL，會有虛弱、嗜睡、頭暈、冒冷汗、抽筋等症狀，發生原因可能是使用過量的糖尿病藥物、服藥後未進食、吃太少或延後用餐時間、運動過度未適當補充醣類食物等。發生低血糖時可食用15公克含醣食物(如120cc 含糖飲料或果汁)緩解症狀，若15分鐘後症狀仍未改善者應立即送醫。\n二、適度的運動可以促進血液循環，降低血糖、血脂及血壓。建議每周可有至少有三天以上的運動，每周累積的運動時間至少150分鐘，可搭配不同的運動種類，例如阻力運動以增加肌耐力。\n三、建議糖友，在運動時應隨身攜帶葡萄糖粉(漿)、含糖果汁、餅乾等，萬一發生低血糖時，可以立即食用，運動前和運動後應做適當的暖身，並穿著適當的服裝與鞋襪和其它保護物，對控制糖尿病及維持體能都有幫助。\n四、血糖控制不良者(如第2型糖尿病人血糖值超過300mg/dL)，或常發生低血糖或生病時，請和專業的醫療人員討論適合自己的運動方式，才能有效控糖。",
+ "revision_date": "2026-10-06",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "82b3145c87fd523b457b939df297a9e364c66f7a481f5b6d5145c77d794ccdd4",
+ "content_raw": "一、低血糖指血糖濃度低於70 mg/dL，會有虛弱、嗜睡、頭暈、冒冷汗、抽筋等症狀，發生原因可能是使用過量的糖尿病藥物、服藥後未進食、吃太少或延後用餐時間、運動過度未適當補充醣類食物等。發生低血糖時可食用15公克含醣食物(如120cc 含糖飲料或果汁)緩解症狀，若15分鐘後症狀仍未改善者應立即送醫。\n二、適度的運動可以促進血液循環，降低血糖、血脂及血壓。建議每周可有至少有三天以上的運動，每周累積的運動時間至少150分鐘，可搭配不同的運動種類，例如阻力運動以增加肌耐力。\n三、建議糖友，在運動時應隨身攜帶葡萄糖粉(漿)、含糖果汁、餅乾等，萬一發生低血糖時，可以立即食用，運動前和運動後應做適當的暖身，並穿著適當的服裝與鞋襪和其它保護物，對控制糖尿病及維持體能都有幫助。\n四、血糖控制不良者(如第2型糖尿病人血糖值超過300mg/dL)，或常發生低血糖或生病時，請和專業的醫療人員討論適合自己的運動方式，才能有效控糖。\n參考資料: 糖尿病與我手冊\n• 上一則\n• 下一則",
+ "raw_page_sha256": "2a7d25972f2de2b0c22b52e1e2380ff4e4bc9444ddb049e4b92e8a12d7f494a0",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 26
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-14279",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=14279",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：曾發生低血糖的糖尿病患者，平時不建議運動?",
+ "published_at": "2021-08-05",
+ "updated_at": "2026-10-06",
+ "corpus_version": "v8-clean",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "頁尾另有「請勿任意轉載作商業用途」；本專題為非商業使用",
+ "derived_from": "v8"
+}

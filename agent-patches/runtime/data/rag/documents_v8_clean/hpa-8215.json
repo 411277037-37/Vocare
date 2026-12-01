@@ -1,0 +1,48 @@
+{
+ "source": {
+  "source_id": "hpa-8215",
+  "title": "糖尿病防治-控糖4招",
+  "category": "慢性疾病",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=867&pid=8215",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "糖尿病防治-控糖4招\n控糖4招\n第1招 測量糖化血色素\n第2招 定期測量血壓\n第3招 血脂檢查\n第4招 遵醫囑規律服藥\n規律運動、飲食控制及維持正常體重等健康生活型態，配合自我血糖監測及醫師指示正確用藥，可有效控制血糖，預防或減緩糖尿病併發症，如中風、心臟病、腎臟病變及眼睛病變等疾病的發生。",
+ "revision_date": "2024-11-18",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "a73ca643d8bd0d6cad6c3539ccaba39fbf7e56238eb186b054e523bdaa707626",
+ "content_raw": "糖尿病防治-控糖4招\n控糖4招\n第1招 測量糖化血色素\n第2招 定期測量血壓\n第3招 血脂檢查\n第4招 遵醫囑規律服藥\n規律運動、飲食控制及维持正常體重等健康生活型態，配合自我血糖監測及醫師指示正確用藥，可有效控制血糖，預防或減缓糖尿病併發症，如中風、心臟病、腎臟病變及眼睛病變等疾病的發生。\n• 上一則\n• 下一則",
+ "raw_page_sha256": "73b1a6d0c52956252e3dafb989314505985af4c9af30ff4c50f860fa7a72f118",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 12
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 2
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-8215",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=867&pid=8215",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：糖尿病防治-控糖4招",
+ "published_at": "2018-02-14",
+ "updated_at": "2024-11-18",
+ "corpus_version": "v8-clean",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved",
+ "license_review_note": "頁尾另有「請勿任意轉載作商業用途」；本專題為非商業使用",
+ "derived_from": "v8"
+}

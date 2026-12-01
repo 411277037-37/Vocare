@@ -45,7 +45,8 @@ from app.rag.retriever import (
     PRODUCTION_RERANKER_DTYPE, PRODUCTION_RERANKER_MAX_LENGTH,
     USE_HEALTH_RAG_RERANKER, build_health_rag_retriever,
 )
-from app.rag.storage import DEFAULT_RAG_INDEX, RAGIndexError, RAGStore
+from app.rag.corpus import active_index
+from app.rag.storage import RAGIndexError, RAGStore
 from app.reminders.storage import ReminderStore
 from app.reminders.tools import ReminderTools
 
@@ -298,7 +299,7 @@ def build_parser() -> argparse.ArgumentParser:
         parser.add_argument(f"--{name}-db", type=Path, help="explicit override; may share existing data only if you choose")
     parser.add_argument("--memory-token-budget", type=int, default=DEFAULT_MEMORY_CONTEXT_TOKEN_BUDGET)
     parser.add_argument("--memory-idle-seconds", type=float, default=DEFAULT_MEMORY_IDLE_SECONDS)
-    parser.add_argument("--rag-index", type=Path, default=DEFAULT_RAG_INDEX)
+    parser.add_argument("--rag-index", type=Path, default=active_index()[0])  # licensed default (app/rag/corpus.py)
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     parser.add_argument("--rag-device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--rag-reranker", action=argparse.BooleanOptionalAction, default=USE_HEALTH_RAG_RERANKER)

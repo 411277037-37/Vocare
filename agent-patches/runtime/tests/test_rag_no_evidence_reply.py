@@ -5,20 +5,24 @@ import json
 
 from app.agent.executor import RAG_NO_EVIDENCE_REPLY, RAG_NO_EVIDENCE_SPOKEN, AgentExecutor
 from app.agent.test_executor import FakeLLM, FakeMemoryStore, FakeRetriever, _plan
-from app.rag.context import NO_EVIDENCE_EXAMPLE, NO_EVIDENCE_TOPICS
-from app.rag.loader import DEFAULT_SOURCE_CATALOG
+from app.rag.context import ACTIVE_CORPUS, NO_EVIDENCE_EXAMPLE, NO_EVIDENCE_TOPICS, TOPICS_BY_CORPUS
+from app.rag.corpus import CATALOGS, ROOT
 from app.reminiscence.captions import reply_parts
 
 
-def catalog():
-    data = json.loads(DEFAULT_SOURCE_CATALOG.read_text(encoding="utf-8"))
+def catalog(corpus):
+    data = json.loads((ROOT / CATALOGS[corpus]).read_text(encoding="utf-8"))
     return data["sources"] if isinstance(data, dict) else data
 
 
-def test_every_named_topic_has_a_production_document():
-    sources = catalog()
-    for label, category, word in NO_EVIDENCE_TOPICS:
-        assert any(s["category"] == category and word in s["title"] for s in sources), label
+def test_every_named_topic_has_a_document_in_its_corpus():
+    # Each corpus names only its own topics (v8 lacks e.g. 痛風 and 鼻胃管, which come from the v7.1 臺中榮總 pages).
+    for corpus, topics in TOPICS_BY_CORPUS.items():
+        sources = catalog(corpus)
+        for label, category, word in topics:
+            assert any(s["category"] == category and word in s["title"] for s in sources), (corpus, label)
+    assert NO_EVIDENCE_TOPICS == TOPICS_BY_CORPUS[ACTIVE_CORPUS]
+    for label, _, _ in NO_EVIDENCE_TOPICS:
         assert label in RAG_NO_EVIDENCE_REPLY
 
 
@@ -50,7 +54,8 @@ def test_outdated_text_is_not_in_the_production_corpus():
     for path in DEFAULT_DOCUMENT_DIR.glob("*.json"):
         content = json.loads(path.read_text(encoding="utf-8"))["content"]
         assert all(f not in content for f in found), path.name
-    with sqlite3.connect(DEFAULT_RAG_INDEX) as connection:
+    # Read-only: a plain connect() created an empty production index when it was missing (2026-12-01).
+    with sqlite3.connect(f"file:{DEFAULT_RAG_INDEX}?mode=ro", uri=True) as connection:
         texts = [row[0] for row in connection.execute("SELECT content FROM rag_chunks")]
     for needle in ("0800-788-995", "3小時內迅速就醫", "5-10微克", "女性>男性", "葡萄糖胺", "推擠6~10次", "glutamine",
                    "130~139", "每天不應超過2~4g", "20≦BMI"):
@@ -92,3 +97,20 @@ def test_a_no_information_reply_gets_the_usual_no_evidence_reply_without_sources
     executor = AgentExecutor(llm=llm, memory_store=FakeMemoryStore([]), rag_retriever=FakeRetriever([_result()]))
     result = asyncio.run(executor.execute("帶狀皰疹會傳染嗎？", _plan("health_education", rag=True)))
     assert result.status == "no_evidence" and result.text == RAG_NO_EVIDENCE_REPLY and not result.sources
+
+
+def test_outdated_text_is_not_in_corpus_v8_clean():
+    """The same delete-only rules hold for the shipped, openly licensed corpus v8-clean (2026-12-02); runs everywhere."""
+    from app.rag.corpus import ROOT, V8_CLEAN_INDEX
+    from app.rag.loader import OUTDATED_TEXT
+    import sqlite3
+
+    found = [f for rules in OUTDATED_TEXT.values() for f, _ in rules]
+    for path in (ROOT / "data/rag/documents_v8_clean").glob("*.json"):
+        content = json.loads(path.read_text(encoding="utf-8"))["content"]
+        assert all(f not in content for f in found), path.name
+    with sqlite3.connect(f"file:{ROOT / V8_CLEAN_INDEX}?mode=ro", uri=True) as connection:
+        texts = [row[0] for row in connection.execute("SELECT content FROM rag_chunks")]
+    assert len(texts) == 292
+    for needle in ("0800-788-995", "3小時內迅速就醫", "5-10微克", "葡萄糖胺", "130~139", "20≦BMI"):
+        assert not any(needle in text for text in texts), needle

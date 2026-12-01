@@ -350,11 +350,32 @@ class Registry:
 
     def _arguments(self):
         from app.agent.cli import build_parser
-        from app.rag.storage import DEFAULT_RAG_INDEX
+        from app.rag.corpus import active_index  # v8-clean unless VOCARE_RAG_INDEX names another; never v7.1 by default
         return build_parser().parse_args([
-            '--rag-index', str(ROOT / DEFAULT_RAG_INDEX),
+            '--rag-index', str(active_index()[0]),
             '--data-dir', str(ROOT / 'data/integration-unused'),
         ])
+
+    def rag_status(self):
+        """The 衛教 index the sessions have actually opened, read from the files, next to the configured one."""
+        from app.rag.corpus import DEFAULT_CORPUS, active_index, index_identity
+        configured_path, configured_label = active_index()
+        opened, sessions = set(), 0
+        for stack in list(self.stacks.values()):
+            store = getattr(getattr(getattr(getattr(stack, 'session', None), 'executor', None), 'rag_retriever', None), 'store', None)
+            if getattr(store, 'path', None) is not None:
+                opened.add(Path(store.path))
+                sessions += 1
+        loaded = [index_identity(path) for path in sorted(opened)]
+        configured = index_identity(configured_path)
+        return {
+            'default_corpus': DEFAULT_CORPUS,
+            'configured': dict(configured, label=configured_label),
+            'loaded': loaded,
+            'sessions_with_index': sessions,
+            'loaded_matches_configured': all(item.get('sha256') == configured.get('sha256') for item in loaded) if loaded else None,
+            'note': '尚未有對話建立工作階段，索引會在第一次對話時開啟' if not loaded else '已載入的索引由工作階段實際開啟的檔案計算',
+        }
 
     def retrieval_models(self):
         """One embedder and reranker for every account (each session used to load its own copy)."""
@@ -366,6 +387,18 @@ class Registry:
 
     def warm_up(self):
         """Load the weights from start-up (about 14 s): the first health question waited 17 s for them (2026-11-17)."""
+        try:
+            from app.rag.corpus import DEFAULT_CORPUS, active_index, index_identity
+            identity = index_identity(active_index()[0])
+            logger.info('RAG index configured: %s sha256=%s chunks=%s', identity.get('corpus_version'),
+                        str(identity.get('sha256'))[:16], identity.get('chunks'))
+            if not identity.get('licensed'):
+                logger.warning('RAG index %s is not openly licensed and must not be redistributed (docs/HEALTH_CORPUS_LICENSE.md)',
+                               identity.get('corpus_version'))
+            elif identity.get('corpus_version') != DEFAULT_CORPUS:
+                logger.warning('RAG index in use: %s, not the default %s', identity.get('corpus_version'), DEFAULT_CORPUS)
+        except Exception:
+            logger.warning('Could not read the configured RAG index', exc_info=True)
         try:
             for model in self.retrieval_models():
                 if model is not None:
@@ -582,7 +615,7 @@ def create_app(registry=None, token=None):
 
     @app.get('/health')
     def health():
-        return {'status': 'ok', 'storage': 'postgresql'}
+        return {'status': 'ok', 'storage': 'postgresql', 'rag': registry.rag_status()}
 
     @app.post('/respond')
     async def respond(payload: Turn):
