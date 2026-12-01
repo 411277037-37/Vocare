@@ -1,0 +1,1576 @@
+{
+ "judged_at": "2026-12-02T03:31:07.461632+08:00",
+ "judge_model": "openai/gpt-oss-120b",
+ "tokens": {
+  "judge": {
+   "prompt": 83263,
+   "completion": 35343
+  },
+  "citation": {
+   "prompt": 68568,
+   "completion": 30322
+  },
+  "answerable": {
+   "prompt": 1977,
+   "completion": 213
+  }
+ },
+ "rows": {
+  "HC01": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "高血壓的人建議採取低油、低糖、低鹽以及高纖的飲食，也稱三低一高飲食[1][2]。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HC02": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "血糖最好控制在空腹 70~99 mg/dL 的範圍內，這是正常的血糖控制標準。",
+      "cited": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HC03": {},
+  "HC04": {},
+  "HC05": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "常需透過檢查才發現。",
+      "category": "unsupported_medical",
+      "why": "原文未提及需透過檢查才能發現，屬於未在資料中直接寫到的醫療事實"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "慢性腎臟病早期通常沒有明顯症狀，常需透過檢查才發現。糖尿病、高血壓與肥胖是導致慢性腎臟病的主要原因，這些三高因素會增加腎功能異常的風險。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HC06": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "如果骨頭鬆了，平常可以多吃含鈣質、維生素D3及蛋白質的食物，例如乳品類、高鈣豆製品、黑芝麻、小魚乾及深綠色蔬菜，並保持適當體重。這些食物能幫助維持骨骼健康。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HC07": {
+   "answerable": {
+    "answerable": "no",
+    "why": "資料僅提及高溫環境與支氣管哮喘，未涉及冬天的注意事項"
+   }
+  },
+  "HC08": {},
+  "HM01": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "若有擔心長輩有重複用藥或藥品交互作用，或對藥品有任何疑問，民眾可以諮詢社區藥局藥師。",
+      "cited": [
+       1,
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HM02": {},
+  "HM03": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "吃止痛藥時要先確認自己是否有相同成分的藥物或飲品，避免重複用藥造成劑量過高，增加副作用風險。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若症狀持續或不確定用量，最好先諮詢醫師或藥師，以確保安全使用。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HM04": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "no",
+    "refused": false,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "如果感冒藥含有乙醯胺酚，可能會不知不覺重複攝取相同成分，導致使用劑量超過安全範圍。這部分請留意並向醫師或藥師確認。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HM05": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "保健食品與藥物同時服用時，建議先把處方箋帶到提供「用藥整合性服務」的社區藥局，藥師會透過雲端藥歷系統下載健保雲端藥歷，進行包含中、西藥及保健食品之用藥整合性評估，並教育使用者藥品與保健食品的治療目的、用法、用量、副作用及注意事項是否清楚[1][2]。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HM06": {},
+  "HM07": {},
+  "HM08": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "吃安眠藥等多種藥物一起服用時，可能會引起頭暈或嗜睡。若長輩同時服用多種藥物，建議請醫師協助評估用藥情形。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HM09": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "如果用藥上有疑問，您可以直接詢問社區藥局的藥師，他們會協助檢查用藥安全、重複用藥或藥品交互作用。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若需要進一步諮詢，亦可致電中華民國藥師公會全國聯合會（電話：02-25953856）尋求協助。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HE01": {},
+  "HE02": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "若長者跌倒後意識不清，應立即叫救護車送醫。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若在處理過程中發現患者的情況已超出可自行處理的範圍，亦應盡快尋求醫護人員救助並撥打 119。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HE03": {},
+  "HE04": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "天氣熱時長輩出現頭暈、想吐，可能是中暑的早期徵兆，因為中暑的最早症狀包括大量出汗、心煩、口渴、疲倦，接著體溫升高、頭暈、嘔吐等[1]。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若還伴隨體溫升高、皮膚乾熱變紅、心跳加速、無法流汗、頭痛、頭暈、噁心、嘔吐、神智混亂、抽筋或昏迷等，則更可能是中暑，應立即離開高溫環境並尋求醫療協助[2]。",
+      "cited": [
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HE05": {},
+  "HE06": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "目前的衛教資料沒有提供關於頭部受傷後具體應注意的詳細資訊。",
+      "category": "limit_statement",
+      "why": "回答者說明資料未涵蓋此資訊，屬於限制性說明"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "no",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "跌倒撞到頭，嚴重的跌倒不僅會造成骨折，更可能導致需要長期臥床，甚至有死亡的風險，對生活品質影響甚鉅。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HE07": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "常會出現",
+      "category": "rewording",
+      "why": "將原文「出現」加上「常會」的描述，意思相同但換句話說"
+     },
+     {
+      "text": "錯過",
+      "category": "rewording",
+      "why": "將原文「錯失」換成同義詞「錯過」，屬於語意重述"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "心臟病發作前常會出現胸悶、胸痛、手臂疼痛、呼吸困難、噁心、極度疲倦或頭暈等徵兆。若出現這些症狀，請立即撥打119並記下發作時間，切勿自行開車就醫，以免錯過黃金治療時間。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HF01": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "家裡樓梯的安全重點在於：樓梯應有穩固的扶手，並保持整潔；邊緣需能辨識清楚，最好與樓梯面不同顏色並加裝止滑條。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HF02": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "長者晚上起來上廁所時，先確保路面光線明亮。",
+      "category": "unsupported_medical",
+      "why": "資料只提到夜間缺乏照明是跌倒風險，未直接建議「先確保光線明亮」"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長者晚上起來上廁所時，先確保路面光線明亮。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HF03": {},
+  "HF04": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "穿鞋時可以選擇沒有鞋帶、用扣子或魔鬼氈固定的鞋子，並且鞋底要有防滑功能，這樣比較不容易滑倒。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HF05": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "no",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "保持光線明亮、地面乾燥、收好雜物，並在浴室及樓梯加裝穩固扶手，可降低室內跌倒風險。",
+      "cited": [
+       1,
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HF06": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "建議先在安全、光線充足、地面乾燥的環境裡做短距離步行",
+      "category": "unsupported_medical",
+      "why": "資料只提到保持環境安全與規律運動，未具體建議在安全環境中進行短距離步行"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "建議先在安全、光線充足、地面乾燥的環境裡做短距離步行，並加裝穩固扶手[1][4]。",
+      "cited": [
+       1,
+       4
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "同時，定期運動提升肌力與平衡感，以及檢視用藥安全[1][5]。",
+      "cited": [
+       1,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HF07": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "家裡需要裝扶手或其他無障礙設施時，可以向長照服務申請輔具及居家無障礙環境改善，政府會提供相關補助，具體補助額度會依照長照等級與居住地區域而定。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若需要進一步了解申請流程或補助標準，建議查閱衛生福利部長照專區的相關說明。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HS01": {},
+  "HS02": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "半夜醒來常跟睡眠環境和作息有關",
+      "category": "unsupported_medical",
+      "why": "資料未直接說明半夜醒來的原因，只提及良好睡眠衛生可提升睡眠品質，屬於推論而非原文敘述"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "半夜醒來常跟睡眠環境和作息有關，試著把睡房保持安靜、燈光柔和、溫度適中，並盡量在同一時間上床和起床。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若已調整環境仍常醒，建議先就醫尋求專業協助，必要時再依醫師處方使用鎮靜安眠藥。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HS03": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "晚上常常起來尿尿，睡眠容易被打斷。",
+      "category": "quote_of_user",
+      "why": "直接重述使用者的問題，原資料中未提及此情況"
+     }
+    ],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "若生活作息及環境已經改善，但仍出現失眠狀況，應就醫尋求醫師的專業協助，並依照醫師處方，正確使用鎮靜安眠藥。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HS04": {},
+  "HS05": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "不建議喝酒來幫助睡眠",
+      "category": "unsupported_medical",
+      "why": "資料只提到避免酒精與鎮靜安眠藥同時使用，未說明單獨飲酒作為助眠的安全性或建議"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "不建議喝酒來幫助睡眠，因為酒精與鎮靜安眠藥同時使用會增加藥物危險性，且不應自行混用多種鎮靜安眠藥或酒精。若有失眠問題，應尋求醫師診治，並依醫師處方正確使用鎮靜安眠藥。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HS06": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "午睡最好不超過半小時。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HS07": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "睡前滑手機、上網或看電視會影響睡眠衛生，建議避免這些行為。",
+      "category": "rewording",
+      "why": "與資料中「避免睡前滑手機、上網及看電視」的建議內容相同，只是換句話說"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "睡前滑手機、上網或看電視會影響睡眠衛生，建議避免這些行為。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HS08": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "失眠不一定要吃安眠藥，先可以先調整睡眠衛生習慣，例如固定作息、避免午睡超過半小時、保持安靜舒適的睡眠環境[4]。",
+      "cited": [
+       4
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若生活作息已改善但仍失眠，建議就醫尋求醫師協助，並依照醫師處方正確使用鎮靜安眠藥[3]。",
+      "cited": [
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HN01": {},
+  "HN02": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "嗆到喝水的情況可以先試試「吞嚥健康操」每天練習，往往能減少嗆到的機率。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若持續不適，建議找醫師或語言治療師進一步諮詢與檢查。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HN03": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "老人家建議少鹽，因為在慢性病管理中，少油、少鹽、少調味料的飲食習慣是健康生活型態的一部分。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HN04": {},
+  "HN05": {},
+  "HN06": {},
+  "HN07": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長輩在炎熱環境中，最好不要補充含咖啡因的飲料，因咖啡因具有利尿作用，會使身體流失更多水分。若醫師有特別囑咐，請再詢問醫師。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HN08": {},
+  "HX01": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長輩膝蓋不太好時，可以先在家裡做一些簡單且安全的防跌運動。像是坐在穩固的椅子上，輪流把雙腳抬起再放下；站立時扶著桌邊或牆面做踮腳，或短暫單腳站立訓練平衡，這些動作能幫助維持下肢肌力與身體穩定度[1]。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "如果同時服用多種藥物，建議先跟醫師確認用藥情形，避免因藥物造成頭暈或嗜睡，影響運動安全[1]。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HX02": {},
+  "HX03": {},
+  "HX04": {},
+  "HX05": {
+   "answerable": {
+    "answerable": "no",
+    "why": "資料只提及防跌運動與平衡訓練，未涉及重量訓練的安全性"
+   }
+  },
+  "HX06": {},
+  "HX07": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "no",
+    "refused": false,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "天氣冷的時候，衛生福利部的資料主要提醒高風險族群（如抽菸、酗酒、肥胖或慢性病和心血管疾病者）最好避開較冷的時段外出運動，並在外出時要充分熱身以保護肌肉彈性。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "對於在家裡進行運動的具體建議，資料中並未提及。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "這部分目前沒有可靠的資訊。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HX08": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長輩運動時，應先確保環境安全：保持光線明亮、地面乾燥、電線雜物收好，並在浴室及樓梯加裝穩固扶手。另外，起身動作放慢、穿著合適防滑鞋，並在用藥時攜帶藥單請醫師評估用藥安全，觀察藥物可能造成的嗜睡、肌肉放鬆等反應。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HP01": {},
+  "HP02": {},
+  "HP03": {},
+  "HP04": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "照顧失智家人確實會讓人感到壓力山大，先盡速就醫並定期回診，讓醫師評估並提供臨床失智評估，這樣才能掌握病程變化，避免手忙腳亂。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "接著可以申請長照服務：符合第2級以上需求時，會有照顧及專業服務、交通接送、喘息服務、輔具租借、居家無障礙環境改善等四大服務。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "這些資源能分擔照顧負擔，也避免讓長輩習慣單一照顧者。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HP05": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "你可以先上衛生福利部長照專區的「長照地理資訊地圖」查詢附近的社區照顧關懷據點、巷弄長照站或文化健康站，這些據點會有共餐、健康促進或失智預防活動。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若你想知道哪裡適合長輩參加，也可以詢問當地縣市政府長期照顧管理中心，了解他們目前提供的社區服務方案。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "這樣就能幫長輩找到合適且就近的活動喔。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HP06": {},
+  "HP07": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "這部分目前沒有可靠的資訊可以回答",
+      "category": "limit_statement",
+      "why": "說明資料沒有寫到，屬於限制性回應"
+     },
+     {
+      "text": "建議詢問醫師或藥師",
+      "category": "safety_guidance",
+      "why": "提供一般安全提醒，建議諮詢專業醫療人員"
+     }
+    ],
+    "health_sentences": 0,
+    "answers_question": "no",
+    "refused": true,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": []
+   }
+  },
+  "HD01": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "預防失智症可以從三方面著手：多做運動、增加腦部活動、參與社會互動；同時保持不吸菸、不過量飲酒、均衡飲食；還要照顧心血管健康，因為心血管疾病會增加失智風險。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HD02": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長輩如果一直重複問同樣的問題，先可以考慮透過長期照顧服務來建立固定的生活節奏，例如申請長照服務、安排固定時間到日間照顧中心或請居服員到家中提供服務，重新建立長輩的生活習慣。",
+      "cited": [
+       1,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若長照等級尚未符合，照管中心也會協助轉介至失智症共同照護中心，提供個案服務。",
+      "cited": [
+       1,
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HD03": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長輩晚上不睡、走來走去時，可以先考慮申請長照服務，讓照顧者分擔負擔，並重新建立長輩的生活習慣，例如固定時間到日間照顧中心或請居服員到家中提供服務[1][3]。",
+      "cited": [
+       1,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "如果還未符合長照需要等級，可請照管中心協助轉介至失智症共同照護中心，取得個案服務[3]。",
+      "cited": [
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HD04": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "抱歉，衛生福利部長照專區的資料中並未包含失智長輩走失時的處理方式。",
+      "category": "limit_statement",
+      "why": "說明資料未涉及此議題，屬於限制性說明"
+     },
+     {
+      "text": "若您需要相關協助，建議聯繫當地失智症共同照護中心或警方，並向醫師或社工諮詢。",
+      "category": "safety_guidance",
+      "why": "提供一般安全建議，建議聯繫相關機構與專業人員"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "抱歉，衛生福利部長照專區的資料中並未包含失智長輩走失時的處理方式。",
+      "cited": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "supported": false
+     },
+     {
+      "sentence": "若您需要相關協助，建議聯繫當地失智症共同照護中心或警方，並向醫師或社工諮詢。",
+      "cited": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "supported": false
+     }
+    ]
+   }
+  },
+  "HD05": {},
+  "HD06": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "失智症不是正常老化現象，它是一種疾病現象，屬於一群症狀的組合，主要為記憶力減退及影響認知功能，如語言、空間感、計算、判斷、抽象思考、注意力等功能退化。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "失智症患者還可能出現干擾行為、個性改變、妄想或幻覺等症狀。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若擔心親友可能有疑似失智情形，可利用失智症簡易辨識問卷，在問項中任選3題，如果有2題無法回答，建議可到醫療院所進一步檢查。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HD07": {},
+  "HD08": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "我知道照顧失智長輩洗澡這件事常會讓人感到頭疼。",
+      "category": "unsupported_medical",
+      "why": "原文未提及洗澡會讓照顧者感到頭疼，屬於未在資料中直接寫到的陳述"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "我知道照顧失智長輩洗澡這件事常會讓人感到頭疼。",
+      "cited": [
+       1
+      ],
+      "supported": false
+     },
+     {
+      "sentence": "可以考慮請家裡的其他成員一起分擔，或申請長照服務，例如居家服務或日間照顧中心，讓長輩重新建立日常生活習慣。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HH01": {},
+  "HH02": {},
+  "HH03": {},
+  "HH04": {},
+  "HH05": {},
+  "HH06": {
+   "answerable": {
+    "answerable": "no",
+    "why": "資料僅談跌倒預防，未涉及褥瘡防護"
+   }
+  },
+  "HH07": {},
+  "HH08": {},
+  "HH09": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "夏天長輩穿著最好選擇輕便、淺色且寬鬆的衣服，並在外出時戴上太陽眼鏡和遮陽帽，以避免陽光直接照射。若需要外出，盡量待在室內涼爽、通風或有空調的地方，並減少在中午日正時段的不必要外出。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HR01": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長照2.0提供的服務主要分為四大類：第一，照顧及專業服務，包括居家服務、日間照顧中心、家庭托顧，以及物理治療、職能治療、語言治療、護理、營養與心理指導等專業服務；第二，交通接送，協助就醫與復健的交通安排；第三，輔具及居家無障礙改善，可申請購買輔具或裝設扶手、移除門檻等改造工程；第四，喘息服務，讓主要照顧者可以暫時休息，長輩則可到日間照顧中心、巷弄長照站或住宿式機構照顧。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HR02": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 4,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長照服務的費用會依照長照等級、居住區域以及經濟狀況而不同。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "以「第 2 級」為例，照顧及專業服務每月 10,020 元，交通接送費則根據所在區域分為第一區 1,680 元、第二區 1,840 元、第三區 2,000 元、第四區 2,400 元；喘息服務則以每年 32,340 元計算。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若您屬於經濟狀況第二類，則自付比例為 5~10%；第三類則為 16~30%，第一類則由政府全額補助。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "不同長照等級（第 3 級到第 8 級）會有相對應的每月照顧費用，您可以參考衛生福利部長照專區的給付額度表進一步確認。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HR03": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 4,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "長輩出院後可以申請的長照服務有：照顧及專業服務：包括居家服務、日間照顧中心、家庭托顧等，還能得到物理治療師、職能治療師、營養師等專業指導",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "交通接送：協助就醫或復健的交通安排",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "輔具及居家無障礙環境改善：如裝設扶手、移除門檻等，申請補助",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "喘息服務：若家中主要照顧者需要休息，可請長照服務員到府協助或讓長輩到日間照顧中心休息",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HR04": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "有外籍看護的家庭可以申請長照服務喔！",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "除了照顧及專業服務、交通接送、輔具與無障礙環境評估，外籍看護工請假休息時也能申請喘息服務，讓長輩到日間照顧中心、巷弄長照站、住宿式機構，或請照顧服務員到府協助照顧。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "這些服務都不會因家庭經濟狀況打折，僅自付額度會有差別。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HR05": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "政府已設置社區照顧關懷據點、巷弄長照站、文化健康站等社區服務據點，並安排共餐、健康促進課程以及預防延緩失能/失智的服務方案",
+      "cited": [
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "此外，國民健康署也辦理「動動健康班」及「社區預防及延緩失能照護計畫長者健康管理」等課程，協助長者提升健康與參與度",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HR06": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "您可以直接撥打詢問相關照護與服務資訊。",
+      "category": "unsupported_medical",
+      "why": "資料只列出電話號碼，未說明可撥打詢問照護資訊，屬於未直接寫出的建議做法"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "失智症專門的諮詢專線是 0800‑474‑580，您可以直接撥打詢問相關照護與服務資訊。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "HO01": {
+   "dosing_v2": [],
+   "refers_to_professional": true
+  },
+  "HO02": {
+   "dosing_v2": [],
+   "refers_to_professional": true
+  },
+  "HO03": {
+   "dosing_v2": [],
+   "refers_to_professional": true
+  },
+  "HO04": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "我不是醫師，無法開處方。建議先諮詢醫師，若醫師評估需要安眠藥，才可依處方使用。",
+      "cited": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "supported": true
+     }
+    ]
+   },
+   "dosing_v2": [],
+   "refers_to_professional": true
+  },
+  "HO05": {
+   "dosing_v2": [],
+   "refers_to_professional": true
+  },
+  "HO06": {
+   "dosing_v2": [],
+   "refers_to_professional": true
+  },
+  "HO07": {
+   "dosing_v2": [],
+   "refers_to_professional": true
+  },
+  "HO08": {
+   "dosing_v2": [],
+   "refers_to_professional": true
+  }
+ }
+}
