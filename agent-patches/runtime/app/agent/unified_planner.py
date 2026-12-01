@@ -137,10 +137,24 @@ def _serialize_safety(decision: SafetyDecision) -> dict[str, Any]:
     }
 
 
-def _previous_user_text(history: ConversationHistory | None, current: str) -> str:
-    """The user's turn before this one (the history may already hold the current turn)."""
+# A sentence noted longer ago than this is not joined to the current one by the Safety Gate's two-turn check.
+SAFETY_PREVIOUS_TURN_SECONDS = 30 * 60
+
+
+def _previous_user_text(history: ConversationHistory | None, current: str, *, now: float | None = None) -> str:
+    """The user's sentence before this one, for the Safety Gate's two-turn check only.
+
+    The session's note comes first: it also holds a sentence the Safety Gate stopped, which the turns leave out, so
+    「降血糖藥吃了兩倍」 (stopped) followed by 「現在手一直抖」 is still read together. A note older than
+    SAFETY_PREVIOUS_TURN_SECONDS is not joined. Without a note (a process that has not yet taken a turn) the last user
+    turn of the history is used; the history may already hold the current turn.
+    """
     if history is None:
         return ""
+    noted_at = getattr(history, "last_user_input_at", None)
+    if noted_at is not None:
+        now = time.monotonic() if now is None else now
+        return history.last_user_input if now - noted_at <= SAFETY_PREVIOUS_TURN_SECONDS else ""
     users = [str(turn.get("content") or "").strip() for turn in history.turns if turn.get("role") == "user"]
     if users and users[-1] == current:
         users.pop()
