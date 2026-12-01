@@ -186,9 +186,23 @@ jobs:
           retention-days: 7
 
   agent:
-    # The Agent (agent-patches/runtime) needs Apple's MLX, so it is tested on an Apple Silicon runner.
-    runs-on: macos-14
-    timeout-minutes: 45
+    # The Agent (agent-patches/runtime). GitHub's macOS runners are not available to this repository, so it runs on
+    # Linux without Apple's MLX: the MLX speech code is imported only when used, and its tests skip themselves.
+    # The on-device speech itself (Whisper, Kokoro) is therefore not exercised here (setup-agent.sh tries it on a Mac).
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
     defaults:
       run:
         working-directory: agent-patches/runtime
@@ -205,28 +219,28 @@ jobs:
             agent-patches/runtime/requirements-companion.txt
             agent-patches/runtime/requirements-integration.txt
             backend/requirements.txt
-      - name: Install the pinned Agent, integration and backend packages
-        run: pip install -r requirements-companion.txt -r requirements-integration.txt -r ../../backend/requirements.txt
-      - name: Disposable PostgreSQL 17 with the web schema (Alembic head)
+      - name: Install the pinned Agent packages except Apple's MLX (CPU torch)
         run: |
-          brew install postgresql@17
-          PG=$(brew --prefix postgresql@17)/bin
-          "$PG/initdb" -D "$RUNNER_TEMP/pg" -U postgres --auth=trust -E UTF8 --locale=C >/dev/null
-          "$PG/pg_ctl" -D "$RUNNER_TEMP/pg" -l "$RUNNER_TEMP/pg.log" -o "-p 55432 -k '' -c listen_addresses=127.0.0.1 -c timezone=UTC" start -w
-          "$PG/psql" -h 127.0.0.1 -p 55432 -U postgres -qc "CREATE ROLE vocare_test LOGIN NOSUPERUSER" -c "CREATE DATABASE vocare_agent_test OWNER vocare_test"
+          sudo apt-get update -qq && sudo apt-get install -y -qq libportaudio2 ffmpeg postgresql-client >/dev/null
+          grep -viE '^(mlx|mlx-audio|mlx-metal|mlx-whisper)==' requirements-companion.txt > "$RUNNER_TEMP/requirements-linux.txt"
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            -r "$RUNNER_TEMP/requirements-linux.txt" -r requirements-integration.txt -r ../../backend/requirements.txt
+      - name: Disposable database with the web schema (Alembic head), owned by a non-superuser
+        run: |
+          psql -h 127.0.0.1 -U postgres -qc "CREATE ROLE vocare_test LOGIN NOSUPERUSER" -c "CREATE DATABASE vocare_agent_test OWNER vocare_test"
           cd ../../backend
-          APP_ENV=test DATABASE_URL=postgresql+psycopg://vocare_test@127.0.0.1:55432/vocare_agent_test python -m alembic upgrade head
+          APP_ENV=test DATABASE_URL=postgresql+psycopg://vocare_test@127.0.0.1:5432/vocare_agent_test python -m alembic upgrade head
       - name: Use this workflow's test classification when the tested ref has none
         # A ref from before 2026-12-01 (e.g. demo/vocare-final) lacks tests/conftest.py; the same marks apply.
         run: |
           if [ ! -f tests/conftest.py ]; then git show "$GITHUB_SHA:agent-patches/runtime/tests/conftest.py" > tests/conftest.py; fi
       - name: Agent tests (everything except the marked legacy-page, research-data and production-corpus tests)
         env:
-          VOCARE_INTEGRATION_TEST_DATABASE_URL: postgresql://vocare_test@127.0.0.1:55432/vocare_agent_test
+          VOCARE_INTEGRATION_TEST_DATABASE_URL: postgresql://vocare_test@127.0.0.1:5432/vocare_agent_test
           HF_HUB_OFFLINE: '1'
         run: python -m pytest -q -p no:cacheprovider -m "not legacy_page and not research_data and not production_corpus" app tests
       - name: Report the tests left out and why (they need files this repository does not ship)
+        if: always()
         run: |
           python -m pytest -q -p no:cacheprovider -m "legacy_page or research_data or production_corpus" --co app tests | tail -1
           echo "See agent-patches/runtime/tests/conftest.py and docs/TEST_CLASSIFICATION.md"
-
