@@ -678,6 +678,14 @@ async def conversation_health(senior_id: int, current_user: CurrentUser, days: i
     return result
 
 
+@app.get("/api/v1/assistant/status", tags=["Assistant"])
+async def assistant_status(current_user: CurrentUser):
+    """Whether the AI companion (local or remote Agent) is usable now: mode, reachability, same database.
+    No token, URL path or database name is returned; the page uses it to say plainly why AI is unavailable."""
+    from app.agent_client import agent_status
+    return await agent_status()
+
+
 def _require_senior(user):
     # The VoCare 陪伴員 face is part of the senior's own home screen.
     if user.role != "senior":

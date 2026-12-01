@@ -157,6 +157,11 @@ class Settings:
     assistant_provider: str = os.getenv("VOCARE_ASSISTANT_PROVIDER", "openai")
     agent_url: str = os.getenv("VOCARE_AGENT_URL", "http://127.0.0.1:5187").rstrip("/")
     agent_token: str = _secret("VOCARE_AGENT_TOKEN")
+    # Remote Agent mode (2026-12-01): a shared Agent server over HTTPS; see docs/REMOTE_AGENT.md.
+    agent_ca_file: str = os.getenv("VOCARE_AGENT_CA_FILE", "").strip()
+    agent_timeout_seconds: float = float(os.getenv("VOCARE_AGENT_TIMEOUT_SECONDS", "240"))
+    agent_connect_timeout_seconds: float = float(os.getenv("VOCARE_AGENT_CONNECT_TIMEOUT_SECONDS", "5"))
+    agent_allow_http: bool = _env_bool("VOCARE_AGENT_ALLOW_HTTP", "false")
     openai_api_key: str = _secret("OPENAI_API_KEY")
     openai_base_url: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     openai_vision_model: str = os.getenv("OPENAI_VISION_MODEL", "gpt-6-astra")

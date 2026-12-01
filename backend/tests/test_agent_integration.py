@@ -23,7 +23,7 @@ def gateway(monkeypatch):
         def authorize_senior_access(self,current,senior_id,*args):
             if current.profile_id != senior_id: raise AuthorizationError('無權存取')
     monkeypatch.setattr(main,'service',Service())
-    settings=replace(main.settings,assistant_provider='agent',agent_url='http://agent.test',agent_token='synthetic-test-secret-0123456789012345')
+    settings=replace(main.settings,assistant_provider='agent',agent_url='https://agent.test',agent_token='synthetic-test-secret-0123456789012345')
     monkeypatch.setattr(main,'settings',settings);monkeypatch.setattr(agent,'settings',settings)
     calls=[]
     async def handle(request):

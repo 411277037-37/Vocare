@@ -242,7 +242,7 @@ def install_exception_handlers(app: FastAPI) -> None:
 
     async def http_exception_handler(request: Request, exc: HTTPException):
         message = exc.detail if isinstance(exc.detail, str) else "HTTP 請求失敗"
-        code = {
+        code = getattr(exc, "error_code", None) or {
             401: "unauthenticated",
             403: "forbidden",
             404: "not_found",

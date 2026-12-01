@@ -162,8 +162,8 @@ class RuntimeConfigurationTest(unittest.TestCase):
         ]
         # 2026-12-01: + GET /api/v1/assistant/adaptive (AI 自適應決策分析, senior only)
         # and POST /api/v1/assistant/requests/{request_id}/interrupted (voice barge-in report, senior only).
-        self.assertEqual(len(schema["paths"]), 95)
-        self.assertEqual(len(operations), 112)
+        self.assertEqual(len(schema["paths"]), 96)
+        self.assertEqual(len(operations), 113)
         self.assertIn("get", schema["paths"]["/api/v1/assistant/adaptive"])
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
         telemetry_operations = {

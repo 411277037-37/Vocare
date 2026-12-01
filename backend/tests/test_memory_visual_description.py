@@ -44,7 +44,7 @@ def gateway(monkeypatch):
 
     monkeypatch.setattr(main, "service", Service())
     monkeypatch.setattr(main, "memory_storage", Storage())
-    settings = replace(main.settings, assistant_provider="agent", agent_url="http://agent.test",
+    settings = replace(main.settings, assistant_provider="agent", agent_url="https://agent.test",
                        agent_token="synthetic-test-secret-0123456789012345")
     monkeypatch.setattr(main, "settings", settings); monkeypatch.setattr(agent, "settings", settings)
     calls = []
