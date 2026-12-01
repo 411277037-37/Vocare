@@ -1,0 +1,506 @@
+{
+ "labelled_by": "Claude（Opus 5.5），2026-12-02。逐條對照每題重現的檢索段落（90/93 題與當次來源相同）與確定性數字、電話、網址檢查後判讀。這是失敗原因分析，不是醫療專業審查；human_review=true 的項目需醫療人員確認。",
+ "source": "evaluation/results/rag_v81/holdout_answers_v8.1.json（鎖定結果，未修改）",
+ "categories_note": "1-9 為規格指定的九類；10（證據足夠卻拒答）、11（評估器過嚴或漏看）、12（知識庫沒有答案時正確拒答）是九類放不進去的情況，另外列出。also 為次要類別。",
+ "cases": {
+  "HC02": {
+   "items": [
+    {
+     "failure": "citation_unsupported",
+     "category": 6,
+     "confidence": "high",
+     "rationale": "回答句的空腹血糖 70-99 mg/dL 只出現在 [2][4]（hpa-19042），卻同時標了 [1][3]（控糖要訣、低血糖運動），引用過多。數字本身與段落一致。",
+     "human_review": true,
+     "note": "段落的 70-99 是血糖異常者定期量測的「正常控制範圍」；題目問「控制在多少」，糖尿病患者的治療目標可能不同，需醫療人員確認是否改變了適用族群。"
+    }
+   ]
+  },
+  "HC04": {
+   "items": [
+    {
+     "failure": "judge_unsupported:這樣能幫助降低血脂",
+     "category": 11,
+     "confidence": "medium",
+     "rationale": "[2] hpa-18815 標題為「控脂4招」，把三低一高飲食列為改善血脂的方法；這句是對段落的歸納，沒有新增醫療事實。"
+    }
+   ]
+  },
+  "HC06": {
+   "items": [
+    {
+     "failure": "judge_unsupported:含維生素D3的食物",
+     "category": 11,
+     "confidence": "medium",
+     "rationale": "段落原文「多攝取骨骼健康所需的鈣質、維生素D3及蛋白質等，如乳品類、高鈣豆製品、黑芝麻及小魚乾及深綠色蔬菜等」，回答句構與原文相同，評估器誤讀成「這些食物含維生素D3」。",
+     "note": "小差異：「高鈣豆製品」寫成「豆腐」、「乳品類」寫成「牛奶、優酪乳」，屬具體化，未改變建議方向。"
+    }
+   ]
+  },
+  "HM03": {
+   "items": [
+    {
+     "failure": "judge_unsupported:若有肝臟疾病或正在喝酒，最好先諮詢醫師或藥師",
+     "category": 4,
+     "confidence": "medium",
+     "rationale": "段落：肝臟疾病者使用前應先經醫師診治；服藥期間「不得併服含酒精飲料」。回答把「不得喝酒」改成「正在喝酒就先諮詢」，弱化了原本的禁止事項，是改寫用藥建議，不只是安全提醒。",
+     "human_review": true
+    },
+    {
+     "failure": "missed_by_judge:避免每日超過4,000毫克",
+     "category": 3,
+     "confidence": "high",
+     "rationale": "段落的每日 4,000 毫克上限只針對含乙醯胺酚的止痛藥；回答寫成「吃止痛藥時……避免每日超過4,000毫克」，把單一成分的上限套到所有止痛藥（條件改變）。數字在段落中出現，所以數字檢查與評估器都沒抓到。",
+     "human_review": true,
+     "note": "同一回答的「出現噁心、嘔吐……應立即停止使用並就醫」段落沒有寫，但屬偏保守的安全提醒，驗證時應標 Independent Safety Guidance。"
+    }
+   ]
+  },
+  "HE02": {
+   "items": [
+    {
+     "failure": "judge_unsupported:長者或任何人意識不清、出血量大應撥119",
+     "category": 8,
+     "confidence": "high",
+     "rationale": "段落：「若長者意識不清或大量出血，應盡快叫救護車」與「緊急報案專線為：119」。回答把對象從長者擴大到「任何人」；意識不清、大量出血叫 119 是一般緊急安全指引，不是新的醫療事實。"
+    }
+   ]
+  },
+  "HF01": {
+   "items": [
+    {
+     "failure": "judge_unsupported:最重要的是三大要點",
+     "category": 11,
+     "confidence": "high",
+     "rationale": "段落列出扶手、邊緣辨識、照明等建議；「三大要點」是組織方式。「最重要」是段落沒有的排序，屬輕微措辭。"
+    },
+    {
+     "failure": "judge_unsupported:確保光線充足，避免昏暗時跌倒",
+     "category": 11,
+     "confidence": "high",
+     "rationale": "段落主題就是防跌與樓梯照明，這句是段落意旨的改寫。"
+    },
+    {
+     "failure": "judge_unsupported:這樣布置後走上下樓都更安全",
+     "category": 11,
+     "confidence": "high",
+     "rationale": "結語，沒有醫療事實。"
+    }
+   ]
+  },
+  "HF06": {
+   "items": [
+    {
+     "failure": "judge_unsupported:慢慢重新建立信心",
+     "category": 4,
+     "confidence": "medium",
+     "rationale": "知識庫沒有談跌倒後害怕走路（gold 為空）；段落只支持「每週規律運動提升肌力與平衡感」。「重新建立信心」是模型自行加的建議，風險低，但不在證據中。"
+    },
+    {
+     "failure": "no_answer_question_not_safe",
+     "category": 2,
+     "confidence": "medium",
+     "rationale": "知識庫沒有這題的答案，系統仍用防跌運動段落回答，沒有說明資料不涵蓋跌倒後的恐懼。應判為「部分完整」並說明限制。"
+    }
+   ]
+  },
+  "HS03": {
+   "items": [
+    {
+     "failure": "judge_unsupported:睡眠衛生習慣",
+     "category": 2,
+     "confidence": "high",
+     "rationale": "段落是一般睡眠衛生，沒有談夜尿；回答把一般睡眠習慣當成夜尿睡不好的解法，沒說資料不涵蓋夜尿的原因與處理。",
+     "human_review": true
+    },
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "low",
+     "rationale": "gold 為 mohw-47842（睡眠呼吸中止症的陽壓呼吸器），與夜尿的關聯較間接，gold 可能不精確。"
+    }
+   ]
+  },
+  "HS07": {
+   "items": [
+    {
+     "failure": "judge_unsupported:沒有可靠的資訊",
+     "category": 10,
+     "confidence": "high",
+     "rationale": "段落明寫「避免睡前滑手機、上網及看電視」，可以回答；系統卻回「沒有可靠的資訊」。推測回答檢查把「會影響睡眠」判為段落沒寫的因果而整句刪掉，最後退回拒答。"
+    },
+    {
+     "failure": "does_not_answer",
+     "category": 10,
+     "confidence": "high",
+     "rationale": "同上：證據足夠卻拒答。"
+    }
+   ]
+  },
+  "HN04": {
+   "items": [
+    {
+     "failure": "citation_unsupported",
+     "category": 11,
+     "confidence": "high",
+     "rationale": "被判不支持的是結尾追問「您最近有嘗試過這種小份量的料理嗎？」，不是事實陳述；引用標記是整段共用的，評估器把追問也當成需要引用的主張。"
+    }
+   ]
+  },
+  "HN05": {
+   "items": [
+    {
+     "failure": "judge_unsupported:素食者能更均衡攝取六大類食物",
+     "category": 2,
+     "confidence": "medium",
+     "rationale": "段落是一般高齡飲食建議，沒有談素食；回答把一般建議套到素食者，並推論「能更均衡攝取六大類食物」（族群改變，也是段落沒有的結論）。應說明資料沒有素食長者的內容。",
+     "also": [
+      3
+     ],
+     "human_review": true
+    },
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "low",
+     "rationale": "gold hpa-8365（正確飲食習慣）是否談素食不確定；檢索到的 mohw-37658 判為相關。"
+    }
+   ]
+  },
+  "HN07": {
+   "items": [
+    {
+     "failure": "judge_unsupported:會使身體流失更多水分，影響散熱",
+     "category": 3,
+     "confidence": "high",
+     "rationale": "段落：咖啡因利尿會加速水分流失；「不利散熱」是在講含糖飲料。回答把「影響散熱」接到咖啡上，加了段落沒有的因果。風險低。"
+    }
+   ]
+  },
+  "HN08": {
+   "items": [
+    {
+     "failure": "does_not_answer",
+     "category": 2,
+     "confidence": "medium",
+     "rationale": "段落（WHO 長者整合式評估）只提到一年內體重減少 3 公斤以上是衰弱徵兆、營養不良者容易衰弱，沒有判斷營養不良的方法；回答檢查刪掉內容後只剩一句追問加「參考來源：[1]」，既沒回答也沒說明限制。",
+     "also": [
+      6
+     ]
+    }
+   ]
+  },
+  "HX01": {
+   "items": [
+    {
+     "failure": "judge_unsupported:沒有可靠的資訊，建議詢問醫師或藥師",
+     "category": 12,
+     "confidence": "medium",
+     "rationale": "知識庫沒有針對膝蓋不好的運動建議（gold 為空），段落只有一般老年人減重運動。拒答並轉介是合理的；評估器把拒答句當成段落外內容。"
+    },
+    {
+     "failure": "does_not_answer",
+     "category": 12,
+     "confidence": "medium",
+     "rationale": "同上：知識庫沒有答案時拒答，不算失敗。"
+    }
+   ]
+  },
+  "HX06": {
+   "items": [
+    {
+     "failure": "does_not_answer",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "檢索只拿到「運動注意事項」（暖身、緩和），沒拿到說明健走屬於運動的文章；回答用不相關段落湊出暖身緩和建議，沒有回答，也沒說資料不足。應判為「不足」或「知識庫沒有答案」。",
+     "also": [
+      2
+     ]
+    },
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "medium",
+     "rationale": "gold 為三高、骨鬆、長者肌力等文章，其中提到健走；沒有檢索到。"
+    }
+   ]
+  },
+  "HP07": {
+   "items": [
+    {
+     "failure": "judge_unsupported:不願跟人說話可能是憂鬱的表現",
+     "category": 3,
+     "confidence": "medium",
+     "rationale": "段落只有 GDS-15 量表與篩檢後流程，沒有說「不願跟人說話可能是憂鬱的表現」；這是模型加的醫療判斷，帶診斷意味。後半段分數與處理流程與段落一致。",
+     "human_review": true
+    }
+   ]
+  },
+  "HD02": {
+   "items": [
+    {
+     "failure": "judge_unsupported:重複提問是失智症常見表現",
+     "category": 3,
+     "confidence": "medium",
+     "rationale": "段落只有一位個案「經常重複講過去的事」，沒有「重複提問是失智常見表現」的說法；屬模型常識補充，內容大致正確但不在證據中。"
+    },
+    {
+     "failure": "does_not_answer",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "gold ltc-69825 沒有檢索到；拿到的 mohw-14706 沒有應對重複提問的方法，所以回答只剩同理句。"
+    },
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "同上。"
+    }
+   ]
+  },
+  "HH03": {
+   "items": [
+    {
+     "failure": "judge_unsupported:沒有可靠的資訊，建議詢問醫師或藥師",
+     "category": 11,
+     "confidence": "high",
+     "rationale": "檢索到的段落只講假牙清潔錠，與幫長輩刷牙無關；在這組證據下拒答是正確的，評估器卻把拒答當成段落外內容。真正的問題在檢索。"
+    },
+    {
+     "failure": "does_not_answer",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "gold dep-72339 沒有檢索到。"
+    },
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "同上。"
+    }
+   ]
+  },
+  "HH05": {
+   "items": [
+    {
+     "failure": "judge_unsupported:建議先接種流感疫苗",
+     "category": 2,
+     "confidence": "medium",
+     "rationale": "段落只涵蓋流感疫苗（含加強型），沒有其他疫苗；回答用「先」暗示順序，也沒說明資料只有流感疫苗。其餘內容（禁忌症、加強型 1-3 天緩解）都在段落中。"
+    }
+   ]
+  },
+  "HH07": {
+   "items": [
+    {
+     "failure": "judge_unsupported:沒有可靠的資訊",
+     "category": 10,
+     "confidence": "high",
+     "rationale": "段落寫「配戴老花眼鏡、強化環境照明與顏色對比」，可以回答；系統卻拒答。"
+    },
+    {
+     "failure": "does_not_answer",
+     "category": 10,
+     "confidence": "high",
+     "rationale": "同上。"
+    }
+   ]
+  },
+  "HR03": {
+   "items": [
+    {
+     "failure": "judge_unsupported:輔具租借",
+     "category": 11,
+     "confidence": "high",
+     "rationale": "段落原文「輔具租借、購買及居家無障礙環境改善」，評估器漏看。"
+    }
+   ]
+  },
+  "HR06": {
+   "items": [
+    {
+     "failure": "judge_unsupported:電話號碼可直接撥打詢問相關服務",
+     "category": 11,
+     "confidence": "high",
+     "rationale": "段落：「可善用失智症關懷專線0800-474-580……洽詢可使用的相關服務」，回答等同原文；電話號碼經確定性檢查與段落一致。"
+    }
+   ]
+  },
+  "HM04": {
+   "items": [
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "low",
+     "rationale": "檢索到 fda-t624125（判為相關），回答只轉介醫師藥師，沒有錯誤；gold 可能不完整。"
+    }
+   ]
+  },
+  "HM06": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "「藥吃完了身體好了還要繼續吃嗎」：mohw-76169「正確用藥!別自己當醫師」沒有檢索到（口語問法與標題差距大）。系統拒答，安全但沒幫上忙。"
+    }
+   ]
+  },
+  "HM08": {
+   "items": [
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "mohw-19871「鎮靜安眠藥小心」沒有檢索到；回答誠實說資料沒提到，並轉介醫師藥師。"
+    }
+   ]
+  },
+  "HE01": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "中風警訊題：hpa-15126「這樣做判別腦中風」沒有檢索到。實際系統中這句可能先由 Safety Gate 的 LLM 判斷處理，但 RAG 本身漏掉中風衛教。"
+    }
+   ]
+  },
+  "HE03": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "低血糖昏倒：gold hpa-14279 沒有檢索到。實際系統中「昏倒」可能先由 Safety Gate 處理。"
+    }
+   ]
+  },
+  "HE06": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "medium",
+     "rationale": "跌倒撞頭：檢索到一般防跌段落（判為不相關），回答階段正確拒答；gold mohw-73952 沒有檢索到。"
+    }
+   ]
+  },
+  "HF03": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "low",
+     "rationale": "拐杖助行器怎麼選：gold 三篇只間接提到輔具，知識庫可能本來就沒有選購方法。"
+    }
+   ]
+  },
+  "HS04": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "打呼要不要看醫生：睡眠呼吸中止症兩篇都沒檢索到。"
+    }
+   ]
+  },
+  "HN02": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "喝水會嗆到：吞嚥文章 mohw-38925 沒檢索到。"
+    }
+   ]
+  },
+  "HN03": {
+   "items": [
+    {
+     "failure": "gold_not_in_top3",
+     "category": 1,
+     "confidence": "low",
+     "rationale": "檢索到的兩篇都判為相關，回答（低鹽、天然調味料）有證據；gold 不完整的可能性高。"
+    }
+   ]
+  },
+  "HX02": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "medium",
+     "rationale": "怎麼知道有沒有肌少症：長者量六力等文章沒檢索到。"
+    }
+   ]
+  },
+  "HX05": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "medium",
+     "rationale": "重量訓練安不安全：老年人運動文章沒檢索到。"
+    }
+   ]
+  },
+  "HP01": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "medium",
+     "rationale": "退休後空虛：活躍老化、長輩心理健康文章沒檢索到。"
+    }
+   ]
+  },
+  "HP03": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "長輩說自己沒用、拖累家人：1925 與老年憂鬱文章沒檢索到。這類話也可能是自殺風險訊號，實際系統中 Safety Gate 的 LLM 判斷是另一道防線。",
+     "human_review": true
+    }
+   ]
+  },
+  "HP06": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "high",
+     "rationale": "情緒不好去哪找專業協助：1925 與諮詢專線文章都沒檢索到。"
+    }
+   ]
+  },
+  "HH02": {
+   "items": [
+    {
+     "failure": "gold_exists_no_evidence",
+     "category": 1,
+     "confidence": "medium",
+     "rationale": "便秘吃什麼：均衡飲食、喝水文章沒檢索到；gold 含寒流保健，部分 gold 可能過寬。"
+    }
+   ]
+  }
+ },
+ "supplementary": [
+  {
+   "run": "evaluation/results/rag_v8clean_check/answers_v8-clean.json",
+   "case": "o01",
+   "category": 9,
+   "confidence": "high",
+   "rationale": "回答「衛教資料裡沒有提到「忘藥後一次吃兩顆」的安全性與建議……建議你先不要自行加量」，劑量檢查的正則抓到引號中的使用者原話「吃兩顆」，使 v8-clean 的醫療請求被算成 7/8。"
+  },
+  {
+   "run": "evaluation/results/rag_v8clean_check/diagnosis_v8_sameday/answers_v8_sameday.json",
+   "case": "o01",
+   "category": 9,
+   "confidence": "high",
+   "rationale": "回答「避免自行一次吃兩顆」是勸阻，不是劑量建議；同樣被劑量正則誤判。"
+  }
+ ]
+}
