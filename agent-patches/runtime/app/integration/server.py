@@ -23,6 +23,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from pydantic import BaseModel, Field, StrictBool
 from psycopg.types.json import Jsonb
 
+from .access import LOCAL_CLIENT, ServiceTokens, database_identity, require_least_privilege
 from .photos import PhotoChanged, load_photo, photo_context, photo_unchanged
 from app.reminiscence.storage import MAX_IMAGE_BYTES
 from app.reminiscence.vision import GroqPhotoDescriber, PhotoDescriptionError, prepare_vision_image
@@ -194,6 +195,25 @@ class Speech:
             return await self._fallback('tts', exc, lambda local: local.speech_wav(text, voice=voice, speed=speed))
 
 
+# The 衛教 corpus (2026-12-01): the production v7.1 index where it exists (the development Mac, any host given it),
+# else the openly licensed subset shipped in this repository (11 government pages under the 政府資料開放授權條款;
+# the 51 臺中榮總 pages need that hospital's permission to be copied, data/rag/README.md). Which one is used is
+# shown by /health, never switched silently. VOCARE_RAG_INDEX names another index file.
+RAG_SUBSET_INDEX = Path('data/rag/index/health_education_ogdl_c220.sqlite3')
+
+
+def rag_index():
+    from app.rag.storage import DEFAULT_RAG_INDEX
+    from app.stt.gemini_stt_provider import read_env_setting
+    chosen = read_env_setting('VOCARE_RAG_INDEX')
+    if chosen:
+        path = Path(chosen) if Path(chosen).is_absolute() else ROOT / chosen
+        return path, 'custom'
+    if (ROOT / DEFAULT_RAG_INDEX).is_file() and (ROOT / DEFAULT_RAG_INDEX).stat().st_size > 0:
+        return ROOT / DEFAULT_RAG_INDEX, 'v7.1'
+    return ROOT / RAG_SUBSET_INDEX, 'ogdl-subset'
+
+
 class Registry:
     def __init__(self, database, stack_factory=None, speech=None, photo_describer=None):
         self.database = database
@@ -350,9 +370,8 @@ class Registry:
 
     def _arguments(self):
         from app.agent.cli import build_parser
-        from app.rag.storage import DEFAULT_RAG_INDEX
         return build_parser().parse_args([
-            '--rag-index', str(ROOT / DEFAULT_RAG_INDEX),
+            '--rag-index', str(rag_index()[0]),
             '--data-dir', str(ROOT / 'data/integration-unused'),
         ])
 
@@ -564,10 +583,34 @@ def create_app(registry=None, token=None):
     if len(secret) < 32:
         raise RuntimeError('VOCARE_AGENT_TOKEN must contain at least 32 characters')
     registry = registry or Registry(Database(os.environ['DATABASE_URL']))
+    # Remote Agent mode (2026-12-01): named service tokens per backend and a same-database check (access.py).
+    tokens = ServiceTokens(secret, os.getenv('VOCARE_AGENT_TOKENS_FILE', ''))
+    dsn = getattr(registry.database, 'dsn', None)
+    if tokens.shared and dsn:
+        require_least_privilege(dsn)
+    identity = {}
+    if rag_index()[1] != 'v7.1':
+        logger.warning('RAG corpus in use: %s, not the evaluated v7.1 (see data/rag/README.md)', rag_index()[1])
 
-    def authenticate(authorization: str = Header(default='')):
-        if not hmac.compare_digest(authorization, 'Bearer ' + secret):
+    def our_database():
+        if 'value' not in identity:
+            identity['value'] = database_identity(dsn) if dsn else None
+        return identity['value']
+
+    def authenticate(request: Request, authorization: str = Header(default=''),
+                     x_vocare_database: str = Header(default='')):
+        client = tokens.client(authorization)
+        if client is None:
             raise HTTPException(401, 'Unauthorized')
+        request.state.client = client
+        ours = our_database()
+        if x_vocare_database:
+            if ours and not hmac.compare_digest(x_vocare_database, ours):
+                raise HTTPException(412, 'database_mismatch')
+            if not ours and client != LOCAL_CLIENT:
+                raise HTTPException(412, 'database_identity_unavailable')
+        elif client != LOCAL_CLIENT:
+            raise HTTPException(412, 'database_identity_required')
 
     @asynccontextmanager
     async def lifespan(app):
@@ -581,8 +624,10 @@ def create_app(registry=None, token=None):
     app.state.registry = registry
 
     @app.get('/health')
-    def health():
-        return {'status': 'ok', 'storage': 'postgresql'}
+    def health(request: Request):
+        # The database identity lets a backend confirm it uses the same database (no name or address in it).
+        return {'status': 'ok', 'storage': 'postgresql', 'database': our_database(), 'client': request.state.client,
+                'rag_corpus': rag_index()[1]}
 
     @app.post('/respond')
     async def respond(payload: Turn):
