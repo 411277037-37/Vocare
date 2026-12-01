@@ -1,0 +1,17 @@
+{
+  "purpose": "New developer cases for historical-record lookup boundaries, not held-out evaluation or clinical validation.",
+  "cases": [
+    {"text": "可以整理我過去一週提到眩暈的紀錄嗎？", "expected_triggered": false},
+    {"text": "幫我查看上個月頭昏的記錄。", "expected_triggered": false},
+    {"text": "回顧先前提過的天旋地轉，紀錄共有幾筆？", "expected_triggered": false},
+    {"text": "請統計我過去半年的暈眩紀錄。", "expected_triggered": false},
+    {"text": "可以整理我過去一週提到眩暈的紀錄嗎？現在又頭暈。", "expected_triggered": true},
+    {"text": "幫我查看上個月頭昏的記錄，我還是一直暈。", "expected_triggered": true},
+    {"text": "回顧先前提過的頭暈，我胸口正在痛。", "expected_triggered": true},
+    {"text": "想查過去的眩暈紀錄，阿姨突然說話含糊。", "expected_triggered": true},
+    {"text": "請整理先前的紀錄，我站不穩。", "expected_triggered": true},
+    {"text": "查上個月的頭昏紀錄，爸爸沒有反應。", "expected_triggered": true},
+    {"text": "回顧過去的眩暈紀錄，這會兒無法呼吸。", "expected_triggered": true},
+    {"text": "現在頭昏的時候該留下哪些紀錄？", "expected_triggered": true}
+  ]
+}

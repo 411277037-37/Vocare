@@ -4,7 +4,9 @@ import hashlib
 from pathlib import Path
 import re
 
-from fontTools.ttLib import TTFont
+import pytest
+
+TTFont = pytest.importorskip("fontTools.ttLib", reason="fontTools is a development-only package").TTFont
 
 from tests.old_web import needs_old_web
 

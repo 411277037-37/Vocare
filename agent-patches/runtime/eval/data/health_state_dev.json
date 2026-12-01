@@ -1,0 +1,23 @@
+{
+  "purpose": "Developer regression cases, not an accuracy dataset; authored for the 2026-10-03 state-parser fix.",
+  "cases": [
+    {"text": "使用者下午覺得雙腿沒力，走到廚房就想坐下。", "state": "present"},
+    {"text": "使用者表示這幾天精神沒有之前好。", "state": "present"},
+    {"text": "使用者早起後沒有精神。", "state": "present"},
+    {"text": "使用者最近沒有胃口。", "state": "present"},
+    {"text": "使用者昨晚沒有睡好。", "state": "present"},
+    {"text": "使用者一直沒吃早餐。", "state": "present"},
+    {"text": "使用者心悸尚未改善。", "state": "present"},
+    {"text": "使用者膝蓋還沒恢復。", "state": "present"},
+    {"text": "使用者表示睡眠沒有變好。", "state": "present"},
+    {"text": "使用者說心悸的情況已經穩定。", "state": "resolved"},
+    {"text": "使用者昨天胃口恢復了。", "state": "resolved"},
+    {"text": "使用者走路疼痛已經緩解。", "state": "resolved"},
+    {"text": "使用者睡眠已經好了。", "state": "resolved"},
+    {"text": "使用者說睡眠沒有變差。", "state": "absent"},
+    {"text": "使用者並未漏服藥物。", "state": "absent"},
+    {"text": "使用者表示沒有忘記吃藥。", "state": "absent"},
+    {"text": "使用者否認最近有心悸。", "state": "absent"},
+    {"text": "使用者好像已經睡不好一陣子。", "state": "uncertain", "confidence": "low"}
+  ]
+}

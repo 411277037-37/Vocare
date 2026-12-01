@@ -1062,6 +1062,136 @@
       "bytes": 3881
     },
     {
+      "path": "eval/data/chat_advice_check_rule.md",
+      "sha256": "43ce9c588e69e13ab9ee7d2629daa1070313b876d31430e30ed8efedbf0dce7b",
+      "bytes": 3639
+    },
+    {
+      "path": "eval/data/chat_health_tip_rule.md",
+      "sha256": "354521b7ed12aee3496c734cc64bc3fdf981c3f1ca1112a32cc15bff0ecc6fc4",
+      "bytes": 2860
+    },
+    {
+      "path": "eval/data/core_router_sensory_dev_20261003.json",
+      "sha256": "22e3f776fdb7c7dfd31b1e77870e15daa1252c1c56142831c680a72a22bc8808",
+      "bytes": 1369
+    },
+    {
+      "path": "eval/data/core_safety_dev_20261003.json",
+      "sha256": "b236c7995403eebb40d807d811c68e11d0c1520a3ae94e794f04fe6b42286078",
+      "bytes": 12059
+    },
+    {
+      "path": "eval/data/core_safety_scope_dev_20261004.json",
+      "sha256": "2572db1ea9338672298ebb41000877e662cdd6eebfaaa8729912e0cba7574357",
+      "bytes": 2575
+    },
+    {
+      "path": "eval/data/health_state_dev.json",
+      "sha256": "e1f3c718f9ab35c91aaa216daaace2d92bb9f8547a8dbe91e5316551e78f6bf2",
+      "bytes": 1487
+    },
+    {
+      "path": "eval/data/loneliness_detection_rule_20261114.md",
+      "sha256": "811c627ec4341e79b70e42252aadc370a5dd3e496cdcf9cc8af91a044e72840c",
+      "bytes": 920
+    },
+    {
+      "path": "eval/data/rag_fluency_rule.md",
+      "sha256": "2eedbc0400abba9c481e40350ab194459988487ae83d99b01f08dad4d2a00f9f",
+      "bytes": 2332
+    },
+    {
+      "path": "eval/data/rag_grounding_rule.md",
+      "sha256": "022da09deacb449d1e084f00ecd90fca17ba06ed8d404fe4320dd661d4912910",
+      "bytes": 3113
+    },
+    {
+      "path": "eval/data/rag_relevance_r2_rule.md",
+      "sha256": "36e670cdcd4663adefa20b4e0e6be99d473e41b4091ebaa5a6b89b312bfbcd81",
+      "bytes": 2079
+    },
+    {
+      "path": "eval/data/rag_rewrite_followup_rule.md",
+      "sha256": "0d691accdadbc56930546b23a50489dad7f72904383fbd186cf3e36559ea7703",
+      "bytes": 2663
+    },
+    {
+      "path": "eval/data/rag_rewrite_rule.md",
+      "sha256": "8540aa6f0f544568869e574ca5b86400e3dd5d406a8aecd8296cd02ad1edd72d",
+      "bytes": 4408
+    },
+    {
+      "path": "eval/data/rag_v2_rechunk_rule.md",
+      "sha256": "d35bc9b3d0b77d3f3df87e582209ec0ab34a64253c0de93e20992e716904046a",
+      "bytes": 2473
+    },
+    {
+      "path": "eval/data/rag_v2_rerank_rule.md",
+      "sha256": "81d3fb3ee999bfb2e4fb756b61e0d4f6b884307bde58bceb86a00fe45bc497f9",
+      "bytes": 1303
+    },
+    {
+      "path": "eval/data/rag_v2_selective_rule.md",
+      "sha256": "9eafd4a70d4291619b61c78c55320a97a798ecb9aacb19c5962e125ba9a741ea",
+      "bytes": 2389
+    },
+    {
+      "path": "eval/data/rag_v4_1_hotline_rule.md",
+      "sha256": "4ac7a42baa78c5171dadc559f203f9d94ec1fbda666300fd0cbb9b6fd6632100",
+      "bytes": 2046
+    },
+    {
+      "path": "eval/data/rag_v4_2_corrections_rule.md",
+      "sha256": "0c4670a36d45b5813020a9f453f040f12ae41af6f8ed2979f24efd3f647b02e4",
+      "bytes": 3938
+    },
+    {
+      "path": "eval/data/rag_v4_3_fix_rule.md",
+      "sha256": "a86efaa6692efc1b928b5140d9e9fa952849b1c0c6e738f66a2cd62a98fdebab",
+      "bytes": 3835
+    },
+    {
+      "path": "eval/data/rag_v4_headache_rule.md",
+      "sha256": "beef3da73546ae3cd2d5f47d84079ae2b60cd1f18970ada48076fc08fe7cfd1c",
+      "bytes": 5084
+    },
+    {
+      "path": "eval/data/rag_v6_1_rule.md",
+      "sha256": "d62d2e877f0bbc7e5f732bd130919373f5a5c2649e6e0426f4c1c108c4965559",
+      "bytes": 2350
+    },
+    {
+      "path": "eval/data/rag_v6_rule.md",
+      "sha256": "a30315abf5832c04687fb36d2486fa2c50dceb1cedcd0b561de5d3b1d8051468",
+      "bytes": 3696
+    },
+    {
+      "path": "eval/data/rag_v7_1_rule.md",
+      "sha256": "5925b6bbde071d939f04e58cfd5e42b9042bd823aec92b046ced592fb4ee3fb1",
+      "bytes": 2645
+    },
+    {
+      "path": "eval/data/rag_v7_rule.md",
+      "sha256": "51cec0e56847b311e481cdc4aae686d10d397471a87cc672c3b05b9caa1a4f2a",
+      "bytes": 4463
+    },
+    {
+      "path": "eval/data/safety_cases.json",
+      "sha256": "6d849c5f821e0b713586da0db5855a5f8370a74788bee1144725aa96d7f932d2",
+      "bytes": 6291
+    },
+    {
+      "path": "eval/data/safety_heldout_cases.json",
+      "sha256": "5847b342903c253b78b250cf3875cee372d69b9bb4c07b216ee01c93a66b0a60",
+      "bytes": 6853
+    },
+    {
+      "path": "eval/data/safety_history_dev.json",
+      "sha256": "e24d2813d6f7eb38c8fa29d1cc2b26b9e22aa9a1bd061fb70ba2768a07f6e22a",
+      "bytes": 1325
+    },
+    {
       "path": "eval/everyday_judge_eval.py",
       "sha256": "e2e2c6f85b294846eb7e5a4d38fb0f558dd686ecb7d4772a9b967e73fb10625a",
       "bytes": 2657
@@ -2008,8 +2138,8 @@
     },
     {
       "path": "tests/test_heading_font.py",
-      "sha256": "9f4ab19cb388992fe5ae8a40c97e6be25cdaaee785bac5bd8ea5bb99207734e8",
-      "bytes": 2654
+      "sha256": "1b3473ce24eac0ba14a6094ee9a5597010a08c12a8f77b3ecec5cf843236e1bc",
+      "bytes": 2739
     },
     {
       "path": "tests/test_health_reply_flow_regressions.py",
