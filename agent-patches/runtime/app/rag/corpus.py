@@ -1,6 +1,6 @@
 """Which 衛教 corpus the Agent answers from (docs/HEALTH_RAG.md, docs/HEALTH_CORPUS_LICENSE.md).
 
-Since v8.1 (2026-12-01) the default is the openly licensed corpus shipped in this repository (DEFAULT_CORPUS). The
+Since 2026-12-01 the default is an openly licensed corpus shipped in this repository (DEFAULT_CORPUS). The
 v7.1 index is never chosen on its own any more, neither as the default nor as a fallback: 51 of its pages come from
 臺中榮總 and may not be copied or redistributed without permission. A host can still name any index explicitly with
 VOCARE_RAG_INDEX (e.g. to reproduce the v7.1 results); the Agent's /health then reports it and the startup log warns.
@@ -17,7 +17,9 @@ V81_INDEX = Path('data/rag/index/health_education_v8_1_c220.sqlite3')
 CATALOGS = {'v7.1': Path('data/rag/sources_v7_1.json'), 'v8': Path('data/rag/sources_v8.json'),
             'v8.1': Path('data/rag/sources_v8_1.json')}
 LICENSED = {'v8': V8_INDEX, 'v8.1': V81_INDEX}  # every page reviewed under 政府資料開放授權條款-第1版
-DEFAULT_CORPUS = 'v8.1'
+# v8, not v8.1: on the held-out set v8.1 answered more questions but its unsupported-content rate (29.0%) missed the
+# rule locked beforehand (at most v8's 22.4% + 5 points; docs/health-rag-v81/REPORT.md). VOCARE_RAG_INDEX selects v8.1.
+DEFAULT_CORPUS = 'v8'
 
 
 def corpus_label(path: Path) -> str:

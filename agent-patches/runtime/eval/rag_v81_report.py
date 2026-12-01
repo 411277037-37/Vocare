@@ -17,7 +17,8 @@ DOCS = Path('../../docs/health-rag-v81')
 TOPICS = ['慢性疾病', '跌倒與居家安全', '用藥安全', '心理健康', '緊急健康警訊', '飲食、營養及飲水', '日常生活照護', '醫療及長照資源',
           '運動及肌少症', '認知健康及失智症', '睡眠健康']
 COPY = ['corpus_stats.json', 'corpus_stats.md', 'frozen_config.json', 'diversity_dev_summary.json', 'holdout_retrieval.json',
-        'holdout_answers_v8.json', 'holdout_answers_v8.1.json', 'holdout_safety.json', 'holdout_summary.json', 'diversity_v8.json']
+        'holdout_answers_v8.json', 'holdout_answers_v8.1.json', 'holdout_safety.json', 'holdout_summary.json', 'diversity_v8.json',
+        'integration_v8.json', 'integration_v8.1.json']
 
 
 def main():

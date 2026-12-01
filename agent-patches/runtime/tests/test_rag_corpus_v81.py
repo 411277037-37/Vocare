@@ -15,12 +15,17 @@ PAGE_CODE = re.compile(r"\$\(function|history\.back|\.embed-container|\{[^}\n]{0
 
 def test_default_is_the_licensed_corpus_and_v71_is_never_chosen_implicitly(monkeypatch, tmp_path):
     monkeypatch.setattr(corpus, "_setting", lambda name: "")
-    assert DEFAULT_CORPUS in LICENSED and active_index() == (ROOT / V81_INDEX, "v8.1")
+    assert DEFAULT_CORPUS in LICENSED and active_index() == (ROOT / LICENSED[DEFAULT_CORPUS], DEFAULT_CORPUS)
     # Even on a host that holds the v7.1 index, it is not picked up without an explicit choice.
     monkeypatch.setattr(corpus, "ROOT", tmp_path)
     (tmp_path / V71_INDEX).parent.mkdir(parents=True)
     (tmp_path / V71_INDEX).write_bytes(b"not empty")
-    assert active_index() == (tmp_path / V81_INDEX, "v8.1")
+    assert active_index() == (tmp_path / LICENSED[DEFAULT_CORPUS], DEFAULT_CORPUS)
+
+
+def test_v81_is_selected_by_name(monkeypatch):
+    monkeypatch.setattr(corpus, "_setting", lambda name: str(V81_INDEX) if name == "VOCARE_RAG_INDEX" else "")
+    assert active_index() == (ROOT / V81_INDEX, "v8.1") and corpus.is_licensed("v8.1")
 
 
 def test_an_explicit_choice_is_reported_by_its_label(monkeypatch):

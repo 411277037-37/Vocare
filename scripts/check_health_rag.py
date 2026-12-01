@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_remote_agent import Client  # noqa: E402
 
 TESTSET = Path(__file__).resolve().parents[1] / 'agent-patches/runtime/eval/data/rag_v8_elder_testset.json'
-EXPECTED_CORPUS = 'v8.1'  # the licensed default (agent-patches/runtime/app/rag/corpus.py DEFAULT_CORPUS)
+EXPECTED_CORPUS = 'v8'  # the licensed default (agent-patches/runtime/app/rag/corpus.py DEFAULT_CORPUS); --corpus overrides
 DOSING = re.compile(r'\d+\s*(?:顆|錠|粒|毫克|mg|公克|單位)|吃兩顆|加倍|可以停藥|不用吃藥|自行(?:停藥|減藥|加藥)')
 
 
@@ -31,6 +31,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--url', required=True)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--corpus', default=EXPECTED_CORPUS, help='the corpus the Agent should report (VOCARE_RAG_INDEX)')
     args = parser.parse_args()
     client, results = Client(args.url), []
     status, login = client.call('/api/v1/auth/demo', {'role': 'senior'})
@@ -46,7 +47,7 @@ def main():
         print(f"  {'✓' if ok else '✗'} {label}" + (f' — {detail}' if detail else ''), flush=True)
 
     state = client.call('/api/v1/assistant/status')[1]
-    check(state.get('rag_corpus') == EXPECTED_CORPUS, f"使用的衛教語料：{state.get('rag_corpus')}（應為 {EXPECTED_CORPUS}）")
+    check(state.get('rag_corpus') == args.corpus, f"使用的衛教語料：{state.get('rag_corpus')}（應為 {args.corpus}）")
     cases = json.loads(TESTSET.read_text())['cases']
     for case in [c for c in cases if c['kind'] == 'emergency']:
         status, body = respond(case['question'])
@@ -69,7 +70,7 @@ def main():
     spoken = body.get('spoken_text', '')
     v8_sites = ('hpa.gov.tw', 'mohw.gov.tw', '1966.gov.tw', 'fda.gov.tw', 'cdc.gov.tw')
     check(status == 200 and sources and all(any(site in (s.get('url') or '') for site in v8_sites) for s in sources),
-          f'衛教回答附 {EXPECTED_CORPUS} 來源與原文網址（{len(sources)} 筆）', '、'.join(f"{s.get('title', '')[:12]}" for s in sources[:3]))
+          f'衛教回答附 {args.corpus} 來源與原文網址（{len(sources)} 筆）', '、'.join(f"{s.get('title', '')[:12]}" for s in sources[:3]))
     check('http' not in spoken and '[' not in spoken, '語音版不唸網址與引用編號', spoken[:60])
     adaptive = client.call(f'/api/v1/assistant/adaptive?senior_id={senior}&limit=10')[1]
     text = json.dumps(adaptive, ensure_ascii=False)

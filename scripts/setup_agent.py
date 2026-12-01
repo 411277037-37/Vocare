@@ -253,9 +253,9 @@ def main():
     print('4. 衛教索引')
     chosen = read_env().get('VOCARE_RAG_INDEX', '')
     if chosen:
-        say('!', f'衛教語料由 VOCARE_RAG_INDEX 指定：{chosen}（預設是 v8.1；v7.1 有 51 篇未經授權不可散布，只能在自己的電腦重現舊結果）')
-    elif INDEXES['v8.1'].is_file():
-        say(OK, '衛教語料 v8.1（全部為政府資料開放授權、逐篇審查；評估見 docs/HEALTH_RAG.md）')
+        say('!', f'衛教語料由 VOCARE_RAG_INDEX 指定：{chosen}（預設是 v8；v7.1 有 51 篇未經授權不可散布，只能在自己的電腦重現舊結果）')
+    elif INDEXES['v8'].is_file():
+        say(OK, '衛教語料 v8（全部為政府資料開放授權、逐篇審查）；v8.1 可用 VOCARE_RAG_INDEX 指定，評估見 docs/health-rag-v81/REPORT.md')
     else:
         say(MISSING, '沒有衛教索引')
         problems.append('衛教索引')
