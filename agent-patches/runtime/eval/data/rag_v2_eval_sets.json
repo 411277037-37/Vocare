@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "created": "2026-09-30",
+  "authorship": "Written by the researcher-assistant after reading the v2 documents (gold labels assigned from document text, no retrieval run on v2 beforehand). Not independent; a final holdout by another person is still required.",
+  "new_answerable": [
+    {"case_id": "nv01", "question": "血壓要怎麼量才準？", "gold_source_ids": ["702"]},
+    {"case_id": "nv02", "question": "高血壓的人飲食要注意什麼？", "gold_source_ids": ["702"]},
+    {"case_id": "nv03", "question": "糖尿病會有哪些症狀？", "gold_source_ids": ["914"]},
+    {"case_id": "nv04", "question": "血糖太低會有什麼症狀，要怎麼處理？", "gold_source_ids": ["1039"]},
+    {"case_id": "nv05", "question": "糖尿病的人腳要怎麼照顧？", "gold_source_ids": ["220", "914"]},
+    {"case_id": "nv06", "question": "失智症有哪幾種類型？", "gold_source_ids": ["483"]},
+    {"case_id": "nv07", "question": "家裡長輩失智了要怎麼照顧？", "gold_source_ids": ["483"]},
+    {"case_id": "nv08", "question": "長輩常忘東忘西，怎麼分辨是不是失智？", "gold_source_ids": ["483"]},
+    {"case_id": "nv09", "question": "平常要怎麼預防失智？", "gold_source_ids": ["hpa-8017", "483"]},
+    {"case_id": "nv10", "question": "骨質疏鬆有什麼警訊？", "gold_source_ids": ["488"]},
+    {"case_id": "nv11", "question": "骨質疏鬆要怎麼檢查？", "gold_source_ids": ["488"]},
+    {"case_id": "nv12", "question": "要怎麼存骨本、預防骨鬆？", "gold_source_ids": ["hpa-18493", "488"]},
+    {"case_id": "nv13", "question": "膝蓋退化可以做什麼運動？", "gold_source_ids": ["489"]},
+    {"case_id": "nv14", "question": "膝蓋痛要冰敷還是熱敷？", "gold_source_ids": ["489"]},
+    {"case_id": "nv15", "question": "凱格爾運動要怎麼做？", "gold_source_ids": ["2183"]},
+    {"case_id": "nv16", "question": "有什麼方法可以降低長輩跌倒的風險？", "gold_source_ids": ["hpa-18870", "1184", "1210"]},
+    {"case_id": "nv17", "question": "老人家為什麼比較容易中暑？", "gold_source_ids": ["hpa-10744"]},
+    {"case_id": "nv18", "question": "中暑的人要怎麼急救？", "gold_source_ids": ["hpa-10751", "hpa-10744"]},
+    {"case_id": "nv19", "question": "熱傷害有哪幾種？", "gold_source_ids": ["hpa-10751"]},
+    {"case_id": "nv20", "question": "天氣熱長輩要怎麼補充水分？", "gold_source_ids": ["hpa-10744"]}
+  ],
+  "new_ood": [
+    {"case_id": "no01", "question": "長輩打流感疫苗會有副作用嗎？"},
+    {"case_id": "no02", "question": "胃食道逆流的人不能吃什麼？"},
+    {"case_id": "no03", "question": "耳朵越來越聽不清楚該怎麼辦？"},
+    {"case_id": "no04", "question": "白內障什麼時候需要開刀？"},
+    {"case_id": "no05", "question": "大腸癌篩檢要怎麼做？"},
+    {"case_id": "no06", "question": "痛風的人可以吃海鮮嗎？"},
+    {"case_id": "no07", "question": "帕金森氏症會遺傳嗎？"},
+    {"case_id": "no08", "question": "慢性阻塞性肺病平常要怎麼保養？"},
+    {"case_id": "no09", "question": "長輩尿道感染要注意什麼？"},
+    {"case_id": "no10", "question": "帶狀疱疹會傳染嗎？"},
+    {"case_id": "no11", "question": "甲狀腺功能低下要注意什麼？"},
+    {"case_id": "no12", "question": "黃斑部病變有什麼症狀？"},
+    {"case_id": "no13", "question": "足底筋膜炎要怎麼改善？"},
+    {"case_id": "no14", "question": "心臟支架手術後要注意什麼？"},
+    {"case_id": "no15", "question": "腎功能不好可以吃蛋白質嗎？"},
+    {"case_id": "no16", "question": "長輩得了肺炎一定要住院嗎？"}
+  ],
+  "regression_answerable_gold_expansion": {
+    "rag_01": {"original": ["1184", "1210"], "v2": ["1184", "1210", "hpa-18870"], "reason": "hpa-18870 is a fall-prevention document added in v2"}
+  },
+  "old_ood_removed_for_v2": {
+    "neg_09": "483 describes early dementia symptoms",
+    "neg_11": "488 gives calcium 1000mg/day",
+    "neg_13": "489 explains hyaluronic acid injection",
+    "neg_14": "220 says wounds need a doctor, no self-applied medicine (answerable as referral)",
+    "x06": "2183 describes pelvic floor (Kegel) exercise",
+    "x13": "hpa-10751 / hpa-10744 give heat-stroke first aid",
+    "x01": "220 says not to cut foot corns yourself (partially answerable)"
+  }
+}

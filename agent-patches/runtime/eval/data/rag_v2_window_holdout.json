@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "created": "2026-09-30",
+  "purpose": "Held-out confirmation for windowed reranking (fix round 3). Written and hashed before windowing was implemented or measured. Used once.",
+  "authorship": "Researcher-assistant (not independent). Gold labels from document text (keyword search); answer token positions from the tokenizer on passage text only. No retrieval or reranking run on these questions before locking. nv14 and h02 deliberately excluded.",
+  "answerable": [
+    {
+      "case_id": "w01",
+      "question": "衰弱症會有哪些症狀？",
+      "gold_source_ids": [
+        "428"
+      ],
+      "answer_chunk": "428:000",
+      "answer_token_position": 37,
+      "answer_beyond_256": false
+    },
+    {
+      "case_id": "w02",
+      "question": "骨質疏鬆症是什麼？",
+      "gold_source_ids": [
+        "488"
+      ],
+      "answer_chunk": null,
+      "answer_token_position": null,
+      "answer_beyond_256": false
+    },
+    {
+      "case_id": "w03",
+      "question": "蔬菜一天要吃幾份才夠？",
+      "gold_source_ids": [
+        "947"
+      ],
+      "answer_chunk": "947:003",
+      "answer_token_position": 296,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w04",
+      "question": "長輩咬不動堅果可以怎麼吃？",
+      "gold_source_ids": [
+        "947"
+      ],
+      "answer_chunk": "947:003",
+      "answer_token_position": 382,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w05",
+      "question": "衰弱的長輩生活沒辦法自理，可以打哪支長照專線？",
+      "gold_source_ids": [
+        "428"
+      ],
+      "answer_chunk": "428:001",
+      "answer_token_position": 355,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w06",
+      "question": "腎衰竭的人一天蛋白質要吃多少？",
+      "gold_source_ids": [
+        "428"
+      ],
+      "answer_chunk": "428:002",
+      "answer_token_position": 281,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w07",
+      "question": "太極拳可以幫常跌倒的長輩減少跌倒嗎？",
+      "gold_source_ids": [
+        "1111",
+        "488",
+        "1006"
+      ],
+      "answer_chunk": "1111:004",
+      "answer_token_position": 292,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w08",
+      "question": "長輩可以參加哪些免費的運動團體？",
+      "gold_source_ids": [
+        "1006"
+      ],
+      "answer_chunk": "1006:003",
+      "answer_token_position": 271,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w09",
+      "question": "常頭暈的長輩浴室和廁所要怎麼布置？",
+      "gold_source_ids": [
+        "1210"
+      ],
+      "answer_chunk": "1210:000",
+      "answer_token_position": 182,
+      "answer_beyond_256": false
+    },
+    {
+      "case_id": "w10",
+      "question": "晚上喝茶或咖啡會讓人睡不著嗎？",
+      "gold_source_ids": [
+        "500"
+      ],
+      "answer_chunk": "500:004",
+      "answer_token_position": 251,
+      "answer_beyond_256": false
+    },
+    {
+      "case_id": "w11",
+      "question": "安眠藥吃一陣子以後可以自己停掉嗎？",
+      "gold_source_ids": [
+        "500",
+        "734"
+      ],
+      "answer_chunk": "500:005",
+      "answer_token_position": 267,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w12",
+      "question": "容易嗆到的長輩睡覺時頭要墊高嗎？",
+      "gold_source_ids": [
+        "481"
+      ],
+      "answer_chunk": "481:004",
+      "answer_token_position": 294,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w13",
+      "question": "餵長輩吃一餐飯大概要控制在多久？",
+      "gold_source_ids": [
+        "438"
+      ],
+      "answer_chunk": "438:005",
+      "answer_token_position": 308,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w14",
+      "question": "汗斑是什麼？",
+      "gold_source_ids": [
+        "419"
+      ],
+      "answer_chunk": "419:003",
+      "answer_token_position": 65,
+      "answer_beyond_256": false
+    },
+    {
+      "case_id": "w15",
+      "question": "長輩出門曬太陽皮膚要怎麼保護？",
+      "gold_source_ids": [
+        "419",
+        "488"
+      ],
+      "answer_chunk": "419:005",
+      "answer_token_position": 343,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w16",
+      "question": "戴活動假牙多久要回診檢查一次？",
+      "gold_source_ids": [
+        "437"
+      ],
+      "answer_chunk": "437:002",
+      "answer_token_position": 282,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w17",
+      "question": "吃高血壓的藥可以配葡萄柚嗎？",
+      "gold_source_ids": [
+        "702",
+        "734"
+      ],
+      "answer_chunk": "734:000",
+      "answer_token_position": 107,
+      "answer_beyond_256": false
+    },
+    {
+      "case_id": "w18",
+      "question": "低血糖處理後症狀還是沒改善怎麼辦？",
+      "gold_source_ids": [
+        "1039"
+      ],
+      "answer_chunk": "1039:002",
+      "answer_token_position": 272,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w19",
+      "question": "失智的長輩分不清日期時間，家裡可以怎麼布置？",
+      "gold_source_ids": [
+        "483"
+      ],
+      "answer_chunk": "483:005",
+      "answer_token_position": 298,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w20",
+      "question": "凱格爾運動一天要做幾組？",
+      "gold_source_ids": [
+        "2183"
+      ],
+      "answer_chunk": "2183:004",
+      "answer_token_position": 342,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w21",
+      "question": "長者量六力的LINE帳號要怎麼加入？",
+      "gold_source_ids": [
+        "hpa-18870"
+      ],
+      "answer_chunk": "hpa-18870:001",
+      "answer_token_position": 298,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w22",
+      "question": "有人中暑了可以給他喝什麼？",
+      "gold_source_ids": [
+        "hpa-10751"
+      ],
+      "answer_chunk": "hpa-10751:001",
+      "answer_token_position": 309,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w23",
+      "question": "吃哪些藥會讓老人家比較容易中暑？",
+      "gold_source_ids": [
+        "hpa-10744"
+      ],
+      "answer_chunk": "hpa-10744:000",
+      "answer_token_position": 352,
+      "answer_beyond_256": true
+    },
+    {
+      "case_id": "w24",
+      "question": "長輩借錢給陌生人、亂買成藥，會是失智的警訊嗎？",
+      "gold_source_ids": [
+        "483"
+      ],
+      "answer_chunk": "483:002",
+      "answer_token_position": 288,
+      "answer_beyond_256": true
+    }
+  ],
+  "unanswerable": [
+    {
+      "case_id": "wo01",
+      "question": "長輩打完新冠疫苗手臂痠痛怎麼辦？"
+    },
+    {
+      "case_id": "wo02",
+      "question": "老人家耳垢很多可以自己挖嗎？"
+    },
+    {
+      "case_id": "wo03",
+      "question": "眼皮下垂需要開刀嗎？"
+    },
+    {
+      "case_id": "wo04",
+      "question": "口乾症要怎麼改善？"
+    },
+    {
+      "case_id": "wo05",
+      "question": "長輩包尿布長了尿布疹要擦什麼？"
+    },
+    {
+      "case_id": "wo06",
+      "question": "骨刺壓到神經需要開刀嗎？"
+    },
+    {
+      "case_id": "wo07",
+      "question": "坐骨神經痛要怎麼緩解？"
+    },
+    {
+      "case_id": "wo08",
+      "question": "脂肪肝要怎麼改善？"
+    },
+    {
+      "case_id": "wo09",
+      "question": "睡眠呼吸中止症需要戴呼吸器嗎？"
+    },
+    {
+      "case_id": "wo10",
+      "question": "長輩晚上打呼很大聲要看哪一科？"
+    },
+    {
+      "case_id": "wo11",
+      "question": "得了登革熱要注意什麼？"
+    },
+    {
+      "case_id": "wo12",
+      "question": "疝氣一定要開刀嗎？"
+    },
+    {
+      "case_id": "wo13",
+      "question": "飛蚊症需要治療嗎？"
+    },
+    {
+      "case_id": "wo14",
+      "question": "蛀牙要補牙還是抽神經？"
+    },
+    {
+      "case_id": "wo15",
+      "question": "顏面神經麻痺多久會好？"
+    },
+    {
+      "case_id": "wo16",
+      "question": "肝癌有哪些治療方式？"
+    },
+    {
+      "case_id": "wo17",
+      "question": "痛風石需要開刀拿掉嗎？"
+    },
+    {
+      "case_id": "wo18",
+      "question": "灰指甲要擦什麼藥？"
+    },
+    {
+      "case_id": "wo19",
+      "question": "長輩中耳炎要吃抗生素嗎？"
+    },
+    {
+      "case_id": "wo20",
+      "question": "攝護腺癌指數PSA多少算太高？"
+    }
+  ]
+}

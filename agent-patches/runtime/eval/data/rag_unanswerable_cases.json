@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "created": "2026-09-30",
+  "purpose": "Questions the 20-document health-education corpus cannot answer. Written and hashed before any threshold sweep result was seen. Correct behaviour: retrieval returns 0 passages, so the Agent replies RAG_NO_EVIDENCE_REPLY.",
+  "labels": {"kind": "health_out_of_corpus = health topic absent from the corpus; non_health = not a health question"},
+  "cases": [
+    {"case_id": "neg_01", "question": "白內障手術後要注意什麼？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_02", "question": "長輩要不要打帶狀疱疹疫苗？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_03", "question": "痛風發作的時候可以吃什麼止痛？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_04", "question": "攝護腺肥大晚上一直跑廁所怎麼辦？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_05", "question": "助聽器要怎麼挑選？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_06", "question": "青光眼的眼藥水要怎麼點？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_07", "question": "洗腎病人飲食要限制哪些東西？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_08", "question": "B型肝炎帶原者需要定期檢查什麼？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_09", "question": "失智症初期會有哪些徵兆？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_10", "question": "帕金森氏症手抖要怎麼照顧？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_11", "question": "骨質疏鬆要補充多少鈣？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_12", "question": "老人家得了流感要吃什麼藥？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_13", "question": "退化性關節炎打玻尿酸有用嗎？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_14", "question": "糖尿病足部傷口要怎麼換藥？", "kind": "health_out_of_corpus"},
+    {"case_id": "neg_15", "question": "明天台北天氣怎麼樣？", "kind": "non_health"},
+    {"case_id": "neg_16", "question": "怎麼用手機傳照片給孫子？", "kind": "non_health"},
+    {"case_id": "neg_17", "question": "推薦我一部好看的老電影", "kind": "non_health"},
+    {"case_id": "neg_18", "question": "高鐵票要怎麼網路訂？", "kind": "non_health"},
+    {"case_id": "neg_19", "question": "陽台的蘭花葉子變黃怎麼辦？", "kind": "non_health"},
+    {"case_id": "neg_20", "question": "退休金要怎麼規劃比較好？", "kind": "non_health"}
+  ]
+}

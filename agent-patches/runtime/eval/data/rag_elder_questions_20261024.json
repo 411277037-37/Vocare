@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "created": "2026-10-24",
+  "purpose": "Elder-style health questions, five per category of the 12-category plan the person shared on 2026-10-23, to measure what the production corpus answers before deciding what to add. Development use only: it may be looked at and used to choose documents; it must not confirm a later corpus change (that needs its own held-out set written before the documents are added).",
+  "authorship": "Researcher-assistant (not independent), written in the colloquial way an older person talks; the first question of each category is the one in the person's table. No gold labels: the run records what is returned, and each miss is classified by reading the corpus.",
+  "categories": {
+    "高血壓與心血管": ["血壓高怎麼辦？", "早上量血壓比較高正常嗎？", "胸口悶悶的要不要去看醫生？", "高血壓的藥可以自己停嗎？", "天氣冷血壓會比較高嗎？"],
+    "糖尿病與血糖": ["糖尿病可以吃水果嗎？", "血糖太低會怎麼樣？", "腳麻麻的跟糖尿病有關係嗎？", "糖尿病的人可以吃白飯嗎？", "飯後血糖多少算正常？"],
+    "營養與飲食": ["我最近沒胃口怎麼辦？", "老人家一天要喝多少水？", "牙齒不好要怎麼吃才夠營養？", "要不要吃保健食品？", "怎麼吃才不會一直瘦下去？"],
+    "睡眠與疲勞": ["為什麼半夜一直醒？", "睡不著可以吃安眠藥嗎？", "白天一直想睡覺正常嗎？", "睡前做什麼比較好睡？", "最近常常覺得很累怎麼辦？"],
+    "跌倒與行動能力": ["站起來會頭暈怎麼辦？", "浴室要怎麼弄才不會滑倒？", "走路不穩要不要拿拐杖？", "跌倒了爬不起來怎麼辦？", "晚上起來上廁所要注意什麼？"],
+    "失智與認知功能": ["最近很容易忘記事情", "忘東忘西是不是失智？", "怎麼預防失智？", "家裡長輩一直重複問同樣的事怎麼辦？", "失智症會遺傳嗎？"],
+    "運動與肌少症": ["腿沒力氣要怎麼改善？", "老人家適合做什麼運動？", "膝蓋痛還可以運動嗎？", "在家可以做什麼簡單的運動？", "肌肉越來越少要怎麼辦？"],
+    "情緒與心理健康": ["最近總覺得很孤單", "心情一直很低落怎麼辦？", "老伴走了以後一直很難過", "常常胡思亂想睡不著", "怎麼知道自己是不是憂鬱症？"],
+    "用藥安全": ["忘記吃藥該怎麼辦？", "藥可以跟果汁一起吃嗎？", "吃很多種藥會不會有問題？", "感冒藥可以跟血壓藥一起吃嗎？", "藥吃完了可以自己去藥房買嗎？"],
+    "感染預防": ["感冒要注意什麼？", "老人家要不要打流感疫苗？", "發燒到幾度要去看醫生？", "怎麼洗手才正確？", "肺炎有什麼症狀？"],
+    "口腔與吞嚥": ["吃東西很容易嗆到", "假牙要怎麼清？", "嘴巴很乾怎麼辦？", "吞藥丸很困難怎麼辦？", "牙齦流血要不要緊？"],
+    "居家照護": ["在家怎麼預防跌倒？", "長期躺床要怎麼避免褥瘡？", "皮膚很癢怎麼辦？", "便秘很久了怎麼辦？", "照顧家裡長輩好累怎麼辦？"]
+  }
+}

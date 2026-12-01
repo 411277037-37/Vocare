@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "cases": [
+    {"case_id": "rag_01", "question": "長輩要怎麼預防跌倒？", "gold_source_ids": ["1184", "1210"]},
+    {"case_id": "rag_02", "question": "長輩頭暈時要注意什麼？", "gold_source_ids": ["1210"]},
+    {"case_id": "rag_03", "question": "高齡者用藥安全要注意哪些事？", "gold_source_ids": ["734"]},
+    {"case_id": "rag_04", "question": "老年人睡不著平常可以怎麼做？", "gold_source_ids": ["500"]},
+    {"case_id": "rag_05", "question": "長輩容易嗆到怎麼預防？", "gold_source_ids": ["481", "438"]},
+    {"case_id": "rag_06", "question": "吞嚥復健訓練有哪些方式？", "gold_source_ids": ["438"]},
+    {"case_id": "rag_07", "question": "長輩便秘要如何改善？", "gold_source_ids": ["1087", "931"]},
+    {"case_id": "rag_08", "question": "便秘可以按哪些穴位？", "gold_source_ids": ["931"]},
+    {"case_id": "rag_09", "question": "假牙的佩戴和清潔要注意什麼？", "gold_source_ids": ["437", "1185"]},
+    {"case_id": "rag_10", "question": "高齡者要怎麼保養口腔？", "gold_source_ids": ["1185"]},
+    {"case_id": "rag_11", "question": "老人家的皮膚平常怎麼照顧？", "gold_source_ids": ["419"]},
+    {"case_id": "rag_12", "question": "樂齡飲食要怎麼吃才均衡？", "gold_source_ids": ["947"]},
+    {"case_id": "rag_13", "question": "什麼是老年衰弱症？", "gold_source_ids": ["428"]},
+    {"case_id": "rag_14", "question": "怎麼認識和預防肌少症？", "gold_source_ids": ["1111"]},
+    {"case_id": "rag_15", "question": "高齡長輩在家可以做什麼運動？", "gold_source_ids": ["1006"]},
+    {"case_id": "rag_16", "question": "呼吸肌力可以怎麼訓練？", "gold_source_ids": ["1007"]},
+    {"case_id": "rag_17", "question": "如何關心高齡者的情緒和憂鬱？", "gold_source_ids": ["733", "2386"]},
+    {"case_id": "rag_18", "question": "出現臉歪、手無力、說話不清怎麼辦？", "gold_source_ids": ["hpa-15126", "mohw-85748"]}
+  ]
+}

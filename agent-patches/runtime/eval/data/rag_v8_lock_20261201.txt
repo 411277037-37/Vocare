@@ -1,0 +1,4 @@
+68cd4362f84f365811c76337f78c822a656e822f401b3623de0eee2da6a569f5  eval/data/rag_v8_rule.md
+2dc17b5a8d2c9375445802de9fb9245244880eefbcaca09dc15a83615ae29c17  eval/data/rag_v8_elder_testset.json
+4e9edc1059355a90b7fda9e4a1682e7605d3e515f56b489b46d431f0e3d17e08  eval/data/rag_v8_elder_gold.json
+locked_at 2026-12-01T08:32:44Z

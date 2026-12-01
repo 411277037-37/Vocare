@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "created": "2026-09-30",
+  "purpose": "Held-out confirmation set for the RAG score floor/margin choice. Written and hashed before the dev grid search; used once, only to confirm the dev choice under the pre-registered rule in eval/data/rag_threshold_selection_rule.md.",
+  "answerable": [
+    {"case_id": "v01", "question": "吃藥可以配牛奶或咖啡嗎？", "gold_source_ids": ["734"]},
+    {"case_id": "v02", "question": "活動假牙晚上睡覺要拿下來嗎？", "gold_source_ids": ["437"]},
+    {"case_id": "v03", "question": "小腿圍多少算太細，可能有肌少症？", "gold_source_ids": ["1111"]},
+    {"case_id": "v04", "question": "衰弱症可以用哪些問題自我檢查？", "gold_source_ids": ["428"]},
+    {"case_id": "v05", "question": "老人家游泳要注意什麼？", "gold_source_ids": ["1006"]},
+    {"case_id": "v06", "question": "做呼吸運動時吐氣要多久？", "gold_source_ids": ["1007"]},
+    {"case_id": "v07", "question": "長輩吃飯噎到可以用哈姆立克法嗎？", "gold_source_ids": ["481"]},
+    {"case_id": "v08", "question": "失眠有哪幾種類型？", "gold_source_ids": ["500"]},
+    {"case_id": "v09", "question": "老人家皮膚一直很癢是什麼原因？", "gold_source_ids": ["419"]},
+    {"case_id": "v10", "question": "從大便的形狀可以看出什麼？", "gold_source_ids": ["931"]},
+    {"case_id": "v11", "question": "老人想自殺前會有哪些警訊？", "gold_source_ids": ["733"]},
+    {"case_id": "v12", "question": "老年憂鬱症吃藥要多久才會有效？", "gold_source_ids": ["2386"]},
+    {"case_id": "v13", "question": "牙齒不好的長輩吃東西要怎麼顧營養？", "gold_source_ids": ["947", "437"]},
+    {"case_id": "v14", "question": "天氣冷的時候長輩早上出門運動要注意什麼？", "gold_source_ids": ["mohw-85748"]},
+    {"case_id": "v15", "question": "頭暈和眩暈有什麼不一樣？", "gold_source_ids": ["1210"]},
+    {"case_id": "v16", "question": "住院的長輩要怎麼預防跌倒？", "gold_source_ids": ["1184"]},
+    {"case_id": "v17", "question": "吞嚥不好的長輩可以做哪些口部運動？", "gold_source_ids": ["438"]},
+    {"case_id": "v18", "question": "口腔破皮潰瘍的時候要怎麼清潔？", "gold_source_ids": ["1185"]}
+  ],
+  "unanswerable": [
+    {"case_id": "x01", "question": "腳底長雞眼要怎麼處理？"},
+    {"case_id": "x02", "question": "耳鳴一直嗡嗡叫要看哪一科？"},
+    {"case_id": "x03", "question": "眼睛乾澀要點哪一種人工淚液？"},
+    {"case_id": "x04", "question": "膝蓋置換手術後多久可以走路？"},
+    {"case_id": "x05", "question": "肺炎鏈球菌疫苗要打幾劑？"},
+    {"case_id": "x06", "question": "長輩尿失禁可以做什麼運動改善？"},
+    {"case_id": "x07", "question": "甲狀腺結節需要開刀嗎？"},
+    {"case_id": "x08", "question": "胃食道逆流晚上睡覺要怎麼躺？"},
+    {"case_id": "x09", "question": "心律不整要不要裝心臟節律器？"},
+    {"case_id": "x10", "question": "靜脈曲張需要穿彈性襪嗎？"},
+    {"case_id": "x11", "question": "C型肝炎現在可以根治嗎？"},
+    {"case_id": "x12", "question": "腎結石發作要多喝水嗎？"},
+    {"case_id": "x13", "question": "老人家中暑要怎麼急救？"},
+    {"case_id": "x14", "question": "痔瘡出血要擦什麼藥？"},
+    {"case_id": "x15", "question": "老花眼要配多少度的眼鏡？"},
+    {"case_id": "x16", "question": "蜂窩性組織炎一定要吃抗生素嗎？"}
+  ]
+}
