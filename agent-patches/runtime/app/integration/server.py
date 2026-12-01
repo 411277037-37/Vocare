@@ -112,22 +112,25 @@ class MemoryChange(BaseModel):
 class _OnDeviceSpeech:
     """MLX Whisper and Kokoro on this Mac: the fallback when the cloud voices fail (2026-12-01, Gemini TTS 429).
 
-    The providers are built up front, so the shared runtime code uses them whatever the configured mode says."""
+    The providers are built up front, so the shared runtime code uses them whatever the configured mode says.
+    The MLX calls are serialized by `serial`; `audio_lock` is the shared code's own lock, which it takes only in
+    local mode. One lock for both deadlocked whenever the mode was local (2026-12-01, found by setup-agent.sh)."""
     def __init__(self):
         self.voice_enabled = True
+        self.serial = asyncio.Lock()
         self.audio_lock = asyncio.Lock()
         self.recognizer = self.tts = None
 
     async def transcribe(self, data, media_type):
         from app.reminiscence.runtime import AlbumRuntime
-        async with self.audio_lock:
+        async with self.serial:
             if self.recognizer is None:
                 self.recognizer = AlbumRuntime._build_recognizer('local')
             return await AlbumRuntime.transcribe(self, data, media_type)
 
     async def speech_wav(self, text, voice=None, speed=None):
         from app.reminiscence.runtime import AlbumRuntime
-        async with self.audio_lock:
+        async with self.serial:
             if self.tts is None:
                 self.tts = AlbumRuntime._build_tts('local')
             return await AlbumRuntime.speech_wav(self, text, speed=speed, voice=voice)

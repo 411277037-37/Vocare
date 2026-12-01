@@ -418,8 +418,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "f4521e3df99ff44f9c8d72777bc5ee092fad34e168443791a3891ccffd37e325",
-      "bytes": 41539
+      "sha256": "6f2bb435774d90845086cbca0a3bb1d6a754c8348d913766507222818d54b210",
+      "bytes": 41793
     },
     {
       "path": "app/llm/__init__.py",
@@ -2578,8 +2578,8 @@
     },
     {
       "path": "tests/test_speech_fallback.py",
-      "sha256": "619b11aa77a01f036d8c865a21adc1a86d4f5283df3cd7f3f58bf0c3c91f2056",
-      "bytes": 2237
+      "sha256": "a055073a343b3d2f8bcbb588c8b160c6bee8a94839c10b035e1bc571c56d4c27",
+      "bytes": 2829
     },
     {
       "path": "tests/test_story_library.py",

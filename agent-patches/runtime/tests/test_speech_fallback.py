@@ -49,3 +49,20 @@ def test_speech_recognition_falls_back_but_not_for_a_bad_recording(cloud):
     speech.cloud_paused_until["stt"] = 0.0
     with pytest.raises(ValueError):
         asyncio.run(speech.transcribe(b"silence", "audio/wav"))   # nothing heard: no fallback, same message
+
+
+def test_on_device_voices_do_not_deadlock_in_local_mode(monkeypatch):
+    """The shared code takes audio_lock in local mode; the on-device wrapper must not already hold it."""
+    monkeypatch.setattr(runtime, "speech_provider_mode", lambda kind: "local")
+
+    class Voice:
+        async def synthesize_wav_bytes(self, text, voice=None, speed=None):
+            return b"RIFF-local", None
+
+    local = _OnDeviceSpeech()
+    local.tts = Voice()
+
+    async def run():
+        return await asyncio.wait_for(local.speech_wav("你好"), timeout=2)
+
+    assert asyncio.run(run()) == b"RIFF-local"
