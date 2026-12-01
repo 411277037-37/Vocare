@@ -18,8 +18,8 @@
     },
     {
       "path": "app/agent/cli.py",
-      "sha256": "89390456b36d8f78413dab59743b3e2154b3881c68689c018fd9273dc9d41c6e",
-      "bytes": 15729
+      "sha256": "3263233ddedb97103271d10a2bb456501c30dc72665f47fd8ce089aa6a6c42d3",
+      "bytes": 16080
     },
     {
       "path": "app/agent/decision.py",
@@ -58,8 +58,8 @@
     },
     {
       "path": "app/agent/service.py",
-      "sha256": "2fdcb5ba90600d94d391867ecc3470aefb92df0377d7fd3e946a4974a8ce923e",
-      "bytes": 10344
+      "sha256": "7ba01a7d2c843d7470fe296c1d24d189dfcda31b7cedd6322b8b6318656c25fb",
+      "bytes": 10611
     },
     {
       "path": "app/agent/test_decision.py",
@@ -418,8 +418,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "97dab5210e7e6754e9ce9b3450caeaebfc20985cea0d1a8f76e9a91fe452324e",
-      "bytes": 46103
+      "sha256": "56aa440a7d43976e91f1174f5511c9834550bc3ecb2986c897eade9d8c1b07d4",
+      "bytes": 46360
     },
     {
       "path": "app/llm/__init__.py",
@@ -608,8 +608,8 @@
     },
     {
       "path": "app/rag/evidence.py",
-      "sha256": "470f093adad6362f67834b1594c7535b5c8b4caf8a862beae14c57aa441cea38",
-      "bytes": 29457
+      "sha256": "4a6a4c657827ce94f8fe6043a2411ff5da018c6a2efc6c03b392e7d1b0a2000f",
+      "bytes": 30651
     },
     {
       "path": "app/rag/grounding.py",
@@ -2418,8 +2418,8 @@
     },
     {
       "path": "tests/test_rag_evidence_v82.py",
-      "sha256": "49bfd412f17fc33769b163f2de27f20a6770831d14e50e0ff0f85eec06e664d9",
-      "bytes": 14197
+      "sha256": "49ecf736ceb6dc971f143a1ec7d106322476da7b3651bbe3a9992bb1640b7800",
+      "bytes": 15118
     },
     {
       "path": "tests/test_rag_gating.py",

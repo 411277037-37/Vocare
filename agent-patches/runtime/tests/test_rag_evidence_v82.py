@@ -234,3 +234,16 @@ def test_the_section_heading_counts_as_evidence():
     client = FakeJSONClient({"claims": [{"n": 1, "label": "supported", "passages": [1], "reason": ""}]})
     verified = AnswerVerifier(client)("血糖要控制在多少？", [result], "空腹血糖正常範圍是 70-99 mg/dL[1]。")
     assert verified.claims[0].label == "supported" and "70-99mg/dL" in client.calls[0]["messages"][1]["content"]
+
+
+def test_the_production_switch_is_off_unless_a_passing_configuration_is_named(monkeypatch):
+    from app.rag import corpus, evidence
+    monkeypatch.setattr(corpus, "_setting", lambda name: "")
+    assert evidence.generation_setting() == "" and evidence.production_parts(object(), "") == {}
+    monkeypatch.setattr(corpus, "_setting", lambda name: "v8.2-X")
+    assert evidence.generation_setting() == ""                      # an unknown name keeps production
+    monkeypatch.setattr(corpus, "_setting", lambda name: "v8.2-F")
+    parts = evidence.production_parts(object(), evidence.generation_setting())
+    assert parts["rag_answer_check"] is None and parts["rag_system_prompt"] is None
+    assert isinstance(parts["rag_evidence_gate"], EvidenceGate) and isinstance(parts["rag_answer_verifier"], AnswerVerifier)
+    assert evidence.production_parts(object(), "v8.2-E")["rag_system_prompt"] == RAG_SYSTEM_PROMPT_V82

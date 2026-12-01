@@ -128,6 +128,12 @@ async def build_text_stack(args: argparse.Namespace, *, memory_store=None, remin
                 HealthTrendProvider(health_store if health_store is not None else HealthObservationStore(store.db_path)),
                 device_health,
             )
+        # v8.2 answer generation only when VOCARE_RAG_GENERATION names a configuration (app/rag/evidence.py).
+        from app.rag.evidence import generation_setting, production_parts
+        v82 = production_parts(client, generation_setting()) if rag is not None else {}
+        rag_check = {"rag_answer_check": GroundingCheck(client) if args.rag_answer_check else None,
+                     "rag_answer_rewrite": args.rag_answer_rewrite}
+        rag_check.update(v82)
         executor = build_agent_executor(
             llm=CompleteTextReplyProvider(groq), memory_store=store, rag_retriever=rag,
             health_state_provider=health_state,
@@ -138,8 +144,7 @@ async def build_text_stack(args: argparse.Namespace, *, memory_store=None, remin
             life_story_retriever=MemorySemanticRetriever(embedder),
             memory_token_budget=args.memory_token_budget,
             rag_query_rewriter=HealthQueryRewriter(client, model=args.model) if args.rag_rewrite else None,
-            rag_answer_check=GroundingCheck(client) if args.rag_answer_check else None,
-            rag_answer_rewrite=args.rag_answer_rewrite,
+            **rag_check,
             chat_health_tips=args.chat_health_tips,
             chat_advice_check=chat_check,
             health_question_judge=HealthQuestionJudge(client) if args.everyday_fallback else None,

@@ -374,8 +374,11 @@ class Registry:
                 sessions += 1
         loaded = [index_identity(path) for path in sorted(opened)]
         configured = index_identity(configured_path)
+        from app.rag.evidence import generation_setting
         return {
             'default_corpus': DEFAULT_CORPUS,
+            # How health answers are written: the production pipeline, or a v8.2 configuration (VOCARE_RAG_GENERATION).
+            'generation': generation_setting() or 'production (GroundingCheck)',
             'configured': dict(configured, label=configured_label),
             'loaded': loaded,
             'sessions_with_index': sessions,

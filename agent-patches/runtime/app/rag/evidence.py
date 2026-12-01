@@ -486,3 +486,26 @@ def regenerate_messages(messages: list[dict[str, str]], draft: str, removed: lis
     listing = "\n".join(f"- {item['text']}（{item['reason']}）" for item in removed) or "- （全部）"
     return [*messages, {"role": "assistant", "content": draft},
             {"role": "user", "content": REGENERATE_INSTRUCTION.format(removed=listing)}]
+
+
+# --- production switch ----------------------------------------------------------------------------------------------
+GENERATION_CHOICES = {"v8.2-E": RAG_SYSTEM_PROMPT_V82, "v8.2-F": None}
+
+
+def generation_setting() -> str:
+    """VOCARE_RAG_GENERATION (environment or .env): "" keeps the production pipeline (GroundingCheck); v8.2-E or v8.2-F
+    use the gate and verification. Only set it for a configuration that passed eval/data/rag_v82_rule.md."""
+    from .corpus import _setting
+    choice = _setting("VOCARE_RAG_GENERATION")
+    if choice and choice not in GENERATION_CHOICES:
+        logger.warning("VOCARE_RAG_GENERATION=%r is not one of %s; the production pipeline is used", choice, list(GENERATION_CHOICES))
+        return ""
+    return choice
+
+
+def production_parts(client: Any, choice: str) -> dict[str, Any]:
+    """Executor arguments for a v8.2 configuration; empty for the production pipeline."""
+    if choice not in GENERATION_CHOICES:
+        return {}
+    return {"rag_evidence_gate": EvidenceGate(client), "rag_answer_verifier": AnswerVerifier(client),
+            "rag_system_prompt": GENERATION_CHOICES[choice], "rag_answer_check": None, "rag_answer_rewrite": False}
