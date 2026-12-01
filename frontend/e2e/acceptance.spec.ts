@@ -349,7 +349,10 @@ test("permissions and water: binding, grant, 500 ml trend, revoke and user switc
   // Close the modal before switching accounts; protected workspace must unmount.
   await senior.page.keyboard.press("Escape");
   await accountMenu(senior.page);
-  await senior.page.getByRole("button", { name: "登出帳號", exact: true }).click();
+  await Promise.all([
+    senior.page.waitForResponse(response => new URL(response.url()).pathname.endsWith("/auth/logout") && response.ok()),
+    senior.page.getByRole("button", { name: "登出帳號", exact: true }).click(),
+  ]);
   await login(senior.page, family);
   await expect(senior.page.getByText(/500 ml/)).toHaveCount(0);
 });
