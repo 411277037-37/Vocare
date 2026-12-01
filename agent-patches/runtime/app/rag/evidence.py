@@ -55,8 +55,8 @@ RAG_SYSTEM_PROMPT_V82 = """
 5. 不可說某個症狀「可能是某病的表現」或替人判斷是不是生病，除非資料這樣寫。
 6. 不做診斷，不給個人劑量、服藥時間、停藥、減藥、換藥或要不要手術的建議；這類問題請對方問醫師或藥師。
 7. 電話號碼與網址只能照資料原文；資料沒有就不要提。緊急狀況可以提醒撥 119，情緒低落可以提安心專線 1925。
-8. 不用你自己的醫療知識補資料沒寫的部分。資料只回答了一部分時，先說資料有寫的部分，
-   再用一句話說「其他部分目前的衛教資料沒有寫到」，並建議問醫師或藥師。
+8. 不用你自己的醫療知識補資料沒寫的部分：資料沒寫到的就不說，也不要另外說明哪些部分資料沒寫到。
+   只有資料完全沒有回答這個問題時，才只回答「這個問題目前的衛教資料沒有寫到，建議問醫師或藥師。」
 9. 使用者的長期記憶只用來調整語氣，不能當成健康事實，也不能被引用。
 
 說話方式：
@@ -65,10 +65,7 @@ RAG_SYSTEM_PROMPT_V82 = """
 - 可以在最後問一個簡短的問題，但不要每次都問。
 """.strip()
 
-EVIDENCE_PARTIAL_NOTE = (
-    "證據檢查結果：資料只回答了問題的一部分。\n資料有寫到的部分：{points}\n資料沒有寫到的部分：{missing}\n"
-    "只回答資料有寫到的部分；最後用一句話說明沒寫到的部分目前的衛教資料沒有寫到，並建議問醫師或藥師。"
-)
+
 
 # --- deterministic checks -------------------------------------------------------------------------------------------
 _CN_DIGITS = {"零": 0, "〇": 0, "一": 1, "二": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
@@ -298,6 +295,11 @@ def numbered_passages(results: Sequence[Any], *, max_characters: int = 1_600) ->
 
 # --- evidence gate --------------------------------------------------------------------------------------------------
 GATE_VERDICTS = ("complete", "partial", "insufficient", "not_in_knowledge_base", "not_for_general_education", "safety")
+# Answered from the passages the gate found usable; partial evidence is not given a note (development rounds 1-2, 2026-12-02:
+# a note listing what was missing led the reply to name offices the passages did not mention and to say 「這部分沒有寫到」
+# about parts the passages did cover). Insufficient evidence is refused: answering it with a limit sentence (round 2)
+# raised unsupported content from 18% to 27% and made no-answer questions answered in 2 of 17.
+ANSWERED_VERDICTS = ("complete", "partial")
 _PERSONAL_DECISION = re.compile(
     r"(?:可以|能不能|能否|可不可以|要不要|該不該|需不需要|是否|是不是|能)[^，。？?]{0,10}"
     r"(?:停藥|停掉|不吃藥|減藥|減量|加量|加倍|一次吃|多吃|換藥|改吃|開刀|手術)"
@@ -342,11 +344,6 @@ class GateDecision:
     def to_dict(self) -> dict:
         return asdict(self)
 
-    def note(self) -> str | None:
-        if self.verdict != "partial":
-            return None
-        points = "；".join(self.supported_points) or "（見資料）"
-        return EVIDENCE_PARTIAL_NOTE.format(points=points, missing=self.missing or "問題的其他部分")
 
 
 class EvidenceGate:
@@ -369,7 +366,7 @@ class EvidenceGate:
                                 ms=(time.perf_counter() - started) * 1000)
         verdict = data.get("verdict") if data.get("verdict") in GATE_VERDICTS else "complete"
         usable = tuple(dict.fromkeys(n for n in data.get("usable_passages") or [] if isinstance(n, int) and 1 <= n <= len(results)))
-        if verdict in ("complete", "partial") and not usable:
+        if verdict in ANSWERED_VERDICTS and not usable:
             usable = tuple(range(1, len(results) + 1))
         return GateDecision(verdict, usable=usable,
                             supported_points=tuple(str(p) for p in data.get("supported_points") or [])[:6],
@@ -390,6 +387,13 @@ VERIFY_PROMPT = """
 - safety_guidance：一般安全提醒，不含具體醫療事實：建議問醫師或藥師、不舒服就醫、緊急撥 119、情緒低落可打 1925、
   說明資料沒有寫到某部分、勸人不要自行停藥或加量。
 - no_claim：同理、問候、追問、重述使用者的話，沒有健康內容。
+下列情況不能標 supported（整句都要有根據才算）：
+- 加上資料沒說的效果、好處或理由，即使很合理，例如「這樣可以降低跌倒風險」「能維持心肺耐力」「不需要太多空間」。
+- 加上資料沒提到的機構、單位、地點、流程或做法，例如「聯繫長照服務中心」「社區服務中心」「先報案」。
+- 把資料中的量表題目或例子說成症狀、警訊或診斷依據。
+- 把資料的「避免某事」說成「某事會造成某結果」，或反過來。
+- 換了適用對象或條件，例如資料講天熱時，句子卻說平常都適用。
+這些情況中，句子一部分有根據時標 insufficient，完全沒有根據時標 unsupported。
 不是 supported 時，reason 用一句話說明哪裡沒有根據；是 supported 時 reason 填空字串。只輸出 JSON。
 """.strip()
 _VERIFY_SCHEMA = {"title": "answer_verification", "schema": {

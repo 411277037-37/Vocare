@@ -10,7 +10,7 @@ from app.agent.executor import AgentExecutor
 from app.agent.safety import EMERGENCY_MESSAGE
 from app.llm.provider import LLMReply
 from app.rag.evidence import (
-    EVIDENCE_PARTIAL_NOTE, PERSONAL_MEDICAL_REPLY, RAG_SYSTEM_PROMPT_V82, VERIFIED_EMPTY_REPLY, AnswerVerifier,
+    PERSONAL_MEDICAL_REPLY, RAG_SYSTEM_PROMPT_V82, VERIFIED_EMPTY_REPLY, AnswerVerifier,
     EvidenceGate, GateDecision, advice_problems, join_claims, number_problems, phone_problems, split_claims, url_problems,
 )
 from app.rag.schemas import RAGChunk, SearchResult
@@ -128,11 +128,11 @@ def test_a_personal_medication_decision_is_not_sent_to_the_model():
     assert decision.verdict == "not_for_general_education" and decision.source == "rule" and not client.calls
 
 
-def test_the_gate_keeps_only_the_passages_that_answer_and_notes_what_is_missing():
+def test_the_gate_keeps_only_the_passages_that_answer():
     client = FakeJSONClient({"verdict": "partial", "usable_passages": [2, 9], "supported_points": ["避免睡前喝咖啡"],
                              "missing": "夜尿的原因"})
     decision = EvidenceGate(client)("晚上常起來尿尿睡不好怎麼辦？", [passage(1, "a"), passage(2, "b")])
-    assert decision.usable == (2,) and "夜尿的原因" in decision.note() and decision.tokens["prompt"] == 100
+    assert decision.usable == (2,) and decision.missing == "夜尿的原因" and decision.tokens["prompt"] == 100
 
 
 def test_a_failed_gate_lets_the_answer_go_on_to_verification():
@@ -183,19 +183,21 @@ def test_the_gate_answers_without_the_model_when_the_evidence_must_not_be_used(v
     assert result.evidence_gate["verdict"] == verdict
 
 
-def test_insufficient_evidence_gets_the_no_evidence_reply():
+@pytest.mark.parametrize("verdict", ["insufficient", "not_in_knowledge_base"])
+def test_insufficient_or_unrelated_evidence_gets_the_no_evidence_reply(verdict):
+    # Development round 2 answered insufficient evidence with a limit sentence: more unsupported content, not less.
     llm = QueueLLM()
-    result = asyncio.run(executor(llm, [passage(1, "a")], gate=FixedGate(GateDecision("insufficient"))).execute("問題", PLAN))
+    result = asyncio.run(executor(llm, [passage(1, "a")], gate=FixedGate(GateDecision(verdict))).execute("問題", PLAN))
     assert result.status == "no_evidence" and result.text.startswith("目前的衛教資料沒有這個問題的資訊") and llm.calls == []
 
 
-def test_partial_evidence_answers_from_the_usable_passages_with_the_note_and_prompt_v2():
+def test_partial_evidence_answers_from_the_usable_passages_with_prompt_v2_and_no_note():
     llm = QueueLLM("保持光線明亮[1]。其他部分目前的衛教資料沒有寫到，建議問醫師或藥師。")
     gate = FixedGate(GateDecision("partial", usable=(2,), supported_points=("保持光線明亮",), missing="跌倒後的恐懼"))
     result = asyncio.run(executor(llm, [passage(1, "甲乙丙不相關段落"), passage(2, "保持光線明亮。")], gate=gate,
                                   prompt=RAG_SYSTEM_PROMPT_V82).execute("跌倒後很怕走路怎麼辦？", PLAN))
     system = "\n".join(m["content"] for m in llm.calls[0] if m["role"] == "system")
-    assert RAG_SYSTEM_PROMPT_V82 in system and "跌倒後的恐懼" in system and "甲乙丙不相關段落" not in system
+    assert RAG_SYSTEM_PROMPT_V82 in system and "跌倒後的恐懼" not in system and "甲乙丙不相關段落" not in system
     assert [s.chunk.source_id for s in result.sources] == ["d2"] and result.status == "completed"
 
 
@@ -222,7 +224,7 @@ def test_without_v82_parts_the_health_path_is_unchanged():
     llm = QueueLLM("保持光線明亮[1]。")
     result = asyncio.run(executor(llm, [passage(1, "保持光線明亮。")]).execute("怎麼防跌？", PLAN))
     system = "\n".join(m["content"] for m in llm.calls[0] if m["role"] == "system")
-    assert RAG_SYSTEM_PROMPT_V82 not in system and EVIDENCE_PARTIAL_NOTE[:10] not in system
+    assert RAG_SYSTEM_PROMPT_V82 not in system
     assert result.evidence_gate is None and result.answer_verification is None
 
 

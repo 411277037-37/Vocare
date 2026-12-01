@@ -82,7 +82,7 @@ from app.rag.grounding import (
 from app.rag.rewrite import MAX_REWRITE_EXCHANGES, NOT_A_HEALTH_QUESTION, is_followup_question, should_rewrite
 from app.rag.schemas import SearchResult
 from app.rag.evidence import (
-    MAX_REGENERATIONS, PERSONAL_MEDICAL_REPLY, VERIFIED_EMPTY_REPLY, AnswerVerifier, EvidenceGate,
+    ANSWERED_VERDICTS, MAX_REGENERATIONS, PERSONAL_MEDICAL_REPLY, VERIFIED_EMPTY_REPLY, AnswerVerifier, EvidenceGate,
     regenerate_messages,
 )
 from app.reminders.parser import is_reminder_cancel_request
@@ -846,13 +846,12 @@ class AgentExecutor:
                 retrieval_ms=retrieval_ms,
                 **rewrite_fields,
             )
-        evidence_note = None
         gate_fields: dict[str, Any] = {}
         if self.rag_evidence_gate is not None and use_rag and rag_results and not chat_tip and tool_result is None:
             # v8.2: decide from the passages whether to answer at all, and from which of them (app/rag/evidence.py).
             gate = await asyncio.to_thread(self.rag_evidence_gate, question, list(rag_results))
             gate_fields["evidence_gate"] = gate.to_dict()
-            if gate.verdict not in ("complete", "partial"):
+            if gate.verdict not in ANSWERED_VERDICTS:
                 await self._abandon_personalization(personalization_selection)
                 if gate.verdict == "safety":
                     from .safety import EMERGENCY_MESSAGE
@@ -869,7 +868,6 @@ class AgentExecutor:
                     **rewrite_fields, **gate_fields,
                 )
             rag_results = [rag_results[n - 1] for n in gate.usable]
-            evidence_note = gate.note()
 
         if tool_result is not None and tool_result.success and tool_result.final:
             # The tool already produced the exact confirmation from what it
@@ -928,7 +926,6 @@ class AgentExecutor:
             earlier_statements=earlier_statements,
             care_instruction=care_instruction,
             rag_prompt=self.rag_system_prompt,
-            evidence_note=evidence_note,
         )
         # This boundary is later than Agent planning: selected context providers
         # have completed and the final response request can now begin. Keeping
@@ -1762,7 +1759,6 @@ class AgentExecutor:
         earlier_statements: Sequence[str] = (),
         care_instruction: str | None = None,
         rag_prompt: str | None = None,
-        evidence_note: str | None = None,
     ) -> list[dict[str, str]]:
         system_parts = [AGENT_FINAL_RESPONSE_PROMPT]
         if photo_context is not None:
@@ -1801,8 +1797,6 @@ class AgentExecutor:
                     "wording completed from the conversation):\n" + rag_query
                 )
             context_parts.append(build_rag_context(rag_results))
-            if evidence_note:
-                context_parts.append(evidence_note)
         if tool_result is not None:
             context_parts.append(
                 "Tool Result:\n"
