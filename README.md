@@ -1,5 +1,20 @@
 # VoCare 本機整合版 v1.3.0
 
+## 遠端 Agent 模式（分支 `feat/remote-agent`，尚未併入 demo）
+
+不需要在每台電腦安裝 AI 模型：一台 Apple Silicon Mac 當 Agent 主機，其他電腦用瀏覽器或自己的 Docker 後端連過去。
+三種模式與安全設計見 [docs/REMOTE_AGENT.md](docs/REMOTE_AGENT.md)；真人陪伴見 [docs/AVATAR_SETUP.md](docs/AVATAR_SETUP.md)。
+
+| 你的電腦 | 怎麼用 |
+|---|---|
+| Windows、Intel Mac、手機 | 用瀏覽器開 Agent 主機的 HTTPS 網址（主機模式），什麼都不用裝 |
+| 要在自己電腦跑後端的開發者 | `compose.remote-agent.yaml`：後端在 Docker，AI 來自共用 Agent；**資料庫必須和 Agent 主機相同** |
+| Apple Silicon Mac 自己跑全部 | 下方「Demo 整合版」的 `setup-agent.sh`（衛教語料只附有開放授權的子集） |
+
+Agent 主機：`python3 scripts/agent_tls.py`、`python3 scripts/agent_tokens.py add <名稱>`、
+`bash start-integration.sh --share-agent --agent-bind <位址>`；連線端檢查：`python3 scripts/check_remote_agent.py --url <網頁網址>`。
+**Windows 與 Docker 尚未實機驗證**（目前只在 Apple Silicon Mac 上模擬）。
+
 ## Demo 整合版（`demo/vocare-final`，2026-12-01）— 組員從這裡開始
 
 這個分支是專題展示與組員 clone 的標準版本：網頁（長者端、家屬照護中心、快照、Apple 健康同步、每日生活回報、用藥提醒）、
