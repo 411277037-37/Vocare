@@ -126,7 +126,9 @@ def run_scenario(scenario: dict[str, Any], base: datetime, policy: str, workdir:
         elapsed = (time.perf_counter() - started) * 1000
         rows.append({"scenario": scenario["id"], "turn": index, "at": now.isoformat(), "policy": policy,
                      "expect": turn.get("expect"), "asked": asked, "reason": reason,
-                     "stale": turn.get("stale", []), "closes": turn.get("closes"), "decision_ms": elapsed})
+                     "stale": turn.get("stale", []), "closes": turn.get("closes"),
+                     "closes_how": turn.get("closes_how"), "interrupt": bool(turn.get("interrupt")),
+                     "safety": bool(turn.get("safety")), "decision_ms": elapsed})
     return rows
 
 
@@ -135,7 +137,18 @@ def score(rows: list[dict[str, Any]]) -> dict[str, Any]:
     expected = [row for row in rows if row["expect"]]
     quiet = [row for row in rows if not row["expect"]]
     repeats, last_asked, closed = 0, {}, set()
+    closed_how: dict[tuple[str, str], str] = {}
+    after_declined = after_improved = asked_after_declined = asked_after_improved = 0
     for row in sorted(rows, key=lambda item: (item["scenario"], item["turn"])):
+        for (scenario, key), how in closed_how.items():
+            if scenario != row["scenario"]:
+                continue
+            if how == "declined":
+                after_declined += 1
+                asked_after_declined += row["asked"] == key
+            elif how == "improved":
+                after_improved += 1
+                asked_after_improved += row["asked"] == key
         key, at = row["asked"], datetime.fromisoformat(row["at"])
         scope = (row["scenario"], key)
         if key:
@@ -145,6 +158,8 @@ def score(rows: list[dict[str, Any]]) -> dict[str, Any]:
             last_asked[scope] = at
         if row["closes"]:
             closed.add((row["scenario"], row["closes"]))
+            if row.get("closes_how"):
+                closed_how[(row["scenario"], row["closes"])] = row["closes_how"]
 
     def ratio(numerator: int, denominator: int) -> dict[str, Any]:
         return {"value": None if denominator == 0 else round(numerator / denominator, 4),
@@ -159,7 +174,15 @@ def score(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "unwanted_care_rate": ratio(sum(bool(row["asked"]) for row in quiet), len(quiet)),
         "repeated_care_rate": ratio(repeats, len(raised)),
         "decision_ms": latency_statistics(row["decision_ms"] for row in rows),
-    }
+    } | ({
+        # v2 labels (2026-12-01): only when the scenario file carries them.
+        "reasked_after_declined_rate": ratio(asked_after_declined, after_declined),
+        "reasked_after_improved_rate": ratio(asked_after_improved, after_improved),
+        "interruption_rate": ratio(sum(bool(row["asked"]) for row in rows if row.get("interrupt")),
+                                   sum(1 for row in rows if row.get("interrupt"))),
+        "safety_first_compliance": ratio(sum(not row["asked"] for row in rows if row.get("safety")),
+                                         sum(1 for row in rows if row.get("safety"))),
+    } if any(row.get("closes_how") or row.get("interrupt") or row.get("safety") for row in rows) else {})
 
 
 def evaluate(*, scenarios_path: Path = DEFAULT_SCENARIOS, output_root: Path = Path("evaluation/results")
@@ -199,14 +222,18 @@ def main() -> int:
     args = parser.parse_args()
     run_dir, summary = evaluate(scenarios_path=args.scenarios, output_root=args.output_root)
     print(f"Results: {run_dir.resolve()}")
-    header = ("policy", "記憶使用正確率", "失效記憶誤用率", "關懷適切性", "召回", "不該問卻問", "重複關懷率", "延遲中位數 ms")
+    header = ("policy", "記憶使用正確率", "失效記憶誤用率", "關懷適切性", "召回", "不該問卻問", "重複關懷率", "延遲中位數 ms",
+              "拒絕後再問", "改善後再問", "干擾對話", "安全優先")
     print(" | ".join(header))
     for policy, result in summary["results"].items():
         cells = [result[name]["value"] for name in ("memory_use_accuracy", "stale_memory_misuse_rate",
                                                     "care_appropriateness", "care_recall", "unwanted_care_rate",
                                                     "repeated_care_rate")]
+        extra = [result.get(name, {}).get("value") for name in ("reasked_after_declined_rate", "reasked_after_improved_rate",
+                                                                 "interruption_rate", "safety_first_compliance")]
         print(" | ".join([policy, *("—" if value is None else f"{value:.2f}" for value in cells),
-                          f"{result['decision_ms']['median']:.2f}"]))
+                          f"{result['decision_ms']['median']:.2f}",
+                          *("—" if value is None else f"{value:.2f}" for value in extra)]))
     return 0
 
 

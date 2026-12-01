@@ -987,3 +987,25 @@ def test_correction_after_a_barge_in_updates_the_committed_reminder(
     assert memory.turns == [("等等，我想改成九點", confirmation)]
     # The memory turn names the reminder it moved, so the 08:00 memory is retired.
     assert memory.reminder_links == [{"reminder_id": 1, "reminder_operation": "update"}]
+
+
+def test_a_polite_reminder_request_keeps_only_the_task_as_title_and_a_question_creates_nothing(tmp_path):
+    # 2026-12-01: 「可以提醒我明天早上八點吃藥嗎？」 was saved as 「可以 吃藥嗎」, and a question naming a time was
+    # parsed as a reminder. Asking for a reminder (提醒、叫我、通知我、鬧鐘) is required; medication stays with the doctor.
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from app.reminders.parser import is_explicit_reminder_request, parse_reminder_request
+    from app.reminders.storage import ReminderStore
+    from app.reminders.tools import ReminderTools
+    now = datetime(2026, 12, 1, 10, tzinfo=ZoneInfo("Asia/Taipei"))
+    for text in ("可以提醒我明天早上八點吃藥嗎？", "能不能提醒我明天早上八點吃藥", "你可以提醒我明天早上八點吃藥嗎"):
+        assert parse_reminder_request(text, now=now).title == "吃藥", text
+    assert parse_reminder_request("提醒我明天下午三點可以出門了", now=now).title == "可以出門了"
+    assert not is_explicit_reminder_request("明天早上八點可以吃藥嗎？")
+    store = ReminderStore(tmp_path / "reminders.db")
+    tools = ReminderTools(store, now_provider=lambda: now)
+    result = tools._set_reminder_sync("明天早上八點可以吃藥嗎？")
+    assert not result.success and result.error == "not_a_reminder_request"
+    assert "醫師或藥師" in result.message and store.list() == []
+    created = tools._set_reminder_sync("可以提醒我明天早上八點吃藥嗎？")
+    assert created.success and created.data["title"] == "吃藥"

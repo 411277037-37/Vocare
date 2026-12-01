@@ -58,6 +58,10 @@ class CareConfig:
     # rescaled from this floor over this span.
     semantic_floor: float = 0.85
     semantic_span: float = 0.07
+    # Phase 5.2 (2026-12-01): a sleep concern the person mentioned counts as this relevant when last night's sleep
+    # (Apple 健康 with consent, or the 生活回報) is at least this short against their own usual.
+    health_signal_min_shortfall: float = 0.15
+    health_signal_relevance: float = 0.5
     upcoming_window: timedelta = timedelta(days=3)
     outcome_window: timedelta = timedelta(days=5)
     low_frequency_factor: float = 2.0           # 「降低頻率」 multiplies cooldowns, and allows one a day

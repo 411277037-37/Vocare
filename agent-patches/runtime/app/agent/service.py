@@ -174,6 +174,13 @@ def build_agent_plan(
     }
 
 
+def memory_care_enabled() -> bool:
+    """Operational switch (2026-12-01): VOCARE_MEMORY_CARE=off turns proactive memory care off without a code change
+    (a rollback or a demo that should not raise remembered concerns). Memory itself, LinUCB and safety are unaffected."""
+    import os
+    return os.environ.get("VOCARE_MEMORY_CARE", "on").strip().lower() not in {"off", "0", "false", "no"}
+
+
 def build_agent_executor(
     *,
     llm: LLMProvider,
@@ -197,6 +204,7 @@ def build_agent_executor(
     health_question_proposer: RAGQueryRewriter | None = None,
     loneliness_judge: Any | None = None,
     memory_care: MemoryCareService | None | bool = True,
+    context_signals: Any | None = None,
 ) -> AgentExecutor:
     """Create the production executor with health trends and reminder tools wired in.
 
@@ -236,6 +244,7 @@ def build_agent_executor(
         loneliness_judge=loneliness_judge,
         memory_care=(MemoryCareService(resolved_memory_store) if memory_care is True
                      else memory_care or None),
+        context_signals=context_signals,
     )
 
 

@@ -468,10 +468,13 @@ def test_an_existing_trace_database_gets_the_care_column(tmp_path):
     path = tmp_path / "old.db"
     from app.decision_trace.storage import CREATE_DECISION_TRACES_TABLE
     with sqlite3.connect(path) as connection:
-        connection.execute(CREATE_DECISION_TRACES_TABLE.replace(",\n    memory_care_json TEXT NOT NULL DEFAULT '{}'", ""))
+        old_table = CREATE_DECISION_TRACES_TABLE.replace(",\n    memory_care_json TEXT NOT NULL DEFAULT '{}'", "")
+        old_table = old_table.replace(",\n    adaptive_json TEXT NOT NULL DEFAULT '{}'", "")
+        assert "memory_care_json" not in old_table and "adaptive_json" not in old_table
+        connection.execute(old_table)
     store = DecisionTraceStore(path)
     store.insert(DecisionTrace("t2", "c", "turn2", NOW.isoformat(), NOW.isoformat()))
-    assert store.get("t2").memory_care == {}
+    assert store.get("t2").memory_care == {} and store.get("t2").adaptive == {}
 
 
 def test_config_can_be_swapped_for_experiments(tmp_path):
@@ -533,3 +536,50 @@ def test_the_ab_script_runs_and_c_never_misuses_or_repeats(tmp_path):
     c = summary["results"]["C_memory_driven_care"]
     assert c["stale_memory_misuse_rate"]["value"] == 0 and c["repeated_care_rate"]["value"] == 0
     assert summary["results"]["A_no_care"]["care_recall"]["value"] == 0
+
+
+def test_preferences_routines_and_conditional_patterns_are_not_current_states(tmp_path):
+    # Found on the demo account's 176 memories (2026-11-30).
+    store = _store(tmp_path)
+    said = NOW - timedelta(days=2)
+    for content, kind in (("使用者在心情不好的時候希望有人陪說話", "preference"),
+                          ("使用者天氣變冷時關節容易痛", "fact"), ("使用者爬樓梯時膝蓋會不舒服", "fact"),
+                          ("使用者每天早上散步", "routine")):
+        _save(store, _candidate(content, kind=kind, sensitive="health", said=said), at=said)
+    _save(store, _candidate("使用者這幾天時常頭痛", sensitive="health", said=said), at=said)
+    decision = _care(store).evaluate("早安", now=NOW, route="chat")
+    assert [item.memory["content"] for item in decision.candidates] == ["使用者這幾天時常頭痛"]
+
+
+def test_a_reply_that_asks_something_else_gets_the_fixed_care_question(tmp_path):
+    # 2026-12-01 E2E: the model mentioned sleep but asked about something else, twice for a low-mood memory.
+    store = _store(tmp_path)
+    said = NOW - timedelta(days=3)
+    _save(store, _candidate("使用者最近心情有點低落", said=said), at=said)
+
+    class Elsewhere(CareAwareLLM):
+        async def generate(self, messages):
+            self.calls.append(messages)
+            return LLMReply(text="早安！你最近睡得好，真讓人開心。今天有什麼計畫嗎？", model="fake", processing_ms=1.0)
+
+    executor = AgentExecutor(llm=Elsewhere(), memory_store=store, memory_care=_care(store))
+    result = asyncio.run(executor.execute("早安", _plan()))
+    assert result.text == "早安！你最近睡得好，真讓人開心。你3天前提到最近心情有點低落，這幾天心情有好一點嗎？"
+    assert result.memory_care["decision"]["fallback_question"] is True
+    assert result.memory_care["decision"]["delivered"] is True
+
+
+def test_mentioning_the_topic_outside_the_question_is_not_asking_it():
+    from app.care.service import CareCandidate, asks_about
+    sleep = CareCandidate(1, "sleep_issue", "sleep", "contextual", None, None, memory={"content": "使用者最近晚上睡不好"})
+    assert not asks_about(sleep, "你最近睡得好，真讓人開心。有什麼讓你放鬆的事嗎？")
+    assert asks_about(sleep, "嗨！你前幾天說晚上睡不好，這兩天有睡得比較好嗎？")
+
+
+def test_a_lasting_habit_that_names_a_symptom_as_its_reason_stays_core():
+    # 2026-12-01 migration review: 「晚上很少喝茶，因怕睡不著」 (routine, persistence 2) had been given 14 days.
+    habit = _candidate("使用者晚上很少喝茶，因怕睡不著", kind="routine", persistence=2, sensitive="health")
+    assert memory_layer({**habit, "persistence": 2}) == "core"
+    assert expires_at_for(habit, persistence=2, said_at=NOW) is None
+    symptom = _candidate("使用者最近晚上睡不好", persistence=2, sensitive="health")
+    assert memory_layer({**symptom, "persistence": 2}) == "contextual"   # a reported current state still is

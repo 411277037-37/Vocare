@@ -66,6 +66,17 @@ _UPDATE_VERB = re.compile(
 )
 _CANCEL_VERB = re.compile(r"取消|刪除|刪掉|移除|不要再")
 _CREATE_DIRECTIVE = re.compile(r"提醒(?:一下)?我|叫我|通知我")
+# 2026-12-01: 「明天早上八點可以吃藥嗎？」 asks whether something is all right; only wording that asks for a reminder
+# (提醒、叫我、通知我、鬧鐘) may create one. A polite frame around a real request (「可以提醒我…嗎」) is still a request.
+_REMINDER_REQUEST = re.compile(r"提醒|叫我|通知我|鬧鐘")
+# The polite frame left around the title once the directive and the time are taken out: 「可以 吃藥嗎」 → 「吃藥」.
+_REQUEST_FRAME_START = re.compile(r"^(?:你)?(?:可以|可不可以|能不能|能否|能|是否可以|麻煩)\s+")
+_REQUEST_FRAME_END = re.compile(r"\s*(?:好嗎|可以嗎|好不好|行嗎|嗎|呢)$")
+
+
+def is_explicit_reminder_request(user_text: str) -> bool:
+    """Whether the sentence asks for a reminder at all (not a question that merely names a time)."""
+    return isinstance(user_text, str) and bool(_REMINDER_REQUEST.search(user_text))
 _RECURRENCE_DIRECTIVE = re.compile(r"每天|每日|每晚|每早|每(?:個)?(?:週|星期|禮拜)|重複提醒")
 # Since 2026-11-12 a daily or weekly reminder is set from chat too, through the same series as the web page.
 _DAILY = re.compile(r"每(?:天|日)")
@@ -245,6 +256,9 @@ def _parse_title(text: str, spans: tuple[tuple[int, int], ...]) -> str:
     remaining = re.sub(r"\s+", " ", remaining).strip()
     remaining = re.sub(r"^(?:我要|我想要|我想)\s*", "", remaining).strip()
     remaining = re.sub(r"(?:的)?提醒$", "", remaining).strip()
+    framed = bool(_REQUEST_FRAME_START.search(remaining)) or text.rstrip("？?。！! ").endswith(("嗎", "呢"))
+    if framed:
+        remaining = _REQUEST_FRAME_END.sub("", _REQUEST_FRAME_START.sub("", remaining)).strip()
     if not remaining:
         raise ReminderParseError("missing_title", "請告訴我要提醒你做什麼")
     return remaining

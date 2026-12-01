@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import hashlib
 import hmac
 import logging
+import time
 import os
 import threading
 from pathlib import Path
@@ -60,6 +61,9 @@ class Turn(BaseModel):
     # Apple 健康: VoCare's minimal summary, sent only with the senior's consent. Not part of the fingerprint (a
     # retried request may carry a newer summary), never stored with the turn.
     device_health: dict | None = None
+    # VoCare's numeric context signals (Apple 健康 part only with the same consent; 生活回報), 2026-12-01.
+    # Like device_health: not part of the fingerprint, never stored with the turn.
+    context_signals: dict | None = None
 
     def fingerprint(self):
         # Unchanged for a general turn, so receipts written before photo chat still match.
@@ -105,8 +109,10 @@ class MemoryChange(BaseModel):
     care_dismissed: StrictBool | None = None   # with memory_id: 「不要再關心這件事」 / resume
 
 
-class Speech:
-    """Reuse the web runtime's local (MLX) or cloud (Gemini) STT/TTS without a photo database."""
+class _OnDeviceSpeech:
+    """MLX Whisper and Kokoro on this Mac: the fallback when the cloud voices fail (2026-12-01, Gemini TTS 429).
+
+    The providers are built up front, so the shared runtime code uses them whatever the configured mode says."""
     def __init__(self):
         self.voice_enabled = True
         self.audio_lock = asyncio.Lock()
@@ -114,11 +120,75 @@ class Speech:
 
     async def transcribe(self, data, media_type):
         from app.reminiscence.runtime import AlbumRuntime
-        return await AlbumRuntime.transcribe(self, data, media_type)
+        async with self.audio_lock:
+            if self.recognizer is None:
+                self.recognizer = AlbumRuntime._build_recognizer('local')
+            return await AlbumRuntime.transcribe(self, data, media_type)
 
     async def speech_wav(self, text, voice=None, speed=None):
         from app.reminiscence.runtime import AlbumRuntime
-        return await AlbumRuntime.speech_wav(self, text, speed=speed, voice=voice)
+        async with self.audio_lock:
+            if self.tts is None:
+                self.tts = AlbumRuntime._build_tts('local')
+            return await AlbumRuntime.speech_wav(self, text, speed=speed, voice=voice)
+
+
+class Speech:
+    """Reuse the web runtime's local (MLX) or cloud (Gemini) STT/TTS without a photo database.
+
+    With the cloud voices configured, a failure that is not about the recording itself (quota 429, network, server)
+    is answered on this Mac instead, and the cloud is not tried again for CLOUD_PAUSE seconds, so a demo does not stop
+    at a quota limit or wait for the same failure on every sentence."""
+    CLOUD_PAUSE = 600
+
+    def __init__(self):
+        self.voice_enabled = True
+        self.audio_lock = asyncio.Lock()
+        self.recognizer = self.tts = None
+        self.on_device = None
+        self.cloud_paused_until = {'stt': 0.0, 'tts': 0.0}
+        self.fallbacks = {'stt': 0, 'tts': 0}   # how often the on-device voices answered instead (logged, no content)
+
+    def _cloud(self, kind):
+        from app.reminiscence.runtime import speech_provider_mode
+        return speech_provider_mode(kind) == 'gemini'
+
+    async def _fallback(self, kind, error, call):
+        self.cloud_paused_until[kind] = time.monotonic() + self.CLOUD_PAUSE
+        self.fallbacks[kind] += 1
+        if error is not None:
+            logger.warning('Cloud %s failed (%s); using the on-device voice for %d s', kind.upper(),
+                           type(error).__name__, self.CLOUD_PAUSE)
+        self.on_device = self.on_device or _OnDeviceSpeech()
+        return await call(self.on_device)
+
+    async def transcribe(self, data, media_type):
+        from app.reminiscence.runtime import AlbumRuntime
+        cloud = self._cloud('stt')
+        if cloud and time.monotonic() < self.cloud_paused_until['stt']:
+            return await self._fallback('stt', None, lambda local: local.transcribe(data, media_type))
+        try:
+            return await AlbumRuntime.transcribe(self, data, media_type)
+        except ValueError:
+            raise  # about the recording (format, length, nothing heard): another recognizer would not help
+        except Exception as exc:
+            if not cloud:
+                raise
+            return await self._fallback('stt', exc, lambda local: local.transcribe(data, media_type))
+
+    async def speech_wav(self, text, voice=None, speed=None):
+        from app.reminiscence.runtime import AlbumRuntime
+        cloud = self._cloud('tts')
+        if cloud and time.monotonic() < self.cloud_paused_until['tts']:
+            return await self._fallback('tts', None, lambda local: local.speech_wav(text, voice=voice, speed=speed))
+        try:
+            return await AlbumRuntime.speech_wav(self, text, speed=speed, voice=voice)
+        except ValueError:
+            raise
+        except Exception as exc:
+            if not cloud:
+                raise
+            return await self._fallback('tts', exc, lambda local: local.speech_wav(text, voice=voice, speed=speed))
 
 
 class Registry:
@@ -134,6 +204,11 @@ class Registry:
         self.tool_calls = {}
         # Per senior: the device health (Apple 健康) summary attached to the turn being answered.
         self.device_health = {}
+        # Per senior: the context signals attached to the turn being answered (wellbeing features for LinUCB's shadow).
+        self.context_signals = {}
+        # (senior, request id) → what a "playback interrupted" report may take back: the care decision and the
+        # strategy selection of a recently delivered reply. Kept briefly in memory only (2026-12-01).
+        self.recent_turns = {}
         self._models, self._models_lock = None, threading.Lock()
 
     async def sync_memory(self, senior_id):
@@ -184,6 +259,48 @@ class Registry:
             return {'committed': True, 'memory_sync_pending': payload.senior_id in self.sync_pending,
                     'pause_applied': bool(payload.memory_id is not None and payload.delete and payload.pause_after_delete)}
 
+    RECENT_TURN_SECONDS = 600
+
+    def _remember_turn(self, senior_id, request_id, care, selection_id):
+        now = time.monotonic()
+        for key in [key for key, value in self.recent_turns.items() if now - value['at'] > self.RECENT_TURN_SECONDS]:
+            self.recent_turns.pop(key, None)
+        self.recent_turns[(senior_id, request_id)] = {'care': care, 'selection_id': selection_id, 'at': now}
+
+    async def playback_interrupted(self, senior_id, request_id):
+        """The page stopped reading this reply because the senior started talking (voice barge-in).
+
+        The care question in it is not counted as asked, and the strategy it carried gets no feedback from what the
+        senior says next. Only for a reply delivered in the last few minutes; once an answer was recorded nothing
+        is taken back."""
+        async with self.locks.setdefault(senior_id, asyncio.Lock()):
+            entry = self.recent_turns.pop((senior_id, request_id), None)
+            if entry is None:
+                return {'care_reverted': False, 'feedback_closed': False, 'reason': 'unknown_or_expired'}
+            from app.care.service import MemoryCareService
+            care, reverted, closed = entry['care'], False, False
+            if care is not None:
+                reverted = await asyncio.to_thread(
+                    MemoryCareService(PostgresMemoryStore(self.database, senior_id)).revert_delivery, care)
+            if entry['selection_id'] is not None:
+                closed = await asyncio.to_thread(
+                    PostgresPersonalizationStore(self.database, senior_id).close_unheard, entry['selection_id'])
+            if reverted or closed:
+                await asyncio.to_thread(self._mark_trace_interrupted, senior_id, request_id, reverted, closed)
+            logger.info('Agent turn %s: playback interrupted (care reverted=%s, feedback closed=%s)',
+                        request_id, reverted, closed)
+            return {'care_reverted': reverted, 'feedback_closed': closed}
+
+    def _mark_trace_interrupted(self, senior_id, request_id, reverted, closed):
+        traces = PostgresTraceStore(self.database, senior_id)
+        for trace in traces.list_by_turn(str(request_id)):
+            trace.assistant_turn_cancelled = True
+            if reverted and isinstance(trace.memory_care.get('decision'), dict):
+                trace.memory_care['decision'].update(delivered=False, interrupted_before_heard=True)
+            if closed:
+                trace.adaptive['interrupted_before_heard'] = True
+            traces.update(trace)
+
     def _evict_idle_stack(self):
         busy = {sid for sid, _ in self.active_turns}
         for sid in list(self.stacks):
@@ -192,6 +309,7 @@ class Registry:
                 continue
             self.stacks.pop(sid, None)
             self.device_health.pop(sid, None)
+            self.context_signals.pop(sid, None)
             return True
         return False
 
@@ -211,8 +329,11 @@ class Registry:
             else:
                 from app.agent.cli import build_text_stack
                 from app.health.device import TurnDeviceHealthProvider
+                from app.personalization.wellbeing import TurnContextSignals
                 self.device_health[senior_id] = TurnDeviceHealthProvider()
+                self.context_signals[senior_id] = TurnContextSignals()
                 stack = await build_text_stack(self._arguments(), device_health=self.device_health[senior_id],
+                    context_signals=self.context_signals[senior_id],
                     retrieval_models=self.retrieval_models(),
                     memory_store=memory,
                     reminder_store=PostgresReminderStore(self.database, senior_id),
@@ -355,9 +476,14 @@ class Registry:
                 stack.session.history.turns[:] = self.history(senior_id, payload.photo_id)
                 if senior_id in self.device_health:
                     self.device_health[senior_id].set_turn(payload.device_health)
+                if senior_id in self.context_signals:
+                    self.context_signals[senior_id].set_turn(payload.context_signals)
 
                 def deliver(result):
                     from app.agent.executor import reminder_memory_link
+                    selection = getattr(result, 'personalization_selection', None)
+                    self._remember_turn(senior_id, identifier, getattr(result, 'care_decision', None),
+                                        selection.selection_id if selection is not None else None)
                     asked = getattr(result, 'tool_result', None)
                     status = ('needs_confirmation' if asked is not None and asked.data.get('reason') == VOICE_CONFIRMATION
                               else result.status)
@@ -415,6 +541,8 @@ class Registry:
                     restore_tools()
                 if senior_id in self.device_health:
                     self.device_health[senior_id].set_turn(None)
+                if senior_id in self.context_signals:
+                    self.context_signals[senior_id].set_turn(None)  # never reused for another turn or senior
                 self.active_turns.discard((senior_id, identifier))
             return self.receipt(senior_id, identifier)['result']
 
@@ -602,6 +730,23 @@ def create_app(registry=None, token=None):
         store = PostgresMemoryStore(registry.database, senior_id)
         store.initialize()
         return store.management_page(offset=offset)
+
+    @app.post('/turns/{request_id}/interrupted')
+    async def turn_interrupted(request_id: UUID, senior_id: int):
+        """Voice barge-in: the page stopped reading this reply before it ended (2026-12-01)."""
+        return await registry.playback_interrupted(senior_id, str(request_id))
+
+    @app.get('/adaptive')
+    def adaptive(senior_id: int, limit: int = 20):
+        """AI 自適應決策分析: this senior's own recorded decisions (owner-only at the web backend); read only."""
+        from app.personalization.insights import adaptive_insights
+        if not 1 <= limit <= 50:
+            raise HTTPException(422, 'limit must be 1-50')
+        store = PostgresMemoryStore(registry.database, senior_id)
+        store.initialize()
+        return adaptive_insights(memory_store=store,
+                                 personalization_store=PostgresPersonalizationStore(registry.database, senior_id),
+                                 trace_store=PostgresTraceStore(registry.database, senior_id), limit=limit)
 
     @app.patch('/memories')
     async def change_memory(payload: MemoryChange):

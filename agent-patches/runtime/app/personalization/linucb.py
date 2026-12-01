@@ -110,6 +110,10 @@ class LinUCB:
             exploration=exploration,
         )
 
+    def score_all(self, arms: list[ArmState], context: tuple[float, ...]) -> list[ScoredAction]:
+        """Every arm's score, in the given order (for the decision trace and the shadow model)."""
+        return [self.score(arm, context) for arm in arms]
+
     def select(
         self,
         arms: list[ArmState],

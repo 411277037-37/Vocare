@@ -3,23 +3,37 @@
 from __future__ import annotations
 
 import asyncio
+import time
 from collections.abc import Callable
 from datetime import datetime
+from typing import Any
 
 from .context import (
     ACTIVITY_ACTIONS,
     ACTIVITY_COOLDOWN,
     ContextFeatureBuilder,
     eligible_actions,
+    exclusion_reason,
     mentions_bad_weather,
     mentions_current_concern,
     without_outdoor_activity,
     without_recent_activity,
 )
 from .linucb import LinUCB
-from .reward import classify_explicit_feedback
-from .schemas import PersonalizationFeedback, PersonalizationSelection
+from .reward import REWARD_VERSION, classify_strategy_feedback
+from .schemas import (
+    ACTIONS,
+    ACTIVE_FEATURE_SCHEMA,
+    FEATURE_SCHEMAS,
+    SHADOW_FEATURE_SCHEMA,
+    PersonalizationFeedback,
+    PersonalizationSelection,
+    model_version,
+    schema_dimension,
+    shadow_user_id,
+)
 from .storage import PersonalizationStore
+from .wellbeing import NO_SIGNALS, WellbeingFeatures
 
 
 DEFAULT_USER_ID = "default"
@@ -43,22 +57,29 @@ class PersonalizationService:
         self.now_provider = now_provider or (lambda: datetime.now().astimezone())
         self.user_id = user_id.strip()
         self.last_eligible_actions: tuple[str, ...] = ()  # for the decision trace
+        self.last_decision: dict[str, Any] | None = None  # this turn's LinUCB decision, for the decision trace
+        self.last_feedback: dict[str, Any] | None = None  # what this turn's sentence did to the previous decision
 
     async def select(self, user_text: str) -> PersonalizationSelection:
         return await asyncio.to_thread(self._select_sync, user_text)
 
     async def select_with_care(
         self, user_text: str, *, care_need: float, care_receptivity: float, care_triggered: bool,
+        wellbeing: WellbeingFeatures | None = None,
     ) -> PersonalizationSelection:
-        """Selection with this turn's memory-care features; a raised care question limits the actions."""
+        """Selection with this turn's memory-care features; a raised care question limits the actions.
+        `wellbeing` feeds only the shadow model (feature schema v3) until it is promoted."""
         return await asyncio.to_thread(
             self._select_sync, user_text, care_need=care_need, care_receptivity=care_receptivity,
-            care_triggered=care_triggered,
+            care_triggered=care_triggered, wellbeing=wellbeing,
         )
 
     def _select_sync(
         self, user_text: str, *, care_need: float = 0.0, care_receptivity: float = 0.0, care_triggered: bool = False,
+        wellbeing: WellbeingFeatures | None = None,
     ) -> PersonalizationSelection:
+        started = time.perf_counter()
+        self.last_decision = None
         now = self.now_provider()
         acceptance_rate = self.store.acceptance_rate(user_id=self.user_id)
         context = self.context_builder.build(
@@ -68,32 +89,95 @@ class PersonalizationService:
             care_need=care_need,
             care_receptivity=care_receptivity,
         )
-        actions = eligible_actions(
-            context, current_concern=mentions_current_concern(user_text), care_triggered=care_triggered,
-        )
-        self.last_eligible_actions = actions
+        concern = mentions_current_concern(user_text)
+        actions = eligible_actions(context, current_concern=concern, care_triggered=care_triggered)
+        # Why each action is not a candidate this turn (rules decide this, never LinUCB).
+        excluded = {action: exclusion_reason(context, action, current_concern=concern, care_triggered=care_triggered)
+                    for action in ACTIONS if action not in actions}
+        before = actions
         actions = without_recent_activity(
             actions,
             activity_recently_delivered=self.store.delivered_since(
                 ACTIVITY_ACTIONS, user_id=self.user_id, since=now - ACTIVITY_COOLDOWN,
             ),
         )
+        excluded.update({action: "activity_cooldown_30min" for action in before if action not in actions})
+        before = actions
         actions = without_outdoor_activity(actions, bad_weather=mentions_bad_weather(user_text))
+        excluded.update({action: "bad_weather" for action in before if action not in actions})
+        for action in actions:
+            excluded.pop(action, None)  # a fallback may restore conversation
         if context.fatigue < 0.75 and "conversation" in actions:
             # An untrained policy gives every action the same score. Continue
             # the person's topic on ties instead of introducing an activity.
             # Learned scores still decide; fatigue keeps its rest-first order.
             actions = ("conversation", *(action for action in actions if action != "conversation"))
-        scored = self.bandit.select(
-            self.store.load_arms(actions, user_id=self.user_id),
-            context.to_vector(),
-        )
-        return self.store.create_selection(
+        self.last_eligible_actions = actions
+        arms = self.store.load_arms(actions, user_id=self.user_id)
+        vector = context.to_vector()
+        score_all = getattr(self.bandit, "score_all", None)
+        if callable(score_all):
+            scores = score_all(arms, vector)
+            scored = max(scores, key=lambda item: item.score)  # max() keeps the first action on ties, as select() does
+        else:  # a policy that only selects (test doubles): the chosen action's score is all there is
+            scored = self.bandit.select(arms, vector)
+            scores = [scored]
+        if len(actions) == 1:
+            source = "care_rule" if care_triggered else "concern_rule" if concern else "single_allowed"
+        elif all(arm.pull_count == 0 for arm in arms):
+            source = "default"  # cold start: nothing learned yet, the tie keeps the safe first action
+        else:
+            source = "linucb"
+
+        # Shadow model (feature schema v3): scored and stored beside production, never chooses.
+        features = wellbeing or NO_SIGNALS
+        shadow_vector = (*vector, *features.values())
+        shadow_arms = self.store.load_arms(actions, user_id=shadow_user_id(self.user_id),
+                                           dimension=schema_dimension(SHADOW_FEATURE_SCHEMA))
+        shadow_scores = (score_all(shadow_arms, shadow_vector) if callable(score_all)
+                         else [self.bandit.select(shadow_arms, shadow_vector)])
+        shadow_pick = max(shadow_scores, key=lambda item: item.score)
+        round4 = lambda value: round(float(value), 4)
+        score_rows = [{"action": item.action, "expected_reward": round4(item.exploitation),
+                       "exploration": round4(item.exploration), "ucb": round4(item.score), "allowed": True,
+                       "selected": item.action == scored.action} for item in scores]
+        score_rows += [{"action": action, "allowed": False, "excluded_reason": reason, "selected": False}
+                       for action, reason in excluded.items()]
+        alpha = float(getattr(self.bandit, "alpha", float("nan")))
+        production_version = model_version(ACTIVE_FEATURE_SCHEMA, alpha)
+        shadow_version = model_version(SHADOW_FEATURE_SCHEMA, alpha)
+        selection = self.store.create_selection(
             user_id=self.user_id,
             scored_action=scored,
             context=context,
             now=now,
+            decision={
+                "feature_schema_version": ACTIVE_FEATURE_SCHEMA, "model_version": production_version,
+                "selection_source": source,
+                "scores": [row for row in score_rows if row["allowed"]],
+                "shadow_context_vector": shadow_vector, "shadow_model_version": shadow_version,
+                "care_question": care_triggered,
+            },
         )
+        self.last_decision = {
+            "decision_id": selection.selection_id,
+            "feature_schema_version": ACTIVE_FEATURE_SCHEMA, "model_version": production_version,
+            "feature_names": list(FEATURE_SCHEMAS[ACTIVE_FEATURE_SCHEMA]),
+            "context": {name: round4(value) for name, value in context.to_dict().items()},
+            "allowed_actions": list(actions), "excluded_actions": excluded,
+            "scores": score_rows, "selected": scored.action, "selection_source": source,
+            "cold_start": all(arm.pull_count == 0 for arm in arms),
+            "pull_counts": {arm.action: arm.pull_count for arm in arms},
+            "shadow": {
+                "feature_schema_version": SHADOW_FEATURE_SCHEMA, "model_version": shadow_version,
+                "wellbeing": features.to_dict(), "data_quality": features.quality,
+                "scores": [{"action": item.action, "ucb": round4(item.score)} for item in shadow_scores],
+                "would_select": shadow_pick.action, "used_for_selection": False,
+            },
+            "simulated": False,
+            "linucb_ms": round((time.perf_counter() - started) * 1000, 2),
+        }
+        return selection
 
     async def mark_delivered(self, selection_id: int) -> None:
         await asyncio.to_thread(
@@ -115,10 +199,15 @@ class PersonalizationService:
         self,
         user_text: str,
     ) -> PersonalizationFeedback | None:
+        self.last_feedback = None
         pending = self.store.latest_pending(user_id=self.user_id)
         if pending is None:
             return None
-        reward = classify_explicit_feedback(user_text)
+        # Reward rule v2: an answer to a memory-care question or a refused topic teaches nothing (see reward.py).
+        reward, outcome = classify_strategy_feedback(user_text, care_question_asked=bool(pending.get("care_question")))
+        record = {"decision_id": int(pending["id"]), "action": pending["action"], "reward_version": REWARD_VERSION,
+                  "model_version": pending.get("model_version"), "selection_source": pending.get("selection_source"),
+                  "outcome": outcome}
         if reward is None:
             # This is a new/ambiguous topic, not evidence about the previous
             # strategy. Close the attribution window without training LinUCB.
@@ -126,11 +215,18 @@ class PersonalizationService:
                 int(pending["id"]),
                 feedback_text=user_text,
                 now=self.now_provider(),
+                outcome=outcome,
+                reward_version=REWARD_VERSION,
             )
+            self.last_feedback = {**record, "reward": None, "model_updated": False}
             return None
-        return self.store.apply_reward(
+        feedback = self.store.apply_reward(
             int(pending["id"]),
             reward=reward,
             feedback_text=user_text,
             now=self.now_provider(),
+            reward_version=REWARD_VERSION,
         )
+        self.last_feedback = {**record, "reward": reward, "model_updated": True,
+                              "shadow_updated": bool(pending.get("shadow_context_vector_json"))}
+        return feedback

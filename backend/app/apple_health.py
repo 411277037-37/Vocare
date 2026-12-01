@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.config import settings
@@ -93,6 +93,9 @@ VALUE_RANGES = {
     "steps": (0, 100_000), "heart_rate": (20, 250),
     "systolic_blood_pressure": (50, 260), "diastolic_blood_pressure": (30, 160),
 }
+# Personal baselines for the companion context signals: the median of up to two weeks, only from 3 days on.
+BASELINE_DAYS = 14
+BASELINE_MIN_DAYS = 3
 STALE_AFTER = {"heart_rate": timedelta(days=7), "systolic_blood_pressure": timedelta(days=30)}
 
 
@@ -367,14 +370,16 @@ def _overlap_seconds(start: datetime, end: datetime, window_start: datetime, win
     return max(0.0, (min(end, window_end) - max(start, window_start)).total_seconds())
 
 
-def daily_steps(rows: Iterable[dict], day: date, tz: ZoneInfo) -> int | None:
+def daily_steps(rows: Iterable[dict], day: date, tz: ZoneInfo, *, until: timedelta | None = None) -> int | None:
     """Steps for one local day without counting iPhone and Apple Watch twice.
 
     Each sample is spread over the local hours it covers; within an hour the larger source wins (the iPhone and the
     Watch record the same walk), and the hours are added up. A day with no step samples is None, not 0.
+    `until` counts only the first part of the day (e.g. up to 10:30), so a morning can be compared with earlier
+    mornings instead of whole days (2026-12-01, companion context signals).
     """
     day_start = datetime.combine(day, time(0), tz)
-    day_end = day_start + timedelta(days=1)
+    day_end = day_start + (timedelta(days=1) if until is None else min(until, timedelta(days=1)))
     buckets: dict[int, dict[str, float]] = {}
     seen = False
     for row in rows:
@@ -387,6 +392,9 @@ def daily_steps(rows: Iterable[dict], day: date, tz: ZoneInfo) -> int | None:
         for hour in range(24):
             hour_start = day_start + timedelta(hours=hour)
             hour_end = hour_start + timedelta(hours=1)
+            if hour_start >= day_end:
+                break
+            hour_end = min(hour_end, day_end)
             share = 1.0 if span <= 0 and hour_start <= start < hour_end else (
                 _overlap_seconds(start, end, hour_start, hour_end) / span if span > 0 else 0.0)
             if share > 0:
@@ -1051,6 +1059,62 @@ class AppleHealthService:
         summary = self.summary_for(senior_id)
         return companion_view(summary, summary["connection"], summary["generated_at"], _tz())
 
+    def companion_signals(self, senior_id: int, now: datetime | None = None) -> dict[str, Any] | None:
+        """Numbers for the companion's adaptive decisions, with the same consent as the companion summary.
+
+        Last night's sleep against the person's own recent nights, and today's steps so far against the same part of
+        earlier days. No samples, sources or device names; None without the senior's companion consent. Heart rate
+        and blood pressure are left out on purpose: they are not used to infer mood, illness or risk.
+        """
+        now = now or datetime.now(timezone.utc)
+        tz = _tz()
+        with self._session() as db:
+            self.core._require(db, Senior, senior_id)
+            connection = self._connection_dict(self._connection(db, senior_id))
+            if (not connection or connection.get("connection_status") != "active"
+                    or not connection["scopes"].get("companion_summary")):
+                return None
+            rows = self._rows(db, senior_id, now - timedelta(days=BASELINE_DAYS + 2))
+        scopes = set(connection["scopes"].get("metrics", CORE_METRICS))
+        by_metric: dict[str, list[dict]] = {}
+        for row in rows:
+            by_metric.setdefault(row["metric_type"], []).append(row)
+        local_now = now.astimezone(tz)
+        today = local_now.date()
+        hours_since = lambda moment: round((now - moment).total_seconds() / 3600, 2) if moment else None
+        median = lambda values: sorted(values)[len(values) // 2] if len(values) % 2 else (
+            sum(sorted(values)[len(values) // 2 - 1:len(values) // 2 + 1]) / 2)
+
+        sleep: dict[str, Any] = {"shared": "sleep_analysis" in scopes}
+        if sleep["shared"]:
+            sleep_rows = by_metric.get("sleep_analysis", [])
+            night = night_sleep(sleep_rows, today, tz)
+            earlier = [result["hours"] for offset in range(1, BASELINE_DAYS + 1)
+                       if (result := night_sleep(sleep_rows, today - timedelta(days=offset), tz)) and result.get("hours")]
+            sleep.update({
+                "hours": night.get("hours") if night else None,
+                "ended_hours_ago": hours_since(night.get("end")) if night and night.get("hours") is not None else None,
+                "baseline_hours": round(median(earlier), 2) if len(earlier) >= BASELINE_MIN_DAYS else None,
+                "baseline_nights": len(earlier),
+            })
+        steps: dict[str, Any] = {"shared": "steps" in scopes}
+        if steps["shared"]:
+            step_rows = by_metric.get("steps", [])
+            so_far = local_now - datetime.combine(today, time(0), tz)
+            earlier = [value for offset in range(1, BASELINE_DAYS + 1)
+                       if (value := daily_steps(step_rows, today - timedelta(days=offset), tz, until=so_far)) is not None]
+            latest = max(((row["measured_end_at"] or row["measured_at"]) for row in step_rows
+                          if (row["measured_end_at"] or row["measured_at"]).astimezone(tz).date() == today), default=None)
+            steps.update({
+                "today_so_far": daily_steps(step_rows, today, tz),
+                "measured_hours_ago": hours_since(latest),
+                "baseline_same_time": int(median(earlier)) if len(earlier) >= BASELINE_MIN_DAYS else None,
+                "baseline_days": len(earlier),
+            })
+        synced = connection.get("last_synced_at")
+        return {"consent": "companion_summary", "last_synced_at": _iso(synced),
+                "sync_age_hours": hours_since(synced), "sleep": sleep, "steps": steps}
+
     def history(self, user: AuthUser, senior_id: int, days: int) -> dict[str, Any]:
         self.authorize_view(user, senior_id)
         tz = _tz()
@@ -1098,7 +1162,30 @@ class AppleHealthService:
                 db.execute(delete(HealthSyncLog).where(HealthSyncLog.connection_id.in_(connection_ids)))
                 db.execute(delete(HealthPairingToken).where(HealthPairingToken.senior_id == senior_id))
                 db.execute(delete(HealthConnection).where(HealthConnection.senior_id == senior_id))
-        return {"revoked": bool(active), "deleted_measurements": deleted, "data_deleted": delete_data}
+            shadow_reset = forget_derived_wellbeing(db, senior_id) if delete_data else False
+        return {"revoked": bool(active), "deleted_measurements": deleted, "data_deleted": delete_data,
+                "shadow_model_reset": shadow_reset}
+
+
+def forget_derived_wellbeing(db, senior_id: int) -> bool:
+    """When the senior deletes their Apple 健康 data, also delete what the companion derived from it (2026-12-01).
+
+    The production strategy model (feature schema v2) never used these numbers. The shadow model (v3) did: its arms,
+    the wellbeing part of each decision's shadow context, and the wellbeing values in decision traces are removed for
+    this senior, in the same transaction. Revoking without deleting keeps them; they never choose anything.
+    Skipped where the companion's schema is absent (a web-only deployment)."""
+    if db.execute(text("SELECT to_regclass('vocare_agent.linucb_arms')")).scalar() is None:
+        return False
+    db.execute(text("SELECT set_config('vocare.senior_id', :sid, true)"), {"sid": str(senior_id)})
+    db.execute(text("DELETE FROM vocare_agent.linucb_arms WHERE senior_id = :sid AND user_id LIKE '%@v3'"),
+               {"sid": senior_id})
+    db.execute(text("UPDATE vocare_agent.personalization_interactions SET shadow_context_vector_json = NULL "
+                    "WHERE senior_id = :sid AND shadow_context_vector_json IS NOT NULL"), {"sid": senior_id})
+    db.execute(text("UPDATE vocare_agent.decision_traces "
+                    "SET adaptive_json = ((adaptive_json::jsonb) #- '{linucb,shadow,wellbeing}')::text "
+                    "WHERE senior_id = :sid AND adaptive_json <> '{}' "
+                    "AND (adaptive_json::jsonb) #> '{linucb,shadow,wellbeing}' IS NOT NULL"), {"sid": senior_id})
+    return True
 
 
 def create_apple_health_router(service_provider: Callable[[], Any]) -> APIRouter:

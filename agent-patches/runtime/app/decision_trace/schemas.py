@@ -72,6 +72,11 @@ class DecisionTrace:
     # CareScore parts, the trigger decision and reason, cooldowns, feedback and state updates, and the LinUCB
     # candidates. Ids, numbers and reason codes only: never memory text or what the person said.
     memory_care: dict[str, Any] = field(default_factory=dict)
+    # Adaptive strategy (2026-12-01): feature schema and model version, data sources with missing/stale flags,
+    # allowed and excluded actions with reasons, every action's expected reward, exploration and UCB, the choice and
+    # who made it (LinUCB, default, a rule), the shadow model's scores, the previous decision's feedback and whether
+    # it updated the model, and timings. Derived numbers and codes only, never samples or text.
+    adaptive: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)

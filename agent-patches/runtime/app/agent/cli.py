@@ -50,7 +50,7 @@ from app.reminders.storage import ReminderStore
 from app.reminders.tools import ReminderTools
 
 from .executor import AgentExecutionResult
-from .service import build_agent_executor
+from .service import build_agent_executor, memory_care_enabled
 from .text_session import AgentTextSession, CompleteTextReplyProvider
 from .unified_planner import make_unified_agent_planner
 
@@ -82,7 +82,7 @@ def build_retrieval_models(args: argparse.Namespace):
 
 async def build_text_stack(args: argparse.Namespace, *, memory_store=None, reminder_store=None,
                            personalization_store=None, health_store=None, trace_store=None,
-                           retrieval_models=None, device_health=None) -> TextStack:
+                           retrieval_models=None, device_health=None, context_signals=None) -> TextStack:
     """Wire the same production planner/capabilities, with no audio side effects.
 
     ``retrieval_models`` is a pair from build_retrieval_models that several stacks may share.
@@ -147,6 +147,8 @@ async def build_text_stack(args: argparse.Namespace, *, memory_store=None, remin
                 if args.followup_proposal and not args.rag_rewrite else None
             ),
             loneliness_judge=LonelinessJudge(client) if args.loneliness_judge else None,
+            context_signals=context_signals,
+            memory_care=memory_care_enabled(),
         )
         recorder = DecisionTraceRecorder(trace_store if trace_store is not None else DecisionTraceStore(args.decision_trace_db or args.data_dir / "decision_traces.db"))
         session = AgentTextSession(

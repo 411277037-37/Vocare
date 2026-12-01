@@ -67,7 +67,8 @@ CREATE TABLE IF NOT EXISTS decision_traces (
     planning_ms REAL,
     executor_ms REAL,
     total_decision_ms REAL,
-    memory_care_json TEXT NOT NULL DEFAULT '{}'
+    memory_care_json TEXT NOT NULL DEFAULT '{}',
+    adaptive_json TEXT NOT NULL DEFAULT '{}'
 );
 """
 
@@ -119,6 +120,7 @@ _FIELDS = (
     "executor_ms",
     "total_decision_ms",
     "memory_care_json",
+    "adaptive_json",
 )
 
 
@@ -144,6 +146,8 @@ class DecisionTraceStore:
             columns = {row["name"] for row in connection.execute("PRAGMA table_info(decision_traces)")}
             if "memory_care_json" not in columns:
                 connection.execute("ALTER TABLE decision_traces ADD COLUMN memory_care_json TEXT NOT NULL DEFAULT '{}'")
+            if "adaptive_json" not in columns:
+                connection.execute("ALTER TABLE decision_traces ADD COLUMN adaptive_json TEXT NOT NULL DEFAULT '{}'")
             for statement in CREATE_DECISION_TRACE_INDEXES:
                 connection.execute(statement)
 
@@ -191,6 +195,17 @@ class DecisionTraceStore:
                 "SELECT * FROM decision_traces WHERE conversation_id = ? "
                 "ORDER BY created_at, trace_id",
                 (conversation_id,),
+            ).fetchall()
+        return [self._from_row(row) for row in rows]
+
+    def list_recent(self, limit: int = 20) -> list[DecisionTrace]:
+        """The most recent decisions, newest first (the adaptive-decision analysis page)."""
+        if type(limit) is not int or not 1 <= limit <= 200:
+            raise ValueError("limit must be between 1 and 200")
+        self.initialize()
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT * FROM decision_traces ORDER BY created_at DESC, trace_id DESC LIMIT ?", (limit,),
             ).fetchall()
         return [self._from_row(row) for row in rows]
 
@@ -247,6 +262,7 @@ class DecisionTraceStore:
             trace.executor_ms,
             trace.total_decision_ms,
             json.dumps(trace.memory_care, ensure_ascii=False, sort_keys=True),
+            json.dumps(trace.adaptive, ensure_ascii=False, sort_keys=True),
         )
 
     @staticmethod
@@ -292,6 +308,7 @@ class DecisionTraceStore:
             executor_ms=row["executor_ms"],
             total_decision_ms=row["total_decision_ms"],
             memory_care=json.loads(row["memory_care_json"] or "{}") if "memory_care_json" in row.keys() else {},
+            adaptive=json.loads(row["adaptive_json"] or "{}") if "adaptive_json" in row.keys() else {},
         )
 
     @contextmanager
