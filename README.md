@@ -27,6 +27,61 @@ bash check-avatar.sh         # 另開終端機：檢查真人陪伴整條路徑
 - 開發機（已有原本的「語音模型」資料夾）照舊執行 `bash start-integration.sh`，會優先使用那個資料夾；
   `python3 scripts/verify_agent_snapshot.py --agent ../語音模型` 可確認它和 repo 內的 Agent 程式相同。
 
+## 人體感知、人物追蹤與自走車控制模擬（交接與 LiDAR 融合前導）
+
+本分支已納入 `fall-detection/` 視覺感知後端（含訓練完成的 YOLO 權重 `fall-detection/runs/detect/fall_train2/weights/best.pt`，約 6 MB，已隨 Git 同步，**無須另外傳送模型檔**）與獨立網頁 `/human-perception`，共用既有的 YOLO + MediaPipe Pose 單例模型，保留原有跌倒偵測功能。
+
+### 1. 安裝與啟動（另一台電腦）
+
+1. 啟動人體感知與跌倒偵測後端（需 Python 3.11，監聽 `http://127.0.0.1:5001`）：
+
+```bash
+cd fall-detection
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+cp .env.example .env          # 已預設本機 CORS（localhost:5173），請勿提交 .env
+.venv/bin/python backend/app.py
+```
+
+2. 另開終端機啟動 VoCare 前端（只需要測 `/human-perception` 時可直接啟動前端，不必先設定 AI 金鑰）：
+
+```bash
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+> 若同時需要完整 VoCare 長者端／家屬端（含 PostgreSQL 與 AI 陪伴），改執行根目錄 `bash start-integration.sh` 即可。
+
+### 2. 開啟測試頁面
+
+- **獨立人體感知與自走車模擬頁**：http://localhost:5173/human-perception
+  - 提供「啟動攝影機／停止攝影機／切換攝影機」與「鏡像顯示（同步座標）」切換。
+  - 即時疊加水平三區（左側／中央／右側）、33 點人體骨架、多人 Bounding Box、鎖定主目標與中心點座標。
+  - 內建「虛擬自走車控制模擬」：支援主目標鎖定、多人防跳轉、EMA 座標平滑、轉向死區與遲滯防抖動、無人／資料過期／斷線即時 `STOP`。
+  - 僅模擬轉向（`linear_x = 0`），不以人物框大小推算距離，待後續整合 LiDAR 距離與安全停靠機制。
+- **家屬端安全與跌倒偵測頁**：http://localhost:5173 → 家屬端 →「安全與跌倒偵測」。
+
+### 3. 模組與 ROS 2 / Raspberry Pi 交接介面
+
+- 前端純邏輯模組位於 `frontend/app/human-perception/`（`types.ts`、`geometry.ts`、`camera.ts`、`overlay.ts`、`client.ts`、`tracking-controller.ts`、`robot-simulator.tsx`）。
+- 已預留 `PerceptionPositionPublisher`（`vocare.human_perception.v1`）與 `RoverControlCommandPublisher`（`vocare.rover_control_cmd.v1`，含 `angular_z` 與固定為 `0` 的 `linear_x`），後續可直接接上 Raspberry Pi／ROS 2 橋接與 LiDAR 融合模組，不需更動現有感測與 UI 程式碼。
+
+### 4. 驗證測試
+
+```bash
+# 跌倒偵測與人體感知後端測試（確認未破壞跌倒偵測）
+cd fall-detection && .venv/bin/python -m unittest discover -v
+
+# 前端型別、Lint 與追蹤／感知單元測試
+cd frontend
+npm run typecheck
+npm run lint
+node --experimental-strip-types --test tests/human-perception.test.mjs tests/tracking-controller.test.mjs tests/family-fall-detection.test.mjs
+```
+
 
 ## 原語音系統整合（2026-11-16）
 

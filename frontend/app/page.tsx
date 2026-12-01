@@ -6,6 +6,7 @@ import { readFaceSettings, saveFaceSettings, type FaceMode, type FaceSettings } 
 import { FamilyContactSettings, type FamilyLinkChanges, type FamilySettingsSummary } from "./family-contact-settings";
 import { FamilyHelpRequest } from "./family-help-request";
 import { FamilyAlertCenter } from "./family-alert-center";
+import { FamilyFallDetection } from "./family-fall-detection";
 import { FamilyHealthCenter } from "./family-health-center";
 import { ConversationHealthNotes } from "./conversation-health-notes";
 import { FamilyMessaging } from "./family-messaging";
@@ -77,6 +78,7 @@ import {
   Radio,
   Send,
   Settings2,
+  ShieldAlert,
   ShieldCheck,
   Siren,
   Sparkles,
@@ -125,7 +127,7 @@ import {
 
 type Screen = "face" | "system" | "family";
 type SectionId = "overview" | "family" | "memories" | "schedule" | "health" | "companion" | "safety" | "device" | "settings";
-type FamilySectionId = "family-overview" | "family-memories" | "family-alerts" | "family-health" | "family-message" | "family-device" | "family-access";
+type FamilySectionId = "family-overview" | "family-message" | "family-health" | "family-alerts" | "family-fall-detection" | "family-memories" | "family-device" | "family-access";
 type SettingsSection = "personal" | "sensors" | "family";
 const settingsTitles: Record<SettingsSection, string> = { personal: "個人與介面", sensors: "感測與資料", family: "家人與分享設定" };
 type ToolId = "schedule" | "medicine" | "health" | "life" | "companion" | "safety" | "family" | "device" | "privacy";
@@ -324,9 +326,10 @@ const navItems: { id: SectionId; label: string; icon: typeof Home }[] = [
 const familyNavItems: { id: FamilySectionId; label: string; icon: typeof Home }[] = [
   { id: "family-overview", label: "今日總覽", icon: Home },
   { id: "family-message", label: "留言與聯絡", icon: MessageCircle },
-  { id: "family-memories", label: "回憶時光", icon: Images },
   { id: "family-health", label: "健康與用藥", icon: Activity },
   { id: "family-alerts", label: "警報與事件", icon: CircleAlert },
+  { id: "family-fall-detection", label: "安全與跌倒偵測", icon: ShieldAlert },
+  { id: "family-memories", label: "回憶時光", icon: Images },
   { id: "family-device", label: "位置與裝置", icon: MonitorSmartphone },
   { id: "family-access", label: "授權與紀錄", icon: LockKeyhole },
 ];
@@ -3106,6 +3109,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
   function renderFamilyPage(id: Exclude<FamilySectionId, "family-overview">) {
     if (id === "family-memories") return <MemoryMomentsPage session={session} seniorId={seniorId} />;
+    if (id === "family-fall-detection") return <FamilyFallDetection seniorName={seniorName} />;
     if (id === "family-message" && !familyPermissions?.can_use_messages) return <><section className="section-hero"><div><p className="eyebrow">MESSAGE & CONTACT</p><h1>留言與聯絡</h1><p>長者尚未授權查看留言與聯絡資料。</p></div></section></>;
     if (id === "family-alerts") return <FamilyAlertCenter
       alerts={alerts}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Local virtual environment
+.venv/
+venv/
+.env
+
+# macOS
+.DS_Store
+
+# Local database and runtime-generated media
+backend/carebot.db
+backend/static/images/
+backend/static/audio/
+backend/static/voices/
+
+# Local voice samples
+backend/*.m4a
+backend/*.wav
+
+# Roboflow 下載的原始資料集（已合併進 fall_dataset，可用 API 重新下載）
+roboflow_download/
+
+# Generated test outputs
+pose_ratio_output/
+pose_ratio_results.csv
+fall_captures/
+fall_dataset/labels/*.cache
+
+# Logs and temporary files
+*.log
+*.tmp
