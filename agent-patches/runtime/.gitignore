@@ -5,8 +5,19 @@ __pycache__/
 *.db
 *.sqlite
 *.sqlite3
-data/
+data/*
 outputs/
 eval/results/
 evaluation/results/
 external/
+# The production health-education corpus (v7.1, 62 public government pages) and its index ship with the
+# snapshot so a fresh clone answers health questions like the development Mac (see data/rag/README.md).
+!data/rag/
+data/rag/*
+!data/rag/README.md
+!data/rag/sources_v7_1.json
+!data/rag/documents_v7_1/
+!data/rag/index/
+data/rag/index/*
+!data/rag/index/health_education_v7_1_c220.sqlite3
+
