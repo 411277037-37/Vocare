@@ -397,6 +397,11 @@
       "bytes": 85
     },
     {
+      "path": "app/integration/access.py",
+      "sha256": "37ee2967db7f224a22800ea57aeaed910f4d4af51529fb79b915ea1e7bd00893",
+      "bytes": 4130
+    },
+    {
       "path": "app/integration/conversation_health.py",
       "sha256": "cdabd5a4fbef7968b0e1cd8330e96d308d10cbb8d723d89807c7b572bdcb6cdb",
       "bytes": 2794
@@ -418,8 +423,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "6f2bb435774d90845086cbca0a3bb1d6a754c8348d913766507222818d54b210",
-      "bytes": 41793
+      "sha256": "e65d20422a3e115537f97ad7beb6b341aed578fbf919ce0b93836aab74c6e8d0",
+      "bytes": 44257
     },
     {
       "path": "app/llm/__init__.py",
@@ -1738,8 +1743,8 @@
     },
     {
       "path": "pytest.ini",
-      "sha256": "80d0de83c7a673464e9895ba32994f105f81c29c1d7148234feb366b71486973",
-      "bytes": 45
+      "sha256": "a0835626102c457ac9557b4315a6097b2c608da8d92e03d7ea1d5cf87a2b5e88",
+      "bytes": 356
     },
     {
       "path": "requirements-companion.txt",
@@ -1942,6 +1947,11 @@
       "bytes": 18623
     },
     {
+      "path": "tests/conftest.py",
+      "sha256": "e3470eea0aa85dfcf94395592b573c4de9102e31fb9dc1e8799c686871845b1a",
+      "bytes": 3289
+    },
+    {
       "path": "tests/old_web.py",
       "sha256": "f2d234a708bf4a94890b33bf4822dd752647715fecee7cbb66a087a2b7c181a3",
       "bytes": 705
@@ -1970,6 +1980,11 @@
       "path": "tests/test_agent_contract_regressions.py",
       "sha256": "5cf5797b94798ee5a58bf3d01d0e9321d7da63f0a66f468e14fe1a0b66fce687",
       "bytes": 6363
+    },
+    {
+      "path": "tests/test_agent_remote_access.py",
+      "sha256": "0172222dfd2c4fd1c029946645f076d838c76f4850bb74ea79e47050828e028f",
+      "bytes": 4784
     },
     {
       "path": "tests/test_agent_voice_loop.py",
@@ -2403,8 +2418,8 @@
     },
     {
       "path": "tests/test_rag_no_evidence_reply.py",
-      "sha256": "741e11bb8e254e126cbd424462081899d1555bb96313c89a7af49a3cc03e8581",
-      "bytes": 5872
+      "sha256": "4ba26bcbab92b6a36d0d246bf41d8ea6c5351665efef94dbfec6e48b794e7d67",
+      "bytes": 6003
     },
     {
       "path": "tests/test_rag_passage_context.py",

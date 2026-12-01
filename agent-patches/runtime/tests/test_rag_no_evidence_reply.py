@@ -50,7 +50,8 @@ def test_outdated_text_is_not_in_the_production_corpus():
     for path in DEFAULT_DOCUMENT_DIR.glob("*.json"):
         content = json.loads(path.read_text(encoding="utf-8"))["content"]
         assert all(f not in content for f in found), path.name
-    with sqlite3.connect(DEFAULT_RAG_INDEX) as connection:
+    # Read-only: a plain connect() created an empty production index when it was missing (2026-12-01).
+    with sqlite3.connect(f"file:{DEFAULT_RAG_INDEX}?mode=ro", uri=True) as connection:
         texts = [row[0] for row in connection.execute("SELECT content FROM rag_chunks")]
     for needle in ("0800-788-995", "3小時內迅速就醫", "5-10微克", "女性>男性", "葡萄糖胺", "推擠6~10次", "glutamine",
                    "130~139", "每天不應超過2~4g", "20≦BMI"):
