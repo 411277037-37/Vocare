@@ -215,9 +215,11 @@ class AppleHealthApiTest(unittest.TestCase):
             sync = lambda body, key=credential: client.post(
                 "/api/v1/health/apple/sync", headers={"Authorization": f"Bearer {key}"}, json=body)
             assert sync({"samples": []}, "vch_not-a-real-token").status_code == 401
-            first = sync({"samples": self._samples(), "unavailable": ["sleep_analysis"]}).json()
+            # One batch sent twice: two _samples() calls could straddle a second and differ (seen in CI, 2026-12-01).
+            samples = self._samples()
+            first = sync({"samples": samples, "unavailable": ["sleep_analysis"]}).json()
             assert (first["status"], first["imported"], first["duplicates"]) == ("success", 4, 0)
-            again = sync({"samples": self._samples()}).json()
+            again = sync({"samples": samples}).json()
             assert (again["imported"], again["duplicates"]) == (0, 4)
 
             summary = client.get(f"/api/v1/health/summary?senior_id={senior_id}", headers=senior).json()
