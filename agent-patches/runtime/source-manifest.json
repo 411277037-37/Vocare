@@ -753,8 +753,8 @@
     },
     {
       "path": "app/reminiscence/runtime.py",
-      "sha256": "5480ae03dc9ad07ed688797969095989ed3072ab44d601656b9df821b66a84d4",
-      "bytes": 30780
+      "sha256": "c796c55c043d22a23ee498548e13e8f65b07b5a12c6964c1f0644d70dd5df93c",
+      "bytes": 30826
     },
     {
       "path": "app/reminiscence/server.py",
@@ -2008,8 +2008,8 @@
     },
     {
       "path": "tests/test_captions.py",
-      "sha256": "9ac30ad488b4c04dfebbea5c935502f8d3c5e6123a3d66fdc1fe1944ac3de454",
-      "bytes": 6365
+      "sha256": "3d0306d0797ddb1385a4110de5753dcdcee3dfd0102cb1d30b7e097d7bdb7835",
+      "bytes": 6713
     },
     {
       "path": "tests/test_chat_advice_check.py",

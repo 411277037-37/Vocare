@@ -520,8 +520,9 @@ class AlbumRuntime:
                 rate = rate or rendered.sample_rate
                 samples = np.clip(np.asarray(rendered.samples, dtype=np.float32).reshape(-1), -1, 1)
                 if pieces:  # a breath between lines
-                    pieces.append(np.zeros(int(rate * 0.12), dtype=np.float32))
-                    position += int(rate * 0.12)
+                    pause_frames = round(rate * 0.12)
+                    pieces.append(np.zeros(pause_frames, dtype=np.float32))
+                    position += pause_frames
                 segments.append({"text": line, "start": round(position / rate, 3), "end": round((position + len(samples)) / rate, 3)})
                 pieces.append(samples)
                 position += len(samples)
