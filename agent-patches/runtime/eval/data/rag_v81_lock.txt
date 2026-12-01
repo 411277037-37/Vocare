@@ -1,0 +1,9 @@
+50bef5663b64b0134a6378b956859b502db22df852f820b0186a6c3e576bfc8b  eval/data/rag_v81_holdout.json
+questions_locked_at 2026-12-01T09:26:00.288742+00:00  (before any v8.1 candidate was searched)
+48c86e0cf7e6afb91c5baf59202c640b942af92c3737c1270833ff716d772274  eval/data/rag_v81_rule.md
+ff1500c7a3968755437ca941d0085dbb22fa20672cec197610ac54ce161230f7  eval/data/rag_v81_dev_gold.json
+14b0b2dda7f9d30416afea0d239765d9eecc783e87338482ee5bfd5d881d3a34  data/rag/sources_v8_1.json
+rule_and_dev_gold_locked_at 2026-12-01T15:05:42.736495+00:00  (corpus v8.1 frozen; before any v8.1 or v8-clean retrieval was run)
+37d09215b6c2aee17caa0532f53a62ebc2057557bc8e292854e1d232ddd8a8fb  evaluation/results/rag_v81/frozen_config.json
+dc048deaebbf3d381ce8ecec9643fd2050ab0a88935d4bdd2f9ffc632c36c80b  eval/data/rag_v81_holdout_gold.json
+holdout_gold_and_config_locked_at 2026-12-01T15:18:44.657309+00:00  (before any held-out retrieval)
