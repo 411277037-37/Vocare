@@ -30,7 +30,8 @@ VENV = AGENT / '.venv-companion'
 PYTHON = VENV / 'bin/python'
 ENV_FILE = AGENT / '.env'
 REQUIREMENTS = [AGENT / 'requirements-companion.txt', AGENT / 'requirements-integration.txt', ROOT / 'backend/requirements.txt']
-INDEX = AGENT / 'data/rag/index/health_education_v7_1_c220.sqlite3'
+INDEXES = {'v7.1': AGENT / 'data/rag/index/health_education_v7_1_c220.sqlite3',
+           'ogdl-subset': AGENT / 'data/rag/index/health_education_ogdl_c220.sqlite3'}
 KEYS = [  # name, required, what it is for
     ('GROQ_API_KEY', True, 'Groq：規劃與回覆（必填）'),
     ('GEMINI_API_KEY', False, 'Gemini：雲端語音辨識與朗讀（選填；沒填就用這台 Mac 的 Whisper 與 Kokoro）'),
@@ -142,10 +143,12 @@ def download(repo, size, files):
 SMOKE = r'''
 import asyncio, json, sys
 from app.agent.cli import build_parser, build_retrieval_models
-from app.rag.storage import RAGStore, DEFAULT_RAG_INDEX
+from app.rag.storage import RAGStore
 from app.rag.retriever import build_health_rag_retriever
+from app.integration.server import rag_index
 report = {}
-args = build_parser().parse_args(['--rag-index', str(DEFAULT_RAG_INDEX), '--data-dir', 'data/integration-unused'])
+index, report['rag_corpus'] = rag_index()
+args = build_parser().parse_args(['--rag-index', str(index), '--data-dir', 'data/integration-unused'])
 embedder, reranker = build_retrieval_models(args)
 retriever = build_health_rag_retriever(RAGStore(args.rag_index), embedder, reranker=reranker, use_reranker=reranker is not None)
 results = retriever.search('高血壓平常要注意什麼')
@@ -248,8 +251,14 @@ def main():
             problems.append('GROQ_API_KEY 無效')
 
     print('4. 衛教索引')
-    say(OK if INDEX.is_file() else MISSING, f'{INDEX.relative_to(ROOT)}（{INDEX.stat().st_size // 1024 if INDEX.is_file() else 0} KB）')
-    if not INDEX.is_file():
+    full = INDEXES['v7.1'].is_file() and INDEXES['v7.1'].stat().st_size > 0
+    if full:
+        say(OK, '正式版 v7.1（這台電腦自己有，不隨 repo 提供）')
+    elif INDEXES['ogdl-subset'].is_file():
+        say('!', '授權子集（11 篇政府開放授權文章）：正式版 v7.1 有 51 篇未經授權不可散布，所以 repo 只附子集；'
+                 '健康問題涵蓋較少，不是論文評估的語料。要完整語料請用遠端模式（docs/REMOTE_AGENT.md）')
+    else:
+        say(MISSING, '沒有衛教索引')
         problems.append('衛教索引')
 
     if PYTHON.exists() and not args.skip_models and not args.check:
@@ -269,7 +278,7 @@ def main():
             problems.append('模型試跑')
         else:
             smoke = json.loads(line[6:])
-            say(OK if smoke['rag_results'] else MISSING, f"衛教檢索：找到 {smoke['rag_results']} 段（reranker {'開' if smoke['rag_reranker'] else '關'}）")
+            say(OK if smoke['rag_results'] else MISSING, f"衛教檢索（{smoke['rag_corpus']}）：找到 {smoke['rag_results']} 段（reranker {'開' if smoke['rag_reranker'] else '關'}）")
             if 'kokoro_wav_bytes' in smoke:
                 say(OK, f"本機朗讀 Kokoro：{smoke['kokoro_wav_bytes'] // 1024} KB；本機辨識 Whisper：「{smoke['whisper_text']}」")
             if 'anam_custom_faces' in smoke:

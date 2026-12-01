@@ -24,13 +24,13 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def wait_url(url, children, headers=None, timeout=120):
+def wait_url(url, children, headers=None, timeout=120, context=None):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if any(process.poll() is not None for process in children):
             raise RuntimeError('服務啟動失敗，請查看 .integration/runtime.log')
         try:
-            with urlopen(Request(url, headers=headers or {}), timeout=2) as response:
+            with urlopen(Request(url, headers=headers or {}), timeout=2, context=context) as response:
                 if response.status == 200:
                     return
         except OSError:
@@ -86,6 +86,13 @@ def main():
     parser.add_argument('--public-url', help='其他裝置連得到的前端網址（正式請用 HTTPS），也可用環境變數 APP_PUBLIC_URL')
     parser.add_argument('--local-only', action='store_true', help='只讓這台電腦連線（iPhone 無法配對 Apple 健康）')
     parser.add_argument('--lan', action='store_true', help=argparse.SUPPRESS)  # the default now; kept for old commands
+    # Remote Agent mode (docs/REMOTE_AGENT.md): this computer's Agent also serves backends elsewhere, over HTTPS
+    # only, to the service tokens in .integration/agent-tokens.json (scripts/agent_tokens.py). Those backends must
+    # use this same database; the Agent refuses any other.
+    parser.add_argument('--share-agent', action='store_true', help='讓其他後端以 HTTPS 使用這台的 Agent（需先執行 scripts/agent_tls.py）')
+    parser.add_argument('--agent-tls-dir', type=Path, default=ROOT / '.integration/agent-tls')
+    parser.add_argument('--agent-tls-name', default='127.0.0.1', help='本機後端連 Agent 用的名稱（必須在憑證裡）')
+    parser.add_argument('--agent-bind', default='0.0.0.0', help='分享時 Agent 聽的位址（例如只給 Tailscale 的 100.x 位址）')
     args = parser.parse_args()
     voice = (args.voice_project or default_voice_project()).expanduser().resolve()
     python = voice / '.venv-companion/bin/python'
@@ -159,6 +166,23 @@ def main():
         VOCARE_EXTRA_ALLOWED_HOSTS=public_host,
         WRANGLER_SEND_METRICS='false',WRANGLER_WRITE_LOGS='false',
         VITE_API_BASE_URL='/api/v1',LOG_FORMAT='text')
+    agent_context = None
+    agent_host = '127.0.0.1'
+    uvicorn_tls = []
+    if args.share_agent:
+        tls = args.agent_tls_dir.expanduser().resolve()
+        if not all((tls/name).is_file() for name in ('ca.pem','server.pem','server-key.pem')):
+            raise RuntimeError('分享 Agent 需要 HTTPS 憑證：先執行 python3 scripts/agent_tls.py')
+        tokens_file = runtime/'agent-tokens.json'
+        if not tokens_file.exists():
+            tokens_file.write_text('{}\n')
+            tokens_file.chmod(0o600)
+        import ssl
+        agent_context = ssl.create_default_context(cafile=str(tls/'ca.pem'))
+        agent_host = args.agent_bind
+        uvicorn_tls = ['--ssl-certfile',str(tls/'server.pem'),'--ssl-keyfile',str(tls/'server-key.pem')]
+        env.update(VOCARE_AGENT_URL=f'https://{args.agent_tls_name}:{args.agent_port}',VOCARE_AGENT_CA_FILE=str(tls/'ca.pem'),
+                   VOCARE_AGENT_TOKENS_FILE=str(tokens_file))
     children=[]
     postgres_started=False
     socket_directory=None
@@ -202,8 +226,8 @@ with psycopg.connect(dbname='postgres',autocommit=True) as conn:
             subprocess.run([str(python),'-m','alembic','upgrade','head'],cwd=ROOT/'backend',env=env,check=True,stdout=log,stderr=log)
             subprocess.run([str(python),'scripts/ensure_demo.py'],cwd=ROOT/'backend',env=env,check=True,stdout=log,stderr=log)
             print('啟動本機 Agent 與 FastAPI…',flush=True)
-            children.append(subprocess.Popen([str(python),'-m','uvicorn','app.integration.server:create_app','--factory','--host','127.0.0.1','--port',str(args.agent_port),'--no-access-log'],cwd=voice,env=env,stdout=log,stderr=log))
-            wait_url(env['VOCARE_AGENT_URL']+'/health',children,{'Authorization':'Bearer '+values['agent_token']})
+            children.append(subprocess.Popen([str(python),'-m','uvicorn','app.integration.server:create_app','--factory','--host',agent_host,'--port',str(args.agent_port),'--no-access-log',*uvicorn_tls],cwd=voice,env=env,stdout=log,stderr=log))
+            wait_url(env['VOCARE_AGENT_URL']+'/health',children,{'Authorization':'Bearer '+values['agent_token']},context=agent_context)
             children.append(subprocess.Popen([str(python),'-m','uvicorn','app.main:app','--host','127.0.0.1','--port',str(args.backend_port),'--no-access-log'],cwd=ROOT/'backend',env=env,stdout=log,stderr=log))
             wait_url(f'http://127.0.0.1:{args.backend_port}/health/ready',children)
             # Every interface, so the iPhone reaches the page (the API stays on 127.0.0.1 behind the /api/v1 proxy).
@@ -211,6 +235,8 @@ with psycopg.connect(dbname='postgres',autocommit=True) as conn:
             children.append(subprocess.Popen(['npm','run','dev','--','--host',frontend_host,'--port',str(args.frontend_port),'--strictPort'],cwd=ROOT/'frontend',env=env,stdout=log,stderr=log))
             wait_url(f'http://127.0.0.1:{args.frontend_port}',children)
             print(f'VoCare 已啟動：{origin}\nFastAPI：http://localhost:{args.backend_port}/docs\n按 Ctrl+C 停止，PostgreSQL 資料會保留。',flush=True)
+            if args.share_agent:
+                print(f'Agent 已以 HTTPS 分享：https://<這台的名稱或 IP>:{args.agent_port}（只接受 agent-tokens.json 的服務金鑰，且必須使用同一個資料庫）',flush=True)
             if public != origin:
                 print(f'iPhone（Apple 健康配對）使用：{public}',flush=True)
                 if public.startswith('http://'):
