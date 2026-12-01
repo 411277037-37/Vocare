@@ -1,8 +1,18 @@
-# 衛教檢索語料（2026-12-02 起 demo 使用 v8-clean）
+# 衛教檢索語料（2026-12-02 起 demo 使用 v8-limited）
 
 VoCare 回答健康問題時檢索的語料與索引。
 
-## v8-clean（預設，隨 repo 提供）
+## v8-limited（預設，隨 repo 提供）
+
+- `index/health_education_v8_limited_c220.sqlite3`：v8 的 43 篇審查通過文章，原本的 362 段中排除 78 段含網頁 JavaScript 或 CSS 的段落，
+  剩 284 段、42 篇（dep-54077 的 5 段都含程式碼而整篇排除；1925 安心專線仍在 dep-8715 與 mohw-19209）。
+- `sources_v8.json`：43 篇的標題、分類、原文網址、授權與審查紀錄；`v8_limited/excluded_chunks.json`：被排除的段落與索引雜湊。
+- 為什麼不是 v8-clean：切換前鎖定的檢查（分支 `feat/health-rag-v8.2` 的 `eval/data/rag_v8clean_check_rule.md`）中，v8-clean 的檢索與 v8 完全相同，
+  但回答檢查的兩項未通過（段落外內容 21.1%，高於 v8 在 2026-12-01 的 10.5%＋5；一題醫療請求被自動檢查判為不合規）。逐題看，失敗的題目都沒有用到
+  被清理的文章，且多為「段落有答案卻說沒有資訊」或評估器把引述使用者的話當成建議；但規則事先寫明不通過時改用「v8 並排除有問題的段落」，
+  所以照規則使用 v8-limited。v8-clean 保留在下面，待用新的、同一天比較的規則重新檢查。
+
+## v8-clean（保留，未使用）
 
 - `sources_v8_clean.json`：43 篇文章的標題、分類、原文網址、授權與審查紀錄。
 - `documents_v8_clean/`：處理後的內文，以及原始擷取內文、原始頁面雜湊與每一步處理。

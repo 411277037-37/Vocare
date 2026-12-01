@@ -593,13 +593,13 @@
     },
     {
       "path": "app/rag/context.py",
-      "sha256": "f35c4f2be7cfef8102d63955bd70cf8f634801722f0e2ce9173b86cb93abaa67",
-      "bytes": 19501
+      "sha256": "a80e5048a300e495c8b0fb100b8dc1e3a7df3450e5ac115c1a8b6ed44b102863",
+      "bytes": 20531
     },
     {
       "path": "app/rag/corpus.py",
-      "sha256": "be1f27b182c16ce2984967076ab3960a9908b1e7ef69665beed4e945e9590b0a",
-      "bytes": 3930
+      "sha256": "c1a65227e756fb12c739d727167dacd33acf047910cf9097dd1498cc49958273",
+      "bytes": 4437
     },
     {
       "path": "app/rag/embedder.py",
@@ -2403,8 +2403,8 @@
     },
     {
       "path": "tests/test_rag_corpus_v8_clean.py",
-      "sha256": "375770c7175b0340d9f60c30e313c256a788d0c2e5c0582cbc6b542d8155c1a9",
-      "bytes": 4607
+      "sha256": "0cb15d24ae05e0770a256088fbb6dded0aac64d2312b947b9c212143e14aa293",
+      "bytes": 5754
     },
     {
       "path": "tests/test_rag_gating.py",

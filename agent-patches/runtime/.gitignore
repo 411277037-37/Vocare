@@ -10,7 +10,7 @@ outputs/
 eval/results/
 evaluation/results/
 external/
-# 衛教 corpus: only the openly licensed v8-clean ships (data/rag/README.md). The v7.1 pages of 臺中榮總 may not be
+# 衛教 corpus: only openly licensed indexes ship (v8-limited, the default, and v8-clean) (data/rag/README.md). The v7.1 pages of 臺中榮總 may not be
 # copied or redistributed without that hospital's permission, so they and the v7.1 index stay local (2026-12-02).
 !data/rag/
 data/rag/*
@@ -20,7 +20,10 @@ data/rag/*
 !data/rag/sources_v8_clean.json
 !data/rag/documents_v8_clean/
 !data/rag/v8_clean/
+!data/rag/v8_limited/
+!data/rag/sources_v8.json
 !data/rag/index/
 data/rag/index/*
 !data/rag/index/health_education_v8_clean_c220.sqlite3
+!data/rag/index/health_education_v8_limited_c220.sqlite3
 

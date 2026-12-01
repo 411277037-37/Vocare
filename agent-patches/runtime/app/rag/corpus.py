@@ -1,7 +1,9 @@
 """Which 衛教 corpus the Agent answers from, and which index it has actually opened (2026-12-02).
 
-Default: v8-clean, the 43 openly licensed government articles of v8 with page code and page furniture removed
-(data/rag/v8_clean/cleaning_report.json). v7.1 is never chosen on its own, neither as the default nor as a fallback:
+Default: v8-limited, the reviewed v8 index with the 78 chunks that carry page JavaScript or CSS excluded
+(data/rag/v8_limited/excluded_chunks.json). It is the fallback that the locked check named (branch feat/health-rag-v8.2, eval/data/rag_v8clean_check_rule.md): v8-clean
+(the same 43 articles with page code removed from the text) did not pass that locked check on 2026-12-02 and stays in
+the repository for a later check. v7.1 is never chosen on its own, neither as the default nor as a fallback:
 51 of its pages come from 臺中榮總 and may not be used or redistributed without that hospital's permission. A host can
 name another index with VOCARE_RAG_INDEX; the Agent then reports it and its start-up log warns.
 
@@ -17,14 +19,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 V71_INDEX = Path('data/rag/index/health_education_v7_1_c220.sqlite3')
 V8_CLEAN_INDEX = Path('data/rag/index/health_education_v8_clean_c220.sqlite3')
-CATALOGS = {'v7.1': Path('data/rag/sources_v7_1.json'), 'v8-clean': Path('data/rag/sources_v8_clean.json')}
-LICENSED = {'v8-clean': V8_CLEAN_INDEX}  # every page reviewed under 政府資料開放授權條款-第1版
-DEFAULT_CORPUS = 'v8-clean'
+V8_LIMITED_INDEX = Path('data/rag/index/health_education_v8_limited_c220.sqlite3')
+CATALOGS = {'v7.1': Path('data/rag/sources_v7_1.json'), 'v8-clean': Path('data/rag/sources_v8_clean.json'),
+            'v8-limited': Path('data/rag/sources_v8.json')}
+LICENSED = {'v8-limited': V8_LIMITED_INDEX, 'v8-clean': V8_CLEAN_INDEX}  # every page reviewed under 政府資料開放授權條款-第1版
+DEFAULT_CORPUS = 'v8-limited'
 _IDENTITY_CACHE: dict[tuple[str, int, int], dict] = {}
 
 
 def corpus_label(path: Path) -> str:
     name = Path(path).name
+    if 'v8_limited' in name:
+        return 'v8-limited'
     if 'v8_clean' in name:
         return 'v8-clean'
     if 'v8_1' in name:

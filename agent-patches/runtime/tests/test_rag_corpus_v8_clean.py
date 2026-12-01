@@ -1,4 +1,4 @@
-"""Corpus v8-clean in the demo (2026-12-02): the licensed default, what /health reports, and the cleaning record.
+"""The demo's 衛教 index (2026-12-02): the licensed default v8-limited, what /health reports, and the v8-clean record.
 
 No model or network is used.
 """
@@ -8,7 +8,9 @@ import sqlite3
 from types import SimpleNamespace
 
 from app.rag import corpus
-from app.rag.corpus import CATALOGS, DEFAULT_CORPUS, LICENSED, ROOT, V71_INDEX, V8_CLEAN_INDEX, active_index, index_identity
+from app.rag.corpus import (
+    CATALOGS, DEFAULT_CORPUS, LICENSED, ROOT, V71_INDEX, V8_CLEAN_INDEX, V8_LIMITED_INDEX, active_index, index_identity,
+)
 
 DOCUMENTS = ROOT / "data/rag/documents_v8_clean"
 REPORT = ROOT / "data/rag/v8_clean/cleaning_report.json"
@@ -17,13 +19,24 @@ PAGE_CODE = re.compile(r"\$\(function|history\.back|\.embed-container|回上一�
 QR_CAPTION = re.compile(r"^(?:•\s*)?[^\n]{0,30}(?:QR ?code|Qrcode)[^\n]{0,20}$", re.I | re.M)
 
 
-def test_v8_clean_is_the_default_and_v71_is_never_used_implicitly(monkeypatch, tmp_path):
+def test_v8_limited_is_the_default_and_v71_is_never_used_implicitly(monkeypatch, tmp_path):
     monkeypatch.setattr(corpus, "_setting", lambda name: "")
-    assert DEFAULT_CORPUS == "v8-clean" and active_index() == (ROOT / V8_CLEAN_INDEX, "v8-clean")
+    assert DEFAULT_CORPUS == "v8-limited" and active_index() == (ROOT / V8_LIMITED_INDEX, "v8-limited")
     monkeypatch.setattr(corpus, "ROOT", tmp_path)  # a host that still holds the v7.1 index
     (tmp_path / V71_INDEX).parent.mkdir(parents=True)
     (tmp_path / V71_INDEX).write_bytes(b"not empty")
-    assert active_index() == (tmp_path / LICENSED[DEFAULT_CORPUS], "v8-clean")
+    assert active_index() == (tmp_path / LICENSED[DEFAULT_CORPUS], "v8-limited")
+
+
+def test_v8_limited_is_v8_without_the_page_code_chunks():
+    identity = index_identity(ROOT / V8_LIMITED_INDEX)
+    assert identity["corpus_version"] == "v8-limited" and identity["chunks"] == 284 and identity["documents"] == 42
+    record = json.loads((ROOT / "data/rag/v8_limited/excluded_chunks.json").read_text(encoding="utf-8"))
+    assert record["index_sha256"] == identity["sha256"] and len(record["excluded"]) == 78
+    assert {row["source_id"] for row in record["excluded"]} == {"dep-54077", "dep-8715", "hpa-11931"}
+    with sqlite3.connect(f"file:{ROOT / V8_LIMITED_INDEX}?mode=ro", uri=True) as connection:
+        texts = [row[0] for row in connection.execute("SELECT content FROM rag_chunks")]
+    assert not any(PAGE_CODE.search(text) for text in texts)
 
 
 def test_an_explicitly_named_unlicensed_index_is_reported_as_such(monkeypatch):
@@ -31,7 +44,7 @@ def test_an_explicitly_named_unlicensed_index_is_reported_as_such(monkeypatch):
     assert active_index()[1] == "v7.1" and not corpus.is_licensed("v7.1")
 
 
-def test_identity_is_read_from_the_index_file():
+def test_v8_clean_identity_is_read_from_the_index_file():
     identity = index_identity(ROOT / V8_CLEAN_INDEX)
     assert identity["corpus_version"] == "v8-clean" and identity["corpus_version_source"] == "index"
     assert identity["chunks"] == 292 and identity["documents"] == 43 and identity["licensed"] is True
@@ -48,12 +61,15 @@ def test_health_reports_the_index_the_sessions_opened(monkeypatch):
     registry = Registry.__new__(Registry)
     registry.stacks = {}
     status = registry.rag_status()
-    assert status["loaded"] == [] and status["configured"]["corpus_version"] == "v8-clean"
-    store = SimpleNamespace(path=ROOT / V8_CLEAN_INDEX)
+    assert status["loaded"] == [] and status["configured"]["corpus_version"] == "v8-limited"
+    store = SimpleNamespace(path=ROOT / V8_LIMITED_INDEX)
     registry.stacks = {7: SimpleNamespace(session=SimpleNamespace(executor=SimpleNamespace(rag_retriever=SimpleNamespace(store=store))))}
     status = registry.rag_status()
     assert status["sessions_with_index"] == 1 and status["loaded_matches_configured"] is True
-    assert status["loaded"][0]["corpus_version"] == "v8-clean" and status["loaded"][0]["sha256"] == status["configured"]["sha256"]
+    assert status["loaded"][0]["corpus_version"] == "v8-limited" and status["loaded"][0]["sha256"] == status["configured"]["sha256"]
+    other = SimpleNamespace(path=ROOT / V8_CLEAN_INDEX)  # a session on another index is reported, not hidden
+    registry.stacks[8] = SimpleNamespace(session=SimpleNamespace(executor=SimpleNamespace(rag_retriever=SimpleNamespace(store=other))))
+    assert registry.rag_status()["loaded_matches_configured"] is False
 
 
 def test_v8_clean_keeps_v8s_43_articles_and_only_removes_page_furniture():

@@ -84,6 +84,15 @@ TOPICS_BY_CORPUS = {
         ("情緒和憂鬱", "心理健康", "憂鬱"), ("失智症", "認知健康及失智症", "失智"), ("天熱和天冷保健", "日常生活照護", "寒流"),
         ("長照服務", "醫療及長照資源", "長照"), ("長者量六力", "醫療及長照資源", "量六力"),
     ),
+    # v8-limited: the same 43 reviewed pages with the page-code chunks excluded; the topics are the same.
+    "v8-limited": (
+        ("高血壓", "慢性疾病", "血壓"), ("糖尿病和低血糖", "慢性疾病", "糖"), ("腎臟保健", "慢性疾病", "腎"),
+        ("中風預防", "慢性疾病", "中風"), ("骨質疏鬆", "慢性疾病", "骨質疏鬆"), ("用藥安全", "用藥安全", "藥"),
+        ("中風和心臟警訊", "緊急健康警訊", "中風"), ("中暑急救", "緊急健康警訊", "熱傷害"), ("跌倒預防", "跌倒與居家安全", "跌"),
+        ("失眠", "睡眠健康", "好眠"), ("吞嚥和營養", "飲食、營養及飲水", "吞嚥"), ("運動和肌力", "運動及肌少症", "動"),
+        ("情緒和憂鬱", "心理健康", "憂鬱"), ("失智症", "認知健康及失智症", "失智"), ("天熱和天冷保健", "日常生活照護", "寒流"),
+        ("長照服務", "醫療及長照資源", "長照"), ("長者量六力", "醫療及長照資源", "量六力"),
+    ),
 }
 
 
@@ -96,7 +105,7 @@ def _active_corpus() -> str:
 ACTIVE_CORPUS = _active_corpus()
 NO_EVIDENCE_TOPICS = TOPICS_BY_CORPUS[ACTIVE_CORPUS]
 # Health questions on any of these go to health education whatever the corpus, so a topic the active corpus lacks
-# (e.g. 氣喘 under v8-clean) gets the honest no-evidence reply instead of a chat answer.
+# (e.g. 氣喘 under v8-limited) gets the honest no-evidence reply instead of a chat answer.
 ROUTING_TOPIC_LABELS = tuple(dict.fromkeys(label for topics in TOPICS_BY_CORPUS.values() for label, _, _ in topics))
 # The example must itself find evidence in production (eval/verify_production_rag.py checks it).
 NO_EVIDENCE_EXAMPLE = "長輩頭暈要注意什麼？"
