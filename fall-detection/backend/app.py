@@ -794,12 +794,13 @@ WEB_INACTIVITY_SECONDS = max(
 _detector_lock = threading.Lock()
 _detector_module = None
 _detector_inactivity_tracker = None
+_detector_kinematics = None
 _detector_fall_window = deque(maxlen=WEB_FALL_WINDOW_SIZE)
 _detector_last_fall_alert_at = 0.0
 
 
 def _ensure_detector_ready():
-    global _detector_module, _detector_inactivity_tracker
+    global _detector_module, _detector_inactivity_tracker, _detector_kinematics
 
     if PROJECT_DIR not in sys.path:
         sys.path.insert(0, PROJECT_DIR)
@@ -822,7 +823,43 @@ def _ensure_detector_ready():
             retry_seconds=_detector_module.ALERT_RETRY_SECONDS,
         )
 
+    if _detector_kinematics is None:
+        _detector_kinematics = _detector_module.create_kinematics_detector()
+
     return _detector_module, _detector_inactivity_tracker
+
+
+def _get_kinematics_detector():
+    global _detector_kinematics
+    if _detector_kinematics is None:
+        if PROJECT_DIR not in sys.path:
+            sys.path.insert(0, PROJECT_DIR)
+        from fall_kinematics import FallKinematicsConfig, KinematicsFallDetector
+
+        _detector_kinematics = KinematicsFallDetector(FallKinematicsConfig.from_env())
+    return _detector_kinematics
+
+
+def _parse_frame_timestamp_seconds(fallback_monotonic):
+    ts_ms_raw = request.form.get("timestamp_ms") or request.args.get("timestamp_ms")
+    if ts_ms_raw is not None and str(ts_ms_raw).strip():
+        try:
+            val = float(str(ts_ms_raw).strip())
+            if val >= 0:
+                return val / 1000.0
+        except ValueError:
+            pass
+
+    ts_sec_raw = request.form.get("timestamp") or request.args.get("timestamp")
+    if ts_sec_raw is not None and str(ts_sec_raw).strip():
+        try:
+            val = float(str(ts_sec_raw).strip())
+            if val >= 0:
+                return val
+        except ValueError:
+            pass
+
+    return fallback_monotonic
 
 
 def _insert_detected_event(area, event_type, risk, image, note):
@@ -856,12 +893,14 @@ def _save_detected_snapshot(frame, prefix="fall"):
 
 @app.route("/api/detect/reset", methods=["POST"])
 def reset_web_detector():
-    global _detector_inactivity_tracker, _detector_last_fall_alert_at
+    global _detector_inactivity_tracker, _detector_last_fall_alert_at, _detector_kinematics
 
     with _detector_lock:
         _detector_fall_window.clear()
         _detector_last_fall_alert_at = 0.0
         _detector_inactivity_tracker = None
+        if _detector_kinematics is not None:
+            _detector_kinematics.reset()
 
     return json_response({"success": True, "message": "偵測狀態已重設"})
 
@@ -900,14 +939,30 @@ def detect_frame():
 
         with _detector_lock:
             cd, tracker = _ensure_detector_ready()
+            kinematics_detector = _get_kinematics_detector()
             detections, best_yolo = cd.get_yolo_detections(frame)
             mp_result = cd.get_mediapipe_result(frame)
             condition = cd.get_final_condition(best_yolo, mp_result)
 
+            now_mono = time.monotonic()
+            frame_ts = _parse_frame_timestamp_seconds(now_mono)
+            kinematics_result = kinematics_detector.update(
+                mp_result,
+                posture_condition=condition,
+                timestamp_s=frame_ts,
+                frame=frame,
+            )
+
             _detector_fall_window.append(1 if condition["final_condition"] else 0)
             fall_frames = sum(_detector_fall_window)
 
-            now_mono = time.monotonic()
+            decision = cd.evaluate_fall_decision(
+                condition=condition,
+                fall_frame_count=fall_frames,
+                required_fall_frames=WEB_REQUIRED_FALL_FRAMES,
+                kinematics_result=kinematics_result,
+            )
+
             visible_tracks = tracker.update(detections, now_mono)
             inactive_seconds = max(
                 (track.inactive_seconds(now_mono) for track in visible_tracks),
@@ -915,21 +970,29 @@ def detect_frame():
             )
 
             event_created = None
-            if fall_frames >= WEB_REQUIRED_FALL_FRAMES:
+            if decision["fall_detected"]:
                 status = "fall"
                 status_label = "偵測到疑似跌倒"
                 if auto_record and (now_mono - _detector_last_fall_alert_at >= WEB_EVENT_COOLDOWN_SECONDS):
                     annotated = frame.copy()
                     cd.draw_yolo_detections(annotated, detections)
                     snapshot_path = _save_detected_snapshot(annotated, prefix="fall")
+                    detail_note = (
+                        f"YOLO + MediaPipe 即時鏡頭判斷疑似跌倒（{condition['reason']}）"
+                        if decision["source"] == "posture"
+                        else f"即時鏡頭{decision['note']}（{kinematics_result['reason']}）"
+                    )
                     event_created = _insert_detected_event(
                         area=area,
                         event_type=cd.FALL_EVENT_TYPE,
                         risk="高",
                         image=snapshot_path,
-                        note=f"YOLO + MediaPipe 即時鏡頭判斷疑似跌倒（{condition['reason']}）",
+                        note=detail_note,
                     )
                     _detector_last_fall_alert_at = now_mono
+            elif decision["kinematics_suspected"]:
+                status = "warning"
+                status_label = "疑似下墜觀察中"
             elif condition["final_condition"] or condition["candidate"] or condition["fall_like"]:
                 status = "warning"
                 status_label = "姿態異常觀察中"
@@ -937,7 +1000,7 @@ def detect_frame():
                 status = "normal"
                 status_label = "正常監測中"
 
-            if fall_frames < WEB_REQUIRED_FALL_FRAMES and auto_record:
+            if not decision["fall_detected"] and auto_record:
                 for track in tracker.alert_candidates(visible_tracks, now_mono):
                     track_sec = int(track.inactive_seconds(now_mono))
                     annotated = frame.copy()
@@ -987,6 +1050,7 @@ def detect_frame():
                     "pose_box": pose_box,
                 },
                 "condition": condition,
+                "kinematics": kinematics_result,
                 "fall_frames": int(fall_frames),
                 "required_fall_frames": int(WEB_REQUIRED_FALL_FRAMES),
                 "window_size": int(WEB_FALL_WINDOW_SIZE),

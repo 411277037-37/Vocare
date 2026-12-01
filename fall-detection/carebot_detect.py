@@ -14,6 +14,7 @@ from ai_event_sender import (
     speak_care_message,
 )
 from carebot_tracking import InactivityTracker, select_primary_detection
+from fall_kinematics import FallKinematicsConfig, KinematicsFallDetector
 
 
 # ============================================================
@@ -474,6 +475,58 @@ def get_final_condition(best_yolo, mp_result):
     }
 
 
+def create_kinematics_detector(config=None):
+    """
+    建立連續影像關鍵點速度與加速度跌倒偵測器（所有門檻皆可透過設定或環境變數調整）。
+    """
+    return KinematicsFallDetector(
+        config if config is not None else FallKinematicsConfig.from_env()
+    )
+
+
+def evaluate_fall_decision(
+    condition,
+    fall_frame_count,
+    required_fall_frames,
+    kinematics_result=None,
+):
+    """
+    融合既有靜態姿態判斷（YOLO + MediaPipe）與連續關鍵點速度/加速度偵測結果。
+    保留原有姿態路徑，並在不強制完整人體下由動態證據補齊跌倒判斷。
+    """
+    posture_confirmed = fall_frame_count >= required_fall_frames
+    kinematics_confirmed = bool(kinematics_result and kinematics_result.get("confirmed"))
+    kinematics_suspected = bool(kinematics_result and kinematics_result.get("suspected"))
+    fall_detected = posture_confirmed or kinematics_confirmed
+
+    if posture_confirmed and kinematics_confirmed:
+        source = "posture+kinematics"
+        note = "YOLO + MediaPipe 與連續關鍵點動態分析判斷疑似跌倒"
+    elif kinematics_confirmed:
+        ev_text = ", ".join(kinematics_result.get("evidence") or [])
+        source = "kinematics"
+        note = (
+            f"連續關鍵點速度/加速度與多證據判斷疑似跌倒（{ev_text}）"
+            if ev_text
+            else "連續關鍵點速度/加速度判斷疑似跌倒"
+        )
+    elif posture_confirmed:
+        source = "posture"
+        note = "YOLO + MediaPipe 判斷疑似跌倒"
+    else:
+        source = "none"
+        note = ""
+
+    return {
+        "fall_detected": fall_detected,
+        "posture_confirmed": posture_confirmed,
+        "kinematics_confirmed": kinematics_confirmed,
+        "kinematics_suspected": kinematics_suspected,
+        "source": source,
+        "note": note,
+    }
+
+
 # ============================================================
 # 主程式：Webcam
 # ============================================================
@@ -511,6 +564,7 @@ def main():
     fall_history = deque(maxlen=FALL_WINDOW_SIZE)
     fall_event_triggered = False
     last_fall_attempt_time = float("-inf")
+    kinematics_detector = create_kinematics_detector()
 
     # 長時間未活動偵測狀態
     inactivity_tracker = InactivityTracker(
@@ -567,23 +621,39 @@ def main():
                 )
 
             # =========================
-            # 3. YOLO + MediaPipe 最終判斷
+            # 3. YOLO + MediaPipe + 關鍵點動態分析最終判斷
             # =========================
 
+            frame_timestamp = time.monotonic()
             condition = get_final_condition(best_yolo, mp_result)
+            kinematics_result = kinematics_detector.update(
+                mp_result,
+                posture_condition=condition,
+                timestamp_s=frame_timestamp,
+                frame=frame,
+            )
 
             fall_history.append(1 if condition["final_condition"] else 0)
             fall_frame_count = sum(fall_history)
+            decision = evaluate_fall_decision(
+                condition=condition,
+                fall_frame_count=fall_frame_count,
+                required_fall_frames=REQUIRED_FALL_FRAMES,
+                kinematics_result=kinematics_result,
+            )
 
-            # 視窗內符合的幀數掉到一半以下，視為跌倒狀態解除，允許下次再觸發
-            if fall_frame_count < REQUIRED_FALL_FRAMES // 2:
+            # 視窗內符合的幀數掉到一半以下且動態跌倒狀態已解除，允許下次再觸發
+            if (
+                fall_frame_count < REQUIRED_FALL_FRAMES // 2
+                and not decision["kinematics_confirmed"]
+            ):
                 fall_event_triggered = False
 
-            if fall_frame_count >= REQUIRED_FALL_FRAMES:
+            if decision["fall_detected"]:
                 final_status = "FALL DETECTED"
                 status_color = (0, 0, 255)
 
-                current_time = time.monotonic()
+                current_time = frame_timestamp
 
                 if (
                     not fall_event_triggered
@@ -596,7 +666,7 @@ def main():
                         area="臥室",
                         risk="高",
                         image=image_path,
-                        note="YOLO + MediaPipe 判斷疑似跌倒",
+                        note=decision["note"],
                     )
                     fall_event_triggered = event_sent
 
@@ -613,7 +683,11 @@ def main():
                         ).start()
 
             else:
-                if condition["reason"] == "Pose incomplete":
+                if decision["kinematics_suspected"]:
+                    final_status = "SUSPECTED FALL / Verifying"
+                    status_color = (0, 140, 255)
+
+                elif condition["reason"] == "Pose incomplete":
                     final_status = "Pose Incomplete / Observing"
                     status_color = (0, 165, 255)
 
@@ -633,7 +707,7 @@ def main():
             # 3.5 長時間未活動偵測
             # =========================
 
-            now_time = time.monotonic()
+            now_time = frame_timestamp
             visible_tracks = inactivity_tracker.update(detections, now_time)
             inactive_seconds = max(
                 (
@@ -644,7 +718,7 @@ def main():
             )
 
             # 跌倒警報中不重複送未活動事件
-            if fall_frame_count < REQUIRED_FALL_FRAMES:
+            if not decision["fall_detected"]:
                 for track in inactivity_tracker.alert_candidates(
                     visible_tracks,
                     now_time,
@@ -724,6 +798,30 @@ def main():
                 (20, info_y),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.65,
+                (255, 255, 255),
+                2
+            )
+
+            info_y += 30
+
+            tilt_display = (
+                f"{kinematics_result['tilt_angle_deg']:.0f}deg"
+                if kinematics_result["tilt_angle_deg"] is not None
+                else "N/A"
+            )
+            kin_text = (
+                f"Kin: {kinematics_result['state']} "
+                f"v={kinematics_result['velocity_torso_per_s']:.2f} "
+                f"a={kinematics_result['accel_torso_per_s2']:.2f} "
+                f"drop={kinematics_result['height_drop_ratio'] * 100:.0f}% "
+                f"tilt={tilt_display} still={kinematics_result['still_seconds']:.1f}s"
+            )
+            cv2.putText(
+                display_frame,
+                kin_text,
+                (20, info_y),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
                 (255, 255, 255),
                 2
             )
