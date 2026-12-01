@@ -218,7 +218,7 @@ def main():
         problems.append('衛教索引')
 
     if PYTHON.exists() and not args.skip_models and not args.check:
-        print('5. 模型下載與試跑（第一次約 4.5 GB，存在 ~/.cache/huggingface）…', flush=True)
+        print('5. 模型下載與試跑（第一次約 4.5 GB，存在 Hugging Face 快取，預設 ~/.cache/huggingface）…', flush=True)
         run = subprocess.run([str(PYTHON), '-c', SMOKE], cwd=AGENT, capture_output=True, text=True,
                              env=dict(os.environ, VOCARE_SPEECH_PROVIDER='local'))
         line = next((row for row in run.stdout.splitlines() if row.startswith('SMOKE ')), None)

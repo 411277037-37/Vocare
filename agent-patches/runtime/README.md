@@ -2,7 +2,9 @@
 
 日期：2026-11-30。此目錄保存與 VoCare 網頁版本配套的語音專案原始碼，包含 `app/`、測試、評估與輔助程式，以及 `requirements*.txt`、`pytest.ini`、`.env.example`。
 
-這份快照供既有語音專案更新與程式碼審查使用，不是包含模型與資料的獨立安裝包。使用前仍需準備原語音專案、Python 3.12 的 `.venv-companion`、所需模型與衛教索引，並在本機設定服務憑證。
+這份快照可以直接當成 Agent 執行（2026-12-01 起）：在 repo 根目錄執行 `bash setup-agent.sh`，會在這裡建立 `.venv-companion`、
+安裝套件、寫入 `.env`（不進 git）並下載模型；正式版衛教語料 v7.1 與索引已包含在 `data/rag/`。`bash start-integration.sh` 找不到
+原本的「語音模型」資料夾時就使用這裡。也可以照下方說明覆蓋到既有語音專案。
 
 ## 更新既有語音專案
 
@@ -24,7 +26,7 @@ bash start-integration.sh --voice-project /完整路徑/語音模型
 
 ## 驗證
 
-`source-manifest.json` 列出從語音專案擷取的檔案與雜湊；README、`.gitignore` 與 `.gitattributes` 為快照的交付設定，不列入來源清單。原始檔案的內容與結尾空行皆依來源保留。
+`source-manifest.json` 列出從語音專案擷取的檔案與雜湊（`python3 scripts/verify_agent_snapshot.py --agent <語音模型>` 可比對）；README、`.gitignore` 與 `.gitattributes` 為快照的交付設定，不列入來源清單。原始檔案的內容與結尾空行皆依來源保留。
 在既有語音專案執行：
 
 ```bash

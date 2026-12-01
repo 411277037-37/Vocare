@@ -33,3 +33,6 @@ e2e-artifacts/
 
 # Native local AI integration runtime (credentials, database and logs); also a symlinked .integration in a worktree
 .integration
+
+# Python bytecode from running scripts/*.py
+__pycache__/

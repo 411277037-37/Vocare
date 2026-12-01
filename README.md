@@ -1,5 +1,33 @@
 # VoCare 本機整合版 v1.3.0
 
+## Demo 整合版（`demo/vocare-final`，2026-12-01）— 組員從這裡開始
+
+這個分支是專題展示與組員 clone 的標準版本：網頁（長者端、家屬照護中心、快照、Apple 健康同步、每日生活回報、用藥提醒）、
+完整 Agent（長期記憶與四層期限、記憶驅動主動關懷與 CareScore、LinUCB v2 正式＋v3 影子、AI 決策分析與 DecisionTrace、
+衛教 RAG 與安全決策、本機語音備援、Barge-in、繁體整理）與真人陪伴（Anam）。
+
+**需要 Apple Silicon 的 Mac**（本機語音用 Apple MLX）。Windows／Intel 電腦請用下方 Docker 版，沒有 Agent 與真人陪伴。
+
+```bash
+brew install python@3.12 postgresql@17 node@22 ffmpeg   # 一次
+git clone --branch demo/vocare-final https://github.com/411277037-37/Vocare.git
+cd Vocare
+bash setup-agent.sh          # 一次：Agent 的 Python 環境、套件、金鑰（不顯示輸入）、模型下載與試跑
+bash start-integration.sh    # 每次：PostgreSQL、Agent、FastAPI、網頁；開它印出的網址
+bash check-avatar.sh         # 另開終端機：檢查真人陪伴整條路徑
+```
+
+- 金鑰：`GROQ_API_KEY` 必填；`GEMINI_API_KEY` 選填（雲端語音，失敗時自動改用本機）；`ANAM_API_KEY` 真人陪伴必填。
+  要看到和開發機相同的「VoCare 陪伴員」，必須用同一個 Anam 帳號的金鑰，向專案負責人私下索取。金鑰只寫在被 git 忽略的
+  `agent-patches/runtime/.env`，不要提交或貼到任何地方。
+- 登入頁選「進入展示模式：長者」或「家屬」。資料存在本機 `.integration/`（被 git 忽略），停止後保留。
+- 文件：[docs/AVATAR_SETUP.md](docs/AVATAR_SETUP.md)（真人陪伴安裝與排錯）、[docs/DEMO_CHECKLIST.md](docs/DEMO_CHECKLIST.md)（展示流程與實測結果）、
+  [docs/MEMORY_ADAPTIVE_CARE.md](docs/MEMORY_ADAPTIVE_CARE.md)（記憶驅動自適應關懷）、[docs/ADAPTIVE_CARE_OPERATIONS.md](docs/ADAPTIVE_CARE_OPERATIONS.md)（備份與回復）、
+  [INTEGRATION.md](INTEGRATION.md)（網頁與 Agent 的接點）。
+- 開發機（已有原本的「語音模型」資料夾）照舊執行 `bash start-integration.sh`，會優先使用那個資料夾；
+  `python3 scripts/verify_agent_snapshot.py --agent ../語音模型` 可確認它和 repo 內的 Agent 程式相同。
+
+
 ## 原語音系統整合（2026-11-16）
 
 已加入 Mac 本機 Agent、Whisper、Kokoro 與 PostgreSQL 整合。請依 [INTEGRATION.md](INTEGRATION.md) 執行 `bash start-integration.sh`。原本 Docker／OpenAI 啟動方式保留於下方。

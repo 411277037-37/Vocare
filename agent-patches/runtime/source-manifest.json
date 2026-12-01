@@ -3,8 +3,8 @@
   "files": [
     {
       "path": ".env.example",
-      "sha256": "05ee98873b2d5ca0a7ea8c66f0401074bdc2eb89239510e16550392eebc91587",
-      "bytes": 303
+      "sha256": "3e5eec97c5ad20a15a0398b61bc07bcd350f7b04a0d3c0e5c08e02ba6e11cace",
+      "bytes": 798
     },
     {
       "path": "app/__init__.py",

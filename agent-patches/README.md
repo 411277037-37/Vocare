@@ -1,6 +1,8 @@
 # 語音專案（Agent）的補丁
 
 AI 陪伴由這台 Mac 上的「語音模型」專案執行；那個專案沒有放進 git（裡面有 `.env` 金鑰、模型與個人記憶資料）。
+
+**2026-12-01 起 `runtime/` 可以直接執行**：其他 Apple Silicon Mac 在 repo 根目錄執行 `bash setup-agent.sh` 即可（見 `docs/AVATAR_SETUP.md`）。
 VoCare 功能需要的 Agent 程式改動，以補丁檔記錄在這裡，方便追蹤與在別台電腦套用。
 
 ## 目前完整原始碼快照（2026-11-30，2026-12-01 更新）
