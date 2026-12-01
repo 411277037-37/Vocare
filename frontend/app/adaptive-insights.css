@@ -410,3 +410,37 @@
     grid-row: auto;
   }
 }
+
+/* 舊版紀錄 (before the adaptive decision records): what is known, nothing filled in. */
+.adaptive-legacy-note {
+  margin: 0;
+  padding: 2px 14px 14px;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.adaptive-legacy-count {
+  margin: 0 0 10px;
+}
+
+/* The shadow model's scores: shown for comparison only, never as the choice. */
+.adaptive-shadow-scores {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adaptive-shadow-scores li {
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px dashed var(--mc-border-strong, #c8d2d7);
+  border-radius: 999px;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+}
+

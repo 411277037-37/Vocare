@@ -174,6 +174,13 @@ def build_agent_plan(
     }
 
 
+def memory_care_enabled() -> bool:
+    """Operational switch (2026-12-01): VOCARE_MEMORY_CARE=off turns proactive memory care off without a code change
+    (a rollback or a demo that should not raise remembered concerns). Memory itself, LinUCB and safety are unaffected."""
+    import os
+    return os.environ.get("VOCARE_MEMORY_CARE", "on").strip().lower() not in {"off", "0", "false", "no"}
+
+
 def build_agent_executor(
     *,
     llm: LLMProvider,

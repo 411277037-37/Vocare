@@ -435,6 +435,24 @@ class PersonalizationStore:
         explicit = int(row["explicit"] or 0)
         return 0.5 if explicit == 0 else float(row["accepted"] or 0) / explicit
 
+    def close_unheard(self, selection_id: int, *, now: datetime | None = None) -> bool:
+        """The reply carrying this strategy was interrupted before it was heard: nothing may be learned from the next
+        sentence about it. Closes the attribution window without touching the arms (only if no reward yet)."""
+        if selection_id < 1:
+            raise ValueError("selection_id must be positive")
+        self.initialize(now=now)
+        with self._connect() as connection:
+            changed = connection.execute(
+                """
+                UPDATE personalization_interactions
+                SET delivery_status = 'abandoned', feedback_outcome = 'interrupted_before_heard',
+                    model_updated = 0, rewarded_at = ?
+                WHERE id = ? AND reward IS NULL AND delivery_status IN ('selected', 'delivered')
+                """,
+                (_utc_iso(_resolve_now(now)), selection_id),
+            ).rowcount
+        return changed == 1
+
     def arm_counts(self, *, user_id: str) -> dict[str, int]:
         """How many rewards each arm has learned from (read only: never creates arms)."""
         self.initialize()

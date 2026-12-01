@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.config import settings
@@ -1162,7 +1162,30 @@ class AppleHealthService:
                 db.execute(delete(HealthSyncLog).where(HealthSyncLog.connection_id.in_(connection_ids)))
                 db.execute(delete(HealthPairingToken).where(HealthPairingToken.senior_id == senior_id))
                 db.execute(delete(HealthConnection).where(HealthConnection.senior_id == senior_id))
-        return {"revoked": bool(active), "deleted_measurements": deleted, "data_deleted": delete_data}
+            shadow_reset = forget_derived_wellbeing(db, senior_id) if delete_data else False
+        return {"revoked": bool(active), "deleted_measurements": deleted, "data_deleted": delete_data,
+                "shadow_model_reset": shadow_reset}
+
+
+def forget_derived_wellbeing(db, senior_id: int) -> bool:
+    """When the senior deletes their Apple 健康 data, also delete what the companion derived from it (2026-12-01).
+
+    The production strategy model (feature schema v2) never used these numbers. The shadow model (v3) did: its arms,
+    the wellbeing part of each decision's shadow context, and the wellbeing values in decision traces are removed for
+    this senior, in the same transaction. Revoking without deleting keeps them; they never choose anything.
+    Skipped where the companion's schema is absent (a web-only deployment)."""
+    if db.execute(text("SELECT to_regclass('vocare_agent.linucb_arms')")).scalar() is None:
+        return False
+    db.execute(text("SELECT set_config('vocare.senior_id', :sid, true)"), {"sid": str(senior_id)})
+    db.execute(text("DELETE FROM vocare_agent.linucb_arms WHERE senior_id = :sid AND user_id LIKE '%@v3'"),
+               {"sid": senior_id})
+    db.execute(text("UPDATE vocare_agent.personalization_interactions SET shadow_context_vector_json = NULL "
+                    "WHERE senior_id = :sid AND shadow_context_vector_json IS NOT NULL"), {"sid": senior_id})
+    db.execute(text("UPDATE vocare_agent.decision_traces "
+                    "SET adaptive_json = ((adaptive_json::jsonb) #- '{linucb,shadow,wellbeing}')::text "
+                    "WHERE senior_id = :sid AND adaptive_json <> '{}' "
+                    "AND (adaptive_json::jsonb) #> '{linucb,shadow,wellbeing}' IS NOT NULL"), {"sid": senior_id})
+    return True
 
 
 def create_apple_health_router(service_provider: Callable[[], Any]) -> APIRouter:

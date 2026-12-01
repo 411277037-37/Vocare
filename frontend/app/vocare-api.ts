@@ -181,6 +181,9 @@ export type AdaptiveDecisionSteps = {
   route: string | null;
   status: string;
   simulated: boolean;
+  /** Written before the adaptive decision records existed: no care or strategy details to show. */
+  legacy?: boolean;
+  interrupted_before_heard?: boolean;
   safety: { rule_hit: boolean; result: string; blocked: boolean };
   context: Record<string, unknown>;
   care: { triggered?: boolean | null; reason?: string | null; kind?: string | null; kind_label?: string | null; score?: number | null; delivered?: boolean | null; fallback_question?: boolean | null };
@@ -235,10 +238,12 @@ export type AgentAdaptiveInsights = {
     excluded_actions: Record<string, string>;
     context_features: Record<string, number>;
     pull_counts: Record<string, number>;
-    shadow: { feature_schema_version: string; model_version: string; wellbeing: Record<string, number>; would_select: string; used_for_selection: boolean } | null;
+    shadow: { feature_schema_version: string; model_version: string; wellbeing: Record<string, number>; would_select: string; used_for_selection: boolean; scores?: { action: string; ucb: number }[] } | null;
   };
   learning: {
     decisions: number;
+    legacy_decisions?: number;
+    interrupted_before_heard?: number;
     delivered: number;
     explicit_feedback: number;
     model_updates: number;
@@ -797,6 +802,11 @@ export const vocareApi = {
       },
       session.accessToken,
     ),
+  /** Voice barge-in: this reply was not read to the end, so its care question and strategy are not counted. */
+  reportPlaybackInterrupted: (session: ApiSession, seniorId: number, requestId: string) =>
+    request<{ care_reverted: boolean; feedback_closed: boolean }>(
+      `/assistant/requests/${encodeURIComponent(requestId)}/interrupted?senior_id=${seniorId}`,
+      { method: "POST" }, session.accessToken),
   agentAdaptive: (session: ApiSession, seniorId: number, limit = 20) =>
     request<AgentAdaptiveInsights>(`/assistant/adaptive?senior_id=${seniorId}&limit=${limit}`, {}, session.accessToken),
   agentMemories: (session: ApiSession, seniorId: number, offset = 0) =>

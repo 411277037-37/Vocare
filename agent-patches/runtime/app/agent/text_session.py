@@ -148,7 +148,8 @@ class AgentTextSession:
             if self.memory.is_closed:
                 raise RuntimeError("Text session memory runtime is closed")
             trace = self.trace_recorder
-            trace_id = trace.start_turn(conversation_id=self.conversation_id)
+            # The web request id names the trace's turn, so a later "playback interrupted" report finds it.
+            trace_id = trace.start_turn(conversation_id=self.conversation_id, turn_id=memory_turn_id)
             result = None
             selections = []
             delivered = False

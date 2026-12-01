@@ -127,6 +127,10 @@ class CareDecision:
     suitability: float | None = None
     delivered: bool | None = None
     fallback_question: bool = False   # the fixed care question replaced the reply's closing question
+    # Set when the delivery was counted: the state before it and the time written, so a playback interrupted
+    # before the question was heard can be taken back exactly (revert_delivery).
+    previous_state: dict[str, Any] | None = field(default=None, repr=False)
+    counted_at: str | None = None
 
     @property
     def instruction(self) -> str | None:
@@ -256,6 +260,28 @@ class MemoryCareService:
             state.next_followup_at = None
             save_state(connection, state, now=moment)
             return state
+
+    def revert_delivery(self, decision: CareDecision) -> bool:
+        """The reply was interrupted before the care question was heard (voice barge-in): take the count back.
+
+        Only if nothing happened since: the state still carries this delivery's time and no answer. Then the memory
+        is as it was before, so the question may come again later and nothing is attributed to an unheard question."""
+        candidate = decision.candidate
+        if candidate is None or decision.counted_at is None:
+            return False
+        with self.store.transaction() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            state = load_states(connection).get(candidate.memory_id)
+            if (state is None or state.followup_status != "followed_up" or state.last_followup_at != decision.counted_at
+                    or state.user_feedback is not None):
+                return False
+            if decision.previous_state is None:
+                connection.execute("DELETE FROM memory_care_state WHERE memory_id=?", (candidate.memory_id,))
+            else:
+                previous = CareState(**decision.previous_state)
+                save_state(connection, previous, now=datetime.now().astimezone())
+        decision.delivered = False
+        return True
 
     def states(self) -> dict[int, CareState]:
         with self.store.transaction() as connection:
@@ -602,11 +628,13 @@ class MemoryCareService:
                 if not self.store.memory_enabled(connection=connection):
                     return False
                 config = self.config.for_frequency(read_preferences(connection).frequency)
-                state = load_states(connection).get(candidate.memory_id) or candidate.state \
-                    or CareState(candidate.memory_id, candidate.kind, candidate.topic)
+                existing = load_states(connection).get(candidate.memory_id)
+                decision.previous_state = existing.to_dict() if existing is not None else None
+                state = existing or candidate.state or CareState(candidate.memory_id, candidate.kind, candidate.topic)
                 state.memory_id, state.care_kind, state.topic = candidate.memory_id, candidate.kind, candidate.topic
                 state.followup_status, state.followup_count = "followed_up", state.followup_count + 1
                 state.last_followup_at, state.user_feedback = utc_iso(now), None
+                decision.counted_at = state.last_followup_at
                 # Unanswered, it is not asked again for a while; an answer sets this anew.
                 state.next_followup_at = utc_iso(now + config.no_answer_cooldown)
                 save_state(connection, state, now=now)

@@ -26,6 +26,7 @@ from .parser import (
     parse_reminder_request,
     parse_reminder_update,
     update_reference_time,
+    is_explicit_reminder_request,
 )
 from .schemas import Reminder
 from .storage import ReminderStore
@@ -299,6 +300,21 @@ class ReminderTools:
     def _set_reminder_sync(self, user_text: str) -> ToolResult:
         self._forget_pending_cancel()
         now = self.now_provider() if self.now_provider is not None else None
+        with self._recent_lock:
+            pending = self._incomplete
+        answering = pending is not None and timedelta(0) <= self._now() - pending[2] <= self.reference_ttl
+        if not answering and not is_explicit_reminder_request(user_text):
+            # 2026-12-01: 「明天早上八點可以吃藥嗎？」 made a reminder titled 「可以吃藥嗎」. A question is not a request;
+            # whether to take a medicine stays with the doctor or pharmacist.
+            medicine = bool(re.search(r"藥|劑量|吃幾顆|停藥", user_text))
+            return ToolResult(
+                success=False,
+                tool="set_reminder",
+                error="not_a_reminder_request",
+                message=("這句話聽起來是在問問題，所以我沒有建立提醒。"
+                         + ("用藥能不能吃、怎麼吃，請以醫師或藥師的指示為準。" if medicine else "")
+                         + "如果要我提醒你，可以說「明天早上八點提醒我吃藥」。"),
+            )
         try:
             parsed = self._parse_with_previous(user_text, now)
             if parsed.recurrence == "none":

@@ -288,3 +288,86 @@ def test_the_analysis_page_reports_only_what_was_recorded(tmp_path):
     assert data["care"]["candidates"][0]["content"] == "使用者最近晚上睡不好"     # the owner's own memory
     assert data["linucb"]["source"] == "care_rule" and data["learning"]["decisions"] == 1
     assert data["context"]["active_by_layer"] == {"contextual": 1}
+
+
+def test_an_interrupted_reply_takes_back_the_care_count_and_learns_nothing(tmp_path):
+    # Voice barge-in after delivery (2026-12-01): the question was not heard to the end.
+    clock = [NOW]
+    executor, _, store, memory = _executor(tmp_path, clock)
+    result = asyncio.run(executor.execute("早安", _plan(), defer_personalization_delivery=True))
+    asyncio.run(executor.finalize_care(result, delivered=True))
+    asyncio.run(executor.finalize_personalization(result.personalization_selection, result.text, delivered=True))
+    care = MemoryCareService(memory)
+    assert list(care.states().values())[0].followup_status == "followed_up"
+    assert care.revert_delivery(result.care_decision) is True
+    assert care.states() == {}                                     # as before: it may be asked again later
+    assert store.close_unheard(result.personalization_selection.selection_id, now=NOW) is True
+    clock[0] = NOW + timedelta(seconds=5)
+    executor.personalization_provider.now_provider = lambda: clock[0]
+    assert asyncio.run(executor.personalization_provider.observe_feedback("不要")) is None   # nothing pending
+    [row] = store.list_interactions()
+    assert row["feedback_outcome"] == "interrupted_before_heard" and row["model_updated"] == 0 and row["reward"] is None
+    assert all(arm.pull_count == 0 for arm in store.load_arms(user_id="default"))
+
+
+def test_nothing_is_taken_back_once_the_person_answered(tmp_path):
+    clock = [NOW]
+    executor, _, store, memory = _executor(tmp_path, clock)
+    result = asyncio.run(executor.execute("早安", _plan(), defer_personalization_delivery=True))
+    asyncio.run(executor.finalize_care(result, delivered=True))
+    care = MemoryCareService(memory, now_provider=lambda: NOW + timedelta(minutes=1))
+    care.observe("好多了", now=NOW + timedelta(minutes=1))
+    assert care.revert_delivery(result.care_decision) is False
+    assert list(care.states().values())[0].followup_status == "resolved"
+
+
+def test_old_decision_traces_are_marked_legacy_and_get_no_invented_scores(tmp_path):
+    from app.personalization.insights import adaptive_insights
+    clock = [NOW]
+    executor, _, store, memory = _executor(tmp_path, clock)
+    traces = DecisionTraceStore(tmp_path / "traces.db")
+    traces.insert(DecisionTrace("old", "c", "t-old", "2026-11-20T01:00:00+00:00", "2026-11-20T01:00:00+00:00",
+                                final_route="chat", turn_status="completed"))
+    data = adaptive_insights(memory_store=memory, personalization_store=store, trace_store=traces)
+    [old] = data["decisions"]
+    assert old["legacy"] is True and old["linucb"]["scores"] == [] and old["care"]["score"] is None
+    assert data["linucb"] is None and data["care"] is None
+
+
+def test_the_shadow_learns_only_the_action_production_took_never_its_own_pick(tmp_path):
+    from app.personalization.linucb import update_arm
+    import json as _json
+    clock = [NOW]
+    service, store = _service(tmp_path, clock)
+    features = wellbeing_features(_signals())
+    # Make the shadow model clearly prefer music, so its pick differs from production's cold-start conversation.
+    shadow_vector = tuple([1.0] * 9) + features.values()
+    for arm in store.load_arms(user_id=shadow_user_id("default"), dimension=14):
+        for _ in range(5):
+            arm = update_arm(arm, shadow_vector, 1 if arm.action == "music_suggestion" else -1)
+        with store._connect() as connection:
+            connection.execute("UPDATE linucb_arms SET a_matrix_json=?, b_vector_json=?, pull_count=? WHERE user_id=? AND action=?",
+                               (_json.dumps(arm.a_matrix), _json.dumps(arm.b_vector), arm.pull_count,
+                                shadow_user_id("default"), arm.action))
+    selection = asyncio.run(service.select_with_care("今天天氣不錯", care_need=0.0, care_receptivity=0.0,
+                                                     care_triggered=False, wellbeing=features))
+    decision = service.last_decision
+    assert decision["shadow"]["would_select"] == "music_suggestion" and selection.action == "conversation"
+    store.mark_delivered(selection.selection_id, now=NOW)
+    asyncio.run(service.observe_feedback("好啊"))
+    counts = store.arm_counts(user_id=shadow_user_id("default"))
+    assert counts["conversation"] == 6          # 5 seeded + what production did and was rewarded for
+    assert counts["music_suggestion"] == 5      # the shadow's own pick gets nothing it was not shown
+    assert store.arm_counts(user_id="default")["conversation"] == 1
+
+
+def test_production_stays_on_v2_and_the_shadow_never_chooses(monkeypatch):
+    # Final integration (2026-12-01): v3 is not promoted until a reviewed decision says so.
+    from app.personalization import schemas
+    from app.agent.service import memory_care_enabled
+    assert schemas.ACTIVE_FEATURE_SCHEMA == "v2" and schemas.SHADOW_FEATURE_SCHEMA == "v3"
+    assert schemas.MODEL_DIMENSION == schemas.schema_dimension("v2") == 9
+    monkeypatch.setenv("VOCARE_MEMORY_CARE", "off")
+    assert memory_care_enabled() is False
+    monkeypatch.delenv("VOCARE_MEMORY_CARE")
+    assert memory_care_enabled() is True

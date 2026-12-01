@@ -508,3 +508,44 @@ def test_memory_care_state_is_isolated_and_follows_deletion_in_postgres(users):
     row = one.all_memories()[0]
     one.manage_memory(memory_id, expected_updated_at=row['updated_at'], delete=True)
     assert care_one.states() == {}
+
+
+def test_a_barge_in_report_takes_back_care_and_feedback_in_postgres(users):
+    """Voice barge-in through the registry (2026-12-01): owner's turn only, once, and the trace says so."""
+    import asyncio
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    from app.care.service import MemoryCareService
+    from app.decision_trace.schemas import DecisionTrace
+    from app.integration.postgres import PostgresMemoryStore, PostgresPersonalizationStore, PostgresTraceStore
+    from app.integration.server import Registry
+    from app.personalization.context import ContextFeatureBuilder
+    from app.personalization.service import PersonalizationService
+    from app.integration.postgres import PostgresHealthStore
+    database, (a, b) = users
+    now = datetime.now(ZoneInfo('Asia/Taipei'))
+    memory = PostgresMemoryStore(database, a)
+    memory.initialize()
+    said = now - timedelta(days=2)
+    memory.save_memory(dict(type='fact', content='使用者最近晚上睡不好', confidence='high', sensitive='health',
+                            personalization={'score': 2}, future_relevance={'score': 2}, persistence={'score': 1},
+                            observed_at=said.isoformat()), 5, '我最近晚上睡不好', now=said)
+    care_service = MemoryCareService(memory)
+    decision = care_service.evaluate('早安', now=now, route='chat')
+    assert care_service.mark_delivered(decision, '早安！最近睡得好嗎？', now=now)
+    service = PersonalizationService(store=PostgresPersonalizationStore(database, a), context_builder=ContextFeatureBuilder(
+        memory_store=memory, health_store=PostgresHealthStore(database, a)))
+    selection = service._select_sync('早安', care_need=0.7, care_receptivity=0.5, care_triggered=True)
+    service.store.mark_delivered(selection.selection_id)
+    request_id = '7d9d3c8e-1111-4a5b-9c2d-0123456789ab'
+    PostgresTraceStore(database, a).insert(DecisionTrace('pg-barge', 'c', request_id, now.isoformat(), now.isoformat(),
+                                                         memory_care=decision.trace()))
+    registry = Registry(database)
+    registry._remember_turn(a, request_id, decision, selection.selection_id)
+    assert asyncio.run(registry.playback_interrupted(b, request_id))['reason'] == 'unknown_or_expired'   # not b's
+    result = asyncio.run(registry.playback_interrupted(a, request_id))
+    assert result == {'care_reverted': True, 'feedback_closed': True}
+    assert care_service.states() == {}
+    [trace] = PostgresTraceStore(database, a).list_by_turn(request_id)
+    assert trace.memory_care['decision']['delivered'] is False and trace.memory_care['decision']['interrupted_before_heard']
+    assert asyncio.run(registry.playback_interrupted(a, request_id))['reason'] == 'unknown_or_expired'   # only once

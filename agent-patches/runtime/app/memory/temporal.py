@@ -74,6 +74,10 @@ def memory_layer(memory: dict[str, Any]) -> Layer:
     if kind in {"event", "life_story"}:
         return "episodic"
     # Who someone is lasts (persistence 2, as the extractor scores it); 「最近和女兒少聯絡」 is a recent change.
+    # A lasting preference, routine, relationship or goal stays core even when it names a symptom or a feeling as its
+    # reason (2026-12-01 migration review: 「晚上很少喝茶，因怕睡不著」 was given a 14-day lifetime).
+    if persistence == 2 and kind in {"preference", "routine", "relationship", "goal"}:
+        return "core"
     health = is_health_related(memory)
     feeling = bool(_FEELING.search(content))
     if health or feeling:

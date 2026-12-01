@@ -127,6 +127,23 @@ function ScoreBars({ rows }: { rows: AdaptiveScoreRow[] }) {
 
 function DecisionDetail({ step }: { step: AdaptiveDecisionSteps }) {
   const feedback = step.feedback;
+  if (step.legacy) {
+    // Recorded before the care and strategy details existed: show what is known, invent nothing.
+    return (
+      <details className="adaptive-decision is-legacy">
+        <summary>
+          <span>{time(step.created_at)}</span>
+          <span>{step.safety.blocked ? "安全流程" : route(step.route)}</span>
+          <em className="adaptive-sim">舊版紀錄</em>
+          <ChevronDown aria-hidden="true" />
+        </summary>
+        <p className="adaptive-legacy-note">
+          這筆紀錄建立於新版決策紀錄之前，只保留路由、安全檢查與回覆狀態；沒有 CareScore、策略分數與回饋細節，這裡不補上任何數字。
+          安全檢查：{step.safety.blocked ? "觸發安全規則" : step.safety.rule_hit ? "有規則命中" : "未觸發"}；回覆：{step.status === "completed" ? "已回覆" : step.status}。
+        </p>
+      </details>
+    );
+  }
   return (
     <details className="adaptive-decision">
       <summary>
@@ -140,7 +157,7 @@ function DecisionDetail({ step }: { step: AdaptiveDecisionSteps }) {
         <li><strong>Safety Gate</strong><span>{step.safety.blocked ? "觸發安全規則，固定安全回覆，未進行關懷與策略選擇" : step.safety.rule_hit ? "有安全規則命中" : "未觸發"}</span></li>
         <li><strong>CareScore</strong><span>{step.care.triggered ? `關心「${step.care.kind_label}」，分數 ${number(step.care.score)}${step.care.fallback_question ? "（以固定問句補上）" : ""}` : reason(step.care.reason)}</span></li>
         <li><strong>LinUCB</strong><span>{step.linucb.selected ? `${ACTION_LABELS[step.linucb.selected]}・${reason(step.linucb.source)}` : step.linucb.skipped_reason === "not_chat_route" ? reason("not_chat_route_skip") : "未選擇策略"}</span></li>
-        <li><strong>最終回應</strong><span>{step.status === "completed" ? "已回覆" : step.status === "blocked_by_safety" ? "安全回覆" : step.status}{step.care.triggered ? (step.care.delivered ? "，關懷問句已送達" : "，關懷問句未送達（不計次）") : ""}</span></li>
+        <li><strong>最終回應</strong><span>{step.status === "completed" ? "已回覆" : step.status === "blocked_by_safety" ? "安全回覆" : step.status}{step.care.triggered ? (step.care.delivered ? "，關懷問句已送達" : "，關懷問句未送達（不計次）") : ""}{step.interrupted_before_heard ? "；語音播放中被長者打斷，不計送達、不學習" : ""}</span></li>
         <li><strong>使用者回饋</strong><span>{feedback ? `${ACTION_LABELS[feedback.action ?? ""] ?? feedback.action}：${reason(feedback.outcome)}` : "沒有待回饋的策略"}</span></li>
         <li><strong>模型更新</strong><span>{feedback?.model_updated ? `已更新（回饋 ${feedback.reward}，規則 ${feedback.reward_version}）` : "未更新"}</span></li>
       </ol>
@@ -245,9 +262,22 @@ export function AdaptiveInsights({ session, seniorId }: { session: ApiSession; s
             <ScoreBars rows={linucb.scores.concat(Object.entries(linucb.excluded_actions).map(([action, why]) => ({ action, allowed: false, selected: false, excluded_reason: why })))} />
             <p className="adaptive-legend"><span><i className="is-expected" />預期回饋</span><span><i className="is-explore" />探索加成</span><span><i className="is-dot" />UCB（取最高者）</span></p>
             {linucb.shadow && (
-              <p className="adaptive-muted">
-                影子模型 {linucb.shadow.model_version}（加入 Apple 健康與生活回報特徵，只觀察不決定）：會選「{ACTION_LABELS[linucb.shadow.would_select] ?? linucb.shadow.would_select}」
-              </p>
+              <div className="adaptive-shadow">
+                <p className="adaptive-muted">
+                  影子模型 {linucb.shadow.model_version}（v3，加入 Apple 健康與生活回報特徵；只觀察，不決定也不執行）：
+                  若由它選會是「{ACTION_LABELS[linucb.shadow.would_select] ?? linucb.shadow.would_select}」。
+                </p>
+                {linucb.shadow.scores && linucb.shadow.scores.length > 0 && (
+                  <ul className="adaptive-shadow-scores" aria-label="影子模型各策略的 UCB 分數">
+                    {ACTION_ORDER.filter((action) => linucb.shadow?.scores?.some((row) => row.action === action)).map((action) => (
+                      <li key={action}>
+                        <span>{ACTION_LABELS[action]}</span>
+                        <span>UCB {number(linucb.shadow?.scores?.find((row) => row.action === action)?.ucb)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             )}
           </>
         )}
@@ -257,6 +287,9 @@ export function AdaptiveInsights({ session, seniorId }: { session: ApiSession; s
         <h3 id="adaptive-learning">策略學習紀錄</h3>
         {learning.decisions === 0 ? <p className="adaptive-empty">尚無學習紀錄。</p> : (
           <>
+            {(learning.legacy_decisions ?? 0) > 0 && (
+              <p className="adaptive-muted adaptive-legacy-count">其中 {learning.legacy_decisions} 筆是舊版紀錄（12 月 1 日前），只有選擇與回饋，沒有決策分數。</p>
+            )}
             <dl className="adaptive-stats">
               <div><dt>決策次數</dt><dd>{learning.decisions}</dd></div>
               <div><dt>明確回饋</dt><dd>{learning.explicit_feedback}</dd></div>
@@ -278,7 +311,7 @@ export function AdaptiveInsights({ session, seniorId }: { session: ApiSession; s
               })}
             </ul>
             <p className="adaptive-muted">
-              未更新的原因：沒有明確回饋 {learning.no_update_outcomes.no_explicit_feedback ?? 0}・回答關懷 {learning.no_update_outcomes.care_answer_not_strategy_feedback ?? 0}・拒絕話題 {learning.no_update_outcomes.topic_refusal_not_strategy_feedback ?? 0}
+              未更新的原因：沒有明確回饋 {learning.no_update_outcomes.no_explicit_feedback ?? 0}・回答關懷 {learning.no_update_outcomes.care_answer_not_strategy_feedback ?? 0}・拒絕話題 {learning.no_update_outcomes.topic_refusal_not_strategy_feedback ?? 0}・播放中被打斷 {learning.interrupted_before_heard ?? 0}
               ・最近學習 {time(learning.last_learned_at)}・{learning.model_version ?? "—"}
             </p>
           </>

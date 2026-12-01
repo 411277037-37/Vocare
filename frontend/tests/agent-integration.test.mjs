@@ -440,6 +440,9 @@ test('speaking during playback triggers hands-free barge-in, pauses audio, and s
  await wait(900);
  assert.ok(paused>=1,'playback should pause immediately on sustained user speech');
  assert.ok(button('說完了，開始辨識'),'recording should start immediately after barge-in');
+ // 2026-12-01: the interrupted reply is reported, so its care question and strategy are not counted as heard.
+ const firstRequest=JSON.parse(calls.find(call=>call.url.endsWith('/assistant/respond')).options.body).request_id;
+ assert.ok(calls.some(call=>call.url.includes(`/assistant/requests/${firstRequest}/interrupted?senior_id=`)&&call.options?.method==='POST'),'barge-in should report the interrupted reply');
  // Stream handoff reuses the monitor stream instead of opening a third mic stream.
  assert.equal(attempts(),2);
  await click('說完了，開始辨識');await settle();

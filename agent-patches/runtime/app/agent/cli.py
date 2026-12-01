@@ -50,7 +50,7 @@ from app.reminders.storage import ReminderStore
 from app.reminders.tools import ReminderTools
 
 from .executor import AgentExecutionResult
-from .service import build_agent_executor
+from .service import build_agent_executor, memory_care_enabled
 from .text_session import AgentTextSession, CompleteTextReplyProvider
 from .unified_planner import make_unified_agent_planner
 
@@ -148,6 +148,7 @@ async def build_text_stack(args: argparse.Namespace, *, memory_store=None, remin
             ),
             loneliness_judge=LonelinessJudge(client) if args.loneliness_judge else None,
             context_signals=context_signals,
+            memory_care=memory_care_enabled(),
         )
         recorder = DecisionTraceRecorder(trace_store if trace_store is not None else DecisionTraceStore(args.decision_trace_db or args.data_dir / "decision_traces.db"))
         session = AgentTextSession(

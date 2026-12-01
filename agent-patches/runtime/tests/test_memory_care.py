@@ -574,3 +574,12 @@ def test_mentioning_the_topic_outside_the_question_is_not_asking_it():
     sleep = CareCandidate(1, "sleep_issue", "sleep", "contextual", None, None, memory={"content": "使用者最近晚上睡不好"})
     assert not asks_about(sleep, "你最近睡得好，真讓人開心。有什麼讓你放鬆的事嗎？")
     assert asks_about(sleep, "嗨！你前幾天說晚上睡不好，這兩天有睡得比較好嗎？")
+
+
+def test_a_lasting_habit_that_names_a_symptom_as_its_reason_stays_core():
+    # 2026-12-01 migration review: 「晚上很少喝茶，因怕睡不著」 (routine, persistence 2) had been given 14 days.
+    habit = _candidate("使用者晚上很少喝茶，因怕睡不著", kind="routine", persistence=2, sensitive="health")
+    assert memory_layer({**habit, "persistence": 2}) == "core"
+    assert expires_at_for(habit, persistence=2, said_at=NOW) is None
+    symptom = _candidate("使用者最近晚上睡不好", persistence=2, sensitive="health")
+    assert memory_layer({**symptom, "persistence": 2}) == "contextual"   # a reported current state still is

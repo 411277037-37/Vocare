@@ -36,6 +36,7 @@ from app.memory.context import (
 from app.memory.storage import MemoryStore
 from app.care.service import CareDecision, MemoryCareService
 from app.care.rules import declines_talking, is_question_or_request
+from app.agent.traditional import to_traditional
 from app.personalization.schemas import (
     PersonalizationFeedback,
     PersonalizationSelection,
@@ -1008,7 +1009,7 @@ class AgentExecutor:
                 **rewrite_fields, **check_fields,
             )
         # After the no-information test, which must see a model-written citation line as citations in the body.
-        display_text = as_one_paragraph(display_text)
+        display_text = to_traditional(as_one_paragraph(display_text))
         check_failed = bool(check_fields.get("rag_check_failed") or check_fields.get("chat_check_failed"))
         if check_failed:
             await self._abandon_personalization(personalization_selection)

@@ -33,6 +33,10 @@ def _step_summary(trace: Any) -> dict[str, Any]:
     return {
         "trace_id": trace.trace_id, "created_at": trace.created_at, "route": trace.final_route,
         "status": trace.turn_status, "simulated": bool(adaptive.get("simulated", False)),
+        # Written before 2026-11-30/12-01: no care or strategy details were recorded. Shown as 舊版紀錄; nothing is
+        # filled in for it.
+        "legacy": not care and not adaptive,
+        "interrupted_before_heard": bool(adaptive.get("interrupted_before_heard") or decision.get("interrupted_before_heard")),
         "safety": {"rule_hit": trace.safety_rule_hit, "result": trace.safety_final_result,
                    "blocked": trace.turn_status == "blocked_by_safety"},
         "context": adaptive.get("data_sources") or {},
@@ -98,11 +102,13 @@ def adaptive_insights(*, memory_store: Any, personalization_store: Any, trace_st
     distribution = {action: sum(1 for row in interactions if row["action"] == action) for action in ACTIONS}
     sources: dict[str, int] = {}
     for row in interactions:
-        key = row.get("selection_source") or "before_2026-12-01"
+        key = row.get("selection_source") or "legacy"
         sources[key] = sources.get(key, 0) + 1
     rewards = [int(row["reward"]) for row in explicit]
     learning = {
         "decisions": len(interactions),
+        "legacy_decisions": sum(1 for row in interactions if not row.get("model_version")),   # no scores recorded
+        "interrupted_before_heard": sum(1 for row in interactions if row.get("feedback_outcome") == "interrupted_before_heard"),
         "delivered": sum(1 for row in interactions if row.get("delivered_at")),
         "explicit_feedback": len(explicit),
         "model_updates": len(updated),

@@ -84,8 +84,36 @@ def plan_row(row: dict, now: datetime) -> dict:
     change = ("unchanged" if _iso(old) == _iso(new) else "extended" if (new is None or (old is not None and new > old))
               else "shortened" if old is not None else "now_expires")
     return {"id": row["id"], "type": row["type"], "persistence": row["persistence"], "sensitive": row["sensitive"],
-            "status": status, "said_at": _iso(said), "old_expires_at": _iso(old), "new_expires_at": _iso(new),
-            "rule": rule, "change": change, "status_after": new_status, "flags": flags}
+            "content": row.get("content"), "status": status, "said_at": _iso(said), "old_expires_at": _iso(old),
+            "new_expires_at": _iso(new), "rule": rule, "reason": _reason(rule, row, old, new), "change": change,
+            "status_after": new_status, "flags": flags}
+
+
+def _reason(rule: str, row: dict, old, new) -> str:
+    """Why the lifetime changes, in the words the review list uses."""
+    if _iso(old) == _iso(new):
+        return "不變"
+    if row["type"] == "life_story":
+        return "往事不到期"
+    if row["type"] == "event":
+        if "named day" in rule:
+            return "只有日期的事件：舊規則到該日隔天結束，新規則保留到該日之後一週"
+        if row.get("event_time"):
+            return "有時間的事件：舊規則事件後 1 天到期，新規則事件後 7 天（結果未確認前不視為完成）"
+        if int(row["persistence"]) == 0:
+            return "已過去的事件：舊規則存進去就到期，新規則到說的那天結束"
+        return "模糊時間的事件：45 天，由說的時候起算"
+    if rule == "working":
+        return "只限今天的狀態：舊規則存進去就到期，新規則到台北時間當天結束（此刻狀態 3 小時）"
+    if rule == "contextual":
+        if old is None:
+            return "原本不到期；新規則判為近期狀態（由說的時候起算 14／30 天）"
+        if new is not None and new < old:
+            return "近期症狀或心情：舊規則 30 天，新規則 14 天"
+        return "近期狀態或變化：舊規則存進去就到期，新規則由說的時候起算 14／30 天"
+    if rule == "core":
+        return "核心資訊：不自動到期"
+    return rule
 
 
 def load_rows(args) -> list[dict]:
@@ -96,7 +124,7 @@ def load_rows(args) -> list[dict]:
         return [dict(row) for row in connection.execute("SELECT * FROM memories ORDER BY id")]
     from app.integration.postgres import Database
     secrets = json.loads(Path(args.secrets).read_text())
-    database = Database(f"postgresql://vocare_runtime:{secrets['database_password']}@127.0.0.1:{args.port}/vocare_integration")
+    database = Database(f"postgresql://vocare_runtime:{secrets['database_password']}@127.0.0.1:{args.port}/{args.database}")
     with database.transaction(args.senior) as connection:
         return [dict(row) for row in connection.raw.execute("SELECT * FROM memories ORDER BY id").fetchall()]
 
@@ -110,7 +138,7 @@ def apply(args, plans: list[dict], ids: set[int], out: Path) -> int:
                                   "senior": args.senior, "rows": chosen}, ensure_ascii=False, indent=1))
     from app.integration.postgres import Database
     secrets = json.loads(Path(args.secrets).read_text())
-    database = Database(f"postgresql://vocare_runtime:{secrets['database_password']}@127.0.0.1:{args.port}/vocare_integration")
+    database = Database(f"postgresql://vocare_runtime:{secrets['database_password']}@127.0.0.1:{args.port}/{args.database}")
     with database.transaction(args.senior) as connection:
         for plan in chosen:
             status = {"would_reactivate": "active"}.get(plan["status_after"], plan["status_after"])
@@ -125,6 +153,7 @@ def main() -> int:
     parser.add_argument("--sqlite", help="a SQLite memory.db instead of the integration database")
     parser.add_argument("--secrets", default=str(ROOT / "VoCare-integration/.integration/local-secrets.json"))
     parser.add_argument("--port", type=int, default=55432)
+    parser.add_argument("--database", default="vocare_integration", help="e.g. a restored *_test copy to rehearse on")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--ids", type=Path, help="JSON list of memory ids that may be changed (with --apply)")
     parser.add_argument("--confirmed-demo-ids", type=Path, help="JSON list of ids known to be demo data (report only)")

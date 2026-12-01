@@ -104,3 +104,48 @@ class CompanionSignalsApiTest(unittest.TestCase):
             combined = build_context_signals(main_module.service, Broken(), senior_id)
             assert combined["apple_health"] is None and combined["errors"] == ["apple_health:RuntimeError"]
             assert combined["daily_report"]["hydration_ml"] == 300
+
+
+class DerivedWellbeingDeletionTest(unittest.TestCase):
+    """Deleting Apple 健康 data also deletes what the companion's shadow model derived from it (2026-12-01)."""
+    setUpClass = classmethod(api_fixtures.VoCareApiTest.setUpClass.__func__)
+    tearDownClass = classmethod(api_fixtures.VoCareApiTest.tearDownClass.__func__)
+    setUp = api_fixtures.VoCareApiTest.setUp
+    _account = AppleHealthApiTest._account
+    _pair = AppleHealthApiTest._pair
+    _connect = CompanionSignalsApiTest._connect
+
+    def test_delete_with_data_resets_the_shadow_model_and_keeps_production(self):
+        from sqlalchemy import text
+        engine = main_module.service.session_factory.kw["bind"]  # the test database
+        with engine.begin() as db:  # the companion's tables, as far as this test needs them (no RLS here)
+            db.execute(text("CREATE SCHEMA IF NOT EXISTS vocare_agent"))
+            db.execute(text("CREATE TABLE vocare_agent.linucb_arms (user_id TEXT, action TEXT, senior_id INTEGER)"))
+            db.execute(text("CREATE TABLE vocare_agent.personalization_interactions (id SERIAL, senior_id INTEGER, shadow_context_vector_json TEXT)"))
+            db.execute(text("CREATE TABLE vocare_agent.decision_traces (trace_id TEXT, senior_id INTEGER, adaptive_json TEXT)"))
+        try:
+            with TestClient(main_module.app) as client:
+                senior_id, senior = self._account(client, "senior", "derived-senior@example.com")
+                other_id, other = self._account(client, "senior", "derived-other@example.com")
+                with engine.begin() as db:
+                    for sid in (senior_id, other_id):
+                        db.execute(text("INSERT INTO vocare_agent.linucb_arms VALUES ('default', 'conversation', :s), ('default@v3', 'conversation', :s)"), {"s": sid})
+                        db.execute(text("INSERT INTO vocare_agent.personalization_interactions (senior_id, shadow_context_vector_json) VALUES (:s, '[1,0.3]')"), {"s": sid})
+                        db.execute(text("""INSERT INTO vocare_agent.decision_traces VALUES ('t' || :s, :s,
+                            '{"linucb": {"selected": "conversation", "shadow": {"would_select": "rest_suggestion", "wellbeing": {"sleep_shortfall": 0.3}}}}')"""), {"s": sid})
+                self._connect(client, senior_id, senior, companion=True)
+                revoked = client.delete(f"/api/v1/health/apple/connection?senior_id={senior_id}", headers=senior).json()
+                assert revoked["shadow_model_reset"] is False            # revoking alone keeps the derived data
+                deleted = client.delete(f"/api/v1/health/apple/connection?senior_id={senior_id}&delete_data=true", headers=senior).json()
+                assert deleted["shadow_model_reset"] is True
+                with engine.begin() as db:
+                    arms = db.execute(text("SELECT senior_id, user_id FROM vocare_agent.linucb_arms ORDER BY 1, 2")).all()
+                    assert [tuple(r) for r in arms] == sorted([(senior_id, "default"), (other_id, "default"), (other_id, "default@v3")])
+                    vectors = dict(db.execute(text("SELECT senior_id, shadow_context_vector_json FROM vocare_agent.personalization_interactions")).all())
+                    assert vectors[senior_id] is None and vectors[other_id] == "[1,0.3]"
+                    traces = dict(db.execute(text("SELECT senior_id, adaptive_json FROM vocare_agent.decision_traces")).all())
+                    assert "wellbeing" not in traces[senior_id] and "would_select" in traces[senior_id]
+                    assert "sleep_shortfall" in traces[other_id]
+        finally:
+            with engine.begin() as db:
+                db.execute(text("DROP SCHEMA vocare_agent CASCADE"))

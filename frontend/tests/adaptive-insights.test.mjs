@@ -78,3 +78,15 @@ test('recorded decisions show UCB as scores, never percentages, with exclusions 
   assert.match(host.textContent, /已更新（回饋 1，規則 v2）/);
   await act(async () => root.unmount());
 });
+
+test('a decision recorded before the adaptive records is labelled 舊版紀錄 with no scores filled in', async () => {
+  const legacy = { ...step, trace_id: 'old', legacy: true, care: {}, linucb: { scores: [] }, feedback: null, context: {} };
+  const { host, root } = await render({ ...empty, learning: { ...empty.learning, decisions: 47, legacy_decisions: 47 }, decisions: [legacy] });
+  const record = host.querySelector('.adaptive-decision.is-legacy');
+  assert.ok(record, 'the legacy record is shown');
+  assert.match(record.textContent, /舊版紀錄/);
+  assert.match(record.textContent, /不補上任何數字/);
+  assert.doesNotMatch(record.textContent, /UCB|CareScore \d|分數 \d/);
+  assert.match(host.textContent, /其中 47 筆是舊版紀錄/);
+  await act(async () => root.unmount());
+});

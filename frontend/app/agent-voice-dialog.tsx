@@ -254,6 +254,11 @@ export function AgentVoiceDialog(props: Props) {
       bargeInStream.current = media;
       const stop = (watcher.current ??= new SpeechEndWatcher()).watchBargeIn(media, () => {
         if (!alive.current || current !== version.current || playingTurn.current !== current) return;
+        // The reply was not heard to the end: its care question and strategy must not count (2026-12-01).
+        const session = props.session;
+        if (session && result.request_id) {
+          void vocareApi.reportPlaybackInterrupted(session, props.seniorId, result.request_id).catch(() => undefined);
+        }
         const handoff = bargeInStream.current;
         bargeInStream.current = null;
         stopBargeIn(false);
