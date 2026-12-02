@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field, StrictBool
 from psycopg.types.json import Jsonb
 
 from .photos import PhotoChanged, load_photo, photo_context, photo_unchanged
+from app.rag.context import merge_sources_by_article
 from app.reminiscence.storage import MAX_IMAGE_BYTES
 from app.reminiscence.vision import GroqPhotoDescriber, PhotoDescriptionError, prepare_vision_image
 from .postgres import Database, PostgresMemoryStore, PostgresHealthStore, PostgresPersonalizationStore, PostgresTraceStore
@@ -534,12 +535,14 @@ class Registry:
                     asked = getattr(result, 'tool_result', None)
                     status = ('needs_confirmation' if asked is not None and asked.data.get('reason') == VOICE_CONFIRMATION
                               else result.status)
+                    # One entry per article, not per passage (2026-12-03): the same title was listed three times.
+                    reply, sources = merge_sources_by_article(result.text, result.sources)
                     answer = {
-                        'request_id': identifier, 'reply': result.text,
+                        'request_id': identifier, 'reply': reply,
                         'spoken_text': result.spoken_text, 'status': status, 'route': result.route,
                         'sources': [{'number': i, 'title': source.chunk.title,
                                      'url': source.chunk.source_url, 'source_id': source.chunk.source_id}
-                                    for i, source in enumerate(result.sources, 1)],
+                                    for i, source in enumerate(sources, 1)],
                     }
                     # Persist a recoverable receipt and extraction outbox before
                     # acknowledging delivery; a lost HTTP response never replays tools.
