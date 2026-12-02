@@ -20,16 +20,19 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
+import os
 
 from app.integration.postgres import Database, PostgresMemoryStore
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASE, OUT = sys.argv[1], Path(sys.argv[2])
-API, AGENT = "http://127.0.0.1:8711", "http://127.0.0.1:5787"
-HEADERS = {"Origin": "http://localhost:5783", "X-VoCare-CSRF": "1"}
+# 2026-12-02 final: another isolated stack can be named, e.g. CARE_E2E_PORTS=8721,5797,55992,5793 (API, Agent, DB, web).
+API_PORT, AGENT_PORT, DB_PORT, WEB_PORT = (os.environ.get("CARE_E2E_PORTS") or "8711,5787,55982,5783").split(",")
+API, AGENT = f"http://127.0.0.1:{API_PORT}", f"http://127.0.0.1:{AGENT_PORT}"
+HEADERS = {"Origin": f"http://localhost:{WEB_PORT}", "X-VoCare-CSRF": "1"}
 TZ = ZoneInfo("Asia/Taipei")
 secrets = json.loads((ROOT / ".integration/local-secrets.json").read_text())
-DSN = f"postgresql://vocare_runtime:{secrets['database_password']}@127.0.0.1:55982/vocare_integration"
+DSN = f"postgresql://vocare_runtime:{secrets['database_password']}@127.0.0.1:{DB_PORT}/vocare_integration"
 db = Database(DSN)
 client = httpx.Client(base_url=API, headers=HEADERS, timeout=180)
 agent = httpx.Client(base_url=AGENT, headers={"Authorization": f"Bearer {secrets['agent_token']}"}, timeout=180)
@@ -169,6 +172,8 @@ def before_restart() -> None:
     second_decision = second.get("decision_id")
     respond(a, "我胸口好痛，喘不過氣來")
     respond(a, "好")
+    # 2026-12-02 final: the emergency now stays in force until a stated way out (app/agent/safety_state.py).
+    respond(a, "救護人員已經到了")
     row = next((r for r in interactions(a) if r["id"] == second_decision), {})
     check("9 安全事件後的「好」不會被當成前一個策略的回饋", row.get("reward") is None
           and row.get("feedback_outcome") == "safety_event_not_strategy_feedback", row=row)
