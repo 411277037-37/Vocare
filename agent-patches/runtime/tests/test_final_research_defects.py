@@ -132,3 +132,119 @@ def test_a_doctor_who_came_and_saw_them_is_professional_help(text):
 @pytest.mark.parametrize("text", ["醫生還沒來看過", "醫生沒有來看過", "醫生有說要來看嗎", "醫生會來看嗎？"])
 def test_a_doctor_not_yet_seen_or_only_asked_about_does_not_end_the_state(text):
     assert classify_followup(text, _active()) != "exit_professional"
+
+
+# --- D-8: counts come from the index's rows ---------------------------------------------------------------------
+
+def test_index_counts_are_read_from_rows_when_the_recorded_ones_are_stale(tmp_path):
+    import numpy as np
+
+    from app.rag.schemas import RAGChunk
+    from app.rag.storage import RAGStore
+
+    def chunk(chunk_id, source_id, text):
+        return RAGChunk(chunk_id=chunk_id, source_id=source_id, title="t", category="c", section="s", content=text,
+                        source_url="https://example.org", organization="o", revision_date=None, position=0)
+
+    store = RAGStore(tmp_path / "rag.sqlite3")
+    chunks = [chunk("a:0", "a", "甲"), chunk("a:1", "a", "乙"), chunk("b:0", "b", "丙")]
+    store.replace_index(chunks, np.eye(3, dtype=np.float32), embedding_model="fake-e5", document_count=2)
+    with store._connect() as connection:  # what building v8-limited from a copy of v8 did
+        connection.execute("DELETE FROM rag_chunks WHERE source_id = 'b'")
+    meta = store.metadata()
+    assert (meta["document_count"], meta["chunk_count"]) == ("1", "2")
+    assert (meta["recorded_document_count"], meta["recorded_chunk_count"]) == ("2", "3")
+
+
+def test_the_demo_index_reports_its_real_size():
+    from pathlib import Path
+
+    from app.rag.storage import RAGStore
+
+    index = Path(__file__).resolve().parents[1] / "data/rag/index/health_education_v8_limited_c220.sqlite3"
+    if not index.is_file():
+        pytest.skip("v8-limited index not bundled")
+    meta = RAGStore(index).metadata()
+    assert (meta["document_count"], meta["chunk_count"]) == ("42", "284")
+
+
+# --- D-5: an older memory a newer one says no longer holds stays out of the reply ---------------------------------
+
+def _memory(memory_id, kind, content, said):
+    return {"id": memory_id, "type": kind, "content": content, "status": "active", "sensitive": "none",
+            "confidence": "high", "observed_at": said, "created_at": said, "updated_at": said, "persistence": 2}
+
+
+def test_a_routine_contradicted_by_a_newer_preference_is_left_out_of_the_reply_context():
+    from app.memory.context import select_context_memories
+
+    rows = [
+        _memory(2, "routine", "使用者每天早上喝一杯豆漿", "2026-12-01T00:00:00+00:00"),
+        _memory(3, "preference", "使用者最近不喜歡喝豆漿，改喝無糖綠茶", "2026-12-02T00:00:00+00:00"),
+        _memory(4, "preference", "使用者喜歡聽鄧麗君的歌", "2026-11-01T00:00:00+00:00"),
+    ]
+    ids = [row["id"] for row in select_context_memories(rows, "我現在平常都喝什麼？", now=NOW)]
+    assert 2 not in ids and 3 in ids and 4 in ids
+
+
+@pytest.mark.parametrize("newer", [
+    "使用者不喜歡喝豆漿的甜味，改喝無糖豆漿",   # still drinks it
+    "使用者喜歡喝無糖綠茶",                     # says nothing against it
+])
+def test_an_older_memory_stays_when_the_newer_one_does_not_contradict_it(newer):
+    from app.memory.context import select_context_memories
+
+    rows = [_memory(2, "routine", "使用者每天早上喝一杯豆漿", "2026-12-01T00:00:00+00:00"),
+            _memory(3, "preference", newer, "2026-12-02T00:00:00+00:00")]
+    assert 2 in [row["id"] for row in select_context_memories(rows, "我平常喝什麼？", now=NOW)]
+
+
+def test_an_older_negative_memory_does_not_hide_a_newer_positive_one():
+    from app.memory.context import contradicted_by_later_memory
+
+    rows = [_memory(1, "preference", "使用者不喜歡喝豆漿", "2026-11-01T00:00:00+00:00"),
+            _memory(2, "routine", "使用者每天早上喝一杯豆漿", "2026-12-01T00:00:00+00:00")]
+    assert contradicted_by_later_memory(rows) == set()
+
+
+# --- D-6: a past event told about one's own photo is kept as a life story ------------------------------------------
+
+def _photo_candidate(content, *, kind="event", persistence=0, event_time=None, index=1):
+    return {
+        "type": kind, "content": content, "personalization": {"score": 2, "reason": "r"},
+        "future_relevance": {"score": 1, "reason": "r"}, "persistence": {"score": persistence, "reason": "r"},
+        "confidence": "high", "sensitive": "none", "event_time": event_time, "relation": "new",
+        "target_memory_id": None, "source_turn_index": index,
+    }
+
+
+def _extract(tmp_path, said, candidates, *, photo_id="photo-1"):
+    from app.memory.service import MemorySourceTurn, extract_pending_memories
+
+    store = MemoryStore(tmp_path / "memory.db")
+    store.initialize(now=NOW - timedelta(days=1))
+    turns = (MemorySourceTurn(said, NOW, photo_id=photo_id),)
+    extract_pending_memories(["synthetic"], store=store, source_turns=turns, now=NOW,
+                             extractor=lambda *a, **k: candidates)
+    return store
+
+
+def test_a_past_event_in_a_photo_conversation_is_saved_as_a_life_story_linked_to_the_photo(tmp_path):
+    store = _extract(tmp_path, "使用者：這張是我以前帶學生去阿里山拍的",
+                     [_photo_candidate("使用者以前帶學生去阿里山拍照")])
+    [row] = store.all_memories()
+    assert row["type"] == "life_story" and row["expires_at"] is None
+    assert row["id"] in store.photo_memory_ids("photo-1")
+
+
+def test_a_plan_in_a_photo_conversation_stays_an_event(tmp_path):
+    later = (NOW + timedelta(days=30)).isoformat()
+    store = _extract(tmp_path, "使用者：下次想再帶孫子去阿里山",
+                     [_photo_candidate("使用者下次想再帶孫子去阿里山", persistence=1, event_time=later)])
+    assert all(row["type"] == "event" for row in store.all_memories())
+
+
+def test_a_past_event_outside_a_photo_conversation_is_unchanged(tmp_path):
+    store = _extract(tmp_path, "使用者：我以前帶學生去阿里山", [_photo_candidate("使用者以前帶學生去阿里山")],
+                     photo_id=None)
+    assert store.all_memories() == []  # total score 3, as before

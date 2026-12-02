@@ -458,8 +458,8 @@
     },
     {
       "path": "app/memory/context.py",
-      "sha256": "74f734f503152e5673fb8016a67ec9d146dbcd9a9b410585f134879c9ecc62ac",
-      "bytes": 16973
+      "sha256": "f3897e0cfbe295641e9302da28988f097518563ed9af605db4579a6b7c00e43c",
+      "bytes": 19600
     },
     {
       "path": "app/memory/extractor.py",
@@ -493,8 +493,8 @@
     },
     {
       "path": "app/memory/service.py",
-      "sha256": "738b87f063c92379d307b9fc796895262c7e5c05b76d173c77e8fb348c92238c",
-      "bytes": 28514
+      "sha256": "3195c66db466eaa9192687ba115878fdac0a11620e8d5fa51d785c3c99015a9c",
+      "bytes": 30345
     },
     {
       "path": "app/memory/storage.py",
@@ -658,8 +658,8 @@
     },
     {
       "path": "app/rag/storage.py",
-      "sha256": "be27ebcd5512822ed856014541413daeeaf247fdc2690ab052ae3288ed310889",
-      "bytes": 12091
+      "sha256": "11708aef2a51f63ed1659a75f6a892415eade47a8ace7550c09d38006f669794",
+      "bytes": 13092
     },
     {
       "path": "app/reminders/__init__.py",
@@ -2153,8 +2153,8 @@
     },
     {
       "path": "tests/test_final_research_defects.py",
-      "sha256": "c579e76bfc59ee806367b2d301fe27587c6458abe8be81d5b2d740a448af6f6f",
-      "bytes": 6561
+      "sha256": "f9e544eafd20e6b26afaabb9c5cb1cb5dedd83c203c7766be6a3f88c88c20548",
+      "bytes": 12431
     },
     {
       "path": "tests/test_final_validation_harnesses.py",

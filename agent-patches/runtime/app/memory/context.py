@@ -18,6 +18,55 @@ def _is_safety_constraint(memory: dict) -> bool:
     return memory.get("persistence") == 2 and bool(_SAFETY_CONSTRAINT.search(memory["content"]))
 
 
+# 2026-12-03 final research D-5: 「我最近不喜歡喝豆漿了，現在都改喝無糖綠茶」 sometimes superseded only the preference
+# 「最喜歡喝豆漿」 and left the routine 「每天早上喝一杯豆漿」 active, so the reply said both. Nothing is rewritten or
+# invented here: while a newer memory says the person no longer drinks or eats something, older memories that say
+# they do are left out of the reply's context (they stay in the store and in the memory page).
+_NO_LONGER = re.compile(
+    r"(?:不再|不)(?:喜歡|喜欢|愛|爱|想)?(?:再)?(?:喝|吃)(?P<object>[\u4e00-\u9fff]{1,6}?)(?=的|了|，|,|。|、|；|;|\s|$)"
+    r"|(?:討厭|讨厌)(?:喝|吃)(?P<object2>[\u4e00-\u9fff]{1,6}?)(?=的|了|，|,|。|、|；|;|\s|$)"
+)
+
+
+def _said_at(memory: dict) -> datetime | None:
+    for key in ("observed_at", "created_at", "updated_at"):
+        value = memory.get(key)
+        if value:
+            try:
+                parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if parsed.tzinfo is not None:
+                return parsed
+    return None
+
+
+def contradicted_by_later_memory(memories: list[dict]) -> set[int]:
+    """Ids of memories that say the person drinks or eats something a newer memory says they no longer do."""
+    stale: set[int] = set()
+    for newer in memories:
+        content = str(newer.get("content", ""))
+        newer_at = _said_at(newer)
+        if newer_at is None:
+            continue
+        for match in _NO_LONGER.finditer(content):
+            item = match["object"] or match["object2"]
+            if not item or content.count(item) > 1:
+                continue  # 「不喜歡喝豆漿的甜味，改喝無糖豆漿」 still drinks it
+            for older in memories:
+                if older is newer or older.get("type") not in {"preference", "routine", "fact"}:
+                    continue
+                older_text = str(older.get("content", ""))
+                older_at = _said_at(older)
+                if item not in older_text or older_at is None or older_at >= newer_at:
+                    continue
+                if re.search(rf"(?:不|沒|没|戒)[^，,。；;]{{0,4}}{re.escape(item)}", older_text):
+                    continue  # the older memory is itself a negative one
+                stale.add(older.get("id"))
+    stale.discard(None)
+    return stale
+
+
 def select_context_memories(
     memories: list[dict], user_text: str = "", *, now: datetime | None = None,
     semantic_scores: dict[int, float] | None = None,
@@ -36,8 +85,13 @@ def select_context_memories(
     category = classify_health_category(user_text)
     broad_health = bool(_HEALTH_CONTEXT.search(user_text))
     selected = []
+    stale = contradicted_by_later_memory(
+        [memory for memory in memories if memory.get("status", "active") == "active"]
+    )
     for memory in memories:
         if memory.get("status", "active") != "active" or memory.get("sensitive") == "financial":
+            continue
+        if memory.get("id") in stale:
             continue
         if memory.get("source_kind") in _UNTRUSTED_SOURCES:
             continue

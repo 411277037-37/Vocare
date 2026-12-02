@@ -171,12 +171,29 @@ class RAGStore:
             )
 
     def metadata(self) -> dict[str, str]:
+        """The index's recorded metadata, with document_count and chunk_count counted from its chunks.
+
+        2026-12-03 (final research D-8): v8-limited was made by deleting chunks from a copy of the v8 index, so its
+        rag_meta still says 43 documents and 362 chunks while it holds 42 and 284 (`/health` already counted rows).
+        The index file is left as it is; a recorded value that differs is kept as recorded_document_count /
+        recorded_chunk_count.
+        """
         self.initialize()
         with self._connect() as connection:
-            return {
+            meta = {
                 str(row["key"]): str(row["value"])
                 for row in connection.execute("SELECT key, value FROM rag_meta")
             }
+            chunks, documents = connection.execute(
+                "SELECT COUNT(*), COUNT(DISTINCT source_id) FROM rag_chunks"
+            ).fetchone()
+        if meta:  # an empty index stays empty
+            for key, actual in (("document_count", documents), ("chunk_count", chunks)):
+                recorded = meta.get(key)
+                if recorded is not None and recorded != str(actual):
+                    meta[f"recorded_{key}"] = recorded
+                meta[key] = str(actual)
+        return meta
 
     def contextualize(self, results: Sequence[SearchResult]) -> list[SearchResult]:
         """Read matching source chunks without changing the index or retrieval scores."""
