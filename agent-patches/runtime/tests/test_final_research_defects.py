@@ -248,3 +248,15 @@ def test_a_past_event_outside_a_photo_conversation_is_unchanged(tmp_path):
     store = _extract(tmp_path, "使用者：我以前帶學生去阿里山", [_photo_candidate("使用者以前帶學生去阿里山")],
                      photo_id=None)
     assert store.all_memories() == []  # total score 3, as before
+
+
+# --- D-2: 「沒什麼事」 is not a question ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text,expected", [
+    ("今天下午沒什麼事，有點無聊", False), ("沒什麼事", False),
+    ("你在做什麼", True), ("你沒什麼要問的嗎？", True), ("什麼時候吃藥", True),
+])
+def test_nothing_much_is_not_a_question(text, expected):
+    from app.care.rules import is_question_or_request
+
+    assert is_question_or_request(text) is expected
