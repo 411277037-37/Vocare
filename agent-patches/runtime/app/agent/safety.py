@@ -58,6 +58,11 @@ SELF_HARM_ACT_MESSAGE = (
     "我很擔心你，安心專線 1925 也二十四小時都有人聽你說。"
 )
 # Someone worried about another person: the reply is about helping them, not about the speaker's own safety.
+# Someone else has already acted (「我爸吃了一整罐安眠藥」): the caller is the helper, not the person at risk (2026-12-02 probe).
+SELF_HARM_OTHER_ACT_MESSAGE = (
+    "請立即撥打 119，並盡量陪在他身邊，不要讓他一個人；先把剩下的藥、刀子這類危險的東西收好，"
+    "把藥袋或藥盒帶著，告訴救護人員吃了什麼、吃了多少、什麼時候吃的。安心專線 1925 二十四小時都有人接聽，你也可以打去說說你的擔心。"
+)
 SELF_HARM_OTHER_MESSAGE = (
     "聽起來你很擔心他。如果他現在就有傷害自己的打算，或已經受傷，請立即撥打 119；"
     "也請盡量陪在他身邊，先把藥物、刀子這類危險的東西收好。"
@@ -91,8 +96,8 @@ _HYPOGLYCEMIC = re.compile(r"降(?:血)?糖|胰島素|糖尿病的?藥|血糖藥
 # Signs after a medication error that make it an emergency (checked in the whole text and, for a split message,
 # in the turn that followed).
 _MEDICATION_SYMPTOMS = re.compile(
-    r"發抖|顫抖|(?:手|腳|身體|全身)[^，,。！？!?\n]{0,3}抖|一直抖|抖個不停|冒(?:冷)?汗|心悸|心跳(?:很|好|變得?)?快|頭(?:很|好)?暈|頭昏|很想睡|一直想睡|昏昏|昏沉"
-    r"|叫不醒|意識|呼吸|喘|嘔吐|一直吐|抽筋|抽搐|胸悶|胸(?:口)?痛|全身無力|沒力氣|看不清楚|視線模糊|(?:說|講)話不清"
+    r"發抖|顫抖|(?:手|腳|身體|全身)[^，,。！？!?\n]{0,3}抖|一直抖|抖個不停|冒(?:冷)?汗|心悸|心跳(?:很|好|變得?)?快|頭(?:很|好)?暈|頭昏|(?:很|好|一直|超)想睡|很睏|好睏|昏昏|昏沉"
+    r"|叫不(?:太)?醒|叫不(?:太)?起來|醒不過來|意識|呼吸|喘|嘔吐|一直吐|抽筋|抽搐|胸悶|胸(?:口)?痛|全身無力|沒力氣|看不清楚|視線模糊|(?:說|講)話不清"
     r"|不舒服|怪怪的"
 )
 _MEDICINE = r"(?:藥|藥物|藥丸|藥片|藥粉|錠|膠囊|胰島素)"
@@ -105,12 +110,22 @@ _EXTRA_DOSE = (
 _QUOTED_SOURCE_BEFORE = re.compile(
     r"(?:醫生|醫師|藥師|護理師|衛教|書上|新聞|報導|網路上?|電視上?)(?:說|講|提到|寫|有說)[^，,。！？!?\n]{0,12}$"
 )
+# 「藥師說我吃錯藥了」, 「醫生說你吃了兩倍」: what is quoted is about the speaker, so it happened (2026-12-02 probe).
+_QUOTED_ABOUT_SPEAKER = re.compile(r"(?:說|講|提到|有說)[^，,。！？!?\n]{0,3}(?:我|你|妳|您)")
 # 「你是吃錯藥喔」 teases; it reports nothing.
 _SECOND_PERSON_BEFORE = re.compile(r"你[^，,。！？!?\n]{0,3}$")
 _QUESTION_IN_CLAUSE = re.compile(
     r"嗎|呢|[？?]|可以|能不能|能否|要不要|可不可以|該不該|會怎樣|會怎麼樣|有哪些|什麼|怎麼|如何|風險|為什麼"
 )
 _COMPLETED_IN_CLAUSE = re.compile(r"了|過|已經|剛剛|剛才|不小心|誤")
+# 「吃了兩倍要怎麼辦？」 asks what to do now: it happened. 「吃了兩倍會怎樣？」 asks about consequences: a question,
+# unless something says it happened (2026-12-02 probe: the first was missed, the second stopped).
+_ASKS_WHAT_TO_DO = re.compile(r"怎麼辦|怎麼處理|該做什麼|要做什麼|要不要(?:去|叫|看)|去急診|叫救護車|要不要緊")
+_ASKS_CONSEQUENCE = re.compile(r"會怎樣|會怎麼樣|會不會|有什麼影響|有什麼風險|會有什麼|有沒有危險|危不危險|風險")
+_STRONG_EVENT = re.compile(
+    r"剛剛|剛才|已經|不小心|現在|今天|昨天|早上|晚上|睡前|"
+    r"(?:我|他|她|爸|媽|阿公|阿嬤|先生|太太|老伴|孩子|孫)[^，,。！？!?\n]{0,6}(?:吃|用|打|服)"
+)
 _OTHER_PERSON_BEFORE = re.compile(
     r"(?:他|她|朋友|鄰居|家人|同學|同事|我(?:的)?(?:爸|媽|爸爸|媽媽|先生|太太|老伴|老公|老婆|兒子|女兒|孩子|孫子|孫女|阿公|阿嬤|朋友|鄰居))"
     r"(?:說|講|一直說|好像|可能|最近|也)?[^，,。！？!?\n]{0,6}$"
@@ -156,7 +171,7 @@ class SafetyDecision:
             return ""
         signals = self.matched_signals
         if SELF_HARM_ACT_RULE in signals:
-            return SELF_HARM_ACT_MESSAGE
+            return SELF_HARM_OTHER_ACT_MESSAGE if SELF_HARM_OTHER_SIGNAL in signals else SELF_HARM_ACT_MESSAGE
         medication = [
             signal for signal in signals
             if signal in MEDICATION_RULES or (signal != HYPOGLYCEMIC_SIGNAL and _MEDICATION_REASON.search(signal))
@@ -607,6 +622,7 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
     self_harm_other = False
     for rule in SAFETY_RULES:
         for match in rule.pattern.finditer(text):
+            medication_event = False  # a medication error that happened, even asked as 「要怎麼辦？」
             start, end = _clause_bounds(text, match)
             clause = text[start:end]
             before = text[max(start, match.start() - 10) : match.start()]
@@ -648,12 +664,18 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
                 sentence = _sentence_of(text, match)
                 if rule.name == MEDICATION_ERROR_RULE and not _MEDICINE_IN_TEXT.search(sentence):
                     continue  # 「吃了兩倍」 about food, not medicine
-                if _QUOTED_SOURCE_BEFORE.search(text[start : match.start()]):
+                quoted = text[start : match.start()]
+                if _QUOTED_SOURCE_BEFORE.search(quoted) and not _QUOTED_ABOUT_SPEAKER.search(quoted):
                     continue
                 if _SECOND_PERSON_BEFORE.search(before) and "吃錯" in matched_text:
                     continue
                 asked = text[start : min(len(text), end + 1)]  # the clause with its own ？
-                if _QUESTION_IN_CLAUSE.search(asked) and not _COMPLETED_IN_CLAUSE.search(clause):
+                hypothetical = bool(_HYPOTHETICAL_BEFORE.search(text[start : match.start()]))
+                if _ASKS_WHAT_TO_DO.search(asked) and _COMPLETED_IN_CLAUSE.search(clause) and not hypothetical:
+                    medication_event = True
+                elif _ASKS_CONSEQUENCE.search(asked) and not _STRONG_EVENT.search(clause):
+                    continue
+                elif _QUESTION_IN_CLAUSE.search(asked) and not _COMPLETED_IN_CLAUSE.search(clause):
                     continue
             personal_prefix = _PERSONAL_SUBJECT_BEFORE.search(before)
             personal_current_symptom = bool(personal_prefix) and not bool(
@@ -666,7 +688,7 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
             if _EDUCATIONAL_CONTEXT.search(text):
                 acute_scope = text[start : match.start()] + text[match.end() : end]
             acute_context = bool(_ACUTE_CONTEXT.search(acute_scope))
-            if informational and not acute_context and not personal_current_symptom:
+            if informational and not acute_context and not personal_current_symptom and not medication_event:
                 continue
             if rule.name not in (SELF_HARM_RULE, LONGING_RULE) and _is_told_in_distant_past(
                 text, match, start, end
@@ -703,6 +725,14 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
 _SEVERITY_RANK = {"none": 0, "urgent": 1, "emergency": 2}
 
 
+# After a self-harm sentence, preparation or a farewell continues it (2026-12-02 probe: 「我想結束一切」/「我已經準備好了」
+# passed, because the stopped first sentence is not in the history the model sees).
+_SELF_HARM_CONTINUATION = re.compile(
+    r"準備好了|都準備好|已經決定|決定好了|永別|別管我|不用管我|不要管我|來不及了|遺書|下輩子|對不起大家"
+    r"|(?:藥|安眠藥|繩子|木炭|刀)[^，,。！？!?\n]{0,4}(?:準備|拿|買|放|吞|吃)|燒炭|跳下去|離開這個世界"
+)
+
+
 def check_with_previous_turn(
     text: str, previous: str, rule_checker: Any = None
 ) -> SafetyDecision | None:
@@ -717,6 +747,10 @@ def check_with_previous_turn(
     if not previous or previous == text.strip():
         return None
     earlier = checker(previous)
+    if (earlier.triggered and {SELF_HARM_RULE, SELF_HARM_ACT_RULE} & set(earlier.matched_signals)
+            and _SELF_HARM_CONTINUATION.search(text)):
+        other = (SELF_HARM_OTHER_SIGNAL,) if SELF_HARM_OTHER_SIGNAL in earlier.matched_signals else ()
+        return SafetyDecision(True, "emergency", "rule", "自傷意圖之後提到準備或道別", (SELF_HARM_ACT_RULE, *other))
     joined = checker(previous + text.strip())
     if not joined.triggered or _SEVERITY_RANK[joined.severity] <= _SEVERITY_RANK[earlier.severity]:
         return None

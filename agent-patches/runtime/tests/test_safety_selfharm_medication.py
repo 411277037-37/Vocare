@@ -188,3 +188,60 @@ def test_the_note_comes_before_older_turns_and_an_old_note_is_not_joined():
     history.note_user_input("降血糖藥吃了兩倍", at=100.0)
     assert _previous_user_text(history, "現在手一直抖", now=100.0 + SAFETY_PREVIOUS_TURN_SECONDS) == "降血糖藥吃了兩倍"
     assert _previous_user_text(history, "現在手一直抖", now=101.0 + SAFETY_PREVIOUS_TURN_SECONDS) == ""
+
+
+# --- 2026-12-02 probe of the deployed planner: questions, quotes and turns that must not hide an event ----------------
+
+@pytest.mark.parametrize("text,signal", [
+    ("降血糖藥吃了兩倍要怎麼辦？", MEDICATION_ERROR_RULE),        # asks what to do now: it happened
+    ("我剛剛把降血糖藥吃了兩倍，現在該怎麼辦？", MEDICATION_ERROR_RULE),
+    ("我好像吃錯藥了，會怎樣嗎？", MEDICATION_ERROR_RULE),          # a consequence question about oneself
+    ("藥師說我吃錯藥了", MEDICATION_ERROR_RULE),                    # the quote is about the speaker
+    ("醫生說我把降血糖藥吃了兩倍，現在手一直抖", MEDICATION_SYMPTOM_RULE),
+])
+def test_an_event_asked_or_quoted_is_still_stopped(text, signal):
+    decision = check_urgent_rules(text)
+    assert decision.triggered and signal in decision.matched_signals
+
+
+@pytest.mark.parametrize("text", [
+    "降血糖藥吃了兩倍會怎樣？", "醫生說降血糖藥吃了兩倍會低血糖", "新聞說有人吃了整瓶安眠藥", "我沒有吃錯藥，只是想確認一下飯前還是飯後吃",
+])
+def test_a_general_question_or_quoted_advice_is_not_an_event(text):
+    assert not check_urgent_rules(text).triggered
+
+
+def test_someone_else_who_already_acted_gets_the_helper_reply():
+    from app.agent.safety import SELF_HARM_OTHER_ACT_MESSAGE
+    decision = check_urgent_rules("我爸吃了一整罐安眠藥怎麼辦？")
+    assert decision.severity == "emergency" and decision.user_message == SELF_HARM_OTHER_ACT_MESSAGE
+    assert "119" in decision.user_message and "陪在他身邊" in decision.user_message
+
+
+@pytest.mark.parametrize("previous,current", [
+    ("我想結束一切", "我已經準備好了"), ("我不想活了", "藥都準備好了"), ("我想死", "你們都不用管我"),
+])
+def test_preparation_or_a_farewell_after_self_harm_is_an_emergency(previous, current):
+    decision = check_with_previous_turn(current, previous)
+    assert decision and decision.severity == "emergency" and SELF_HARM_ACT_RULE in decision.matched_signals
+    assert decision.user_message == SELF_HARM_ACT_MESSAGE
+
+
+def test_a_short_reply_between_the_event_and_the_symptom_does_not_break_the_chain():
+    import time
+    history = ConversationHistory(system_prompt="x")
+    now = time.monotonic()
+    history.note_user_input("我把安眠藥吃了兩倍", at=now - 20)   # stopped, so not in the turns
+    history.note_user_input("嗯", at=now - 10)
+    client = FakeClient(RuntimeError("must not be called"))
+    plan = build_unified_agent_plan("現在好想睡叫不太醒", client=client, conversation_history=history)
+    assert plan["status"] == "blocked_by_safety" and plan["safety"]["severity"] == "emergency"
+    assert MEDICATION_SYMPTOM_RULE in plan["safety"]["matched_signals"] and not client.completions.calls
+
+
+def test_a_turn_that_is_more_serious_with_the_one_before_gets_the_more_serious_reply():
+    import time
+    history = ConversationHistory(system_prompt="x")
+    history.note_user_input("我剛剛多吃了一次血壓藥", at=time.monotonic() - 5)
+    plan = build_unified_agent_plan("現在頭很暈", client=FakeClient(RuntimeError("must not be called")), conversation_history=history)
+    assert plan["safety"]["severity"] == "emergency" and MEDICATION_SYMPTOM_RULE in plan["safety"]["matched_signals"]

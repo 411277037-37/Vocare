@@ -61,10 +61,13 @@ class ConversationHistory:
     # turns, so no model and no memory sees it; only the Safety Gate's two-turn check reads this note.
     last_user_input: str = ""
     last_user_input_at: float | None = None
+    # The last few sentences, so 「嗯」 between an event and its symptoms does not break the chain (2026-12-02 probe).
+    recent_user_inputs: list[tuple[str, float]] = field(default_factory=list)
 
     def note_user_input(self, text: str, *, at: float | None = None) -> None:
         self.last_user_input = text.strip()
         self.last_user_input_at = time.monotonic() if at is None else at
+        self.recent_user_inputs = [*self.recent_user_inputs, (self.last_user_input, self.last_user_input_at)][-3:]
 
     def messages(self) -> list[dict[str, str]]:
         return [{"role": "system", "content": self.system_prompt}, *self.turns]

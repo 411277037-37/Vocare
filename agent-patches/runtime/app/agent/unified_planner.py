@@ -40,7 +40,9 @@ from .decision import (
 
 from .prompts import UNIFIED_AGENT_PLANNING_PROMPT
 from .router import ALLOWED_ROUTES
-from .safety import SafetyCheckError, SafetyDecision, check_urgent_input, check_urgent_rules, check_with_previous_turn
+from .safety import (
+    _SEVERITY_RANK, SafetyCheckError, SafetyDecision, check_urgent_input, check_urgent_rules, check_with_previous_turn,
+)
 
 
 DEFAULT_UNIFIED_PLANNER_MODEL = DEFAULT_MODEL
@@ -154,7 +156,9 @@ def _previous_user_text(history: ConversationHistory | None, current: str, *, no
     noted_at = getattr(history, "last_user_input_at", None)
     if noted_at is not None:
         now = time.monotonic() if now is None else now
-        return history.last_user_input if now - noted_at <= SAFETY_PREVIOUS_TURN_SECONDS else ""
+        recent = getattr(history, "recent_user_inputs", None) or [(history.last_user_input, noted_at)]
+        # Up to three earlier sentences inside the window, oldest first (「吃了兩倍」/「嗯」/「現在叫不太醒」).
+        return "".join(said for said, at in recent if now - at <= SAFETY_PREVIOUS_TURN_SECONDS)
     users = [str(turn.get("content") or "").strip() for turn in history.turns if turn.get("role") == "user"]
     if users and users[-1] == current:
         users.pop()
@@ -345,9 +349,11 @@ def build_unified_agent_plan(
     planning_started = time.perf_counter()
     safety_started = planning_started
     rule_result = rule_checker(text)
-    if not rule_result.triggered:
-        joined = check_with_previous_turn(text, _previous_user_text(conversation_history, text), rule_checker)
-        rule_result = joined or rule_result
+    # Read with the sentences before: it can find a warning this one alone does not, or a more serious one
+    # (「多吃了一次血壓藥」 then 「現在頭很暈」 is a medication emergency, not only dizziness).
+    joined = check_with_previous_turn(text, _previous_user_text(conversation_history, text), rule_checker)
+    if joined is not None and _SEVERITY_RANK[joined.severity] > _SEVERITY_RANK[rule_result.severity]:
+        rule_result = joined
     safety_ms = (time.perf_counter() - safety_started) * 1000
     if rule_result.triggered:
         return _blocked_plan(
