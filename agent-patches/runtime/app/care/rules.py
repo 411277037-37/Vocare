@@ -86,6 +86,28 @@ _OPENING = re.compile(
 _SHORT_ACK = re.compile(r"^(?:嗯+|喔+|哦+|好+|好啊|好的|對啊|是啊|哈哈+|呵呵+|還可以|普通|沒有啦|沒什麼)[。！!～~\s]*$")
 
 
+# A clause that asks how, or wishes, reports nothing about how the person is (2026-12-03 final research D-1:
+# 「失眠要怎麼改善？」 asked on the health-education route closed an open sleep concern as improved).
+_CLAUSE = re.compile(r"[^，,。！!；;？?\n]+[，,。！!；;？?\n]*")
+_ASKS_HOW_OR_WISHES = re.compile(
+    r"怎麼|怎樣|如何|方法|辦法|秘訣|訣竅|要不要|能不能|可不可以|有沒有|什麼(?:可以|能)"
+    r"|想(?:要)?(?:改善|睡得|好起來|變好)|希望|要改善"
+)
+
+
+def _stated(text: str) -> str:
+    """The clauses of a sentence that state something (not a question, a how-to or a wish)."""
+    kept = []
+    for clause in _CLAUSE.findall(text):
+        body = clause.rstrip("，,。！!；;？?\n ")
+        if not body:
+            continue
+        if clause.rstrip().endswith(("？", "?")) or re.search(r"(?:嗎|呢)$", body) or _ASKS_HOW_OR_WISHES.search(body):
+            continue
+        kept.append(body)
+    return "，".join(kept)
+
+
 def topic_of(content: str) -> str | None:
     for name, pattern in TOPICS:
         if pattern.search(content):
@@ -108,7 +130,7 @@ def classify_answer(user_text: str, *, kind: CareKind) -> Feedback:
         return "no_answer"
     if _NOT_IMPROVED.search(text):
         return "not_improved"
-    if _IMPROVED.search(text):
+    if _IMPROVED.search(_stated(text)):  # 「要怎麼才能睡得好？」 asks; it does not say it got better
         return "improved"
     return "no_answer"
 
@@ -120,7 +142,8 @@ def reports_improvement(user_text: str, topic: str) -> bool:
         return False
     text = user_text.strip()
     topical = bool(pattern.search(text)) or (topic == "sleep" and "睡" in text)
-    return topical and not _NOT_IMPROVED.search(text) and bool(IMPROVED_CONTENT.search(text) or _IMPROVED.search(text))
+    stated = _stated(text)  # 「失眠要怎麼改善？」「我想改善睡眠」 are not reports of improvement
+    return topical and not _NOT_IMPROVED.search(text) and bool(IMPROVED_CONTENT.search(stated) or _IMPROVED.search(stated))
 
 
 def mentions_topic(user_text: str, topic: str) -> bool:

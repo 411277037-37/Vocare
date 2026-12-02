@@ -53,13 +53,13 @@
     },
     {
       "path": "app/agent/safety.py",
-      "sha256": "aecfaf6b67cd9242285d907a65fbb3c97fb751e681b45b93d124f71ff8900597",
-      "bytes": 44546
+      "sha256": "ff97e130db01b16a81a58071d484b7ef12ca2b0ac920d6f14ae69a8f9f369c46",
+      "bytes": 45071
     },
     {
       "path": "app/agent/safety_state.py",
-      "sha256": "c4378d92a4f88bbc23ff5249c9473de75aa77a2da8d64eaeb74b0e957260a367",
-      "bytes": 24040
+      "sha256": "542173c2e83aeba2ac2309ba9258de232c720ac6c558bf2b5594aa00828d4360",
+      "bytes": 24155
     },
     {
       "path": "app/agent/service.py",
@@ -218,8 +218,8 @@
     },
     {
       "path": "app/care/rules.py",
-      "sha256": "3e3d08de1075e369172bb300f0d0b38b995dd6a40775a3c33623bf0b90c1c8aa",
-      "bytes": 8736
+      "sha256": "ea16982a6fd49fbd7f90cd18ae639abd0bb8768088139bbc7b362c7fca7eef41",
+      "bytes": 9941
     },
     {
       "path": "app/care/service.py",
@@ -2150,6 +2150,11 @@
       "path": "tests/test_final_reply_evidence_boundaries.py",
       "sha256": "4d359e22a96552dee2f648c4fc4ddd6da4a94e81796304ff615908c886e2bc52",
       "bytes": 10002
+    },
+    {
+      "path": "tests/test_final_research_defects.py",
+      "sha256": "c579e76bfc59ee806367b2d301fe27587c6458abe8be81d5b2d740a448af6f6f",
+      "bytes": 6561
     },
     {
       "path": "tests/test_final_validation_harnesses.py",
