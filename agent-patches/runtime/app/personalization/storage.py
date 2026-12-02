@@ -453,6 +453,23 @@ class PersonalizationStore:
             ).rowcount
         return changed == 1
 
+    def refused_since(self, actions: tuple[str, ...], *, user_id: str, since: datetime) -> set[str]:
+        """Actions this person explicitly refused (reward -1) since then (read only)."""
+        clean_user_id = user_id.strip()
+        if not clean_user_id:
+            raise ValueError("user_id cannot be blank")
+        if not actions:
+            return set()
+        self.initialize()
+        placeholders = ", ".join("?" for _ in actions)
+        with self._connect() as connection:
+            rows = connection.execute(
+                f"SELECT DISTINCT action FROM personalization_interactions WHERE user_id = ? AND reward = -1 "
+                f"AND action IN ({placeholders}) AND rewarded_at >= ?",
+                (clean_user_id, *actions, _utc_iso(_resolve_now(since))),
+            ).fetchall()
+        return {row["action"] for row in rows}
+
     def arm_counts(self, *, user_id: str) -> dict[str, int]:
         """How many rewards each arm has learned from (read only: never creates arms)."""
         self.initialize()

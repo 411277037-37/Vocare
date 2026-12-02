@@ -588,6 +588,14 @@ class AgentExecutor:
         if status == "blocked_by_safety":
             safety = plan.get("safety") or {}
             message = str(safety.get("user_message") or "請先尋求身邊的人協助。")
+            # The strategy suggested before an emergency gets no feedback from it, nor from the sentence after it
+            # (「好」 to 「請立即撥打 119」 is not accepting a walk; found 2026-12-02). Closed without learning.
+            close_pending = getattr(self.personalization_provider, "close_pending_for_safety", None)
+            if callable(close_pending):
+                try:
+                    await close_pending()
+                except Exception:  # never in the way of the safety reply
+                    pass
             return AgentExecutionResult(
                 user_text=text,
                 status="blocked_by_safety",

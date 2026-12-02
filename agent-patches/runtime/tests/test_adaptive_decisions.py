@@ -137,14 +137,16 @@ def test_decisions_record_schema_scores_exclusions_source_and_a_shadow_that_neve
 
 
 def test_feedback_updates_both_models_with_decision_time_context_once(tmp_path):
-    clock = [NOW]
+    decided = NOW.replace(hour=11, minute=45)
+    clock = [decided]
     service, store = _service(tmp_path, clock)
     selection = asyncio.run(service.select_with_care(
         "今天天氣不錯", care_need=0.0, care_receptivity=0.0, care_triggered=False,
         wellbeing=wellbeing_features(_signals())))
-    store.mark_delivered(selection.selection_id, now=NOW)
+    store.mark_delivered(selection.selection_id, now=decided)
     stored_context = json.loads(store.list_interactions()[0]["context_vector_json"])
-    clock[0] = NOW + timedelta(hours=9)   # later and at a different time of day: the stored context is what counts
+    # 20 minutes later (inside the feedback window) and now afternoon, not morning: the stored context is what counts.
+    clock[0] = decided + timedelta(minutes=20)
     feedback = asyncio.run(service.observe_feedback("好啊"))
     assert feedback.reward == 1 and service.last_feedback["model_updated"] is True
     assert service.last_feedback["shadow_updated"] is True and service.last_feedback["reward_version"] == "v2"

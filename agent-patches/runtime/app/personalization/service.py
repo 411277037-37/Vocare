@@ -19,6 +19,8 @@ from .context import (
     without_outdoor_activity,
     without_recent_activity,
 )
+from datetime import timedelta
+
 from .linucb import LinUCB
 from .reward import REWARD_VERSION, classify_strategy_feedback
 from .schemas import (
@@ -37,6 +39,15 @@ from .wellbeing import NO_SIGNALS, WellbeingFeatures
 
 
 DEFAULT_USER_ID = "default"
+# Feedback is the person's answer to a suggestion they just heard: only a sentence within this time of delivery is read
+# as feedback (the same window memory care uses for its answers). A later sentence closes the window without learning,
+# so silence is neither a refusal nor an acceptance (2026-12-02: the next day's 「好啊」 rewarded yesterday's walk).
+FEEDBACK_WINDOW = timedelta(minutes=30)
+# An activity the person explicitly refused is not suggested again for this long (2026-12-02: one refusal could be
+# outweighed and the same walk offered again after the 30-minute cooldown). A hand-chosen, conservative value; not tuned.
+REFUSED_ACTIVITY_COOLDOWN = timedelta(hours=24)
+REFUSABLE_ACTIONS = ("walk_suggestion", "music_suggestion", "rest_suggestion")
+SAFETY_EVENT_TEXT = "（安全事件：不作為策略回饋）"  # stored instead of the person's emergency words
 
 
 class PersonalizationService:
@@ -102,6 +113,11 @@ class PersonalizationService:
             ),
         )
         excluded.update({action: "activity_cooldown_30min" for action in before if action not in actions})
+        refused = self.store.refused_since(REFUSABLE_ACTIONS, user_id=self.user_id, since=now - REFUSED_ACTIVITY_COOLDOWN)
+        if refused:
+            before = actions
+            actions = tuple(action for action in actions if action not in refused) or ("conversation",)
+            excluded.update({action: "refused_within_24h" for action in before if action not in actions})
         before = actions
         actions = without_outdoor_activity(actions, bad_weather=mentions_bad_weather(user_text))
         excluded.update({action: "bad_weather" for action in before if action not in actions})
@@ -179,6 +195,18 @@ class PersonalizationService:
         }
         return selection
 
+    async def close_pending_for_safety(self) -> bool:
+        """A safety event ends the open strategy's feedback window; nothing is learned and the words are not kept."""
+        return await asyncio.to_thread(self._close_pending_for_safety_sync)
+
+    def _close_pending_for_safety_sync(self) -> bool:
+        pending = self.store.latest_pending(user_id=self.user_id)
+        if pending is None:
+            return False
+        self.store.abandon_pending_feedback(int(pending["id"]), feedback_text=SAFETY_EVENT_TEXT, now=self.now_provider(),
+                                            outcome="safety_event_not_strategy_feedback", reward_version=REWARD_VERSION)
+        return True
+
     async def mark_delivered(self, selection_id: int) -> None:
         await asyncio.to_thread(
             self.store.mark_delivered,
@@ -202,6 +230,15 @@ class PersonalizationService:
         self.last_feedback = None
         pending = self.store.latest_pending(user_id=self.user_id)
         if pending is None:
+            return None
+        now = self.now_provider()
+        delivered_at = _parse_time(pending.get("delivered_at"))
+        if delivered_at is not None and now - delivered_at > FEEDBACK_WINDOW:
+            self.store.abandon_pending_feedback(int(pending["id"]), feedback_text=user_text, now=now,
+                                                outcome="feedback_window_expired", reward_version=REWARD_VERSION)
+            self.last_feedback = {"decision_id": int(pending["id"]), "action": pending["action"], "reward": None,
+                                  "model_updated": False, "outcome": "feedback_window_expired",
+                                  "reward_version": REWARD_VERSION}
             return None
         # Reward rule v2: an answer to a memory-care question or a refused topic teaches nothing (see reward.py).
         reward, outcome = classify_strategy_feedback(user_text, care_question_asked=bool(pending.get("care_question")))
@@ -230,3 +267,13 @@ class PersonalizationService:
         self.last_feedback = {**record, "reward": reward, "model_updated": True,
                               "shadow_updated": bool(pending.get("shadow_context_vector_json"))}
         return feedback
+
+
+def _parse_time(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo is not None else None
