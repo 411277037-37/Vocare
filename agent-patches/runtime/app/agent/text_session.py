@@ -198,7 +198,8 @@ class AgentTextSession:
                     stage = "memory"
                     self.history.add_user(text)
                     self.history.add_assistant(result.text)
-                    if result.status == "completed":
+                    # A turn answered under an active safety state stays out of long-term memory.
+                    if result.status == "completed" and not getattr(result, "exclude_from_memory", False):
                         await self.memory.add_turn(
                             text, result.text, **reminder_memory_link(result),
                             **({"photo_id": photo_context.photo_id} if photo_context is not None else {}),

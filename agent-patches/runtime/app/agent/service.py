@@ -36,6 +36,7 @@ from .executor import (
 )
 from .router import route_user_input
 from .safety import SafetyDecision, check_urgent_input
+from .safety_state import SafetyStateStore
 
 if TYPE_CHECKING:
     from app.memory.semantic import MemorySemanticRetriever
@@ -205,10 +206,12 @@ def build_agent_executor(
     loneliness_judge: Any | None = None,
     memory_care: MemoryCareService | None | bool = True,
     context_signals: Any | None = None,
+    safety_state_store: SafetyStateStore | None | bool = True,
 ) -> AgentExecutor:
     """Create the production executor with health trends and reminder tools wired in.
 
     `memory_care=True` (default) follows up on remembered concerns from the same memory store; False turns it off.
+    `safety_state_store=True` (default) keeps the short-term safety state beside the same memory store.
     """
     resolved_memory_store = memory_store if memory_store is not None else MemoryStore()
     resolved_health_provider = health_state_provider or HealthTrendProvider(
@@ -245,6 +248,8 @@ def build_agent_executor(
         memory_care=(MemoryCareService(resolved_memory_store) if memory_care is True
                      else memory_care or None),
         context_signals=context_signals,
+        safety_state_store=(SafetyStateStore(resolved_memory_store) if safety_state_store is True
+                            else safety_state_store or None),
     )
 
 

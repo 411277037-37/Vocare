@@ -28,8 +28,8 @@
     },
     {
       "path": "app/agent/executor.py",
-      "sha256": "80a83af1f08f918bc357df0235d7dbf4851227ef17abf5c771d091d89e5fba5b",
-      "bytes": 95166
+      "sha256": "a2644a80fc5153dde9367717191f5744173986da50f53b90c774e37c6075707e",
+      "bytes": 102023
     },
     {
       "path": "app/agent/jokes.py",
@@ -57,9 +57,14 @@
       "bytes": 44546
     },
     {
+      "path": "app/agent/safety_state.py",
+      "sha256": "c4378d92a4f88bbc23ff5249c9473de75aa77a2da8d64eaeb74b0e957260a367",
+      "bytes": 24040
+    },
+    {
       "path": "app/agent/service.py",
-      "sha256": "2fdcb5ba90600d94d391867ecc3470aefb92df0377d7fd3e946a4974a8ce923e",
-      "bytes": 10344
+      "sha256": "d0a6ad29e18b1c5ced59b01edd154a2e4795b68990b38c5d0a0ae78aea602335",
+      "bytes": 10714
     },
     {
       "path": "app/agent/test_decision.py",
@@ -88,8 +93,8 @@
     },
     {
       "path": "app/agent/text_session.py",
-      "sha256": "7e43db36f28638e1dbea974a2d47f853f127ae2540acf8658dc12a256d39efff",
-      "bytes": 11103
+      "sha256": "0b29f5520a5b50a617e4e3f83e2ed8aca73d4b62f2daa493a7f12a95a6e27f65",
+      "bytes": 11255
     },
     {
       "path": "app/agent/traditional.py",
@@ -238,8 +243,8 @@
     },
     {
       "path": "app/conversation/agent_voice_pipeline.py",
-      "sha256": "986a1e00a35a0fe12ab78e2082ba3a68f43fd34301745aa81bc4fd570c1e5045",
-      "bytes": 39587
+      "sha256": "aa7682a56201966725128e39d5cfa62c7d74ff2153301628a116e056f72b699c",
+      "bytes": 39673
     },
     {
       "path": "app/conversation/cli.py",
@@ -1952,6 +1957,11 @@
       "bytes": 4110
     },
     {
+      "path": "scripts/safety_state_admin.py",
+      "sha256": "6400b2ba22e3a64d861d7b7c14a614aab7f0554ff567cdedee314226fd924ad8",
+      "bytes": 2732
+    },
+    {
       "path": "scripts/ui_showcase/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
@@ -2630,6 +2640,11 @@
       "path": "tests/test_safety_selfharm_medication.py",
       "sha256": "7aad22fdf771f571d0754470365172180b1ffb468c216d30866107f28db3b894",
       "bytes": 14581
+    },
+    {
+      "path": "tests/test_safety_state.py",
+      "sha256": "81a7f288be201611d83e482d999ec0bf84150017ed72add6feaa39ee5937d0a0",
+      "bytes": 20140
     },
     {
       "path": "tests/test_speech_fallback.py",

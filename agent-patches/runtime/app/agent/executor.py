@@ -90,6 +90,7 @@ from app.agent.jokes import asks_for_joke, joke_reply
 from app.agent.loneliness import worth_judging
 from app.agent import loneliness as loneliness_module
 from app.agent.safety import SELF_HARM_FOLLOW_UP, check_urgent_rules, mentions_tiredness_of_living
+from app.agent import safety_state as safety_states
 
 from .prompts import (
     AGENT_FINAL_RESPONSE_PROMPT,
@@ -357,6 +358,10 @@ class AgentExecutionResult:
     adaptive: dict[str, Any] | None = None
     # A raised care question whose delivery is confirmed by the caller after display or playback (not traced).
     care_decision: CareDecision | None = None
+    # Not organised into long-term memory (a turn answered while a safety state is active; app/agent/safety_state.py).
+    exclude_from_memory: bool = False
+    # The short-term safety state this turn entered, followed or ended; category, phase and times only.
+    safety_state: dict[str, Any] | None = None
 
 
 def care_block_reason(text: str, *, tool_turn: bool = False, photo_turn: bool = False) -> str | None:
@@ -443,6 +448,7 @@ class AgentExecutor:
         loneliness_judge: LonelinessJudge | None = None,
         memory_care: MemoryCareService | None = None,
         context_signals: Any | None = None,
+        safety_state_store: safety_states.SafetyStateStore | None = None,
     ) -> None:
         if memory_token_budget < 1:
             raise ValueError("memory_token_budget must be at least 1")
@@ -481,6 +487,9 @@ class AgentExecutor:
         self.context_signals = context_signals
         self._turn_wellbeing: Any = None
         self._turn_timings: dict[str, float] = {}
+        # Short-term safety state (2026-12-02): None turns it off (tests, callers without a store).
+        self.safety_state_store = safety_state_store
+        self._turn_safety: safety_states.SafetyState | None = None
         # Strategy feedback is tied to the reply that carried the decision, not only to time (2026-12-02): the
         # decision this executor delivered and the turn it was delivered in. Only the very next turn may answer it.
         self._turn_index = 0
@@ -535,15 +544,103 @@ class AgentExecutor:
         delivered, self._delivered_decision = self._delivered_decision, None
         self._expected_decision = (delivered[0] if delivered is not None and delivered[1] == self._turn_index - 1
                                    else None)
-        result = await self._execute(user_text, plan, **options)
-        if result.memory_care is None and self._turn_care is not None:
-            feedback, care, route = self._turn_care
-            result = dataclass_replace(result, memory_care=self._care_trace(
-                care, feedback, route=route, memory_rows=(), selection=None))
-        if result.adaptive is None and result.status != "blocked_by_safety":
-            result = dataclass_replace(result, adaptive=self._adaptive_trace(route=result.route, selection=None))
-        self._turn_care = None
-        return result
+        self._turn_safety = None
+        try:
+            result = await self._execute(user_text, plan, **options)
+            if result.memory_care is None and self._turn_care is not None:
+                feedback, care, route = self._turn_care
+                result = dataclass_replace(result, memory_care=self._care_trace(
+                    care, feedback, route=route, memory_rows=(), selection=None))
+            if result.adaptive is None and result.status != "blocked_by_safety":
+                result = dataclass_replace(result, adaptive=self._adaptive_trace(route=result.route, selection=None))
+            if self._turn_safety is not None and result.status != "blocked_by_safety" and result.safety_state is None:
+                result = self._with_safety_state(result, self._turn_safety)
+            if result.safety_state is not None and result.status != "blocked_by_safety":
+                # Not streamed (see _execute): a streaming caller still hears the whole reply.
+                handler = options.get("on_text_chunk")
+                if handler is not None:
+                    pending = handler(result.spoken_text)
+                    if inspect.isawaitable(pending):
+                        await pending
+            return result
+        finally:
+            self._turn_care = None
+            self._turn_safety = None
+
+    def _with_safety_state(self, result: AgentExecutionResult, state: safety_states.SafetyState) -> AgentExecutionResult:
+        """A reply given while a safety state is active: no claim that anyone was called, the fixed reminder, kept
+        out of long-term memory, and the state in the decision trace."""
+        text, removed = safety_states.without_false_action_claims(result.text)
+        if not text:
+            text = safety_states.followup_reply("acknowledged", state) or safety_states.reminder(state)
+        text = safety_states.with_reminder(text, state)
+        trace = {**state.trace(action="answered_with_reminder"), "false_claims_removed": removed}
+        adaptive = dict(result.adaptive or {})
+        adaptive.update(linucb=None, linucb_skipped_reason="safety_state_active", feedback=None, safety_state=trace)
+        return dataclass_replace(result, text=text, spoken_text=build_spoken_text(text), exclude_from_memory=True,
+                                 safety_state=trace, adaptive=adaptive)
+
+    async def _enter_safety_state(self, safety: dict[str, Any]) -> dict[str, Any] | None:
+        store = self.safety_state_store
+        if store is None:
+            return None
+        try:
+            state = await asyncio.to_thread(store.enter, safety_states.safety_category(safety),
+                                            str(safety.get("severity") or "urgent"), now=datetime.now().astimezone())
+        except Exception as exc:  # never in the way of the safety reply
+            logger.warning("Safety state was not recorded (%s)", type(exc).__name__)
+            return None
+        return state.trace(action="entered")
+
+    async def _active_safety_state(self) -> safety_states.SafetyState | None:
+        store = self.safety_state_store
+        if store is None:
+            return None
+        try:
+            state = await asyncio.to_thread(store.load)
+        except Exception as exc:
+            logger.warning("Safety state could not be read (%s); answering as usual", type(exc).__name__)
+            return None
+        return state if state is not None and state.active else None
+
+    async def _answer_in_safety_state(
+        self, text: str, state: safety_states.SafetyState, *, route: str, decision: dict[str, Any],
+    ) -> AgentExecutionResult | None:
+        """A fixed reply when the sentence acknowledges, refuses help, reports help called or a way out; None when it
+        is answered as usual (under the state's limits)."""
+        kind = safety_states.classify_followup(text, state)
+        reply = safety_states.followup_reply(kind, state)
+        if reply is None:
+            return None
+        now = datetime.now().astimezone()
+        exit_reason = safety_states.EXIT_KINDS.get(kind)
+        updated = None
+        try:
+            if exit_reason is not None:
+                updated = await asyncio.to_thread(self.safety_state_store.resolve, exit_reason, now=now)
+            else:
+                updated = await asyncio.to_thread(self.safety_state_store.note_followup, now=now)
+        except Exception as exc:
+            logger.warning("Safety state was not updated (%s)", type(exc).__name__)
+        if exit_reason is not None:
+            # Whatever strategy was open before the event stays closed without learning when it ends.
+            close_pending = getattr(self.personalization_provider, "close_pending_for_safety", None)
+            if callable(close_pending):
+                try:
+                    await close_pending()
+                except Exception:
+                    pass
+        trace = (updated or state).trace(action=kind)
+        adaptive = self._adaptive_trace(route=route, selection=None) or {}
+        adaptive.update(linucb=None, linucb_skipped_reason="safety_state_active", feedback=None, safety_state=trace)
+        return AgentExecutionResult(
+            user_text=text, status="completed", route=route, decision=decision, text=reply, spoken_text=reply,
+            model="safety-state", exclude_from_memory=True, safety_state=trace, adaptive=adaptive,
+            memory_care=None if self.memory_care is None else {
+                "safety": {"blocked_by_safety": False, "safety_state_active": True},
+                "decision": {"triggered": False, "reason": "safety_state_active"},
+            },
+        )
 
     def _wellbeing(self) -> Any:
         if self._turn_wellbeing is None and self.context_signals is not None:
@@ -607,7 +704,10 @@ class AgentExecutor:
                     await close_pending()
                 except Exception:  # never in the way of the safety reply
                     pass
+            # The emergency stays in force for the turns after it until a stated way out (app/agent/safety_state.py).
+            entered = await self._enter_safety_state(safety)
             return AgentExecutionResult(
+                safety_state=entered,
                 user_text=text,
                 status="blocked_by_safety",
                 route=None,
@@ -631,6 +731,12 @@ class AgentExecutor:
         self._validate_decision(decision, route)
         if decision["tool"] not in (None, "cancel_reminder") and is_reminder_cancel_request(text):
             raise AgentExecutionError("A reminder cancellation may only select the cancel tool")
+        state = await self._active_safety_state()
+        if state is not None:
+            answered = await self._answer_in_safety_state(text, state, route=route, decision=decision)
+            if answered is not None:
+                return answered
+            self._turn_safety = state  # answered as usual, under the limits below
         # The question searched and answered; differs from what was said only after a confirmed proposal.
         question = text
         if proposal is not None and decision["tool"] is None and photo_context is None:
@@ -647,7 +753,7 @@ class AgentExecutor:
         personalization_feedback: PersonalizationFeedback | None = None
         personalization_selection: PersonalizationSelection | None = None
         personalization_error: str | None = None
-        if self.personalization_provider is not None:
+        if self.personalization_provider is not None and self._turn_safety is None:
             try:
                 # Only the decision the previous reply carried may be answered; any other open one is closed.
                 personalization_feedback = (
@@ -695,18 +801,20 @@ class AgentExecutor:
         if use_rag and self.rag_retriever is None:
             raise AgentExecutionError("Decision requires RAG, but no RAGRetriever was provided")
         earlier_turns = self.conversation_history.turns if self.conversation_history is not None else []
-        if route == "chat" and tool_name is None and photo_context is None and asks_for_joke(text, earlier_turns):
+        if (route == "chat" and tool_name is None and photo_context is None and self._turn_safety is None
+                and asks_for_joke(text, earlier_turns)):
             message = joke_reply(earlier_turns)
             return AgentExecutionResult(user_text=text, status="completed", route=route, decision=decision,
                                         text=message, spoken_text=message, model="joke-list")
         care_started = time.perf_counter()
-        care_feedback, care = await self._observe_and_evaluate_care(
+        # While a safety state is active, memory care neither reads an answer nor asks.
+        care_feedback, care = (None, None) if self._turn_safety is not None else await self._observe_and_evaluate_care(
             text, route=route, tool_name=tool_name, photo_context=photo_context, earlier_turns=earlier_turns,
         )
         if care is not None:
             self._turn_care = (care_feedback, care, route)
             self._turn_timings["care"] = round((time.perf_counter() - care_started) * 1000, 2)
-        if self.personalization_provider is not None and route == "chat" and not public_task:
+        if self.personalization_provider is not None and route == "chat" and not public_task and self._turn_safety is None:
             try:
                 select_with_care = getattr(self.personalization_provider, "select_with_care", None)
                 if callable(select_with_care) and (care is not None or self.context_signals is not None):
@@ -915,6 +1023,7 @@ class AgentExecutor:
             lonely=lonely,
             earlier_statements=earlier_statements,
             care_instruction=care_instruction,
+            safety_instruction=safety_states.instruction(self._turn_safety) if self._turn_safety is not None else None,
         )
         # This boundary is later than Agent planning: selected context providers
         # have completed and the final response request can now begin. Keeping
@@ -925,7 +1034,7 @@ class AgentExecutor:
         # the no-passages chat check after an unused/removed tip is discarded.
         check_chat = route == "chat" and self.chat_advice_check is not None
         try:
-            if on_text_chunk is not None and not rag_results and not check_chat and isinstance(
+            if on_text_chunk is not None and not rag_results and not check_chat and self._turn_safety is None and isinstance(
                 self.llm, StreamingLLMProvider
             ):
                 reply = await self._generate_streaming(
@@ -1711,6 +1820,7 @@ class AgentExecutor:
         lonely: bool | None = None,
         earlier_statements: Sequence[str] = (),
         care_instruction: str | None = None,
+        safety_instruction: str | None = None,
     ) -> list[dict[str, str]]:
         system_parts = [AGENT_FINAL_RESPONSE_PROMPT]
         if photo_context is not None:
@@ -1801,6 +1911,8 @@ class AgentExecutor:
                                         + "\n".join(f"- {text}" for text in said))
         if route == "health_state":
             system_parts.append(HEALTH_STATE_NO_ADVICE_INSTRUCTION)
+        if safety_instruction:
+            system_parts.append(safety_instruction)  # last, so no companion instruction comes after it
         return [
             {"role": "system", "content": "\n\n".join(system_parts)},
             *(dict(turn) for turn in history_turns),

@@ -522,7 +522,8 @@ class AgentVoicePipeline:
             if agent_result.status != "blocked_by_safety":
                 self.history.add_user(final_text)
                 self.history.add_assistant(agent_result.text)
-                if self.memory is not None and agent_result.status == "completed":
+                if (self.memory is not None and agent_result.status == "completed"
+                        and not getattr(agent_result, "exclude_from_memory", False)):
                     await self.memory.add_turn(final_text, agent_result.text, **reminder_memory_link(agent_result))
 
             latency = AgentVoiceTurnLatency(

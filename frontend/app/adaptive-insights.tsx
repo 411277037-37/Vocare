@@ -61,6 +61,7 @@ const REASONS: Record<string, string> = {
   concern_rule: "身體或心情規則限定",
   single_allowed: "只有一個可選策略",
   user_request: "長者自己要求的活動（不作為學習資料）",
+  safety_state_active: "安全狀態中：不提議活動、不學習",
   care_question_this_turn: "這一輪在關懷，不同時提議活動",
   tired_rest_first: "長者疲累，先休息",
   recent_health_flag: "近期有身體狀況",
