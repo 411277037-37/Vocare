@@ -67,7 +67,7 @@
 
 ## 6. 是否建議修改正式展示版本
 
-**本次不修改 Demo。** 所有缺陷的修正都在獨立分支 `fix/research-defects`（d258e77、4eb8c6a、0968fbb、b6089c7；從 20115bf 開出、未推送、未併入）：新增 61 項回歸測試；完整 Agent 測試 3,894 過、49 失敗（全部在修改前的 50 項失敗之內）；專案評估資料中 1,081 句的安全規則結果只有 M03 一句改變；CareScore 26 情境與關懷 A/B/C v2（47 輪）修正前後相同。部署需要把 8 個程式檔（safety.py、safety_state.py、care/rules.py、memory/context.py、memory/service.py、rag/storage.py、rag/context.py、integration/server.py）與測試複製到語音專案並重啟 Demo，須由負責人決定時機。 依凍結原則，只有有證據的缺陷才修，而且要另開分支、加回歸測試、全部測試、經負責人同意後才併入。建議優先順序：
+**本次不修改 Demo。** 所有缺陷的修正都在獨立分支 `fix/research-defects`（d258e77、4eb8c6a、0968fbb、b6089c7；從 20115bf 開出、未推送、未併入）：新增 61 項回歸測試；完整 Agent 測試 3,894 過、49 失敗（全部在修改前的 50 項失敗之內）；專案評估資料中 1,081 句的安全規則結果只有 M03 一句改變；CareScore 26 情境與關懷 A/B/C v2（47 輪）修正前後相同。部署方式：語音專案的 `rag/context.py` 與 `integration/server.py` 已含 D-7 的修改（`server.py` 另有語音專案特有的差異，**不可整檔覆蓋**）；只需把 6 個檔（`agent/safety.py`、`agent/safety_state.py`、`care/rules.py`、`memory/context.py`、`memory/service.py`、`rag/storage.py`，語音專案中這 6 檔與原快照相同）與新測試複製過去，再重啟 Demo。須由負責人決定時機。 依凍結原則，只有有證據的缺陷才修，而且要另開分支、加回歸測試、全部測試、經負責人同意後才併入。建議優先順序：
 1. **D-3（安全）**：建議盡快另開分支修正並跑完整安全測試；若展示前來不及，展示時避開「重複吃藥」的說法，並在報告中列為已知限制。
 2. D-1：影響主動關懷的延續性，可在 D-3 之後一起修。
 3. D-7：修正已完成，部署需重啟 Demo，由負責人決定時機。
