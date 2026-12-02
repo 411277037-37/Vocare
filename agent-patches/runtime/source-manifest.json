@@ -997,6 +997,11 @@
       "bytes": 7360
     },
     {
+      "path": "eval/care_policy_sim.py",
+      "sha256": "ef6c0ebb2e5f94e24624b6614a461455d367ae37dfc77f3c9e1d34b6707e0d3f",
+      "bytes": 17731
+    },
+    {
       "path": "eval/chat_advice_check_eval.py",
       "sha256": "ddc0863c5475bd3ee7e7b128d38725978861b8bcdb0546365f1ef6cd8d88c827",
       "bytes": 14822
@@ -2025,6 +2030,11 @@
       "path": "tests/test_captions.py",
       "sha256": "3d0306d0797ddb1385a4110de5753dcdcee3dfd0102cb1d30b7e097d7bdb7835",
       "bytes": 6713
+    },
+    {
+      "path": "tests/test_care_policy_sim.py",
+      "sha256": "ad069750b80257b73370d120c690816090b373e0a437cb853529150c89a336e7",
+      "bytes": 1375
     },
     {
       "path": "tests/test_chat_advice_check.py",
