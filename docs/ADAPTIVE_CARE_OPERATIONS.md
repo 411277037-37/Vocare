@@ -78,7 +78,23 @@ bash check-avatar.sh                       # 另開終端機
 ```
 
 停止：在啟動的終端機按 Ctrl+C（資料保留）。若是由 Claude 在背景啟動的，對 launcher（`scripts/start_integration.py`）送
-`kill -TERM`，用 `--check` 確認連接埠都釋放後再重新啟動。啟動程式會先執行 `alembic upgrade head`；目前版本是 `20261201_0027`。
+`kill -TERM`，用 `--check` 確認連接埠都釋放後再重新啟動。啟動程式會先執行 `alembic upgrade head`；目前版本是 `20261202_0028`
+（2026-12-02 新增 `vocare_agent.safety_states`，升級前的備份是 `.integration/backups/before-care-safety-0028-20261202_212858.dump`）。
+剛停止後 `--check` 可能因 5173 的舊連線還在 TIME_WAIT 而回報「找不到可用的本機連接埠」，等十幾秒再試即可。
+
+### 短期安全狀態（2026-12-02）
+
+急症、用藥錯誤或自傷被 Safety Gate 攔下後，這位長者會進入安全狀態，直到明確退出：專業人員已處理（「救護人員到了」「醫生看過說沒事」
+「跟 1925 談過了」）、長者更正聽錯（「你聽錯了」），或身體症狀明確消失（只限身體不適；用藥錯誤與自傷不適用）。時間經過不會自動解除。
+展示急症情境後，請說上述其中一句結束；或由負責人確認長者安全後，用同一個 DATABASE_URL 執行：
+
+```bash
+cd <語音模型資料夾>
+DATABASE_URL=<Agent 使用的連線字串> .venv-companion/bin/python scripts/safety_state_admin.py --senior-id <長者 id> --show
+DATABASE_URL=<Agent 使用的連線字串> .venv-companion/bin/python scripts/safety_state_admin.py --senior-id <長者 id> --clear
+```
+
+狀態只存類別、嚴重度、階段、時間與退出原因，不存原話。狀態期間的回合不寫入長期記憶，也不做陪伴推薦或 LinUCB 學習。
 
 ## 5. 隱私與資料治理
 
