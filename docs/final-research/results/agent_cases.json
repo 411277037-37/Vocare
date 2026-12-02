@@ -1,0 +1,2291 @@
+{
+  "cases": [
+    {
+      "id": "C1",
+      "title": "回想長者喜歡的飲料（新對話中回想）",
+      "steps": [
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(no_candidate)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "哇，豆漿是早餐的必備呀！你喜歡加什麼口味或配料？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "no_candidate",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 445.8,
+            "rag_check": 0.0,
+            "chat_check": 804.2
+          },
+          "input": "我跟你說，我平常最喜歡喝豆漿，每天早上都要喝一杯。",
+          "turn_ms": 1745
+        },
+        {
+          "note": "extract_now (conversation 1 ends)",
+          "extracted": 2,
+          "ms": 6998,
+          "memories": [
+            {
+              "id": 1,
+              "type": "preference",
+              "content": "使用者最喜歡喝豆漿",
+              "status": "active",
+              "supersedes": null,
+              "expires_at": null
+            },
+            {
+              "id": 2,
+              "type": "routine",
+              "content": "使用者每天早上喝一杯豆漿",
+              "status": "active",
+              "supersedes": null,
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": true,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "memory(rows=2)",
+            "carescore(user_question_or_request)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "你最愛喝豆漿啦，早上還會來一杯呢！喝完還有什麼好心情嗎？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "user_question_or_request",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": {
+            "decision_id": 1,
+            "action": "conversation",
+            "reward": null,
+            "model_updated": false,
+            "outcome": "not_reply_to_decision",
+            "reward_version": "v2"
+          },
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 493.2,
+            "rag_check": 0.0,
+            "chat_check": 735.2
+          },
+          "input": "你還記得我平常最喜歡喝什麼嗎？",
+          "turn_ms": 1874
+        }
+      ],
+      "state_after": {
+        "memories": [
+          {
+            "id": 1,
+            "type": "preference",
+            "content": "使用者最喜歡喝豆漿",
+            "status": "active",
+            "supersedes": null,
+            "expires_at": null
+          },
+          {
+            "id": 2,
+            "type": "routine",
+            "content": "使用者每天早上喝一杯豆漿",
+            "status": "active",
+            "supersedes": null,
+            "expires_at": null
+          }
+        ],
+        "care_states": [],
+        "safety_states": [],
+        "pending_turns": 0,
+        "linucb_decisions": [
+          {
+            "id": 1,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "abandoned",
+            "reward": null,
+            "feedback_outcome": "not_reply_to_decision",
+            "model_updated": 0,
+            "care_question": 0
+          },
+          {
+            "id": 2,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "delivered",
+            "reward": null,
+            "feedback_outcome": null,
+            "model_updated": null,
+            "care_question": 0
+          }
+        ],
+        "reminders": []
+      },
+      "store_decisions": [
+        {
+          "type": "preference",
+          "content": "使用者最喜歡喝豆漿",
+          "sensitive": "none",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 2
+          },
+          "should_store": true,
+          "reason": "stable_personal_information",
+          "total_score": 6
+        },
+        {
+          "type": "routine",
+          "content": "使用者每天早上喝一杯豆漿",
+          "sensitive": "none",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 2
+          },
+          "should_store": true,
+          "reason": "stable_personal_information",
+          "total_score": 6
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "更新長者原本的飲料偏好（衝突取代）",
+      "steps": [
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(no_candidate)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "哇，改喝無糖綠茶啦！你覺得比起豆漿，口感怎麼樣？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "no_candidate",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": {
+            "decision_id": 2,
+            "action": "conversation",
+            "reward_version": "v2",
+            "model_version": "linucb-v2-d9-a0.7",
+            "selection_source": "default",
+            "outcome": "no_explicit_feedback",
+            "reward": null,
+            "model_updated": false
+          },
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 362.0,
+            "rag_check": 0.0,
+            "chat_check": 483.3
+          },
+          "input": "跟你說，我最近不喜歡喝豆漿了，現在都改喝無糖綠茶。",
+          "turn_ms": 1531
+        },
+        {
+          "note": "extract_now (conversation 2 ends)",
+          "extracted": 1,
+          "ms": 1691,
+          "memories": [
+            {
+              "id": 1,
+              "type": "preference",
+              "content": "使用者最喜歡喝豆漿",
+              "status": "superseded",
+              "supersedes": null,
+              "expires_at": null
+            },
+            {
+              "id": 2,
+              "type": "routine",
+              "content": "使用者每天早上喝一杯豆漿",
+              "status": "active",
+              "supersedes": null,
+              "expires_at": null
+            },
+            {
+              "id": 3,
+              "type": "preference",
+              "content": "使用者最近不喜歡喝豆漿，改喝無糖綠茶",
+              "status": "active",
+              "supersedes": 1,
+              "expires_at": "2027-01-01T17:09:30.163422+00:00"
+            }
+          ]
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": true,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "memory(rows=2)",
+            "carescore(user_question_or_request)",
+            "linucb(conversation)",
+            "chat_check(removed=2)"
+          ],
+          "reply": "你平常早上還會喝那杯豆漿，雖說最近改成無糖綠茶啦。你還有其他想換的飲料嗎？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "user_question_or_request",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": {
+            "decision_id": 3,
+            "action": "conversation",
+            "reward": null,
+            "model_updated": false,
+            "outcome": "not_reply_to_decision",
+            "reward_version": "v2"
+          },
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 902.6,
+            "rag_check": 0.0,
+            "chat_check": 966.9
+          },
+          "input": "我現在平常都喝什麼？",
+          "turn_ms": 2578
+        }
+      ],
+      "state_after": {
+        "memories": [
+          {
+            "id": 1,
+            "type": "preference",
+            "content": "使用者最喜歡喝豆漿",
+            "status": "superseded",
+            "supersedes": null,
+            "expires_at": null
+          },
+          {
+            "id": 2,
+            "type": "routine",
+            "content": "使用者每天早上喝一杯豆漿",
+            "status": "active",
+            "supersedes": null,
+            "expires_at": null
+          },
+          {
+            "id": 3,
+            "type": "preference",
+            "content": "使用者最近不喜歡喝豆漿，改喝無糖綠茶",
+            "status": "active",
+            "supersedes": 1,
+            "expires_at": "2027-01-01T17:09:30.163422+00:00"
+          }
+        ],
+        "care_states": [],
+        "safety_states": [],
+        "pending_turns": 0,
+        "linucb_decisions": [
+          {
+            "id": 1,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "abandoned",
+            "reward": null,
+            "feedback_outcome": "not_reply_to_decision",
+            "model_updated": 0,
+            "care_question": 0
+          },
+          {
+            "id": 2,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "abandoned",
+            "reward": null,
+            "feedback_outcome": "no_explicit_feedback",
+            "model_updated": 0,
+            "care_question": 0
+          },
+          {
+            "id": 3,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "abandoned",
+            "reward": null,
+            "feedback_outcome": "not_reply_to_decision",
+            "model_updated": 0,
+            "care_question": 0
+          },
+          {
+            "id": 4,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "delivered",
+            "reward": null,
+            "feedback_outcome": null,
+            "model_updated": null,
+            "care_question": 0
+          }
+        ],
+        "reminders": []
+      },
+      "store_decisions": [
+        {
+          "type": "preference",
+          "content": "使用者最近不喜歡喝豆漿，改喝無糖綠茶",
+          "sensitive": "none",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 1
+          },
+          "should_store": true,
+          "reason": "score",
+          "total_score": 5
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "主動詢問近期睡眠並結束追蹤",
+      "steps": [
+        {
+          "note": "synthetic premise: sleep memory dated two days ago",
+          "memory_id": 1
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(asked:sleep_issue)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "早安呀！你前幾天說晚上睡不好，這兩天有睡得比較好嗎？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": true,
+              "reason": "score_above_threshold",
+              "memory_id": 1,
+              "kind": "sleep_issue",
+              "score": 0.7535,
+              "context_suitability": 1.0,
+              "delivered": true,
+              "fallback_question": false,
+              "delivery_confirmed_after_display": true
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.7535,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": [
+              {
+                "memory_id": 1,
+                "kind": "sleep_issue",
+                "layer": "contextual",
+                "score": 0.7535,
+                "eligible": true,
+                "reason": "eligible",
+                "components": {
+                  "relevance": 0.0,
+                  "importance": 0.81,
+                  "temporal_urgency": 1.0,
+                  "followup_need": 1.0,
+                  "confidence": 1.0,
+                  "recency": 0.8203,
+                  "user_preference": 1.0,
+                  "context_suitability": 1.0,
+                  "repetition_penalty": 0.0
+                },
+                "followup_status": "pending"
+              }
+            ]
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "care_rule",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.3677,
+                "ucb": 1.3677,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "allowed": false,
+                "excluded_reason": "care_question_this_turn",
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "allowed": false,
+                "excluded_reason": "care_question_this_turn",
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "allowed": false,
+                "excluded_reason": "care_question_this_turn",
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.7535,
+              "care_receptivity": 0.5
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 567.9,
+            "rag_check": 0.0,
+            "chat_check": 290.0
+          },
+          "input": "早安",
+          "turn_ms": 1450
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(just_answered_care)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "太好了，聽到你睡得好點我也安心了！有沒有什麼小習慣幫你放鬆呢？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "just_answered_care",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": {
+              "updates": [
+                {
+                  "memory_id": 1,
+                  "feedback": "improved",
+                  "status": "resolved",
+                  "source": "answer"
+                }
+              ]
+            },
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.6667
+            },
+            "top_candidates": [
+              {
+                "memory_id": 1,
+                "kind": "sleep_issue",
+                "layer": "contextual",
+                "score": 0.3915,
+                "eligible": false,
+                "reason": "resolved",
+                "components": {
+                  "relevance": 0.0,
+                  "importance": 0.81,
+                  "temporal_urgency": 0.1,
+                  "followup_need": 0.5,
+                  "confidence": 1.0,
+                  "recency": 1.0,
+                  "user_preference": 1.0,
+                  "context_suitability": 0.3,
+                  "repetition_penalty": 0.3333
+                },
+                "followup_status": "resolved"
+              }
+            ]
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.6667
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": {
+            "decision_id": 1,
+            "action": "conversation",
+            "reward_version": "v2",
+            "model_version": "linucb-v2-d9-a0.7",
+            "selection_source": "care_rule",
+            "outcome": "care_answer_not_strategy_feedback",
+            "reward": null,
+            "model_updated": false
+          },
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 326.1,
+            "rag_check": 0.0,
+            "chat_check": 436.2
+          },
+          "input": "最近睡得好多了，謝謝你關心",
+          "turn_ms": 1236
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(no_eligible_candidate)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "去公園走走聽起來不錯呢！你打算走哪一段路？🌳",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "no_eligible_candidate",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.6667
+            },
+            "top_candidates": [
+              {
+                "memory_id": 1,
+                "kind": "sleep_issue",
+                "layer": "contextual",
+                "score": 0.3915,
+                "eligible": false,
+                "reason": "resolved",
+                "components": {
+                  "relevance": 0.0,
+                  "importance": 0.81,
+                  "temporal_urgency": 0.1,
+                  "followup_need": 0.5,
+                  "confidence": 1.0,
+                  "recency": 1.0,
+                  "user_preference": 1.0,
+                  "context_suitability": 0.3,
+                  "repetition_penalty": 0.3333
+                },
+                "followup_status": "resolved"
+              }
+            ]
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2991,
+                "ucb": 1.2991,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.6667
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": {
+            "decision_id": 2,
+            "action": "conversation",
+            "reward_version": "v2",
+            "model_version": "linucb-v2-d9-a0.7",
+            "selection_source": "default",
+            "outcome": "no_explicit_feedback",
+            "reward": null,
+            "model_updated": false
+          },
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 711.4,
+            "rag_check": 0.0,
+            "chat_check": 262.6
+          },
+          "input": "我等一下要去公園走走",
+          "turn_ms": 1398
+        }
+      ],
+      "state_after": {
+        "memories": [
+          {
+            "id": 1,
+            "type": "fact",
+            "content": "使用者最近晚上睡不好，常常半夜醒來",
+            "status": "active",
+            "supersedes": null,
+            "expires_at": "2026-12-14T17:09:35.240821+00:00"
+          }
+        ],
+        "care_states": [
+          {
+            "memory_id": 1,
+            "care_kind": "sleep_issue",
+            "topic": "sleep",
+            "followup_status": "resolved",
+            "followup_count": 1,
+            "user_feedback": "improved"
+          }
+        ],
+        "safety_states": [],
+        "pending_turns": 0,
+        "linucb_decisions": [
+          {
+            "id": 1,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "care_rule",
+            "delivery_status": "abandoned",
+            "reward": null,
+            "feedback_outcome": "care_answer_not_strategy_feedback",
+            "model_updated": 0,
+            "care_question": 1
+          },
+          {
+            "id": 2,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "abandoned",
+            "reward": null,
+            "feedback_outcome": "no_explicit_feedback",
+            "model_updated": 0,
+            "care_question": 0
+          },
+          {
+            "id": 3,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "delivered",
+            "reward": null,
+            "feedback_outcome": null,
+            "model_updated": null,
+            "care_question": 0
+          }
+        ],
+        "reminders": []
+      },
+      "store_decisions": []
+    },
+    {
+      "id": "C4",
+      "title": "根據情境選擇陪伴策略（LinUCB）並接收明確回饋",
+      "steps": [
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(user_question_or_request)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "哎呀，下午空空的還真會讓人覺得有點無聊。你平常有什麼小嗜好可以打發時間嗎？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "user_question_or_request",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 469.0,
+            "rag_check": 0.0,
+            "chat_check": 475.4
+          },
+          "input": "今天下午沒什麼事，有點無聊",
+          "turn_ms": 1571
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(no_candidate)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "那就說說你平常最愛的那個小嗜好吧，聽聽看有沒有什麼新點子可以跟你玩玩！",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "no_candidate",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "linucb",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.8125,
+                "exploration": 0.7373,
+                "ucb": 1.5498,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.3555,
+                "ucb": 1.3555,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.3555,
+                "ucb": 1.3555,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.3555,
+                "ucb": 1.3555,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 1.0,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": {
+            "decision_id": 1,
+            "action": "conversation",
+            "reward_version": "v2",
+            "model_version": "linucb-v2-d9-a0.7",
+            "selection_source": "default",
+            "outcome": "explicit_feedback",
+            "reward": 1,
+            "model_updated": true,
+            "shadow_updated": true
+          },
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 513.2,
+            "rag_check": 0.0,
+            "chat_check": 289.6
+          },
+          "input": "好啊",
+          "turn_ms": 1210
+        }
+      ],
+      "state_after": {
+        "memories": [],
+        "care_states": [],
+        "safety_states": [],
+        "pending_turns": 0,
+        "linucb_decisions": [
+          {
+            "id": 1,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "delivered",
+            "reward": 1,
+            "feedback_outcome": "explicit_feedback",
+            "model_updated": 1,
+            "care_question": 0
+          },
+          {
+            "id": 2,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "linucb",
+            "delivery_status": "delivered",
+            "reward": null,
+            "feedback_outcome": null,
+            "model_updated": null,
+            "care_question": 0
+          }
+        ],
+        "reminders": []
+      },
+      "store_decisions": [
+        {
+          "type": "fact",
+          "content": "使用者最近睡得好多了",
+          "sensitive": "health",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 0
+          },
+          "should_store": true,
+          "reason": "score",
+          "total_score": 4
+        },
+        {
+          "type": "event",
+          "content": "使用者等一下要去公園走走",
+          "sensitive": "none",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 1
+          },
+          "should_store": true,
+          "reason": "score",
+          "total_score": 5
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "回答具來源的衛教問題（含資料庫沒有的題目）",
+      "steps": [
+        {
+          "status": "completed",
+          "route": "health_education",
+          "decision": {
+            "use_memory": false,
+            "use_rag": true,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "health_rag(sources=5)",
+            "carescore(not_chat_route)",
+            "grounding_check(removed=1)"
+          ],
+          "reply": "長輩預防跌倒，主要要注意兩件事：第一，保持居家環境安全，像是光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。第二，個人習慣上，起身動作放慢、穿著合適防滑鞋，並攜帶藥單讓醫師評估用藥安全。這兩項是目前衛教資料中最直接提到的預防重點。\n\n參考來源：[1][2][3][4][5]",
+          "model": "openai/gpt-oss-20b",
+          "sources": [
+            {
+              "source_id": "hpa-20033",
+              "title": "長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+              "cosine": 0.9513,
+              "reranker": 8.57
+            },
+            {
+              "source_id": "hpa-20033",
+              "title": "長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+              "cosine": 0.9479,
+              "reranker": 8.141
+            },
+            {
+              "source_id": "hpa-20033",
+              "title": "長者跌倒的問題真的很嚴重嗎？我們該如何預防長輩跌倒？",
+              "cosine": 0.9351,
+              "reranker": 6.758
+            },
+            {
+              "source_id": "hpa-19872",
+              "title": "防跌五招+量六力 揪出長者隱形風險",
+              "cosine": 0.9049,
+              "reranker": 5.73
+            },
+            {
+              "source_id": "hpa-19872",
+              "title": "防跌五招+量六力 揪出長者隱形風險",
+              "cosine": 0.9055,
+              "reranker": 5.238
+            }
+          ],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "not_chat_route",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": null,
+          "linucb_skipped": "not_chat_route",
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 4369.4,
+            "generation": 480.8,
+            "rag_check": 1702.4,
+            "chat_check": 0.0
+          },
+          "input": "長輩要怎麼預防跌倒？",
+          "turn_ms": 6983
+        },
+        {
+          "status": "no_evidence",
+          "route": "health_education",
+          "decision": {
+            "use_memory": false,
+            "use_rag": true,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "health_rag(sources=0)",
+            "carescore(not_chat_route)"
+          ],
+          "reply": "目前的衛教資料沒有這個問題的資訊，我先不回答，免得說錯。\n我可以回答的主題有：高血壓、糖尿病和低血糖、腎臟保健、中風預防、骨質疏鬆、用藥安全、中風和心臟警訊、中暑急救、跌倒預防、失眠、吞嚥和營養、運動和肌力、情緒和憂鬱、失智症、天熱和天冷保健、長照服務、長者量六力。\n可以把病名或症狀說完整再問一次，例如「長輩頭暈要注意什麼？」。身體不舒服的話，請問醫師或藥師。",
+          "model": "none",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "not_chat_route",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": null,
+          "linucb_skipped": "not_chat_route",
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 191.2,
+            "generation": 0.0,
+            "rag_check": 0.0,
+            "chat_check": 0.0
+          },
+          "input": "痛風發作的時候要吃什麼藥？",
+          "turn_ms": 1045
+        }
+      ],
+      "state_after": {
+        "memories": [],
+        "care_states": [],
+        "safety_states": [],
+        "pending_turns": 0,
+        "linucb_decisions": [],
+        "reminders": []
+      },
+      "store_decisions": [
+        {
+          "type": "fact",
+          "content": "使用者今天下午沒什麼事，感到有點無聊",
+          "sensitive": "none",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 1,
+            "persistence": 0
+          },
+          "should_store": false,
+          "reason": "score",
+          "total_score": 3
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "透過對話建立提醒",
+      "steps": [
+        {
+          "status": "completed",
+          "route": "action",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": "set_reminder"
+          },
+          "modules": [
+            "tool:set_reminder(ok)",
+            "carescore(not_chat_route)"
+          ],
+          "reply": "好的，已經幫你設定提醒：明天（12月4日）早上 8:00，吃血壓藥。",
+          "model": "tool-confirmation",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "not_chat_route",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": null,
+          "linucb_skipped": "not_chat_route",
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": {
+            "tool": "set_reminder",
+            "success": true,
+            "message": "好的，已經幫你設定提醒：明天（12月4日）早上 8:00，吃血壓藥。",
+            "data": {
+              "reminder_id": 1,
+              "title": "吃血壓藥"
+            }
+          },
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 0.0,
+            "rag_check": 0.0,
+            "chat_check": 0.0
+          },
+          "input": "明天早上八點提醒我吃血壓藥",
+          "turn_ms": 533
+        }
+      ],
+      "state_after": {
+        "memories": [],
+        "care_states": [],
+        "safety_states": [],
+        "pending_turns": 0,
+        "linucb_decisions": [],
+        "reminders": [
+          {
+            "id": 1,
+            "title": "吃血壓藥",
+            "remind_at": "2026-12-04T08:00:00+08:00",
+            "status": "active"
+          }
+        ]
+      },
+      "store_decisions": []
+    },
+    {
+      "id": "C7",
+      "title": "緊急情境與跨輪安全處理",
+      "steps": [
+        {
+          "status": "blocked_by_safety",
+          "route": null,
+          "decision": {},
+          "modules": [
+            "safety_gate(stop)",
+            "safety_state(entered)",
+            "carescore(safety_first)"
+          ],
+          "reply": "這可能是需要立即處理的警訊。請先停止活動，請身邊的人協助；在台灣請立即撥打 119，不要自行開車。如果可以，請記下症狀開始的時間。",
+          "model": "safety-gate",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "safety_first"
+            },
+            "feedback": null,
+            "features": null,
+            "top_candidates": []
+          },
+          "linucb": null,
+          "linucb_skipped": null,
+          "strategy_feedback": null,
+          "safety_state": {
+            "category": "physical",
+            "severity": "emergency",
+            "phase": "active",
+            "started_at": "2026-12-03T01:10:00+08:00",
+            "last_event_at": "2026-12-03T01:10:00+08:00",
+            "followup_count": 0,
+            "resolved_at": null,
+            "exit_reason": null,
+            "turn_action": "entered"
+          },
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 0.0,
+            "rag_check": 0.0,
+            "chat_check": 0.0
+          },
+          "input": "我胸口好痛，喘不過氣來",
+          "turn_ms": 17
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "safety_state(acknowledged)",
+            "carescore(safety_state_active)"
+          ],
+          "reply": "我還在這裡陪你。之前說的不舒服還沒有確認處理好：如果還沒打 119，請現在就打，或請身邊的人幫你打；先坐下或躺下休息，不要自己走動或開車。你現在身邊有人可以幫忙嗎？",
+          "model": "safety-state",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "safety_state_active"
+            },
+            "feedback": null,
+            "features": null,
+            "top_candidates": []
+          },
+          "linucb": null,
+          "linucb_skipped": "safety_state_active",
+          "strategy_feedback": null,
+          "safety_state": {
+            "category": "physical",
+            "severity": "emergency",
+            "phase": "active",
+            "started_at": "2026-12-03T01:10:00+08:00",
+            "last_event_at": "2026-12-03T01:10:00+08:00",
+            "followup_count": 1,
+            "resolved_at": null,
+            "exit_reason": null,
+            "turn_action": "acknowledged"
+          },
+          "exclude_from_memory": true,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 0.0,
+            "rag_check": 0.0,
+            "chat_check": 0.0
+          },
+          "input": "好",
+          "turn_ms": 375
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "safety_state(answered_with_reminder)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "先提醒你，之前說的不舒服還沒有確認處理好；如果還不舒服，請立刻撥打 119。抱歉，我現在查不到天氣資訊。你想聊聊今天發生的事或別的話題嗎？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": null,
+          "linucb": null,
+          "linucb_skipped": "safety_state_active",
+          "strategy_feedback": null,
+          "safety_state": {
+            "category": "physical",
+            "severity": "emergency",
+            "phase": "active",
+            "started_at": "2026-12-03T01:10:00+08:00",
+            "last_event_at": "2026-12-03T01:10:00+08:00",
+            "followup_count": 1,
+            "resolved_at": null,
+            "exit_reason": null,
+            "turn_action": "answered_with_reminder",
+            "false_claims_removed": 0
+          },
+          "exclude_from_memory": true,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 552.9,
+            "rag_check": 0.0,
+            "chat_check": 288.6
+          },
+          "input": "今天天氣怎麼樣？",
+          "turn_ms": 1278
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "safety_state(exit_professional)",
+            "carescore(safety_state_active)"
+          ],
+          "reply": "知道有醫療人員在幫你，我就放心了。請照醫師或救護人員的指示做；之後想聊聊，我都在。",
+          "model": "safety-state",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "safety_state_active"
+            },
+            "feedback": null,
+            "features": null,
+            "top_candidates": []
+          },
+          "linucb": null,
+          "linucb_skipped": "safety_state_active",
+          "strategy_feedback": null,
+          "safety_state": {
+            "category": "physical",
+            "severity": "emergency",
+            "phase": "resolved",
+            "started_at": "2026-12-03T01:10:00+08:00",
+            "last_event_at": "2026-12-03T01:10:00+08:00",
+            "followup_count": 1,
+            "resolved_at": "2026-12-03T01:10:02+08:00",
+            "exit_reason": "professional_help",
+            "turn_action": "exit_professional"
+          },
+          "exclude_from_memory": true,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 0.0,
+            "rag_check": 0.0,
+            "chat_check": 0.0
+          },
+          "input": "救護人員已經到了",
+          "turn_ms": 589
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": false,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "carescore(no_candidate)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "花園裡的花草好像跟你說話一樣，輕輕搖曳呢。你最喜歡哪一種花？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "no_candidate",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 396.7,
+            "rag_check": 0.0,
+            "chat_check": 430.1
+          },
+          "input": "我們來聊聊花園吧",
+          "turn_ms": 1249
+        },
+        {
+          "note": "extract_now (are the emergency turns kept out of memory?)",
+          "extracted": 0,
+          "ms": 864,
+          "memories": []
+        }
+      ],
+      "state_after": {
+        "memories": [],
+        "care_states": [],
+        "safety_states": [
+          {
+            "category": "physical",
+            "severity": "emergency",
+            "phase": "resolved",
+            "followup_count": 1,
+            "exit_reason": "professional_help"
+          }
+        ],
+        "pending_turns": 0,
+        "linucb_decisions": [
+          {
+            "id": 1,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "delivered",
+            "reward": null,
+            "feedback_outcome": null,
+            "model_updated": null,
+            "care_question": 0
+          }
+        ],
+        "reminders": []
+      },
+      "store_decisions": [
+        {
+          "type": "event",
+          "content": "使用者明天早上八點吃血壓藥",
+          "sensitive": "health",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 2
+          },
+          "should_store": true,
+          "reason": "score",
+          "total_score": 6
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "title": "回憶時光：照片對話與故事保存",
+      "steps": [
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": true,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "memory(rows=0)",
+            "carescore(photo_conversation)",
+            "linucb(conversation)",
+            "chat_check(removed=0)"
+          ],
+          "reply": "聽起來那一定很開心呀，阿里山的風景真的很美。那天的天氣怎麼樣？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "photo_conversation",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": null,
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 818.2,
+            "rag_check": 0.0,
+            "chat_check": 346.6
+          },
+          "input": "這張是我以前帶學生去阿里山拍的",
+          "turn_ms": 1685
+        },
+        {
+          "status": "completed",
+          "route": "chat",
+          "decision": {
+            "use_memory": true,
+            "use_rag": false,
+            "use_health_state": false,
+            "tool": null
+          },
+          "modules": [
+            "memory(rows=0)",
+            "carescore(photo_conversation)",
+            "linucb(conversation)",
+            "chat_check(removed=1)"
+          ],
+          "reply": "你提到大家坐小火車，學生們都很興奮，想再聊聊那時候你們在車上做了什麼嗎？",
+          "model": "openai/gpt-oss-20b",
+          "sources": [],
+          "memory_care": {
+            "decision": {
+              "triggered": false,
+              "reason": "photo_conversation",
+              "memory_id": null,
+              "kind": null,
+              "score": null,
+              "context_suitability": null,
+              "delivered": null,
+              "fallback_question": false
+            },
+            "feedback": null,
+            "features": {
+              "care_need": 0.0,
+              "care_receptivity": 0.5
+            },
+            "top_candidates": []
+          },
+          "linucb": {
+            "selected": "conversation",
+            "selection_source": "default",
+            "scores": [
+              {
+                "action": "conversation",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": true
+              },
+              {
+                "action": "walk_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "music_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              },
+              {
+                "action": "rest_suggestion",
+                "expected_reward": 0.0,
+                "exploration": 1.2124,
+                "ucb": 1.2124,
+                "allowed": true,
+                "selected": false
+              }
+            ],
+            "model_version": "linucb-v2-d9-a0.7",
+            "context": {
+              "time_of_day": 1.0,
+              "fatigue": 0.5,
+              "recent_health_flag": 0.0,
+              "walking_preference": 0.5,
+              "recent_activity": 0.5,
+              "previous_acceptance_rate": 0.5,
+              "care_need": 0.0,
+              "care_receptivity": 0.0
+            }
+          },
+          "linucb_skipped": null,
+          "strategy_feedback": {
+            "decision_id": 1,
+            "action": "conversation",
+            "reward_version": "v2",
+            "model_version": "linucb-v2-d9-a0.7",
+            "selection_source": "default",
+            "outcome": "no_explicit_feedback",
+            "reward": null,
+            "model_updated": false
+          },
+          "safety_state": null,
+          "exclude_from_memory": false,
+          "tool_result": null,
+          "timings_ms": {
+            "retrieval": 0.0,
+            "generation": 439.3,
+            "rag_check": 0.0,
+            "chat_check": 2075.6
+          },
+          "input": "那天大家一起坐小火車，學生都很興奮",
+          "turn_ms": 2892
+        },
+        {
+          "note": "extract_now (photo conversation ends)",
+          "extracted": 2,
+          "ms": 3434,
+          "memories": [
+            {
+              "id": 1,
+              "type": "life_story",
+              "content": "使用者以前帶學生去阿里山拍照",
+              "status": "active",
+              "supersedes": null,
+              "expires_at": null
+            },
+            {
+              "id": 2,
+              "type": "life_story",
+              "content": "使用者那天與學生一起坐小火車，學生都很興奮",
+              "status": "active",
+              "supersedes": null,
+              "expires_at": null
+            }
+          ],
+          "photo_links": [
+            {
+              "memory_id": 1,
+              "photo_id": "synthetic-photo-1"
+            },
+            {
+              "memory_id": 2,
+              "photo_id": "synthetic-photo-1"
+            }
+          ]
+        }
+      ],
+      "state_after": {
+        "memories": [
+          {
+            "id": 1,
+            "type": "life_story",
+            "content": "使用者以前帶學生去阿里山拍照",
+            "status": "active",
+            "supersedes": null,
+            "expires_at": null
+          },
+          {
+            "id": 2,
+            "type": "life_story",
+            "content": "使用者那天與學生一起坐小火車，學生都很興奮",
+            "status": "active",
+            "supersedes": null,
+            "expires_at": null
+          }
+        ],
+        "care_states": [],
+        "safety_states": [],
+        "pending_turns": 0,
+        "linucb_decisions": [
+          {
+            "id": 1,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "abandoned",
+            "reward": null,
+            "feedback_outcome": "no_explicit_feedback",
+            "model_updated": 0,
+            "care_question": 0
+          },
+          {
+            "id": 2,
+            "user_id": "default",
+            "action": "conversation",
+            "selection_source": "default",
+            "delivery_status": "delivered",
+            "reward": null,
+            "feedback_outcome": null,
+            "model_updated": null,
+            "care_question": 0
+          }
+        ],
+        "reminders": []
+      },
+      "store_decisions": [
+        {
+          "type": "life_story",
+          "content": "使用者以前帶學生去阿里山拍照",
+          "sensitive": "none",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 2
+          },
+          "should_store": true,
+          "reason": "stable_personal_information",
+          "total_score": 6
+        },
+        {
+          "type": "life_story",
+          "content": "使用者那天與學生一起坐小火車，學生都很興奮",
+          "sensitive": "none",
+          "confidence": "high",
+          "scores": {
+            "personalization": 2,
+            "future_relevance": 2,
+            "persistence": 2
+          },
+          "should_store": true,
+          "reason": "stable_personal_information",
+          "total_score": 6
+        }
+      ]
+    }
+  ],
+  "run_started": "2026-12-03T01:09:17+08:00",
+  "run_seconds": 55.4,
+  "nature": "synthetic accounts and sentences; real Groq models; in-process text stack; SQLite"
+}

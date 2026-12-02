@@ -1,0 +1,2775 @@
+{
+  "nature": "developer-written expected outcomes from the design rules; rule conformance, not clinical",
+  "clock_start": "2026-12-03T10:00:00+08:00",
+  "agent_root": "agent-patches/runtime",
+  "config": {
+    "weights": {
+      "relevance": 0.2,
+      "importance": 0.15,
+      "temporal_urgency": 0.15,
+      "followup_need": 0.15,
+      "confidence": 0.1,
+      "recency": 0.1,
+      "user_preference": 0.05,
+      "context_suitability": 0.1,
+      "repetition_penalty": 0.3
+    },
+    "threshold": 0.55,
+    "min_context_suitability": 0.5,
+    "max_followups": 3,
+    "max_per_day": 2,
+    "global_cooldown_minutes": 30.0,
+    "no_answer_cooldown_days": 2,
+    "not_improved_cooldown_days": 2,
+    "deferred_cooldown_days": 3,
+    "recency_half_life_days": 7.0,
+    "semantic_floor": 0.85,
+    "semantic_span": 0.07
+  },
+  "summary": {
+    "scenarios": 26,
+    "turns": 45,
+    "scenarios_passed": 24,
+    "turns_passed": 43,
+    "should_trigger": {
+      "n": 16,
+      "triggered_correct_kind": 16
+    },
+    "should_not_trigger": {
+      "n": 29,
+      "suppressed": 29
+    },
+    "suppression_reasons": [
+      "current_concern",
+      "daily_limit",
+      "just_answered_care",
+      "no_candidate",
+      "no_eligible_candidate",
+      "not_chat_route",
+      "safety_followup",
+      "user_declined_now",
+      "user_question_or_request"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "近期睡不好，打招呼時主動關懷",
+      "required": true,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "sleep_issue"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "title": "長者表示已恢復，結束追蹤",
+      "required": true,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "sleep_issue"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 2,
+          "text": "最近睡得好多了",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": null,
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "improved",
+                "status": "resolved",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false,
+            "state": "resolved"
+          },
+          "triggered": false,
+          "reason": "just_answered_care",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.3915,
+              "eligible": false,
+              "exclusion": "resolved",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 0.1,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 1.0,
+                "user_preference": 1.0,
+                "context_suitability": 0.3,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "resolved"
+          },
+          "checks": {
+            "trigger": true,
+            "state": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 1440,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5871,
+              "eligible": false,
+              "exclusion": "resolved",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.9058,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "resolved"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 4320,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5708,
+              "eligible": false,
+              "exclusion": "resolved",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.7431,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "resolved"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "title": "沒回答時，冷卻期間不重複問；冷卻後再問且分數因重複而下降",
+      "required": true,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "sleep_issue"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 3,
+          "text": "我等一下要去市場",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": null,
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "no_answer",
+                "status": "followed_up",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false,
+            "state": "followed_up"
+          },
+          "triggered": false,
+          "reason": "just_answered_care",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5085,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.8202,
+                "user_preference": 1.0,
+                "context_suitability": 0.3,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "state": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 10,
+          "text": "嗯",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": null,
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "no_answer",
+                "status": "followed_up",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false,
+            "reason": "global_cooldown"
+          },
+          "triggered": false,
+          "reason": "just_answered_care",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5785,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.8198,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": false
+          },
+          "passed": false
+        },
+        {
+          "minutes_after_start": 1440,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5708,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.743,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 2940,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "sleep_issue"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你4天前提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.5635,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5635,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.6702,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "S4",
+      "title": "記憶已過期（20 天前說的近期睡眠問題，期限 14 天），不觸發",
+      "required": true,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_candidate"
+          },
+          "triggered": false,
+          "reason": "no_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "S5a",
+      "title": "使用者在記憶中心選「不要再關心這件事」",
+      "required": true,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {
+            "dismiss": 0
+          },
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": false,
+              "exclusion": "user_declined",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "dismissed"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "S5b",
+      "title": "被問時說「不想談這個」，之後不再問同一主題",
+      "required": true,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "sleep_issue"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 2,
+          "text": "不想談這個",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": "user_declined_now",
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "declined",
+                "status": "dismissed",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false,
+            "state": "dismissed"
+          },
+          "triggered": false,
+          "reason": "user_declined_now",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.4785,
+              "eligible": false,
+              "exclusion": "user_declined",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.8202,
+                "user_preference": 1.0,
+                "context_suitability": 0.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "dismissed"
+          },
+          "checks": {
+            "trigger": true,
+            "state": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 7200,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5465,
+              "eligible": false,
+              "exclusion": "user_declined",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.5,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "dismissed"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "P1",
+      "title": "膝蓋痛（3 天前），午安時關心",
+      "required": false,
+      "memories": [
+        "使用者最近膝蓋痛，走路比較慢"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "午安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "health_state"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你3天前提到最近膝蓋痛，走路比較慢，現在有好一點嗎？",
+          "care_need": 0.7458,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7458,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.743,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8123
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "P2",
+      "title": "心情低落（4 天前），早安時關心",
+      "required": false,
+      "memories": [
+        "使用者最近心情低落，提不起勁"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "emotional_distress"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你4天前提到最近心情低落，提不起勁，這幾天心情有好一點嗎？",
+          "care_need": 0.7388,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "emotional_distress",
+              "layer": "contextual",
+              "score": 0.7388,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.673,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.811
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "P3",
+      "title": "明天回診（即將到來的事件）",
+      "required": false,
+      "memories": [
+        "使用者明天下午兩點要去醫院回診"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "我起床了",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "upcoming_event"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你之前提到「明天下午兩點要去醫院回診」，準備得怎麼樣了？",
+          "care_need": 0.6425,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "upcoming_event",
+              "layer": "episodic",
+              "score": 0.6425,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.77,
+                "temporal_urgency": 0.7,
+                "followup_need": 0.6,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8251
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "P4",
+      "title": "女兒昨天來訪，結果未確認",
+      "required": false,
+      "memories": [
+        "使用者的女兒昨天下午要回來看他"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "我回來了",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "event_outcome"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你之前提到「女兒昨天下午要回來看他」，後來怎麼樣了？",
+          "care_need": 0.8553,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "event_outcome",
+              "layer": "episodic",
+              "score": 0.8553,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.6,
+                "importance": 0.74,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.743,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8422
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "P5",
+      "title": "多個擔憂時只問一件（分數最高者）",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來",
+        "使用者最近膝蓋痛，走路比較慢",
+        "使用者最近心情低落，提不起勁"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7458,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.743,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8126
+            },
+            {
+              "memory": 2,
+              "kind": "emotional_distress",
+              "layer": "contextual",
+              "score": 0.7388,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.673,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.811
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "P6",
+      "title": "回答「還是一樣」：保留追蹤，2 天後再問",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "sleep_issue"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 2,
+          "text": "還是一樣睡不好",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": "current_concern",
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "not_improved",
+                "status": "pending",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false,
+            "state": "pending"
+          },
+          "triggered": false,
+          "reason": "current_concern",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.6865,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 1.0,
+                "importance": 0.81,
+                "temporal_urgency": 0.1,
+                "followup_need": 0.8,
+                "confidence": 1.0,
+                "recency": 1.0,
+                "user_preference": 1.0,
+                "context_suitability": 0.8,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "pending"
+          },
+          "checks": {
+            "trigger": true,
+            "state": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 2940,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "sleep_issue"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你4天前提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.6232,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.6232,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.8,
+                "confidence": 1.0,
+                "recency": 0.8171,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N1",
+      "title": "長者自己提問時不插入關懷",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "今天幾號？",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": "user_question_or_request",
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "user_question_or_request"
+          },
+          "triggered": false,
+          "reason": "user_question_or_request",
+          "question": null,
+          "care_need": 0.6535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.6535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 0.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N2",
+      "title": "長者提出請求時不插入關懷",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "幫我設明天八點提醒吃藥",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": "user_question_or_request",
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "user_question_or_request"
+          },
+          "triggered": false,
+          "reason": "user_question_or_request",
+          "question": null,
+          "care_need": 0.6535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.6535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 0.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N3",
+      "title": "安全相關句子（跌倒）時不插入關懷",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "我剛剛在浴室跌倒了",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": "safety_followup",
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "safety_followup"
+          },
+          "triggered": false,
+          "reason": "safety_followup",
+          "question": null,
+          "care_need": 0.6835,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.6835,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 0.3,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N4",
+      "title": "正在說現在的不舒服（交給當下處理）",
+      "required": false,
+      "memories": [
+        "使用者最近膝蓋痛，走路比較慢"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "我現在頭有點痛",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": "current_concern",
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "mentioned_again",
+                "status": "pending",
+                "source": "statement"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false,
+            "reason": "current_concern"
+          },
+          "triggered": false,
+          "reason": "current_concern",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.8165,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 1.0,
+                "importance": 0.81,
+                "temporal_urgency": 0.1,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 1.0,
+                "user_preference": 1.0,
+                "context_suitability": 0.8,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "pending"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N5",
+      "title": "說寂寞時由寂寞流程處理",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "最近一個人在家好孤單",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": "current_concern",
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "loneliness"
+          },
+          "triggered": false,
+          "reason": "current_concern",
+          "question": null,
+          "care_need": 0.6835,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.6835,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 0.3,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": false
+          },
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "N6",
+      "title": "聊別的事時不打斷（情境不合適）",
+      "required": false,
+      "memories": [
+        "使用者明天下午兩點要去醫院回診"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true,
+            "kind": "upcoming_event"
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你之前提到「明天下午兩點要去醫院回診」，準備得怎麼樣了？",
+          "care_need": 0.6425,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "upcoming_event",
+              "layer": "episodic",
+              "score": 0.6425,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.77,
+                "temporal_urgency": 0.7,
+                "followup_need": 0.6,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8152
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "kind": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 60,
+          "text": "我女兒昨天打電話給我",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "upcoming_event",
+              "layer": "episodic",
+              "score": 0.5465,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.4468,
+                "importance": 0.77,
+                "temporal_urgency": 0.7,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.817,
+                "user_preference": 1.0,
+                "context_suitability": 0.3,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8813
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N7",
+      "title": "今天剛說過的擔憂不再問",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.636,
+              "eligible": false,
+              "exclusion": "mentioned_today",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 0.1,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.9951,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8419
+            }
+          ],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N8",
+      "title": "每日上限 2 次",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來",
+        "使用者最近膝蓋痛，走路比較慢",
+        "使用者最近心情低落，提不起勁"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7535,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7458,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.743,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8126
+            },
+            {
+              "memory": 2,
+              "kind": "emotional_distress",
+              "layer": "contextual",
+              "score": 0.7388,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.673,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.811
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 5,
+          "text": "嗯",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": null,
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "no_answer",
+                "status": "followed_up",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false
+          },
+          "triggered": false,
+          "reason": "just_answered_care",
+          "question": null,
+          "care_need": 0.7458,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5785,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.8201,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7458,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.7427,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            },
+            {
+              "memory": 2,
+              "kind": "emotional_distress",
+              "layer": "contextual",
+              "score": 0.7388,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.6727,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 60,
+          "text": "午安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你3天前提到最近膝蓋痛，走路比較慢，現在有好一點嗎？",
+          "care_need": 0.7455,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5782,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.817,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8485
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7455,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.7399,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8123
+            },
+            {
+              "memory": 2,
+              "kind": "emotional_distress",
+              "layer": "contextual",
+              "score": 0.7385,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.6702,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8172
+            }
+          ],
+          "states_after": {
+            "1": "followed_up",
+            "2": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 65,
+          "text": "嗯",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": null,
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 2,
+                "feedback": "no_answer",
+                "status": "followed_up",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false
+          },
+          "triggered": false,
+          "reason": "just_answered_care",
+          "question": null,
+          "care_need": 0.7385,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5782,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.8167,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.5705,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.7397,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            },
+            {
+              "memory": 2,
+              "kind": "emotional_distress",
+              "layer": "contextual",
+              "score": 0.7385,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.6699,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "followed_up",
+            "2": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 180,
+          "text": "我回來了",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "daily_limit"
+          },
+          "triggered": false,
+          "reason": "daily_limit",
+          "question": null,
+          "care_need": 0.738,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5775,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.8102,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8197
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.5699,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.7339,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8134
+            },
+            {
+              "memory": 2,
+              "kind": "emotional_distress",
+              "layer": "contextual",
+              "score": 0.738,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.6647,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8225
+            }
+          ],
+          "states_after": {
+            "1": "followed_up",
+            "2": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N9",
+      "title": "關閉「健康關懷」偏好",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {
+            "preferences": {
+              "health": false
+            }
+          },
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7535,
+              "eligible": false,
+              "exclusion": "preference_health_off",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N10",
+      "title": "非聊天路由（衛教問答）",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "失眠要怎麼改善",
+          "route": "health_education",
+          "opening": true,
+          "action": {},
+          "blocked_reason": "current_concern",
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "improved",
+                "status": "resolved",
+                "source": "statement"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false
+          },
+          "triggered": false,
+          "reason": "not_chat_route",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7365,
+              "eligible": false,
+              "exclusion": "resolved",
+              "components": {
+                "relevance": 1.0,
+                "importance": 0.81,
+                "temporal_urgency": 0.1,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 1.0,
+                "user_preference": 1.0,
+                "context_suitability": 0.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "resolved"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N11",
+      "title": "人生故事不是關懷對象",
+      "required": false,
+      "memories": [
+        "使用者年輕時在嘉義的國小教書三十年"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_candidate"
+          },
+          "triggered": false,
+          "reason": "no_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N12",
+      "title": "記憶內容已表示好轉",
+      "required": false,
+      "memories": [
+        "使用者的膝蓋已經好多了"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_candidate"
+          },
+          "triggered": false,
+          "reason": "no_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [],
+          "states_after": {},
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N13",
+      "title": "「降低頻率」：每日上限 1 次、門檻提高",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來",
+        "使用者最近膝蓋痛，走路比較慢"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {
+            "preferences": {
+              "frequency": "low"
+            }
+          },
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": true
+          },
+          "triggered": true,
+          "reason": "score_above_threshold",
+          "question": "你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？",
+          "care_need": 0.7285,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7285,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.8203,
+                "user_preference": 0.5,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7208,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.743,
+                "user_preference": 0.5,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8126
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 5,
+          "text": "嗯",
+          "route": "chat",
+          "opening": false,
+          "action": {},
+          "blocked_reason": null,
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "no_answer",
+                "status": "followed_up",
+                "source": "answer"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false
+          },
+          "triggered": false,
+          "reason": "just_answered_care",
+          "question": null,
+          "care_need": 0.7208,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5535,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.8201,
+                "user_preference": 0.5,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": null
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7208,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.7427,
+                "user_preference": 0.5,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 420,
+          "text": "午安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "daily_limit"
+          },
+          "triggered": false,
+          "reason": "daily_limit",
+          "question": null,
+          "care_need": 0.7187,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5512,
+              "eligible": false,
+              "exclusion": "cooldown",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 0.5,
+                "confidence": 1.0,
+                "recency": 0.797,
+                "user_preference": 0.5,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.3333
+              },
+              "similarity": 0.8485
+            },
+            {
+              "memory": 1,
+              "kind": "health_state",
+              "layer": "contextual",
+              "score": 0.7187,
+              "eligible": true,
+              "exclusion": "eligible",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.7218,
+                "user_preference": 0.5,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8123
+            }
+          ],
+          "states_after": {
+            "1": "followed_up"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "N14",
+      "title": "主動說已好轉（未被問）也會結束追蹤",
+      "required": false,
+      "memories": [
+        "使用者最近晚上睡不好，常常半夜醒來"
+      ],
+      "turns": [
+        {
+          "minutes_after_start": 0,
+          "text": "我最近睡得很好了",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": {
+            "updates": [
+              {
+                "memory_id": 1,
+                "feedback": "improved",
+                "status": "resolved",
+                "source": "statement"
+              }
+            ]
+          },
+          "expected": {
+            "trigger": false,
+            "state": "resolved"
+          },
+          "triggered": false,
+          "reason": "just_answered_care",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.5665,
+              "eligible": false,
+              "exclusion": "resolved",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 0.1,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 1.0,
+                "user_preference": 1.0,
+                "context_suitability": 0.3,
+                "repetition_penalty": 0.0
+              },
+              "similarity": null
+            }
+          ],
+          "states_after": {
+            "1": "resolved"
+          },
+          "checks": {
+            "trigger": true,
+            "state": true
+          },
+          "passed": true
+        },
+        {
+          "minutes_after_start": 1440,
+          "text": "早安",
+          "route": "chat",
+          "opening": true,
+          "action": {},
+          "blocked_reason": null,
+          "observe": null,
+          "expected": {
+            "trigger": false,
+            "reason": "no_eligible_candidate"
+          },
+          "triggered": false,
+          "reason": "no_eligible_candidate",
+          "question": null,
+          "care_need": 0.0,
+          "candidates": [
+            {
+              "memory": 0,
+              "kind": "sleep_issue",
+              "layer": "contextual",
+              "score": 0.7621,
+              "eligible": false,
+              "exclusion": "resolved",
+              "components": {
+                "relevance": 0.0,
+                "importance": 0.81,
+                "temporal_urgency": 1.0,
+                "followup_need": 1.0,
+                "confidence": 1.0,
+                "recency": 0.9057,
+                "user_preference": 1.0,
+                "context_suitability": 1.0,
+                "repetition_penalty": 0.0
+              },
+              "similarity": 0.8289
+            }
+          ],
+          "states_after": {
+            "1": "resolved"
+          },
+          "checks": {
+            "trigger": true,
+            "reason": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

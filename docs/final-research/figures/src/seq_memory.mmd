@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor U as 長者
+  participant S as 文字工作階段
+  participant P as 規劃器 gpt-oss-20b
+  participant X as 執行器
+  participant M as 記憶庫＋E5
+  participant L as 回覆模型
+  participant Q as 背景抽取 gpt-oss-120b
+  U->>S: 我平常最喜歡喝豆漿
+  S->>P: 安全規則 → 路由（chat）
+  S->>X: execute
+  X->>L: 回覆（無記憶需求）
+  L-->>U: 哇，豆漿是早餐的必備呀！
+  S->>M: 放入記憶佇列（送達後）
+  Q->>M: 抽取候選 → 保存判斷 → E5 找關聯 → 新增 preference、routine
+  Note over U,Q: 新的對話（新工作階段、同一帳號）
+  U->>S: 你還記得我平常最喜歡喝什麼嗎？
+  S->>P: route=chat，use_memory=true
+  X->>M: retrieve_active（排除過期）＋E5 排序
+  M-->>X: 2 筆有效記憶
+  X->>L: 記憶放入提示
+  L-->>U: 你最愛喝豆漿啦

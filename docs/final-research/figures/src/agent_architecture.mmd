@@ -1,0 +1,24 @@
+flowchart LR
+  subgraph IN["輸入"]
+    V["語音<br/>（網頁／App 錄音）"] --> STT["STT<br/>MLX Whisper（本機）或 Gemini"]
+    T["文字輸入"]
+  end
+  STT --> GW
+  T --> GW
+  GW["網頁後端 FastAPI<br/>登入、帳號、PostgreSQL RLS"] --> SES["Agent 文字工作階段<br/>每位長者一份，回合鎖"]
+  subgraph AG["AI Agent（Python，語音專案 app/）"]
+    SES --> PL["統一規劃器<br/>規則安全閘 → Groq gpt-oss-20b<br/>安全＋路由＋能力選擇"]
+    PL --> EX["執行器 AgentExecutor"]
+    EX --> SS["短期安全狀態<br/>safety_states"]
+    EX --> CARE["CareScore<br/>記憶驅動關懷"]
+    EX --> LIN["LinUCB v2<br/>陪伴策略（影子 v3）"]
+    EX --> MEM["長期記憶檢索<br/>E5＋四層期限"]
+    EX --> RAG["衛教 RAG v8-limited<br/>E5＋bge 重排序"]
+    EX --> TOOL["工具：提醒<br/>建立／修改／取消"]
+    EX --> HS["健康紀錄摘要"]
+    EX --> LLM["回覆生成<br/>Groq gpt-oss-20b"]
+    LLM --> CHK["回覆檢查<br/>GroundingCheck／ChatAdviceCheck<br/>qwen3.8-27b"]
+  end
+  CHK --> OUT["回覆文字"]
+  OUT --> TTS["TTS（Gemini／Kokoro）<br/>或真人 Avatar"]
+  SES -. 送達後 .-> Q["記憶佇列 outbox"] -. 閒置時背景抽取 .-> EXT["記憶抽取<br/>Groq gpt-oss-120b"] --> DB[("PostgreSQL<br/>記憶、關懷狀態、決策軌跡")]
