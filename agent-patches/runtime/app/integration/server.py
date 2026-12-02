@@ -551,7 +551,8 @@ class Registry:
                             raise PhotoChanged()
                         connection.raw.execute("UPDATE chat_turns SET state='completed',result=%s WHERE request_id=%s",
                                                (Jsonb(answer), identifier))
-                        if result.status == 'completed':
+                        # A turn answered under an active safety state stays out of long-term memory (2026-12-02).
+                        if result.status == 'completed' and not getattr(result, 'exclude_from_memory', False):
                             stack.session.memory.store.enqueue_turn(payload.message, result.text,
                                 turn_id=identifier, connection=connection, **reminder_memory_link(result),
                                 **({'photo_id': context.photo_id} if context is not None else {}))

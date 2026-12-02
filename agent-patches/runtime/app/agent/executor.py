@@ -603,8 +603,24 @@ class AgentExecutor:
             return None
         return state if state is not None and state.active else None
 
+    async def _follow_blocked_turn(self, text: str) -> AgentExecutionResult | None:
+        """A sentence stopped while a safety state is active, though it names no warning of its own.
+
+        Found on the real stack (2026-12-02): the Safety Gate joins a sentence with the ones before it, and the planner
+        model reads the safety follow-ups in the conversation, so 「嗯」「救護人員已經到了」「我現在沒有不舒服」 were
+        stopped again and answered with the first emergency message: no way out could ever be reached. When the
+        sentence alone triggers no rule, it is the emergency already being followed, and the state answers it (an
+        acknowledgement, help called, a refusal of help, improvement or a way out). Anything else stays stopped.
+        """
+        state = await self._active_safety_state()
+        if state is None or check_urgent_rules(text).triggered:
+            return None  # a warning in this very sentence: the Safety Gate's reply, and the state is refreshed
+        if safety_states.classify_followup(text, state) == "other":
+            return None
+        return await self._answer_in_safety_state(text, state, route=None, decision=None)
+
     async def _answer_in_safety_state(
-        self, text: str, state: safety_states.SafetyState, *, route: str, decision: dict[str, Any],
+        self, text: str, state: safety_states.SafetyState, *, route: str | None, decision: dict[str, Any] | None,
     ) -> AgentExecutionResult | None:
         """A fixed reply when the sentence acknowledges, refuses help, reports help called or a way out; None when it
         is answered as usual (under the state's limits)."""
@@ -694,6 +710,9 @@ class AgentExecutor:
 
         status = plan.get("status")
         if status == "blocked_by_safety":
+            followed = await self._follow_blocked_turn(text)
+            if followed is not None:
+                return followed
             safety = plan.get("safety") or {}
             message = str(safety.get("user_message") or "請先尋求身邊的人協助。")
             # The strategy suggested before an emergency gets no feedback from it, nor from the sentence after it

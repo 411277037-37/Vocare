@@ -575,3 +575,31 @@ def test_a_barge_in_report_takes_back_care_and_feedback_in_postgres(users):
     [trace] = PostgresTraceStore(database, a).list_by_turn(request_id)
     assert trace.memory_care['decision']['delivered'] is False and trace.memory_care['decision']['interrupted_before_heard']
     assert asyncio.run(registry.playback_interrupted(a, request_id))['reason'] == 'unknown_or_expired'   # only once
+
+
+def test_safety_state_is_per_senior_survives_new_connections_and_keeps_no_words(users):
+    """Migration 0028 (2026-12-02): forced RLS by senior; a new store (a restarted Agent) reads the same state."""
+    import psycopg
+    from app.agent.safety_state import SafetyStateStore
+    from app.integration.postgres import PostgresMemoryStore
+    database, (one_id, two_id) = users
+    now = datetime(2026, 12, 2, 10, tzinfo=ZoneInfo('Asia/Taipei'))
+    one, two = (SafetyStateStore(PostgresMemoryStore(database, senior)) for senior in (one_id, two_id))
+    assert one.enter('self_harm', 'emergency', now=now).active
+    assert two.load() is None
+    assert SafetyStateStore(PostgresMemoryStore(database, one_id)).load().category == 'self_harm'   # restarted
+    two.enter('physical', 'urgent', now=now)
+    assert one.load().category == 'self_harm' and two.load().category == 'physical'
+    assert one.resolve('caregiver_cleared', now=now).exit_reason == 'caregiver_cleared'
+    assert two.load().active
+    with psycopg.connect(database.dsn) as connection:
+        assert connection.execute('SELECT count(*) FROM vocare_agent.safety_states').fetchone()[0] == 0   # no senior set
+        columns = [row[0] for row in connection.execute(
+            "SELECT column_name FROM information_schema.columns WHERE table_schema='vocare_agent' "
+            "AND table_name='safety_states' ORDER BY ordinal_position")]
+    assert columns == ['id', 'category', 'severity', 'phase', 'started_at', 'last_event_at', 'followup_count',
+                       'resolved_at', 'exit_reason', 'updated_at', 'senior_id']
+    with pytest.raises(Exception):
+        with database.transaction(one_id) as connection:   # another senior's row cannot be written from here
+            connection.raw.execute("INSERT INTO safety_states (id, category, severity, phase, started_at, last_event_at,"
+                                   " updated_at, senior_id) VALUES (1,'physical','urgent','active','t','t','t',%s)", (two_id,))

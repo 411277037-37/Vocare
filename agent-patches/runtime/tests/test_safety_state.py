@@ -344,3 +344,47 @@ def test_turns_under_the_state_are_not_organised_into_long_term_memory(tmp_path)
     assert memory.turns == ["我們聊聊花園吧"]                       # only the turn after the way out
     said = [turn["content"] for turn in history.turns if turn["role"] == "user"]
     assert "我胸口好痛，喘不過氣來" not in said and "好" in said     # the reminder exchange stays as short context
+
+
+# --- Found on the real stack: the Safety Gate stops follow-ups again (2026-12-02) ----------------------------------
+
+def stopped_by_context(text="上下文"):
+    """What the planner returns when its model reads the safety follow-ups in the conversation and stops a sentence."""
+    return {"status": "blocked_by_safety", "route": None,
+            "safety": {"triggered": True, "severity": "emergency", "source": "llm", "reason": text,
+                       "matched_signals": [], "user_message": "這可能是需要立即處理的警訊。請立即撥打 119。"}}
+
+
+def test_a_follow_up_stopped_again_by_context_is_answered_by_the_state(tmp_path):
+    executor, _ = stack(tmp_path)
+    run(executor.execute("我胸口好痛，喘不過氣來", gate("我胸口好痛，喘不過氣來")))
+    ok = run(executor.execute("嗯", stopped_by_context()))
+    assert ok.status == "completed" and ok.model == "safety-state" and "119" in ok.text
+    ended = run(executor.execute("救護人員已經到了", stopped_by_context()))
+    assert ended.safety_state["exit_reason"] == "professional_help"   # the way out is reachable
+
+
+def test_a_sentence_with_its_own_warning_stays_stopped_during_the_state(tmp_path):
+    executor, _ = stack(tmp_path)
+    run(executor.execute("我胸口好痛，喘不過氣來", gate("我胸口好痛，喘不過氣來")))
+    text = "救護車來了，可是我胸口還是好痛，喘不過氣來"
+    again = run(executor.execute(text, gate(text)))
+    assert again.status == "blocked_by_safety" and again.safety_state["phase"] == "active"
+
+
+def test_other_sentences_stopped_by_context_stay_stopped(tmp_path):
+    executor, _ = stack(tmp_path)
+    run(executor.execute("我胸口好痛，喘不過氣來", gate("我胸口好痛，喘不過氣來")))
+    assert run(executor.execute("我需要去醫院嗎？", stopped_by_context())).status == "blocked_by_safety"
+
+
+def test_a_negated_symptom_joined_with_the_medication_error_is_a_follow_up(tmp_path):
+    """「我現在沒有不舒服」 read together with 「我降血糖藥吃了兩倍」 is stopped by the two-turn check; it is the
+    medication error being followed, and the reply still sends the person to a doctor or pharmacist."""
+    executor, _ = stack(tmp_path)
+    history = ConversationHistory(system_prompt="t")
+    run(executor.execute("我降血糖藥吃了兩倍", gate("我降血糖藥吃了兩倍")))
+    history.note_user_input("我降血糖藥吃了兩倍")
+    plan = build_unified_agent_plan("我現在沒有不舒服", conversation_history=history)
+    reply = run(executor.execute("我現在沒有不舒服", plan))
+    assert reply.status == "completed" and "醫師或藥師" in reply.text and reply.safety_state["phase"] == "active"
