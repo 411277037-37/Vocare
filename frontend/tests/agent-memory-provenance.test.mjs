@@ -42,9 +42,10 @@ test('legacy memory without source times stays unknown instead of using its crea
  } finally {await act(async()=>root.unmount());host.remove();}
 });
 
-async function managedDialog(run, {enabled=true, failWrite=false, failReload=false, supportsPause=true}={}) {
+async function managedDialog(run, {enabled=true, failWrite=false, failReload=false, supportsPause=true, canBlock=false}={}) {
  const host=document.createElement('div');document.body.append(host);const root=createRoot(host);
- let entries=[{id:3,content:'合成偏好',status:'active',updated_at:'2026-11-18T00:00:00+00:00'}];
+ let entries=[{id:3,content:'合成偏好',status:'active',updated_at:'2026-11-18T00:00:00+00:00',can_block_resaving:canBlock}];
+ let saveBlocks=[];
  const patches=[];
  globalThis.fetch=async(url,options={})=>{
    if(options.method==='PATCH') {
@@ -52,10 +53,13 @@ async function managedDialog(run, {enabled=true, failWrite=false, failReload=fal
      if(failWrite)return Response.json({detail:'synthetic failure'},{status:503});
      if(payload.delete){entries=[];if(payload.pause_after_delete && supportsPause)enabled=false;}
      if(typeof payload.enabled==='boolean')enabled=payload.enabled;
-     return Response.json({committed:true,...(supportsPause?{pause_applied:Boolean(payload.delete && payload.pause_after_delete)}:{})});
+     if(payload.block_resaving)saveBlocks=[{id:'a'.repeat(64),created_at:'2026-12-02T00:00:00Z'}];
+     if(payload.release_save_block_id)saveBlocks=saveBlocks.filter(rule=>rule.id!==payload.release_save_block_id);
+     return Response.json({committed:true,block_applied:payload.block_resaving===true,
+       save_block_released:!!payload.release_save_block_id,...(supportsPause?{pause_applied:Boolean(payload.delete && payload.pause_after_delete)}:{})});
    }
    if(failReload && patches.length)return Response.json({detail:'synthetic read failure'},{status:503});
-   return Response.json({entries,total:entries.length,enabled,pending_count:0,offset:0,limit:50});
+   return Response.json({entries,total:entries.length,enabled,pending_count:0,offset:0,limit:50,save_blocks:saveBlocks});
  };
  const click=label=>act(async()=>[...host.querySelectorAll('button')].find(button=>button.textContent===label).click());
  const checkbox=label=>[...host.querySelectorAll('label')].find(item=>item.textContent.includes(label))?.querySelector('input[type=checkbox]');
@@ -84,6 +88,24 @@ test('unchecking pause preserves the saving setting and explains the paraphrase 
    await click('確定刪除');
    assert.equal(patches[0].pause_after_delete,false);assert.equal(checkbox('記住之後的對話').checked,true);
  });
+});
+
+test('per-preference resaving restriction is explicit, independent of pause, and releasable',async()=>{
+ await managedDialog(async({host,patches,click,checkbox})=>{
+   await click('刪除');
+   assert.equal(checkbox('不再記住這件事').checked,false);
+   await act(async()=>checkbox('刪除後暫停保存').click());
+   await act(async()=>checkbox('不再記住這件事').click());
+   await click('確定刪除');
+   assert.equal(patches[0].block_resaving,true);
+   assert.equal(patches[0].pause_after_delete,false);
+   assert.equal(checkbox('記住之後的對話').checked,true);
+   assert.ok(host.textContent.includes('已禁止再次保存這項偏好'));
+   assert.ok(!host.textContent.includes('合成偏好'));
+   await click('解除');
+   assert.equal(patches[1].release_save_block_id,'a'.repeat(64));
+   assert.ok(host.textContent.includes('已解除禁止保存'));
+ },{canBlock:true});
 });
 
 test('cancelling deletion sends nothing and the next confirmation defaults to pause',async()=>{

@@ -33,6 +33,57 @@ _UNCERTAIN_HEALTH = re.compile(r"好像|可能|不太確定|是不是|會不會|
 _DIAGNOSIS = re.compile(r"確診|确诊|診斷|诊断|罹患|患有")
 _DIAGNOSIS_UNCERTAINTY = re.compile(r"擔心|担心|懷疑|怀疑|疑慮|是否|是不是|會不會|可能|好像|不確定|不确定")
 _DIAGNOSIS_NEGATION = re.compile(r"(?:沒有|没有|尚未|還沒|还没|並未|并未|不是|否認|未)(?:被|曾|已|已經|正式|醫師|醫生|經|由|過)*$")
+_HYPOTHESIS_DISCLAIMER = re.compile(
+    r"(?:只是|純粹|纯粹).{0,6}(?:假設|假设|假想|舉例|举例|例子|比方)"
+    r"|不是真的(?:計畫|计划|打算)|沒有(?:這個|這樣的)(?:計畫|打算)"
+)
+_CONDITIONAL = re.compile(r"如果|假如|假設|假设|倘若|要是")
+_SPECULATIVE_FUTURE = re.compile(r"(?:可能|也許|也许|或許|或许).{0,6}(?:會|会|要|想|考慮|考虑)")
+_UNKNOWN_PHOTO_DETAIL = re.compile(
+    r"^(?:我)?(?:不記得|不记得|不清楚|不知道|想不起來|想不起来|記不清楚|记不清楚)"
+    r"(?:了)?[，,\s]*(?:這|这|那)(?:張|张|幅)(?:照片|相片|相紙|相纸|圖片|图片)"
+    r"[^，,。；;！？!?\n]{0,40}[。！？!?]?$"
+)
+
+
+def hypothetical_only(candidate: dict[str, Any], source_text: str) -> bool:
+    """Veto imagined claims using the original evidence, preserving unrelated facts.
+
+    A conditional habit or an actual aspiration is not automatically imaginary.
+    Current production candidates carry a literal evidence_quote; bind it to
+    its sentence so a hypothetical elsewhere cannot veto a genuine statement.
+    """
+    sections = [part.strip() for part in re.split(r"[。！？!?；;\n]+", source_text) if part.strip()]
+    quote = candidate.get("evidence_quote")
+    if isinstance(quote, str) and quote.strip():
+        relevant = [part for part in sections if quote in part]
+        # A quote spanning sentence boundaries is still literal evidence.
+        if not relevant and quote in source_text:
+            relevant = [quote]
+    else:
+        # Legacy/injected extractors lack quotes. Do not guess a claim's scope
+        # when an utterance contains several independently stated sentences.
+        relevant = sections if len(sections) == 1 else []
+    def imagined(part: str) -> bool:
+        if isinstance(quote, str) and quote and quote in part:
+            start, end = part.index(quote), part.index(quote) + len(quote)
+            condition = _CONDITIONAL.search(part)
+            if condition and end <= condition.start() and not _HYPOTHESIS_DISCLAIMER.search(part[:end]):
+                return False  # a genuine statement before a separate conditional clause
+            # An explicitly asserted contrast starts a new claim inside a sentence.
+            for boundary in re.finditer(
+                r"實際上|实际上|事實上|事实上|(?:但(?:是)?|不過|不过)(?=我(?:每天|平常|確實|确实|真的|已經|已经|一直))", part,
+            ):
+                if start >= boundary.end():
+                    part = part[boundary.end():]
+                    break
+        # "不只是隨口假設" / "不是沒有這個打算" assert a real intention.
+        # Do not treat a negated disclaimer as the disclaimer itself.
+        part = re.sub(r"(?:不是|並非|并非|並不|并不|不)(?:只是|純粹|纯粹).{0,6}(?:假設|假设|假想|舉例|举例|例子|比方)", "", part)
+        part = re.sub(r"(?:不是|並非|并非)沒有(?:這個|這樣的)(?:計畫|打算)", "", part)
+        return bool(_HYPOTHESIS_DISCLAIMER.search(part) or
+                    (_CONDITIONAL.search(part) and _SPECULATIVE_FUTURE.search(part)))
+    return bool(relevant) and all(imagined(part) for part in relevant)
 
 
 def _diagnosis_qualifier(text: str, position: int) -> str:
@@ -123,6 +174,10 @@ def calculate_memory_score(candidate: dict[str, Any], *, source_text: str = "") 
     category = memory_category(candidate)
     if refuses_memory(source_text):
         return MemoryDecision(total_score, False, category, "user_refused")
+    if _UNKNOWN_PHOTO_DETAIL.fullmatch(source_text.strip()) and not requests_memory(source_text):
+        return MemoryDecision(total_score, False, category, "unknown_photo_detail")
+    if hypothetical_only(candidate, source_text):
+        return MemoryDecision(total_score, False, category, "hypothetical_only")
     if not str(candidate.get("content", "")).strip():
         return MemoryDecision(total_score, False, category, "invalid_content")
     personal, future, persistence = scores

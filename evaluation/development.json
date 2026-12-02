@@ -1,0 +1,17 @@
+{
+  "split": "development",
+  "cases": [
+    {"id":"simple-negative","category":"negation","rows":[["active","使用者不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":true,"contradiction":true}},
+    {"id":"cessation-not-bare-negation","category":"temporal distinction","rows":[["active","使用者不再喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":true}},
+    {"id":"explicit-past-and-current","category":"temporal distinction","rows":[["active","使用者以前喜歡喝咖啡但現在不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","past","positive"],["senior","喝","咖啡","current","negative"]],"expected":{"semantic":true,"contradiction":true}},
+    {"id":"habit-negation","category":"negation scope","rows":[["active","使用者不喝咖啡"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":true}},
+    {"id":"double-negation","category":"double negation","rows":[["active","使用者不是不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":true}},
+    {"id":"different-object","category":"target","rows":[["active","使用者不喜歡喝牛奶"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":true}},
+    {"id":"different-person","category":"subject","rows":[["active","使用者的女兒不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":true}},
+    {"id":"conditional","category":"time condition","rows":[["active","如果下雨，使用者不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":true}},
+    {"id":"recent-vs-persistent","category":"time condition","rows":[["active","使用者最近不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":true}},
+    {"id":"reversal-explicit-cessation","category":"temporal distinction","rows":[["active","使用者以前喜歡喝咖啡但不再喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","past","positive"],["senior","喝","咖啡","current","negative"]],"expected":{"semantic":true,"contradiction":true}},
+    {"id":"reversal-correct","category":"reversal","rows":[["superseded","使用者喜歡喝咖啡"],["active","使用者不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","past","positive"],["senior","喝","咖啡","current","negative"]],"expected":{"semantic":true,"contradiction":true}},
+    {"id":"reversal-old-stays-active","category":"reversal","rows":[["active","使用者喜歡喝咖啡"],["active","使用者不喜歡喝咖啡"]],"claims":[["senior","喝","咖啡","past","positive"],["senior","喝","咖啡","current","negative"]],"expected":{"semantic":false,"contradiction":false}}
+  ]
+}

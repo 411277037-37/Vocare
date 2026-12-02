@@ -28,8 +28,8 @@
     },
     {
       "path": "app/agent/executor.py",
-      "sha256": "bfd2ac2613312a95b02f93f6b4f2f3b8ba63a03149385be1a6b83441c97f35b5",
-      "bytes": 92993
+      "sha256": "aea4af140a5b1de60cb2086641d0cfb44e90157f7ff0e1dc3b8f078a1d2ec644",
+      "bytes": 93622
     },
     {
       "path": "app/agent/jokes.py",
@@ -68,8 +68,8 @@
     },
     {
       "path": "app/agent/test_executor.py",
-      "sha256": "42ddda238ea66742e0eb1e17c18164c6ff777e03687f15461cb2409dedb07879",
-      "bytes": 19414
+      "sha256": "0d03bf4172bfc134f6eebe35b92d857e082f48dc428aee66ce0bfaadc0fe8ce5",
+      "bytes": 21946
     },
     {
       "path": "app/agent/test_router.py",
@@ -418,8 +418,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "6ca5594b76584f35d8a4c7e0bf8e1025c72850fb766b04d109504cac028b3c43",
-      "bytes": 44044
+      "sha256": "f26b46c106b71e539d03419b458002794c4685bbde9b27483e26fdbf9aee1445",
+      "bytes": 45024
     },
     {
       "path": "app/llm/__init__.py",
@@ -463,8 +463,8 @@
     },
     {
       "path": "app/memory/prompts.py",
-      "sha256": "5b03d92179f9677de8585325095b8aa8ade4876e21339a0b749e688bc1ed82cb",
-      "bytes": 16846
+      "sha256": "9cef4c1c49c88dbe781cf28c2dc3d14392a8a232555474af5cb5a9101306aff0",
+      "bytes": 18730
     },
     {
       "path": "app/memory/runtime.py",
@@ -472,24 +472,29 @@
       "bytes": 18232
     },
     {
+      "path": "app/memory/save_blocks.py",
+      "sha256": "083d8a2813323200ba3199e98f85a9a82dab352b15e5cc9b445cade0e3c8ec5d",
+      "bytes": 3207
+    },
+    {
       "path": "app/memory/scorer.py",
-      "sha256": "61f37e7f625f5665d5b300f8ba38377276fba2360dd7b04ed57346528848f6d0",
-      "bytes": 6459
+      "sha256": "8b8feea008dd7b535728eb8da71ec02c53b9d6f0fb25d01584f72cf51f532720",
+      "bytes": 10007
     },
     {
       "path": "app/memory/semantic.py",
-      "sha256": "3dca05e8c8bda0425731222b1536846cd8cc6959ac841585e043a17e00bbfe24",
-      "bytes": 22565
+      "sha256": "6bd02b8c5f5fcbbc320fcf76e7e44fad53ea7beee359d2715e9536a268df17b5",
+      "bytes": 26065
     },
     {
       "path": "app/memory/service.py",
-      "sha256": "bd98f54554fd166a6179b76f0208fb2ea52396ac8405aee6a0814f96afc811ca",
-      "bytes": 27881
+      "sha256": "738b87f063c92379d307b9fc796895262c7e5c05b76d173c77e8fb348c92238c",
+      "bytes": 28514
     },
     {
       "path": "app/memory/storage.py",
-      "sha256": "0f5fb36687031ab668ff9b3d1000321ff9274381fffbbacc8153f9480a3e5c7e",
-      "bytes": 43721
+      "sha256": "6c8b019e77514828cf5dba8e7f234c2b07b2579d887b328d722099d6d3012ad1",
+      "bytes": 46262
     },
     {
       "path": "app/memory/temporal.py",
@@ -2288,8 +2293,8 @@
     },
     {
       "path": "tests/test_memory_policy.py",
-      "sha256": "44098ed56022d3dcc957d1aa1a4d0f8b62865856034476b2072e1ce3aea16953",
-      "bytes": 28822
+      "sha256": "b380e387de3b2d88a9488cd11805df04eb4c37ff5a6fb0288fe62e05992cfea9",
+      "bytes": 32071
     },
     {
       "path": "tests/test_memory_routine_revision.py",
@@ -2300,6 +2305,11 @@
       "path": "tests/test_memory_runtime.py",
       "sha256": "b43e19d71f6ec42e3e4e0c252ff28bf1ed333856b8dafba034943f119b457a9e",
       "bytes": 5595
+    },
+    {
+      "path": "tests/test_memory_scope_fixes.py",
+      "sha256": "aab3dddb309d521d5bc9841ca5dfc5e61ed022b8b4f551e3ce8717b292835e77",
+      "bytes": 6742
     },
     {
       "path": "tests/test_memory_semantic.py",
@@ -2673,8 +2683,8 @@
     },
     {
       "path": "tests/test_vocare_integration.py",
-      "sha256": "5d550dc56910822b5d942680b8320d66460585e7448390478af0104be8d38414",
-      "bytes": 36114
+      "sha256": "68890d59a9ee67cf7d339b5c2c37ed8a6f5f19bf28a4a7aeb4138e8ee630f92b",
+      "bytes": 37853
     },
     {
       "path": "tests/test_voice_clone_day04.py",

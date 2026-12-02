@@ -153,6 +153,7 @@ export type AgentMemoryEntry = {
   event_time?: string | null;
   created_at?: string;
   expires_at?: string | null;
+  can_block_resaving?: boolean;
   /** Memory-driven care: what kind of gentle follow-up this memory may lead to, and its state. */
   care_kind?: string | null;
   care_status?: "pending" | "followed_up" | "resolved" | "deferred" | "dismissed" | null;
@@ -269,6 +270,7 @@ export type AgentMemories = {
   offset: number;
   limit: number;
   care_preferences?: AgentCarePreferences;
+  save_blocks?: { id: string; created_at: string }[];
 };
 
 export type AssistantResponse = {
@@ -811,8 +813,8 @@ export const vocareApi = {
     request<AgentAdaptiveInsights>(`/assistant/adaptive?senior_id=${seniorId}&limit=${limit}`, {}, session.accessToken),
   agentMemories: (session: ApiSession, seniorId: number, offset = 0) =>
     request<AgentMemories>(`/assistant/memories?senior_id=${seniorId}&offset=${offset}`, {}, session.accessToken),
-  manageAgentMemory: (session: ApiSession, seniorId: number, changes: { memory_id?: number; expected_updated_at?: string; content?: string; delete?: boolean; pause_after_delete?: boolean; enabled?: boolean; care_health?: boolean; care_events?: boolean; care_frequency?: "normal" | "low"; care_dismissed?: boolean }) =>
-    request<{ committed: boolean; pause_applied?: boolean; care_preferences?: AgentCarePreferences; care_status?: string }>("/assistant/memories", { method: "PATCH", body: JSON.stringify({ senior_id: seniorId, ...changes }) }, session.accessToken),
+  manageAgentMemory: (session: ApiSession, seniorId: number, changes: { memory_id?: number; expected_updated_at?: string; content?: string; delete?: boolean; pause_after_delete?: boolean; block_resaving?: boolean; release_save_block_id?: string; enabled?: boolean; care_health?: boolean; care_events?: boolean; care_frequency?: "normal" | "low"; care_dismissed?: boolean }) =>
+    request<{ committed: boolean; pause_applied?: boolean; block_applied?: boolean; save_block_released?: boolean; care_preferences?: AgentCarePreferences; care_status?: string }>("/assistant/memories", { method: "PATCH", body: JSON.stringify({ senior_id: seniorId, ...changes }) }, session.accessToken),
   companionFaces: (session: ApiSession) => request<CompanionFaces>("/assistant/companion", {}, session.accessToken),
   companionSession: (session: ApiSession, avatar: string) =>
     request<{ session_token: string }>("/assistant/companion/session", { method: "POST", body: JSON.stringify({ avatar }) }, session.accessToken),

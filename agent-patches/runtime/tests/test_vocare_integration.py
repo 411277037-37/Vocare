@@ -105,6 +105,32 @@ def test_atomic_delete_pause_http_is_owner_scoped_and_strict(users):
         assert one.memory_enabled() and one.pending_turns()==[]
 
 
+def test_preference_save_block_http_isolated_even_with_known_rule_id(users):
+    from fastapi.testclient import TestClient
+    from app.integration.postgres import PostgresMemoryStore
+    from app.integration.server import Registry, create_app
+
+    database, (owner, other) = users
+    store = PostgresMemoryStore(database, owner)
+    store.initialize()
+    row_id = store.save_memory(candidate('使用者喜歡喝烏龍茶'), 6, '我喜歡喝烏龍茶')
+    secret = 'integration-test-token-01234567890'
+    headers = {'Authorization': 'Bearer ' + secret}
+    with TestClient(create_app(Registry(database, stack_factory=lambda *args: None), secret)) as client:
+        payload = {'senior_id': owner, 'memory_id': row_id, 'expected_updated_at': store.all_memories()[0]['updated_at'],
+                   'delete': True, 'block_resaving': True}
+        response = client.patch('/memories', json=payload, headers=headers)
+        assert response.status_code == 200 and response.json()['block_applied'] is True
+        [rule] = client.get('/memories', params={'senior_id': owner}, headers=headers).json()['save_blocks']
+        assert client.get('/memories', params={'senior_id': other}, headers=headers).json()['save_blocks'] == []
+        release = {'senior_id': other, 'release_save_block_id': rule['id']}
+        assert client.patch('/memories', json=release, headers=headers).status_code == 404
+        assert len(store.management_page()['save_blocks']) == 1
+        response = client.patch('/memories', json={**release, 'senior_id': owner}, headers=headers)
+        assert response.status_code == 200 and response.json()['save_block_released'] is True
+        assert store.count() == 0 and store.management_page()['save_blocks'] == []
+
+
 def test_personalization_and_trace_are_isolated(users):
     from app.integration.postgres import PostgresPersonalizationStore,PostgresTraceStore
     from app.decision_trace import DecisionTraceRecorder

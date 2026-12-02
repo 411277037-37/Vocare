@@ -151,6 +151,72 @@ def is_code_only_request(text: str) -> bool:
     )
 
 
+_GENERAL_TASK = re.compile(
+    r"^(?:(?:請問|請|请|麻煩|麻烦|可以|能不能|幫我|帮我|替我|協助我|协助我)\s*)*"
+    r"(?:說明|说明|解釋|解释|介紹|介绍|計算|计算|算出|算一下|查詢|查询|搜尋|搜索|翻譯|翻译|"
+    r"把.{0,100}(?:翻成|譯成|译成|改成)|寫.{0,50}(?:演算法|算法))"
+    r"|^(?:please\s+)?(?:explain|translate|calculate|summari[sz]e|define)\b", re.I,
+)
+_CODE_QUESTION = re.compile(
+    r"(?:程式|代碼|代码|演算法|\b(?:javascript|typescript|python|html|css|sql|code)\b)"
+    r".{0,50}(?:報錯|报错|出錯|error|為什麼|为什么)", re.I,
+)
+_FACT_QUESTION = re.compile(
+    r".{2,}(?:是什麼|是甚麼|是誰|是谁|是哪|有幾|有几|等於幾|等于几|是多少|多少錢|多少公里|"
+    r"距離.{0,12}多少)[^？?。]*[？?。]?$"
+)
+_WEATHER_QUESTION = re.compile(r".{0,25}(?:天氣|天气).{0,20}(?:嗎|吗|如何|怎樣|怎样)[？?]$")
+_PERSONAL_REFERENCE = re.compile(
+    r"提過|提过|上次|之前|曾經|曾经|那件事|這件事|记录|記錄|紀錄|最愛|最爱|平常|家裡|家里|稱呼|称呼|名字"
+    r"|\bBMI\b|飲水目標|饮水目标|用藥時間|用药时间", re.I,
+)
+
+
+def is_memory_irrelevant_request(text: str) -> bool:
+    """Skip explicit nonpersonal tasks, without a blacklist of subject matter.
+
+    Personal disclosures, family context and recollection override the guard.
+    Ambiguous conversation is left to semantic retrieval and the analyzer.
+    """
+    if is_code_only_request(text):
+        return True
+    cleaned = text.strip()
+    context = re.sub(r"幫我|帮我|替我|協助我|协助我|\bhelp\s+me\b", "", cleaned, flags=re.I)
+    if (_PERSONAL_CODE_CONTEXT.search(context) or _MEMORY_INTENT.search(context)
+            or _PERSONAL_HISTORY.search(context) or _PERSONAL_REFERENCE.search(context)):
+        return False
+    if _GENERAL_TASK.match(cleaned):
+        # A colon may introduce text to translate. A separate sentence or
+        # comma clause can instead contain an unmarked personal disclosure.
+        instruction = re.split(r"[:：]", cleaned, maxsplit=1)[0]
+        clauses = _unique(_CLAUSE_BOUNDARY.split(instruction))
+        return all(_GENERAL_TASK.match(_TASK_CONTINUATION.sub("", clause)) for clause in clauses)
+    clauses = _unique(_CLAUSE_BOUNDARY.split(cleaned))
+    if len(clauses) != 1:
+        return False
+    return bool(_CODE_QUESTION.search(cleaned) or _FACT_QUESTION.fullmatch(cleaned)
+                or _WEATHER_QUESTION.fullmatch(cleaned))
+
+
+def preference_relation_queries(queries: Sequence[str]) -> list[str]:
+    """Recall the old opposing preference when the person explicitly changes it.
+
+    Only retrieval expands: original words still ground extraction and storage.
+    Each cosine remains a genuine E5 score; K and the acceptance floor do not change.
+    """
+    expanded = list(queries)
+    for query in queries:
+        if not re.search(r"現在|现在|改成|改為|改为|不再|開始|开始", query):
+            continue
+        if not _PERSONAL_CODE_CONTEXT.search(query):
+            continue
+        match = re.search(r"(?P<negative>不(?:再|太)?)?(?P<verb>喜歡|喜欢|愛喝|爱喝|愛吃|爱吃)", query)
+        if match:
+            alternate = match["verb"] if match["negative"] else "不" + match["verb"]
+            expanded.append(query[:match.start()] + alternate + query[match.end():])
+    return _unique(expanded)
+
+
 _FRESH_EMBEDDING_PREDICATE = (
     "e.content = m.content "
     "AND e.embedding_model = ? "
@@ -184,7 +250,7 @@ def relation_query_texts(source_text: str) -> list[str]:
     turns = parse_conversation(text)
     if turns is not None:
         return [query for query in _unique(turn["user_text"] for turn in turns)
-                if not is_code_only_request(query)]
+                if not is_memory_irrelevant_request(query)]
     lines = text.splitlines()
     first_line = lines[0].strip()
     if not (
@@ -194,7 +260,7 @@ def relation_query_texts(source_text: str) -> list[str]:
     ):
         # A role-like label in a user's quoted note does not turn that literal
         # multiline utterance into a transcript or discard its personal prefix.
-        return [] if is_code_only_request(text) else [text]
+        return [] if is_memory_irrelevant_request(text) else [text]
     queries: list[str] = []
     user_lines: list[str] | None = None
     structured = False
@@ -220,7 +286,7 @@ def relation_query_texts(source_text: str) -> list[str]:
     # Structured but empty/AI-only transcripts must not fall back to the blob.
     # Plain unlabelled input remains supported, including multiline utterances.
     queries = _unique(queries if structured else [text])
-    return [query for query in queries if not is_code_only_request(query)]
+    return [query for query in queries if not is_memory_irrelevant_request(query)]
 
 
 def _unique(values: Iterable[str]) -> list[str]:
@@ -402,14 +468,14 @@ class MemorySemanticRetriever:
         if not -1.0 <= resolved_min_score <= 1.0:
             raise ValueError("min_score must be a cosine score between -1 and 1")
 
-        cleaned = [query for query in _unique(queries) if not is_code_only_request(query)]
+        cleaned = [query for query in _unique(queries) if not is_memory_irrelevant_request(query)]
         if not cleaned:
             return []
         rows = self._active_rows_with_vectors(connection, memory_type=memory_type, now=now)
         if not rows:
             return []
 
-        query_matrix = self._encode(cleaned)
+        query_matrix = self._encode(preference_relation_queries(cleaned))
         memory_matrix = np.vstack([vector for _, vector in rows])
         if memory_matrix.shape[1] != query_matrix.shape[1]:
             raise MemorySemanticError(

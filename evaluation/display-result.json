@@ -1,0 +1,52 @@
+{
+  "scope": "Synthetic accounts, real Groq with PostgreSQL and Vite proxy. Real Chrome automated. No human operation.",
+  "checks": {
+    "frontend_backend_agent_postgresql_ready": true,
+    "two_empty_synthetic_accounts": true,
+    "create_from_chat": true,
+    "recall_from_chat": true,
+    "wav_stt_agent_memory_tts_wav": {
+      "stt": "local",
+      "tts": "local",
+      "audio_seconds": 5.25,
+      "heard_preference_in_output": true,
+      "microphone_or_speaker_used": false
+    },
+    "postgresql_memory_survived_restart_with_same_id": true,
+    "new_login_and_agent_restart_natural_recall": true,
+    "postgresql_expiry_visible_in_memory_center": true,
+    "public_query_completes": true,
+    "owner_preference_edit": true,
+    "automated_chrome": {
+      "browser_login": true,
+      "memory_center": true,
+      "delete_and_block": true,
+      "saving_enabled": true
+    },
+    "cross_account_read_and_release_rejected": true,
+    "paraphrase_blocked_only_for_owner": true,
+    "release_allows_new_memory": true,
+    "preference_conflict_update": true,
+    "delete_pause_and_resume_without_backfill": true,
+    "complete": true
+  },
+  "agent_source_sha256": {
+    "app/agent/executor.py": "aea4af140a5b1de60cb2086641d0cfb44e90157f7ff0e1dc3b8f078a1d2ec644",
+    "app/memory/storage.py": "6c8b019e77514828cf5dba8e7f234c2b07b2579d887b328d722099d6d3012ad1",
+    "app/memory/save_blocks.py": "083d8a2813323200ba3199e98f85a9a82dab352b15e5cc9b445cade0e3c8ec5d",
+    "app/integration/server.py": "58defa9963980d2a2bdc5409478e5b700ebf6153d85fe46d3dbb781853e0903d",
+    "app/reminiscence/runtime.py": "d7fb2469bb476895b6cd7de0998e55fab654d7ce5e6b707d29627c40ed59b20d"
+  },
+  "reply_transport_errors": [
+    {
+      "status": 503,
+      "synthetic_input": "我現在不喜歡喝豆漿了，以後不要推薦給我。",
+      "recovered_from_receipt": true
+    },
+    {
+      "status": 503,
+      "synthetic_input": "請記住，我喜歡喝桂花烏龍茶。",
+      "recovered_from_receipt": true
+    }
+  ]
+}

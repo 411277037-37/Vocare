@@ -34,6 +34,7 @@ from app.memory.context import (
     select_context_memories,
 )
 from app.memory.storage import MemoryStore
+from app.memory.semantic import is_memory_irrelevant_request
 from app.care.service import CareDecision, MemoryCareService
 from app.care.rules import declines_talking, is_question_or_request
 from app.agent.traditional import to_traditional
@@ -371,7 +372,7 @@ def care_block_reason(text: str, *, tool_turn: bool = False, photo_turn: bool = 
         return "current_concern"  # the person is talking about how they are now; follow that
     if mentions_loneliness(text):
         return "loneliness"
-    if is_question_or_request(text):
+    if is_question_or_request(text) or is_memory_irrelevant_request(text):
         return "user_question_or_request"
     if declines_talking(text):
         return "user_declined_now"
@@ -635,6 +636,11 @@ class AgentExecutor:
             except Exception as exc:
                 personalization_error = f"feedback update failed: {exc}"
 
+        # A standalone public task may be routed to chat. Apply relevance
+        # before providers run, including sources derived from private memory.
+        public_task = is_memory_irrelevant_request(question)
+        if public_task and (decision["use_memory"] or decision["use_health_state"]):
+            decision = {**decision, "use_memory": False, "use_health_state": False}
         use_memory = decision["use_memory"]
         use_health_state = decision["use_health_state"]
         use_rag = decision["use_rag"]
@@ -680,7 +686,7 @@ class AgentExecutor:
         if care is not None:
             self._turn_care = (care_feedback, care, route)
             self._turn_timings["care"] = round((time.perf_counter() - care_started) * 1000, 2)
-        if self.personalization_provider is not None and route == "chat":
+        if self.personalization_provider is not None and route == "chat" and not public_task:
             try:
                 select_with_care = getattr(self.personalization_provider, "select_with_care", None)
                 if callable(select_with_care) and (care is not None or self.context_signals is not None):
@@ -864,8 +870,9 @@ class AgentExecutor:
             # Loneliness has its own instruction, and a health tip is already one addition to the reply.
             care.triggered, care.reason = False, ("loneliness" if lonely else "health_tip_turn")
         care_instruction = care.instruction if care is not None and care.triggered else None
+        reply_photo_context = None if public_task else photo_context
         earlier_statements = (await self._unorganised_statements()
-                              if route == "chat" and photo_context is None and asks_personal_recall(text) else [])
+                              if not public_task and route == "chat" and photo_context is None and asks_personal_recall(text) else [])
         messages = self._build_messages(
             question,
             route=route,
@@ -877,11 +884,11 @@ class AgentExecutor:
             personalization_selection=personalization_selection,
             history_turns=(
                 self.conversation_history.turns[-self.max_history_messages :]
-                if self.conversation_history is not None
+                if not public_task and self.conversation_history is not None
                 and self.max_history_messages > 0
                 else []
             ),
-            photo_context=photo_context,
+            photo_context=reply_photo_context,
             rag_query=rag_rewrite.query if rag_rewrite is not None and rag_results else None,
             chat_tip=chat_tip,
             time_context=time_context,
@@ -985,8 +992,8 @@ class AgentExecutor:
                 if earlier_statements:
                     background.append("這次對話較早時使用者說過的話：\n" + "\n".join(f"- {said}" for said in earlier_statements))
                 check_context = (
-                    photo_context.check_context(text, memory_context=memory_context or "", history_turns=messages[1:-1])
-                    if photo_context is not None else "\n\n".join(background)
+                    reply_photo_context.check_context(text, memory_context=memory_context or "", history_turns=messages[1:-1])
+                    if reply_photo_context is not None else "\n\n".join(background)
                 )
                 display_text, fields = await self._check_chat_reply(
                     text, display_text, messages, background=check_context,

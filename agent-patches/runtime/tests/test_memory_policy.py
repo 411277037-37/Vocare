@@ -111,6 +111,48 @@ def test_literal_duplicate_is_one_row_even_when_model_says_new(stores):
     assert store.save_memory(candidate, 5, "再次說明", now=NOW) == original
 
 
+def test_preference_block_rejects_paraphrases_until_owner_releases_it(stores):
+    store, _ = stores
+    original = _candidate(memory_type="preference", persistence=2, content="使用者喜歡喝豆漿")
+    memory_id = store.save_memory(original, 6, "我喜歡喝豆漿", now=NOW)
+    [row] = store.all_memories()
+    store.manage_memory(memory_id, expected_updated_at=row["updated_at"], delete=True, block_resaving=True)
+
+    assert store.memory_enabled() and store.count() == 0
+    [rule] = store.management_page()["save_blocks"]
+    assert set(rule) == {"id", "created_at"}
+    with store.transaction() as connection:
+        [stored] = connection.execute("SELECT fingerprint FROM memory_suppressions").fetchall()
+        assert stored[0] == "preference-v1:" + rule["id"]
+        assert "豆漿" not in stored[0]
+
+    for text in ("使用者平常愛喝豆漿", "使用者最喜歡的飲料是豆漿", "使用者偏愛飲用豆漿"):
+        changed = {**original, "content": text}
+        assert extract(store, changed, "請記住，我平常愛喝豆漿").stored_count == 0
+    opposite = {**original, "content": "使用者不喜歡喝豆漿"}
+    unrelated = {**original, "content": "使用者喜歡喝烏龍茶"}
+    assert extract(store, opposite, "我不喜歡喝豆漿").stored_count == 1
+    assert extract(store, unrelated, "我喜歡喝烏龍茶").stored_count == 1
+
+    store.release_save_block(rule["id"])
+    assert store.count() == 2
+    assert store.management_page()["save_blocks"] == []
+    assert extract(store, {**original, "content": "使用者平常愛喝豆漿"}, "我平常愛喝豆漿").stored_count == 1
+
+
+def test_unsupported_compound_preference_does_not_partially_commit_deletion(stores):
+    store, _ = stores
+    memory_id = store.save_memory(_candidate(memory_type="preference", content="使用者喜歡喝茶和咖啡"), 6, "我喜歡喝茶和咖啡", now=NOW)
+    store.enqueue_turn("新的資料", "好的", turn_id="keep-pending")
+    [row] = store.all_memories()
+    with pytest.raises(ValueError, match="不支援"):
+        store.manage_memory(memory_id, expected_updated_at=row["updated_at"], delete=True,
+                            pause_after_delete=True, block_resaving=True)
+    assert store.memory_enabled() and store.all_memories() == [row]
+    assert [turn["turn_id"] for turn in store.pending_turns()] == ["keep-pending"]
+    assert store.management_page()["save_blocks"] == []
+
+
 def test_preference_correction_and_temporary_activity_keep_history(stores):
     store, _ = stores
     old = store.save_memory(_candidate(memory_type="preference", persistence=2, content="使用者喜歡豆漿"), 5, "我喜歡豆漿", now=NOW)
@@ -124,6 +166,19 @@ def test_preference_correction_and_temporary_activity_keep_history(stores):
     store.expire_active(now=NOW + timedelta(days=31))
     assert not any(row["type"] == "routine" for row in store.retrieve_active(now=NOW + timedelta(days=31)))
     assert store.count() == 4  # Neither past preference nor habit was erased/revived.
+
+
+def test_explicit_same_preference_reversal_preserves_history_when_model_proposes_update(stores):
+    store, _ = stores
+    old = store.save_memory(_candidate(memory_type="preference", persistence=2, content="使用者喜歡喝豆漿"),
+                            6, "我喜歡喝豆漿", now=NOW)
+    new = _candidate(memory_type="preference", persistence=2, relation="update", target_memory_id=old,
+                     content="使用者現在不喜歡喝豆漿")
+    result = extract(store, new, "我現在不喜歡喝豆漿了，以後不要推薦給我。")
+    assert result.conflict_count == 1 and result.update_count == 0
+    history, active = store.all_memories()
+    assert history["id"] == old and history["status"] == "superseded"
+    assert active["supersedes"] == old and active["status"] == "active"
 
 
 def test_health_time_uncertainty_and_lifetime_follow_original_turn(stores):
