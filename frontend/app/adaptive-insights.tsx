@@ -66,11 +66,14 @@ const REASONS: Record<string, string> = {
   no_walking_preference: "沒有散步偏好",
   not_late_evening: "不是晚間，不主動提議休息",
   activity_cooldown_30min: "30 分鐘內已提議過活動",
+  refused_within_24h: "24 小時內明確拒絕過，不再提議",
   bad_weather: "天氣不佳",
   explicit_feedback: "明確回饋，已更新模型",
   no_explicit_feedback: "沒有明確回饋，不更新",
   care_answer_not_strategy_feedback: "是在回答關懷，不算策略回饋",
   topic_refusal_not_strategy_feedback: "是拒絕話題，不算策略回饋",
+  feedback_window_expired: "超過 30 分鐘才回覆，不算策略回饋",
+  safety_event_not_strategy_feedback: "中間發生安全事件，不算策略回饋",
   not_chat_route_skip: "不是聊天回合，沒有策略選擇",
 };
 const SOURCE_STATES: Record<string, string> = {
@@ -312,7 +315,7 @@ export function AdaptiveInsights({ session, seniorId }: { session: ApiSession; s
               })}
             </ul>
             <p className="adaptive-muted">
-              未更新的原因：沒有明確回饋 {learning.no_update_outcomes.no_explicit_feedback ?? 0}・回答關懷 {learning.no_update_outcomes.care_answer_not_strategy_feedback ?? 0}・拒絕話題 {learning.no_update_outcomes.topic_refusal_not_strategy_feedback ?? 0}・播放中被打斷 {learning.interrupted_before_heard ?? 0}
+              未更新的原因：沒有明確回饋 {learning.no_update_outcomes.no_explicit_feedback ?? 0}・回答關懷 {learning.no_update_outcomes.care_answer_not_strategy_feedback ?? 0}・拒絕話題 {learning.no_update_outcomes.topic_refusal_not_strategy_feedback ?? 0}・超過 30 分鐘 {learning.no_update_outcomes.feedback_window_expired ?? 0}・安全事件 {learning.no_update_outcomes.safety_event_not_strategy_feedback ?? 0}・播放中被打斷 {learning.interrupted_before_heard ?? 0}
               ・最近學習 {time(learning.last_learned_at)}・{learning.model_version ?? "—"}
             </p>
           </>

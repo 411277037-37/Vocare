@@ -302,3 +302,23 @@ def test_a_late_reply_is_not_feedback_on_an_old_strategy(tmp_path):
     assert svc.store.arm_counts(user_id="u1")[selection.action] == 0
     row = svc.store.list_interactions(user_id="u1")[0]
     assert row["reward"] is None and row["feedback_outcome"] == "feedback_window_expired"
+
+
+def test_the_analysis_page_counts_the_new_reasons_nothing_was_learned(tmp_path):
+    from app.decision_trace.storage import DecisionTraceStore
+    from app.personalization.insights import adaptive_insights
+    clock = [NOW]
+    svc, memory = service(tmp_path, clock)
+    late = asyncio.run(svc.select("我今天精神不錯"))
+    asyncio.run(svc.mark_delivered(late.selection_id))
+    clock[0] = NOW + timedelta(hours=2)
+    asyncio.run(svc.observe_feedback("好啊"))                         # too late
+    safety = asyncio.run(svc.select("我今天精神不錯"))
+    asyncio.run(svc.mark_delivered(safety.selection_id))
+    asyncio.run(svc.close_pending_for_safety())                       # an emergency came next
+    data = adaptive_insights(memory_store=memory, personalization_store=svc.store,
+                             trace_store=DecisionTraceStore(tmp_path / "traces.db"), user_id="u1")
+    outcomes = data["learning"]["no_update_outcomes"]
+    assert outcomes["feedback_window_expired"] == 1 and outcomes["safety_event_not_strategy_feedback"] == 1
+    assert data["learning"]["model_updates"] == 0
+    assert "（安全事件" in svc.store.list_interactions(user_id="u1")[1]["feedback_text"]  # the emergency words are not kept
