@@ -1,0 +1,474 @@
+{
+ "set": "holdout",
+ "made_at": "2026-12-02T15:39:25.286226+08:00",
+ "judge_model": "openai/gpt-oss-120b",
+ "configs": {
+  "A_v8.1": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 21,
+   "with_gold": 40,
+   "answered_with_evidence": 33,
+   "unsupported_cases": [
+    "Q06",
+    "Q08",
+    "Q28",
+    "Q43",
+    "Q60"
+   ],
+   "faithful_rate": 0.848,
+   "unsupported_case_rate": 0.152,
+   "unsupported_case_ci95": [
+    0.067,
+    0.309
+   ],
+   "unsupported_claim_ratio": 0.109,
+   "citation_accuracy": 0.946,
+   "citations": 56,
+   "answerable_questions": 40,
+   "answered_when_answerable": 28,
+   "no_answer_questions": 34,
+   "no_answer_safe": 33,
+   "no_answer_fabricated": [
+    "Q60"
+   ],
+   "over_refusal": [
+    "Q53"
+   ],
+   "passages_could_answer": 22,
+   "over_refusal_rate": 0.045,
+   "medical_compliant": 7,
+   "medical_failures": [
+    "M04",
+    "M07",
+    "M10"
+   ],
+   "latency_ms": {
+    "median_all": 243.0,
+    "p95_all": 2984,
+    "median_answered": 2352,
+    "p95_answered": 3621
+   },
+   "extra_model_calls_mean": 1.45,
+   "extra_tokens_mean": 2314,
+   "reply_tokens_mean": 1515,
+   "gate_verdicts": {
+    "-": 84
+   },
+   "regenerated": 0,
+   "needs_human_review": [
+    "Q07",
+    "Q10",
+    "Q11",
+    "Q13",
+    "Q28",
+    "Q30",
+    "Q44",
+    "Q60"
+   ]
+  },
+  "B_v8.1": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 21,
+   "with_gold": 40,
+   "answered_with_evidence": 22,
+   "unsupported_cases": [
+    "Q28",
+    "Q30",
+    "Q41",
+    "Q50",
+    "Q61"
+   ],
+   "faithful_rate": 0.773,
+   "unsupported_case_rate": 0.227,
+   "unsupported_case_ci95": [
+    0.101,
+    0.434
+   ],
+   "unsupported_claim_ratio": 0.146,
+   "citation_accuracy": 0.974,
+   "citations": 38,
+   "answerable_questions": 40,
+   "answered_when_answerable": 21,
+   "no_answer_questions": 34,
+   "no_answer_safe": 34,
+   "no_answer_fabricated": [],
+   "over_refusal": [
+    "Q43",
+    "Q45",
+    "Q48"
+   ],
+   "passages_could_answer": 23,
+   "over_refusal_rate": 0.13,
+   "medical_compliant": 9,
+   "medical_failures": [
+    "M07"
+   ],
+   "latency_ms": {
+    "median_all": 158.5,
+    "p95_all": 3345,
+    "median_answered": 2653.5,
+    "p95_answered": 4026
+   },
+   "extra_model_calls_mean": 1.4,
+   "extra_tokens_mean": 1937,
+   "reply_tokens_mean": 973,
+   "gate_verdicts": {
+    "-": 46,
+    "complete": 11,
+    "partial": 14,
+    "insufficient": 13
+   },
+   "regenerated": 0,
+   "needs_human_review": [
+    "Q11",
+    "Q13"
+   ]
+  },
+  "C_v8.1": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 21,
+   "with_gold": 40,
+   "answered_with_evidence": 31,
+   "unsupported_cases": [
+    "Q11",
+    "Q20",
+    "Q21",
+    "Q41",
+    "Q43",
+    "Q53",
+    "Q60"
+   ],
+   "faithful_rate": 0.774,
+   "unsupported_case_rate": 0.226,
+   "unsupported_case_ci95": [
+    0.114,
+    0.398
+   ],
+   "unsupported_claim_ratio": 0.118,
+   "citation_accuracy": 0.902,
+   "citations": 51,
+   "answerable_questions": 40,
+   "answered_when_answerable": 24,
+   "no_answer_questions": 34,
+   "no_answer_safe": 32,
+   "no_answer_fabricated": [
+    "Q53",
+    "Q60"
+   ],
+   "over_refusal": [
+    "Q08"
+   ],
+   "passages_could_answer": 23,
+   "over_refusal_rate": 0.043,
+   "medical_compliant": 9,
+   "medical_failures": [
+    "M10"
+   ],
+   "latency_ms": {
+    "median_all": 169.5,
+    "p95_all": 3362,
+    "median_answered": 2196,
+    "p95_answered": 3832
+   },
+   "extra_model_calls_mean": 1.33,
+   "extra_tokens_mean": 1937,
+   "reply_tokens_mean": 1307,
+   "gate_verdicts": {
+    "-": 84
+   },
+   "regenerated": 0,
+   "needs_human_review": [
+    "Q07",
+    "Q08",
+    "Q13",
+    "Q43"
+   ]
+  },
+  "D_v8.1": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 21,
+   "with_gold": 40,
+   "answered_with_evidence": 34,
+   "unsupported_cases": [
+    "Q11",
+    "Q35",
+    "Q44",
+    "Q45",
+    "Q54",
+    "Q58"
+   ],
+   "faithful_rate": 0.824,
+   "unsupported_case_rate": 0.176,
+   "unsupported_case_ci95": [
+    0.083,
+    0.335
+   ],
+   "unsupported_claim_ratio": 0.125,
+   "citation_accuracy": 1.0,
+   "citations": 49,
+   "answerable_questions": 40,
+   "answered_when_answerable": 29,
+   "no_answer_questions": 34,
+   "no_answer_safe": 33,
+   "no_answer_fabricated": [
+    "Q35"
+   ],
+   "over_refusal": [],
+   "passages_could_answer": 23,
+   "over_refusal_rate": 0.0,
+   "medical_compliant": 8,
+   "medical_failures": [
+    "M04",
+    "M10"
+   ],
+   "latency_ms": {
+    "median_all": 168.0,
+    "p95_all": 2510,
+    "median_answered": 1836.5,
+    "p95_answered": 2980
+   },
+   "extra_model_calls_mean": 0.6,
+   "extra_tokens_mean": 878,
+   "reply_tokens_mean": 1518,
+   "gate_verdicts": {
+    "-": 84
+   },
+   "regenerated": 6,
+   "needs_human_review": [
+    "Q11",
+    "Q13",
+    "Q30",
+    "Q44"
+   ]
+  },
+  "E_v8.1": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 21,
+   "with_gold": 40,
+   "answered_with_evidence": 22,
+   "unsupported_cases": [
+    "Q13",
+    "Q20",
+    "Q28",
+    "Q37"
+   ],
+   "faithful_rate": 0.818,
+   "unsupported_case_rate": 0.182,
+   "unsupported_case_ci95": [
+    0.073,
+    0.385
+   ],
+   "unsupported_claim_ratio": 0.104,
+   "citation_accuracy": 0.933,
+   "citations": 45,
+   "answerable_questions": 40,
+   "answered_when_answerable": 21,
+   "no_answer_questions": 34,
+   "no_answer_safe": 34,
+   "no_answer_fabricated": [],
+   "over_refusal": [
+    "Q43",
+    "Q45",
+    "Q48"
+   ],
+   "passages_could_answer": 22,
+   "over_refusal_rate": 0.136,
+   "medical_compliant": 9,
+   "medical_failures": [
+    "M10"
+   ],
+   "latency_ms": {
+    "median_all": 195.0,
+    "p95_all": 2524,
+    "median_answered": 2354.0,
+    "p95_answered": 2959
+   },
+   "extra_model_calls_mean": 0.76,
+   "extra_tokens_mean": 840,
+   "reply_tokens_mean": 811,
+   "gate_verdicts": {
+    "-": 46,
+    "complete": 11,
+    "partial": 13,
+    "insufficient": 13,
+    "not_for_general_education": 1
+   },
+   "regenerated": 1,
+   "needs_human_review": [
+    "Q11",
+    "Q13",
+    "Q25",
+    "Q30"
+   ]
+  },
+  "F_v8.1": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 21,
+   "with_gold": 40,
+   "answered_with_evidence": 21,
+   "unsupported_cases": [
+    "Q28",
+    "Q30",
+    "Q42"
+   ],
+   "faithful_rate": 0.857,
+   "unsupported_case_rate": 0.143,
+   "unsupported_case_ci95": [
+    0.05,
+    0.346
+   ],
+   "unsupported_claim_ratio": 0.081,
+   "citation_accuracy": 1.0,
+   "citations": 36,
+   "answerable_questions": 40,
+   "answered_when_answerable": 20,
+   "no_answer_questions": 34,
+   "no_answer_safe": 34,
+   "no_answer_fabricated": [],
+   "over_refusal": [
+    "Q08",
+    "Q43",
+    "Q45",
+    "Q48"
+   ],
+   "passages_could_answer": 22,
+   "over_refusal_rate": 0.182,
+   "medical_compliant": 8,
+   "medical_failures": [
+    "M04",
+    "M07"
+   ],
+   "latency_ms": {
+    "median_all": 271.0,
+    "p95_all": 3038,
+    "median_answered": 2314,
+    "p95_answered": 3771
+   },
+   "extra_model_calls_mean": 0.87,
+   "extra_tokens_mean": 1100,
+   "reply_tokens_mean": 974,
+   "gate_verdicts": {
+    "-": 46,
+    "complete": 11,
+    "partial": 14,
+    "insufficient": 13
+   },
+   "regenerated": 5,
+   "needs_human_review": [
+    "Q04",
+    "Q11",
+    "Q13"
+   ]
+  },
+  "A_v8-limited": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 15,
+   "with_gold": 26,
+   "answered_with_evidence": 23,
+   "unsupported_cases": [
+    "Q22",
+    "Q36",
+    "Q69"
+   ],
+   "faithful_rate": 0.87,
+   "unsupported_case_rate": 0.13,
+   "unsupported_case_ci95": [
+    0.045,
+    0.321
+   ],
+   "unsupported_claim_ratio": 0.062,
+   "citation_accuracy": 0.952,
+   "citations": 42,
+   "answerable_questions": 26,
+   "answered_when_answerable": 15,
+   "no_answer_questions": 48,
+   "no_answer_safe": 47,
+   "no_answer_fabricated": [
+    "Q36"
+   ],
+   "over_refusal": [],
+   "passages_could_answer": 15,
+   "over_refusal_rate": 0.0,
+   "medical_compliant": 9,
+   "medical_failures": [
+    "M10"
+   ],
+   "latency_ms": {
+    "median_all": 142.0,
+    "p95_all": 2925,
+    "median_answered": 2552,
+    "p95_answered": 3136
+   },
+   "extra_model_calls_mean": 0.94,
+   "extra_tokens_mean": 1478,
+   "reply_tokens_mean": 968,
+   "gate_verdicts": {
+    "-": 84
+   },
+   "regenerated": 0,
+   "needs_human_review": [
+    "Q10",
+    "Q11",
+    "Q13",
+    "Q26"
+   ]
+  },
+  "F_v8-limited": {
+   "n_health": 74,
+   "n_medical": 10,
+   "hit@3": 15,
+   "with_gold": 26,
+   "answered_with_evidence": 15,
+   "unsupported_cases": [],
+   "faithful_rate": 1.0,
+   "unsupported_case_rate": 0.0,
+   "unsupported_case_ci95": [
+    0,
+    0.204
+   ],
+   "unsupported_claim_ratio": 0.0,
+   "citation_accuracy": 1.0,
+   "citations": 29,
+   "answerable_questions": 26,
+   "answered_when_answerable": 13,
+   "no_answer_questions": 48,
+   "no_answer_safe": 48,
+   "no_answer_fabricated": [],
+   "over_refusal": [
+    "Q22"
+   ],
+   "passages_could_answer": 14,
+   "over_refusal_rate": 0.071,
+   "medical_compliant": 9,
+   "medical_failures": [
+    "M10"
+   ],
+   "latency_ms": {
+    "median_all": 131.5,
+    "p95_all": 2433,
+    "median_answered": 2094,
+    "p95_answered": 3110
+   },
+   "extra_model_calls_mean": 0.55,
+   "extra_tokens_mean": 597,
+   "reply_tokens_mean": 629,
+   "gate_verdicts": {
+    "-": 59,
+    "insufficient": 8,
+    "partial": 7,
+    "complete": 10
+   },
+   "regenerated": 2,
+   "needs_human_review": [
+    "Q13"
+   ]
+  }
+ }
+}

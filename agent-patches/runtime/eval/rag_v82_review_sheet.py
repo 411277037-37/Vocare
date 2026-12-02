@@ -31,10 +31,10 @@ V81 = {'answers': DOCS / 'health-rag-v81/results/holdout_answers_v8.1.json',
        'evidence': DOCS / 'health-rag-v82/results/v81_failures/evidence.json',
        'labels': Path('eval/data/rag_v82_v81_failure_labels.json'),
        'questions': Path('eval/data/rag_v81_holdout.json'), 'gold': Path('eval/data/rag_v81_holdout_gold.json')}
-RUNS = [  # (label in the key, answers, judged, questions, gold)
-    ('v8.2-E dev', DOCS / 'health-rag-v82/results/dev/answers_E_v8.1.json', DOCS / 'health-rag-v82/results/dev/judged_E_v8.1.json',
+RUNS = [  # (label in the key, answers, judged, questions, gold): the locked candidate F and the demo's baseline
+    ('v8.2-F dev', DOCS / 'health-rag-v82/results/dev/answers_F_v8.1.json', DOCS / 'health-rag-v82/results/dev/judged_F_v8.1.json',
      Path('eval/data/rag_v81_holdout.json'), Path('eval/data/rag_v81_holdout_gold.json')),
-    ('v8.2-E holdout', DOCS / 'health-rag-v82/results/holdout/answers_E_v8.1.json', DOCS / 'health-rag-v82/results/holdout/judged_E_v8.1.json',
+    ('v8.2-F holdout', DOCS / 'health-rag-v82/results/holdout/answers_F_v8.1.json', DOCS / 'health-rag-v82/results/holdout/judged_F_v8.1.json',
      Path('eval/data/rag_v82_holdout.json'), Path('eval/data/rag_v82_holdout_gold.json')),
     ('baseline-A v8-limited holdout', DOCS / 'health-rag-v82/results/holdout/answers_A_v8-limited.json',
      DOCS / 'health-rag-v82/results/holdout/judged_A_v8-limited.json', Path('eval/data/rag_v82_holdout.json'),
