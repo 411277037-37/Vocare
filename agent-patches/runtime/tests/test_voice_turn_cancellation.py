@@ -287,7 +287,7 @@ class RecordingPersonalization:
         self.abandoned: list[int] = []
         self._next = 0
 
-    async def observe_feedback(self, user_text):
+    async def observe_feedback(self, user_text, *, decision_id=None):
         return None
 
     async def select(self, user_text):

@@ -432,7 +432,7 @@ class FakePersonalization:
         self.delivered = []
         self.abandoned = []
 
-    async def observe_feedback(self, text):
+    async def observe_feedback(self, text, *, decision_id=None):
         self.feedback.append(text)
         return None
 

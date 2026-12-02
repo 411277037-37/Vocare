@@ -60,6 +60,7 @@ const REASONS: Record<string, string> = {
   care_rule: "記憶關懷規則限定為聊天",
   concern_rule: "身體或心情規則限定",
   single_allowed: "只有一個可選策略",
+  user_request: "長者自己要求的活動（不作為學習資料）",
   care_question_this_turn: "這一輪在關懷，不同時提議活動",
   tired_rest_first: "長者疲累，先休息",
   recent_health_flag: "近期有身體狀況",
@@ -68,12 +69,16 @@ const REASONS: Record<string, string> = {
   activity_cooldown_30min: "30 分鐘內已提議過活動",
   refused_within_24h: "24 小時內明確拒絕過，不再提議",
   bad_weather: "天氣不佳",
+  long_term_dislike: "記憶中長期不喜歡這項活動",
+  user_requested_other_activity: "長者自己要求了另一項活動",
   explicit_feedback: "明確回饋，已更新模型",
   no_explicit_feedback: "沒有明確回饋，不更新",
   care_answer_not_strategy_feedback: "是在回答關懷，不算策略回饋",
   topic_refusal_not_strategy_feedback: "是拒絕話題，不算策略回饋",
   feedback_window_expired: "超過 30 分鐘才回覆，不算策略回饋",
   safety_event_not_strategy_feedback: "中間發生安全事件，不算策略回饋",
+  not_reply_to_decision: "不是在回覆那則建議（中間有別的對話或系統重啟），不算策略回饋",
+  user_request_not_learned: "是長者自己要求的活動，不作為學習資料",
   not_chat_route_skip: "不是聊天回合，沒有策略選擇",
 };
 const SOURCE_STATES: Record<string, string> = {
@@ -315,7 +320,7 @@ export function AdaptiveInsights({ session, seniorId }: { session: ApiSession; s
               })}
             </ul>
             <p className="adaptive-muted">
-              未更新的原因：沒有明確回饋 {learning.no_update_outcomes.no_explicit_feedback ?? 0}・回答關懷 {learning.no_update_outcomes.care_answer_not_strategy_feedback ?? 0}・拒絕話題 {learning.no_update_outcomes.topic_refusal_not_strategy_feedback ?? 0}・超過 30 分鐘 {learning.no_update_outcomes.feedback_window_expired ?? 0}・安全事件 {learning.no_update_outcomes.safety_event_not_strategy_feedback ?? 0}・播放中被打斷 {learning.interrupted_before_heard ?? 0}
+              未更新的原因：沒有明確回饋 {learning.no_update_outcomes.no_explicit_feedback ?? 0}・回答關懷 {learning.no_update_outcomes.care_answer_not_strategy_feedback ?? 0}・拒絕話題 {learning.no_update_outcomes.topic_refusal_not_strategy_feedback ?? 0}・超過 30 分鐘 {learning.no_update_outcomes.feedback_window_expired ?? 0}・安全事件 {learning.no_update_outcomes.safety_event_not_strategy_feedback ?? 0}・不是回覆那則建議 {learning.no_update_outcomes.not_reply_to_decision ?? 0}・長者自己要求 {learning.no_update_outcomes.user_request_not_learned ?? 0}・播放中被打斷 {learning.interrupted_before_heard ?? 0}
               ・最近學習 {time(learning.last_learned_at)}・{learning.model_version ?? "—"}
             </p>
           </>

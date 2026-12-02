@@ -143,13 +143,16 @@ class PersonalizationSelection:
     score: float
     context: PersonalizationContext
     created_at: str
+    # Whether any health record of the last 7 days exists (2026-12-02). The v2 feature recent_health_flag is 0 both
+    # when nothing is recorded and when nothing is wrong; the reply must not read the first as "healthy".
+    health_data: str | None = None  # "recorded" / "missing"; None when not known
 
     @property
     def instruction(self) -> str:
         return ACTION_INSTRUCTIONS[self.action]
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        data = {
             "selection_id": self.selection_id,
             "action": self.action,
             "score": self.score,
@@ -157,6 +160,11 @@ class PersonalizationSelection:
             "instruction": self.instruction,
             "created_at": self.created_at,
         }
+        if self.health_data == "missing":
+            data["health_data"] = "近 7 天沒有健康紀錄：不知道他的身體狀況，不代表身體正常，不要說他身體狀況很好"
+        elif self.health_data == "recorded":
+            data["health_data"] = "近 7 天有健康紀錄"
+        return data
 
 
 @dataclass(frozen=True, slots=True)

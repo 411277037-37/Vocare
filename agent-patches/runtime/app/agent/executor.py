@@ -308,6 +308,8 @@ class PersonalizationProvider(Protocol):
     async def observe_feedback(
         self,
         user_text: str,
+        *,
+        decision_id: int | None = None,
     ) -> PersonalizationFeedback | None: ...
 
     async def mark_delivered(self, selection_id: int) -> None: ...
@@ -479,6 +481,11 @@ class AgentExecutor:
         self.context_signals = context_signals
         self._turn_wellbeing: Any = None
         self._turn_timings: dict[str, float] = {}
+        # Strategy feedback is tied to the reply that carried the decision, not only to time (2026-12-02): the
+        # decision this executor delivered and the turn it was delivered in. Only the very next turn may answer it.
+        self._turn_index = 0
+        self._delivered_decision: tuple[int, int] | None = None
+        self._expected_decision: int | None = None
 
     def begin_turn(self, user_text: str) -> None:
         """Start the loneliness judgement beside the planner; `execute` uses it only on a plain chat turn."""
@@ -524,6 +531,10 @@ class AgentExecutor:
         own confirmation, a no-evidence reply), so the decision trace shows why care was not raised there.
         """
         self._turn_care, self._turn_wellbeing, self._turn_timings = None, None, {}
+        self._turn_index += 1
+        delivered, self._delivered_decision = self._delivered_decision, None
+        self._expected_decision = (delivered[0] if delivered is not None and delivered[1] == self._turn_index - 1
+                                   else None)
         result = await self._execute(user_text, plan, **options)
         if result.memory_care is None and self._turn_care is not None:
             feedback, care, route = self._turn_care
@@ -638,8 +649,9 @@ class AgentExecutor:
         personalization_error: str | None = None
         if self.personalization_provider is not None:
             try:
+                # Only the decision the previous reply carried may be answered; any other open one is closed.
                 personalization_feedback = (
-                    await self.personalization_provider.observe_feedback(text)
+                    await self.personalization_provider.observe_feedback(text, decision_id=self._expected_decision)
                 )
             except Exception as exc:
                 personalization_error = f"feedback update failed: {exc}"
@@ -1296,6 +1308,8 @@ class AgentExecutor:
                 await self.personalization_provider.mark_delivered(
                     selection.selection_id
                 )
+                # The next turn, and only the next one, may answer this decision.
+                self._delivered_decision = (selection.selection_id, self._turn_index)
             else:
                 await self.personalization_provider.abandon(selection.selection_id)
         except Exception as exc:

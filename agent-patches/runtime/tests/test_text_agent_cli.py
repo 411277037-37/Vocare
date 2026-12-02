@@ -353,7 +353,7 @@ class RecordingPersonalization:
     def __init__(self):
         self.events = []
 
-    async def observe_feedback(self, text):
+    async def observe_feedback(self, text, *, decision_id=None):
         return None
 
     async def select(self, text):

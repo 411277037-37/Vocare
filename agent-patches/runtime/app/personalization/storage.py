@@ -454,7 +454,9 @@ class PersonalizationStore:
         return changed == 1
 
     def refused_since(self, actions: tuple[str, ...], *, user_id: str, since: datetime) -> set[str]:
-        """Actions this person explicitly refused (reward -1) since then (read only)."""
+        """Actions this person explicitly refused (reward -1) since then and has not asked for since (read only).
+
+        A later decision the person asked for themselves (selection_source 'user_request') lifts the pause."""
         clean_user_id = user_id.strip()
         if not clean_user_id:
             raise ValueError("user_id cannot be blank")
@@ -464,8 +466,11 @@ class PersonalizationStore:
         placeholders = ", ".join("?" for _ in actions)
         with self._connect() as connection:
             rows = connection.execute(
-                f"SELECT DISTINCT action FROM personalization_interactions WHERE user_id = ? AND reward = -1 "
-                f"AND action IN ({placeholders}) AND rewarded_at >= ?",
+                f"SELECT DISTINCT action FROM personalization_interactions AS refusal WHERE user_id = ? AND reward = -1 "
+                f"AND action IN ({placeholders}) AND rewarded_at >= ? AND NOT EXISTS ("
+                f"SELECT 1 FROM personalization_interactions AS request WHERE request.user_id = refusal.user_id "
+                f"AND request.action = refusal.action AND request.selection_source = 'user_request' "
+                f"AND request.created_at > refusal.rewarded_at)",
                 (clean_user_id, *actions, _utc_iso(_resolve_now(since))),
             ).fetchall()
         return {row["action"] for row in rows}

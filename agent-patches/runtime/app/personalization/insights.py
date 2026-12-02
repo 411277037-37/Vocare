@@ -115,7 +115,8 @@ def adaptive_insights(*, memory_store: Any, personalization_store: Any, trace_st
         "no_update_outcomes": {outcome: sum(1 for row in interactions if row.get("feedback_outcome") == outcome)
                                for outcome in ("no_explicit_feedback", "care_answer_not_strategy_feedback",
                                                "topic_refusal_not_strategy_feedback", "feedback_window_expired",
-                                               "safety_event_not_strategy_feedback")},
+                                               "safety_event_not_strategy_feedback", "not_reply_to_decision",
+                                               "user_request_not_learned")},
         "action_distribution": distribution,
         "selection_sources": sources,
         "positive_rate": round(sum(1 for r in rewards if r == 1) / len(rewards), 4) if rewards else None,

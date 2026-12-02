@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+from dataclasses import replace as dataclass_replace
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
@@ -16,6 +17,7 @@ from .context import (
     exclusion_reason,
     mentions_bad_weather,
     mentions_current_concern,
+    requested_activity,
     without_outdoor_activity,
     without_recent_activity,
 )
@@ -48,6 +50,13 @@ FEEDBACK_WINDOW = timedelta(minutes=30)
 REFUSED_ACTIVITY_COOLDOWN = timedelta(hours=24)
 REFUSABLE_ACTIONS = ("walk_suggestion", "music_suggestion", "rest_suggestion")
 SAFETY_EVENT_TEXT = "（安全事件：不作為策略回饋）"  # stored instead of the person's emergency words
+# The person asked for the activity themselves (「我想去散步」): the two rules that keep the Agent from nagging (the
+# 30-minute cooldown and the 24-hour pause after a refusal) do not hide it, and the turn's strategy is that activity.
+# Nothing is learned from it (the person chose, not LinUCB), and the record lifts an earlier refusal's pause.
+USER_REQUEST_SOURCE = "user_request"
+# observe_feedback without a decision id: the latest delivered decision (CLI, simulations and older callers).
+# The Agent always names the decision its previous reply carried (2026-12-02 final fixes).
+ANY_PENDING: Any = object()
 
 
 class PersonalizationService:
@@ -105,6 +114,17 @@ class PersonalizationService:
         # Why each action is not a candidate this turn (rules decide this, never LinUCB).
         excluded = {action: exclusion_reason(context, action, current_concern=concern, care_triggered=care_triggered)
                     for action in ACTIONS if action not in actions}
+        # A long-term dislike in memory (「我不喜歡聽音樂」) stays a reason for as long as the memory is active, not
+        # 24 hours; deleting or changing the memory brings the activity back (walking already works this way through
+        # walking_preference).
+        disliked = set(getattr(self.context_builder, "last_disliked_activities", ()) or ())
+        if disliked & set(actions):
+            before = actions
+            actions = tuple(action for action in actions if action not in disliked) or ("conversation",)
+            excluded.update({action: "long_term_dislike" for action in before if action not in actions})
+        requested = requested_activity(user_text)
+        if requested not in actions or (requested == "walk_suggestion" and mentions_bad_weather(user_text)):
+            requested = None  # a rule (concern, care question, tiredness, memory, weather) still keeps it out
         before = actions
         actions = without_recent_activity(
             actions,
@@ -114,6 +134,14 @@ class PersonalizationService:
         )
         excluded.update({action: "activity_cooldown_30min" for action in before if action not in actions})
         refused = self.store.refused_since(REFUSABLE_ACTIONS, user_id=self.user_id, since=now - REFUSED_ACTIVITY_COOLDOWN)
+        if requested is not None:
+            # The cooldown and the refusal pause only stop the Agent from offering again; the person's own request
+            # is answered, and nothing else is offered on top of it.
+            actions = (requested,)
+            for action in ACTIONS:
+                if action != requested:
+                    excluded.setdefault(action, "user_requested_other_activity")
+            refused = set()
         if refused:
             before = actions
             actions = tuple(action for action in actions if action not in refused) or ("conversation",)
@@ -138,7 +166,9 @@ class PersonalizationService:
         else:  # a policy that only selects (test doubles): the chosen action's score is all there is
             scored = self.bandit.select(arms, vector)
             scores = [scored]
-        if len(actions) == 1:
+        if requested is not None:
+            source = USER_REQUEST_SOURCE
+        elif len(actions) == 1:
             source = "care_rule" if care_triggered else "concern_rule" if concern else "single_allowed"
         elif all(arm.pull_count == 0 for arm in arms):
             source = "default"  # cold start: nothing learned yet, the tie keeps the safe first action
@@ -175,8 +205,13 @@ class PersonalizationService:
                 "care_question": care_triggered,
             },
         )
+        records = getattr(self.context_builder, "last_health_record_count", None)
+        health_data = None if records is None else ("recorded" if records else "missing")
+        if health_data is not None:
+            selection = dataclass_replace(selection, health_data=health_data)
         self.last_decision = {
             "decision_id": selection.selection_id,
+            "health_data": health_data,
             "feature_schema_version": ACTIVE_FEATURE_SCHEMA, "model_version": production_version,
             "feature_names": list(FEATURE_SCHEMAS[ACTIVE_FEATURE_SCHEMA]),
             "context": {name: round4(value) for name, value in context.to_dict().items()},
@@ -220,18 +255,38 @@ class PersonalizationService:
     async def observe_feedback(
         self,
         user_text: str,
+        *,
+        decision_id: Any = ANY_PENDING,
     ) -> PersonalizationFeedback | None:
-        return await asyncio.to_thread(self._observe_feedback_sync, user_text)
+        """Read this sentence as the answer to a delivered strategy.
+
+        `decision_id` is the decision the previous reply carried (None when it carried none); any other open decision
+        is closed without learning, however recent it is. Feedback is tied to the reply it answers, not only to time.
+        """
+        return await asyncio.to_thread(self._observe_feedback_sync, user_text, decision_id)
 
     def _observe_feedback_sync(
         self,
         user_text: str,
+        decision_id: Any = ANY_PENDING,
     ) -> PersonalizationFeedback | None:
         self.last_feedback = None
         pending = self.store.latest_pending(user_id=self.user_id)
         if pending is None:
             return None
         now = self.now_provider()
+        closing = None
+        if decision_id is not ANY_PENDING and (decision_id is None or int(pending["id"]) != int(decision_id)):
+            # Another turn came between, the Agent restarted, or the previous reply was not this decision's.
+            closing = "not_reply_to_decision"
+        elif pending.get("selection_source") == USER_REQUEST_SOURCE:
+            closing = "user_request_not_learned"
+        if closing is not None:
+            self.store.abandon_pending_feedback(int(pending["id"]), feedback_text=user_text, now=now,
+                                                outcome=closing, reward_version=REWARD_VERSION)
+            self.last_feedback = {"decision_id": int(pending["id"]), "action": pending["action"], "reward": None,
+                                  "model_updated": False, "outcome": closing, "reward_version": REWARD_VERSION}
+            return None
         delivered_at = _parse_time(pending.get("delivered_at"))
         if delivered_at is not None and now - delivered_at > FEEDBACK_WINDOW:
             self.store.abandon_pending_feedback(int(pending["id"]), feedback_text=user_text, now=now,

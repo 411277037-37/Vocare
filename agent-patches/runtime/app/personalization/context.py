@@ -15,6 +15,20 @@ _NOT_TIRED = re.compile(r"不累|沒有累|不疲倦|精神(?:很|還)?(?:好|�
 _TIRED = re.compile(r"累|疲倦|沒精神|精神不好|想休息")
 _WALKING = re.compile(r"散步|走路|出去走|運動")
 _WALKING_NEGATIVE = re.compile(r"不喜歡.{0,5}(?:散步|走路|運動)|不想.{0,5}(?:散步|走路|運動)")
+# A long-term dislike of music in memory (2026-12-02 final fixes). Not a model feature: the feature schema stays v2;
+# it only keeps music out of the candidates while the memory is active. 「不喜歡唱歌」 is not a dislike of listening.
+_MUSIC = re.compile(r"音樂|聽歌|歌曲")
+_MUSIC_NEGATIVE = re.compile(r"(?:不太?喜歡|不愛|討厭|不想)(?:聽)?(?:音樂|歌曲|聽歌|歌)")
+# The person asks for an activity now (2026-12-02 final fixes): 「我想去散步」「放首歌給我聽」「我想休息一下」.
+# 「不想去散步」「要不要去散步」 are not requests.
+_REQUESTED_ACTIVITY = (
+    ("walk_suggestion", re.compile(
+        r"(?:想|要|願意|打算)(?:出去|去)?(?:散步|走走|走一走|走路)|(?:陪|帶)我(?:出去|去)?(?:散步|走走)"
+        r"|(?:去|出去)(?:散步|走走)(?:吧|好了)")),
+    ("music_suggestion", re.compile(r"(?:想|要)聽(?:音樂|歌|首歌|一首歌|點歌)|(?:放|播)(?:一?首|點)?(?:歌|音樂)")),
+    ("rest_suggestion", re.compile(r"(?:想|要)(?:休息|躺一下|躺躺|睡一下|小睡)")),
+)
+_REQUEST_NEGATED = re.compile(r"[不沒別]$")
 _RECENT_ACTIVITY = re.compile(r"(?:剛|今天|最近|這幾天).{0,8}(?:散步|走路|運動)")
 _NO_RECENT_ACTIVITY = re.compile(r"(?:沒有|沒|很少|不太).{0,6}(?:散步|走路|運動)")
 # The current sentence mentions a health problem or grief/low mood. Suggesting a walk or music then
@@ -97,6 +111,10 @@ class ContextFeatureBuilder:
     ) -> None:
         self.memory_store = memory_store
         self.health_store = health_store
+        # Activities a confirmed long-term memory says the person dislikes, from the last build (not a feature).
+        self.last_disliked_activities: frozenset[str] = frozenset()
+        # How many health records of the last 7 days the last build read: 0 means unknown, not healthy.
+        self.last_health_record_count: int | None = None
 
     def build(
         self,
@@ -115,6 +133,7 @@ class ContextFeatureBuilder:
         self.memory_store.initialize(now=now)
         memories = self.memory_store.retrieve_active()
         health = self.health_store.list_recent(now=now, days=7)
+        self.last_health_record_count = len(health)
 
         walking_preference = 0.5
         walking_memories = [
@@ -134,6 +153,15 @@ class ContextFeatureBuilder:
             walking_preference = 0.0
         elif confirmed_walking_memories:
             walking_preference = 1.0
+        disliked: set[str] = set()
+        if any(
+            _MUSIC_NEGATIVE.search(row["content"])
+            for row in memories
+            if row["type"] in {"preference", "routine"} and row["sensitive"] == "none"
+            and _MUSIC.search(row["content"]) and content_confidence(row) != "low"
+        ):
+            disliked.add("music_suggestion")
+        self.last_disliked_activities = frozenset(disliked)
 
         recent_health_flag = float(
             any(
@@ -195,6 +223,15 @@ _BAD_WEATHER = re.compile(
     r"|(?:好|很|超|太|有夠|真)熱(?![鬧情心門愛烈])|熱死|太陽(?:好|很|超)大|大太陽"
     r"|空氣(?:很|好|不太)?(?:不好|差)|空汙|空污|霧霾|PM ?2\.?5"
 )
+
+
+def requested_activity(user_text: str) -> StrategyAction | None:
+    """The activity this sentence asks for, if it plainly asks for one (not negated, not 「要不要」)."""
+    for action, pattern in _REQUESTED_ACTIVITY:
+        for match in pattern.finditer(user_text):
+            if not _REQUEST_NEGATED.search(user_text[max(0, match.start() - 1):match.start()]):
+                return action  # type: ignore[return-value]
+    return None
 
 
 def mentions_bad_weather(user_text: str) -> bool:
