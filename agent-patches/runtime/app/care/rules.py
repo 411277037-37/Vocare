@@ -75,7 +75,8 @@ _EVENT_DONE = re.compile(
 )
 
 # Whether this moment suits a care question at all.
-_QUESTION = re.compile(r"[？?]|(?:嗎|呢)[。！!\s]*$|什麼|怎麼|為什麼|多少|幾點|幾號|哪裡|哪個|哪裡|可不可以|能不能|要不要")
+# 「沒什麼事」 is news, not a question (2026-12-03 final research D-2).
+_QUESTION = re.compile(r"[？?]|(?:嗎|呢)[。！!\s]*$|(?<!沒)什麼|怎麼|為什麼|多少|幾點|幾號|哪裡|哪個|哪裡|可不可以|能不能|要不要")
 # 「打電話」 alone is not a request: 「我女兒昨天打電話給我」 is news (memory_care_ab first run, 2026-11-30).
 _REQUEST = re.compile(r"幫我|幫忙|請你|提醒我|告訴我|跟我說|教我|設定|取消|播放|^(?:請你?|你)?打(?:個|通)?電話|查一下|說說看|講個")
 _OPENING = re.compile(

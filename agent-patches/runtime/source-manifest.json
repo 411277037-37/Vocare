@@ -218,8 +218,8 @@
     },
     {
       "path": "app/care/rules.py",
-      "sha256": "ea16982a6fd49fbd7f90cd18ae639abd0bb8768088139bbc7b362c7fca7eef41",
-      "bytes": 9941
+      "sha256": "f3a2d93a509105312e47492e2edb3a0ad9be46ea9574a0705031dbb2573d302c",
+      "bytes": 10027
     },
     {
       "path": "app/care/service.py",
@@ -2153,8 +2153,8 @@
     },
     {
       "path": "tests/test_final_research_defects.py",
-      "sha256": "f9e544eafd20e6b26afaabb9c5cb1cb5dedd83c203c7766be6a3f88c88c20548",
-      "bytes": 12431
+      "sha256": "d2ba4e84676d18bd11a0f74891c6d040782aeeb4d69f82f2f2b885fb5d1feb3c",
+      "bytes": 12950
     },
     {
       "path": "tests/test_final_validation_harnesses.py",
