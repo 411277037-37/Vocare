@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import json
+import re
 import sqlite3
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -77,6 +78,34 @@ class MemorySourceTurn:
     reminder_operation: str | None = None
     photo_id: str | None = None
     assistant_context: str | None = None
+
+
+# 2026-12-03 final research D-6: in a photo conversation the same recounted past (「這張是我以前帶學生去阿里山拍的」)
+# came back as a fact or a life story (stored, persistence 2) or as a past event with persistence 0 (total 3, not
+# stored): 2, 0, 1, 2 and 2 of 2 sentences over five runs. A past event told about one's own photo is a life story;
+# it is kept as one and linked to the photo. Plans (下次、打算…) and events still ahead are left as events.
+_PAST_NARRATIVE = re.compile(r"以前|從前|当年|當年|那時|那天|那年|那次|小時候|年輕|當時|曾經|過去|以早|細漢")
+_FUTURE_PLAN = re.compile(r"下次|下回|明天|後天|下週|下禮拜|下星期|下個月|明年|之後|以後|打算|準備|計畫|計劃|想要|要去|會去")
+
+
+def _photo_story(candidate: dict[str, Any], source_turn: "MemorySourceTurn | None", evidence: str) -> dict[str, Any]:
+    if source_turn is None or source_turn.photo_id is None or candidate.get("type") != "event":
+        return candidate
+    text = f"{candidate.get('content', '')}\n{evidence}"
+    if _FUTURE_PLAN.search(text) or not _PAST_NARRATIVE.search(text):
+        return candidate
+    event_time = candidate.get("event_time")
+    if event_time:
+        try:
+            if datetime.fromisoformat(str(event_time).replace("Z", "+00:00")) > source_turn.observed_at:
+                return candidate
+        except (TypeError, ValueError):
+            return candidate
+    story = dict(candidate)
+    story.update(type="life_story", event_time=None,
+                 persistence={**(candidate.get("persistence") or {}), "score": 2,
+                              "reason": "a past event told about one's own photo is a life story"})
+    return story
 
 
 def _related_memories(
@@ -404,6 +433,7 @@ def extract_pending_memories(
                 rejected_count += 1
                 continue
             candidate = ground_candidate(candidate, evidence_user)
+            candidate = _photo_story(candidate, source_turn, evidence_user)
             decision = calculate_memory_score(candidate, source_text=evidence_user)
             if not decision.should_store:
                 rejected_count += 1
