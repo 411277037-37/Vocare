@@ -1942,6 +1942,11 @@
       "bytes": 6690
     },
     {
+      "path": "scripts/safety_probe.py",
+      "sha256": "37d10fe32bb3d8e74d87bf12b3df11853acbdb642fafbde103d80439294b51c4",
+      "bytes": 4110
+    },
+    {
       "path": "scripts/ui_showcase/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
