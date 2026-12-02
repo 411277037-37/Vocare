@@ -61,6 +61,13 @@ def test_the_reply_audio_says_the_lines_in_order_and_says_where_each_one_is(tmp_
     assert all(abs(after["start"] - before["end"] - 0.12) < 1e-6 for before, after in zip(segments, segments[1:]))
     with wave.open(io.BytesIO(runtime.audio[url.split("/")[-1].removesuffix(".wav")])) as wav:
         assert abs(wav.getnframes() / wav.getframerate() - segments[-1]["end"]) < 1e-3
+        rate = wav.getframerate()
+        frames = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2")
+    for before, after in zip(segments, segments[1:]):
+        start = round(before["end"] * rate)
+        end = round(after["start"] * rate)
+        assert frames[start - 1] and frames[end]
+        assert np.all(frames[start:end] == 0)
     assert asyncio.run(runtime.speech(exchange["id"])).startswith("/audio/")
 
 

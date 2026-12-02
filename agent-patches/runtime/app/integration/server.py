@@ -101,6 +101,8 @@ class MemoryChange(BaseModel):
     content: str | None = Field(default=None, max_length=2000)
     delete: StrictBool = False
     pause_after_delete: StrictBool = False
+    block_resaving: StrictBool = False
+    release_save_block_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     enabled: bool | None = None
     # Memory-driven care (2026-11-30): the person's own choices; never set by the model.
     care_health: StrictBool | None = None
@@ -230,10 +232,17 @@ class Registry:
             store = PostgresMemoryStore(self.database, payload.senior_id)
             store.initialize()
             care_fields = (payload.care_health, payload.care_events, payload.care_frequency)
+            if payload.release_save_block_id is not None:
+                if (payload.memory_id is not None or payload.enabled is not None or payload.delete
+                        or payload.pause_after_delete or payload.block_resaving or payload.content is not None
+                        or payload.care_dismissed is not None or any(value is not None for value in care_fields)):
+                    raise ValueError('請指定一種記憶操作')
+                store.release_save_block(payload.release_save_block_id)
+                return {'committed': True, 'save_block_released': True}
             if payload.care_dismissed is not None or any(value is not None for value in care_fields):
                 from app.care.service import MemoryCareService
                 care = MemoryCareService(store)
-                if payload.enabled is not None or payload.delete or payload.content is not None:
+                if payload.enabled is not None or payload.delete or payload.block_resaving or payload.content is not None:
                     raise ValueError('請指定一種記憶操作')
                 if payload.care_dismissed is not None:
                     if payload.memory_id is None or any(value is not None for value in care_fields):
@@ -247,10 +256,11 @@ class Registry:
                 return {'committed': True, 'care_preferences': preferences.to_dict()}
             if payload.memory_id is not None and payload.enabled is None:
                 store.manage_memory(payload.memory_id, expected_updated_at=payload.expected_updated_at,
-                                    content=payload.content, delete=payload.delete, pause_after_delete=payload.pause_after_delete)
+                                    content=payload.content, delete=payload.delete, pause_after_delete=payload.pause_after_delete,
+                                    block_resaving=payload.block_resaving)
             elif payload.enabled is not None and payload.memory_id is None:
-                if payload.pause_after_delete:
-                    raise ValueError('只有刪除記憶時可以選擇暫停保存。')
+                if payload.pause_after_delete or payload.block_resaving:
+                    raise ValueError('只有刪除記憶時可以調整刪除後的保存方式。')
                 store.set_memory_enabled(payload.enabled)
             else:
                 raise ValueError('請指定一種記憶操作')
@@ -260,7 +270,8 @@ class Registry:
             except Exception:
                 pass  # committed; subsequent chat must retry synchronization first
             return {'committed': True, 'memory_sync_pending': payload.senior_id in self.sync_pending,
-                    'pause_applied': bool(payload.memory_id is not None and payload.delete and payload.pause_after_delete)}
+                    'pause_applied': bool(payload.memory_id is not None and payload.delete and payload.pause_after_delete),
+                    'block_applied': bool(payload.memory_id is not None and payload.delete and payload.block_resaving)}
 
     RECENT_TURN_SECONDS = 600
 

@@ -13,6 +13,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator, Iterable, Mapping
 
+from .save_blocks import PREFERENCE_BLOCK_PREFIX, preference_key
+
 
 DEFAULT_MEMORY_DB = Path("data/memory/memories.db")
 DEFAULT_RETRIEVAL_LIMIT = 10
@@ -374,10 +376,30 @@ class MemoryStore:
 
     def is_suppressed(self, content: str, source: str, connection: sqlite3.Connection) -> bool:
         from .scorer import requests_memory
+        key = self._preference_block(content, connection)
+        if key and connection.execute("SELECT 1 FROM memory_suppressions WHERE fingerprint=?", (key,)).fetchone():
+            return True  # The separate per-item rule requires a management action to release it.
         if requests_memory(source):
-            return False  # Explicit new consent still passes enabled/validity checks.
+            return False  # Existing exact-text deletion rule retains its opt-in behavior.
         return connection.execute("SELECT 1 FROM memory_suppressions WHERE fingerprint=?",
             (self._fingerprint(content, connection),)).fetchone() is not None
+
+    def _preference_block(self, content: str, connection: sqlite3.Connection) -> str | None:
+        key = preference_key(content)
+        if key is None:
+            return None
+        return PREFERENCE_BLOCK_PREFIX + self._fingerprint(PREFERENCE_BLOCK_PREFIX + key, connection)
+
+    def release_save_block(self, rule_id: str) -> None:
+        if not isinstance(rule_id, str) or len(rule_id) != 64 or any(ch not in "0123456789abcdef" for ch in rule_id):
+            raise ValueError("禁止保存規則識別不正確。")
+        with self.transaction() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            deleted = connection.execute("DELETE FROM memory_suppressions WHERE fingerprint=?",
+                                         (PREFERENCE_BLOCK_PREFIX + rule_id,))
+            if not deleted.rowcount:
+                raise KeyError("找不到這筆禁止保存規則。")
+            self._invalidate_pending(connection)
 
     def _invalidate_pending(self, connection: sqlite3.Connection) -> None:
         # Keep identifiers, never the removed evidence. Replaying a delivered
@@ -442,18 +464,30 @@ class MemoryStore:
                 kind = care_kind_of(row, now=now)[0] if row.get("status") == "active" else None
                 return {"care_kind": kind or (state.care_kind if state else None),
                         "care_status": state.followup_status if state else ("pending" if kind else None)}
-            return {"entries":[{**dict(row), "memory_category": memory_category(dict(row)), **care_fields(dict(row))} for row in rows], "total":connection.execute("SELECT COUNT(*) FROM memories").fetchone()[0],
+            prefix_length = len(PREFERENCE_BLOCK_PREFIX)
+            blocks = connection.execute(
+                "SELECT fingerprint, created_at FROM memory_suppressions WHERE substr(fingerprint, 1, ?) = ? "
+                "ORDER BY created_at DESC, fingerprint", (prefix_length, PREFERENCE_BLOCK_PREFIX),
+            ).fetchall()
+            return {"entries":[{**dict(row), "memory_category": memory_category(dict(row)), **care_fields(dict(row)),
+                                "can_block_resaving": row["type"] == "preference" and row["sensitive"] == "none"
+                                and preference_key(row["content"]) is not None} for row in rows], "total":connection.execute("SELECT COUNT(*) FROM memories").fetchone()[0],
                 "offset":offset, "limit":limit, "enabled":self.memory_enabled(connection=connection),
                 "pending_count":connection.execute("SELECT COUNT(*) FROM memory_outbox").fetchone()[0],
+                "save_blocks": [{"id": row["fingerprint"][prefix_length:], "created_at": row["created_at"]}
+                                for row in blocks],
                 "care_preferences": read_preferences(connection).to_dict()}
 
     def manage_memory(self, memory_id: int, *, expected_updated_at: str, content: str | None = None,
-                      delete: bool = False, pause_after_delete: bool = False) -> None:
+                      delete: bool = False, pause_after_delete: bool = False,
+                      block_resaving: bool = False) -> None:
         """Explicit user correction/removal, never a model-issued tool action."""
         if type(memory_id) is not int or memory_id < 1 or not isinstance(expected_updated_at,str):
             raise ValueError("記憶識別或版本不正確。")
         if type(delete) is not bool or type(pause_after_delete) is not bool or (pause_after_delete and not delete):
             raise ValueError("只有刪除記憶時可以選擇暫停保存。")
+        if type(block_resaving) is not bool or (block_resaving and not delete):
+            raise ValueError("只有刪除記憶時可以選擇禁止再次保存。")
         if not delete and (not isinstance(content,str) or not 1 <= len(content.strip()) <= 2000 or "\x00" in content):
             raise ValueError("記憶內容需為 1 至 2000 字。")
         with self.transaction() as connection:
@@ -463,6 +497,12 @@ class MemoryStore:
                 raise KeyError("找不到這筆記憶。")
             if row["updated_at"] != expected_updated_at:
                 raise ValueError("這筆記憶已變更，請重新載入後再操作。")
+            block = None
+            if block_resaving:
+                if row["type"] == "preference" and row["sensitive"] == "none":
+                    block = self._preference_block(row["content"], connection)
+                if block is None:
+                    raise ValueError("這筆內容不支援禁止再次保存。")
             # Invalidate extraction work prepared from an older view, so it
             # cannot immediately reintroduce data the user just changed.
             self._invalidate_pending(connection)
@@ -480,7 +520,7 @@ class MemoryStore:
                                    "WHERE memory_id=? AND followup_status <> 'dismissed'", (memory_id,))
             if delete:
                 connection.execute("INSERT OR IGNORE INTO memory_suppressions VALUES (?,?)",
-                    (self._fingerprint(row["content"], connection), _utc_iso(_resolved_now(None))))
+                    (block or self._fingerprint(row["content"], connection), _utc_iso(_resolved_now(None))))
                 connection.execute("DELETE FROM memory_reminder_links WHERE memory_id=?", (memory_id,))
                 connection.execute("DELETE FROM memory_photo_links WHERE memory_id=?", (memory_id,))
                 connection.execute("UPDATE memories SET supersedes=NULL WHERE supersedes=?", (memory_id,))

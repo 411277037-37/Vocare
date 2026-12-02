@@ -17,7 +17,8 @@ from app.reminders.parser import DEFAULT_TIMEZONE, latest_named_day
 from .extractor import MemoryExtractionError, extract_candidate_memories
 from .context import mentions_photo
 from .scorer import calculate_memory_score, refuses_memory, ground_candidate, confirmation_response
-from .semantic import MemorySemanticRetriever, relation_query_texts, is_code_only_request
+from .save_blocks import preference_reversal
+from .semantic import MemorySemanticRetriever, relation_query_texts, is_memory_irrelevant_request
 from .storage import (
     CONFIDENCE_RANK,
     DEFAULT_MATCHING_LIMIT,
@@ -294,7 +295,7 @@ def extract_pending_memories(
 
     semantic_ready = retriever is not None
     query_groups = (
-        [[turn.source_text for turn in source_turns if not is_code_only_request(turn.source_text)]]
+        [[turn.source_text for turn in source_turns if not is_memory_irrelevant_request(turn.source_text)]]
         if source_turns is not None else [relation_query_texts(source) for source in sources]
     )
     if retriever is not None and any(query_groups):
@@ -394,6 +395,9 @@ def extract_pending_memories(
                     raise MemoryExtractionError("Candidate has no valid source_turn_index")
                 source_turn = source_turns[turn_index - 1]
             evidence_user = source_text if source_turn is None else source_turn.source_text
+            if is_memory_irrelevant_request(evidence_user):
+                rejected_count += 1
+                continue
             response_kind = confirmation_response(evidence_user)
             if (source_turn is not None and source_turn.assistant_context
                     and candidate.get("type") == "life_story" and response_kind == "ambiguous"):
@@ -433,6 +437,12 @@ def extract_pending_memories(
                     raise ValueError(f"{relation} target_memory_id does not reference the response snapshot")
                 if response_targets[original_target]["type"] != candidate["type"]:
                     raise ValueError(f"{relation} target_memory_id must have the same memory type")
+                # Some model responses call an explicit reversal an update.
+                # Keep the old preference as historical rather than overwriting it.
+                if relation == "update" and candidate["type"] == "preference" and preference_reversal(
+                    response_targets[original_target]["content"], candidate["content"], evidence_user,
+                ):
+                    relation = candidate["relation"] = "conflict"
                 candidate["target_memory_id"] = response_successors.get(original_target, original_target)
                 # For unmodified external targets, require the exact version
                 # the analyzer saw. Later in-batch successors are checked by

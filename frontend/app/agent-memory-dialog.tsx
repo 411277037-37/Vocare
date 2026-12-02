@@ -233,6 +233,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
   const [edit, setEdit] = useState<EditState | null>(null);
   const [deleting, setDeleting] = useState<number | null>(null);
   const [pauseAfterDelete, setPauseAfterDelete] = useState(true);
+  const [blockResaving, setBlockResaving] = useState(false);
 
   const alive = useRef(true);
   const generation = useRef(0);
@@ -337,6 +338,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
     try {
       const result = await vocareApi.manageAgentMemory(session, seniorId, changes);
       if (result.committed !== true) throw new Error("Memory change was not confirmed");
+      if (changes.release_save_block_id && result.save_block_released !== true) throw new Error("Save block release was not confirmed");
       if (!isCurrent(version)) return;
       const deletionPaused =
         changes.delete && changes.pause_after_delete && result.pause_applied === true;
@@ -345,6 +347,9 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
         const paused = changes.enabled === false || deletionPaused;
         return {
           ...previous,
+          ...(changes.release_save_block_id
+            ? { save_blocks: previous.save_blocks?.filter((rule) => rule.id !== changes.release_save_block_id) }
+            : {}),
           ...(changes.delete
             ? {
                 entries: previous.entries.filter((entry) => entry.id !== changes.memory_id),
@@ -361,8 +366,9 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
       });
       setEdit(null);
       setDeleting(null);
-      setNotice(
-        deletionPaused
+      const notice = changes.release_save_block_id
+        ? "已解除禁止保存。日後提到時，會依目前的保存設定處理。"
+        : deletionPaused
           ? "已刪除並暫停保存。要重新保存時，請開啟「記住之後的對話」。"
           : changes.delete && changes.pause_after_delete
             ? "已刪除；暫停狀態尚未確認，請重新載入後核對。"
@@ -372,8 +378,10 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
                 ? "之後不會再主動問起這件事。"
                 : changes.care_dismissed === false
                   ? "之後聊天時，可能會再溫和問起這件事。"
-                  : "已儲存。",
-      );
+                  : changes.delete ? "已刪除。" : "已儲存。";
+      setNotice(notice + (changes.block_resaving
+        ? result.block_applied === true ? " 已禁止再次保存這項偏好。" : " 禁止保存狀態尚未確認，請重新載入後核對。"
+        : ""));
       await load(false);
     } catch {
       if (isCurrent(version)) {
@@ -631,6 +639,25 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
                   <li>刪除記憶時，依既有機制同步移除家屬端的對應記憶摘要。</li>
                 </ul>
               </details>
+
+              {!!state.save_blocks?.length && (
+                <details className="memory-delete-pause-box">
+                  <summary>禁止再次保存（{state.save_blocks.length}）</summary>
+                  <p>刪除後只保留規則日期和編號。解除後，日後提到的偏好可以再次整理。</p>
+                  <ul>
+                    {state.save_blocks.map((rule) => (
+                      <li key={rule.id}>
+                        {displayTime(rule.created_at)} · {rule.id.slice(0, 8)}{" "}
+                        <button type="button" className="memory-secondary-btn" disabled={busy}
+                          aria-label={`解除禁止保存 ${rule.id.slice(0, 8)}`}
+                          onClick={() => void save({ release_save_block_id: rule.id })}>
+                          解除
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
 
               {/* 5. Horizontal 6-Category Strip */}
               <section className="memory-category-section" aria-label="記憶分類篩選">
@@ -926,6 +953,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
                                     disabled={busy}
                                     onClick={() => {
                                       setPauseAfterDelete(true);
+                                      setBlockResaving(false);
                                       setDeleting(entry.id);
                                     }}
                                   >
@@ -1233,8 +1261,20 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
                 <p>
                   {pauseAfterDelete
                     ? "勾選後，新的記憶與健康提及都會暫停保存，直到您重新開啟「記住之後的對話」。"
-                    : "取消勾選後會維持目前的保存設定；已刪內容若換個說法，仍可能再次被記住。"}
+                      : blockResaving
+                        ? "其他內容會依目前的保存設定處理。"
+                        : "取消勾選後會維持目前的保存設定；已刪內容若換個說法，仍可能再次被記住。"}
                 </p>
+                  {deletingEntry.can_block_resaving && (
+                    <>
+                      <label className="memory-delete-pause-label">
+                        <input type="checkbox" checked={blockResaving} disabled={busy}
+                          onChange={(event) => setBlockResaving(event.target.checked)} />
+                        <span>不再記住這件事</span>
+                      </label>
+                      <p>支援的同義說法也會被擋下。可在「禁止再次保存」解除這項偏好的限制。</p>
+                    </>
+                  )}
               </div>
 
               <div className="memory-submodal-actions">
@@ -1256,6 +1296,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
                       expected_updated_at: deletingEntry.updated_at,
                       delete: true,
                       pause_after_delete: pauseAfterDelete,
+                      ...(blockResaving ? { block_resaving: true } : {}),
                     })
                   }
                 >

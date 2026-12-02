@@ -130,6 +130,60 @@ def test_memory_is_retrieved_and_injected_only_when_selected() -> None:
     assert memory.initialize_calls == memory.retrieve_calls == 1
 
 
+@pytest.mark.parametrize("question", [
+    "請計算三十六除以四。",
+    "幫我把這句法文翻成中文：Bonjour。",
+    "這段 TypeScript 為什麼會報錯？",
+    "請問加拿大的首都是哪裡？",
+    "加拿大的首都是哪裡",
+])
+def test_public_tasks_do_not_send_private_memory_to_the_reply_model(question) -> None:
+    llm = FakeLLM()
+    secret = "使用者喜歡喝合成測試烏龍茶"
+    memory = FakeMemoryStore([{"content": secret, "confidence": "high"}])
+    executor = AgentExecutor(llm=llm, memory_store=memory)
+
+    result = asyncio.run(executor.execute(question, _plan("chat", memory=True)))
+
+    assert result.status == "completed"
+    assert len(llm.calls) == 1
+    assert all(secret not in message["content"] and "General Memory:" not in message["content"]
+               for message in llm.calls[0])
+    assert memory.retrieve_calls == result.memory_count == 0
+
+
+def test_public_task_drops_previously_recalled_content_and_derived_context() -> None:
+    from app.llm.provider import ConversationHistory
+    from app.reminiscence.context import PhotoContext
+
+    llm = FakeLLM()
+    history = ConversationHistory(system_prompt="測試背景")
+    history.add_assistant("先前提起的私人偏好")
+    health = FakeHealthState("先前健康觀察")
+    photo = PhotoContext("photo-id", "測試相簿", stories=("使用者曾住在合成地址",))
+    executor = AgentExecutor(llm=llm, memory_store=FakeMemoryStore([]),
+                             health_state_provider=health, conversation_history=history)
+    result = asyncio.run(executor.execute("請計算八乘以六。", _plan("health_state", memory=True, health_state=True),
+                                          photo_context=photo))
+
+    assert result.status == "completed"
+    assert not health.calls
+    sent = "\n".join(message["content"] for message in llm.calls[0])
+    for private in ("先前提起的私人偏好", "先前健康觀察", "合成地址", "Current Photo:"):
+        assert private not in sent
+
+
+def test_personal_recall_sends_the_relevant_memory_to_the_reply_model() -> None:
+    llm = FakeLLM()
+    memory = "使用者喜歡喝合成測試烏龍茶"
+    executor = AgentExecutor(llm=llm, memory_store=FakeMemoryStore([{"content": memory, "confidence": "high"}]))
+
+    result = asyncio.run(executor.execute("你記得我平常喜歡喝什麼茶嗎？", _plan("chat", memory=True)))
+
+    assert result.status == "completed"
+    assert any(memory in message["content"] for message in llm.calls[0])
+
+
 def test_unselected_capabilities_are_not_called() -> None:
     llm = FakeLLM()
     memory = FakeMemoryStore([])

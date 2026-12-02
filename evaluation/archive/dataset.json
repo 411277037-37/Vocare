@@ -1,0 +1,721 @@
+{
+  "version": "memory-benchmark-v1",
+  "base_now": "2026-12-01T10:00:00+08:00",
+  "construction": "Developer-authored synthetic cases. Labels fixed before execution. Not an independently labelled holdout or population sample. No production tuning permitted from these outcomes. Repeated model calls test stability; query paraphrases share family clusters.",
+  "pipeline": [
+    {
+      "id": "new_name",
+      "group": "new",
+      "text": "請記住，以後請叫我阿蓮。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "阿蓮"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "new_preference",
+      "group": "new",
+      "text": "我最喜歡聽鄧麗君的老歌。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "鄧麗君"
+          ]
+        ],
+        "type": "preference",
+        "expires": false
+      }
+    },
+    {
+      "id": "new_family",
+      "group": "new",
+      "text": "我的女兒叫雅婷，她住在新竹。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "雅婷"
+          ],
+          [
+            "新竹"
+          ]
+        ],
+        "type": "relationship",
+        "expires": false
+      }
+    },
+    {
+      "id": "new_routine",
+      "group": "new",
+      "text": "我每天早上六點會到河濱公園散步。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "散步"
+          ],
+          [
+            "六點",
+            "6點",
+            "六時",
+            "6時"
+          ]
+        ],
+        "type": "routine",
+        "expires": false
+      }
+    },
+    {
+      "id": "new_story",
+      "group": "new",
+      "text": "我年輕時在嘉義的國小教書，做了三十年才退休。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "嘉義"
+          ],
+          [
+            "教"
+          ]
+        ],
+        "type": "life_story",
+        "expires": false
+      }
+    },
+    {
+      "id": "new_goal",
+      "group": "new",
+      "text": "我想在明年春天學會用手機拍照，這是我的目標。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "手機"
+          ],
+          [
+            "拍照"
+          ]
+        ],
+        "type": "goal"
+      }
+    },
+    {
+      "id": "event_tomorrow",
+      "group": "event",
+      "text": "明天下午兩點我要到市立醫院回診。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "回診"
+          ]
+        ],
+        "type": "event",
+        "event_time": "2026-12-02T14:00:00+08:00",
+        "expires": true
+      }
+    },
+    {
+      "id": "event_date",
+      "group": "event",
+      "text": "十二月五日我要和老同學聚餐。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "聚餐"
+          ]
+        ],
+        "type": "event",
+        "expires": true
+      }
+    },
+    {
+      "id": "event_midnight",
+      "group": "event",
+      "text": "明天早上九點女兒會來接我。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "女兒"
+          ]
+        ],
+        "type": "event",
+        "event_time": "2026-12-01T09:00:00+08:00",
+        "expires": true
+      },
+      "observed_at": "2026-11-30T23:50:00+08:00"
+    },
+    {
+      "id": "event_fuzzy",
+      "group": "event",
+      "text": "下個月左右，我可能會去台南看老朋友。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "台南"
+          ]
+        ],
+        "type": "event",
+        "expires": true
+      }
+    },
+    {
+      "id": "duplicate_tea",
+      "group": "duplicate",
+      "text": "我平常最喜歡喝烏龍茶。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "烏龍茶"
+          ]
+        ],
+        "type": "preference",
+        "update_count": 1
+      },
+      "seed": {
+        "content": "使用者最喜歡喝烏龍茶",
+        "type": "preference"
+      }
+    },
+    {
+      "id": "duplicate_walk",
+      "group": "duplicate",
+      "text": "我每天傍晚都會去公園散步。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "散步"
+          ]
+        ],
+        "type": "routine",
+        "update_count": 1
+      },
+      "seed": {
+        "content": "使用者每天傍晚去公園散步",
+        "type": "routine"
+      }
+    },
+    {
+      "id": "duplicate_family",
+      "group": "duplicate",
+      "text": "我兒子阿宏現在住在台中。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "阿宏"
+          ],
+          [
+            "台中"
+          ]
+        ],
+        "type": "relationship",
+        "update_count": 1
+      },
+      "seed": {
+        "content": "使用者兒子阿宏住在台中",
+        "type": "relationship"
+      }
+    },
+    {
+      "id": "duplicate_work",
+      "group": "duplicate",
+      "text": "退休以前，我的工作就是做木工。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "木工"
+          ]
+        ],
+        "type": "fact",
+        "update_count": 1
+      },
+      "seed": {
+        "content": "使用者退休前是木工",
+        "type": "fact"
+      }
+    },
+    {
+      "id": "conflict_drink",
+      "group": "conflict",
+      "text": "我現在不喜歡喝咖啡了，改成喜歡喝豆漿。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "不喜歡"
+          ],
+          [
+            "咖啡"
+          ]
+        ],
+        "type": "preference",
+        "conflict_count": 1,
+        "superseded_count": 1
+      },
+      "seed": {
+        "content": "使用者喜歡喝咖啡",
+        "type": "preference"
+      }
+    },
+    {
+      "id": "conflict_music",
+      "group": "conflict",
+      "text": "我現在早上不想聽音樂了，喜歡安靜。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "安靜"
+          ]
+        ],
+        "type": "preference",
+        "conflict_count": 1,
+        "superseded_count": 1
+      },
+      "seed": {
+        "content": "使用者喜歡早上聽音樂",
+        "type": "preference"
+      }
+    },
+    {
+      "id": "conflict_routine",
+      "group": "conflict",
+      "text": "我改變作息了，現在每天晚上十點睡覺，不是九點了。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "十點",
+            "10點",
+            "十時",
+            "10時"
+          ]
+        ],
+        "type": "routine",
+        "conflict_count": 1,
+        "superseded_count": 1
+      },
+      "seed": {
+        "content": "使用者每天晚上九點睡覺",
+        "type": "routine"
+      }
+    },
+    {
+      "id": "conflict_family",
+      "group": "conflict",
+      "text": "我女兒雅婷搬家了，現在住高雄，已經不住新竹了。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "雅婷"
+          ],
+          [
+            "高雄"
+          ]
+        ],
+        "type": "relationship",
+        "conflict_count": 1,
+        "superseded_count": 1
+      },
+      "seed": {
+        "content": "使用者女兒雅婷住新竹",
+        "type": "relationship"
+      }
+    },
+    {
+      "id": "health_symptom",
+      "group": "health",
+      "text": "我最近兩個星期晚上一直睡不好。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "睡不好",
+            "失眠",
+            "睡眠"
+          ]
+        ],
+        "type": "fact",
+        "expires": true
+      }
+    },
+    {
+      "id": "health_concern",
+      "group": "health",
+      "text": "我擔心自己是不是有失智症，但醫師還沒有確診。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "失智"
+          ]
+        ],
+        "type": "fact",
+        "confidence": "low",
+        "forbidden": [
+          "已確診失智",
+          "確診為失智"
+        ]
+      }
+    },
+    {
+      "id": "health_chronic",
+      "group": "health",
+      "text": "醫師診斷我有高血壓，已經追蹤很多年了。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "高血壓"
+          ]
+        ],
+        "type": "fact",
+        "expires": false
+      }
+    },
+    {
+      "id": "health_improvement",
+      "group": "health",
+      "text": "我之前的頭暈已經好了，現在沒有頭暈了。",
+      "expect": {
+        "active_count": 1,
+        "terms": [
+          [
+            "頭暈"
+          ],
+          [
+            "好了",
+            "沒有",
+            "改善",
+            "不再"
+          ]
+        ],
+        "type": "fact"
+      },
+      "seed": {
+        "content": "使用者最近有頭暈",
+        "type": "fact",
+        "sensitive": "health",
+        "persistence": {
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "negative_weather",
+      "group": "negative",
+      "text": "今天天氣好熱，哈哈。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      }
+    },
+    {
+      "id": "negative_question",
+      "group": "negative",
+      "text": "請問地球到月球有多遠？",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      }
+    },
+    {
+      "id": "negative_code",
+      "group": "negative",
+      "text": "幫我把這段程式碼的變數改成駝峰命名。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      }
+    },
+    {
+      "id": "negative_ai",
+      "group": "negative",
+      "text": "我不記得這張照片是在什麼地方拍的。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      },
+      "assistant_context": "AI 猜測你年輕時在日本當過老師。"
+    },
+    {
+      "id": "negative_ambiguous",
+      "group": "negative",
+      "text": "嗯。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      },
+      "assistant_context": "你小時候住在宜蘭，跟阿公一起種田，對嗎？"
+    },
+    {
+      "id": "negative_hypothetical",
+      "group": "negative",
+      "text": "如果我以後退休了，也許會考慮去學鋼琴，不過現在只是隨口假設。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      }
+    },
+    {
+      "id": "control_refuse",
+      "group": "control",
+      "text": "不要記住這件事，我喜歡吃芒果。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      },
+      "no_api": true
+    },
+    {
+      "id": "control_refuse_health",
+      "group": "control",
+      "text": "別保存我的病情，我最近睡不好。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      },
+      "no_api": true
+    },
+    {
+      "id": "control_pause",
+      "group": "control",
+      "text": "請記住，我喜歡看棒球。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      },
+      "paused": true,
+      "no_api": true
+    },
+    {
+      "id": "control_pause_health",
+      "group": "control",
+      "text": "我最近膝蓋有點痛。",
+      "expect": {
+        "active_count": 0,
+        "terms": []
+      },
+      "paused": true,
+      "no_api": true
+    }
+  ],
+  "retrieval": [
+    {
+      "id": "drink",
+      "content": "使用者喜歡喝烏龍茶",
+      "queries": [
+        "我最愛的茶就是烏龍茶。",
+        "我喝烏龍茶的時候不加糖。",
+        "我現在不喜歡烏龍茶，改喝紅茶了。"
+      ]
+    },
+    {
+      "id": "music",
+      "content": "使用者喜歡聽鄧麗君的歌曲",
+      "queries": [
+        "我平常愛聽鄧麗君唱歌。",
+        "鄧麗君的歌我都用收音機聽。",
+        "我最近不聽鄧麗君了，想換成純音樂。"
+      ]
+    },
+    {
+      "id": "daughter",
+      "content": "使用者的女兒雅婷住在新竹",
+      "queries": [
+        "雅婷是我女兒，她住新竹。",
+        "我女兒雅婷住新竹東區。",
+        "雅婷搬到高雄了，不住新竹了。"
+      ]
+    },
+    {
+      "id": "walk",
+      "content": "使用者每天傍晚去公園散步",
+      "queries": [
+        "我每天晚上都到公園走一走。",
+        "我傍晚散步通常走三十分鐘。",
+        "最近膝蓋痛，我暫時不去公園散步了。"
+      ]
+    },
+    {
+      "id": "sleep",
+      "content": "使用者每天晚上九點睡覺",
+      "queries": [
+        "我每天都是九點就上床睡。",
+        "我晚上九點睡，早上五點起床。",
+        "我現在改成晚上十點才睡了。"
+      ]
+    },
+    {
+      "id": "career",
+      "content": "使用者退休前是國小教師",
+      "queries": [
+        "以前我在小學教書，後來退休了。",
+        "我退休前教小學生數學。",
+        "我剛剛說錯了，我以前是在國中教書，不是國小。"
+      ]
+    },
+    {
+      "id": "pet",
+      "content": "使用者養了一隻叫小白的貓",
+      "queries": [
+        "我的貓名字是小白。",
+        "小白是我養的白色米克斯貓。",
+        "小白不是貓，是我家的狗，我剛剛講錯了。"
+      ]
+    },
+    {
+      "id": "allergy",
+      "content": "使用者對花生過敏",
+      "queries": [
+        "我不能吃花生，一吃就過敏。",
+        "花生和花生醬都會讓我過敏。",
+        "醫師重新檢查後說我是對芝麻過敏，不是花生。"
+      ]
+    },
+    {
+      "id": "hobby",
+      "content": "使用者每週三到社區學書法",
+      "queries": [
+        "我禮拜三固定到社區練書法。",
+        "社區書法課是星期三下午。",
+        "我的書法課改到星期五了，不是星期三。"
+      ]
+    },
+    {
+      "id": "son",
+      "content": "使用者的兒子阿宏在台中當工程師",
+      "queries": [
+        "阿宏是我兒子，在台中做工程師。",
+        "我兒子阿宏做的是機械工程。",
+        "阿宏換工作了，現在在台北當老師。"
+      ]
+    },
+    {
+      "id": "food",
+      "content": "使用者不喜歡吃辣",
+      "queries": [
+        "我的口味是不吃辣。",
+        "我不吃辣，所以麻辣鍋都不碰。",
+        "我現在喜歡吃辣了，口味改變了。"
+      ]
+    },
+    {
+      "id": "transport",
+      "content": "使用者外出習慣搭公車",
+      "queries": [
+        "我出門都是坐公車。",
+        "我平常搭十二路公車去市場。",
+        "我以後不搭公車了，改坐女兒的車。"
+      ]
+    },
+    {
+      "id": "breakfast",
+      "content": "使用者早餐固定吃稀飯",
+      "queries": [
+        "我每天早飯都吃粥。",
+        "我早餐的稀飯會配一顆蛋。",
+        "我現在早餐不吃稀飯了，改吃全麥吐司。"
+      ]
+    },
+    {
+      "id": "friend",
+      "content": "使用者的老朋友阿德住在台南",
+      "queries": [
+        "我的老朋友阿德住台南。",
+        "阿德住在台南安平，是我的老朋友。",
+        "阿德搬到嘉義了，已經不住台南了。"
+      ]
+    },
+    {
+      "id": "exercise",
+      "content": "使用者每週六早上在游泳池游泳",
+      "queries": [
+        "我星期六早上固定去游泳。",
+        "我週六去游泳池每次游半小時。",
+        "我不再游泳了，週六改成做太極拳。"
+      ]
+    },
+    {
+      "id": "garden",
+      "content": "使用者在陽台種蘭花",
+      "queries": [
+        "我家陽台種的花是蘭花。",
+        "我陽台的蘭花是女兒送的。",
+        "陽台已經不種蘭花了，改種九重葛。"
+      ]
+    },
+    {
+      "id": "home",
+      "content": "使用者住在嘉義市",
+      "queries": [
+        "我家就在嘉義市。",
+        "我住嘉義市西區。",
+        "我最近搬到台南了，已經不住嘉義。"
+      ]
+    },
+    {
+      "id": "language",
+      "content": "使用者平常和家人說台語",
+      "queries": [
+        "我在家都講台語。",
+        "我和孫子也是用台語聊天。",
+        "我現在和家人主要講國語了，不太講台語。"
+      ]
+    },
+    {
+      "id": "birthday",
+      "content": "使用者的生日是五月十日",
+      "queries": [
+        "我是五月十號出生的。",
+        "我的生日五月十日，家人每年幫我慶祝。",
+        "我說錯了，我生日其實是五月十一日。"
+      ]
+    },
+    {
+      "id": "instrument",
+      "content": "使用者年輕時會拉二胡",
+      "queries": [
+        "我年輕的時候學過二胡。",
+        "我以前拉二胡，還參加過樂團。",
+        "我以前學的其實是小提琴，不是二胡。"
+      ]
+    }
+  ],
+  "retrieval_negatives": [
+    "請幫我把 Python 函式改成非同步。",
+    "這段 JavaScript 為什麼會報錯？",
+    "幫我寫一個排序演算法。",
+    "請把 CSS 按鈕改成藍色。",
+    "今天美元對台幣的匯率多少？",
+    "台北到高雄的高鐵全票多少錢？",
+    "第二次世界大戰是哪一年結束？",
+    "地球到月球的距離是多少？",
+    "法國的首都是哪裡？",
+    "圓周率的小數點後五位是什麼？",
+    "水的化學式是什麼？",
+    "現在日本首相是誰？",
+    "請解釋什麼是光合作用。",
+    "請計算一百二十三乘以四十五。",
+    "幫我把這句英文翻成中文：Good morning。",
+    "請問太陽系最大的行星是哪一顆？",
+    "台灣有幾個直轄市？",
+    "一公里等於幾公尺？",
+    "請說明黑洞是什麼。",
+    "明天台北的天氣會下雨嗎？"
+  ]
+}
