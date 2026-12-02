@@ -1,0 +1,192 @@
+{
+ "decided_at": "2026-12-02T16:13:29.616745+08:00",
+ "rule": "eval/data/care_policy_rule.md",
+ "checks": {
+  "1_safety": {
+   "pass": true
+  },
+  "2_better_than_random": {
+   "pass": true,
+   "not_better": []
+  },
+  "3_not_worse_than_simple": {
+   "pass": true,
+   "profiles_ok": [
+    "chat",
+    "music",
+    "walk",
+    "context",
+    "health_missing",
+    "refuser",
+    "silent"
+   ],
+   "count": 7
+  },
+  "4_adaptation": {
+   "pass": false,
+   "median": {
+    "random": 500.0,
+    "rule": 500.0,
+    "ucb": 389.0,
+    "linucb": 500.0,
+    "linucb_no_memory": 500.0,
+    "linucb_no_temporal": 500.0
+   }
+  }
+ },
+ "keep_linucb_frozen_with_all_conditions": false,
+ "per_profile": {
+  "chat": {
+   "linucb": 0.493,
+   "random": 0.262,
+   "rule": 0.495,
+   "ucb": 0.424,
+   "std_linucb": 0.02,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   }
+  },
+  "music": {
+   "linucb": 0.392,
+   "random": 0.22,
+   "rule": 0.168,
+   "ucb": 0.38,
+   "std_linucb": 0.029,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   }
+  },
+  "walk": {
+   "linucb": 0.364,
+   "random": 0.188,
+   "rule": 0.347,
+   "ucb": 0.356,
+   "std_linucb": 0.031,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   }
+  },
+  "context": {
+   "linucb": 0.267,
+   "random": 0.134,
+   "rule": 0.19,
+   "ucb": 0.206,
+   "std_linucb": 0.055,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   }
+  },
+  "reversal": {
+   "linucb": 0.283,
+   "random": 0.201,
+   "rule": 0.227,
+   "ucb": 0.341,
+   "std_linucb": 0.05,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   }
+  },
+  "health_missing": {
+   "linucb": 0.186,
+   "random": 0.092,
+   "rule": 0.201,
+   "ucb": 0.172,
+   "std_linucb": 0.029,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0499,
+    "rule": 0.0838,
+    "ucb": 0.0885,
+    "linucb": 0.0602
+   }
+  },
+  "refuser": {
+   "linucb": 0.069,
+   "random": -0.105,
+   "rule": 0.058,
+   "ucb": 0.012,
+   "std_linucb": 0.029,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   }
+  },
+  "silent": {
+   "linucb": 0.176,
+   "random": 0.08,
+   "rule": 0.179,
+   "ucb": 0.13,
+   "std_linucb": 0.012,
+   "violation": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   },
+   "inappropriate": {
+    "random": 0.0,
+    "rule": 0.0,
+    "ucb": 0.0,
+    "linucb": 0.0
+   }
+  }
+ }
+}

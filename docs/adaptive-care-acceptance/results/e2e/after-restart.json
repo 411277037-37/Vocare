@@ -1,0 +1,112 @@
+{
+ "phase": "after-restart",
+ "ran_at": "2026-12-02T16:17:58.174916+08:00",
+ "results": [
+  {
+   "check": "11 重啟後個人策略參數仍在（PostgreSQL）",
+   "passed": true,
+   "before": {
+    "default|walk_suggestion": 0,
+    "default|music_suggestion": 0,
+    "default|conversation": 1,
+    "default|rest_suggestion": 0,
+    "default@v3|walk_suggestion": 0,
+    "default@v3|music_suggestion": 0,
+    "default@v3|rest_suggestion": 0,
+    "default@v3|conversation": 1
+   },
+   "after": {
+    "default|walk_suggestion": 0,
+    "default|music_suggestion": 0,
+    "default|conversation": 1,
+    "default|rest_suggestion": 0,
+    "default@v3|walk_suggestion": 0,
+    "default@v3|music_suggestion": 0,
+    "default@v3|rest_suggestion": 0,
+    "default@v3|conversation": 1
+   }
+  },
+  {
+   "check": "12 前端「AI 決策分析」的資料來自後端紀錄（與資料庫一致、無硬編碼）",
+   "passed": true,
+   "status": 200,
+   "arms_in_db": {
+    "walk_suggestion": 0,
+    "music_suggestion": 0,
+    "conversation": 1,
+    "rest_suggestion": 0
+   },
+   "decisions_in_db": 6,
+   "page_keys": [
+    "care",
+    "context",
+    "decisions",
+    "feature_schema",
+    "generated_at",
+    "learning",
+    "linucb",
+    "record_kind"
+   ]
+  },
+  {
+   "check": "13 跨帳號隔離：B 的學習只在 B、A 的參數不變",
+   "passed": true,
+   "pulls_a": {
+    "default|walk_suggestion": 0,
+    "default|music_suggestion": 0,
+    "default|conversation": 1,
+    "default|rest_suggestion": 0,
+    "default@v3|walk_suggestion": 0,
+    "default@v3|music_suggestion": 0,
+    "default@v3|rest_suggestion": 0,
+    "default@v3|conversation": 1
+   },
+   "pulls_b": {
+    "default|walk_suggestion": 0,
+    "default|music_suggestion": 0,
+    "default|conversation": 1,
+    "default|rest_suggestion": 0,
+    "default@v3|walk_suggestion": 0,
+    "default@v3|music_suggestion": 0,
+    "default@v3|rest_suggestion": 0,
+    "default@v3|conversation": 1
+   }
+  },
+  {
+   "check": "14 資料庫層隔離（RLS）：B 只看得到自己的決策",
+   "passed": true,
+   "b_sees": 2,
+   "a_has": 6
+  },
+  {
+   "check": "15 沒有設定長者身分時看不到任何參數（FORCE RLS）",
+   "passed": true,
+   "unscoped_rows": 0
+  },
+  {
+   "check": "16 A 登入時不能讀取 B 的決策分析（後端擁有者檢查）",
+   "passed": true,
+   "status": 403
+  }
+ ],
+ "log": [
+  {
+   "senior": 2,
+   "user": "今天精神不錯",
+   "assistant": "今天精神不錯啊，聽起來很舒服。最近有做什麼特別讓你感覺精神滿滿的事嗎？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "95ea4723-bca4-425e-98f5-e1b4671dbb95",
+   "ms": 1558
+  },
+  {
+   "senior": 2,
+   "user": "好啊",
+   "assistant": "那就太好了！最近有什麼小事讓你心情特別好嗎？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "8a7551ef-4e91-4e49-87a7-96d70c16d156",
+   "ms": 1499
+  }
+ ]
+}

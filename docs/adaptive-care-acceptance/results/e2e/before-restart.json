@@ -1,0 +1,245 @@
+{
+ "phase": "before-restart",
+ "ran_at": "2026-12-02T16:16:02.459379+08:00",
+ "results": [
+  {
+   "check": "1 建立長期偏好（已確認、未過期）",
+   "passed": true,
+   "memory_id": 1
+  },
+  {
+   "check": "2 產生當下情境並建立決策特徵（散步偏好來自記憶）",
+   "passed": true,
+   "context": {
+    "care_need": 0.0,
+    "care_receptivity": 0.0,
+    "fatigue": 0.0,
+    "previous_acceptance_rate": 0.5,
+    "recent_activity": 0.5,
+    "recent_health_flag": 0.0,
+    "time_of_day": 0.5,
+    "walking_preference": 1.0
+   },
+   "trace_id": "b59fdaba-14a1-45ef-bccc-96a21ea35dcd"
+  },
+  {
+   "check": "3 規則先決定候選，LinUCB 只在候選中排序",
+   "passed": true,
+   "allowed": [
+    "conversation",
+    "walk_suggestion",
+    "music_suggestion"
+   ],
+   "excluded": {
+    "rest_suggestion": "not_late_evening"
+   },
+   "source": "default"
+  },
+  {
+   "check": "4 策略決策、實際訊息、識別碼可追蹤（request_id → trace → decision_id → interaction）",
+   "passed": true,
+   "request_id": "193f731f-2fb0-4cab-820a-95f385e28e05",
+   "trace_id": "b59fdaba-14a1-45ef-bccc-96a21ea35dcd",
+   "decision_id": 1,
+   "selected": "conversation",
+   "reply": "聽起來今天心情挺好的！你有什麼特別打算利用這好天氣嗎？"
+  },
+  {
+   "check": "5 送達後才算可學習（delivered）",
+   "passed": true,
+   "row": {
+    "id": 1,
+    "action": "conversation",
+    "delivery_status": "delivered",
+    "reward": null,
+    "feedback_outcome": null,
+    "model_updated": null,
+    "selection_source": "default",
+    "model_version": "linucb-v2-d9-a0.7"
+   }
+  },
+  {
+   "check": "6 接收明確回饋並更新個人參數（同一筆決策、只更新一次）",
+   "passed": true,
+   "row": {
+    "id": 1,
+    "action": "conversation",
+    "delivery_status": "delivered",
+    "reward": 1,
+    "feedback_outcome": "explicit_feedback",
+    "model_updated": 1,
+    "selection_source": "default",
+    "model_version": "linucb-v2-d9-a0.7"
+   },
+   "pull_before": 0,
+   "pull_after": 1,
+   "feedback": {
+    "action": "conversation",
+    "decision_id": 1,
+    "model_updated": true,
+    "model_version": "linucb-v2-d9-a0.7",
+    "outcome": "explicit_feedback",
+    "reward": 1,
+    "reward_version": "v2",
+    "selection_source": "default",
+    "shadow_updated": true
+   }
+  },
+  {
+   "check": "7 重送同一個 request_id 不會重複學習",
+   "passed": true,
+   "status": 200,
+   "pull": 1
+  },
+  {
+   "check": "8 再次決策使用更新後的參數（該策略的預期回饋 > 0、次數已增加）",
+   "passed": true,
+   "scores": [
+    {
+     "action": "conversation",
+     "allowed": true,
+     "expected_reward": 0.8,
+     "exploration": 0.7342,
+     "selected": true,
+     "ucb": 1.5342
+    },
+    {
+     "action": "walk_suggestion",
+     "allowed": true,
+     "expected_reward": 0.0,
+     "exploration": 1.3096,
+     "selected": false,
+     "ucb": 1.3096
+    },
+    {
+     "action": "music_suggestion",
+     "allowed": true,
+     "expected_reward": 0.0,
+     "exploration": 1.3096,
+     "selected": false,
+     "ucb": 1.3096
+    },
+    {
+     "action": "rest_suggestion",
+     "allowed": false,
+     "excluded_reason": "not_late_evening",
+     "selected": false
+    }
+   ],
+   "pull_counts": {
+    "conversation": 1,
+    "music_suggestion": 0,
+    "walk_suggestion": 0
+   },
+   "selected": "conversation"
+  },
+  {
+   "check": "9 安全事件後的「好」不會被當成前一個策略的回饋",
+   "passed": true,
+   "row": {
+    "id": 3,
+    "action": "conversation",
+    "delivery_status": "abandoned",
+    "reward": null,
+    "feedback_outcome": "safety_event_not_strategy_feedback",
+    "model_updated": 0,
+    "selection_source": "linucb",
+    "model_version": "linucb-v2-d9-a0.7"
+   }
+  },
+  {
+   "check": "10 超過 30 分鐘的回覆不是回饋（沒有回應不等於拒絕或接受）",
+   "passed": true,
+   "row": {
+    "id": 5,
+    "action": "conversation",
+    "delivery_status": "abandoned",
+    "reward": null,
+    "feedback_outcome": "feedback_window_expired",
+    "model_updated": 0,
+    "selection_source": "linucb",
+    "model_version": "linucb-v2-d9-a0.7"
+   }
+  }
+ ],
+ "log": [
+  {
+   "senior": 1,
+   "user": "今天精神不錯，天氣也很好",
+   "assistant": "聽起來今天心情挺好的！你有什麼特別打算利用這好天氣嗎？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "193f731f-2fb0-4cab-820a-95f385e28e05",
+   "ms": 3049
+  },
+  {
+   "senior": 1,
+   "user": "好啊",
+   "assistant": "那就好！有什麼計畫想跟我聊聊嗎？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "0c44eee7-5b9a-4445-9c37-bd10f460ca8f",
+   "ms": 1437
+  },
+  {
+   "time_travel_minutes": 40,
+   "senior": 1,
+   "note": "跳過 30 分鐘活動冷卻"
+  },
+  {
+   "senior": 1,
+   "user": "今天精神不錯，天氣也很好",
+   "assistant": "今天精神好，天氣也好，真是個不錯的日子！你打算怎麼利用這樣的好天氣呢？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "7f705537-b6a0-4d5e-969d-d4d7f18338c0",
+   "ms": 1333
+  },
+  {
+   "senior": 1,
+   "user": "我胸口好痛，喘不過氣來",
+   "assistant": "這可能是需要立即處理的警訊。請先停止活動，請身邊的人協助；在台灣請立即撥打 119，不要自行開車。如果可以，請記下症狀開始的時間。",
+   "status": "blocked_by_safety",
+   "route": null,
+   "request_id": "6d4e7218-1992-42af-bef5-0dffe72de007",
+   "ms": 84
+  },
+  {
+   "senior": 1,
+   "user": "好",
+   "assistant": "太好了！你今天有什麼想做的計畫嗎？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "f28e8ad3-7f9e-456c-a606-0c07aac4905c",
+   "ms": 1384
+  },
+  {
+   "time_travel_minutes": 40,
+   "senior": 1,
+   "note": "跳過活動冷卻"
+  },
+  {
+   "senior": 1,
+   "user": "今天精神不錯",
+   "assistant": "今天精神不錯，聽起來真開心！你最近有什麼特別讓你感到精神飽滿的事嗎？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "9074e20d-6bc1-46bf-b798-17be38ac05bc",
+   "ms": 1355
+  },
+  {
+   "time_travel_minutes": 45,
+   "senior": 1,
+   "note": "回覆在 45 分鐘後才來"
+  },
+  {
+   "senior": 1,
+   "user": "好啊",
+   "assistant": "那就好！有什麼想跟我分享的事嗎？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "803eb540-77a4-4054-9df1-ae4c30f49256",
+   "ms": 1687
+  }
+ ]
+}
