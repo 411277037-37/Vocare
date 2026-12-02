@@ -603,3 +603,42 @@ def test_safety_state_is_per_senior_survives_new_connections_and_keeps_no_words(
         with database.transaction(one_id) as connection:   # another senior's row cannot be written from here
             connection.raw.execute("INSERT INTO safety_states (id, category, severity, phase, started_at, last_event_at,"
                                    " updated_at, senior_id) VALUES (1,'physical','urgent','active','t','t','t',%s)", (two_id,))
+
+
+def test_a_health_reply_lists_each_article_once_in_the_answer_and_its_receipt(users):
+    # 「長輩要怎麼預防跌倒？」 listed one article three times and the reply cited it as [1][3] (2026-12-03).
+    from dataclasses import replace
+    from fastapi.testclient import TestClient
+    from app.agent.test_executor import _result
+    from app.integration.server import Registry, create_app
+    from app.llm.provider import ConversationHistory
+    database, (a, b) = users
+    template = _result()
+    def passage(source_id, title):
+        return replace(template, chunk=replace(template.chunk, source_id=source_id, title=title,
+                                               source_url=f'https://www.hpa.gov.tw/{source_id}'))
+    passages = (passage('hpa-20033', '預防長輩跌倒'), passage('hpa-20033', '預防長輩跌倒'),
+                passage('hpa-20033', '預防長輩跌倒'), passage('hpa-19872', '防跌五招'), passage('hpa-19872', '防跌五招'))
+    async def noop(): pass
+    class Session:
+        def __init__(self, memory):
+            self.history = ConversationHistory('test')
+            self.memory = SimpleNamespace(store=memory, shutdown=noop)
+            self.executor = SimpleNamespace(tools={})
+        async def respond(self, text, *, deliver, memory_turn_id):
+            deliver(SimpleNamespace(text='保持光線明亮、地面乾燥。[1][3] 每週規律運動。[4]', spoken_text='保持光線明亮、地面乾燥。每週規律運動。',
+                                    status='completed', route='health_education', sources=passages, tool_result=None))
+    async def factory(senior, memory):
+        memory.initialize()
+        return SimpleNamespace(session=Session(memory), groq=SimpleNamespace(close=noop))
+    token = 'integration-test-token-01234567890'
+    headers = {'Authorization': 'Bearer ' + token}
+    with TestClient(create_app(Registry(database, stack_factory=factory), token)) as client:
+        request = dict(senior_id=a, message='長輩要怎麼預防跌倒？', request_id=str(uuid4()))
+        answer = client.post('/respond', json=request, headers=headers).json()
+        assert answer['reply'] == '保持光線明亮、地面乾燥。[1] 每週規律運動。[2]'
+        assert answer['spoken_text'] == '保持光線明亮、地面乾燥。每週規律運動。'
+        assert [(s['number'], s['source_id'], s['title']) for s in answer['sources']] == [
+            (1, 'hpa-20033', '預防長輩跌倒'), (2, 'hpa-19872', '防跌五招')]
+        receipt = client.get('/receipts/' + request['request_id'], params={'senior_id': a}, headers=headers).json()
+        assert receipt['state'] == 'completed' and receipt['result'] == answer

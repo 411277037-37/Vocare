@@ -423,8 +423,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "3f8c8c99bcac6aa3ebe934ab55dc8dab8edd5f26d20bf9bca5dc802de606811d",
-      "bytes": 45193
+      "sha256": "35537924c945677552b775c2251e7417818b3d87f36810d5b92610987dd9fdb2",
+      "bytes": 45438
     },
     {
       "path": "app/llm/__init__.py",
@@ -603,8 +603,8 @@
     },
     {
       "path": "app/rag/context.py",
-      "sha256": "a80e5048a300e495c8b0fb100b8dc1e3a7df3450e5ac115c1a8b6ed44b102863",
-      "bytes": 20531
+      "sha256": "cc62fa17d9b57cbf28cf8530025f9c86a6019ce3d345a04b582e7e5be074defe",
+      "bytes": 22683
     },
     {
       "path": "app/rag/corpus.py",
@@ -2492,6 +2492,11 @@
       "bytes": 9814
     },
     {
+      "path": "tests/test_rag_source_merge.py",
+      "sha256": "6a0ecfa90238a6ff4577dc14c06a31fd85469f6495820a297cc52cee1a281661",
+      "bytes": 3078
+    },
+    {
       "path": "tests/test_rag_window_fallback.py",
       "sha256": "183a08f7c8c74553fca2075b77760da5db6e7a8d6589b9ca732c57a08558383b",
       "bytes": 11156
@@ -2728,8 +2733,8 @@
     },
     {
       "path": "tests/test_vocare_integration.py",
-      "sha256": "0bbf512de7efcd85897e156a26bc5f6763d05bf14f66c7cf03b6a87596aea271",
-      "bytes": 39848
+      "sha256": "2d88594e49a84f0f08bed5d79532d8969b66bf83c12e7793f96a01438e742268",
+      "bytes": 42562
     },
     {
       "path": "tests/test_voice_clone_day04.py",

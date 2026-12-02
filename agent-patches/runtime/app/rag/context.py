@@ -321,6 +321,47 @@ def ensure_visual_citations(display_text: str, *, source_count: int) -> str:
     return f"{text}\n\n參考來源：{markers}"
 
 
+# Citations next to each other on one line ("[1][3]", "[1] [3]", "【1】【3】"); a line break ends the run.
+_CITATION_RUN = re.compile(rf"{_CITATION_TOKEN}(?:[ \t]*{_CITATION_TOKEN})*")
+
+
+def merge_sources_by_article(display_text: str, sources) -> tuple[str, tuple[SearchResult, ...]]:
+    """Show each article once: the passages of one article share the number of its first passage.
+
+    The model cites passages, but a reader sees articles. 「長輩要怎麼預防跌倒？」 listed one 國健署 article three
+    times and another twice, and the reply's 「[1][3]」 named the same article twice (2026-12-03). Only for showing
+    the reply: the checks before this point bind each number to its passage. Numbers follow the source list, a
+    number repeated within one run of citations is kept once, and a number outside the list changes nothing.
+    """
+    sources = tuple(sources)
+    article_number: dict[str, int] = {}
+    articles: list[SearchResult] = []
+    renumbered: dict[int, int] = {}
+    for index, result in enumerate(sources, 1):
+        key = result.chunk.source_id or result.chunk.source_url or result.chunk.title
+        if key not in article_number:
+            articles.append(result)
+            article_number[key] = len(articles)
+        renumbered[index] = article_number[key]
+    if len(articles) == len(sources):
+        return display_text, sources
+    for token in _NUMBERED_CITATION.finditer(display_text):
+        if int(token.group(1) or token.group(2)) not in renumbered or re.search(r"[+-]", token.group(0)):
+            return display_text, sources  # never relabel a claim with a number the list does not have
+
+    def merge(run: re.Match) -> str:
+        numbers: list[int] = []
+        marks: list[str] = []
+        for token in _NUMBERED_CITATION.finditer(run.group(0)):
+            number = renumbered[int(token.group(1) or token.group(2))]
+            if number not in numbers:
+                numbers.append(number)
+                marks.append(f"【{number}】" if token.group(2) else f"[{number}]")
+        return "".join(marks)
+
+    return _CITATION_RUN.sub(merge, display_text), tuple(articles)
+
+
 def build_rag_messages(
     question: str,
     results: list[SearchResult],
