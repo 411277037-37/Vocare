@@ -1,0 +1,193 @@
+{
+ "nature": "synthetic memories; AI-written queries; AI judge for replies",
+ "sets": {
+  "dev": {
+   "211": {
+    "n": 376,
+    "A": {
+     "included": {
+      "k": 227,
+      "n": 376,
+      "p": 0.6037234042553191,
+      "lower": 0.5534745568773302,
+      "upper": 0.6518742753490653,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.1927404718693285,
+     "ms_p50": 13.966,
+     "ms_p95": 18.586
+    },
+    "B": {
+     "included": {
+      "k": 308,
+      "n": 376,
+      "p": 0.8191489361702128,
+      "lower": 0.7770799977478375,
+      "upper": 0.8547625629487638,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.05517241379310345,
+     "ms_p50": 13.803,
+     "ms_p95": 18.426
+    },
+    "C": {
+     "included": {
+      "k": 305,
+      "n": 376,
+      "p": 0.8111702127659575,
+      "lower": 0.7685391732103302,
+      "upper": 0.8475073234688562,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.9637023593466425,
+     "ms_p50": 13.894,
+     "ms_p95": 18.521
+    },
+    "B_vs_A": {
+     "a_only": 81,
+     "b_only": 0,
+     "discordant": 81,
+     "p_value": 8.271806125530277e-25,
+     "diff": 0.2154255319148936,
+     "method": "exact McNemar"
+    },
+    "C_vs_A": {
+     "a_only": 81,
+     "b_only": 3,
+     "discordant": 84,
+     "p_value": 1.0221367431741194e-20,
+     "diff": 0.2074468085106383,
+     "method": "exact McNemar"
+    },
+    "retrieved": 359
+   },
+   "1000": {
+    "n": 376,
+    "A": {
+     "included": {
+      "k": 185,
+      "n": 376,
+      "p": 0.4920212765957447,
+      "lower": 0.44182579977407144,
+      "upper": 0.5423781362085135,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.03012704174228675,
+     "ms_p50": 33.684,
+     "ms_p95": 38.847
+    },
+    "B": {
+     "included": {
+      "k": 290,
+      "n": 376,
+      "p": 0.7712765957446809,
+      "lower": 0.7262056992212664,
+      "upper": 0.8108604773708448,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.03012704174228675,
+     "ms_p50": 33.283,
+     "ms_p95": 38.286
+    },
+    "C": {
+     "included": {
+      "k": 290,
+      "n": 376,
+      "p": 0.7712765957446809,
+      "lower": 0.7262056992212664,
+      "upper": 0.8108604773708448,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.961524500907441,
+     "ms_p50": 33.814,
+     "ms_p95": 38.838
+    },
+    "B_vs_A": {
+     "a_only": 107,
+     "b_only": 2,
+     "discordant": 109,
+     "p_value": 1.8476601514473386e-29,
+     "diff": 0.27925531914893614,
+     "method": "exact McNemar"
+    },
+    "C_vs_A": {
+     "a_only": 107,
+     "b_only": 2,
+     "discordant": 109,
+     "p_value": 1.8476601514473386e-29,
+     "diff": 0.27925531914893614,
+     "method": "exact McNemar"
+    },
+    "retrieved": 344
+   },
+   "5000": {
+    "n": 376,
+    "A": {
+     "included": {
+      "k": 179,
+      "n": 376,
+      "p": 0.47606382978723405,
+      "lower": 0.4260804655506303,
+      "upper": 0.5265313423971246,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.017543859649122806,
+     "ms_p50": 123.707,
+     "ms_p95": 170.82
+    },
+    "B": {
+     "included": {
+      "k": 279,
+      "n": 376,
+      "p": 0.7420212765957447,
+      "lower": 0.695506182310288,
+      "upper": 0.7836410928846346,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.018451300665456746,
+     "ms_p50": 120.716,
+     "ms_p95": 167.627
+    },
+    "C": {
+     "included": {
+      "k": 280,
+      "n": 376,
+      "p": 0.7446808510638298,
+      "lower": 0.6982861360112309,
+      "upper": 0.7861264938561634,
+      "method": "wilson"
+     },
+     "expired_in_context": 0,
+     "pinned_kept_rate": 0.9591651542649727,
+     "ms_p50": 123.557,
+     "ms_p95": 170.451
+    },
+    "B_vs_A": {
+     "a_only": 100,
+     "b_only": 0,
+     "discordant": 100,
+     "p_value": 1.5777218104420236e-30,
+     "diff": 0.26595744680851063,
+     "method": "exact McNemar"
+    },
+    "C_vs_A": {
+     "a_only": 102,
+     "b_only": 1,
+     "discordant": 103,
+     "p_value": 2.0510383535746307e-29,
+     "diff": 0.26861702127659576,
+     "method": "exact McNemar"
+    },
+    "retrieved": 327
+   }
+  }
+ }
+}
