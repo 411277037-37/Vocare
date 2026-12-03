@@ -16,6 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
+from matplotlib.ticker import NullFormatter, NullLocator  # noqa: E402
 from scipy import stats as st  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -50,6 +51,17 @@ def save(fig, name):
     print("figure", name)
 
 
+def plain_log_x(ax, sizes):
+    ax.set_xscale("log")
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_xticks(sizes, [f"{n:,}" for n in sizes])
+
+
+def pfmt(p):
+    return "p<0.0001" if p < 1e-4 else f"p={p:.4f}"
+
+
 def note(fig, text):
     fig.text(0.01, -0.02, text, fontsize=8.5, color=TEXT2, ha="left", va="top")
 
@@ -74,8 +86,7 @@ def memory():
                 ax.fill_between(sizes, lo, hi, color=color, alpha=0.12, lw=0)
                 ax.annotate(f"{label} {est[-1]:.1%}", (sizes[-1], est[-1]), xytext=(6, 0), textcoords="offset points",
                             va="center", fontsize=9, color=TEXT)
-    ax.set_xscale("log")
-    ax.set_xticks(sizes, [f"{n:,}" for n in sizes])
+    plain_log_x(ax, sizes)
     ax.set_ylim(0.55, 1.0)
     ax.set_xlabel("記憶筆數（巢狀，同一組 175 筆核心記憶）")
     ax.set_ylabel("正向查詢命中率（285 題）")
@@ -94,8 +105,7 @@ def memory():
         ax.plot(sizes, values, color=color, linestyle=style, marker="o", ms=5)
         ax.annotate(f"{label} {values[-1]:.0%}", (sizes[-1], values[-1]), xytext=(6, 0), textcoords="offset points",
                     va="center", fontsize=8.5, color=TEXT)
-    ax.set_xscale("log")
-    ax.set_xticks(sizes, [f"{n:,}" for n in sizes])
+    plain_log_x(ax, sizes)
     ax.set_ylim(-0.03, 1.0)
     ax.set_xlabel("記憶筆數")
     ax.set_ylabel("比例")
@@ -115,9 +125,8 @@ def memory():
         ax.plot(sizes, est, color=ORANGE, linestyle=style, marker="s", ms=5)
         ax.annotate(f"{label} {est[-1]:.0f} ms", (sizes[-1], est[-1]), xytext=(6, 0), textcoords="offset points",
                     va="center", fontsize=9, color=TEXT)
-    ax.set_xscale("log")
+    plain_log_x(ax, sizes)
     ax.set_yscale("log")
-    ax.set_xticks(sizes, [f"{n:,}" for n in sizes])
     ax.set_xlabel("記憶筆數")
     ax.set_ylabel("毫秒（對數）")
     ax.set_title("記憶量與檢索延遲（E5-small，MPS）")
@@ -149,9 +158,10 @@ def carescore():
         ax.plot([d["lower"], d["upper"]], [yi, yi], color=color, lw=2)
         ax.plot(d["estimate"], yi, "o", color=color, ms=7)
         p = s[name]["vs_full"]["mcnemar"]["p_value"]
-        ax.annotate(f"{d['estimate']:+.3f}" + (f"  p={p:.4f}" if p < 0.05 else ""), (max(d["upper"], d["estimate"]), yi),
-                    xytext=(6, 0), textcoords="offset points", va="center", fontsize=8.5, color=TEXT)
+        ax.text(0.006, yi, f"{d['estimate']:+.3f}" + (f"  {pfmt(p)}" if p < 0.05 else ""), va="center", fontsize=8.5,
+                color=TEXT)
     ax.axvline(0, color=TEXT2, lw=1)
+    ax.set_xlim(-0.2, 0.075)
     ax.set_yticks(y, [LABEL[n] for n in names])
     ax.set_xlabel("輪次正確率差（減完整版；95% 群集 bootstrap CI）")
     ax.set_title("消融：與完整版的配對差")
@@ -189,8 +199,8 @@ def carescore():
     ax.set_xticks(range(len(cats)), [f"{cat_label[c]}\n(n={s['full']['by_category'][c]['n']})" for c in cats], fontsize=9)
     ax.set_ylabel("該類輪次正確率")
     ax.set_ylim(0, 1.05)
-    ax.set_title("CareScore 各類關懷情境的正確率")
-    ax.legend(ncol=4, loc="lower left", fontsize=9)
+    ax.set_title("CareScore 各類關懷情境的正確率", pad=34)
+    ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=9)
     ax.grid(axis="x", visible=False)
     note(fig, "「應觸發」類所有設定都只有 23/29：6 種換句話說的關懷記憶沒有被關鍵字主題辨識為候選（見 02_CARESCORE_ABLATION.md 第 4 節）。")
     fig.tight_layout()
@@ -259,13 +269,21 @@ def linucb():
     ax.set_title("α 敏感度（所有情境平均）")
     ax = axes[1]
     per = alpha["per_profile"]
+    labels = []
     for profile, entry in per.items():
         ys = [entry["means"][str(a)] - entry["means"]["0.7"] for a in alphas]
         flat = entry["flat_0.3_to_1.0"]
         ax.plot(alphas, ys, color=GRAY if flat else ORANGE, alpha=0.6 if flat else 0.9, lw=1.2)
         if not flat:
-            ax.annotate(profile, (alphas[-1], ys[-1]), xytext=(4, 0), textcoords="offset points", fontsize=7.5,
-                        color=TEXT, va="center")
+            labels.append([ys[-1], ys[-1], profile])
+    labels.sort()
+    gap = 0.0035
+    for i in range(1, len(labels)):  # push label positions apart; leader lines keep them attached
+        labels[i][1] = max(labels[i][1], labels[i - 1][1] + gap)
+    for y_line, y_text, profile in labels:
+        ax.annotate(profile, (alphas[-1], y_line), xytext=(alphas[-1] + 0.12, y_text), fontsize=7.5, color=TEXT,
+                    va="center", arrowprops={"arrowstyle": "-", "color": TEXT2, "lw": 0.6})
+    ax.set_xlim(0, 2.75)
     ax.axhline(0, color=TEXT2, lw=1)
     ax.set_xlabel("α")
     ax.set_ylabel("平均回饋差（減 α=0.7）")
@@ -288,7 +306,8 @@ def linucb():
         ax.set_title(title)
         ax.set_xlabel("互動次數")
     axes[0].set_ylabel("每次互動的平均遺憾（越低越好；60 次移動平均）")
-    axes[0].legend(fontsize=8.5, loc="upper right")
+    handles, names = axes[0].get_legend_handles_labels()
+    fig.legend(handles, names, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=9)
     ad = summary["H3.3_extensions"]
     note(fig, "適應次數中位數（反轉後最近 50 次最佳率 ≥ 0.75 並維持 100 次；上限 500）："
          f"LinUCB {ad['dlinucb']['adaptation']['reversal_abrupt']['linucb_median']:.0f}、"
@@ -367,13 +386,13 @@ def rag():
         ax.bar(xs, values, width=width - 0.04, color=color, label=label)
         ax.errorbar(xs, values, yerr=[[v - l for v, l in zip(values, lo)], [h - v for v, h in zip(values, hi)]],
                     fmt="none", ecolor=TEXT2, lw=1, capsize=3)
-        for x, value, (m, _) in zip(xs, values, metrics):
-            ax.text(x, value + 0.02, f"{r[corpus][m]['k']}/{r[corpus][m]['n']}", ha="center", fontsize=8, color=TEXT)
+        for x, top, (m, _) in zip(xs, hi, metrics):
+            ax.text(x, top + 0.02, f"{r[corpus][m]['k']}/{r[corpus][m]['n']}", ha="center", fontsize=8, color=TEXT)
     ax.set_xticks(range(len(metrics)), [label for _, label in metrics], fontsize=9)
-    ax.set_ylim(0, 1.12)
+    ax.set_ylim(0, 1.18)
     ax.set_ylabel("比例（Wilson 95% CI）")
     ax.set_title("衛教 RAG 獨立題庫（115 題）：Demo 管線在兩種語料上")
-    ax.legend(fontsize=9, loc="upper right")
+    ax.legend(fontsize=9, loc="upper left")
     ax.grid(axis="x", visible=False)
     note(fig, "題目由 qwen3.6-27b 撰寫、金標與評審由 gpt-oss-120b（AI 金標、AI 評審，無醫療審查）。金標以 104 篇判斷；v8-limited 只含其中 42 篇。")
     fig.tight_layout()

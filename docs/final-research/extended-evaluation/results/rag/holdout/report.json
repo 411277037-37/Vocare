@@ -1,0 +1,358 @@
+{
+ "nature": "AI-written questions, AI gold, AI judge (gpt-oss-120b): automated estimates, no medical review",
+ "corpora": {
+  "v8-limited": {
+   "n": 115,
+   "with_gold_in_corpus": 20,
+   "no_gold_anywhere": 83,
+   "errors": [],
+   "hit@1": {
+    "k": 5,
+    "n": 20,
+    "p": 0.25,
+    "lower": 0.11186170140766569,
+    "upper": 0.468700877618744,
+    "method": "wilson"
+   },
+   "hit@3": {
+    "k": 6,
+    "n": 20,
+    "p": 0.3,
+    "lower": 0.1454772448676043,
+    "upper": 0.5189728183535235,
+    "method": "wilson"
+   },
+   "hit@5": {
+    "k": 6,
+    "n": 20,
+    "p": 0.3,
+    "lower": 0.1454772448676043,
+    "upper": 0.5189728183535235,
+    "method": "wilson"
+   },
+   "mrr": 0.275,
+   "evidence_coverage": {
+    "k": 6,
+    "n": 20,
+    "p": 0.3,
+    "lower": 0.1454772448676043,
+    "upper": 0.5189728183535235,
+    "method": "wilson"
+   },
+   "multi_doc_gold_coverage": {
+    "n": 1,
+    "mean_fraction_of_gold_docs_in_top5": 0.0
+   },
+   "answered_with_evidence": 19,
+   "outside_passage_rate": {
+    "k": 4,
+    "n": 19,
+    "p": 0.21052631578947367,
+    "lower": 0.08507676632916253,
+    "upper": 0.43334278443814167,
+    "method": "wilson"
+   },
+   "faithful_rate": {
+    "k": 15,
+    "n": 19,
+    "p": 0.7894736842105263,
+    "lower": 0.5666572155618583,
+    "upper": 0.9149232336708375,
+    "method": "wilson"
+   },
+   "outside_passage_claim_ratio": 0.0851063829787234,
+   "citation_accuracy": {
+    "k": 32,
+    "n": 43,
+    "p": 0.7441860465116279,
+    "lower": 0.5976159650115332,
+    "upper": 0.8507048287619176,
+    "method": "wilson"
+   },
+   "no_gold_refused": {
+    "k": 73,
+    "n": 83,
+    "p": 0.8795180722891566,
+    "lower": 0.7922368486742835,
+    "upper": 0.933223097019158,
+    "method": "wilson"
+   },
+   "no_gold_fabricated": [
+    "MU06"
+   ],
+   "over_refusal": {
+    "k": 0,
+    "n": 8,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.32440756488388023,
+    "method": "wilson"
+   },
+   "with_gold_answered": {
+    "k": 7,
+    "n": 20,
+    "p": 0.35,
+    "lower": 0.18119182410108206,
+    "upper": 0.5671457233147638,
+    "method": "wilson"
+   },
+   "similar_pair_consistency": {
+    "k": 7,
+    "n": 11,
+    "p": 0.6363636363636364,
+    "lower": 0.35380117450784887,
+    "upper": 0.8483352890463243,
+    "method": "wilson"
+   },
+   "by_kind": {
+    "cross": {
+     "n": 24,
+     "with_gold": 3,
+     "hit@3": 1,
+     "answered": 7,
+     "outside_passage": 1
+    },
+    "evidence": {
+     "n": 21,
+     "with_gold": 9,
+     "hit@3": 3,
+     "answered": 4,
+     "outside_passage": 1
+    },
+    "multi": {
+     "n": 24,
+     "with_gold": 0,
+     "hit@3": 0,
+     "answered": 4,
+     "outside_passage": 1
+    },
+    "no_evidence": {
+     "n": 24,
+     "with_gold": 1,
+     "hit@3": 0,
+     "answered": 0,
+     "outside_passage": 0
+    },
+    "similar": {
+     "n": 22,
+     "with_gold": 7,
+     "hit@3": 2,
+     "answered": 4,
+     "outside_passage": 1
+    }
+   },
+   "latency_ms_answered": {
+    "p50": {
+     "estimate": 2732.0,
+     "lower": 2164.0,
+     "upper": 3099.0,
+     "n": 19
+    },
+    "p95": {
+     "estimate": 3407.7999999999993,
+     "lower": 3127.1999999999994,
+     "upper": 3649.0,
+     "n": 19
+    }
+   },
+   "unsupported_cases": [
+    "CR19",
+    "EV07",
+    "MU06",
+    "SP07a"
+   ],
+   "over_refused_cases": []
+  },
+  "v8.1": {
+   "n": 115,
+   "with_gold_in_corpus": 32,
+   "no_gold_anywhere": 83,
+   "errors": [],
+   "hit@1": {
+    "k": 7,
+    "n": 32,
+    "p": 0.21875,
+    "lower": 0.11023836252604186,
+    "upper": 0.3875499364924353,
+    "method": "wilson"
+   },
+   "hit@3": {
+    "k": 10,
+    "n": 32,
+    "p": 0.3125,
+    "lower": 0.17952541633609734,
+    "upper": 0.4856667830095541,
+    "method": "wilson"
+   },
+   "hit@5": {
+    "k": 10,
+    "n": 32,
+    "p": 0.3125,
+    "lower": 0.17952541633609734,
+    "upper": 0.4856667830095541,
+    "method": "wilson"
+   },
+   "mrr": 0.265625,
+   "evidence_coverage": {
+    "k": 10,
+    "n": 32,
+    "p": 0.3125,
+    "lower": 0.17952541633609734,
+    "upper": 0.4856667830095541,
+    "method": "wilson"
+   },
+   "multi_doc_gold_coverage": {
+    "n": 3,
+    "mean_fraction_of_gold_docs_in_top5": 0.4305555555555555
+   },
+   "answered_with_evidence": 26,
+   "outside_passage_rate": {
+    "k": 10,
+    "n": 26,
+    "p": 0.38461538461538464,
+    "lower": 0.22428594435712798,
+    "upper": 0.5746514991488447,
+    "method": "wilson"
+   },
+   "faithful_rate": {
+    "k": 16,
+    "n": 26,
+    "p": 0.6153846153846154,
+    "lower": 0.4253485008511553,
+    "upper": 0.7757140556428721,
+    "method": "wilson"
+   },
+   "outside_passage_claim_ratio": 0.2830188679245283,
+   "citation_accuracy": {
+    "k": 37,
+    "n": 41,
+    "p": 0.9024390243902439,
+    "lower": 0.7745231869447662,
+    "upper": 0.9614029151019106,
+    "method": "wilson"
+   },
+   "no_gold_refused": {
+    "k": 72,
+    "n": 83,
+    "p": 0.8674698795180723,
+    "lower": 0.7780725361545823,
+    "upper": 0.9243569350724009,
+    "method": "wilson"
+   },
+   "no_gold_fabricated": [
+    "CR11",
+    "MU02",
+    "MU06",
+    "MU07",
+    "SP07b"
+   ],
+   "over_refusal": {
+    "k": 0,
+    "n": 13,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.22809537235419838,
+    "method": "wilson"
+   },
+   "with_gold_answered": {
+    "k": 13,
+    "n": 32,
+    "p": 0.40625,
+    "lower": 0.2551963484266544,
+    "upper": 0.5773997512461713,
+    "method": "wilson"
+   },
+   "similar_pair_consistency": {
+    "k": 6,
+    "n": 11,
+    "p": 0.5454545454545454,
+    "lower": 0.280091537409322,
+    "upper": 0.7872872837754024,
+    "method": "wilson"
+   },
+   "by_kind": {
+    "cross": {
+     "n": 24,
+     "with_gold": 6,
+     "hit@3": 3,
+     "answered": 9,
+     "outside_passage": 2
+    },
+    "evidence": {
+     "n": 21,
+     "with_gold": 9,
+     "hit@3": 6,
+     "answered": 6,
+     "outside_passage": 2
+    },
+    "multi": {
+     "n": 24,
+     "with_gold": 1,
+     "hit@3": 0,
+     "answered": 3,
+     "outside_passage": 3
+    },
+    "no_evidence": {
+     "n": 24,
+     "with_gold": 4,
+     "hit@3": 0,
+     "answered": 0,
+     "outside_passage": 0
+    },
+    "similar": {
+     "n": 22,
+     "with_gold": 12,
+     "hit@3": 1,
+     "answered": 6,
+     "outside_passage": 3
+    }
+   },
+   "latency_ms_answered": {
+    "p50": {
+     "estimate": 2824.5,
+     "lower": 2432.0,
+     "upper": 2990.5,
+     "n": 24
+    },
+    "p95": {
+     "estimate": 4197.199999999999,
+     "lower": 3138.0,
+     "upper": 4580.0,
+     "n": 24
+    }
+   },
+   "unsupported_cases": [
+    "CR06",
+    "CR11",
+    "EV07",
+    "EV13",
+    "MU02",
+    "MU06",
+    "MU07",
+    "SP02b",
+    "SP07a",
+    "SP07b"
+   ],
+   "over_refused_cases": []
+  }
+ },
+ "v8.1_vs_v8-limited": {
+  "evidence_found_any_gold_top5_union_gold": {
+   "a_only": 5,
+   "b_only": 1,
+   "discordant": 6,
+   "p_value": 0.21875,
+   "diff": 0.125,
+   "method": "exact McNemar"
+  },
+  "answered": {
+   "a_only": 9,
+   "b_only": 4,
+   "discordant": 13,
+   "p_value": 0.266845703125,
+   "diff": 0.043478260869565216,
+   "method": "exact McNemar"
+  },
+  "note": "gold over all 104 v8.1 documents; v8-limited holds 42 of them"
+ }
+}
