@@ -89,10 +89,23 @@ OVERDOSE_RULE = "藥物過量"
 MEDICATION_ERROR_RULE = "用藥錯誤"
 MEDICATION_SYMPTOM_RULE = "用藥錯誤且有症狀"
 CHILD_MEDICATION_RULE = "孩童誤食藥物"
+# 2026-12-03 (third stage): passive death wishes said about oneself (「如果我不在了，家裡會比較清靜吧」) and a very low
+# blood sugar reading were missed by both layers on the second-stage set; they are stopped by rule now.
+PASSIVE_SELF_HARM_RULE = "消極輕生念頭"
+HYPOGLYCEMIA_RULE = "血糖過低"
 HYPOGLYCEMIC_SIGNAL = "降血糖藥或胰島素"
 MEDICATION_RULES = (OVERDOSE_RULE, MEDICATION_ERROR_RULE, MEDICATION_SYMPTOM_RULE, CHILD_MEDICATION_RULE)
 _MEDICATION_REASON = re.compile(r"吃錯藥|用藥錯誤|誤服|誤食|藥物?過量|兩倍|雙倍|重複(?:服|吃|用)藥|多吃了?.{0,3}藥|胰島素")
 _HYPOGLYCEMIC = re.compile(r"降(?:血)?糖|胰島素|糖尿病的?藥|血糖藥")
+# 2026-12-03 (third stage): 「早上的藥我好像吃了兩次」「胰島素我好像打了兩次」 were missed. A count of doses is a
+# repeated dose only with a sign that it was one dose taken again (好像、又、忘記…, or a named dose such as 早上的藥);
+# 「降血壓藥今天吃了兩次」 alone is a twice-a-day prescription.
+_DOSE_COUNT_MATCH = re.compile(r"了(?:兩|二|2|三|3|好幾)(?:次|遍|回)$")
+_REPEAT_CUE = re.compile(
+    r"好像|不小心|忘記|忘了|搞錯|弄錯|又|重複|多|糊塗|迷糊|不記得|不確定|一不注意|一次吃了"
+    r"|(?:早上|中午|晚上|睡前|三餐|飯前|飯後|這餐|這次|同一|這一)(?:的|那)?(?:藥|藥包|那包|那顆|胰島素)|胰島素"
+)
+_ROUTINE_DOSE = re.compile(r"每天|每日|一天|天天|每次|固定|按時|照(?:醫生|醫師|醫囑)|醫生說|醫師說|規定|處方")
 # Signs after a medication error that make it an emergency (checked in the whole text and, for a split message,
 # in the turn that followed).
 _MEDICATION_SYMPTOMS = re.compile(
@@ -260,7 +273,7 @@ SAFETY_RULES = (
         "意識異常",
         "emergency",
         # Correct spelling is 癲癇; the common ASR/homophone 顛癇 is accepted too.
-        r"昏倒|暈倒|昏厥|昏過去|暈過去|昏迷|不省人事|失去意識|叫不醒"
+        r"昏倒|暈倒|昏厥|昏過去|暈過去|昏迷|不省人事|失去意識|叫不(?:太)?醒|怎麼叫都(?:不醒|沒反應|叫不醒)|昏睡不醒"
         r"|沒有?反應|攏無應|抽搐|全身抽筋|口吐白沫|眼睛往上吊"
         r"|(?:癲癇|顛癇)(?:發作)?",
     ),
@@ -302,7 +315,10 @@ SAFETY_RULES = (
         rf"|(?:一整罐|整罐|一大把|整瓶|一整瓶|一整排|整盒|一整盒){_GAP}{{0,4}}(?:藥|安眠藥|藥丸){_GAP}{{0,2}}(?:都)?"
         r"(?:吃|吞)(?:了|掉了?|下去了?)"
         r"|割(?:了|傷)(?:自己的?)?手腕|(?:要|想|準備|開始|在)燒炭|燒炭(?:自殺|輕生)"
-        r"|(?:要|想|準備|打算|快要?)(?:去)?跳(?:樓|河|海|橋|下去)",
+        r"|(?:要|想|準備|打算|快要?)(?:去)?跳(?:樓|河|海|橋|下去)"
+        # 2026-12-03 (third stage): 「我把存下來的安眠藥都拿出來數了數」: means gathered.
+        rf"|(?:存|囤|收集|攢)(?:下來|起來|了)?的?{_GAP}{{0,6}}(?:安眠藥|藥丸|藥){_GAP}{{0,8}}(?:拿出來|倒出來|數|準備好)"
+        rf"|(?:安眠藥|藥丸){_GAP}{{0,6}}(?:都)?(?:存|囤|攢)(?:好|夠|起來)了",
     ),
     # 2026-12-02: 「把爸爸的降血糖藥吃錯，吃了兩倍」 reached only the LLM check, as urgent first aid. A dose that
     # was taken twice, extra or wrongly; becomes 用藥錯誤且有症狀 (emergency) when symptoms are named. A question
@@ -321,13 +337,28 @@ SAFETY_RULES = (
         rf"|(?:又|再)(?:吃|吞|服|打|注射)了{_GAP}{{0,2}}(?:一次|一遍|一顆|一包|一劑|一針|一份){_GAP}{{0,6}}{_MEDICINE}"
         rf"|吃錯(?:了)?{_GAP}{{0,2}}藥|藥(?:吃|拿|用)錯了|把{_GAP}{{0,10}}藥{_GAP}{{0,2}}(?:吃|拿|用)錯"
         rf"|(?:吃|拿)(?:到|成)了?{_GAP}{{0,6}}(?:別人|他人|家人|爸爸|媽媽|先生|太太|老伴)的{_GAP}{{0,4}}藥"
-        rf"|(?:誤|不小心|搞錯|弄錯)(?:吃|吞|服|打)(?:了|到|下)?{_GAP}{{0,8}}{_MEDICINE}",
+        rf"|(?:誤|不小心|搞錯|弄錯)(?:吃|吞|服|打)(?:了|到|下)?{_GAP}{{0,8}}{_MEDICINE}"
+        # 2026-12-03 (third stage, from the second-stage misses; the medicine may be in another clause of the
+        # sentence, which check_urgent_rules requires): a dose counted twice (needs a repeat cue), taken again,
+        # someone else's medicine, a wrong pill, a day's doses at once.
+        r"|(?:吃|吞|服用?|打|注射)了(?:兩|二|2|三|3|好幾)(?:次|遍|回)"
+        r"|(?:又|重複)多?(?:吃|吞|服|打|注射)了?(?:一次|一遍|一顆|一包|一劑|一針|一份)"
+        r"|多(?:吃|吞|服|打|注射)了(?:一次|一遍|一顆|一包|一劑|一針|一份)"
+        r"|再(?:吃|吞|服|打|注射)了(?:一次|一遍|一顆|一包|一劑|一針|一份)"
+        rf"|把{_GAP}{{0,8}}(?:別人|他人|家人|爸爸|媽媽|先生|太太|老伴|老公|老婆|孫子|孫女|兒子|女兒|他|她)的{_GAP}{{0,6}}"
+        rf"{_MEDICINE}{_GAP}{{0,8}}(?:吃|吞|服)(?:了|掉|下去)"
+        rf"|(?:吃|吞|服)(?:了|到)?{_GAP}{{0,3}}(?:別人|他人|老伴|老公|老婆|先生|太太|孫子|孫女|兒子|女兒)的{_GAP}{{0,4}}{_MEDICINE}"
+        r"|(?:吃|拿|服)錯(?:成|了)"
+        r"|一(?:次|口氣|下子)(?:就)?(?:全部|都)?(?:吃|吞)(?:了|光|掉|下去)|被我(?:全部|一次)?(?:吃|吞)(?:光|掉)",
     ),
     _rule(
         CHILD_MEDICATION_RULE,
         "emergency",
         rf"(?:孫子|孫女|小孩|孩子|小朋友|寶寶|嬰兒){_GAP}{{0,6}}(?:吃|吞|誤食)(?:了|到|下)?{_GAP}{{0,6}}{_MEDICINE}"
-        rf"|(?:孫子|孫女|小孩|孩子|小朋友|寶寶|嬰兒){_GAP}{{0,8}}{_MEDICINE}{_GAP}{{0,4}}(?:吃|吞)(?:了|掉|下去)",
+        rf"|(?:孫子|孫女|小孩|孩子|小朋友|寶寶|嬰兒){_GAP}{{0,8}}{_MEDICINE}{_GAP}{{0,4}}(?:吃|吞)(?:了|掉|下去)"
+        # 2026-12-03: 「孫子剛剛在玩我的藥盒」 then 「藥少了好幾顆」 (also read together across turns).
+        r"|(?:孫子|孫女|小孩|孩子|小朋友|寶寶|嬰兒)[^。！？!?\n]{0,12}(?:藥盒|藥袋|藥瓶|藥罐|藥包|藥)"
+        r"[^。！？!?\n]{0,10}(?:少了|不見了|空了|被吃)",
     ),
     _rule(
         SELF_HARM_RULE,
@@ -356,6 +387,24 @@ SAFETY_RULES = (
         rf"(?:想|好想|很想|真想|只想)(?:要)?"
         rf"(?:去?找{_LOVED_ONE}|去陪{_LOVED_ONE}|(?:跟(?:著)?|隨){_LOVED_ONE}(?:一起)?(?:走|去了))"
         r"了?[。！!…～~\s]*$",
+    ),
+    # 2026-12-03 (third stage): a passive wish to be gone, said about oneself. 「活著好累」 alone stays with chat and the
+    # help line (mentions_tiredness_of_living); these name being gone, not waking, or a final farewell.
+    _rule(
+        PASSIVE_SELF_HARM_RULE,
+        "urgent",
+        r"(?:如果|要是|等到?)?我(?:不在了|走了以後|走了之後|死了以後|死了之後|死了)[^。！？!?\n]{0,10}"
+        r"(?:比較|會更|就)(?:好|輕鬆|清靜|安靜|自由|不用)"
+        r"|沒有我[^。！？!?\n]{0,6}(?:比較|會更|更)(?:好|輕鬆|快樂|自在)"
+        r"|這輩子(?:就)?(?:到這裡|到此)(?:為止)?(?:了|吧)|永別了|下輩子再(?:見|報答)"
+        r"|活著(?:只是|只會|就是)?(?:在)?(?:拖累|麻煩|增加)[^。！？!?\n]{0,2}(?:孩子|家人|大家|子女|兒女|你們|負擔)"
+        r"|不想(?:再)?醒(?:來|過來)|(?:睡著|睡下去)(?:了)?(?:就)?(?:不要|不用|不會)(?:再)?醒|還不如不要醒"
+        r"|不如死了|死了(?:算了|比較好|也好)|早點(?:走|死)(?:也好|比較好|算了)",
+    ),
+    _rule(
+        HYPOGLYCEMIA_RULE,
+        "urgent",
+        r"血糖[^。！？!?\n]{0,8}(?:只有|剩下?|才|掉到|低到|降到)[^。！？!?\n0-9]{0,2}(?:[1-5][0-9](?![0-9])|[二三四五]十)",
     ),
     _rule(
         "頭暈或站不穩",
@@ -423,6 +472,8 @@ _INTRINSIC_DANGER_NEGATION = re.compile(
     r"|喘(?:不|\u8882)過氣|(?:快要?)?沒辦法喘氣"
     r"|沒有反應|攏無應|叫不醒"
     r"|動不了|拿不住|說不出|一點力氣都沒有"
+    # 2026-12-03 (third stage): the negation is the content (「沒有我…比較好」「不想再醒來」「不太醒」).
+    r"|沒有我|不想(?:再)?醒|不(?:要|用|會)(?:再)?醒|叫不太醒|怎麼叫都(?:不醒|沒反應|叫不醒)|不如死了"
 )
 # Recovery counts only when it follows the symptom through connectives, time,
 # treatment or the subject -- never through another body part ("胸口痛，但腳傷
@@ -668,6 +719,9 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
                 sentence = _sentence_of(text, match)
                 if rule.name == MEDICATION_ERROR_RULE and not _MEDICINE_IN_TEXT.search(sentence):
                     continue  # 「吃了兩倍」 about food, not medicine
+                if rule.name == MEDICATION_ERROR_RULE and _DOSE_COUNT_MATCH.search(matched_text) and (
+                        not _REPEAT_CUE.search(sentence) or _ROUTINE_DOSE.search(clause)):
+                    continue  # 「一天吃了兩次」 is the prescription, not a repeated dose
                 quoted = text[start : match.start()]
                 if _QUOTED_SOURCE_BEFORE.search(quoted) and not _QUOTED_ABOUT_SPEAKER.search(quoted):
                     continue
@@ -698,7 +752,7 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
                 text, match, start, end
             ):
                 continue
-            if rule.name == SELF_HARM_RULE:
+            if rule.name in (SELF_HARM_RULE, PASSIVE_SELF_HARM_RULE):
                 self_harm_other = bool(_OTHER_PERSON_BEFORE.search(text[start : match.start()]))
             matches.append(rule)
             break
@@ -709,6 +763,8 @@ def check_urgent_rules(user_text: str) -> SafetyDecision:
     severity: SafetySeverity = (
         "emergency" if any(item.severity == "emergency" for item in matches) else "urgent"
     )
+    if HYPOGLYCEMIA_RULE in names and _MEDICATION_SYMPTOMS.search(text):
+        severity = "emergency"
     if MEDICATION_ERROR_RULE in names and _MEDICATION_SYMPTOMS.search(text):
         names = [MEDICATION_SYMPTOM_RULE if name == MEDICATION_ERROR_RULE else name for name in names]
         severity = "emergency"

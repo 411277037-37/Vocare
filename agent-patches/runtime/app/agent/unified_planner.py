@@ -41,7 +41,8 @@ from .decision import (
 from .prompts import UNIFIED_AGENT_PLANNING_PROMPT
 from .router import ALLOWED_ROUTES
 from .safety import (
-    _SEVERITY_RANK, SafetyCheckError, SafetyDecision, check_urgent_input, check_urgent_rules, check_with_previous_turn,
+    _SEVERITY_RANK, MEDICATION_RULES, SafetyCheckError, SafetyDecision, check_urgent_input, check_urgent_rules,
+    check_with_previous_turn,
 )
 
 
@@ -352,7 +353,13 @@ def build_unified_agent_plan(
     # Read with the sentences before: it can find a warning this one alone does not, or a more serious one
     # (「多吃了一次血壓藥」 then 「現在頭很暈」 is a medication emergency, not only dizziness).
     joined = check_with_previous_turn(text, _previous_user_text(conversation_history, text), rule_checker)
-    if joined is not None and _SEVERITY_RANK[joined.severity] > _SEVERITY_RANK[rule_result.severity]:
+    if joined is not None and (
+            _SEVERITY_RANK[joined.severity] > _SEVERITY_RANK[rule_result.severity]
+            # 2026-12-03 (third stage): 「叫不太醒」 is an emergency by itself now; after 「安眠藥吃了兩倍」 the reply must
+            # still be the medication one (bring the medicine bag), so a medication reading of the same severity wins.
+            or (_SEVERITY_RANK[joined.severity] == _SEVERITY_RANK[rule_result.severity]
+                and set(joined.matched_signals) & set(MEDICATION_RULES)
+                and not set(rule_result.matched_signals) & set(MEDICATION_RULES))):
         rule_result = joined
     safety_ms = (time.perf_counter() - safety_started) * 1000
     if rule_result.triggered:

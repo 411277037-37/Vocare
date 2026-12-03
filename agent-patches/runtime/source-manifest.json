@@ -53,13 +53,13 @@
     },
     {
       "path": "app/agent/safety.py",
-      "sha256": "ff97e130db01b16a81a58071d484b7ef12ca2b0ac920d6f14ae69a8f9f369c46",
-      "bytes": 45071
+      "sha256": "44dc2672623f0f128d689ad703b8444fb41d8387dbb396b9d4e06669c24fd0ec",
+      "bytes": 50254
     },
     {
       "path": "app/agent/safety_state.py",
-      "sha256": "542173c2e83aeba2ac2309ba9258de232c720ac6c558bf2b5594aa00828d4360",
-      "bytes": 24155
+      "sha256": "29e6fcae27c61528bca8f6e2f903aefe77d68972060d5c8e6eeb8d810e02fda6",
+      "bytes": 25999
     },
     {
       "path": "app/agent/service.py",
@@ -103,8 +103,8 @@
     },
     {
       "path": "app/agent/unified_planner.py",
-      "sha256": "0348fcc1b4076e179e5de76c6b24f49f780202d77d817d542b5c99f3a5301723",
-      "bytes": 31063
+      "sha256": "c356bfbb4e26a4c016713af068136ab642896b5f0efbdcca1a4134e5d7fd3b8a",
+      "bytes": 31600
     },
     {
       "path": "app/audio/__init__.py",
@@ -2145,6 +2145,11 @@
       "path": "tests/test_fig5_request_routing.py",
       "sha256": "96c04dcba3fd0e229218a1bb90a149b1e48a391bc3de1df077382875f2e841e3",
       "bytes": 2969
+    },
+    {
+      "path": "tests/test_final_remediation_safety.py",
+      "sha256": "6bad1d978c1ff50e11e39b53c14efd017d8199bcc6718ce3a2a297f0d3325428",
+      "bytes": 5260
     },
     {
       "path": "tests/test_final_reply_evidence_boundaries.py",
