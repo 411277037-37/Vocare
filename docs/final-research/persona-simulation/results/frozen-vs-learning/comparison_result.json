@@ -1,0 +1,118 @@
+{
+  "run_id": "vocare-sim-frozen-vs-learning-20261203-133639",
+  "experiment": "frozen_vs_learning_linucb_matched_days1_7",
+  "arms": {
+    "frozen_linucb": {
+      "freeze_linucb": true,
+      "strategy_counts": {
+        "P02": {
+          "conversation": 61
+        },
+        "P04": {
+          "conversation": 58,
+          "walk_suggestion": 2
+        }
+      },
+      "model_updates": 0,
+      "turns": {
+        "P02": 64,
+        "P04": 66
+      }
+    },
+    "learning_linucb": {
+      "freeze_linucb": false,
+      "strategy_counts": {
+        "P02": {
+          "conversation": 15,
+          "walk_suggestion": 47
+        },
+        "P04": {
+          "conversation": 18,
+          "walk_suggestion": 31,
+          "music_suggestion": 2,
+          "rest_suggestion": 10
+        }
+      },
+      "model_updates": 2,
+      "turns": {
+        "P02": 64,
+        "P04": 68
+      }
+    }
+  },
+  "api_usage": {
+    "total_requests": 1159,
+    "total_failures": 10,
+    "total_retries": 4,
+    "total_prompt_tokens": 2129521,
+    "total_completion_tokens": 200971,
+    "total_tokens": 2330492,
+    "estimated_cost_usd": 0.367441,
+    "pricing_table_usd_per_1m": {
+      "openai/gpt-oss-20b": [
+        0.075,
+        0.3
+      ],
+      "openai/gpt-oss-120b": [
+        0.15,
+        0.6
+      ],
+      "qwen/qwen3.8-27b": [
+        0.2,
+        0.6
+      ],
+      "qwen/qwen3-32b": [
+        0.29,
+        0.59
+      ],
+      "llama-3.3-70b-versatile": [
+        0.59,
+        0.79
+      ]
+    },
+    "by_model": {
+      "qwen/qwen3.8-27b": {
+        "requests": 532,
+        "failures": 0,
+        "retries": 4,
+        "prompt_tokens": 516622,
+        "completion_tokens": 3833,
+        "est_cost_usd": 0.105635
+      },
+      "openai/gpt-oss-20b": {
+        "requests": 553,
+        "failures": 6,
+        "retries": 0,
+        "prompt_tokens": 1110752,
+        "completion_tokens": 50316,
+        "est_cost_usd": 0.098402
+      },
+      "openai/gpt-oss-120b": {
+        "requests": 74,
+        "failures": 4,
+        "retries": 0,
+        "prompt_tokens": 502147,
+        "completion_tokens": 146822,
+        "est_cost_usd": 0.163418
+      }
+    },
+    "by_persona": {
+      "P02": {
+        "requests": 578,
+        "failures": 4,
+        "retries": 2,
+        "prompt_tokens": 1055841,
+        "completion_tokens": 96374,
+        "est_cost_usd": 0.179746
+      },
+      "P04": {
+        "requests": 581,
+        "failures": 6,
+        "retries": 2,
+        "prompt_tokens": 1073680,
+        "completion_tokens": 104597,
+        "est_cost_usd": 0.187713
+      }
+    }
+  }
+}

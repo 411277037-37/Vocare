@@ -1,0 +1,3 @@
+# Keep heavy binary SQLite runtime DBs local on disk; commit reproducible JSON/JSONL/CSV artifacts.
+**/dbs/
+**/checkpoints/

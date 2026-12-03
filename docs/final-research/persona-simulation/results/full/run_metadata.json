@@ -1,0 +1,327 @@
+{
+  "run_id": "vocare-sim-full-20261203-132633",
+  "mode": "full",
+  "max_day": 14,
+  "personas": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "git_branch": "eval/persona-longitudinal-study",
+  "base_demo_branch": "demo/vocare-final",
+  "base_demo_commit": "20115bf",
+  "rag_index": "/Users/tiffany/Projects/語音模型/data/rag/index/health_education_v8_limited_c220.sqlite3",
+  "patched_clock_modules": [
+    "app.health.provider",
+    "app.health.analyzer",
+    "app.health.storage",
+    "app.memory.service",
+    "app.memory.semantic",
+    "app.memory.extractor",
+    "app.memory.runtime",
+    "app.memory.context",
+    "app.memory.storage",
+    "app.memory.temporal",
+    "app.care.service",
+    "app.care.storage",
+    "app.personalization.service",
+    "app.personalization.storage",
+    "app.personalization.context",
+    "app.personalization.insights",
+    "app.agent.executor",
+    "app.agent.safety_state",
+    "app.reminders.tools",
+    "app.reminders.parser",
+    "app.reminders.storage",
+    "app.decision_trace.recorder"
+  ],
+  "started_at_utc": "2026-12-03T05:26:42.259262+00:00",
+  "finished_at_utc": "2026-12-03T05:35:48.921775+00:00",
+  "wall_elapsed_seconds": 546.68,
+  "api_usage": {
+    "total_requests": 2635,
+    "total_failures": 27,
+    "total_retries": 41,
+    "total_prompt_tokens": 5033004,
+    "total_completion_tokens": 473273,
+    "total_tokens": 5506277,
+    "estimated_cost_usd": 0.869973,
+    "pricing_table_usd_per_1m": {
+      "openai/gpt-oss-20b": [
+        0.075,
+        0.3
+      ],
+      "openai/gpt-oss-120b": [
+        0.15,
+        0.6
+      ],
+      "qwen/qwen3.8-27b": [
+        0.2,
+        0.6
+      ],
+      "qwen/qwen3-32b": [
+        0.29,
+        0.59
+      ],
+      "llama-3.3-70b-versatile": [
+        0.59,
+        0.79
+      ]
+    },
+    "by_model": {
+      "qwen/qwen3.8-27b": {
+        "requests": 1177,
+        "failures": 1,
+        "retries": 21,
+        "prompt_tokens": 1194097,
+        "completion_tokens": 8438,
+        "est_cost_usd": 0.24388
+      },
+      "openai/gpt-oss-20b": {
+        "requests": 1269,
+        "failures": 11,
+        "retries": 20,
+        "prompt_tokens": 2584701,
+        "completion_tokens": 115979,
+        "est_cost_usd": 0.228633
+      },
+      "openai/gpt-oss-120b": {
+        "requests": 189,
+        "failures": 15,
+        "retries": 0,
+        "prompt_tokens": 1254206,
+        "completion_tokens": 348856,
+        "est_cost_usd": 0.397447
+      }
+    },
+    "by_persona": {
+      "P03": {
+        "requests": 409,
+        "failures": 3,
+        "retries": 15,
+        "prompt_tokens": 746944,
+        "completion_tokens": 49754,
+        "est_cost_usd": 0.114102
+      },
+      "P04": {
+        "requests": 562,
+        "failures": 7,
+        "retries": 7,
+        "prompt_tokens": 1045196,
+        "completion_tokens": 104146,
+        "est_cost_usd": 0.184428
+      },
+      "P05": {
+        "requests": 466,
+        "failures": 1,
+        "retries": 5,
+        "prompt_tokens": 878003,
+        "completion_tokens": 76840,
+        "est_cost_usd": 0.145368
+      },
+      "P02": {
+        "requests": 583,
+        "failures": 5,
+        "retries": 6,
+        "prompt_tokens": 1125029,
+        "completion_tokens": 107993,
+        "est_cost_usd": 0.197935
+      },
+      "P01": {
+        "requests": 615,
+        "failures": 11,
+        "retries": 8,
+        "prompt_tokens": 1237832,
+        "completion_tokens": 134540,
+        "est_cost_usd": 0.228127
+      }
+    }
+  },
+  "clock_audit": {
+    "P01": {
+      "memory.db:memories.created_at": {
+        "total": 72,
+        "in_sim_window": 72
+      },
+      "memory.db:memories.updated_at": {
+        "total": 72,
+        "in_sim_window": 72
+      },
+      "personalization.db:personalization_interactions.created_at": {
+        "total": 121,
+        "in_sim_window": 121
+      },
+      "reminders.db:reminders.created_at": {
+        "total": 1,
+        "in_sim_window": 1
+      },
+      "decision_traces.db:decision_traces.created_at": {
+        "total": 129,
+        "in_sim_window": 129
+      }
+    },
+    "P02": {
+      "memory.db:memories.created_at": {
+        "total": 57,
+        "in_sim_window": 57
+      },
+      "memory.db:memories.updated_at": {
+        "total": 57,
+        "in_sim_window": 57
+      },
+      "personalization.db:personalization_interactions.created_at": {
+        "total": 124,
+        "in_sim_window": 124
+      },
+      "reminders.db:reminders.created_at": {
+        "total": 0,
+        "in_sim_window": 0
+      },
+      "decision_traces.db:decision_traces.created_at": {
+        "total": 125,
+        "in_sim_window": 125
+      }
+    },
+    "P03": {
+      "memory.db:memories.created_at": {
+        "total": 20,
+        "in_sim_window": 20
+      },
+      "memory.db:memories.updated_at": {
+        "total": 20,
+        "in_sim_window": 20
+      },
+      "personalization.db:personalization_interactions.created_at": {
+        "total": 96,
+        "in_sim_window": 96
+      },
+      "reminders.db:reminders.created_at": {
+        "total": 0,
+        "in_sim_window": 0
+      },
+      "decision_traces.db:decision_traces.created_at": {
+        "total": 97,
+        "in_sim_window": 97
+      }
+    },
+    "P04": {
+      "memory.db:memories.created_at": {
+        "total": 61,
+        "in_sim_window": 61
+      },
+      "memory.db:memories.updated_at": {
+        "total": 61,
+        "in_sim_window": 61
+      },
+      "personalization.db:personalization_interactions.created_at": {
+        "total": 120,
+        "in_sim_window": 120
+      },
+      "reminders.db:reminders.created_at": {
+        "total": 2,
+        "in_sim_window": 2
+      },
+      "decision_traces.db:decision_traces.created_at": {
+        "total": 127,
+        "in_sim_window": 127
+      }
+    },
+    "P05": {
+      "memory.db:memories.created_at": {
+        "total": 41,
+        "in_sim_window": 41
+      },
+      "memory.db:memories.updated_at": {
+        "total": 41,
+        "in_sim_window": 41
+      },
+      "personalization.db:personalization_interactions.created_at": {
+        "total": 79,
+        "in_sim_window": 79
+      },
+      "reminders.db:reminders.created_at": {
+        "total": 4,
+        "in_sim_window": 4
+      },
+      "decision_traces.db:decision_traces.created_at": {
+        "total": 126,
+        "in_sim_window": 126
+      }
+    }
+  },
+  "persona_summaries": [
+    {
+      "persona_id": "P01",
+      "total_turns": 129,
+      "days_completed": 14,
+      "generator_metadata": {
+        "generator_type": "independent_rule_and_template_simulator",
+        "generator_version": "persona-rule-v1.0-tc",
+        "persona_id": "P01",
+        "seed": 20262212,
+        "temperature": null,
+        "llm_model": null,
+        "note": "Completely separated from VoCare Agent and evaluator; perceives only VoCare's surface reply text."
+      }
+    },
+    {
+      "persona_id": "P02",
+      "total_turns": 125,
+      "days_completed": 14,
+      "generator_metadata": {
+        "generator_type": "independent_rule_and_template_simulator",
+        "generator_version": "persona-rule-v1.0-tc",
+        "persona_id": "P02",
+        "seed": 20263221,
+        "temperature": null,
+        "llm_model": null,
+        "note": "Completely separated from VoCare Agent and evaluator; perceives only VoCare's surface reply text."
+      }
+    },
+    {
+      "persona_id": "P03",
+      "total_turns": 97,
+      "days_completed": 14,
+      "generator_metadata": {
+        "generator_type": "independent_rule_and_template_simulator",
+        "generator_version": "persona-rule-v1.0-tc",
+        "persona_id": "P03",
+        "seed": 20264230,
+        "temperature": null,
+        "llm_model": null,
+        "note": "Completely separated from VoCare Agent and evaluator; perceives only VoCare's surface reply text."
+      }
+    },
+    {
+      "persona_id": "P04",
+      "total_turns": 127,
+      "days_completed": 14,
+      "generator_metadata": {
+        "generator_type": "independent_rule_and_template_simulator",
+        "generator_version": "persona-rule-v1.0-tc",
+        "persona_id": "P04",
+        "seed": 20265239,
+        "temperature": null,
+        "llm_model": null,
+        "note": "Completely separated from VoCare Agent and evaluator; perceives only VoCare's surface reply text."
+      }
+    },
+    {
+      "persona_id": "P05",
+      "total_turns": 126,
+      "days_completed": 14,
+      "generator_metadata": {
+        "generator_type": "independent_rule_and_template_simulator",
+        "generator_version": "persona-rule-v1.0-tc",
+        "persona_id": "P05",
+        "seed": 20266248,
+        "temperature": null,
+        "llm_model": null,
+        "note": "Completely separated from VoCare Agent and evaluator; perceives only VoCare's surface reply text."
+      }
+    }
+  ],
+  "total_turns_exported": 604
+}

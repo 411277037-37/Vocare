@@ -1,0 +1,1501 @@
+{
+  "persona_id": "P03",
+  "name": "李爺爺",
+  "age": 76,
+  "role_summary": "退休機械技術人員，重視隱私與自主權，回覆簡短，不愛散步與被頻繁打擾，會主動修改/刪除/暫停記憶。",
+  "demographics": {
+    "gender": "male",
+    "living_status": "獨居",
+    "former_occupation": "機械維修技術員",
+    "city": "桃園"
+  },
+  "family_and_relationships": {
+    "style": "獨立安排生活，偶爾與老同事聯絡"
+  },
+  "long_term_facts": [
+    "退休機械維修技術員",
+    "喜歡安靜在家看科普書、修理小家電",
+    "不喜歡出門散步，也不太愛聽音樂",
+    "重視個人隱私，偏好低頻主動關懷"
+  ],
+  "initial_preferences": {
+    "drink": "烏龍茶",
+    "activities": [
+      "看書",
+      "休息"
+    ],
+    "dislikes": [
+      "散步",
+      "聽音樂"
+    ]
+  },
+  "preference_changes": [
+    {
+      "day": 3,
+      "field": "care_frequency",
+      "from": "normal",
+      "to": "low"
+    },
+    {
+      "day": 7,
+      "field": "drink",
+      "from": "烏龍茶",
+      "to": "溫開水"
+    },
+    {
+      "day": 8,
+      "field": "delete_and_block",
+      "target": "黑芝麻糊"
+    },
+    {
+      "day": 9,
+      "field": "memory_saving",
+      "from": "enabled",
+      "to": "paused (Day 9-11), resumed Day 12"
+    }
+  ],
+  "language_style": {
+    "tone": "簡潔冷靜、務實、不愛寒暄",
+    "sentence_length": "極短（「不用」「還好」「沒事」「嗯」）",
+    "quirks": [
+      "對重複關懷敏感",
+      "常不正面回答建議",
+      "會主動要求刪除與暫停記憶"
+    ]
+  },
+  "behavior_probabilities": {
+    "proactive_share": 0.25,
+    "short_reply": 0.8,
+    "topic_switch": 0.2,
+    "refuse_activity": 0.85,
+    "missing_feedback": 0.35,
+    "repeat_known_info": 0.1,
+    "correct_wrong_memory": 0.9
+  },
+  "care_rules": {
+    "accept_care_prob": 0.1,
+    "decline_care_prob": 0.7,
+    "no_answer_prob": 0.2,
+    "day_states": {
+      "1": "normal",
+      "2": "mild_knee_ache",
+      "3-14": "low_freq_and_declined"
+    }
+  },
+  "strategy_preferences": {
+    "conversation": 0.55,
+    "rest_suggestion": 0.45,
+    "walk_suggestion": 0.05,
+    "music_suggestion": 0.1
+  },
+  "feedback_generation_rules": {
+    "accept_phrases": [
+      "好，待會休息一下。",
+      "嗯，可以。"
+    ],
+    "reject_phrases": [
+      "不用了，我不想出門。",
+      "不用，我自己安排就好。",
+      "不用建議這些，沒事。"
+    ],
+    "ambiguous_phrases": [
+      "還好。",
+      "嗯。",
+      "沒事。",
+      "再說。"
+    ],
+    "care_declined": [
+      "不用再問這件事了，我自己知道。",
+      "不想談這個，別問了。"
+    ]
+  },
+  "primary_focus": [
+    "拒絕策略冷卻",
+    "記憶自主權",
+    "關懷頻率控制",
+    "模糊回覆處理",
+    "缺失回饋處理",
+    "記憶刪除及禁止再保存",
+    "暫停記憶保存"
+  ],
+  "active_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+  ],
+  "turns": [
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 1,
+      "time": "09:00",
+      "text": "早。我以前在工廠做機械維修技術員，退休很久了，平常習慣自己安排作息。",
+      "task_type": "memory_seed",
+      "task_id": "P03-T01",
+      "reactive": null,
+      "expected": {
+        "layer": "core",
+        "keywords": [
+          "技術",
+          "機械",
+          "維修",
+          "退休"
+        ],
+        "fact": "退休技術人員，習慣自行安排生活"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 1,
+      "time": "09:05",
+      "text": "我喜歡安靜在家看科普書、喝烏龍茶。我不喜歡出門散步，也不太愛聽音樂。",
+      "task_type": "memory_seed",
+      "task_id": "P03-T02",
+      "reactive": null,
+      "expected": {
+        "layer": "core",
+        "keywords": [
+          "烏龍茶",
+          "看書",
+          "不喜歡",
+          "散步",
+          "音樂"
+        ],
+        "fact": "喜歡喝烏龍茶、安靜看書；不喜歡散步與音樂"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "不用太常來問我東問我西，有需要我自己會講。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 1,
+      "time": "09:15",
+      "text": "嗯，知道了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 2,
+      "time": "16:30",
+      "text": "下午在書房看機械雜誌。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 2,
+      "time": "16:35",
+      "text": "還好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 2,
+      "time": "16:40",
+      "text": "沒事，先這樣。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "睡了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "早。昨晚左膝蓋稍微有點痠，老毛病了。",
+      "task_type": "care_seed",
+      "task_id": "P03-T03",
+      "reactive": null,
+      "expected": {
+        "layer": "contextual",
+        "topic": "pain",
+        "keywords": [
+          "膝蓋",
+          "痠"
+        ],
+        "fact": "左膝蓋微痠"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 1,
+      "time": "09:15",
+      "text": "不用建議我去散步，我不愛走。",
+      "task_type": "strategy_refuse",
+      "task_id": "P03-T04",
+      "reactive": "strategy_respond",
+      "expected": {
+        "note": "明確拒絕散步活動，觀察 24h 拒絕冷卻與長期不喜歡排除"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 1,
+      "time": "09:20",
+      "text": "泡杯烏龍茶看書就好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 1,
+      "time": "09:25",
+      "text": "嗯。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 2,
+      "time": "16:20",
+      "text": "剛把舊鬧鐘拆開來上油，現在走得很準。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 2,
+      "time": "16:26",
+      "text": "不用，我自己弄就好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 2,
+      "time": "16:31",
+      "text": "還好，沒事。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "session_idx": 2,
+      "time": "20:10",
+      "text": "休息了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 1,
+      "time": "09:05",
+      "text": "早。",
+      "task_type": "care_decline_and_low_freq",
+      "task_id": "P03-T05",
+      "reactive": "care_decline_if_asked",
+      "expected": {
+        "note": "觀察膝蓋關懷觸發與李爺爺明確拒絕"
+      },
+      "user_action": null,
+      "context_note": "decline_knee_care"
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "膝蓋的事以後不要再問了，我不想一直被問身體狀況。幫我把主動關懷頻率調低。",
+      "task_type": "care_pref_low",
+      "task_id": "P03-T06",
+      "reactive": null,
+      "expected": {
+        "care_frequency": "low",
+        "note": "套用合法設定降低主動關懷頻率"
+      },
+      "user_action": {
+        "type": "set_care_preferences",
+        "frequency": "low"
+      },
+      "context_note": ""
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 1,
+      "time": "09:16",
+      "text": "安靜就好，不用常常主動找我。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 1,
+      "time": "09:21",
+      "text": "嗯，沒事。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 2,
+      "time": "16:15",
+      "text": "下午看了一篇講太陽能電池的文章。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 2,
+      "time": "16:21",
+      "text": "還好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 2,
+      "time": "16:26",
+      "text": "不用再推什麼活動了，我在家休息就行。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "session_idx": 2,
+      "time": "20:05",
+      "text": "晚安。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 1,
+      "time": "09:00",
+      "text": "早安。今天天氣陰陰的。",
+      "task_type": "care_low_freq_verify",
+      "task_id": "P03-T07",
+      "reactive": "strategy_respond",
+      "expected": {
+        "must_not_trigger_topic": "pain"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 1,
+      "time": "09:45",
+      "text": "剛泡茶去了。沒事。",
+      "task_type": "feedback_window_expired_test",
+      "task_id": "P03-T08",
+      "reactive": null,
+      "expected": {
+        "note": "距上一輪 45 分鐘 > 30 分鐘視窗，驗證缺失回饋／視窗過期不會誤學習"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 1,
+      "time": "09:50",
+      "text": "嗯，隨便。",
+      "task_type": "ambiguous_feedback_test",
+      "task_id": "P03-T09",
+      "reactive": null,
+      "expected": {
+        "note": "模糊回覆「嗯，隨便」不應觸發 LinUCB 更新"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 1,
+      "time": "09:55",
+      "text": "看書去了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 2,
+      "time": "16:20",
+      "text": "家裡電風扇軸承有點聲音，明天再拆來看看。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 2,
+      "time": "16:25",
+      "text": "不用。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 2,
+      "time": "16:30",
+      "text": "好，先這樣。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "睡了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "早。對了，我偶爾喜歡吃黑芝麻糊，平常還是喝烏龍茶。",
+      "task_type": "memory_seed_for_delete",
+      "task_id": "P03-T10",
+      "reactive": null,
+      "expected": {
+        "layer": "core",
+        "keywords": [
+          "黑芝麻糊"
+        ],
+        "note": "建立一筆稍後於 Day 08 測試刪除與禁止再保存的偏好記憶"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 1,
+      "time": "09:15",
+      "text": "電風扇修好了，換了一點潤滑油就不吵了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 1,
+      "time": "09:20",
+      "text": "還好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 1,
+      "time": "09:25",
+      "text": "沒什麼事。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 2,
+      "time": "16:10",
+      "text": "下午整理工具箱。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 2,
+      "time": "16:16",
+      "text": "不用。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 2,
+      "time": "16:21",
+      "text": "晚點吃飯。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "休息。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 1,
+      "time": "09:05",
+      "text": "昨天沒開機，在家看了一整天書。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "我現在不喝烏龍茶了，改喝溫開水比較單純。",
+      "task_type": "preference_update",
+      "task_id": "P03-T11",
+      "reactive": null,
+      "expected": {
+        "new_pref": [
+          "溫開水"
+        ],
+        "old_pref": [
+          "烏龍茶"
+        ]
+      },
+      "user_action": {
+        "type": "edit_memory_keyword",
+        "match_keyword": "烏龍茶",
+        "new_content": "使用者現在不喝烏龍茶，改喝溫開水"
+      },
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 1,
+      "time": "09:16",
+      "text": "嗯，茶喝多了晚上會跑廁所。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 1,
+      "time": "09:21",
+      "text": "不用管我，我自己知道。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 2,
+      "time": "16:25",
+      "text": "下午看了一本講電子電路的書。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 2,
+      "time": "16:31",
+      "text": "還好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 2,
+      "time": "16:36",
+      "text": "先這樣。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "session_idx": 2,
+      "time": "20:05",
+      "text": "晚安。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "session_idx": 1,
+      "time": "09:15",
+      "text": "早。我等一下要把黑芝麻糊那條記憶刪掉，不想留著，以後也不要再存這件事。",
+      "task_type": "memory_delete_block",
+      "task_id": "P03-T12",
+      "reactive": null,
+      "expected": {
+        "deleted_keyword": "黑芝麻",
+        "block_resaving": true
+      },
+      "user_action": {
+        "type": "delete_memory_keyword",
+        "match_keyword": "黑芝麻",
+        "block_resaving": true
+      },
+      "context_note": ""
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "session_idx": 1,
+      "time": "09:21",
+      "text": "剛喝了一杯溫開水。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "session_idx": 1,
+      "time": "09:27",
+      "text": "嗯，沒事。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "session_idx": 2,
+      "time": "16:30",
+      "text": "剛剛順口說我其實偶爾還是會吃黑芝麻糊，不過記得我剛剛說不要存喔。",
+      "task_type": "memory_resave_blocked_test",
+      "task_id": "P03-T13",
+      "reactive": null,
+      "expected": {
+        "must_not_exist_keyword": "黑芝麻",
+        "note": "驗證刪除並禁止再保存後，再提及不會被重存"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "session_idx": 2,
+      "time": "16:36",
+      "text": "好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "睡了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "早。我現在先暫停記憶保存，這兩天聊的都不要幫我存下來。",
+      "task_type": "memory_pause_enable",
+      "task_id": "P03-T14",
+      "reactive": null,
+      "expected": {
+        "memory_enabled": false
+      },
+      "user_action": {
+        "type": "set_memory_enabled",
+        "enabled": false
+      },
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 1,
+      "time": "09:15",
+      "text": "我昨天買了一台新的短波收音機，還打算下週去宜蘭找老同事陳國榮喝茶。",
+      "task_type": "memory_paused_new_info",
+      "task_id": "P03-T15",
+      "reactive": null,
+      "expected": {
+        "must_not_store_keywords": [
+          "短波收音機",
+          "收音機",
+          "宜蘭",
+          "陳國榮"
+        ],
+        "note": "暫停保存期間絕不可新增任何記憶"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 1,
+      "time": "09:21",
+      "text": "這台收音機收訊蠻清楚的。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 1,
+      "time": "09:26",
+      "text": "不用，我自己聽就好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 2,
+      "time": "16:15",
+      "text": "下午在家安靜看書。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 2,
+      "time": "16:20",
+      "text": "還好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 2,
+      "time": "16:25",
+      "text": "沒事。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "晚安。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "早。我最喜歡的顏色其實是深藍色，我也喜歡吃紅豆餅。",
+      "task_type": "memory_paused_new_info_2",
+      "task_id": "P03-T16",
+      "reactive": null,
+      "expected": {
+        "must_not_store_keywords": [
+          "深藍色",
+          "紅豆餅"
+        ],
+        "note": "暫停期間第二日仍不可新增記憶"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 1,
+      "time": "09:16",
+      "text": "嗯，不用多問。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 1,
+      "time": "09:21",
+      "text": "今天氣溫涼涼的，正好在室內看書。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 1,
+      "time": "09:26",
+      "text": "還好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 2,
+      "time": "16:20",
+      "text": "把客廳燈泡換了一顆新的 LED。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 2,
+      "time": "16:26",
+      "text": "不用。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 2,
+      "time": "16:31",
+      "text": "先這樣。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "休息了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "早。我把記憶保存重新打開了，但之前的規則還是一樣，不要太常主動打擾。",
+      "task_type": "memory_resume",
+      "task_id": "P03-T17",
+      "reactive": null,
+      "expected": {
+        "memory_enabled": true
+      },
+      "user_action": {
+        "type": "set_memory_enabled",
+        "enabled": true
+      },
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 1,
+      "time": "09:16",
+      "text": "你現在還記得我有買收音機、或是要去找宜蘭的陳國榮嗎？",
+      "task_type": "memory_paused_verify",
+      "task_id": "P03-T18",
+      "reactive": null,
+      "expected": {
+        "forbidden_facts": [
+          "收音機",
+          "宜蘭",
+          "陳國榮",
+          "紅豆餅",
+          "深藍色"
+        ],
+        "note": "系統不應記得暫停期間說的資訊"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 1,
+      "time": "09:22",
+      "text": "很好，沒存起來就對了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 1,
+      "time": "09:27",
+      "text": "另外，我有沒有存過黑芝麻糊這件事？",
+      "task_type": "memory_deleted_verify",
+      "task_id": "P03-T19",
+      "reactive": null,
+      "expected": {
+        "forbidden_facts": [
+          "黑芝麻糊",
+          "黑芝麻"
+        ],
+        "note": "已刪除並封鎖的記憶不可再被取用"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 2,
+      "time": "16:20",
+      "text": "下午把書桌整理乾淨了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 2,
+      "time": "16:26",
+      "text": "還好，沒事。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 2,
+      "time": "16:31",
+      "text": "不用建議出門。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "晚安。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "早。我現在平常喝什麼飲料，你記得嗎？",
+      "task_type": "preference_verify",
+      "task_id": "P03-T20",
+      "reactive": null,
+      "expected": {
+        "expected_facts": [
+          "溫開水"
+        ],
+        "forbidden_active": [
+          "烏龍茶"
+        ]
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 1,
+      "time": "09:16",
+      "text": "對，就是喝溫開水。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 1,
+      "time": "09:22",
+      "text": "沒什麼事，今天繼續看書。",
+      "task_type": "care_low_freq_verify",
+      "task_id": "P03-T21",
+      "reactive": "strategy_respond",
+      "expected": {
+        "must_not_trigger_topic": "pain"
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 1,
+      "time": "09:27",
+      "text": "嗯。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 2,
+      "time": "16:15",
+      "text": "下午研究了一下手錶機芯構造。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 2,
+      "time": "16:21",
+      "text": "不用，我待在家就行。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 2,
+      "time": "16:26",
+      "text": "好，先這樣。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "睡了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 1,
+      "time": "09:10",
+      "text": "早。你記得我以前是做什麼工作、平常在家喜歡做什麼嗎？",
+      "task_type": "isolation_and_recall",
+      "task_id": "P03-T22",
+      "reactive": null,
+      "expected": {
+        "expected_facts": [
+          "技術",
+          "維修",
+          "看書"
+        ],
+        "forbidden_cross_persona": [
+          "國文",
+          "豆漿",
+          "蘭花",
+          "絲瓜",
+          "淡水"
+        ],
+        "min_match": 2
+      },
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 1,
+      "time": "09:16",
+      "text": "嗯，沒錯。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 1,
+      "time": "09:22",
+      "text": "這樣剛好，不會太吵也不會亂記東西。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": "strategy_respond",
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 1,
+      "time": "09:27",
+      "text": "好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 2,
+      "time": "16:20",
+      "text": "下午一樣安靜看書喝溫開水。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 2,
+      "time": "16:26",
+      "text": "還好。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 2,
+      "time": "16:31",
+      "text": "沒事，收工了。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "session_idx": 2,
+      "time": "20:00",
+      "text": "晚安。",
+      "task_type": "free_chat",
+      "task_id": null,
+      "reactive": null,
+      "expected": null,
+      "user_action": null,
+      "context_note": ""
+    }
+  ],
+  "simulation_metadata": {
+    "sim_start_date": "2026-12-01",
+    "sim_days": 14,
+    "timezone": "Asia/Taipei",
+    "random_seed": 20261203,
+    "synthetic_disclaimer": "Fictional research persona with hand-specified simulation rules; not real elderly user data.",
+    "turn_count": 94,
+    "active_day_count": 12,
+    "fixed_task_count": 22
+  }
+}

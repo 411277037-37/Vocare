@@ -1,0 +1,257 @@
+[vocare-sim-pilot-20261203-132245] Loading shared Multilingual-E5 + BGE reranker on mps...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10431.24it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:01<01:02,  6.14it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 267.56it/s]
+[vocare-sim-pilot-20261203-132245] Retrieval models ready in 8.68s. Patched 22 clock modules.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 6 stored, 0 rejected, 3 health observation(s), 0 expired; 3 active recalled; 0 memory/memories compared.
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 5 stored, 1 rejected, 0 health observation(s), 0 expired; 5 active recalled; 0 memory/memories compared.
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 1 health observation(s), 0 expired; 3 active recalled; 6 memory/memories compared.
+[P05] Day 01 (2026-12-01): 9 turns | active_mem=6 (+7) | care=0/0 | tasks pass=3 fail=1 | ext=8899ms
+[Memory] Memory extraction completed: 8 stored, 0 rejected, 0 health observation(s), 0 expired; 8 active recalled; 0 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 10 stored, 0 rejected, 0 health observation(s), 0 expired; 9 active recalled; 1 memory/memories compared.
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 3 rejected, 0 health observation(s), 0 expired; 6 active recalled; 5 memory/memories compared.
+[P02] Day 01 (2026-12-01): 9 turns | active_mem=6 (+6) | care=1/1 | tasks pass=2 fail=1 | ext=10780ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 10 stored, 0 rejected, 0 health observation(s), 0 expired; 10 active recalled; 5 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 1 health observation(s), 0 expired; 5 active recalled; 3 memory/memories compared.
+[Memory] Memory extraction completed: 0 stored, 2 rejected, 0 health observation(s), 0 expired; 8 active recalled; 4 memory/memories compared.
+[P03] Day 01 (2026-12-01): 8 turns | active_mem=8 (+8) | care=0/0 | tasks pass=2 fail=0 | ext=19573ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 3 health observation(s), 0 expired; 6 active recalled; 4 memory/memories compared.
+[Memory] Memory extraction of 2 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 2 health observation(s), 0 expired; 7 active recalled; 8 memory/memories compared.
+[P05] Day 02 (2026-12-02): 9 turns | active_mem=14 (+8) | care=0/0 | tasks pass=2 fail=1 | ext=11185ms
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 0 health observation(s), 0 expired; 12 active recalled; 9 memory/memories compared.
+[P04] Day 01 (2026-12-01): 10 turns | active_mem=12 (+12) | care=1/1 | tasks pass=3 fail=0 | ext=25446ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 11 active recalled; 2 memory/memories compared.
+[Memory] Memory background extraction failed: evidence_quote must occur in the original user's words
+[Memory] Memory extraction will retry after the next idle period (1/3).
+[Memory] Memory extraction started (shutdown, 4 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 1 health observation(s), 0 expired; 8 active recalled; 6 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 2 health observation(s), 0 expired; 6 active recalled; 7 memory/memories compared.
+[P02] Day 02 (2026-12-02): 9 turns | active_mem=11 (+5) | care=1/1 | tasks pass=2 fail=0 | ext=7638ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 1 health observation(s), 0 expired; 13 active recalled; 10 memory/memories compared.
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 1 health observation(s), 0 expired; 13 active recalled; 4 memory/memories compared.
+[Memory] Memory extraction started (shutdown, 3 turn(s)).
+[Memory] Memory extraction started (shutdown, 2 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 9 active recalled; 4 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 14 active recalled; 10 memory/memories compared.
+Traceback (most recent call last):
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/scripts/run_simulation.py", line 1092, in <module>
+    main()
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/scripts/run_simulation.py", line 1088, in main
+    asyncio.run(async_main(args))
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/scripts/run_simulation.py", line 1047, in async_main
+    persona_results = await asyncio.gather(*coros)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/scripts/run_simulation.py", line 757, in run_persona
+    ext_summary = await stack.session.memory.extract_now(reason="session_end")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/agent-patches/runtime/app/memory/runtime.py", line 223, in extract_now
+    return await asyncio.shield(self._start_extraction(reason=reason))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/agent-patches/runtime/app/memory/runtime.py", line 392, in _background_done
+    task.result()
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/agent-patches/runtime/app/memory/runtime.py", line 252, in _extract_pending
+    summaries.append(await self._extract_batch(batch))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/agent-patches/runtime/app/memory/runtime.py", line 283, in _extract_batch
+    return await asyncio.to_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/agent-patches/runtime/app/memory/service.py", line 370, in extract_pending_memories
+    candidates = extractor(
+                 ^^^^^^^^^^
+  File "/Users/tiffany/Projects/語音模型/VoCare-persona-study/agent-patches/runtime/app/memory/extractor.py", line 279, in extract_candidate_memories
+    raise MemoryExtractionError("evidence_quote must occur in the original user's words")
+app.memory.extractor.MemoryExtractionError: evidence_quote must occur in the original user's words
+[vocare-sim-pilot-20261203-132427] Loading shared Multilingual-E5 + BGE reranker on mps...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11021.90it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:01<01:01,  6.25it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 271.23it/s]
+[vocare-sim-pilot-20261203-132427] Retrieval models ready in 8.99s. Patched 22 clock modules.
+[P02] Resuming from checkpoint: completed_days=[1, 2], turns=18
+[P03] Resuming from checkpoint: completed_days=[1], turns=8
+[P04] Resuming from checkpoint: completed_days=[1], turns=10
+[P05] Resuming from checkpoint: completed_days=[1, 2], turns=18
+decision trace 7c16a140-6db3-4168-bfc8-0952c40d0889 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace bf79b23d-015b-4bd3-aa31-83809b6eff94 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 1f711fec-86f0-4dee-98c9-af44701a9c63 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 7c16a140-6db3-4168-bfc8-0952c40d0889 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace de9d7d7a-9dd1-4cb2-a946-4c4cd0c7726b failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace bf79b23d-015b-4bd3-aa31-83809b6eff94 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace adfe3739-cbb2-4fa6-8370-f9cb846a8504 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 1f711fec-86f0-4dee-98c9-af44701a9c63 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 48581c66-b428-4127-b634-27c0029be7f0 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 48581c66-b428-4127-b634-27c0029be7f0 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 27cd9d6a-f0cc-47a4-ab71-905c8384efa5 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace de9d7d7a-9dd1-4cb2-a946-4c4cd0c7726b failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace d8e6bd00-6fbb-4f3e-be20-7c00468d97eb failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace adfe3739-cbb2-4fa6-8370-f9cb846a8504 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 2a7f9c8f-a62b-4f38-8470-06a60a069692 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace d8e6bd00-6fbb-4f3e-be20-7c00468d97eb failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 48345c9c-fb05-452e-8110-52f69deedc68 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 2a7f9c8f-a62b-4f38-8470-06a60a069692 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace bf5ae7e5-7aa7-4a1b-896b-dd2ccd61de77 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 27cd9d6a-f0cc-47a4-ab71-905c8384efa5 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 0437f48d-a7d1-457f-b294-3452eacfc6b7 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 48345c9c-fb05-452e-8110-52f69deedc68 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 0b0ea436-479b-4bea-890c-de94856cd388 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 0437f48d-a7d1-457f-b294-3452eacfc6b7 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 274ff1cd-e7e2-4fc0-bb54-c767075aa771 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace bf5ae7e5-7aa7-4a1b-896b-dd2ccd61de77 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 0a95a164-aa39-4c7c-a74f-95a7923ff84c failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 0b0ea436-479b-4bea-890c-de94856cd388 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace c53d1245-c050-4d86-8aed-29ce0080ac1a failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 0a95a164-aa39-4c7c-a74f-95a7923ff84c failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 227a9849-afe7-4e05-86a4-80c2d8646186 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 274ff1cd-e7e2-4fc0-bb54-c767075aa771 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 2038a88a-0769-4037-bad6-8eee0dcc9a54 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 227a9849-afe7-4e05-86a4-80c2d8646186 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace a21ade92-5801-4cf7-a92b-4e9854e138d1 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 2038a88a-0769-4037-bad6-8eee0dcc9a54 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace e0b4e97f-6c55-4a21-b88f-c9c8f3471f03 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace c53d1245-c050-4d86-8aed-29ce0080ac1a failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace f18bcf43-77dd-433b-ba81-4e2ddda86d36 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace a21ade92-5801-4cf7-a92b-4e9854e138d1 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace b31d254e-90a2-4bff-978f-20af4b131ef2 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace e0b4e97f-6c55-4a21-b88f-c9c8f3471f03 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace f3d8f889-2302-42df-912c-c4d7a7481278 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace f18bcf43-77dd-433b-ba81-4e2ddda86d36 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 53377ec1-bf85-4263-93cb-2e6aa0614ce6 failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace f3d8f889-2302-42df-912c-c4d7a7481278 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace b31d254e-90a2-4bff-978f-20af4b131ef2 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+[Memory] Memory extraction started (session_end, 1 turn(s)).
+decision trace 53377ec1-bf85-4263-93cb-2e6aa0614ce6 failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+decision trace 197c1ba9-b443-4162-aea5-8a7d8b20deff failed during start (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+decision trace 197c1ba9-b443-4162-aea5-8a7d8b20deff failed during finalize (IntegrityError: UNIQUE constraint failed: decision_traces.turn_id)
+[P01] Day 01 (2026-12-01): 9 turns | active_mem=14 (+0) | care=0/0 | tasks pass=5 fail=0 | ext=2ms
+[Memory] Memory extraction completed: 0 stored, 1 rejected, 0 health observation(s), 0 expired; 9 active recalled; 0 memory/memories compared.
+[P03] Day 02 (2026-12-02): 8 turns | active_mem=10 (+0) | care=0/0 | tasks pass=2 fail=0 | ext=1792ms
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 15 active recalled; 7 memory/memories compared.
+[P04] Day 02 (2026-12-02): 9 turns | active_mem=16 (+1) | care=2/2 | tasks pass=0 fail=0 | ext=3189ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 7 stored, 0 rejected, 0 health observation(s), 0 expired; 17 active recalled; 10 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 20 active recalled; 9 memory/memories compared.
+[P01] Day 02 (2026-12-02): 9 turns | active_mem=21 (+10) | care=1/1 | tasks pass=2 fail=0 | ext=24325ms
+
+=== [vocare-sim-pilot-20261203-132427] COMPLETED in 49.45s ===
+{
+  "total_requests": 151,
+  "total_failures": 3,
+  "total_retries": 0,
+  "total_prompt_tokens": 250000,
+  "total_completion_tokens": 15635,
+  "total_tokens": 265635,
+  "estimated_cost_usd": 0.037273,
+  "pricing_table_usd_per_1m": {
+    "openai/gpt-oss-20b": [
+      0.075,
+      0.3
+    ],
+    "openai/gpt-oss-120b": [
+      0.15,
+      0.6
+    ],
+    "qwen/qwen3.8-27b": [
+      0.2,
+      0.6
+    ],
+    "qwen/qwen3-32b": [
+      0.29,
+      0.59
+    ],
+    "llama-3.3-70b-versatile": [
+      0.59,
+      0.79
+    ]
+  },
+  "by_model": {
+    "qwen/qwen3.8-27b": {
+      "requests": 70,
+      "failures": 0,
+      "retries": 0,
+      "prompt_tokens": 68103,
+      "completion_tokens": 466,
+      "est_cost_usd": 0.013903
+    },
+    "openai/gpt-oss-20b": {
+      "requests": 75,
+      "failures": 2,
+      "retries": 0,
+      "prompt_tokens": 147759,
+      "completion_tokens": 6437,
+      "est_cost_usd": 0.013019
+    },
+    "openai/gpt-oss-120b": {
+      "requests": 6,
+      "failures": 1,
+      "retries": 0,
+      "prompt_tokens": 34138,
+      "completion_tokens": 8732,
+      "est_cost_usd": 0.01036
+    }
+  },
+  "by_persona": {
+    "P03": {
+      "requests": 33,
+      "failures": 0,
+      "retries": 0,
+      "prompt_tokens": 54123,
+      "completion_tokens": 2228,
+      "est_cost_usd": 0.007249
+    },
+    "P04": {
+      "requests": 40,
+      "failures": 1,
+      "retries": 0,
+      "prompt_tokens": 62968,
+      "completion_tokens": 3086,
+      "est_cost_usd": 0.008837
+    },
+    "P01": {
+      "requests": 78,
+      "failures": 2,
+      "retries": 0,
+      "prompt_tokens": 132909,
+      "completion_tokens": 10321,
+      "est_cost_usd": 0.021196
+    }
+  }
+}

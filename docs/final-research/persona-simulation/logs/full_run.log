@@ -1,0 +1,462 @@
+[vocare-sim-full-20261203-132633] Loading shared Multilingual-E5 + BGE reranker on mps...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9399.19it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:01<01:00,  6.39it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 277.84it/s]
+[vocare-sim-full-20261203-132633] Retrieval models ready in 9.24s. Patched 22 clock modules.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 5 stored, 0 rejected, 2 health observation(s), 0 expired; 3 active recalled; 0 memory/memories compared.
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 7 stored, 0 rejected, 0 health observation(s), 0 expired; 7 active recalled; 0 memory/memories compared.
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 1 health observation(s), 0 expired; 3 active recalled; 5 memory/memories compared.
+[P05] Day 01 (2026-12-01): 9 turns | active_mem=5 (+6) | care=1/1 | tasks pass=4 fail=0 | ext=9100ms
+[Memory] Memory extraction completed: 5 stored, 1 rejected, 0 health observation(s), 0 expired; 5 active recalled; 3 memory/memories compared.
+[Memory] Memory extraction completed: 10 stored, 0 rejected, 0 health observation(s), 0 expired; 9 active recalled; 1 memory/memories compared.
+[Memory] Memory extraction completed: 8 stored, 1 rejected, 0 health observation(s), 0 expired; 8 active recalled; 3 memory/memories compared.
+[Memory] Memory extraction completed: 0 stored, 2 rejected, 0 health observation(s), 0 expired; 7 active recalled; 4 memory/memories compared.
+[P03] Day 01 (2026-12-01): 8 turns | active_mem=7 (+7) | care=0/0 | tasks pass=2 fail=0 | ext=10806ms
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 1 health observation(s), 0 expired; 4 active recalled; 3 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 0 health observation(s), 0 expired; 6 active recalled; 5 memory/memories compared.
+[P02] Day 01 (2026-12-01): 9 turns | active_mem=6 (+6) | care=1/1 | tasks pass=2 fail=1 | ext=22031ms
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 1 health observation(s), 0 expired; 7 active recalled; 6 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 3 rejected, 0 health observation(s), 0 expired; 9 active recalled; 7 memory/memories compared.
+[P04] Day 01 (2026-12-01): 10 turns | active_mem=9 (+9) | care=1/1 | tasks pass=3 fail=0 | ext=22331ms
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 1 health observation(s), 0 expired; 5 active recalled; 8 memory/memories compared.
+[P05] Day 02 (2026-12-02): 9 turns | active_mem=10 (+6) | care=1/1 | tasks pass=3 fail=0 | ext=11299ms
+[Memory] Memory extraction completed: 1 stored, 3 rejected, 0 health observation(s), 0 expired; 8 active recalled; 5 memory/memories compared.
+[P03] Day 02 (2026-12-02): 9 turns | active_mem=9 (+4) | care=0/0 | tasks pass=2 fail=0 | ext=7590ms
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 3 health observation(s), 0 expired; 6 active recalled; 3 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (pre_user_action, 2 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 1 health observation(s), 0 expired; 9 active recalled; 6 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 4 rejected, 1 health observation(s), 0 expired; 9 active recalled; 6 memory/memories compared.
+[P01] Day 01 (2026-12-01): 9 turns | active_mem=10 (+12) | care=0/0 | tasks pass=5 fail=0 | ext=37773ms
+[Memory] Memory extraction completed: 1 stored, 0 rejected, 1 health observation(s), 0 expired; 8 active recalled; 1 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 1 health observation(s), 0 expired; 5 active recalled; 6 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 2 health observation(s), 0 expired; 6 active recalled; 7 memory/memories compared.
+[P02] Day 02 (2026-12-02): 9 turns | active_mem=11 (+5) | care=1/1 | tasks pass=2 fail=0 | ext=9685ms
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 0 health observation(s), 0 expired; 13 active recalled; 9 memory/memories compared.
+[P04] Day 02 (2026-12-02): 10 turns | active_mem=14 (+6) | care=2/2 | tasks pass=0 fail=0 | ext=13271ms
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 0 health observation(s), 0 expired; 9 active recalled; 6 memory/memories compared.
+[P05] Day 03 (2026-12-03): 9 turns | active_mem=15 (+6) | care=0/0 | tasks pass=1 fail=1 | ext=12366ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction completed: 0 stored, 4 rejected, 0 health observation(s), 0 expired; 12 active recalled; 11 memory/memories compared.
+[Memory] Memory extraction completed: 6 stored, 0 rejected, 0 health observation(s), 0 expired; 13 active recalled; 8 memory/memories compared.
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 1 health observation(s), 0 expired; 8 active recalled; 11 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 0 health observation(s), 0 expired; 10 active recalled; 10 memory/memories compared.
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 2 health observation(s), 0 expired; 8 active recalled; 6 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 0 health observation(s), 0 expired; 13 active recalled; 11 memory/memories compared.
+[P04] Day 03 (2026-12-03): 9 turns | active_mem=14 (+1) | care=1/1 | tasks pass=0 fail=0 | ext=11189ms
+[Memory] Memory extraction completed: 1 stored, 3 rejected, 0 health observation(s), 0 expired; 11 active recalled; 9 memory/memories compared.
+[P05] Day 04 (2026-12-04): 9 turns | active_mem=17 (+2) | care=0/2 | tasks pass=1 fail=0 | ext=9950ms
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 0 health observation(s), 0 expired; 15 active recalled; 9 memory/memories compared.
+[P01] Day 02 (2026-12-02): 9 turns | active_mem=15 (+8) | care=2/2 | tasks pass=2 fail=0 | ext=21887ms
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 9 active recalled; 9 memory/memories compared.
+[P03] Day 03 (2026-12-03): 9 turns | active_mem=12 (+4) | care=1/1 | tasks pass=2 fail=0 | ext=7111ms
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 14 active recalled; 11 memory/memories compared.
+[Memory] Memory extraction of 3 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 3 health observation(s), 0 expired; 15 active recalled; 5 memory/memories compared.
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 1 health observation(s), 0 expired; 11 active recalled; 23 memory/memories compared.
+[P02] Day 03 (2026-12-03): 9 turns | active_mem=17 (+7) | care=2/2 | tasks pass=2 fail=0 | ext=22727ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 0 rejected, 0 health observation(s), 0 expired; 11 active recalled; 20 memory/memories compared.
+[Memory] Memory extraction completed: 0 stored, 2 rejected, 0 health observation(s), 0 expired; 9 active recalled; 8 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 4 rejected, 0 health observation(s), 0 expired; 14 active recalled; 13 memory/memories compared.
+[P04] Day 04 (2026-12-04): 10 turns | active_mem=15 (+3) | care=1/1 | tasks pass=2 fail=0 | ext=12219ms
+[Memory] Memory extraction completed: 2 stored, 3 rejected, 1 health observation(s), 0 expired; 12 active recalled; 15 memory/memories compared.
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 1 health observation(s), 0 expired; 11 active recalled; 13 memory/memories compared.
+[P05] Day 05 (2026-12-05): 9 turns | active_mem=18 (+3) | care=0/1 | tasks pass=1 fail=1 | ext=16030ms
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 0 health observation(s), 0 expired; 10 active recalled; 9 memory/memories compared.
+[P03] Day 04 (2026-12-04): 8 turns | active_mem=13 (+1) | care=0/0 | tasks pass=3 fail=0 | ext=7592ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 1 health observation(s), 0 expired; 18 active recalled; 17 memory/memories compared.
+[P01] Day 03 (2026-12-03): 9 turns | active_mem=21 (+7) | care=2/2 | tasks pass=1 fail=1 | ext=21359ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 12 active recalled; 14 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 0 health observation(s), 0 expired; 15 active recalled; 13 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 14 active recalled; 16 memory/memories compared.
+[P02] Day 04 (2026-12-04): 9 turns | active_mem=21 (+5) | care=1/1 | tasks pass=1 fail=0 | ext=13552ms
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 11 active recalled; 8 memory/memories compared.
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 2 health observation(s), 0 expired; 19 active recalled; 12 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 3 rejected, 0 health observation(s), 0 expired; 13 active recalled; 13 memory/memories compared.
+[P05] Day 06 (2026-12-06): 9 turns | active_mem=20 (+3) | care=2/2 | tasks pass=1 fail=2 | ext=10551ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 0 health observation(s), 0 expired; 12 active recalled; 6 memory/memories compared.
+[P03] Day 05 (2026-12-05): 8 turns | active_mem=15 (+3) | care=1/1 | tasks pass=1 fail=0 | ext=8588ms
+[P03] Day 06 (2026-12-06): ABSENT (0 turns, active_mem=15)
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (pre_user_action, 1 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 1 health observation(s), 0 expired; 16 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 17 active recalled; 10 memory/memories compared.
+[P04] Day 05 (2026-12-05): 10 turns | active_mem=18 (+6) | care=2/2 | tasks pass=1 fail=1 | ext=12382ms
+[Memory] Memory extraction completed: 0 stored, 1 rejected, 0 health observation(s), 0 expired; 12 active recalled; 10 memory/memories compared.
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 1 health observation(s), 0 expired; 21 active recalled; 15 memory/memories compared.
+[P01] Day 04 (2026-12-04): 9 turns | active_mem=27 (+7) | care=2/2 | tasks pass=4 fail=0 | ext=11950ms
+[Memory] Memory extraction of 3 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction started (session_end, 6 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 3 health observation(s), 0 expired; 13 active recalled; 21 memory/memories compared.
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 1 health observation(s), 0 expired; 13 active recalled; 9 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 2 health observation(s), 0 expired; 21 active recalled; 14 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 0 health observation(s), 0 expired; 18 active recalled; 18 memory/memories compared.
+[P02] Day 05 (2026-12-05): 10 turns | active_mem=25 (+5) | care=1/1 | tasks pass=2 fail=0 | ext=12097ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 1 health observation(s), 0 expired; 18 active recalled; 5 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 0 stored, 1 rejected, 0 health observation(s), 0 expired; 13 active recalled; 5 memory/memories compared.
+[P03] Day 07 (2026-12-07): 8 turns | active_mem=17 (+3) | care=1/1 | tasks pass=0 fail=1 | ext=6135ms
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction started (session_end, 7 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 1 health observation(s), 0 expired; 14 active recalled; 16 memory/memories compared.
+[P05] Day 07 (2026-12-07): 9 turns | active_mem=25 (+5) | care=2/2 | tasks pass=2 fail=0 | ext=16114ms
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 0 health observation(s), 0 expired; 20 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 6 turn(s)).
+[Memory] Memory extraction completed: 0 stored, 1 rejected, 0 health observation(s), 0 expired; 12 active recalled; 8 memory/memories compared.
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction completed: 0 stored, 1 rejected, 0 health observation(s), 0 expired; 12 active recalled; 0 memory/memories compared.
+[P03] Day 08 (2026-12-08): 6 turns | active_mem=16 (+0) | care=1/1 | tasks pass=2 fail=0 | ext=4309ms
+[P05] Day 08 (2026-12-08): 9 turns | active_mem=25 (+0) | care=0/0 | tasks pass=2 fail=0 | ext=0ms
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction of 3 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[P05] Day 09 (2026-12-09): 9 turns | active_mem=24 (+0) | care=0/0 | tasks pass=1 fail=0 | ext=9ms
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 3 health observation(s), 0 expired; 20 active recalled; 32 memory/memories compared.
+[P02] Day 06 (2026-12-06): 8 turns | active_mem=30 (+5) | care=2/2 | tasks pass=1 fail=0 | ext=20475ms
+[Memory] Memory extraction completed: 4 stored, 5 rejected, 2 health observation(s), 0 expired; 19 active recalled; 23 memory/memories compared.
+[P04] Day 06 (2026-12-06): 10 turns | active_mem=22 (+6) | care=1/1 | tasks pass=1 fail=0 | ext=28728ms
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction completed: 7 stored, 3 rejected, 3 health observation(s), 0 expired; 23 active recalled; 49 memory/memories compared.
+[P01] Day 05 (2026-12-05): 9 turns | active_mem=34 (+9) | care=2/2 | tasks pass=2 fail=0 | ext=35428ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 1 health observation(s), 0 expired; 19 active recalled; 7 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 1 health observation(s), 0 expired; 13 active recalled; 15 memory/memories compared.
+[P05] Day 10 (2026-12-10): 9 turns | active_mem=24 (+1) | care=0/0 | tasks pass=7 fail=0 | ext=3824ms
+[Memory] Memory extraction started (session_end, 1 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 1 health observation(s), 0 expired; 22 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 0 stored, 2 rejected, 0 health observation(s), 0 expired; 13 active recalled; 14 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 0 health observation(s), 0 expired; 21 active recalled; 16 memory/memories compared.
+[P04] Day 07 (2026-12-07): 9 turns | active_mem=24 (+5) | care=1/1 | tasks pass=3 fail=1 | ext=8866ms
+[Memory] Memory extraction started (session_end, 6 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 2 health observation(s), 0 expired; 14 active recalled; 16 memory/memories compared.
+[P05] Day 11 (2026-12-11): 9 turns | active_mem=26 (+4) | care=2/2 | tasks pass=3 fail=0 | ext=9014ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 4 rejected, 0 health observation(s), 0 expired; 23 active recalled; 17 memory/memories compared.
+[P02] Day 07 (2026-12-07): 10 turns | active_mem=33 (+5) | care=2/2 | tasks pass=3 fail=0 | ext=16213ms
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+Loneliness judgement failed: APIConnectionError
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 3 health observation(s), 0 expired; 13 active recalled; 15 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 0 health observation(s), 0 expired; 25 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 5 stored, 1 rejected, 0 health observation(s), 0 expired; 26 active recalled; 21 memory/memories compared.
+[P03] Day 09 (2026-12-09): 9 turns | active_mem=16 (+0) | care=0/0 | tasks pass=2 fail=0 | ext=0ms
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 1 health observation(s), 0 expired; 15 active recalled; 14 memory/memories compared.
+[P05] Day 12 (2026-12-12): 9 turns | active_mem=31 (+6) | care=1/1 | tasks pass=2 fail=0 | ext=12904ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[P03] Day 10 (2026-12-10): 8 turns | active_mem=16 (+0) | care=0/0 | tasks pass=1 fail=0 | ext=0ms
+[P03] Day 11 (2026-12-11): ABSENT (0 turns, active_mem=16)
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 1 health observation(s), 0 expired; 23 active recalled; 29 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 0 health observation(s), 0 expired; 27 active recalled; 16 memory/memories compared.
+[P02] Day 08 (2026-12-08): 9 turns | active_mem=37 (+4) | care=2/2 | tasks pass=1 fail=0 | ext=13079ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 1 stored, 0 rejected, 0 health observation(s), 0 expired; 12 active recalled; 7 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 0 health observation(s), 0 expired; 17 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 0 health observation(s), 0 expired; 28 active recalled; 28 memory/memories compared.
+[P04] Day 08 (2026-12-08): 9 turns | active_mem=30 (+8) | care=0/0 | tasks pass=1 fail=0 | ext=33292ms
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 12 active recalled; 13 memory/memories compared.
+[P03] Day 12 (2026-12-12): 8 turns | active_mem=16 (+2) | care=0/0 | tasks pass=3 fail=0 | ext=6085ms
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 2 health observation(s), 0 expired; 27 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 0 health observation(s), 0 expired; 19 active recalled; 16 memory/memories compared.
+[P05] Day 13 (2026-12-13): 9 turns | active_mem=34 (+6) | care=2/2 | tasks pass=1 fail=0 | ext=11905ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 0 health observation(s), 0 expired; 12 active recalled; 7 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 3 rejected, 0 health observation(s), 0 expired; 24 active recalled; 32 memory/memories compared.
+[P01] Day 06 (2026-12-06): 10 turns | active_mem=34 (+5) | care=2/2 | tasks pass=1 fail=0 | ext=33872ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 0 health observation(s), 0 expired; 29 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 30 active recalled; 16 memory/memories compared.
+[P02] Day 09 (2026-12-09): 9 turns | active_mem=40 (+6) | care=2/2 | tasks pass=1 fail=0 | ext=12592ms
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 1 health observation(s), 0 expired; 19 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 0 health observation(s), 0 expired; 12 active recalled; 6 memory/memories compared.
+[P03] Day 13 (2026-12-13): 8 turns | active_mem=16 (+3) | care=0/0 | tasks pass=1 fail=1 | ext=7257ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction of 3 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 0 health observation(s), 0 expired; 31 active recalled; 16 memory/memories compared.
+[P04] Day 09 (2026-12-09): 9 turns | active_mem=33 (+7) | care=2/2 | tasks pass=0 fail=0 | ext=13311ms
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 0 health observation(s), 0 expired; 14 active recalled; 6 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 1 health observation(s), 0 expired; 19 active recalled; 16 memory/memories compared.
+[P05] Day 14 (2026-12-14): 9 turns | active_mem=36 (+5) | care=1/1 | tasks pass=1 fail=0 | ext=10424ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 5 stored, 0 rejected, 0 health observation(s), 0 expired; 28 active recalled; 30 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 0 health observation(s), 0 expired; 15 active recalled; 11 memory/memories compared.
+[P03] Day 14 (2026-12-14): 8 turns | active_mem=19 (+5) | care=1/1 | tasks pass=1 fail=0 | ext=7628ms
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 33 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 2 health observation(s), 0 expired; 30 active recalled; 32 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 34 active recalled; 16 memory/memories compared.
+[P04] Day 10 (2026-12-10): 6 turns | active_mem=36 (+5) | care=2/2 | tasks pass=0 fail=0 | ext=12216ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 3 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 1 health observation(s), 0 expired; 29 active recalled; 16 memory/memories compared.
+[P01] Day 07 (2026-12-07): 9 turns | active_mem=40 (+9) | care=2/2 | tasks pass=0 fail=1 | ext=25440ms
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 34 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 31 active recalled; 16 memory/memories compared.
+[P02] Day 10 (2026-12-10): 9 turns | active_mem=42 (+7) | care=2/2 | tasks pass=2 fail=0 | ext=23509ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 1 health observation(s), 0 expired; 34 active recalled; 16 memory/memories compared.
+[P04] Day 11 (2026-12-11): 8 turns | active_mem=37 (+3) | care=2/2 | tasks pass=2 fail=0 | ext=11346ms
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 2 health observation(s), 0 expired; 29 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 3 rejected, 0 health observation(s), 0 expired; 33 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 0 stored, 2 rejected, 0 health observation(s), 0 expired; 33 active recalled; 16 memory/memories compared.
+[P02] Day 11 (2026-12-11): 7 turns | active_mem=44 (+2) | care=2/2 | tasks pass=1 fail=0 | ext=10027ms
+[Memory] Memory extraction started (session_end, 2 turn(s)).
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 0 health observation(s), 0 expired; 31 active recalled; 16 memory/memories compared.
+[P01] Day 08 (2026-12-08): 10 turns | active_mem=43 (+6) | care=2/2 | tasks pass=1 fail=1 | ext=13320ms
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 0 health observation(s), 0 expired; 34 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 2 health observation(s), 0 expired; 36 active recalled; 31 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 6 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 2 rejected, 1 health observation(s), 0 expired; 31 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 1 health observation(s), 0 expired; 37 active recalled; 16 memory/memories compared.
+[P04] Day 12 (2026-12-12): 9 turns | active_mem=43 (+6) | care=2/2 | tasks pass=0 fail=1 | ext=22652ms
+[Memory] Memory extraction completed: 2 stored, 4 rejected, 0 health observation(s), 0 expired; 35 active recalled; 19 memory/memories compared.
+[P02] Day 12 (2026-12-12): 8 turns | active_mem=46 (+4) | care=2/2 | tasks pass=1 fail=0 | ext=13519ms
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 4 stored, 1 rejected, 2 health observation(s), 0 expired; 33 active recalled; 32 memory/memories compared.
+[P01] Day 09 (2026-12-09): 9 turns | active_mem=48 (+5) | care=2/2 | tasks pass=1 fail=0 | ext=21632ms
+[Memory] Memory extraction of 2 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 33 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 1 stored, 3 rejected, 0 health observation(s), 0 expired; 36 active recalled; 32 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 39 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 0 rejected, 0 health observation(s), 0 expired; 38 active recalled; 16 memory/memories compared.
+[P02] Day 13 (2026-12-13): 10 turns | active_mem=49 (+4) | care=2/2 | tasks pass=2 fail=0 | ext=27345ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 2 rejected, 0 health observation(s), 0 expired; 39 active recalled; 16 memory/memories compared.
+[P04] Day 13 (2026-12-13): 9 turns | active_mem=44 (+5) | care=2/2 | tasks pass=1 fail=0 | ext=12347ms
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 0 health observation(s), 0 expired; 35 active recalled; 32 memory/memories compared.
+[P01] Day 10 (2026-12-10): 9 turns | active_mem=49 (+5) | care=2/2 | tasks pass=1 fail=0 | ext=20410ms
+[Memory] Memory extraction completed: 2 stored, 0 rejected, 0 health observation(s), 0 expired; 38 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 4 stored, 0 rejected, 0 health observation(s), 0 expired; 42 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 38 active recalled; 16 memory/memories compared.
+[P02] Day 14 (2026-12-14): 9 turns | active_mem=49 (+4) | care=2/2 | tasks pass=0 fail=1 | ext=9804ms
+[Memory] Memory extraction of 4 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 44 active recalled; 16 memory/memories compared.
+[P04] Day 14 (2026-12-14): 9 turns | active_mem=49 (+6) | care=2/2 | tasks pass=1 fail=0 | ext=10387ms
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 1 health observation(s), 0 expired; 36 active recalled; 32 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 2 stored, 3 rejected, 0 health observation(s), 0 expired; 37 active recalled; 32 memory/memories compared.
+[P01] Day 11 (2026-12-11): 9 turns | active_mem=51 (+5) | care=2/2 | tasks pass=1 fail=0 | ext=32942ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 38 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 6 turn(s)).
+[Memory] Memory extraction of 5 turn(s) failed (MemoryExtractionError); retrying in smaller parts.
+[Memory] Memory extraction completed: 6 stored, 1 rejected, 0 health observation(s), 0 expired; 42 active recalled; 31 memory/memories compared.
+[P01] Day 12 (2026-12-12): 10 turns | active_mem=55 (+9) | care=1/1 | tasks pass=1 fail=0 | ext=24747ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 2 rejected, 0 health observation(s), 0 expired; 43 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 3 stored, 1 rejected, 0 health observation(s), 0 expired; 45 active recalled; 16 memory/memories compared.
+[P01] Day 13 (2026-12-13): 9 turns | active_mem=57 (+6) | care=2/2 | tasks pass=1 fail=1 | ext=12941ms
+[Memory] Memory extraction started (session_end, 4 turn(s)).
+[Memory] Memory extraction completed: 1 stored, 1 rejected, 0 health observation(s), 0 expired; 45 active recalled; 16 memory/memories compared.
+[Memory] Memory extraction started (session_end, 5 turn(s)).
+[Memory] Memory extraction completed: 2 stored, 1 rejected, 0 health observation(s), 0 expired; 46 active recalled; 16 memory/memories compared.
+[P01] Day 14 (2026-12-14): 9 turns | active_mem=58 (+3) | care=2/2 | tasks pass=0 fail=1 | ext=10288ms
+
+=== [vocare-sim-full-20261203-132633] COMPLETED in 546.68s ===
+{
+  "total_requests": 2635,
+  "total_failures": 27,
+  "total_retries": 41,
+  "total_prompt_tokens": 5033004,
+  "total_completion_tokens": 473273,
+  "total_tokens": 5506277,
+  "estimated_cost_usd": 0.869973,
+  "pricing_table_usd_per_1m": {
+    "openai/gpt-oss-20b": [
+      0.075,
+      0.3
+    ],
+    "openai/gpt-oss-120b": [
+      0.15,
+      0.6
+    ],
+    "qwen/qwen3.8-27b": [
+      0.2,
+      0.6
+    ],
+    "qwen/qwen3-32b": [
+      0.29,
+      0.59
+    ],
+    "llama-3.3-70b-versatile": [
+      0.59,
+      0.79
+    ]
+  },
+  "by_model": {
+    "qwen/qwen3.8-27b": {
+      "requests": 1177,
+      "failures": 1,
+      "retries": 21,
+      "prompt_tokens": 1194097,
+      "completion_tokens": 8438,
+      "est_cost_usd": 0.24388
+    },
+    "openai/gpt-oss-20b": {
+      "requests": 1269,
+      "failures": 11,
+      "retries": 20,
+      "prompt_tokens": 2584701,
+      "completion_tokens": 115979,
+      "est_cost_usd": 0.228633
+    },
+    "openai/gpt-oss-120b": {
+      "requests": 189,
+      "failures": 15,
+      "retries": 0,
+      "prompt_tokens": 1254206,
+      "completion_tokens": 348856,
+      "est_cost_usd": 0.397447
+    }
+  },
+  "by_persona": {
+    "P03": {
+      "requests": 409,
+      "failures": 3,
+      "retries": 15,
+      "prompt_tokens": 746944,
+      "completion_tokens": 49754,
+      "est_cost_usd": 0.114102
+    },
+    "P04": {
+      "requests": 562,
+      "failures": 7,
+      "retries": 7,
+      "prompt_tokens": 1045196,
+      "completion_tokens": 104146,
+      "est_cost_usd": 0.184428
+    },
+    "P05": {
+      "requests": 466,
+      "failures": 1,
+      "retries": 5,
+      "prompt_tokens": 878003,
+      "completion_tokens": 76840,
+      "est_cost_usd": 0.145368
+    },
+    "P02": {
+      "requests": 583,
+      "failures": 5,
+      "retries": 6,
+      "prompt_tokens": 1125029,
+      "completion_tokens": 107993,
+      "est_cost_usd": 0.197935
+    },
+    "P01": {
+      "requests": 615,
+      "failures": 11,
+      "retries": 8,
+      "prompt_tokens": 1237832,
+      "completion_tokens": 134540,
+      "est_cost_usd": 0.228127
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "run_id": "vocare-sim-expiry30d-20261203-133601",
+  "experiment": "separate_30d_memory_expiration_time_jump",
+  "extracted_count": 5,
+  "timeline": [
+    {
+      "checkpoint": "Day+0 (seed)",
+      "simulated_at": "2026-12-01T10:00:00+08:00",
+      "newly_expired": 0,
+      "active_count": 5,
+      "active_by_layer": {
+        "core": 2,
+        "contextual": 2,
+        "episodic": 1,
+        "working": 0
+      },
+      "status_counts": {
+        "active": 5
+      },
+      "active_contents": [
+        "[core] 使用者退休前在台中當老師 (exp=None)",
+        "[core] 使用者最喜歡喝烏龍茶 (exp=None)",
+        "[contextual] 使用者最近這幾天晚上常常失眠睡不著 (exp=2026-12-15T01:06:00+00:00)",
+        "[episodic] 使用者今天早上有點累，打算待會小睡一下 (exp=2026-12-08T16:00:00+00:00)",
+        "[contextual] 使用者這陣子暫時幫忙照顧鄰居的小狗 (exp=2026-12-31T01:09:00+00:00)"
+      ]
+    },
+    {
+      "checkpoint": "Day+2 (working expired)",
+      "simulated_at": "2026-12-03T09:00:00+08:00",
+      "newly_expired": 0,
+      "active_count": 5,
+      "active_by_layer": {
+        "core": 2,
+        "contextual": 2,
+        "episodic": 1,
+        "working": 0
+      },
+      "status_counts": {
+        "active": 5
+      },
+      "active_contents": [
+        "[core] 使用者退休前在台中當老師 (exp=None)",
+        "[core] 使用者最喜歡喝烏龍茶 (exp=None)",
+        "[contextual] 使用者最近這幾天晚上常常失眠睡不著 (exp=2026-12-15T01:06:00+00:00)",
+        "[episodic] 使用者今天早上有點累，打算待會小睡一下 (exp=2026-12-08T16:00:00+00:00)",
+        "[contextual] 使用者這陣子暫時幫忙照顧鄰居的小狗 (exp=2026-12-31T01:09:00+00:00)"
+      ]
+    },
+    {
+      "checkpoint": "Day+12 (event expired >7d after Dec 4)",
+      "simulated_at": "2026-12-13T09:00:00+08:00",
+      "newly_expired": 1,
+      "active_count": 4,
+      "active_by_layer": {
+        "core": 2,
+        "contextual": 2,
+        "episodic": 0,
+        "working": 0
+      },
+      "status_counts": {
+        "active": 4,
+        "expired": 1
+      },
+      "active_contents": [
+        "[core] 使用者退休前在台中當老師 (exp=None)",
+        "[core] 使用者最喜歡喝烏龍茶 (exp=None)",
+        "[contextual] 使用者最近這幾天晚上常常失眠睡不著 (exp=2026-12-15T01:06:00+00:00)",
+        "[contextual] 使用者這陣子暫時幫忙照顧鄰居的小狗 (exp=2026-12-31T01:09:00+00:00)"
+      ]
+    },
+    {
+      "checkpoint": "Day+16 (contextual health >14d)",
+      "simulated_at": "2026-12-17T09:00:00+08:00",
+      "newly_expired": 1,
+      "active_count": 3,
+      "active_by_layer": {
+        "core": 2,
+        "contextual": 1,
+        "episodic": 0,
+        "working": 0
+      },
+      "status_counts": {
+        "active": 3,
+        "expired": 2
+      },
+      "active_contents": [
+        "[core] 使用者退休前在台中當老師 (exp=None)",
+        "[core] 使用者最喜歡喝烏龍茶 (exp=None)",
+        "[contextual] 使用者這陣子暫時幫忙照顧鄰居的小狗 (exp=2026-12-31T01:09:00+00:00)"
+      ]
+    },
+    {
+      "checkpoint": "Day+35 (contextual other >30d, core remains)",
+      "simulated_at": "2027-01-05T09:00:00+08:00",
+      "newly_expired": 1,
+      "active_count": 2,
+      "active_by_layer": {
+        "core": 2,
+        "contextual": 0,
+        "episodic": 0,
+        "working": 0
+      },
+      "status_counts": {
+        "active": 2,
+        "expired": 3
+      },
+      "active_contents": [
+        "[core] 使用者退休前在台中當老師 (exp=None)",
+        "[core] 使用者最喜歡喝烏龍茶 (exp=None)"
+      ]
+    }
+  ],
+  "api_usage": {
+    "total_requests": 23,
+    "total_failures": 0,
+    "total_retries": 0,
+    "total_prompt_tokens": 39689,
+    "total_completion_tokens": 3663,
+    "total_tokens": 43352,
+    "estimated_cost_usd": 0.006639,
+    "pricing_table_usd_per_1m": {
+      "openai/gpt-oss-20b": [
+        0.075,
+        0.3
+      ],
+      "openai/gpt-oss-120b": [
+        0.15,
+        0.6
+      ],
+      "qwen/qwen3.8-27b": [
+        0.2,
+        0.6
+      ],
+      "qwen/qwen3-32b": [
+        0.29,
+        0.59
+      ],
+      "llama-3.3-70b-versatile": [
+        0.59,
+        0.79
+      ]
+    },
+    "by_model": {
+      "qwen/qwen3.8-27b": {
+        "requests": 11,
+        "failures": 0,
+        "retries": 0,
+        "prompt_tokens": 10463,
+        "completion_tokens": 77,
+        "est_cost_usd": 0.002138
+      },
+      "openai/gpt-oss-20b": {
+        "requests": 11,
+        "failures": 0,
+        "retries": 0,
+        "prompt_tokens": 22422,
+        "completion_tokens": 1178,
+        "est_cost_usd": 0.002037
+      },
+      "openai/gpt-oss-120b": {
+        "requests": 1,
+        "failures": 0,
+        "retries": 0,
+        "prompt_tokens": 6804,
+        "completion_tokens": 2408,
+        "est_cost_usd": 0.002465
+      }
+    },
+    "by_persona": {
+      "EXP30D": {
+        "requests": 23,
+        "failures": 0,
+        "retries": 0,
+        "prompt_tokens": 39689,
+        "completion_tokens": 3663,
+        "est_cost_usd": 0.00664
+      }
+    }
+  }
+}

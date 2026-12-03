@@ -1,0 +1,8 @@
+[vocare-sim-expiry30d-20261203-133601] Loading shared Multilingual-E5 + BGE reranker on mps...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9690.89it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:01<01:02,  6.13it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 266.75it/s]
+[vocare-sim-expiry30d-20261203-133601] Retrieval models ready in 9.08s. Patched 22 clock modules.
+[Memory] Memory extraction started (expiry_seed, 4 turn(s)).
+[Memory] Memory extraction completed: 5 stored, 0 rejected, 1 health observation(s), 0 expired; 4 active recalled; 0 memory/memories compared.
+[EXP30D] Done. Saved /Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/results/expiry30d/expiry_30d_result.json
