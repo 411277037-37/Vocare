@@ -191,3 +191,4 @@
 {"model": "openai/gpt-oss-120b", "tag": "SE03", "attempt": 0, "at": "2026-12-03T11:56:01+0800", "status": "ok", "prompt_tokens": 629, "completion_tokens": 1278, "valid": true, "ms": 3058.7}
 {"model": "openai/gpt-oss-120b", "tag": "SE04", "attempt": 0, "at": "2026-12-03T11:56:03+0800", "status": "ok", "prompt_tokens": 634, "completion_tokens": 1137, "valid": true, "ms": 2925.1}
 {"model": "openai/gpt-oss-120b", "tag": "SE05", "attempt": 0, "at": "2026-12-03T11:56:04+0800", "status": "ok", "prompt_tokens": 629, "completion_tokens": 1244, "valid": true, "ms": 3158.4}
+{"model": "openai/gpt-oss-120b", "tag": "SE06", "attempt": 0, "at": "2026-12-03T11:56:04+0800", "status": "ok", "prompt_tokens": 641, "completion_tokens": 1221, "valid": true, "ms": 4019.8}

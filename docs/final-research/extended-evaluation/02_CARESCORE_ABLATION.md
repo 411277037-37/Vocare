@@ -2,7 +2,7 @@
 
 讀者：專題組員、指導老師、評審。事先登錄：[PROTOCOL.md](PROTOCOL.md) §2（修正紀錄 R3：情境編號重複，內容不變）。
 
-> **資料性質**：194 個情境、443 輪，由開發者依 `docs/MEMORY_ADAPTIVE_CARE.md` 的設計原則事先寫好每一輪的預期結果（觸發與否、問哪一筆記憶）。**預期結果與實作出自同一份設計**，完整版分數高是可預期的；本實驗的價值在「拿掉哪個元件會壞在哪裡」。不是臨床或真人評估；權重仍是手設值。事先登錄的 AI 第二標註（次要分析）本輪**未執行**（時間優先給主要實驗），列為未完成。
+> **資料性質**：194 個情境、443 輪，由開發者依 `docs/MEMORY_ADAPTIVE_CARE.md` 的設計原則事先寫好每一輪的預期結果（觸發與否、問哪一筆記憶）。**預期結果與實作出自同一份設計**，完整版分數高是可預期的；本實驗的價值在「拿掉哪個元件會壞在哪裡」。不是臨床或真人評估；權重仍是手設值。事先登錄的 AI 第二標註見第 6 節：與開發者標籤只有輕微一致（κ＝0.18）。
 
 ## 1. 從程式確認的八項特徵、權重與防護規則
 
@@ -66,18 +66,38 @@
 | H2.5 固定規則基準在改善／拒絕後再問較多 | **成立**（重複 57 次 vs 0） |
 | H2.6 單一特徵可能沒有可量測影響 | **成立**：8 項都沒有改變對錯 |
 
-## 6. 解讀
+## 6. 次要分析：AI 第二標註（ai_label）
+
+[`carescore_ai_label.py`](../../../evaluation/extended/carescore_ai_label.py)：`openai/gpt-oss-120b` 看每個情境的時間軸（記得的事與何時說的、長者每句話與時間、某句是在回答 AI 的詢問時會註明），**不給系統規則、權重與結果**，逐輪判斷「此時主動提起記得的關心事項是否恰當」。
+
+| 指標 | 結果 |
+|---|---|
+| 有標籤的輪次 | 366 |
+| 與開發者標籤一致 | 63.7%，**Cohen's κ＝0.175（輕微一致）** |
+| 開發者說該問、AI 說不該 | 53 輪 |
+| 開發者說不該問、AI 說可以 | 80 輪 |
+| 以 AI 標籤計算的正確率 | 完整 CareScore 65.3%（F1 0.409）、固定規則 63.7%（F1 0.509）、其餘設定 64.5–65.3% |
+
+分歧的模式：
+- AI 評審常認為「一打招呼就問健康」顯得突兀（「剛打招呼，直接提起失眠可能顯得唐突」），而設計上把打招呼當成最適合關心的時機；但 AI 評審自己也不一致（同樣的「我起床了」有時認為「剛起床，可自然詢問睡眠」）。
+- AI 評審傾向在長者提到相關話題時關心（例如問綠豆湯怎麼煮時順便關心胃），設計上則把長者自己的提問留給長者。
+- AI 評審沒有「有效期」「冷卻」的概念：20 天前的睡眠問題、剛問過的事，常被判為仍可關心。
+
+**解讀**：「什麼時候主動關心才恰當」在沒有人工標準的情況下高度主觀；開發者標籤代表的是一種設計立場（尊重長者的提問、不打斷、問過就等、過期就不問），而不是公認的正確答案。以 AI 標籤來看，完整 CareScore 與固定規則幾乎沒有差別。這一節**削弱**了第 3 節「完整版遠優於規則」的外部效度——要支持那個說法，需要長者或照護者的人工判斷。
+
+## 7. 解讀
 
 - **真正起作用的是規則層（冷卻、有效期、回答狀態追蹤），不是加權分數的細節。** 這與「權重手設、未經調校」一致，也說明系統行為在權重小幅變動下是穩定的。
 - 這些情境中，打招呼時的分數大多遠高於 0.55，所以單一特徵不影響「問或不問」，只影響「冷卻後要不要再問」。情境若包含更多接近門檻的情況，結果可能不同。
 - 研究貢獻宜描述為「可檢查的關懷決策規則與時間有效性」，而不是「最佳化的評分公式」。
 
-## 7. 重現
+## 8. 重現
 
 ```sh
 $PY evaluation/extended/carescore_ablation.py build                 # 已建立，不需重跑
 HF_HUB_OFFLINE=1 $PY evaluation/extended/carescore_ablation.py run   # 鎖定後只執行一次
 $PY evaluation/extended/carescore_ablation.py analyze
+$PY evaluation/extended/carescore_ai_label.py label && $PY evaluation/extended/carescore_ai_label.py analyze   # 次要分析
 ```
 
-資料 [`carescore_ablation_v1.json`](../../../evaluation/extended/data/carescore_ablation_v1.json)；結果 `results/carescore/holdout/results.json`（16 設定 × 194 情境的每一輪：觸發、記憶、原因）與 `summary.json`；開發用 12 情境 `results/carescore/dev/`。
+資料 [`carescore_ablation_v1.json`](../../../evaluation/extended/data/carescore_ablation_v1.json)；結果 `results/carescore/holdout/results.json`（16 設定 × 194 情境的每一輪：觸發、記憶、原因）與 `summary.json`；開發用 12 情境 `results/carescore/dev/`；AI 第二標註 `results/carescore/ai_label/`（`labels.json` 含給評審看的完整時間軸）。
