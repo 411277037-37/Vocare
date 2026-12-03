@@ -291,9 +291,11 @@ def analyze():
             entry[str(size)] = e
         for agent_file in sorted((OUT / set_name).glob("agent_*.jsonl")):
             ag = [json.loads(line) for line in agent_file.read_text().splitlines()]
-            for size in sorted({r["size"] for r in ag}):
-                part = sorted((r for r in ag if r["size"] == size), key=lambda r: r["id"])
-                key = f"{agent_file.stem}_{size}"
+            groups = [(size, kind) for size in sorted({r["size"] for r in ag})
+                      for kind in ("all",) + tuple(sorted({r["kind"] for r in ag}))]
+            for size, kind in groups:
+                part = sorted((r for r in ag if r["size"] == size and kind in ("all", r["kind"])), key=lambda r: r["id"])
+                key = f"{agent_file.stem}_{size}_{kind}"
                 res = {}
                 for m in AGENT_METHODS:
                     verdicts = [r["methods"][m]["verdict"] for r in part]
@@ -301,8 +303,11 @@ def analyze():
                               "correct": stats.wilson(sum(v.get("recall") == "correct" for v in verdicts), len(verdicts)),
                               "correct_or_partial": stats.wilson(sum(v.get("recall") in ("correct", "partial") for v in verdicts), len(verdicts)),
                               "wrong": stats.wilson(sum(v.get("recall") == "wrong" for v in verdicts), len(verdicts)),
-                              "irrelevant_memory": stats.wilson(sum(bool(v.get("irrelevant_memory")) for v in verdicts), len(verdicts))}
+                              "irrelevant_memory": stats.wilson(sum(bool(v.get("irrelevant_memory")) for v in verdicts), len(verdicts)),
+                              "request_errors": sum(r["methods"][m]["reply"].startswith("[error]") for r in part)}
                 for m in ("CAND", "CANDR"):
+                    res[f"{m}_vs_A_irrelevant"] = stats.mcnemar([bool(r["methods"][m]["verdict"].get("irrelevant_memory")) for r in part],
+                                                                [bool(r["methods"]["A"]["verdict"].get("irrelevant_memory")) for r in part])
                     res[f"{m}_vs_A_correct"] = stats.mcnemar([r["methods"][m]["verdict"].get("recall") == "correct" for r in part],
                                                              [r["methods"]["A"]["verdict"].get("recall") == "correct" for r in part])
                 entry[key] = res

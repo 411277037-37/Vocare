@@ -4,6 +4,8 @@
 
 > **第二階段實驗（規模擴充與統計可信度）** 在 [`extended-evaluation/`](extended-evaluation/README.md)（分支 `eval/extended-evaluation-claude`）。部分第一輪數字已被更大、事先登錄的題組更新或加上限制——例如記憶「範圍外 0/20」只對第一輪那 20 題成立、Safety「22/23」在 157 句新題組上為 Recall 81.0%——引用時請以第二階段為準。
 
+> **第三階段（缺陷修正與最終驗證）** 在 [`final-remediation/`](final-remediation/README.md)（研究分支 `eval/final-remediation-claude`、候選修正 `fix/final-research-defects` b264033，皆未合併）。Safety 修正在獨立保留題組上只小幅改善、未達事先標準；記憶上下文排序包含率 +12–14 個百分點；14 天虛擬人物模擬另找到 8 個新缺陷。第三階段也更正了第二階段的三處說法（LinUCB「中位數 500」、雲端 TTS 模型、記憶「21–27 個百分點」），見該資料夾 README 的「對第二階段文件的更正」。
+
 ## 分工
 
 本次「最終研究成果盤點與補充實驗」由兩個工具分工：

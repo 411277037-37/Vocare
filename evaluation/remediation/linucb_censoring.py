@@ -84,14 +84,18 @@ def main():
         entry = {}
         series = {}
         for policy in POLICIES:
-            values = [r["adaptation"] for r in runs if r["profile"] == profile and r["policy"] == policy]
+            chosen = sorted((r for r in runs if r["profile"] == profile and r["policy"] == policy), key=lambda r: r["seed"])
+            values = [r["adaptation"] for r in chosen]
             events = [v < HORIZON for v in values]
             curve = km(values, events)
             series[policy] = (values, events)
             entry[policy] = {"n": len(values), "adapted_within_500": sum(events), "censored": len(values) - sum(events),
                              "km_median": km_median(curve), "rmst_500": round(rmst(curve), 1),
                              "naive_median_treating_500_as_value": sorted(values)[len(values) // 2],
-                             "curve": [(t, round(s, 4)) for t, s in curve]}
+                             "curve": [(t, round(s, 4)) for t, s in curve],
+                             "runs": [{"seed": r["seed"], "adaptation": r["adaptation"],
+                                       "status": "adapted" if r["adaptation"] < HORIZON else "censored (not adapted by 500)"}
+                                      for r in chosen]}
         for policy in POLICIES:
             if policy != "linucb":
                 entry[policy]["logrank_vs_linucb"] = logrank(*series[policy], *series["linucb"])
