@@ -52,3 +52,4 @@
 N1-a～d、N2-a～d、§3 全部成立，且完整驗收（Agent、後端、前端、44 項 E2E、PostgreSQL 遷移備份還原、展示腳本）沒有新增失敗，才建議採用整合候選；任何一項不成立，照實報告並由負責人決定。
 
 ## 修正紀錄（只附加）
+- **R1（修正與評估之前；分工改變）**：負責人決定由 Codex 負責 `release/vocare-final-candidate` 的整合與驗收（它已在 17:12、17:14 提交 97e4798、95adce6：整合 281ae0a 的大部分修正、記憶排序合併版、用藥前端修改），Claude 只做 N-1、N-2 與 Safety／記憶排序比較，修正放在另一個分支 `fix/n1-n2-memory`（從 95adce6 開出），不直接提交 release 分支。因此 §1 的「修正前」改為 **95adce6**（N-1、N-2 相關的 `decision.py`、`temporal.py`、抽取提示詞與 b264033 相同；N-1 端對端回覆會受整合後其他程式影響，以 95adce6 對 95adce6＋修正比較才能只看修正的效果）。N-2 的抽取仍是用 b264033 跑的那一次（期限計算只用 `temporal.py`，與 95adce6 相同）。§3 的記憶排序比較加入 Codex 的合併版（97e4798 起的 `select_context_memories`＋`order_for_context`）。
