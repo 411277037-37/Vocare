@@ -47,6 +47,37 @@ _PERSONAL_RECALL = re.compile(
     rf"|{_FAMILY_FACT}"
     r"|我(?:平常|平時|每天|通常|以前|最)[^。！？?]{0,10}(?:做什麼|喜歡|吃什麼|幾點|去哪)[^。！？]{0,6}[？?嗎呢]"
 )
+# N-1 (2026-12-03, 14-day persona simulation): a question about the user's own facts, likes, habits or past with no
+# 「記得／你知道」 cue — 「我住在哪裡？」「我晚上都看什麼？」「我現在早餐吃什麼？」「我早上幾點去打太極？」 — got no
+# Memory in 7 of 9 failed recalls (the planner's choice). Each pattern needs 我 as the one asked about and a question
+# word; a request for advice (「我可以吃什麼？」「我睡不著該怎麼辦？」) is not a question about what was said before.
+_OWN_ASK = r"(?:什麼|甚麼|啥|哪(?:裡|裏|兒|個|一|家|天|位|些|年)?|幾(?:點|歲|年|號|月|個|次|天|位)?|誰|何時|多久|多少|多大)"
+_OWN_TIME = (r"(?:現在|目前|平常|平時|每天|每日|天天|通常|一般|最近|這陣子|都|固定|早上|上午|中午|下午|傍晚|晚上|睡前|半夜"
+             r"|週末|假日|每週|每個?(?:禮拜|星期)|以前|從前|年輕(?:的)?時(?:候)?|小時候|退休前|退休後|當年|最|比較|還)")
+_OWN_FACT = re.compile(
+    r"我(?:是|的|們家|家)?(?:住|家)(?:是)?(?:在)?(?:哪|什麼地方|那裡|那一區)"
+    r"|我(?:今年|現在)?(?:幾|多大)歲|我(?:是)?(?:哪一?年|什麼時候|幾月幾[號日]|民國幾年)(?:出生|生的)"
+    r"|我的生日(?:是)?(?:哪|幾|什麼)"
+    rf"|我{_OWN_TIME}{{0,3}}(?:是)?(?:做|幹)(?:什麼|啥)(?:的|工作|行業|生意)"
+    rf"|我{_OWN_TIME}{{0,3}}(?:是)?(?:在|住)?(?:哪|什麼地方)(?:裡|個地方|一?家|一?間)?"
+    r"(?:工作|上班|長大|出生|當兵|讀書|念書|做事|開店|退休)"
+    r"|我(?:是)?(?:什麼時候|哪一?年|幾年前|幾歲)(?:結婚|退休|搬|來|開始|學|當兵|出國)"
+)
+_OWN_HABIT = re.compile(rf"我{_OWN_TIME}+[^，,。！!？?]{{0,8}}?{_OWN_ASK}")
+_OWN_LIKE = re.compile(rf"我(?:最|比較|現在|還|都)?(?:喜歡|愛|偏好|討厭|不喜歡|不愛|怕|習慣)[^，,。！!？?]{{0,6}}?{_OWN_ASK}")
+_OWN_QUESTION = re.compile(r"[？?]|嗎|呢|咧|啊$|啦$|" + _OWN_ASK)
+_ADVICE = re.compile(r"可以|能不能|能否|可不可以|該|應該|要不要|怎麼辦|怎麼做|怎樣才|如何|好不好|比較好|適合|建議|推薦|有沒有用")
+_HEALTH_WORDS = re.compile(r"藥|血壓|血糖|心跳|脈搏|體重|體溫|步數|睡眠|睡得|睡不|痛|疼|量|檢查|看診|回診|醫生|醫師")
+
+
+def asks_own_fact(text: str) -> bool:
+    """「我住在哪裡？」: the user asks about themselves — a fact, a liking, a habit or their past — not for advice."""
+    for clause in re.split(r"[，,。！!；;]", text):
+        if not clause or _ADVICE.search(clause) or not _OWN_QUESTION.search(clause):
+            continue
+        if _OWN_FACT.search(clause) or _OWN_HABIT.search(clause) or _OWN_LIKE.search(clause):
+            return True
+    return False
 _HEALTH_PREVENTION_TOPICS = "|".join(
     re.escape(topic)
     for label in ROUTING_TOPIC_LABELS
@@ -125,13 +156,18 @@ def names_health_topic(text: str) -> bool:
 
 
 def asks_personal_recall(text: str) -> bool:
-    """A question about what the user told before: their family, likes or habits."""
-    return bool(_PERSONAL_RECALL.search(text))
+    """A question about what the user told before: their family, likes, habits or own facts."""
+    return bool(_PERSONAL_RECALL.search(text)) or asks_own_fact(text)
 
 
 def asks_family_fact(text: str) -> bool:
     """「我女兒叫什麼名字？」: about a relative the user told of, never a reading of their own health."""
     return bool(re.search(_FAMILY_FACT, text))
+
+
+def asks_own_non_health_fact(text: str) -> bool:
+    """「我年輕時在哪裡工作？」: about the user's own life with no health word — never a reading of their health."""
+    return asks_own_fact(text) and not names_health_topic(text) and not _HEALTH_WORDS.search(text)
 
 
 def is_explicit_health_care_question(text: str) -> bool:
@@ -247,8 +283,8 @@ def enforce_reminiscence_memory(
         return decision
     if _REMINISCENCE.search(user_text):
         why = "使用者聊到往事"
-    elif _PERSONAL_RECALL.search(user_text):
-        why = "使用者問自己說過的家人、喜好或習慣"
+    elif asks_personal_recall(user_text):
+        why = "使用者問自己說過的家人、喜好、習慣或自己的事"
     else:
         return decision
     return {

@@ -26,6 +26,7 @@ from app.llm.provider import ConversationHistory
 from .decision import (
     ALLOWED_TOOLS,
     asks_family_fact,
+    asks_own_non_health_fact,
     asks_personal_recall,
     enforce_reminder_tool,
     enforce_reminiscence_memory,
@@ -574,7 +575,10 @@ def build_unified_agent_plan(
             route_guard_type, route_guard_reason = "statement_chat", "health_statement_without_request"
             router_reason = f"{router_reason.strip()}（只是陳述自己的狀況，沒有詢問，以一般聊天回應）"
             raw_decision = fallback_decision(route)
-        if route == "health_state" and asks_family_fact(text) and not names_health_topic(text):
+        if route == "health_state" and (
+            (asks_family_fact(text) and not names_health_topic(text)) or asks_own_non_health_fact(text)
+        ):
+            # N-1 (2026-12-03): 「我年輕時在哪裡工作？」 was also planned as a reading of the user's health.
             # After other chat 「我女兒叫什麼名字？」 and 「你記得我女兒是做什麼的嗎？」 were planned as a reading of
             # the user's health, 10 of 10 each, and answered 「抱歉，我目前沒有這方面的資訊。」 (2026-11-17).
             _validated_decision(raw_decision, route)
