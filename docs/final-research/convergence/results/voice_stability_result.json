@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "zero_new_api_spend": true,
+  "tts_fallback": {
+    "cloud_attempts_across_2_calls": 1,
+    "fallback_count": 2,
+    "first_call_ms": 2075.8,
+    "second_call_ms": 160.7,
+    "wav_bytes": 235244,
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 4.9,
+    "cloud_paused_for_seconds": 600
+  },
+  "stt_fallback": {
+    "cloud_attempts_across_2_calls": 1,
+    "fallback_count": 2,
+    "first_call_ms": 1775.0,
+    "second_call_ms": 305.9,
+    "input_text_1": "早安呀，今天天氣很好，記得多喝溫開水喔。",
+    "transcribed_1": "早安呀!今天天氣很好,記得多喝溫開水窩。",
+    "transcribed_2": "下午可以聽點音樂休息一下。"
+  },
+  "avatar_and_nonblocking": {
+    "anam_server_module_present": true,
+    "frontend_has_cartoon_fallback_label": true,
+    "frontend_handles_anam_error_without_blocking_chat": true,
+    "cloud_pause_seconds": 600
+  }
+}

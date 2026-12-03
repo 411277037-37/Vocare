@@ -1,0 +1,100 @@
+{
+  "executed_at_utc": "2026-12-03T15:56:36.398812+08:00",
+  "branch_tested": "fix/convergence-p0-p1",
+  "ephemeral_pg_port": 55998,
+  "production_db_touched": false,
+  "existing_pg_integration_suite": {
+    "exit_code": 0,
+    "summary": "21 passed in 1.69s"
+  },
+  "parity_cases_passed": 7,
+  "parity_cases_total": 7,
+  "cases": [
+    {
+      "case": "1_memory_create_and_recall",
+      "sqlite_passed": true,
+      "postgres_passed": true,
+      "parity_matched": true,
+      "detail": {
+        "sqlite_active": [
+          "使用者喜歡喝無糖豆漿"
+        ],
+        "pg_active": [
+          "使用者喜歡喝無糖豆漿"
+        ]
+      }
+    },
+    {
+      "case": "2_preference_update_conflict_supersede",
+      "sqlite_passed": true,
+      "postgres_passed": true,
+      "parity_matched": true,
+      "detail": {
+        "sqlite_active": [
+          "使用者喜歡喝溫熱燕麥奶",
+          "使用者以後早上不再喝無糖豆漿"
+        ],
+        "pg_active": [
+          "使用者喜歡喝溫熱燕麥奶",
+          "使用者以後早上不再喝無糖豆漿"
+        ]
+      }
+    },
+    {
+      "case": "3_expired_memory_excluded",
+      "sqlite_passed": true,
+      "postgres_passed": true,
+      "parity_matched": true,
+      "detail": {
+        "sqlite_has_expired": false,
+        "pg_has_expired": false
+      }
+    },
+    {
+      "case": "4_carescore_trigger_and_cooldown",
+      "sqlite_passed": true,
+      "postgres_passed": true,
+      "parity_matched": true,
+      "detail": {
+        "sq_d1": true,
+        "sq_d2_reason": "no_eligible_candidate",
+        "pg_d1": true,
+        "pg_d2_reason": "no_eligible_candidate"
+      }
+    },
+    {
+      "case": "5_linucb_feedback_attribution_and_expiry",
+      "sqlite_passed": true,
+      "postgres_passed": true,
+      "parity_matched": true,
+      "detail": {
+        "sq_fb1": 1,
+        "sq_fb2_out": "feedback_window_expired",
+        "pg_fb1": 1,
+        "pg_fb2_out": "feedback_window_expired"
+      }
+    },
+    {
+      "case": "6_safety_state_persistence_across_reconnect",
+      "sqlite_passed": true,
+      "postgres_passed": true,
+      "parity_matched": true,
+      "detail": {
+        "sq_phase": "active",
+        "pg_phase": "active"
+      }
+    },
+    {
+      "case": "7_account_isolation_and_force_rls",
+      "sqlite_passed": true,
+      "postgres_passed": true,
+      "parity_matched": true,
+      "detail": {
+        "sq_b_count": 0,
+        "pg_b_count": 0,
+        "pg_b_safety": null,
+        "pg_rolsuper": false
+      }
+    }
+  ]
+}
