@@ -1,0 +1,213 @@
+# VoCare GCP single-VM production stack (e2-standard-4 recommended: 4 vCPU, 16 GB RAM).
+# Copy .env.gcp.example to .env and fill in all required secrets before running:
+#   docker compose up -d --build
+#
+# Architecture:
+#   Caddy (80/443 HTTPS)
+#     ├─ https://${APP_DOMAIN} -> frontend:3000 (Node 22 + vinext start)
+#     └─ https://${API_DOMAIN} -> backend:8000  (FastAPI gateway, APP_ENV=production)
+#                                   ├─ agent:5187 (FastAPI Agent + E5 + BGE CPU float32 + Groq/Gemini/Anam)
+#                                   └─ db:5432    (PostgreSQL 17 + self-signed TLS + vocare_runtime RLS)
+
+name: vocare-gcp
+
+x-backend-environment: &backend-environment
+  APP_ENV: production
+  APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Taipei}
+  DEMO_MODE: "false"
+  PASSWORD_RESET_EXPOSE_TOKEN: "false"
+  API_DOCS_ENABLED: "false"
+  HSTS_ENABLED: "true"
+  LOG_FORMAT: json
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  MAX_REQUEST_BODY_BYTES: ${MAX_REQUEST_BODY_BYTES:-8388608}
+  WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+  GRACEFUL_SHUTDOWN_SECONDS: "30"
+
+  # Database: non-superuser vocare_runtime with TLS (sslmode=require) so FORCE RLS is enforced.
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_RUNTIME_USER:-vocare_runtime}:${POSTGRES_RUNTIME_PASSWORD:?POSTGRES_RUNTIME_PASSWORD is required}@db:5432/${POSTGRES_DB:-vocare}?sslmode=require
+  MIGRATION_DATABASE_URL: postgresql+psycopg://${POSTGRES_RUNTIME_USER:-vocare_runtime}:${POSTGRES_RUNTIME_PASSWORD:?POSTGRES_RUNTIME_PASSWORD is required}@db:5432/${POSTGRES_DB:-vocare}?sslmode=require
+  DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-5}
+  DATABASE_MAX_OVERFLOW: ${DATABASE_MAX_OVERFLOW:-10}
+  DATABASE_POOL_TIMEOUT_SECONDS: ${DATABASE_POOL_TIMEOUT_SECONDS:-10}
+  DATABASE_CONNECT_TIMEOUT_SECONDS: ${DATABASE_CONNECT_TIMEOUT_SECONDS:-5}
+
+  # Auth & HTTP security
+  JWT_SECRET: ${JWT_SECRET:?JWT_SECRET (min 32 chars) is required}
+  PUBLIC_APP_URL: https://${APP_DOMAIN:?APP_DOMAIN is required}
+  PUBLIC_API_URL: https://${API_DOMAIN:?API_DOMAIN is required}
+  ALLOWED_ORIGINS: https://${APP_DOMAIN:?APP_DOMAIN is required}
+  TRUSTED_HOSTS: localhost,127.0.0.1,backend,${API_DOMAIN:?API_DOMAIN is required}
+  # Matches the fixed vocare_net bridge subnet below so Uvicorn trusts Caddy X-Forwarded-* headers.
+  FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-172.28.0.0/24}
+  REFRESH_COOKIE_SECURE: "true"
+  REFRESH_COOKIE_SAMESITE: ${REFRESH_COOKIE_SAMESITE:-strict}
+  REFRESH_COOKIE_PATH: ${REFRESH_COOKIE_PATH:-/api/v1/auth}
+  REFRESH_COOKIE_DOMAIN: ${REFRESH_COOKIE_DOMAIN:-}
+
+  # AI Agent (independent container on internal network)
+  VOCARE_ASSISTANT_PROVIDER: agent
+  VOCARE_AGENT_URL: http://agent:5187
+  VOCARE_AGENT_TOKEN: ${VOCARE_AGENT_TOKEN:?VOCARE_AGENT_TOKEN (min 32 chars) is required}
+
+  # OpenAI (medication bag OCR; required by production.py)
+  OPENAI_API_KEY: ${OPENAI_API_KEY:?OPENAI_API_KEY is required}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+  OPENAI_VISION_MODEL: ${OPENAI_VISION_MODEL:-gpt-6-astra}
+  OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-6-astra}
+
+  # SMTP (Gmail App Password)
+  SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USERNAME: ${SMTP_USERNAME:?SMTP_USERNAME is required}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:?SMTP_PASSWORD is required}
+  SMTP_FROM: ${SMTP_FROM:?SMTP_FROM is required}
+  SMTP_TLS: "true"
+
+  # Memory Moments photo storage (Google Cloud Storage S3-compatible HMAC mode)
+  MEMORY_STORAGE_BACKEND: s3
+  MEMORY_S3_BUCKET: ${MEMORY_S3_BUCKET:?MEMORY_S3_BUCKET is required}
+  MEMORY_S3_REGION: ${MEMORY_S3_REGION:-asia-east1}
+  MEMORY_S3_ENDPOINT_URL: ${MEMORY_S3_ENDPOINT_URL:-https://storage.googleapis.com}
+  MEMORY_S3_FORCE_PATH_STYLE: ${MEMORY_S3_FORCE_PATH_STYLE:-true}
+  MEMORY_S3_ACCESS_KEY_ID: ${MEMORY_S3_ACCESS_KEY_ID:?MEMORY_S3_ACCESS_KEY_ID is required}
+  MEMORY_S3_SECRET_ACCESS_KEY: ${MEMORY_S3_SECRET_ACCESS_KEY:?MEMORY_S3_SECRET_ACCESS_KEY is required}
+  # Required for boto3 >= 1.36 interoperability with Google Cloud Storage XML API.
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+
+  # Optional Apple Health shortcut install link & ops
+  APPLE_HEALTH_SHORTCUT_URL: ${APPLE_HEALTH_SHORTCUT_URL:-}
+  METRICS_ENABLED: ${METRICS_ENABLED:-false}
+  METRICS_TOKEN: ${METRICS_TOKEN:-}
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  ERROR_TRACKING_DSN: ${ERROR_TRACKING_DSN:-}
+  BACKUP_DIRECTORY: /backups
+  BACKUP_RETENTION_COUNT: ${BACKUP_RETENTION_COUNT:-14}
+  BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+  BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+
+services:
+  db:
+    build: ./docker/postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vocare}
+      POSTGRES_USER: ${POSTGRES_OWNER_USER:-vocare_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?POSTGRES_OWNER_PASSWORD is required}
+      POSTGRES_RUNTIME_USER: ${POSTGRES_RUNTIME_USER:-vocare_runtime}
+      POSTGRES_RUNTIME_PASSWORD: ${POSTGRES_RUNTIME_PASSWORD:?POSTGRES_RUNTIME_PASSWORD is required}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=trust --encoding=UTF8 --no-locale"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - db_certs:/var/lib/postgresql/certs
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_OWNER_USER:-vocare_owner} -d ${POSTGRES_DB:-vocare}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - vocare_net
+
+  migrate:
+    build: ./backend
+    restart: "no"
+    entrypoint: ["python", "scripts/migrate_release.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *backend-environment
+    healthcheck:
+      disable: true
+    networks:
+      - vocare_net
+
+  agent:
+    build: ./agent-patches/runtime
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_RUNTIME_USER:-vocare_runtime}:${POSTGRES_RUNTIME_PASSWORD:?POSTGRES_RUNTIME_PASSWORD is required}@db:5432/${POSTGRES_DB:-vocare}?sslmode=require
+      VOCARE_AGENT_TOKEN: ${VOCARE_AGENT_TOKEN:?VOCARE_AGENT_TOKEN is required}
+      GROQ_API_KEY: ${GROQ_API_KEY:?GROQ_API_KEY is required}
+      VOCARE_SPEECH_PROVIDER: ${VOCARE_SPEECH_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?GEMINI_API_KEY is required}
+      ANAM_API_KEY: ${ANAM_API_KEY:-}
+      VOCARE_RAG_DEVICE: ${VOCARE_RAG_DEVICE:-cpu}
+      VOCARE_MEMORY_CARE: ${VOCARE_MEMORY_CARE:-on}
+      VOCARE_MAX_CACHED_STACKS: ${VOCARE_MAX_CACHED_STACKS:-16}
+      HF_HOME: /models
+      HF_HUB_DISABLE_XET: "1"
+    volumes:
+      - model_cache:/models
+      - anam_posters:/app/data/integration-anam
+    networks:
+      - vocare_net
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      agent:
+        condition: service_healthy
+    environment: *backend-environment
+    volumes:
+      - vocare_backups:/backups:ro
+    networks:
+      - vocare_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: https://${API_DOMAIN:?API_DOMAIN is required}/api/v1
+        VITE_CAREBOT_API_BASE_URL: ${VITE_CAREBOT_API_BASE_URL:-}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - vocare_net
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?APP_DOMAIN is required}
+      API_DOMAIN: ${API_DOMAIN:?API_DOMAIN is required}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - vocare_net
+
+networks:
+  vocare_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  db_data:
+  db_certs:
+  model_cache:
+  anam_posters:
+  vocare_backups:
+  caddy_data:
+  caddy_config:
+

@@ -67,6 +67,21 @@ class TextStack:
     reminder_db: Path
 
 
+def default_rag_device() -> str:
+    """Resolve RAG device from VOCARE_RAG_DEVICE, else mps when available, else cpu."""
+    configured = os.environ.get("VOCARE_RAG_DEVICE", "").strip().lower()
+    if configured:
+        if configured not in {"mps", "cpu"}:
+            raise ValueError("VOCARE_RAG_DEVICE must be 'mps' or 'cpu'")
+        return configured
+    try:
+        import torch
+
+        return "mps" if torch.backends.mps.is_available() else "cpu"
+    except ImportError:
+        return "cpu"
+
+
 def build_retrieval_models(args: argparse.Namespace):
     """The embedder and, when enabled, the reranker of one text stack; neither is loaded yet."""
     embedder = MultilingualE5Embedder(args.embedding_model, device=args.rag_device)
@@ -74,8 +89,9 @@ def build_retrieval_models(args: argparse.Namespace):
     if args.rag_reranker:
         from app.rag.reranker import CrossEncoderReranker
 
+        reranker_dtype = "float32" if args.rag_device == "cpu" else PRODUCTION_RERANKER_DTYPE
         reranker = CrossEncoderReranker(
-            device=args.rag_device, dtype=PRODUCTION_RERANKER_DTYPE,
+            device=args.rag_device, dtype=reranker_dtype,
             max_length=PRODUCTION_RERANKER_MAX_LENGTH,
         )
     return embedder, reranker
@@ -301,7 +317,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--memory-idle-seconds", type=float, default=DEFAULT_MEMORY_IDLE_SECONDS)
     parser.add_argument("--rag-index", type=Path, default=active_index()[0])  # licensed default (app/rag/corpus.py)
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
-    parser.add_argument("--rag-device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--rag-device", choices=("mps", "cpu"), default=default_rag_device())
     parser.add_argument("--rag-reranker", action=argparse.BooleanOptionalAction, default=USE_HEALTH_RAG_RERANKER)
     parser.add_argument("--rag-rewrite", action=argparse.BooleanOptionalAction, default=USE_HEALTH_RAG_REWRITE)
     parser.add_argument("--rag-answer-check", action=argparse.BooleanOptionalAction, default=USE_RAG_ANSWER_CHECK)

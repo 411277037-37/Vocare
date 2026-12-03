@@ -18,8 +18,8 @@
     },
     {
       "path": "app/agent/cli.py",
-      "sha256": "89390456b36d8f78413dab59743b3e2154b3881c68689c018fd9273dc9d41c6e",
-      "bytes": 15729
+      "sha256": "a9ee1651e47a4ac513204607d94e8e28eed7e1206c8032c6825cad8573ba7dc6",
+      "bytes": 16331
     },
     {
       "path": "app/agent/decision.py",
@@ -423,8 +423,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "35537924c945677552b775c2251e7417818b3d87f36810d5b92610987dd9fdb2",
-      "bytes": 45438
+      "sha256": "198c66df5437323c2a68ebe6734e07d68c3752ec35ae34cbc908ebef247dbb6a",
+      "bytes": 46233
     },
     {
       "path": "app/llm/__init__.py",
@@ -633,8 +633,8 @@
     },
     {
       "path": "app/rag/reranker.py",
-      "sha256": "c0cbcb55fcebd005333a36c76af2ebfac83f6ef7591872558d6bcdbb52216dc5",
-      "bytes": 11666
+      "sha256": "994b681e31e535d4a13b8b748d0cbee23a6a4195bee470c89163e58114df9eb3",
+      "bytes": 11854
     },
     {
       "path": "app/rag/retriever.py",
@@ -1762,9 +1762,14 @@
       "bytes": 356
     },
     {
+      "path": "requirements-cloud.txt",
+      "sha256": "36544cfe69b81e6c98f2c587cc595cfc6070158292cc6e068f3dea6d34b8ebfc",
+      "bytes": 479
+    },
+    {
       "path": "requirements-companion.txt",
-      "sha256": "a08d1f17d601896b9918699c8dec1fa6c8b4e5862d448d43dca631f59779b62f",
-      "bytes": 404
+      "sha256": "3e5dcc745b4c0d8b4a3844f2ead428e60a4c3267f128902d3404acdb665a59e7",
+      "bytes": 636
     },
     {
       "path": "requirements-evaluation.txt",
@@ -2080,6 +2085,11 @@
       "path": "tests/test_chat_repair_flow.py",
       "sha256": "0bc92315267441035d1d8614799d043defec03b2cd3e9080e06be6925412e639",
       "bytes": 5988
+    },
+    {
+      "path": "tests/test_cloud_runtime.py",
+      "sha256": "385f4c38fcb21a27df875f762f7d04fcf5fbeb55868ba1835b47dd2ec1556bc3",
+      "bytes": 2509
     },
     {
       "path": "tests/test_convergence_p0_p1.py",
@@ -2673,8 +2683,8 @@
     },
     {
       "path": "tests/test_speech_fallback.py",
-      "sha256": "a055073a343b3d2f8bcbb588c8b160c6bee8a94839c10b035e1bc571c56d4c27",
-      "bytes": 2829
+      "sha256": "181c2ab7375650bc4fde8dd3f51e6c6cb0cb082f5e3ee00f3a58484be0c3adb3",
+      "bytes": 3646
     },
     {
       "path": "tests/test_story_library.py",

@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import hashlib
 import hmac
+import importlib.util
 import logging
 import time
 import os
@@ -139,19 +140,26 @@ class _OnDeviceSpeech:
             return await AlbumRuntime.speech_wav(self, text, speed=speed, voice=voice)
 
 
+def _has_on_device_speech() -> bool:
+    """True when Apple MLX is installed for local Whisper/Kokoro fallback."""
+    return importlib.util.find_spec("mlx") is not None
+
+
 class Speech:
     """Reuse the web runtime's local (MLX) or cloud (Gemini) STT/TTS without a photo database.
 
     With the cloud voices configured, a failure that is not about the recording itself (quota 429, network, server)
     is answered on this Mac instead, and the cloud is not tried again for CLOUD_PAUSE seconds, so a demo does not stop
-    at a quota limit or wait for the same failure on every sentence."""
+    at a quota limit or wait for the same failure on every sentence. On hosts without MLX (e.g. Linux cloud),
+    cloud failures are raised immediately without pausing the cloud provider."""
     CLOUD_PAUSE = 600
 
-    def __init__(self):
+    def __init__(self, *, on_device_available=None):
         self.voice_enabled = True
         self.audio_lock = asyncio.Lock()
         self.recognizer = self.tts = None
         self.on_device = None
+        self._on_device_available = on_device_available or _has_on_device_speech
         self.cloud_paused_until = {'stt': 0.0, 'tts': 0.0}
         self.fallbacks = {'stt': 0, 'tts': 0}   # how often the on-device voices answered instead (logged, no content)
 
@@ -160,6 +168,12 @@ class Speech:
         return speech_provider_mode(kind) == 'gemini'
 
     async def _fallback(self, kind, error, call):
+        if not self._on_device_available():
+            if error is not None:
+                logger.warning('Cloud %s failed (%s); on-device MLX fallback is unavailable on this host',
+                               kind.upper(), type(error).__name__)
+                raise error
+            raise RuntimeError(f'On-device MLX fallback is unavailable for {kind.upper()}')
         self.cloud_paused_until[kind] = time.monotonic() + self.CLOUD_PAUSE
         self.fallbacks[kind] += 1
         if error is not None:

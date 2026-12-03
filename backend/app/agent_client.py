@@ -21,8 +21,11 @@ async def agent_request(path, *, method='POST', content_type=None, **kwargs):
         messages = {400: '錄音內容或格式不正確，請重新錄製',
                     404: '找不到這張照片，可能已經刪除' if path == '/respond' else '找不到這次回覆',
                     409: '這次操作結果尚未確認，請查詢原請求', 413: '錄音超過 8 MB',
-                    422: '請求欄位不正確'}
-        raise HTTPException(code, messages.get(code, '本機 AI 服務暫時無法完成，仍可使用其他功能'))
+                    422: '請求欄位不正確',
+                    503: ('語音辨識暫時無法使用，請稍後再試或改用文字輸入' if path == '/transcribe'
+                          else '語音朗讀暫時無法使用，仍可閱讀文字回覆' if path in {'/speech', '/anam/speech'}
+                          else '本機 AI 服務暫時無法完成，仍可使用其他功能')}
+        raise HTTPException(code, messages[code])
     return response
 
 

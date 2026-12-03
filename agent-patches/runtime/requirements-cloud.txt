@@ -1,0 +1,18 @@
+# Linux / GCP cloud Agent runtime dependencies (CPU-only PyTorch installed separately in Dockerfile).
+# Excludes macOS Apple Silicon MLX and local microphone/CLI-only audio dependencies.
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+pydantic==2.11.7
+psycopg[binary]==3.3.4
+httpx==0.28.1
+Pillow==11.3.0
+groq==1.6.0
+huggingface-hub==1.27.0
+numpy==2.5.2
+requests==2.34.2
+transformers==5.15.0
+safetensors==0.8.0
+sentencepiece==0.2.2
+protobuf==7.35.1
+opencc-python-reimplemented==0.1.7
+

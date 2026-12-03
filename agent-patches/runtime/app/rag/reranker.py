@@ -118,6 +118,7 @@ class CrossEncoderReranker:
         if dtype not in {"float32", "float16"}:
             raise ValueError("dtype must be 'float32' or 'float16'")
         self.dtype = dtype
+        self.effective_dtype = dtype
         if batch_size < 1:
             raise ValueError("batch_size must be at least 1")
         if window_overlap < 0:
@@ -165,12 +166,13 @@ class CrossEncoderReranker:
             raise RerankerError("MPS was requested but is not available; pass device='cpu'")
         if device not in {"mps", "cpu"}:
             raise RerankerError("Reranker device must be 'mps' or 'cpu'")
+        effective_dtype = "float32" if device == "cpu" and self.dtype == "float16" else self.dtype
         try:
             tokenizer = AutoTokenizer.from_pretrained(self.model_name, revision=self.revision)
             model = AutoModelForSequenceClassification.from_pretrained(
                 self.model_name,
                 revision=self.revision,
-                dtype=getattr(torch, self.dtype),
+                dtype=getattr(torch, effective_dtype),
             )
             model.eval()
             model.to(device)
@@ -179,6 +181,7 @@ class CrossEncoderReranker:
                 f"Failed to load reranker {self.model_name}@{self.revision} on {device}: {exc}"
             ) from exc
         self._torch, self._tokenizer, self._model = torch, tokenizer, model
+        self.effective_dtype = effective_dtype
         self.device = str(next(model.parameters()).device)
 
     def score(self, query: str, passages: Sequence[str]) -> list[float]:

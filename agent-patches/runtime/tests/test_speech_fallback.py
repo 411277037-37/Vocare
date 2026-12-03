@@ -66,3 +66,23 @@ def test_on_device_voices_do_not_deadlock_in_local_mode(monkeypatch):
         return await asyncio.wait_for(local.speech_wav("你好"), timeout=2)
 
     assert asyncio.run(run()) == b"RIFF-local"
+
+
+def test_cloud_error_does_not_pause_cloud_when_mlx_is_unavailable(cloud):
+    speech = Speech(on_device_available=lambda: False)
+    with pytest.raises(RuntimeError, match="429"):
+        asyncio.run(speech.speech_wav("你好"))
+    assert speech.cloud_paused_until["tts"] == 0.0
+    assert speech.fallbacks["tts"] == 0
+    assert speech.on_device is None
+
+    cloud.clear()
+    with pytest.raises(RuntimeError, match="429"):
+        asyncio.run(speech.speech_wav("再試一次"))
+    assert cloud == [("tts", "Speech")]  # cloud is retried immediately, not locked for 600s
+
+    with pytest.raises(RuntimeError, match="429"):
+        asyncio.run(speech.transcribe(b"audio", "audio/wav"))
+    assert speech.cloud_paused_until["stt"] == 0.0
+    assert speech.fallbacks["stt"] == 0
+    assert speech.on_device is None
