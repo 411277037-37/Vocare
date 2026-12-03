@@ -1,0 +1,9 @@
+{
+ "kokoro_wav_rate_s": [
+  24000,
+  2.85
+ ],
+ "anam_pcm_bytes": 91200,
+ "anam_pcm_seconds": 2.85,
+ "anam_rate": 16000
+}
