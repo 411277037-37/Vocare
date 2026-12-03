@@ -436,6 +436,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const visibleSection = section === "health" || section === "companion" ? "overview" : section;
   const activeNavSection = visibleSection;
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [screen, visibleSection, familySection]);
   const [requestedFamilyAlertId, setRequestedFamilyAlertId] = useState<number | null>(null);
   const clearRequestedFamilyAlert = useCallback(() => setRequestedFamilyAlertId(null), []);
   const familySectionRef = useRef(familySection);
@@ -1249,7 +1252,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       reminderTimes: [...new Set(draft.timesText.split(/[，,\s]+/).map((value) => value.trim()).filter(Boolean))].sort(),
     }));
     if (normalized.some(draft => !draft.savedId && Object.values(medicationDraftErrors(draft)).some(Boolean))) {
-      setMedicationError("尚未建立提醒，請修正標示的欄位。"); return;
+      setMedicationError("尚未建立提醒，請修正標示的欄位。");
+      window.requestAnimationFrame(() => document.querySelector<HTMLElement>('.medication-setup-dialog [aria-invalid="true"]')?.focus());
+      return;
     }
     const review = reviewGeneration.current;
     medicationWrite.current = true;
@@ -3181,9 +3186,14 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function renderFamilyPortal() {
+    function openFamilyAccount() {
+      if (session.role === "senior") { setScreen("face"); return; }
+      const menu = document.querySelector<HTMLDetailsElement>(".account-menu-family");
+      if (menu) { menu.open = true; menu.querySelector<HTMLElement>(".account-menu-summary")?.focus(); }
+    }
     return <section className={"dashboard-shell family-portal" + (familySection === "family-overview" ? " family-overview-shell" : "")}>
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>家屬端</small></span></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setFamilySection(id); }}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
-      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare 家屬端</div><button aria-label="返回長者端" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>家屬端</small></span></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setFamilySection(id); }}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={openFamilyAccount}>{session.role === "senior" ? <ChevronLeft /> : <UserRound />}{session.role === "senior" ? "返回長者端" : "帳號與身分"}</button></div></aside>
+      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare 家屬端</div><button aria-label={session.role === "senior" ? "返回長者端" : "帳號與身分"} onClick={openFamilyAccount}>{session.role === "senior" ? <ChevronLeft /> : <UserRound />}</button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
   }
 
