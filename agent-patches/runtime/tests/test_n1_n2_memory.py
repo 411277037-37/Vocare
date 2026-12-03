@@ -36,14 +36,20 @@ OWN_FACT_QUESTIONS = [
     "我年輕時在哪裡工作？", "我今年幾歲啊", "我以前是做什麼的？", "我最愛吃什麼？", "我家住哪一區？",
     "我是什麼時候退休的？", "我平常都幾點起床？", "我以前在哪裡當兵？",
 ]
+# Second round (R2): wordings the first rule missed on the v1 items, which became development data.
+SECOND_ROUND = [
+    "我家在台北哪一個區？", "哪種蔬菜我是絕對不碰的？", "我老婆是福建哪裡人？", "我到週三去哪裡活動？",
+    "我常哼的那位歌星是誰？", "我哥哥家是在台南哪個區？", "我退伍後回嘉義做什麼工作？",
+]
 NOT_ABOUT_WHAT_WAS_SAID = [
     "我可以吃什麼水果？", "我晚上睡不著該怎麼辦？", "我最近膝蓋痛，要不要看醫生？", "台北101有多高？",
     "高血壓要注意什麼？", "我想聽歌", "我今天很累", "我早上吃了稀飯", "怎麼泡茶比較好喝？",
     "孫子幾歲可以自己坐公車？", "我要怎麼用手機打視訊？", "早上做什麼運動比較適合我？",
+    "我想知道中秋節是哪一天", "請問我們這裡幾點有公車？", "幫我查台北到高雄要多久", "我為什麼最近一直頭暈？",
 ]
 
 
-@pytest.mark.parametrize("text", SIMULATION_MISSES + OWN_FACT_QUESTIONS)
+@pytest.mark.parametrize("text", SIMULATION_MISSES + OWN_FACT_QUESTIONS + SECOND_ROUND)
 def test_a_question_about_oneself_is_a_personal_recall(text):
     assert asks_own_fact(text) and asks_personal_recall(text)
 

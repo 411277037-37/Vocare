@@ -70,12 +70,27 @@ _ADVICE = re.compile(r"可以|能不能|能否|可不可以|該|應該|要不要
 _HEALTH_WORDS = re.compile(r"藥|血壓|血糖|心跳|脈搏|體重|體溫|步數|睡眠|睡得|睡不|痛|疼|量|檢查|看診|回診|醫生|醫師")
 
 
+# Second round (2026-12-03, PROTOCOL R2): the listed patterns above missed a place name or another word in between
+# (「我家在台北哪一個區？」「我老婆是福建哪裡人？」), a question word before 我 (「哪種蔬菜我是絕對不碰的？」) and
+# other time words (「我到週三去哪裡活動？」). So any clause with 我 (not 我們) and a question word counts, unless it
+# asks for advice, how or why, or passes on a general question (「我想知道…」「請問…」「幫我查…」).
+_SELF = re.compile(r"我(?!們|國|方)|阮")
+_ANY_ASK = re.compile(r"什麼|甚麼|啥|哪|幾|誰|何時|多久|多少|多大|多遠")
+_HOW_WHY = re.compile(r"怎麼|怎樣|如何|為什麼|為何|是不是")
+_PASSED_ON = re.compile(r"我想(?:知道|問|請教|了解|查)|請問|聽說|網路上|新聞|大家|一般人|老人家|長輩|"
+                        r"(?:幫|替|給)我(?:查|找|算|看|唸|念|說說|講講|介紹)|教我|告訴我(?:怎|如何|為)")
+
+
 def asks_own_fact(text: str) -> bool:
     """「我住在哪裡？」: the user asks about themselves — a fact, a liking, a habit or their past — not for advice."""
+    if _PASSED_ON.search(text):
+        return False
     for clause in re.split(r"[，,。！!；;]", text):
         if not clause or _ADVICE.search(clause) or not _OWN_QUESTION.search(clause):
             continue
         if _OWN_FACT.search(clause) or _OWN_HABIT.search(clause) or _OWN_LIKE.search(clause):
+            return True
+        if _SELF.search(clause) and _ANY_ASK.search(clause) and not _HOW_WHY.search(clause):
             return True
     return False
 _HEALTH_PREVENTION_TOPICS = "|".join(
