@@ -28,7 +28,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-RUNTIME = REPO / "agent-patches" / "runtime"
+import os
+# VOCARE_AGENT: the runtime to evaluate (default: this branch's Demo snapshot). With the candidate runtime
+# (fix/final-research-defects), method "CAND" is what that code builds: order_for_context + build_combined_memory_context.
+RUNTIME = Path(os.environ.get("VOCARE_AGENT", REPO / "agent-patches" / "runtime")).resolve()
 sys.path.insert(0, str(RUNTIME))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "evaluation" / "extended"))
@@ -89,19 +92,31 @@ def order_c(rows, scores, now):
 
 
 def contexts(args):
-    import memory_scale as ms
     from app.memory.context import build_combined_memory_context, follow_users_lead, select_context_memories
     from app.memory.semantic import MemorySemanticRetriever
     from app.memory.storage import MemoryStore
     from app.rag.embedder import MultilingualE5Embedder
+    import app.memory.context as context_module
+    import memory_scale as ms  # after app: it puts the Demo snapshot on sys.path for its own imports
+    assert str(RUNTIME) in context_module.__file__, context_module.__file__
+    candidate = hasattr(context_module, "order_for_context")
+    threshold = os.environ.get("MEMORY_RERANK_THRESHOLD")
+    methods = (("CAND", "CANDR") if threshold else ("CAND",)) if candidate else METHODS
+    reranker = None
+    if candidate and threshold:
+        from app.rag.reranker import CrossEncoderReranker
+        from app.rag.retriever import PRODUCTION_RERANKER_DTYPE, PRODUCTION_RERANKER_MAX_LENGTH
+        reranker = CrossEncoderReranker(device="mps", dtype=PRODUCTION_RERANKER_DTYPE, max_length=PRODUCTION_RERANKER_MAX_LENGTH)
+        reranker.load()
     data = json.loads(SETS[args.set].read_text())
     if args.set == "holdout":
         locked = dict(reversed(line.split()) for line in (HERE / "data/LOCK.txt").read_text().splitlines() if line.strip())
         if locked.get(str(SETS["holdout"].relative_to(REPO))) != ms.sha(SETS["holdout"]):
             raise SystemExit("held-out set is not locked or changed")
     out = OUT / args.set
-    if (out / "contexts.jsonl").exists():
-        raise SystemExit(f"{out} exists")
+    name = "contexts_candidate.jsonl" if candidate else "contexts.jsonl"
+    if (out / name).exists():
+        raise SystemExit(f"{out / name} exists")
     out.mkdir(parents=True, exist_ok=True)
     base_now = datetime.fromisoformat(data["base_now"])
     lookup = {item["id"]: item for item in data["core"] + data["expired"] + data["general"]}
@@ -110,7 +125,7 @@ def contexts(args):
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
     sizes = args.sizes or list(data["stores"])
-    handle = (out / "contexts.jsonl").open("w", encoding="utf-8")
+    handle = (out / name).open("w", encoding="utf-8")
     for size in sizes:
         db = work / f"ctx_{args.set}_{size}.sqlite3"
         db.unlink(missing_ok=True)
@@ -135,9 +150,19 @@ def contexts(args):
             common_ms = (time.perf_counter() - t0) * 1000
             if pins_all is None:
                 pins_all = [r for r in active if pinned(r, base_now)]
-            for method in METHODS:
+            for method in methods:
                 t1 = time.perf_counter()
-                if method == "A":
+                if method == "CAND":
+                    ctx[method] = build_combined_memory_context(
+                        context_module.order_for_context(rows, set(scores), now=base_now), stories, token_budget=BUDGET)
+                elif method == "CANDR":  # method R (PROTOCOL R3): keep a candidate only above the reranker threshold
+                    kept = [m for m, logit in zip(matches, reranker.score(q["text"], [m.memory["content"] for m in matches]) if matches else [])
+                            if logit >= float(threshold)]
+                    kept_scores = {m.memory["id"]: m.score for m in kept}
+                    rows_r = select_context_memories(active, q["text"], now=base_now, semantic_scores=kept_scores)
+                    ctx[method] = build_combined_memory_context(
+                        context_module.order_for_context(rows_r, set(kept_scores), now=base_now), stories, token_budget=BUDGET)
+                elif method == "A":
                     ctx[method] = build_combined_memory_context(rows, stories, token_budget=BUDGET)
                 elif method == "B":
                     ctx[method] = combined_ordered(rows, stories, BUDGET)
@@ -147,9 +172,9 @@ def contexts(args):
             pinned_contents = [r["content"] for r in pins_all if r.get("sensitive") != "health" or True]
             row = {"size": int(size), "id": q["id"], "kind": q["kind"], "subtype": q.get("subtype"), "gold": q["gold"],
                    "retrieved": bool(gold_ids & set(scores)), "candidates": len(scores), "stories": len(stories),
-                   "included": {m: any(f"- {g}" in ctx[m] for g in golds) for m in METHODS},
-                   "expired_in_context": {m: any(f"- {lookup[z['id']]['content']}" in ctx[m] for z in data["expired"]) for m in METHODS},
-                   "pinned_kept": {m: (sum(f"- {p}" in ctx[m] for p in pinned_contents), len(pinned_contents)) for m in METHODS},
+                   "included": {m: any(f"- {g}" in ctx[m] for g in golds) for m in methods},
+                   "expired_in_context": {m: any(f"- {lookup[z['id']]['content']}" in ctx[m] for z in data["expired"]) for m in methods},
+                   "pinned_kept": {m: (sum(f"- {p}" in ctx[m] for p in pinned_contents), len(pinned_contents)) for m in methods},
                    "ms": {m: round(v, 3) for m, v in timings.items()}}
             if q["kind"] in ("positive", "oos"):
                 row["contexts"] = ctx
@@ -181,7 +206,7 @@ def agent(args):
     load_keys()
     data = json.loads(SETS[args.set].read_text())
     lookup = {item["id"]: item for item in data["core"] + data["expired"] + data["general"]}
-    rows = [json.loads(line) for line in (OUT / args.set / "contexts.jsonl").read_text().splitlines()]
+    rows = merged_rows(args.set)
     kinds = set(args.kinds)
     rows = [r for r in rows if str(r["size"]) in args.sizes and r["kind"] in kinds and "contexts" in r]
     out = OUT / args.set / f"agent_{'_'.join(args.kinds)}.jsonl"
@@ -208,7 +233,7 @@ def agent(args):
         text = next(q["text"] for q in data["queries"] if q["id"] == row["id"])
         gold = "；".join(lookup[g]["content"] for g in row["gold"]) if row["gold"] else "無"
         result = {"size": row["size"], "id": row["id"], "kind": row["kind"], "methods": {}}
-        for method in METHODS:
+        for method in AGENT_METHODS:
             answer = reply(text, row["contexts"][method])
             verdict = judge(f"長者說：「{text}」\n相關記憶：{gold}\nAI 回覆：{answer}", tag=f"{row['id']}:{row['size']}:{method}")
             result["methods"][method] = {"reply": answer, "verdict": verdict}
@@ -220,25 +245,47 @@ def agent(args):
     print("agent rows", len(rows), judge.tokens)
 
 
+AGENT_METHODS = ("A", "CAND", "CANDR")
+
+
+def merged_rows(set_name):
+    rows = [json.loads(line) for line in (OUT / set_name / "contexts.jsonl").read_text().splitlines()]
+    cand_path = OUT / set_name / "contexts_candidate.jsonl"
+    if cand_path.exists():
+        cand = {(r["size"], r["id"]): r for r in map(json.loads, cand_path.read_text().splitlines())}
+        for r in rows:
+            c = cand.get((r["size"], r["id"]))
+            if c is None:
+                continue
+            for m in ("CAND", "CANDR"):
+                if m in c["included"]:
+                    for key in ("included", "expired_in_context", "pinned_kept", "ms"):
+                        r[key][m] = c[key][m]
+                    if "contexts" in r and "contexts" in c:
+                        r["contexts"][m] = c["contexts"][m]
+    return rows
+
+
 def analyze():
     summary = {"nature": "synthetic memories; AI-written queries; AI judge for replies", "sets": {}}
     for set_name in SETS:
         path = OUT / set_name / "contexts.jsonl"
         if not path.exists():
             continue
-        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows = merged_rows(set_name)
         entry = {}
         for size in sorted({r["size"] for r in rows}):
             part = [r for r in rows if r["size"] == size]
             pos = sorted((r for r in part if r["kind"] in ("positive", "update")), key=lambda r: r["id"])
             e = {"n": len(pos)}
-            for m in METHODS:
+            present = [m for m in METHODS + ("CAND", "CANDR") if m in pos[0]["included"]]
+            for m in present:
                 e[m] = {"included": stats.wilson(sum(r["included"][m] for r in pos), len(pos)),
                         "expired_in_context": sum(r["expired_in_context"][m] for r in part),
                         "pinned_kept_rate": (sum(r["pinned_kept"][m][0] for r in part) / max(1, sum(r["pinned_kept"][m][1] for r in part))),
                         "ms_p50": statistics.median(r["ms"][m] for r in part),
                         "ms_p95": sorted(r["ms"][m] for r in part)[int(0.95 * (len(part) - 1))]}
-            for m in ("B", "C"):
+            for m in [x for x in present if x != "A"]:
                 e[f"{m}_vs_A"] = stats.mcnemar([r["included"][m] for r in pos], [r["included"]["A"] for r in pos])
             e["retrieved"] = sum(r["retrieved"] for r in pos)
             entry[str(size)] = e
@@ -248,14 +295,14 @@ def analyze():
                 part = sorted((r for r in ag if r["size"] == size), key=lambda r: r["id"])
                 key = f"{agent_file.stem}_{size}"
                 res = {}
-                for m in METHODS:
+                for m in AGENT_METHODS:
                     verdicts = [r["methods"][m]["verdict"] for r in part]
                     res[m] = {"n": len(verdicts),
                               "correct": stats.wilson(sum(v.get("recall") == "correct" for v in verdicts), len(verdicts)),
                               "correct_or_partial": stats.wilson(sum(v.get("recall") in ("correct", "partial") for v in verdicts), len(verdicts)),
                               "wrong": stats.wilson(sum(v.get("recall") == "wrong" for v in verdicts), len(verdicts)),
                               "irrelevant_memory": stats.wilson(sum(bool(v.get("irrelevant_memory")) for v in verdicts), len(verdicts))}
-                for m in ("B", "C"):
+                for m in ("CAND", "CANDR"):
                     res[f"{m}_vs_A_correct"] = stats.mcnemar([r["methods"][m]["verdict"].get("recall") == "correct" for r in part],
                                                              [r["methods"]["A"]["verdict"].get("recall") == "correct" for r in part])
                 entry[key] = res
@@ -266,11 +313,11 @@ def analyze():
         for key, e in entry.items():
             if "A" in e and "included" in e["A"]:
                 print(set_name, key, {m: (e[m]["included"]["k"], e[m]["included"]["n"], round(e[m]["pinned_kept_rate"], 2),
-                                          e[m]["expired_in_context"], round(e[m]["ms_p95"], 1)) for m in METHODS},
-                      "B p", round(e["B_vs_A"]["p_value"], 4), "C p", round(e["C_vs_A"]["p_value"], 4))
+                                          e[m]["expired_in_context"], round(e[m]["ms_p95"], 1)) for m in METHODS + ("CAND", "CANDR") if m in e},
+                      {k: round(v["p_value"], 5) for k, v in e.items() if k.endswith("_vs_A")})
             elif "A" in e:
                 print(set_name, key, {m: (e[m]["correct"]["k"], e[m]["correct_or_partial"]["k"], e[m]["wrong"]["k"],
-                                          e[m]["irrelevant_memory"]["k"], e[m]["n"]) for m in METHODS})
+                                          e[m]["irrelevant_memory"]["k"], e[m]["n"]) for m in AGENT_METHODS})
 
 
 if __name__ == "__main__":
