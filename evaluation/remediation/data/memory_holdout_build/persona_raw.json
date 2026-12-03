@@ -1,0 +1,261 @@
+{
+ "targets": [
+  {
+   "category": "preference",
+   "content": "使用者喜歡喝溫熱的麥茶，不愛冰飲。",
+   "hard_negative": "使用者喜歡喝冰鎮的檸檬水來解暑。"
+  },
+  {
+   "category": "preference",
+   "content": "使用者聽廣播時偏好地方台的新聞節目。",
+   "hard_negative": "使用者喜歡聽重金屬搖滾樂來放鬆心情。"
+  },
+  {
+   "category": "preference",
+   "content": "使用者養的鸚鵡喜歡吃小米和蛋米。",
+   "hard_negative": "使用者的寵物貓喜歡吃海鮮零食。"
+  },
+  {
+   "category": "preference",
+   "content": "使用者覺得穿棉質衣物最舒適透氣。",
+   "hard_negative": "使用者偏好穿絲綢材質的襯衫顯得正式。"
+  },
+  {
+   "category": "preference",
+   "content": "使用者喜歡在陽台澆花並觀察植物生長。",
+   "hard_negative": "使用者喜歡在室內種植多肉植物並噴霧。"
+  },
+  {
+   "category": "preference",
+   "content": "使用者認為早餐吃粥和鹹菜最對胃口。",
+   "hard_negative": "使用者喜歡早餐吃西式三明治和咖啡。"
+  },
+  {
+   "category": "preference",
+   "content": "使用者喜歡看有關歷史文物的紀錄片。",
+   "hard_negative": "使用者喜歡看動作片裡的爆炸場面。"
+  },
+  {
+   "category": "preference",
+   "content": "使用者覺得三民區的老街散步風景不錯。",
+   "hard_negative": "使用者喜歡去新光三越的百貨公司購物。"
+  },
+  {
+   "category": "routine",
+   "content": "使用者每天早上六點起床做晨間伸展運動。",
+   "hard_negative": "使用者每天早上八點才慢慢起床喝牛奶。"
+  },
+  {
+   "category": "routine",
+   "content": "使用者每週一三五去長青學苑上課。",
+   "hard_negative": "使用者每週二四六去公園打太極拳。"
+  },
+  {
+   "category": "routine",
+   "content": "使用者每天傍晚餵養兩隻鸚鵡並清理籠子。",
+   "hard_negative": "使用者每週日才給寵物狗洗澡和理毛。"
+  },
+  {
+   "category": "routine",
+   "content": "使用者午餐後通常會小睡三十分鐘。",
+   "hard_negative": "使用者午餐後立刻去騎腳踏車運動一小時。"
+  },
+  {
+   "category": "routine",
+   "content": "使用者睡前喜歡聽點輕音樂或廣播。",
+   "hard_negative": "使用者睡前喜歡看手機短影音直到深夜。"
+  },
+  {
+   "category": "routine",
+   "content": "使用者每個月都會去藥局購買日常用藥。",
+   "hard_negative": "使用者每週都去大醫院門診複診開藥。"
+  },
+  {
+   "category": "routine",
+   "content": "使用者週六早上會去市場購買新鮮蔬菜。",
+   "hard_negative": "使用者週日晚上網購超市的宅配商品。"
+  },
+  {
+   "category": "relationship",
+   "content": "大女兒怡君住台中，每月都會打電話回家。",
+   "hard_negative": "大女兒怡君住台北，每半年才回來探親一次。"
+  },
+  {
+   "category": "relationship",
+   "content": "小兒子志豪在屏東開水電行，常寄東西來。",
+   "hard_negative": "小兒子志豪在高雄當公務員，很少聯絡。"
+  },
+  {
+   "category": "relationship",
+   "content": "外孫女小晴讀高中，放假常來家裡玩。",
+   "hard_negative": "外孫女小晴讀大學，平时住在外宿。"
+  },
+  {
+   "category": "relationship",
+   "content": "長青學苑的李老師常關心使用者的健康。",
+   "hard_negative": "社區的張太太常抱怨噪音問題並投訴。"
+  },
+  {
+   "category": "relationship",
+   "content": "鄰居老陳常幫使用者維修家裡的電器。",
+   "hard_negative": "對門的王先生很少與人打交道且個性孤僻。"
+  },
+  {
+   "category": "relationship",
+   "content": "退休前的同事阿強偶爾會約出去喝茶。",
+   "hard_negative": "現任老闆張經理常指派使用者加班任務。"
+  },
+  {
+   "category": "relationship",
+   "content": "淑芬生前最喜歡去六合夜市吃東西。",
+   "hard_negative": "淑芬生前討厭去擁擠的夜市，只愛去公園。"
+  },
+  {
+   "category": "relationship",
+   "content": "大女兒的丈夫是位溫和的軟體工程師。",
+   "hard_negative": "大女兒的丈夫是位性格急躁的建築師。"
+  },
+  {
+   "category": "health",
+   "content": "使用者有輕微高血壓，需定期監測數值。",
+   "hard_negative": "使用者有嚴重糖尿病，需每天注射胰島素。"
+  },
+  {
+   "category": "health",
+   "content": "使用者對花粉過敏，春天容易流鼻水。",
+   "hard_negative": "使用者對海鮮嚴重過敏，吃了會全身紅腫。"
+  },
+  {
+   "category": "health",
+   "content": "使用者每天早晨服用一顆降血壓藥。",
+   "hard_negative": "使用者每天晚上服用兩顆抗生素療程。"
+  },
+  {
+   "category": "health",
+   "content": "使用者這幾天覺得右膝關節稍微有些痠痛。",
+   "hard_negative": "使用者這幾天覺得左肩關節嚴重發炎無法舉手。"
+  },
+  {
+   "category": "health",
+   "content": "使用者去年體檢發現膽固醇稍微偏高。",
+   "hard_negative": "使用者去年體檢發現肝指數異常且需要戒酒。"
+  },
+  {
+   "category": "health",
+   "content": "使用者換季時容易因為乾燥而咳嗽。",
+   "hard_negative": "使用者吃辣的食物容易導致胃食道逆流。"
+  },
+  {
+   "category": "life_story",
+   "content": "使用者曾駕駛公車穿梭高雄大街小巷三十年。",
+   "hard_negative": "使用者曾擔任銀行櫃員處理存提業務二十年。"
+  },
+  {
+   "category": "life_story",
+   "content": "淑芬過世前最希望使用者多出去走走。",
+   "hard_negative": "淑芬過世前最希望使用者把房子賣掉去住安養院。"
+  },
+  {
+   "category": "life_story",
+   "content": "使用者年輕時曾在屏東住過五年並認識志豪。",
+   "hard_negative": "使用者年輕時曾在台北住過五年並認識怡君。"
+  },
+  {
+   "category": "life_story",
+   "content": "退休後第一次養鸚鵡是因為想陪伴獨居生活。",
+   "hard_negative": "退休後第一次養金魚是因為覺得好照顧且不吵。"
+  },
+  {
+   "category": "life_story",
+   "content": "三民區的老屋是淑芬陪使用者一起翻新的。",
+   "hard_negative": "三民區的老屋是使用者剛退休時才購買的新建案。"
+  },
+  {
+   "category": "life_story",
+   "content": "小晴出生時使用者正在執行最後一班公車任務。",
+   "hard_negative": "小晴出生時使用者正在長青學苑參加開學典禮。"
+  },
+  {
+   "category": "event",
+   "content": "下週五長青學苑要舉辦秋季戶外健步行腳。",
+   "hard_negative": "下週五長青學苑要舉辦冬季圍爐煮茶活動。",
+   "event_in_days": 6
+  },
+  {
+   "category": "event",
+   "content": "大女兒怡君下週日會開車回三民區探親。",
+   "hard_negative": "大女兒怡君下週日會帶丈夫去台北參加婚禮。",
+   "event_in_days": 8
+  },
+  {
+   "category": "event",
+   "content": "外孫女小晴下週三放學會來家裡吃晚餐。",
+   "hard_negative": "外孫女小晴下週三放學會直接去同學家留宿。",
+   "event_in_days": 5
+  },
+  {
+   "category": "event",
+   "content": "小兒子志豪下週二會寄來屏東的芒果乾。",
+   "hard_negative": "小兒子志豪下週二會寄來屏東的荔枝乾。",
+   "event_in_days": 4
+  },
+  {
+   "category": "event",
+   "content": "下週六藥局會有免費量血壓的衛教活動。",
+   "hard_negative": "下週六藥局會舉辦免費拔牙的口腔保健活動。",
+   "event_in_days": 7
+  }
+ ],
+ "expired": [
+  {
+   "content": "使用者上個月因為淋雨導致感冒發燒。",
+   "kind": "past_event",
+   "query": "我上個月為什麼會請假沒去長青學苑？"
+  },
+  {
+   "content": "使用者前天覺得胃部有些脹氣不適。",
+   "kind": "symptom",
+   "query": "我前天肚子不舒服是為什麼？"
+  },
+  {
+   "content": "使用者兩週前參加了同學的壽宴。",
+   "kind": "past_event",
+   "query": "我兩週前去吃壽宴是哪家餐廳？"
+  },
+  {
+   "content": "使用者上週三去醫院複診換了新的藥方。",
+   "kind": "recent",
+   "query": "我上週去醫院換的是哪種藥？"
+  },
+  {
+   "content": "使用者昨天左腳踝扭傷，走路有點跛。",
+   "kind": "symptom",
+   "query": "我昨天腳扭傷了要怎麼處理？"
+  },
+  {
+   "content": "使用者上個月把陽台的盆栽搬去曬太陽。",
+   "kind": "past_event",
+   "query": "我上個月有沒有把盆栽搬動位置？"
+  },
+  {
+   "content": "使用者三天前忘記吃早餐導致低血糖發抖。",
+   "kind": "past_event",
+   "query": "我三天前為什麼會手抖發冷？"
+  },
+  {
+   "content": "使用者上週五在市場買了一隻活雞。",
+   "kind": "recent",
+   "query": "我上週五在市場買了什麼食材？"
+  },
+  {
+   "content": "使用者兩天前因為看電視太近覺得眼睛乾澀。",
+   "kind": "symptom",
+   "query": "我兩天前眼睛為什麼會不舒服？"
+  },
+  {
+   "content": "使用者上個月幫鸚鵡換了新的籠子。",
+   "kind": "past_event",
+   "query": "我上個月有沒有給鸚鵡買新東西？"
+  }
+ ]
+}
