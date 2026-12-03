@@ -20,7 +20,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-import n12_build as v1
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import n12_build as v1  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
