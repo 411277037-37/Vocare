@@ -448,6 +448,14 @@ class MedicationCreate(ApiModel):
 
 
 class MedicationOut(MedicationCreate):
+    reminder_times: list[str] = Field(max_length=8)
+    strength: str | None = None
+    frequency: str | None = None
+    route: str | None = None
+    duration: int | None = None
+    quantity: str | None = None
+    course_start: date | None = None
+    course_end: date | None = None
     id: int
     active: bool
     created_at: datetime
@@ -456,6 +464,10 @@ class MedicationOut(MedicationCreate):
 class MedicationScanRequest(ApiModel):
     senior_id: int = Field(gt=0)
     image_data_url: str = Field(min_length=100, max_length=8_000_000)
+
+
+class MedicationDocumentScanRequest(MedicationScanRequest):
+    replaces_draft_id: UUID | None = None
 
 
 class MedicationScanItem(ApiModel):
@@ -480,6 +492,64 @@ class MedicationScanResult(ApiModel):
     medications: list[MedicationScanItem] = Field(default_factory=list, max_length=20)
     warnings: list[str] = Field(default_factory=list, max_length=20)
     requires_confirmation: Literal[True] = True
+
+
+class MedicationDraftEvidence(ApiModel):
+    view: Literal["original", "corroborating"]
+    source_line_index: int = Field(ge=0)
+    raw_text: str
+    polygon: list[tuple[float, float]] = Field(min_length=4, max_length=4)
+    confidence: float = Field(ge=0, le=1)
+
+
+class MedicationDraftCandidate(ApiModel):
+    value: str | int | None
+    ocr_value: str | None = None
+    confidence: float = Field(ge=0, le=1)
+    sources: list[MedicationDraftEvidence]
+
+
+class MedicationDraftField(ApiModel):
+    candidate_value: str | int | None
+    confirmed_value: Literal[None] = None
+    confirmation_status: Literal["pending"]
+    status: str
+    candidates: list[MedicationDraftCandidate]
+
+
+class MedicationDraftRow(ApiModel):
+    row_id: int
+    fields: dict[str, MedicationDraftField]
+
+
+class MedicationDraftClassification(ApiModel):
+    reason: str
+    sources: list[MedicationDraftEvidence]
+
+
+class MedicationReviewReference(ApiModel):
+    draft_id: UUID
+    revision: int
+    expires_at: datetime
+    row_ids: dict[int, UUID]
+
+
+class MedicationDocumentDraft(ApiModel):
+    schema_version: Literal[1]
+    image: str
+    document_type: Literal["medication_bag", "medication_list", "prescription", "unknown", "receipt_detail"]
+    classification: MedicationDraftClassification
+    suggested_purpose: Literal["medication_management", "pickup_management"] | None
+    confirmed_purpose: Literal[None] = None
+    requires_confirmation: Literal[True]
+    manual_entry_allowed: Literal[True]
+    medications: list[MedicationDraftRow]
+    prescription: dict[str, MedicationDraftField] | None
+    warnings: list[str]
+    ocr_lines: list[MedicationDraftEvidence]
+    corroborating_ocr_lines: list[MedicationDraftEvidence]
+    unassigned_source_line_indices: list[int]
+    review: MedicationReviewReference | None = None
 
 
 class AssistantRequest(ApiModel):
@@ -622,10 +692,11 @@ class ReminderNotificationAction(ApiModel):
 class ReminderNotificationOut(ApiModel):
     id: int
     senior_id: int
-    source_type: Literal["medication", "reminder"]
+    source_type: Literal["medication", "reminder", "pickup"]
     source_id: int
     medication_record_id: int | None
     reminder_id: int | None
+    pickup_batch_id: UUID | None = None
     scheduled_at: datetime
     due_at: datetime
     notified_at: datetime | None
@@ -741,17 +812,86 @@ class AlertOut(AlertCreate):
     created_at: datetime
 
 
-class MessageCreate(ApiModel):
+class MessageFields(ApiModel):
     senior_id: int = Field(gt=0)
     family_member_id: int = Field(gt=0)
     sender_role: Literal["senior", "family"]
     content: str = Field(min_length=1, max_length=1000)
+    reply_to_message_id: int | None = Field(default=None, gt=0)
+    input_started_at: AwareDatetime | None = None
+    input_duration_ms: int | None = Field(default=None, ge=0, le=3600000, strict=True)
+    input_method: Literal["keyboard", "paste", "voice", "mixed", "unknown"] = "unknown"
 
 
-class MessageOut(MessageCreate):
+class MessageCreate(MessageFields):
+    template_key: Literal["family_help"] | None = None
+
+
+class MessageOut(MessageFields):
+    source: Literal["unknown", "human", "template", "ai_assisted", "ai_generated"] = "unknown"
+    input_started_at: datetime | None = None
     id: int
     read_at: datetime | None
     created_at: datetime
+
+
+class MessageConsentPatch(ApiModel):
+    history_retrieval: StrictBool | None = None
+    personalization_analysis: StrictBool | None = None
+    input_timing: StrictBool | None = None
+    unknown_supplement: StrictBool | None = None
+    reply_preview: StrictBool | None = None
+
+    @model_validator(mode="after")
+    def validate_changes(self):
+        if not self.model_fields_set or any(getattr(self, key) is None for key in self.model_fields_set):
+            raise ValueError("請指定欲變更的同意選項")
+        return self
+
+
+class MessageConsentFlags(ApiModel):
+    history_retrieval: bool
+    personalization_analysis: bool
+    input_timing: bool
+    unknown_supplement: bool = False
+    reply_preview: bool = False
+
+
+class MessageConsentOut(ApiModel):
+    own: MessageConsentFlags
+    effective: MessageConsentFlags
+
+
+ReplyIntent = Literal["casual", "emotional", "life_update", "human_confirmation",
+                      "high_risk", "emergency", "closing"]
+
+
+class ReplyPreviewRequest(ApiModel):
+    senior_id: int = Field(gt=0)
+    family_member_id: int = Field(gt=0)
+    message_id: int = Field(gt=0)
+
+
+class ReplyPreviewOut(ApiModel):
+    source: Literal["template", "ai_generated"]
+    intent: ReplyIntent
+    suggested_messages: list[str]
+    confidence: float = Field(ge=0, le=1)
+    requires_human_confirmation: Literal[True] = True
+    should_end_conversation: bool
+    risk_level: Literal["low", "elevated", "high", "emergency"]
+    profile_version: int | None
+
+
+class ConversationProfileOut(ApiModel):
+    senior_id: int
+    family_member_id: int
+    language_profile: dict[str, Any]
+    behavior_profile: dict[str, Any]
+    sample_count: int
+    confidence_level: Literal["insufficient_data", "low", "medium"]
+    profile_version: int
+    analyzed_at: datetime
 
 
 class SummaryCategoryAvailability(ApiModel):

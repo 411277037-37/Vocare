@@ -1,8 +1,12 @@
 "use client";
 
 import {
+  Bell,
   BellRing,
   Check,
+  CircleCheck,
+  ClipboardCheck,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
@@ -13,7 +17,6 @@ import {
   Pill,
   Search,
   ShieldCheck,
-  SlidersHorizontal,
   Wifi,
   X,
 } from "lucide-react";
@@ -201,34 +204,53 @@ export function FamilyAlertCenter({
     </header>
 
     <section className="family-alert-stats" aria-label="警報統計摘要">
-      <article className="pending"><small>待處理事件</small><strong>{dataStateText ?? counts.pending}</strong><p>包含尚未查看與已查看待處理</p></article>
-      <article className="acknowledged"><small>已查看但仍待處理</small><strong>{dataStateText ?? counts.acknowledged}</strong><p>已查看不代表事件已解決</p></article>
-      <article className="resolved"><small>已處理事件</small><strong>{dataStateText ?? counts.resolved}</strong><p>已由合法後端狀態完成結案</p></article>
+      <article className="pending">
+        <header><span className="family-alert-stat-icon" aria-hidden="true"><Bell /></span><small>待處理事件</small></header>
+        <div className="family-alert-stat-body">
+          <p>包含已查看待處理事件</p>
+          <strong className={dataStateText ? "is-state" : undefined}>{dataStateText ?? counts.pending}</strong>
+        </div>
+      </article>
+      <article className="acknowledged">
+        <header><span className="family-alert-stat-icon" aria-hidden="true"><ClipboardCheck /></span><small>已查看但仍待處理</small></header>
+        <div className="family-alert-stat-body">
+          <p>已查看，尚未解決</p>
+          <strong className={dataStateText ? "is-state" : undefined}>{dataStateText ?? counts.acknowledged}</strong>
+        </div>
+      </article>
+      <article className="resolved">
+        <header><span className="family-alert-stat-icon" aria-hidden="true"><CircleCheck /></span><small>已處理事件</small></header>
+        <div className="family-alert-stat-body">
+          <p>已完成處理並結案</p>
+          <strong className={dataStateText ? "is-state" : undefined}>{dataStateText ?? counts.resolved}</strong>
+        </div>
+      </article>
     </section>
 
     <section className="family-alert-workspace" aria-labelledby="family-alert-list-title">
       <header className="family-alert-workspace-heading">
-        <div><p className="eyebrow">ALERT MANAGEMENT</p><h2 id="family-alert-list-title">事件清單</h2></div>
-        {loadState === "success" && <strong>目前載入 {alerts.length} 筆</strong>}
+        <h2 id="family-alert-list-title">事件清單</h2>
+        {loadState === "success" && authorized === true && <strong>目前載入 {alerts.length} 筆</strong>}
       </header>
 
       <div className="family-alert-toolbar" aria-label="警報篩選工具">
         <fieldset disabled={loadState !== "success" || authorized !== true}>
-          <legend>處理狀態</legend>
+          <legend className="family-alert-sr-only">處理狀態</legend>
+          <div className="family-alert-status-control"><span aria-hidden="true">處理狀態</span>
           <div className="family-alert-status-tabs" role="group" aria-label="依處理狀態篩選" onKeyDown={handleStatusKeyDown}>
             {([ ["all", "全部事件"], ["pending", "待處理"], ["resolved", "已處理"] ] as const).map(([value, label]) =>
               <button type="button" data-alert-status={value} aria-pressed={statusFilter === value} className={statusFilter === value ? "active" : ""} key={value} onClick={() => updateStatusFilter(value)}>{label}</button>)}
           </div>
+          </div>
         </fieldset>
-        <label><span>事件類型</span><select value={typeFilter} disabled={loadState !== "success" || authorized !== true} onChange={(event) => { setTypeFilter(event.target.value as SafetyEventTypeFilter); setPage(1); }}>
+        <label><span>事件類型</span><span className="family-alert-select"><select aria-label="事件類型" value={typeFilter} disabled={loadState !== "success" || authorized !== true} onChange={(event) => { setTypeFilter(event.target.value as SafetyEventTypeFilter); setPage(1); }}>
           <option value="all">全部類型</option>
           {(Object.entries(typeLabels) as [ApiAlert["alert_type"], string][]).filter(([value]) => presentTypes.has(value)).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
-        </select></label>
-        <label><span>排序方式</span><select value={sort} disabled={loadState !== "success" || authorized !== true} onChange={(event) => { setSort(event.target.value as SafetyEventSort); setPage(1); }}>
+        </select><ChevronDown aria-hidden="true" focusable="false" /></span></label>
+        <label><span>排序方式</span><span className="family-alert-select"><select aria-label="排序方式" value={sort} disabled={loadState !== "success" || authorized !== true} onChange={(event) => { setSort(event.target.value as SafetyEventSort); setPage(1); }}>
           <option value="priority">優先處理</option><option value="newest">最新事件優先</option><option value="oldest">最舊事件優先</option>
-        </select></label>
-        <label className="family-alert-search"><span>搜尋已載入事件</span><i><Search aria-hidden="true" /><input type="search" value={query} disabled={loadState !== "success" || authorized !== true} placeholder="搜尋事件名稱或說明" onChange={(event) => { setQuery(event.target.value); setPage(1); }} /></i></label>
-        <button type="button" className="family-alert-reset" disabled={!filtersActive || loadState !== "success"} onClick={resetFilters}><FilterX aria-hidden="true" />重設篩選</button>
+        </select><ChevronDown aria-hidden="true" focusable="false" /></span></label>
+        <label className="family-alert-search"><span className="family-alert-sr-only">搜尋已載入事件</span><i><Search aria-hidden="true" /><input type="search" value={query} disabled={loadState !== "success" || authorized !== true} placeholder="搜尋事件名稱或說明" onChange={(event) => { setQuery(event.target.value); setPage(1); }} /></i></label>
       </div>
 
       {authorized === "error" ? <div className="family-alert-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法確認警報分享授權</strong><p>目前無法判斷是否有權查看事件，請稍後重試。</p></div><button type="button" onClick={onRetry}>重新整理</button></div>
@@ -237,7 +259,7 @@ export function FamilyAlertCenter({
       : loadState === "loading" ? <div className="family-alert-state is-loading" role="status"><LoaderCircle aria-hidden="true" /><div><strong>正在取得警報與事件</strong><p>請稍候，系統正在讀取事件紀錄。</p></div></div>
       : loadState === "error" ? <div className="family-alert-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得警報紀錄</strong><p>目前無法判斷事件數量或處理狀態，請稍後重試。</p></div><button type="button" onClick={onRetry}>重新整理</button></div>
       : <>
-        <div className="family-alert-results-summary" role="status"><span><SlidersHorizontal aria-hidden="true" />顯示 {resultStart}–{resultEnd}，共 {filteredAlerts.length} 筆符合條件</span><small>篩選、搜尋與分頁套用於目前載入的 {alerts.length} 筆事件。</small></div>
+        <div className="family-alert-results-summary"><span role="status">顯示 {resultStart}–{resultEnd}，共 {filteredAlerts.length} 筆符合條件</span><div><small>篩選、搜尋與分頁套用於目前載入的事件。</small>{filtersActive && <button type="button" className="family-alert-reset" onClick={resetFilters}><FilterX aria-hidden="true" />重設篩選</button>}</div></div>
         <div className="family-alert-list">
           {pagedAlerts.items.length ? pagedAlerts.items.map((alert) => {
             const updating = updatingAlertId === alert.id;
@@ -249,7 +271,7 @@ export function FamilyAlertCenter({
               </div>
               <div className="family-alert-row-actions"><button type="button" onClick={(event) => openDetails(alert, event)}>查看詳情</button>{alert.status === "resolved" ? <button type="button" className="is-complete" disabled><Check aria-hidden="true" />已處理</button> : alert.status === "open" ? <button type="button" className="is-primary" disabled={updating} onClick={() => void onUpdate(alert, "acknowledged")}>{updating ? "儲存中…" : "標記為已查看"}</button> : <button type="button" className="is-primary" disabled={updating} onClick={(event) => openDetails(alert, event, true)}>{updating ? "儲存中…" : "標記已處理"}</button>}</div>
             </article>;
-          }) : <div className="family-alert-state is-empty" role="status"><ShieldCheck aria-hidden="true" /><div><strong>{alerts.length ? "目前篩選沒有符合的事件" : "目前沒有警報紀錄"}</strong><p>{alerts.length ? "請調整篩選條件或重設篩選。" : "這代表本次成功載入的完整清單目前沒有事件。"}</p></div>{filtersActive && <button type="button" onClick={resetFilters}>重設篩選</button>}</div>}
+          }) : <div className="family-alert-state is-empty" role="status"><ShieldCheck aria-hidden="true" /><div><strong>{alerts.length ? "目前篩選沒有符合的事件" : "目前沒有警報紀錄"}</strong><p>{alerts.length ? "請調整篩選條件或重設篩選。" : "本次載入的事件清單目前沒有紀錄。"}</p></div></div>}
         </div>
         {pagedAlerts.pageCount > 1 && <nav className="family-alert-pagination" aria-label="警報分頁"><button type="button" disabled={pagedAlerts.page === 1} onClick={() => setPage(Math.max(1, pagedAlerts.page - 1))}><ChevronLeft aria-hidden="true" />上一頁</button><span>第 {pagedAlerts.page} 頁，共 {pagedAlerts.pageCount} 頁</span><button type="button" disabled={pagedAlerts.page === pagedAlerts.pageCount} onClick={() => setPage(Math.min(pagedAlerts.pageCount, pagedAlerts.page + 1))}>下一頁<ChevronRight aria-hidden="true" /></button></nav>}
       </>}
@@ -262,8 +284,8 @@ export function FamilyAlertCenter({
         <section><small>{typeLabels[selectedAlert.alert_type]}・事件編號 #{selectedAlert.id}</small><h3>{selectedAlert.title}</h3><p>{selectedAlert.message}</p></section>
         <dl><div><dt>發生時間</dt><dd>{formatSafetyEventDateTime(selectedAlert.created_at)}</dd></div><div><dt>目前狀態</dt><dd>{statusLabels[selectedAlert.status]}</dd></div>{selectedAlert.handled_at && <div><dt>最近狀態更新</dt><dd>{formatSafetyEventDateTime(selectedAlert.handled_at)}</dd></div>}</dl>
         <div className="family-alert-next-step"><strong>建議下一步</strong><p>{nextStepLabels[selectedAlert.alert_type]}</p></div>
-        <p className="family-alert-detail-note">標記為已查看不代表事件已處理或長者已確認安全，只會保存查看紀錄。目前 API 僅提供最近一次狀態與更新時間。</p>
-        {confirmResolution && selectedAlert.status === "acknowledged" && <div className="family-alert-resolution-confirm" role="alert"><strong>確認將此事件標記為已處理？</strong><p>這會透過既有警報 API 將事件結案；請先確認已完成必要的聯絡或處置。</p><div><button ref={confirmCancelRef} type="button" onClick={() => setConfirmResolution(false)}>取消</button><button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={async () => { if (await onUpdate(selectedAlert, "resolved")) setConfirmResolution(false); }}>{updatingAlertId === selectedAlert.id ? "儲存中…" : "確認標記已處理"}</button></div></div>}
+        <p className="family-alert-detail-note">標記為已查看不代表事件已處理或長者已確認安全。完成必要的聯絡或處置後，再標記為已處理。</p>
+        {confirmResolution && selectedAlert.status === "acknowledged" && <div className="family-alert-resolution-confirm" role="alert"><strong>確認將此事件標記為已處理？</strong><p>請先確認已完成必要的聯絡或處置，再將事件結案。</p><div><button ref={confirmCancelRef} type="button" onClick={() => setConfirmResolution(false)}>取消</button><button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={async () => { if (await onUpdate(selectedAlert, "resolved")) setConfirmResolution(false); }}>{updatingAlertId === selectedAlert.id ? "儲存中…" : "確認標記已處理"}</button></div></div>}
         <footer><button type="button" onClick={closeDetails}>返回事件清單</button>{selectedAlert.status === "open" && <button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={() => void onUpdate(selectedAlert, "acknowledged")}>{updatingAlertId === selectedAlert.id ? "儲存中…" : "標記為已查看"}</button>}{selectedAlert.status === "acknowledged" && !confirmResolution && <button type="button" className="is-primary" disabled={updatingAlertId === selectedAlert.id} onClick={() => setConfirmResolution(true)}>{updatingAlertId === selectedAlert.id ? "儲存中…" : "標記已處理"}</button>}</footer>
       </aside>
     </div>}

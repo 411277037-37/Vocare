@@ -34,9 +34,8 @@
 }
 .family-chat::after {
   inset: -3rem 0 -3rem;
-  background:
-    radial-gradient(ellipse 92% 68% at 76% 9%, rgba(255, 252, 243, .38) 0%, rgba(249, 243, 230, .14) 44%, transparent 74%),
-    radial-gradient(ellipse 72% 54% at 18% 46%, rgba(255, 255, 255, .52), transparent 72%);
+  /* 11-30: the warm glow at the top right is gone (it tinted the page yellow on the shared cool backdrop). */
+  background: radial-gradient(ellipse 72% 54% at 18% 46%, rgba(255, 255, 255, .52), transparent 72%);
 }
 .family-chat * { box-sizing: border-box; }
 .family-chat button { min-height: 44px; font: inherit; cursor: pointer; }
@@ -897,6 +896,15 @@
 .family-chat .family-chat-send-notice.is-quiet { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .family-chat .family-chat-send-notice:empty { display: none; }
 .family-chat .family-chat-date { line-height: 1.2; }  /* 16px date in the same 19.2px line as other pages' 12.8px eyebrow, so the title lines up */
+
+.family-chat .family-chat-messages .family-chat-message-meta {
+  margin-top: 3px;
+  color: var(--family-muted);
+  font-size: .875rem;
+}
+.family-chat .family-chat-messages .family-chat-message-meta time { display: inline; margin: 0; }
+.family-chat-message-source { margin-inline-end: .6em; font-weight: var(--font-weight-action); }
+.family-chat .family-chat-messages .family-chat-own .family-chat-message-meta { color: #e1edf5; text-align: right; }
 
 /* 11-29 最近的對話: the card hugs its rows (one family member no longer leaves a tall empty card); with many family
  * members it stops at the old height and the list scrolls inside. */

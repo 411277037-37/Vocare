@@ -42,6 +42,7 @@ type AnamClient = {
   addListener(event: string, listener: () => void): void;
   streamToVideoElement(id: string): Promise<unknown>;
   createAgentAudioInputStream(options: { encoding: "pcm_s16le"; sampleRate: number; channels: number }): AnamStream;
+  interruptPersona?: () => void;
   stopStreaming(): Promise<unknown> | void;
 };
 type AnamSdk = { createClient(token: string, options: { disableInputAudio: boolean }): AnamClient };
@@ -84,6 +85,7 @@ export class CompanionLive {
   private stream: AnamStream | null = null;
   private generation = 0;
   private cancelConnect: (() => void) | undefined;
+  private cancelSpeakTail: (() => void) | undefined;
   private idle: ReturnType<typeof setTimeout> | undefined;
   private speaking = false;
 
@@ -142,11 +144,20 @@ export class CompanionLive {
     this.generation++;
     this.cancelConnect?.();
     this.cancelConnect = undefined;
+    this.cancelSpeakTail?.();
+    this.cancelSpeakTail = undefined;
     clearTimeout(this.idle);
     const client = this.client;
     this.client = null; this.stream = null; this.speaking = false;
     try { void Promise.resolve(client?.stopStreaming()).catch(() => undefined); } catch { /* Already closed. */ }
     if (this.status !== status) this.set(status);
+  }
+
+  /** Stops the current spoken reply immediately (e.g. browser barge-in) while keeping the session connected. */
+  interrupt() {
+    this.cancelSpeakTail?.();
+    this.cancelSpeakTail = undefined;
+    try { this.client?.interruptPersona?.(); } catch { /* Best-effort SDK interruption. */ }
   }
 
   private scheduleIdle() {
@@ -171,13 +182,30 @@ export class CompanionLive {
         if (stream !== this.stream) throw new Error("陪伴員斷線了");
         parts = result.parts;
         const bytes = decode(result.audio);
-        for (let offset = 0; offset < bytes.length; offset += CHUNK_BYTES) stream.sendAudioChunk(bytes.slice(offset, offset + CHUNK_BYTES));
+        for (let offset = 0; offset < bytes.length; offset += CHUNK_BYTES) {
+          if (stopped()) return;
+          stream.sendAudioChunk(bytes.slice(offset, offset + CHUNK_BYTES));
+        }
         started ||= Date.now();
         total += result.seconds;
       }
+      if (stopped()) return;
       stream.endSequence();
-      await new Promise(resolve => setTimeout(resolve, Math.max(0, started + total * 1000 + LIP_TAIL_MS - Date.now())));
+      const tailMs = Math.max(0, started + total * 1000 + LIP_TAIL_MS - Date.now());
+      await new Promise<void>(resolve => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          if (this.cancelSpeakTail === finish) this.cancelSpeakTail = undefined;
+          resolve();
+        };
+        const timer = setTimeout(finish, tailMs);
+        this.cancelSpeakTail = finish;
+      });
     } finally {
+      this.cancelSpeakTail = undefined;
       this.speaking = false;
       if (this.status === "ready") this.scheduleIdle();
     }

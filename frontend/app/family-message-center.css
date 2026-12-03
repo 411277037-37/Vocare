@@ -193,6 +193,17 @@
 }
 .family-message-center .family-message-composer textarea { line-height:1.45; }
 
+.family-message-center .family-message-bubble.is-mine.is-ai-proxy {
+  background: #dce8f2;
+  color: #17354f;
+}
+.family-message-center .family-message-bubble.is-mine.is-ai-proxy :is(header, time, small) {
+  color: #294c68;
+}
+.family-message-center .family-message-bubble.is-mine:not(.is-ai-proxy) .family-message-source {
+  color: rgba(255,255,255,.78);
+}
+
 /* 11-29 兩邊一樣長: side by side, the conversation and 聯絡管理 cards share one height. The message history fills
  * whatever height the row has and scrolls inside (it never stretches the row itself), and 聯絡管理 fills its column. */
 @container family-messages (min-width:48rem) {

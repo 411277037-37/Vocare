@@ -15,14 +15,21 @@ function useTelemetry() {
   if (!value) throw new Error("Robot telemetry provider missing");
   return value;
 }
-type ProviderProps = { session: ApiSession & { isDemo?: boolean }; seniorId: number; children: ReactNode };
+type ProviderProps = {
+  session: ApiSession & { isDemo?: boolean };
+  seniorId: number;
+  enabled?: boolean;
+  children: ReactNode;
+};
 export function RobotTelemetryProvider(props: ProviderProps) {
   return <BoundRobotTelemetry key={`${props.session.role}:${props.session.profileId}:${props.seniorId}`} {...props} />;
 }
-function BoundRobotTelemetry({ session, seniorId, children }: ProviderProps) {
+function BoundRobotTelemetry({ session, seniorId, enabled, children }: ProviderProps) {
   const [mode, setMode] = useState<"map" | "radar">("map");
   const api = useMemo(() => createRobotApi(session, seniorId), [session, seniorId]);
-  const telemetry = useRobotTelemetry(api, session.role === "senior" && session.profileId === seniorId && session.isDemo !== true, mode === "radar");
+  const ownSenior = session.role === "senior" && session.profileId === seniorId && session.isDemo !== true;
+  const authorizedFamily = session.role === "family" && enabled === true;
+  const telemetry = useRobotTelemetry(api, ownSenior || authorizedFamily, mode === "radar");
   return <Context.Provider value={{ ...telemetry, mode, setMode }}>{children}</Context.Provider>;
 }
 const timeLabel = (at: number) => new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(at);

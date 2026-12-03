@@ -5,6 +5,112 @@ const API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ??
   "/api/v1";
 
+export type DraftEvidence = {
+  view: "original" | "corroborating";
+  source_line_index: number;
+  raw_text: string;
+  polygon: [number, number][];
+  confidence: number;
+};
+export type DraftField = {
+  candidate_value: string | number | null;
+  confirmed_value: null;
+  confirmation_status: "pending";
+  status: string;
+  candidates: { value: string | number | null; confidence: number; sources: DraftEvidence[] }[];
+};
+export type DraftPurpose = "medication_management" | "pickup_management";
+export type MedicationReviewReference = {
+  draft_id: string; revision: number; expires_at: string; row_ids: Record<number, string>;
+};
+export type MedicationReviewKey = {
+  senior_id: number; draft_id: string; schema_version: number; revision: number; idempotency_key: string;
+};
+export type MedicationReviewValues = Record<string, string | number | null>;
+export type MedicationReviewRow = {
+  row_id: string; kind: "ocr" | "manual" | "split"; origin_row_id: string | null;
+  values: Record<string, string | number | string[] | null> & { reminder_times: string[] };
+};
+export type MedicationReviewContent = {
+  purpose: DraftPurpose; medication_rows: MedicationReviewRow[]; pickup: MedicationReviewValues | null;
+  document_check?: { actual_count: number; dosage_units: Record<string, string> };
+};
+export type MedicationReviewReceipt = { confirmation_id: string; revision: number };
+export type MedicationReviewPreview = MedicationReviewContent & {
+  plan_id: string; senior_id: number; draft_id: string; revision: number; dry_run: true;
+  can_submit?: boolean; can_submit_prescription?: boolean; submission_blocked_reason?: string | null;
+};
+export type MedicationSubmitRequest = MedicationReviewKey & MedicationReviewReceipt & { plan_id: string };
+export type MedicationSubmission = {
+  submission_id: string; senior_id: number; draft_id: string; plan_id: string; revision: number; medication_ids: number[];
+};
+
+export type PrescriptionSourceRow = {
+  id: string; ocr_index: number;
+  candidates: Record<string, { candidate_value?: string | number | null; status?: string }>;
+  confirmed?: MedicationReviewValues | null;
+  dosage_unit?: string | null;
+};
+
+export type PickupStatus = "not_collected" | "partially_collected" | "collected" | "cancelled";
+export type PickupBatchValues = {
+  window_start: string; window_end: string; planned_date: string | null; actual_date: string | null;
+  status: PickupStatus;
+};
+export type PickupBatch = PickupBatchValues & {
+  id: string; sequence: number; revision: number; transfer_id: string | null; medication_submission_id: string | null;
+  pickup_reminder?: PickupReminder | null;
+};
+export type PickupReminder = {
+  id: number; status: ApiReminder["status"]; reminder_date: string; reminder_time: string;
+  snoozed_until: string | null; timezone: string;
+};
+export type PickupReminderRequest = {
+  revision: number; idempotency_key: string; reminder_date: string | null; reminder_time: string | null;
+};
+export type PrescriptionSummary = {
+  id: string; senior_id: number; issued_date: string; prescription_type: "general" | "chronic_refill";
+  approved_pickup_count: number; collected_count: number; partially_collected_count: number;
+  cancelled_count: number; remaining_count: number; window_start: string | null; window_end: string | null;
+};
+export type PrescriptionDetail = PrescriptionSummary & {
+  batches: PickupBatch[];
+  source_rows: PrescriptionSourceRow[];
+  ocr_excluded_rows?: PrescriptionSourceRow[];
+  ocr_evidence?: Pick<MedicationDocumentDraft,
+    "classification" | "ocr_lines" | "corroborating_ocr_lines" | "unassigned_source_line_indices"> | null;
+};
+export type PickupDisposition = "as_prescribed" | "substituted" | "quantity_changed" |
+  "substituted_quantity_changed" | "missing" | "additional";
+export type PickupItem = {
+  source_row_id: string | null; disposition: PickupDisposition;
+  received: { name: string; strength: string | null; quantity: string } | null; difference_note: string | null;
+};
+export type PickupTransferRequest =
+  | { revision: number; idempotency_key: string; items: PickupItem[] }
+  | { revision: number; resume: true };
+export type PrescriptionSubmitRequest = MedicationSubmitRequest & {
+  batches: (PickupBatchValues & { sequence: number })[];
+};
+
+export type MedicationDocumentDraft = {
+  schema_version: 1;
+  review?: MedicationReviewReference | null;
+  image: string;
+  document_type: "medication_bag" | "medication_list" | "prescription" | "unknown" | "receipt_detail";
+  classification: { reason: string; sources: DraftEvidence[] };
+  suggested_purpose: DraftPurpose | null;
+  confirmed_purpose: null;
+  requires_confirmation: true;
+  manual_entry_allowed: true;
+  medications: { row_id: number; fields: Record<string, DraftField> }[];
+  prescription: Record<string, DraftField> | null;
+  warnings: string[];
+  ocr_lines: DraftEvidence[];
+  corroborating_ocr_lines: DraftEvidence[];
+  unassigned_source_line_indices: number[];
+};
+
 export type ApiSession = {
   accessToken: string;
   role: "senior" | "family";
@@ -62,6 +168,13 @@ export type ApiMedication = {
   dosage: string;
   instruction: string | null;
   reminder_times: string[];
+  strength?: string | null;
+  frequency?: string | null;
+  route?: string | null;
+  duration?: number | null;
+  quantity?: string | null;
+  course_start?: string | null;
+  course_end?: string | null;
 };
 
 export type ApiMedicationRecord = {
@@ -77,10 +190,11 @@ export type ApiMedicationRecord = {
 export type ApiReminderNotification = {
   id: number;
   senior_id: number;
-  source_type: "medication" | "reminder";
+  source_type: "medication" | "reminder" | "pickup";
   source_id: number;
   medication_record_id: number | null;
   reminder_id: number | null;
+  pickup_batch_id?: string | null;
   scheduled_at: string;
   due_at: string;
   notified_at: string | null;
@@ -170,6 +284,30 @@ export type ApiAlert = {
   created_at: string;
 };
 
+export type MessageInputMethod = "keyboard" | "paste" | "voice" | "mixed" | "unknown";
+export type MessageInputTiming = {
+  input_started_at: string;
+  input_duration_ms: number;
+  input_method: MessageInputMethod;
+};
+export type MessageConsentFlags = {
+  history_retrieval: boolean;
+  personalization_analysis: boolean;
+  input_timing: boolean;
+  reply_preview: boolean;
+};
+export type MessageDataConsent = { own: MessageConsentFlags; effective: MessageConsentFlags };
+
+export type PersonaAgentStatus = {
+  status: string; demo: boolean; delivered: string | null;
+  draft: { id: string; revision: number; digest: string; messages: string[] } | null;
+};
+export type PersonaAgentAction = {
+  action: "enable" | "disable" | "approve" | "reject" | "takeover" | "stop" | "allow" | "feedback";
+  decision_id?: string; revision?: number; digest?: string; messages?: string[];
+  feedback_id?: string; outcome?: "endorse" | "endorse_edit" | "change_strategy" | "reject";
+};
+
 export type ApiMessage = {
   id: number;
   senior_id: number;
@@ -178,6 +316,11 @@ export type ApiMessage = {
   content: string;
   read_at: string | null;
   created_at: string;
+  source?: "unknown" | "human" | "template" | "ai_assisted" | "ai_generated";
+  reply_to_message_id?: number | null;
+  input_started_at?: string | null;
+  input_duration_ms?: number | null;
+  input_method?: MessageInputMethod;
 };
 
 export type DailySummary = {
@@ -521,6 +664,31 @@ export type DeviceStatusRecord = {
 };
 
 export const vocareApi = {
+  prescriptionPickupEnabled: async (signal?: AbortSignal) =>
+    (await request<{ prescription_pickup_enabled?: boolean }>("/auth/config", { signal })).prescription_pickup_enabled === true,
+  prescriptions: (session: ApiSession, seniorId: number, signal: AbortSignal) =>
+    request<PrescriptionSummary[]>(`/seniors/${seniorId}/prescriptions`, { signal }, session.accessToken),
+  prescription: (session: ApiSession, seniorId: number, id: string, signal: AbortSignal) =>
+    request<PrescriptionDetail>(`/seniors/${seniorId}/prescriptions/${id}`, { signal }, session.accessToken),
+  createPrescription: (session: ApiSession, payload: PrescriptionSubmitRequest, signal: AbortSignal) =>
+    request<{ prescription_id: string }>("/medications/document-draft/prescriptions",
+      { method: "POST", body: JSON.stringify(payload), signal }, session.accessToken),
+  updatePickupBatch: (session: ApiSession, seniorId: number, id: string, sequence: number,
+    payload: PickupBatchValues & { revision: number; idempotency_key: string; keep_pickup_reminder?: boolean }, signal: AbortSignal) =>
+    request<Omit<PickupBatch, "transfer_id" | "medication_submission_id">>(
+      `/seniors/${seniorId}/prescriptions/${id}/batches/${sequence}`,
+      { method: "PUT", body: JSON.stringify(payload), signal }, session.accessToken),
+  setPickupReminder: (session: ApiSession, seniorId: number, id: string, sequence: number,
+    payload: PickupReminderRequest, signal: AbortSignal) =>
+    request<{ revision: number; batch_id: string; pickup_reminder: PickupReminder | null }>(
+      `/seniors/${seniorId}/prescriptions/${id}/batches/${sequence}/reminder`,
+      { method: "PUT", body: JSON.stringify(payload), signal }, session.accessToken),
+  transferPickupBatch: (session: ApiSession, seniorId: number, id: string, sequence: number,
+    payload: PickupTransferRequest, signal: AbortSignal) =>
+    request<{ transfer_id: string; draft: MedicationDocumentDraft }>(
+      `/seniors/${seniorId}/prescriptions/${id}/batches/${sequence}/transfer`,
+      { method: "POST", body: JSON.stringify(payload), signal }, session.accessToken),
+
   appleHealthStatus: (session: ApiSession, seniorId: number) =>
     request<AppleHealthStatus>(`/health/apple/status?senior_id=${seniorId}`, {}, session.accessToken),
   appleHealthHistory: (session: ApiSession, seniorId: number, days = 7) =>
@@ -799,6 +967,27 @@ export const vocareApi = {
       },
       session.accessToken,
     ),
+  medicationDocumentDraft: (session: ApiSession, seniorId: number, imageDataUrl: string, signal: AbortSignal, replacesDraftId?: string) =>
+    request<MedicationDocumentDraft>(
+      "/medications/document-draft",
+      { method: "POST", body: JSON.stringify({ senior_id: seniorId, image_data_url: imageDataUrl, replaces_draft_id: replacesDraftId }), signal },
+      session.accessToken,
+    ),
+  manualMedicationDocumentDraft: (session: ApiSession, seniorId: number, signal: AbortSignal) =>
+    request<MedicationDocumentDraft>("/medications/document-draft/manual",
+      { method: "POST", body: JSON.stringify({ senior_id: seniorId }), signal }, session.accessToken),
+  confirmMedicationDocumentDraft: (session: ApiSession, payload: MedicationReviewKey & MedicationReviewContent, signal: AbortSignal) =>
+    request<MedicationReviewReceipt>("/medications/document-draft/confirm",
+      { method: "POST", body: JSON.stringify(payload), signal }, session.accessToken),
+  previewMedicationDocumentDraft: (session: ApiSession, payload: MedicationReviewKey & MedicationReviewReceipt, signal: AbortSignal) =>
+    request<MedicationReviewPreview>("/medications/document-draft/dry-run",
+      { method: "POST", body: JSON.stringify(payload), signal }, session.accessToken),
+  submitMedicationDocumentDraft: (session: ApiSession, payload: MedicationSubmitRequest, signal: AbortSignal) =>
+    request<MedicationSubmission>("/medications/document-draft/submit",
+      { method: "POST", body: JSON.stringify(payload), signal }, session.accessToken),
+  personaAgent: (session: ApiSession, seniorId: number, familyId: number, action?: PersonaAgentAction) =>
+    request<PersonaAgentStatus>(`/messages/persona-agent/${seniorId}/${familyId}`,
+      action ? { method: "POST", body: JSON.stringify(action) } : {}, session.accessToken),
   medicationSchedule: (session: ApiSession, seniorId: number, date: string) =>
     request<ApiMedicationRecord[]>(
       `/seniors/${seniorId}/medication-schedule?date=${date}`,
@@ -912,11 +1101,20 @@ export const vocareApi = {
       family_member_id: number;
       sender_role: "senior" | "family";
       content: string;
-    },
+      reply_to_message_id?: number;
+      template_key?: "family_help";
+    } & Partial<MessageInputTiming>,
   ) =>
     request<ApiMessage>(
       "/messages",
       { method: "POST", body: JSON.stringify(payload) },
+      session.accessToken,
+    ),
+  messageDataConsent: (session: ApiSession, seniorId: number, familyMemberId: number,
+                       changes?: Partial<MessageConsentFlags>) =>
+    request<MessageDataConsent>(
+      `/messages/data-consent?senior_id=${seniorId}&family_member_id=${familyMemberId}`,
+      changes ? { method: "PATCH", body: JSON.stringify(changes) } : {},
       session.accessToken,
     ),
   markMessageRead: (session: ApiSession, messageId: number) =>

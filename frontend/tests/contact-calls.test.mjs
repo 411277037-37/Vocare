@@ -20,25 +20,25 @@ test('voice ambiguity, inactive and unknown targets are never guessed', () => {
 });
 
 const window = new Window();
-globalThis.window = window; globalThis.document = window.document; globalThis.HTMLElement = window.HTMLElement;
+globalThis.window = window; globalThis.document = window.document; globalThis.HTMLElement = window.HTMLElement; globalThis.Node = window.Node;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createElement, act } = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { CallDialog, ContactEditor, FamilyContactHistory, contactPhoneProblem } = await import(await clientModuleUrl('../app/contact-calls.tsx'));
 
 const session = { profileId: 1, role: 'senior', accessToken: 'test' };
-let container, root, posts, changes, records, fail, allowed, contactRows, deletions;
+let container, root, posts, changes, records, fail, allowed, contactRows, deletions, contactUpdates;
 async function mount(Component, props) {
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root.render(createElement(Component, props)));
 }
 async function click(text) {
-  const button = [...container.querySelectorAll('button')].find(b => b.textContent === text);
+  const button = [...document.querySelectorAll('button')].find(b => b.textContent === text);
   assert.ok(button, `Missing button: ${text}`);
   await act(async () => button.click());
 }
 test.beforeEach(() => {
-  posts = []; changes = []; records = []; fail = false; allowed = true; contactRows = people; deletions = [];
+  posts = []; changes = []; records = []; fail = false; allowed = true; contactRows = people; deletions = []; contactUpdates = [];
   globalThis.fetch = async (path, options = {}) => {
     if (fail) return Response.json({ error: { message: '測試 API 失敗' } }, { status: 500 });
     if (String(path).includes('family-links')) return Response.json({ can_use_messages: allowed });
@@ -55,6 +55,12 @@ test.beforeEach(() => {
       records.push(record); return Response.json(record);
     }
     if (options.method === 'PATCH') {
+      if (String(path).includes('/contacts/')) {
+        const payload = JSON.parse(options.body); contactUpdates.push(payload);
+        const id = Number(String(path).split('/').at(-1));
+        contactRows = contactRows.map(row => row.id === id ? { ...row, ...payload } : row);
+        return Response.json(contactRows.find(row => row.id === id));
+      }
       const payload = JSON.parse(options.body); changes.push(payload.status);
       const record = { ...records[0], status: payload.status, ...(payload.status === 'connected' ? { connected_at: new Date().toISOString() } : {}), duration_seconds: payload.status === 'ended' ? 12 : 0 };
       records[0] = record; return Response.json(record);
@@ -255,6 +261,7 @@ test('backend 422 field details are shown instead of the generic validation mess
 test('deactivation requires confirmation and does not imply unlinking or deleting history', async () => {
   records = [{ id: 8, name_snapshot: '測試女兒', relationship_snapshot: '女兒', source: 'voice', status: 'ended', is_demo: true, duration_seconds: 19, created_at: '2026-09-11T00:00:00Z' }];
   await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
+  await act(async () => container.querySelector('[aria-haspopup="menu"]').click());
   await click('停用');
   assert.equal(deletions.length, 0);
   assert.match(container.textContent, /不會解除家屬帳號連結.*不會刪除留言或通話紀錄/s);
@@ -280,7 +287,7 @@ test('family contact cards keep long real fields, distinct call entry points and
   assert.equal(container.querySelectorAll('.family-contact-card').length, 9);
   assert.match(container.textContent, /名字很長仍應完整換行顯示的聯絡人/);
   assert.match(container.textContent, /\+886-912-345-678-123-456/);
-  assert.match(container.textContent, /模擬通話，不會真的撥出電話/);
+  assert.match(container.textContent, /目前為模擬通話，不會實際撥出電話/);
 
   await click('選擇通話對象');
   assert.deepEqual(requested, [undefined]);
@@ -288,4 +295,40 @@ test('family contact cards keep long real fields, distinct call entry points and
   assert.ok(targeted);
   await act(async () => targeted.click());
   assert.deepEqual(requested, [undefined, '打給名字很長仍應完整換行顯示的聯絡人']);
+});
+
+test('contact more menu supports keyboard dismissal and favorite changes only after API success', async () => {
+  await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
+  const trigger = container.querySelector('[aria-haspopup="menu"]');
+  await act(async () => trigger.click());
+  let menu = document.querySelector('[role="menu"]');
+  assert.ok(menu);
+  assert.equal(document.activeElement.textContent, '編輯');
+  await act(async () => menu.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+  assert.equal(document.activeElement.textContent, '設為常用');
+  await act(async () => menu.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+  assert.equal(document.querySelector('[role="menu"]'), null);
+  assert.equal(document.activeElement, trigger);
+  await act(async () => trigger.click());
+  await click('設為常用');
+  assert.deepEqual(contactUpdates, [{ is_favorite: true }]);
+  assert.equal(container.querySelectorAll('.family-contact-favorite').length, 1);
+  await act(async () => trigger.click());
+  fail = true;
+  await click('取消常用');
+  assert.equal(contactUpdates.length, 1);
+  assert.equal(container.querySelectorAll('.family-contact-favorite').length, 1);
+  assert.match(container.textContent, /API 失敗/);
+});
+
+test('edit action opens the existing populated editor without sending a change on cancel', async () => {
+  await mount(FamilyContactHistory, { session: { ...session, role: 'family' }, seniorId: 1, allowed: true });
+  await act(async () => container.querySelector('[aria-haspopup="menu"]').click());
+  await click('編輯');
+  assert.equal(container.querySelector('.contact-editor input').value, people[0].name);
+  assert.equal(container.querySelector('.family-contact-list'), null);
+  await click('取消');
+  assert.equal(container.querySelector('.contact-editor'), null);
+  assert.equal(container.querySelectorAll('.family-contact-card').length, 3);
+  assert.deepEqual(contactUpdates, []);
 });

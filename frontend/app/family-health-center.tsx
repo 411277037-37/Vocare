@@ -2,6 +2,8 @@
 
 import {
   CalendarClock,
+  Camera,
+
   CircleAlert,
   ClipboardList,
   Clock3,
@@ -14,10 +16,11 @@ import {
   Utensils,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
-import { AppleHealthMark, formatHealthTime, sleepSpan, yesterdaySteps } from "./apple-health";
+import type { ReactNode } from "react";
+import { FamilyCareAnalytics } from "./family-care-analytics";
+import { AppleHealthMark, formatHealthTime, yesterdaySteps } from "./apple-health";
 import type { AppleHealthSummary } from "./vocare-api";
-import type { ApiFamilyLink, ApiMedication, ApiMedicationRecord, DailySummary, WeeklyTrendDay, WeeklyTrendSummary } from "./vocare-api";
+import type { ApiAlert, ApiFamilyLink, ApiMedication, ApiMedicationRecord, DailySummary, WeeklyTrendSummary } from "./vocare-api";
 
 export type FamilyHealthMedicine = {
   id: number;
@@ -47,6 +50,7 @@ type FamilyHealthCenterProps = {
   weeklyTrend: WeeklyTrendSummary | null;
   medicationSaving: boolean;
   onAddMedication: () => void;
+  onManagePickups?: () => void;
   onEditMedication: (plan: ApiMedication) => void;
   onDisableMedication: (plan: ApiMedication) => void;
   onRetry: () => void;
@@ -56,6 +60,9 @@ type FamilyHealthCenterProps = {
   deviceHealth?: AppleHealthSummary | null;
   /** Apple 健康 sleep per night (date → hours) for the 7-day table, used where the senior reported no sleep. */
   appleNights?: Record<string, number>;
+  alerts?: ApiAlert[];
+  alertsLoadState?: LoadState;
+  onViewAlert?: (id?: number) => void;
 };
 
 const statusLabels: Record<ApiMedicationRecord["status"], string> = {
@@ -77,47 +84,10 @@ export function medicationDisplayStatus(medicine: FamilyHealthMedicine, now = ne
   return { key: status, label: statusLabels[status] } as const;
 }
 
-function taipeiToday(now = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
-  }).format(now);
-}
-
-function formatTrendDate(date: string) {
-  return new Date(`${date}T00:00:00+08:00`).toLocaleDateString("zh-TW", {
-    timeZone: "Asia/Taipei", month: "numeric", day: "numeric", weekday: "short",
-  });
-}
-
 function stateValue(state: LoadState, value: string, empty: string) {
   if (state === "loading") return "資料載入中";
   if (state === "error") return "資料讀取失敗";
   return value || empty;
-}
-
-function medicationDayText(day: WeeklyTrendDay) {
-  if (!day.availability.health?.available) return "未獲授權";
-  if (!day.availability.health.has_data || day.medication_total == null || day.medication_total === 0) return "當日沒有已到期用藥";
-  return `${day.medication_taken ?? 0}/${day.medication_total} 已服用`;
-}
-
-function mealText(day: WeeklyTrendDay) {
-  if (!day.availability.life_status?.available) return "未獲授權";
-  if (day.meals_finished == null && day.meals_partial == null && day.meals_skipped == null) return "尚無紀錄";
-  return `完成 ${day.meals_finished ?? 0}・部分 ${day.meals_partial ?? 0}・略過 ${day.meals_skipped ?? 0}`;
-}
-
-function checkInText(day: WeeklyTrendDay) {
-  if (!day.availability.safety?.available) return "未獲授權";
-  if (!day.check_in_count) return "尚無回報";
-  if (day.latest_check_in_status === "safe") return `平安回報 ${day.check_in_count} 次`;
-  if (day.latest_check_in_status === "need_help") return `有求助回報・共 ${day.check_in_count} 次`;
-  return `尚未回應・共 ${day.check_in_count} 次`;
-}
-
-function alertText(day: WeeklyTrendDay) {
-  if (!day.availability.alerts?.available) return "未獲授權";
-  return `${day.alerts_created ?? 0} 件`;
 }
 
 /** Completion ring for a ratio card. The card's text already states the numbers, so screen readers skip it. */
@@ -179,9 +149,9 @@ function LifeSummary({ summary, state, authorized, appleSleep }: { summary: Dail
     { key: "water", icon: Droplets, title: "飲水", value: summary?.hydration_total_ml == null ? "尚無紀錄" : `${summary.hydration_total_ml} ml` },
     { key: "meal", icon: Utensils, title: "用餐", value: summary?.meals_finished == null && summary?.meals_partial == null && summary?.meals_skipped == null ? "尚無紀錄" : `完成 ${summary?.meals_finished ?? 0}・部分 ${summary?.meals_partial ?? 0}・略過 ${summary?.meals_skipped ?? 0}` },
     // Apple 健康 updates the same 睡眠 item (never a second one), and says where the number came from.
+    // 11-30: only the source is noted, not the 入睡–起床 times (the user: 「03:45–11:49 這個不用出現」).
     { key: "sleep", icon: Moon, title: "睡眠", value: appleSleep ? `${appleSleep.hours} 小時` : summary?.sleep_hours == null ? "尚無紀錄" : `${summary.sleep_hours} 小時`,
-      // From falling asleep to waking up, e.g. 23:10–06:40 (the hours above are this whole span).
-      note: appleSleep ? ["Apple 健康", sleepSpan(appleSleep.start, appleSleep.end), ...(summary?.sleep_hours != null ? [`本人回報 ${summary.sleep_hours} 小時`] : [])] : undefined },
+      note: appleSleep ? ["Apple 健康", ...(summary?.sleep_hours != null ? [`本人回報 ${summary.sleep_hours} 小時`] : [])] : undefined },
     { key: "body", icon: HeartHandshake, title: "身體狀態", value: summary?.discomfort_max_level == null ? "尚無紀錄" : `本人回報最高不適程度 ${summary.discomfort_max_level}` },
   ];
   return <div className="family-health-life-list">{items.map(({ key, icon: Icon, title, value, ...rest }) => <article key={key} className={value === "尚無紀錄" ? "is-empty" : ""}><span><Icon aria-hidden="true" /></span><div><strong>{title}</strong><p>{value}{"note" in rest && rest.note?.map((line) => <small key={line}>{line}</small>)}</p></div></article>)}</div>;
@@ -201,45 +171,15 @@ function DeviceReadings({ summary }: { summary: AppleHealthSummary | null | unde
   ].filter((row): row is NonNullable<typeof row> => row !== null);
   if (!rows.length) return null;
   return <div className="family-health-device">
-    <p><AppleHealthMark size={24} />Apple 健康量測（不計入回報項數）</p>
+    <p><AppleHealthMark size={24} />Apple 健康量測</p>
     <ul className="family-health-device-list">{rows.map((row) => <li key={row.key}><span>{row.label}</span><strong>{row.value}<small>{row.unit}</small></strong><em>{row.note}</em></li>)}</ul>
   </div>;
-}
-
-/** 睡眠 for one day: the senior's own report first, else Apple 健康 (labelled), else 尚無紀錄 — never 0 hours. */
-function sleepDayText(day: WeeklyTrendDay, appleNights: Record<string, number>) {
-  if (day.availability.life_status?.available && day.sleep_hours != null) return `${day.sleep_hours} 小時`;
-  if (appleNights[day.date] != null) return `${appleNights[day.date]} 小時（Apple 健康）`;
-  return !day.availability.life_status?.available ? "未獲授權" : "尚無紀錄";
-}
-
-function WeeklyTrend({ trend, state, authorized, appleNights = {} }: { trend: WeeklyTrendSummary | null; state: LoadState; authorized: boolean; appleNights?: Record<string, number> }) {
-  if (!authorized) return <section className="family-health-trend panel" aria-labelledby="family-health-trend-title"><header><p className="eyebrow">SEVEN-DAY TREND</p><h2 id="family-health-trend-title">最近七日健康與用藥趨勢</h2></header><div className="family-health-state"><ShieldCheck aria-hidden="true" /><div><strong>未獲授權查看七日趨勢</strong><p>請由長者本人調整照護總覽分享設定。</p></div></div></section>;
-  if (state !== "success" || !trend) return <section className="family-health-trend panel" aria-labelledby="family-health-trend-title"><header><p className="eyebrow">SEVEN-DAY TREND</p><h2 id="family-health-trend-title">最近七日健康與用藥趨勢</h2></header><div className={`family-health-state ${state === "error" ? "is-error" : ""}`} role={state === "error" ? "alert" : "status"}>{state === "error" ? <CircleAlert aria-hidden="true" /> : <Clock3 aria-hidden="true" />}<div><strong>{state === "error" ? "暫時無法取得七日趨勢" : "正在取得七日趨勢"}</strong><p>{state === "error" ? "不會以 0 取代讀取失敗的資料。" : "請稍候。"}</p></div></div></section>;
-  const today = taipeiToday();
-  return <section className="family-health-trend panel" aria-labelledby="family-health-trend-title">
-    <header><div><p className="eyebrow">SEVEN-DAY TREND</p><h2 id="family-health-trend-title">最近七日健康與用藥趨勢</h2></div><p>比例只計算已到服藥時間的藥；今天顯示截至目前的進度。</p></header>
-    <div className="family-health-chart" aria-label="最近七日用藥完成情況">
-      {trend.days.map((day) => {
-        const hasMedication = day.availability.health?.available && day.availability.health.has_data && day.medication_total != null && day.medication_total > 0;
-        const rate = hasMedication && day.medication_adherence_rate != null ? Math.max(0, Math.min(100, day.medication_adherence_rate)) : null;
-        const style = { "--family-health-rate": `${rate ?? 0}%` } as CSSProperties;
-        return <article className={rate == null ? "no-data" : ""} key={day.date} aria-label={`${formatTrendDate(day.date)}：${medicationDayText(day)}${rate == null ? "" : `，${rate}%`}`}>
-          <strong>{rate == null ? "—" : `${rate}%`}</strong><span className="family-health-chart-track"><i style={style} /></span><time dateTime={day.date}>{formatTrendDate(day.date)}</time><small>{day.date === today ? "截至目前" : medicationDayText(day)}</small>
-        </article>;
-      })}
-    </div>
-    <div className="family-health-trend-table-wrap">
-      <table className="family-health-trend-table"><caption>每日照護明細</caption><thead><tr><th>日期</th><th>用藥</th><th>飲水</th><th>用餐</th><th>睡眠</th><th>平安回報</th><th>警報</th></tr></thead><tbody>{trend.days.map((day) => <tr key={day.date}><th scope="row">{formatTrendDate(day.date)}{day.date === today && <small>截至目前</small>}</th><td>{medicationDayText(day)}</td><td>{!day.availability.life_status?.available ? "未獲授權" : day.hydration_total_ml == null ? "尚無紀錄" : `${day.hydration_total_ml} ml`}</td><td>{mealText(day)}</td><td>{sleepDayText(day, appleNights)}</td><td>{checkInText(day)}</td><td>{alertText(day)}</td></tr>)}</tbody></table>
-    </div>
-    <div className="family-health-trend-cards" aria-label="每日照護明細">{trend.days.map((day) => <details key={day.date}><summary><span>{formatTrendDate(day.date)}{day.date === today && <small>截至目前</small>}</span><strong>{medicationDayText(day)}</strong></summary><dl><div><dt>飲水</dt><dd>{!day.availability.life_status?.available ? "未獲授權" : day.hydration_total_ml == null ? "尚無紀錄" : `${day.hydration_total_ml} ml`}</dd></div><div><dt>用餐</dt><dd>{mealText(day)}</dd></div><div><dt>睡眠</dt><dd>{sleepDayText(day, appleNights)}</dd></div><div><dt>平安回報</dt><dd>{checkInText(day)}</dd></div><div><dt>警報</dt><dd>{alertText(day)}</dd></div></dl></details>)}</div>
-  </section>;
 }
 
 export function FamilyHealthCenter({
   permissions, permissionState, medicationLoadState, dailySummaryLoadState, weeklyTrendLoadState, conversationNotes,
   medicines, medicationPlans, dailySummary, weeklyTrend, medicationSaving,
-  onAddMedication, onEditMedication, onDisableMedication, onRetry, healthSync, deviceHealth, appleNights,
+  onAddMedication, onManagePickups, onEditMedication, onDisableMedication, onRetry, healthSync, deviceHealth, appleNights, alerts, alertsLoadState, onViewAlert,
 }: FamilyHealthCenterProps) {
   const appleSleep = deviceHealth?.metrics.sleep.state === "ok" && deviceHealth.metrics.sleep.hours != null ? deviceHealth.metrics.sleep : null;
   const healthAuthorized = permissions?.can_view_health === true;
@@ -270,6 +210,9 @@ export function FamilyHealthCenter({
   const hasMissed = medicationReady && missed > 0;
   const hasPending = medicationReady && !hasMissed && (attention ?? 0) > 0;
   const retryNeeded = [medicationLoadState, dailySummaryLoadState, weeklyTrendLoadState].includes("error");
+  const addMedication = <button type="button" className="family-health-add" onClick={onAddMedication}>
+    <Camera aria-hidden="true" />新增用藥
+  </button>;
 
   const summaryText = (authorized: boolean, state: LoadState, value: string, empty: string) => {
     if (summaryUnavailable) return permissionState === "error" ? "授權讀取失敗" : "正在確認授權";
@@ -299,7 +242,10 @@ export function FamilyHealthCenter({
     <header className="family-health-heading">
       <div><p className="eyebrow">HEALTH &amp; MEDICATION</p><h1 id="family-health-page-title">健康、生活與用藥趨勢</h1><p>查看今日照護紀錄與最近七日客觀趨勢；本頁不提供診斷或調整劑量建議。</p></div>
       <div className="family-health-heading-actions">
-        {healthAuthorized && <button type="button" className="family-health-add" onClick={onAddMedication}><Plus aria-hidden="true" />新增用藥</button>}
+      {healthAuthorized && (onManagePickups ? <div className="prescription-actions">
+        {addMedication}
+        <button type="button" className="family-health-add" onClick={onManagePickups}><Pill aria-hidden="true" />領藥管理</button>
+      </div> : addMedication)}
         {healthSync}
       </div>
     </header>
@@ -322,10 +268,10 @@ export function FamilyHealthCenter({
 
     <section className="family-health-plans medication-plans panel" aria-label="有效用藥計畫">
       <header><div><p className="eyebrow">ACTIVE MEDICATION PLANS</p><h2>有效用藥計畫</h2><p>可以編輯或停用；停用後，過去的服藥紀錄仍會保留。</p></div></header>
-      {!healthAuthorized ? <div className="family-health-state"><ShieldCheck aria-hidden="true" /><div><strong>未獲授權管理用藥計畫</strong><p>目前不會顯示可執行的編輯操作。</p></div></div> : medicationLoadState === "loading" ? <div className="family-health-state" role="status"><Clock3 aria-hidden="true" /><div><strong>正在取得用藥計畫</strong><p>請稍候。</p></div></div> : medicationLoadState === "error" ? <div className="family-health-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得用藥計畫</strong><p>無法判斷目前是否有有效計畫。</p></div></div> : medicationPlans.length ? <div className="family-health-plan-grid">{medicationPlans.map((plan) => <article key={plan.id}><header><span><Pill aria-hidden="true" /></span><div><small>有效計畫</small><h3>{plan.name}</h3></div></header><dl><div><dt>每次劑量</dt><dd>{plan.dosage}</dd></div><div><dt>提醒時間</dt><dd>{plan.reminder_times.length ? plan.reminder_times.join("、") : "尚未設定"}</dd></div><div><dt>注意事項</dt><dd>{plan.instruction || "未填寫"}</dd></div></dl><footer><button type="button" aria-label={`編輯用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onEditMedication(plan)}>編輯</button><button type="button" className="is-danger" aria-label={`停用用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onDisableMedication(plan)}>停用</button></footer></article>)}</div> : <div className="family-health-state"><Pill aria-hidden="true" /><div><strong>目前沒有有效用藥計畫</strong><p>新增後才會建立對應的每日排程。</p></div></div>}
+      {!healthAuthorized ? <div className="family-health-state"><ShieldCheck aria-hidden="true" /><div><strong>未獲授權管理用藥計畫</strong><p>目前不會顯示可執行的編輯操作。</p></div></div> : medicationLoadState === "loading" ? <div className="family-health-state" role="status"><Clock3 aria-hidden="true" /><div><strong>正在取得用藥計畫</strong><p>請稍候。</p></div></div> : medicationLoadState === "error" ? <div className="family-health-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得用藥計畫</strong><p>無法判斷目前是否有有效計畫。</p></div></div> : medicationPlans.length ? <div className="family-health-plan-grid">{medicationPlans.map((plan) => <article key={plan.id}><header><span><Pill aria-hidden="true" /></span><div><small>有效計畫</small><h3>{plan.name}{plan.strength ? `（${plan.strength}）` : ""}</h3></div></header><dl><div><dt>每次劑量</dt><dd>{plan.dosage}</dd></div><div><dt>提醒時間</dt><dd>{plan.reminder_times.length ? plan.reminder_times.join("、") : "尚未設定"}</dd></div><div><dt>注意事項</dt><dd>{plan.instruction || "未填寫"}</dd></div></dl><footer><button type="button" aria-label={`編輯用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onEditMedication(plan)}>編輯</button><button type="button" className="is-danger" aria-label={`停用用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onDisableMedication(plan)}>停用</button></footer></article>)}</div> : <div className="family-health-state"><Pill aria-hidden="true" /><div><strong>目前沒有有效用藥計畫</strong><p>確認提醒時刻後才會建立對應的每日排程。</p></div></div>}
     </section>
 
-    <WeeklyTrend trend={weeklyTrend} state={weeklyTrendLoadState} authorized={trendAuthorized} appleNights={appleNights} />
+    <FamilyCareAnalytics trend={weeklyTrend} state={weeklyTrendLoadState} authorized={trendAuthorized} appleNights={appleNights} steps={permissions?.can_view_device_health ? deviceHealth?.metrics.steps.trend : undefined} alerts={alerts} alertsState={alertsLoadState} onViewAlert={onViewAlert} />
     {retryNeeded && <button type="button" className="family-health-retry" onClick={onRetry}>重新整理健康與用藥資料</button>}
   </section>;
 }

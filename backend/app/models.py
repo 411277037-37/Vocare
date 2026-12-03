@@ -10,6 +10,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Float,
     Uuid,
     Index,
@@ -340,7 +341,14 @@ class SeniorFamilyLink(Base):
 
 class Medication(Base):
     __tablename__ = "medications"
-    __table_args__ = (Index("idx_medications_senior", "senior_id"),)
+    __table_args__ = (
+        Index("idx_medications_senior", "senior_id"),
+        UniqueConstraint("review_submission_id", "review_row_id", name="uq_med_review_submission_row"),
+        CheckConstraint("course_start <= course_end", name="ck_med_course_dates"),
+        CheckConstraint("review_submission_id IS NULL OR jsonb_array_length(reminder_times) = 0 "
+                        "OR (course_start IS NOT NULL AND course_end IS NOT NULL)",
+                        name="ck_med_review_course"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     senior_id: Mapped[int] = mapped_column(
@@ -348,6 +356,16 @@ class Medication(Base):
     )
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     dosage: Mapped[str] = mapped_column(String(100), nullable=False)
+    strength: Mapped[str | None] = mapped_column(String(100))
+    frequency: Mapped[str | None] = mapped_column(String(100))
+    route: Mapped[str | None] = mapped_column(String(100))
+    duration: Mapped[int | None] = mapped_column(Integer)
+    quantity: Mapped[str | None] = mapped_column(String(100))
+    course_start: Mapped[date | None] = mapped_column(Date)
+    course_end: Mapped[date | None] = mapped_column(Date)
+    review_submission_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("medication_review_submissions.id", name="fk_med_review_submission", ondelete="SET NULL"))
+    review_row_id: Mapped[UUID | None] = mapped_column(Uuid)
     instruction: Mapped[str | None] = mapped_column(String(300))
     reminder_times: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
@@ -420,6 +438,11 @@ class Reminder(Base):
         ),
         Index("idx_reminders_senior_time", "senior_id", "scheduled_at"),
         UniqueConstraint("series_id", "scheduled_at", name="uq_reminders_series_occurrence"),
+        CheckConstraint("pickup_batch_id IS NULL OR series_id IS NULL", name="ck_reminders_pickup_no_series"),
+        Index("idx_reminders_pickup_batch", "pickup_batch_id", "id",
+              postgresql_where=text("pickup_batch_id IS NOT NULL")),
+        Index("uq_reminders_active_pickup_batch", "pickup_batch_id", unique=True,
+              postgresql_where=text("pickup_batch_id IS NOT NULL AND status IN ('pending', 'snoozed')")),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -427,6 +450,8 @@ class Reminder(Base):
         ForeignKey("seniors.id", ondelete="CASCADE"), nullable=False
     )
     series_id: Mapped[int | None] = mapped_column(ForeignKey("reminder_series.id", ondelete="SET NULL"))
+    pickup_batch_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("prescription_pickup_batches.id", ondelete="CASCADE", name="fk_reminders_pickup_batch"))
     reminder_type: Mapped[str] = mapped_column(String(30), nullable=False)
     title: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str | None] = mapped_column(String(500))
@@ -643,6 +668,17 @@ class Message(Base):
         CheckConstraint(
             "sender_role IN ('senior', 'family')", name="ck_messages_sender_role"
         ),
+        UniqueConstraint("id", "senior_id", "family_member_id", name="uq_messages_id_pair"),
+        ForeignKeyConstraint(
+            ["reply_to_message_id", "senior_id", "family_member_id"],
+            ["messages.id", "messages.senior_id", "messages.family_member_id"],
+            name="fk_messages_reply_pair",
+        ),
+        CheckConstraint("source IN ('unknown','human','template','ai_assisted','ai_generated')",
+                        name="ck_messages_source"),
+        CheckConstraint("input_method IN ('keyboard','paste','voice','mixed','unknown')",
+                        name="ck_messages_input_method"),
+        CheckConstraint("input_duration_ms BETWEEN 0 AND 3600000", name="ck_messages_input_duration"),
         Index("idx_messages_pair", "senior_id", "family_member_id", "created_at"),
     )
 
@@ -655,10 +691,54 @@ class Message(Base):
     )
     sender_role: Mapped[str] = mapped_column(String(20), nullable=False)
     content: Mapped[str] = mapped_column(String(1000), nullable=False)
+    source: Mapped[str] = mapped_column(String(20), nullable=False, server_default="unknown")
+    reply_to_message_id: Mapped[int | None] = mapped_column(Integer)
+    input_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    input_duration_ms: Mapped[int | None] = mapped_column(Integer)
+    input_method: Mapped[str] = mapped_column(String(20), nullable=False, server_default="unknown")
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+
+
+class MessageDataConsent(Base):
+    __tablename__ = "message_data_consents"
+    __table_args__ = (
+        ForeignKeyConstraint(["senior_id", "family_member_id"],
+                             ["senior_family_links.senior_id", "senior_family_links.family_member_id"],
+                             ondelete="CASCADE", name="fk_message_data_consents_pair"),
+        CheckConstraint("participant_role IN ('senior','family')", name="ck_message_data_consents_role"),
+    )
+    senior_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    family_member_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    participant_role: Mapped[str] = mapped_column(String(20), primary_key=True)
+    history_retrieval: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    personalization_analysis: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    input_timing: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    reply_preview: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    unknown_supplement: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    timing_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class ConversationProfile(Base):
+    __tablename__ = "conversation_profiles"
+    __table_args__ = (
+        ForeignKeyConstraint(["senior_id", "family_member_id"],
+                             ["senior_family_links.senior_id", "senior_family_links.family_member_id"],
+                             ondelete="CASCADE", name="fk_conversation_profiles_pair"),
+        CheckConstraint("confidence_level IN ('insufficient_data','low','medium')",
+                        name="ck_conversation_profiles_confidence"),
+    )
+    senior_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    family_member_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    language_profile: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    behavior_profile: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    sample_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    confidence_level: Mapped[str] = mapped_column(String(20), nullable=False)
+    profile_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    analyzed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 
 class MemoryMoment(Base):
@@ -809,6 +889,217 @@ class DeviceStatusRecord(Base):
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     client_event_id: Mapped[UUID] = mapped_column(Uuid, nullable=False)
 
+
+class MedicationReviewDraft(Base):
+    __tablename__ = "medication_review_drafts"
+    __table_args__ = (
+        CheckConstraint("schema_version > 0 AND revision > 0", name="ck_med_review_draft_version"),
+        Index("ix_med_review_draft_expiry", "expires_at"),
+        Index("ix_med_review_draft_senior", "senior_id"),
+        Index("ix_med_review_draft_creator", "creator_account_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"))
+    creator_account_id: Mapped[int] = mapped_column(ForeignKey("user_accounts.id", ondelete="CASCADE"))
+    schema_version: Mapped[int] = mapped_column(Integer)
+    revision: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    structure: Mapped[dict[str, Any]] = mapped_column(JSONB)
+
+
+class MedicationReviewConfirmation(Base):
+    __tablename__ = "medication_review_confirmations"
+    __table_args__ = (UniqueConstraint("draft_id", "revision", name="uq_med_review_confirm_revision"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("medication_review_drafts.id", ondelete="CASCADE"))
+    revision: Mapped[int] = mapped_column(Integer)
+    confirmed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    plan_id: Mapped[UUID | None] = mapped_column(Uuid, unique=True)
+
+
+class MedicationReviewRequest(Base):
+    __tablename__ = "medication_review_requests"
+    __table_args__ = (
+        ForeignKeyConstraint(["draft_id", "revision"], ["medication_review_confirmations.draft_id",
+                             "medication_review_confirmations.revision"], ondelete="CASCADE"),
+        CheckConstraint("operation IN ('confirm', 'dry-run')", name="ck_med_review_operation"),
+        Index("ix_med_review_request_revision", "draft_id", "revision"),
+    )
+
+    draft_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    operation: Mapped[str] = mapped_column(String(8), primary_key=True)
+    key: Mapped[str] = mapped_column(String(100), primary_key=True)
+    digest: Mapped[str] = mapped_column(String(64))
+    revision: Mapped[int] = mapped_column(Integer)
+
+
+class MedicationReviewSubmission(Base):
+    __tablename__ = "medication_review_submissions"
+    __table_args__ = (UniqueConstraint("creator_account_id", "idempotency_key", name="uq_med_submit_actor_key"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"))
+    creator_account_id: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+    draft_id: Mapped[UUID] = mapped_column(Uuid, unique=True)
+    confirmation_id: Mapped[UUID] = mapped_column(Uuid)
+    revision: Mapped[int] = mapped_column(Integer)
+    plan_id: Mapped[UUID] = mapped_column(Uuid, unique=True)
+    idempotency_key: Mapped[str] = mapped_column(String(100))
+    digest: Mapped[str] = mapped_column(String(64))
+    document_type: Mapped[str] = mapped_column(String(24))
+    medication_ids: Mapped[list[int]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Prescription(Base):
+    __tablename__ = "prescriptions"
+    __table_args__ = (
+        UniqueConstraint("created_by", "request_key", name="uq_prescription_actor_key"),
+        CheckConstraint("prescription_type IN ('general','chronic_refill')", name="ck_prescription_type"),
+        CheckConstraint("approved_pickup_count BETWEEN 1 AND 1000", name="ck_prescription_pickup_count"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    senior_id: Mapped[int] = mapped_column(ForeignKey("seniors.id", ondelete="CASCADE"), index=True)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+    source_draft_id: Mapped[UUID] = mapped_column(Uuid, unique=True)
+    source_confirmation_id: Mapped[UUID] = mapped_column(Uuid)
+    source_plan_id: Mapped[UUID] = mapped_column(Uuid, unique=True)
+    request_key: Mapped[str] = mapped_column(String(100))
+    request_digest: Mapped[str] = mapped_column(String(64))
+    issued_date: Mapped[date] = mapped_column(Date)
+    prescription_type: Mapped[str] = mapped_column(String(24))
+    approved_pickup_count: Mapped[int] = mapped_column(Integer)
+    window_start: Mapped[date | None] = mapped_column(Date)
+    window_end: Mapped[date | None] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class PrescriptionSourceRow(Base):
+    __tablename__ = "prescription_source_rows"
+    __table_args__ = (UniqueConstraint("prescription_id", "ocr_index", name="uq_prescription_ocr_index"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    prescription_id: Mapped[UUID] = mapped_column(ForeignKey("prescriptions.id", ondelete="CASCADE"))
+    ocr_index: Mapped[int] = mapped_column(Integer)
+    candidates: Mapped[dict[str, Any]] = mapped_column(JSONB)
+
+
+class PrescriptionPickupBatch(Base):
+    __tablename__ = "prescription_pickup_batches"
+    __table_args__ = (
+        UniqueConstraint("prescription_id", "sequence", name="uq_prescription_batch_sequence"),
+        CheckConstraint("sequence > 0 AND revision > 0", name="ck_pickup_batch_version"),
+        CheckConstraint("window_start <= window_end", name="ck_pickup_batch_window"),
+        CheckConstraint("planned_date IS NULL OR planned_date BETWEEN window_start AND window_end",
+                        name="ck_pickup_batch_planned"),
+        CheckConstraint("actual_date IS NULL OR actual_date BETWEEN window_start AND window_end",
+                        name="ck_pickup_batch_actual"),
+        CheckConstraint("(status IN ('not_collected','cancelled') AND actual_date IS NULL) OR "
+                        "(status IN ('partially_collected','collected') AND actual_date IS NOT NULL)",
+                        name="ck_pickup_batch_outcome"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    prescription_id: Mapped[UUID] = mapped_column(ForeignKey("prescriptions.id", ondelete="CASCADE"))
+    sequence: Mapped[int] = mapped_column(Integer)
+    revision: Mapped[int] = mapped_column(Integer)
+    window_start: Mapped[date] = mapped_column(Date)
+    window_end: Mapped[date] = mapped_column(Date)
+    planned_date: Mapped[date | None] = mapped_column(Date)
+    actual_date: Mapped[date | None] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(24))
+    confirmed_by: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+    confirmed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PrescriptionPickupChange(Base):
+    __tablename__ = "prescription_pickup_changes"
+    __table_args__ = (UniqueConstraint("batch_id", "revision", name="uq_pickup_change_revision"),)
+
+    batch_id: Mapped[UUID] = mapped_column(ForeignKey("prescription_pickup_batches.id", ondelete="CASCADE"), primary_key=True)
+    request_key: Mapped[str] = mapped_column(String(100), primary_key=True)
+    revision: Mapped[int] = mapped_column(Integer)
+    digest: Mapped[str] = mapped_column(String(64))
+    snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB)
+
+
+class PrescriptionPickupTransfer(Base):
+    __tablename__ = "prescription_pickup_transfers"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    batch_id: Mapped[UUID] = mapped_column(ForeignKey("prescription_pickup_batches.id", ondelete="CASCADE"), unique=True)
+    draft_id: Mapped[UUID] = mapped_column(Uuid, unique=True)
+    request_key: Mapped[str] = mapped_column(String(100))
+    digest: Mapped[str] = mapped_column(String(64))
+    items: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    confirmed_by: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+    confirmed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PersonaAgentState(Base):
+    __tablename__ = "persona_agent_states"
+    __table_args__ = (ForeignKeyConstraint(["senior_id", "family_member_id"],
+        ["senior_family_links.senior_id", "senior_family_links.family_member_id"], ondelete="CASCADE"),)
+
+    senior_id: Mapped[int] = mapped_column(primary_key=True)
+    family_member_id: Mapped[int] = mapped_column(primary_key=True)
+    status: Mapped[str] = mapped_column(String(24))
+    interaction: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    interaction_version: Mapped[int] = mapped_column()
+    profile_version: Mapped[int] = mapped_column()
+    profile_analyzed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class PersonaAgentDecision(Base):
+    __tablename__ = "persona_agent_decisions"
+    __table_args__ = (
+        ForeignKeyConstraint(["senior_id", "family_member_id"],
+                             ["persona_agent_states.senior_id", "persona_agent_states.family_member_id"], ondelete="CASCADE"),
+        ForeignKeyConstraint(["message_id", "senior_id", "family_member_id"],
+                             ["messages.id", "messages.senior_id", "messages.family_member_id"], ondelete="CASCADE"),
+        UniqueConstraint("senior_id", "family_member_id", "message_id", name="uq_persona_agent_trigger"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    senior_id: Mapped[int] = mapped_column()
+    family_member_id: Mapped[int] = mapped_column()
+    message_id: Mapped[int] = mapped_column()
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(24))
+    revision: Mapped[int] = mapped_column()
+    metadata_snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    messages: Mapped[list[str] | None] = mapped_column(JSONB)
+    digest: Mapped[str | None] = mapped_column(String(64))
+    approved_digest: Mapped[str | None] = mapped_column(String(64))
+    approved_revision: Mapped[int | None] = mapped_column()
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    approver_account_id: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id", ondelete="SET NULL"))
+
+
+class PersonaAgentSegment(Base):
+    __tablename__ = "persona_agent_segments"
+    __table_args__ = (UniqueConstraint("decision_id","position",name="uq_persona_agent_segment"),)
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    decision_id: Mapped[UUID] = mapped_column(ForeignKey("persona_agent_decisions.id",ondelete="CASCADE"))
+    position: Mapped[int] = mapped_column()
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    lease_id: Mapped[UUID | None] = mapped_column(Uuid)
+    provider_receipt: Mapped[str | None] = mapped_column(String(128), unique=True)
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PersonaAgentFeedback(Base):
+    __tablename__ = "persona_agent_feedback"
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    decision_id: Mapped[UUID] = mapped_column(ForeignKey("persona_agent_decisions.id",ondelete="CASCADE"),unique=True)
+    actor_account_id: Mapped[int | None] = mapped_column(ForeignKey("user_accounts.id",ondelete="SET NULL"))
+    outcome: Mapped[str] = mapped_column(String(24))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 # ---------------------------------------------------------------------------------------------------------------
 # Device health data (Apple 健康 via an iPhone Shortcut today; a native HealthKit app or Android Health Connect later).

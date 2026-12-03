@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AccessibleDialog } from "./accessible-dialog";
-import { History, Info, Pencil, Phone, PhoneOff, Plus, Siren, UserX, Users, X } from "lucide-react";
+import { Info, MoreHorizontal, Pencil, Phone, PhoneOff, Plus, Siren, Star, UserX, X } from "lucide-react";
 import { vocareApi, VoCareApiError, type ApiContact, type ApiCallRecord, type ApiSession, type CallSource, type CallStatus, type ContactInput } from "./vocare-api";
 import { CALL_SOURCE_LABELS, CALL_STATUS_LABELS, matchContacts } from "./contact-matching";
 
@@ -231,6 +232,54 @@ export function FamilyContactHistory({ session, seniorId, allowed, onCall }: { s
   return <AuthorizedFamilyContacts key={`${session.profileId}:${seniorId}`} session={session} seniorId={seniorId} onCall={onCall} />;
 }
 
+function ContactMoreMenu({ contact, busy, onEdit, onFavorite, onDeactivate }: {
+  contact: ApiContact; busy: boolean; onEdit: () => void; onFavorite: () => void; onDeactivate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState({ top: 0, left: 0, width: 240 });
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!open || !trigger.current || !menu.current) return;
+    const rect = trigger.current.getBoundingClientRect();
+    const width = Math.min(240, window.innerWidth - 24);
+    const height = menu.current.getBoundingClientRect().height;
+    setPosition({ width, left: Math.max(12, Math.min(window.innerWidth - width - 12, rect.right - width)), top: rect.bottom + height + 18 <= window.innerHeight ? rect.bottom + 6 : Math.max(12, rect.top - height - 6) });
+    menu.current.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => { if (event.target instanceof Node && !menu.current?.contains(event.target) && !trigger.current?.contains(event.target)) setOpen(false); };
+    const close = () => setOpen(false);
+    document.addEventListener("pointerdown", outside);
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    return () => { document.removeEventListener("pointerdown", outside); window.removeEventListener("resize", close); window.removeEventListener("scroll", close, true); };
+  }, [open]);
+  return <>
+    <button ref={trigger} type="button" className="family-contact-more" aria-label={`${contact.name}的更多操作`} title="更多操作" aria-haspopup="menu" aria-expanded={open} disabled={busy} onClick={() => setOpen(value => !value)} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); setOpen(true); } }}><MoreHorizontal aria-hidden="true" /></button>
+    {open && createPortal(<div ref={menu} className="family-contact-more-menu" role="menu" aria-label={`聯絡人操作：${contact.name}`} style={position} onKeyDown={event => {
+      const items = [...(menu.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [])];
+      const index = items.indexOf(document.activeElement as HTMLButtonElement);
+      if (event.key === "Escape") { event.preventDefault(); setOpen(false); trigger.current?.focus(); }
+      else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next]?.focus();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        const controls = [...document.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex="0"], summary')].filter(element => !menu.current?.contains(element) && element.getClientRects().length > 0);
+        const current = controls.indexOf(trigger.current!);
+        setOpen(false); (controls[current + (event.shiftKey ? -1 : 1)] ?? trigger.current)?.focus();
+      }
+    }}>
+      <button type="button" role="menuitem" disabled={busy} onClick={() => { setOpen(false); onEdit(); }}><Pencil aria-hidden="true" />編輯</button>
+      <button type="button" role="menuitemcheckbox" aria-checked={!!contact.is_favorite} disabled={busy} onClick={() => { setOpen(false); onFavorite(); }}><Star aria-hidden="true" />{contact.is_favorite ? "取消常用" : "設為常用"}</button>
+      <button type="button" role="menuitem" className="is-danger" disabled={busy} onClick={() => { setOpen(false); onDeactivate(); }}><UserX aria-hidden="true" />停用</button>
+    </div>, document.body)}
+  </>;
+}
+
 function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiSession; seniorId: number; onCall?: (query?: string) => void }) {
   const [contacts, setContacts] = useState<ApiContact[]>([]);
   const [calls, setCalls] = useState<ApiCallRecord[]>([]);
@@ -248,6 +297,9 @@ function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiS
   const actionLock = useRef(false);
   const [busy, setBusy] = useState(false);
   const [reload, setReload] = useState(0);
+  const editorRef = useRef<HTMLDivElement>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const clear = useCallback(() => {
     accessVersion.current++; exhausted.current = false;
     setContacts([]); setCalls([]); setOlder([]); setEditing(null);
@@ -282,6 +334,9 @@ function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiS
     return () => { active = false; window.clearInterval(timer); };
   }, [session, seniorId, clear, reload]);
 
+  useEffect(() => { if (editing) editorRef.current?.querySelector<HTMLInputElement>("input")?.focus(); }, [editing]);
+  useEffect(() => { if (pendingDeactivate) confirmationRef.current?.querySelector<HTMLButtonElement>("button")?.focus(); }, [pendingDeactivate]);
+
   async function action(task: () => Promise<void>) {
     if (actionLock.current) return;
     actionLock.current = true; setBusy(true); setActionError("");
@@ -298,43 +353,50 @@ function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiS
   return <section className="panel family-contact-hub" aria-labelledby="family-contact-hub-title">
     <header>
       <h2 id="family-contact-hub-title">聯絡管理</h2>
-      <p>{demoNotice}，紀錄不代表對方真的接聽。</p>
-      {onCall && <button type="button" className="family-contact-demo" onClick={() => onCall()}><Phone aria-hidden="true" />選擇通話對象</button>}
+      <div className="family-contact-heading-actions">
+        <button type="button" className="family-contact-add" disabled={loading || !!error} onClick={() => { setTab("contacts"); setEditing("new"); setPendingDeactivate(null); }}><Plus aria-hidden="true" />新增聯絡人</button>
+        {onCall && <button type="button" className="family-contact-demo" aria-label="選擇通話對象" title="選擇通話對象" disabled={loading || !!error} onClick={() => onCall()}><Phone aria-hidden="true" /><span className="family-message-sr-only">選擇通話對象</span></button>}
+      </div>
     </header>
-    <div className="family-contact-tabs" role="tablist" aria-label="聯絡管理內容">
-      <button type="button" role="tab" aria-selected={tab === "contacts"} aria-controls="family-contact-panel" onClick={() => setTab("contacts")}><Users aria-hidden="true" />聯絡人</button>
-      <button type="button" role="tab" aria-selected={tab === "calls"} aria-controls="family-call-panel" onClick={() => setTab("calls")}><History aria-hidden="true" />通話紀錄</button>
+    <p className="family-contact-demo-notice">目前為模擬通話，不會實際撥出電話。</p>
+    <div ref={tabsRef} className="family-contact-tabs" role="tablist" aria-label="聯絡管理內容" onKeyDown={event => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault(); const next = event.key === "Home" ? "contacts" : event.key === "End" ? "calls" : tab === "contacts" ? "calls" : "contacts";
+      setTab(next); tabsRef.current?.querySelector<HTMLButtonElement>(`[aria-controls="${next === "contacts" ? "family-contact-panel" : "family-call-panel"}"]`)?.focus();
+    }}>
+      <button id="family-contact-tab" type="button" role="tab" tabIndex={tab === "contacts" ? 0 : -1} aria-selected={tab === "contacts"} aria-controls="family-contact-panel" onClick={() => setTab("contacts")}>聯絡人</button>
+      <button id="family-call-tab" type="button" role="tab" tabIndex={tab === "calls" ? 0 : -1} aria-selected={tab === "calls"} aria-controls="family-call-panel" onClick={() => setTab("calls")}>通話紀錄</button>
     </div>
     {loading && <div className="family-contact-notice" role="status">正在載入聯絡資料…</div>}
     {error && <div className="family-contact-notice is-error" role="alert"><span>{error}</span><button type="button" onClick={() => { setError(""); setLoading(true); setReload(value => value + 1); }}>重新載入</button></div>}
     {actionError && <div className="family-contact-notice is-error" role="alert">{actionError}</div>}
-    <div id="family-contact-panel" role="tabpanel" hidden={tab !== "contacts"}>
-      <div className="family-contact-toolbar"><button type="button" onClick={() => { setEditing("new"); setPendingDeactivate(null); }}><Plus aria-hidden="true" />新增聯絡人</button></div>
-      {editing && <ContactEditor key={editing === "new" ? "new" : editing.id} session={session} seniorId={seniorId} contact={editing === "new" ? undefined : editing} onSaved={() => { setEditing(null); setReload(n => n + 1); }} onCancel={() => setEditing(null)} />}
+    <div id="family-contact-panel" role="tabpanel" aria-labelledby="family-contact-tab" hidden={tab !== "contacts"}>
+      {editing && <div className="family-contact-edit-shell" ref={editorRef}><ContactEditor key={editing === "new" ? "new" : editing.id} session={session} seniorId={seniorId} contact={editing === "new" ? undefined : editing} onSaved={() => { setEditing(null); setReload(n => n + 1); }} onCancel={() => setEditing(null)} /></div>}
       {!loading && !error && !contacts.length && <div className="family-contact-notice">尚無聯絡人</div>}
-      <div className="family-contact-list" role="region" tabIndex={0} aria-label="聯絡人清單">
+      {!editing && <div className="family-contact-list" role="region" tabIndex={0} aria-label="聯絡人清單">
         {contacts.map(contact => <article className="family-contact-card" key={contact.id}>
           <header>
             <span aria-hidden="true">{contact.initials}</span>
             <div>
-              {/* 11-28: 常用／緊急聯絡人 sit on the name line, right of 「小美 女兒」, not under the phone number. */}
               <div className="family-contact-identity"><h3>{contact.name}</h3><p>{contact.relationship}</p>
                 {(contact.is_favorite || contact.is_emergency_contact) && <span className="family-contact-badges">
-                  {contact.is_favorite && <span>常用</span>}
+                  {contact.is_favorite && <span className="family-contact-favorite" aria-label="常用聯絡人" title="常用聯絡人"><Star aria-hidden="true" /><span className="family-message-sr-only">常用</span></span>}
                   {contact.is_emergency_contact && <span className="is-emergency">緊急聯絡人（非 119）</span>}
                 </span>}
               </div>
               <p className="family-contact-phone">{contact.phone}</p>
             </div>
           </header>
-          {/* 11-28: calling is the card's main action (green, bottom right, beside the quiet 編輯／停用), so the name line keeps
-              its full width and 常用 stays beside 「小美 女兒」. The panel heading already says calls are a demo. */}
-          {onCall && <button type="button" className="family-contact-call" aria-label={`與${contact.name}通話`} onClick={() => onCall(`打給${contact.name}`)}><Phone aria-hidden="true" />通話</button>}
-          <footer>
-            <button type="button" onClick={() => { setEditing(contact); setPendingDeactivate(null); }}><Pencil aria-hidden="true" />編輯</button>
-            <button type="button" className="is-danger" disabled={busy} onClick={() => { setPendingDeactivate(contact); setEditing(null); }}><UserX aria-hidden="true" />停用</button>
-          </footer>
-          {pendingDeactivate?.id === contact.id && <div className="family-contact-confirm">
+          <div className="family-contact-row-actions">
+            {onCall && <button type="button" className="family-contact-call" aria-label={`與${contact.name}通話`} title={`與${contact.name}模擬通話`} onClick={() => onCall(`打給${contact.name}`)}><Phone aria-hidden="true" /></button>}
+            <ContactMoreMenu contact={contact} busy={busy} onEdit={() => { setEditing(contact); setPendingDeactivate(null); }} onDeactivate={() => { setPendingDeactivate(contact); setEditing(null); }} onFavorite={() => void action(async () => {
+              const version = accessVersion.current;
+              const updated = await vocareApi.updateContact(session, contact.id, { is_favorite: !contact.is_favorite });
+              if (version !== accessVersion.current) return;
+              setContacts(items => items.map(item => item.id === contact.id ? updated : item)); setReload(n => n + 1);
+            })} />
+          </div>
+          {pendingDeactivate?.id === contact.id && <div className="family-contact-confirm" ref={confirmationRef}>
             <p><strong>確認停用{contact.name}？</strong><br />這不會解除家屬帳號連結，也不會刪除留言或通話紀錄。</p>
             <div className="confirm-buttons"><button type="button" disabled={busy} onClick={() => setPendingDeactivate(null)}>取消</button><button type="button" disabled={busy} onClick={() => void action(async () => {
               await vocareApi.deleteContact(session, contact.id);
@@ -342,15 +404,18 @@ function AuthorizedFamilyContacts({ session, seniorId, onCall }: { session: ApiS
             })}>{busy ? "正在停用…" : "確認停用"}</button></div>
           </div>}
         </article>)}
-      </div>
+      </div>}
     </div>
-    <div id="family-call-panel" role="tabpanel" hidden={tab !== "calls"}>
+    <div id="family-call-panel" role="tabpanel" aria-labelledby="family-call-tab" hidden={tab !== "calls"}>
       <div className="family-contact-toolbar"><h3>最近通話紀錄</h3><small>每次載入最多 20 筆</small></div>
       {!loading && !error && !rows.length && <div className="family-contact-notice">尚無通話紀錄</div>}
       <div className="family-call-records" role="region" tabIndex={0} aria-label="通話紀錄清單">
         {rows.map(record => <article className="family-call-record" key={record.id}>
-          <header><strong>{record.relationship_snapshot}{record.name_snapshot}</strong><time dateTime={record.ringing_at ?? record.created_at}>{callTime(record)}（台北時間）</time></header>
-          <p>{record.is_demo && <span className="family-call-demo-tag">模擬</span>}{CALL_SOURCE_LABELS[record.source]}・{CALL_STATUS_LABELS[record.status]}・{record.duration_seconds} 秒</p>
+          <span className="family-call-avatar" aria-hidden="true">{Array.from(record.name_snapshot)[0] ?? "聯"}</span>
+          <div><header><strong>{record.name_snapshot}</strong><span className={`family-call-status${record.status === "failed" ? " is-failed" : ""}`}>{record.is_demo ? "模擬" : ""}{CALL_STATUS_LABELS[record.status]}</span></header>
+            <p>{record.relationship_snapshot}・{record.is_demo ? "模擬電話" : "電話"}・{CALL_SOURCE_LABELS[record.source]}發起・{record.duration_seconds} 秒</p>
+            <time dateTime={record.ringing_at ?? record.created_at}>{callTime(record)}（台北時間）</time>
+          </div>
         </article>)}
       </div>
       {more && rows.length > 0 && <button type="button" className="family-contact-action" disabled={busy} onClick={() => void action(async () => {

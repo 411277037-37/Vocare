@@ -556,7 +556,9 @@ test('pre-write slow GET cannot overwrite successful PATCH and polling pauses un
   assert.equal(switches()[0].getAttribute('aria-pressed'), 'false');
   assert.doesNotMatch(container.textContent, /分享設定已儲存/);
   assert.ok(switches().every(b => b.disabled));
-  const count = calls.length; await refresh(); assert.equal(calls.length, count);
+  // The senior's own Apple 健康 reads (on focus, since 11-30) are not the permission polling this pauses.
+  const polling = () => calls.filter(call => !String(call.url).includes('/health/')).length;
+  const count = polling(); await refresh(); assert.equal(polling(), count);
   await act(async () => releasePatch());
   assert.match(container.textContent, /分享設定已儲存/);
   assert.equal(switches()[0].getAttribute('aria-pressed'), 'true');

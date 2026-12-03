@@ -82,6 +82,7 @@ const reminderStatus: Record<ApiReminderNotification["action"], string> = {
 
 function reminderNotice(item: ApiReminderNotification): Notice {
   const medication = item.source_type === "medication";
+  const pickup = item.source_type === "pickup";
   const name = medication ? (item.medication_name ?? item.title) : item.title;
   const detail = medication ? item.dosage : item.description;
   const extra = [item.location, medication ? item.instruction : null].filter(Boolean).join("・");
@@ -89,8 +90,9 @@ function reminderNotice(item: ApiReminderNotification): Notice {
     key: `reminder-${item.id}`,
     kind: medication ? "medication" : "reminder",
     badge: item.action === "missed" ? "missed" : ["taken", "completed"].includes(item.action) ? "done" : "waiting",
-    who: medication ? "用藥提醒" : "生活提醒",
-    action: reminderStatus[item.action],
+    who: medication ? "用藥提醒" : pickup ? "領藥提醒" : "生活提醒",
+    action: pickup && item.action === "completed" ? "已確認收到" :
+      pickup && item.action === "skipped" ? "已撤銷" : reminderStatus[item.action],
     object: detail ? `${name} ${detail}` : name,
     preview: `原定 ${clockText(item.scheduled_at)}${extra ? `・${extra}` : ""}`,
     at: item.notified_at ?? item.scheduled_at,

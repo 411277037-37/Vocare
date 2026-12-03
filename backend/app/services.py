@@ -7,18 +7,21 @@ from typing import Any, TypeVar
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import Date, cast, delete, func, select
+from sqlalchemy import Date, cast, delete, func, or_, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import settings
+from app.conversation_analysis import analyze
+from app import pickup_reminders
 from app.database import SessionLocal, transaction
 from app.models import (
     Alert,
     AuthSession,
     Base,
     CheckIn,
+    ConversationProfile,
     DataAccessLog,
     FamilyInvitation,
     FamilyMember,
@@ -30,7 +33,9 @@ from app.models import (
     MedicationRecord,
     MemoryMoment,
     Message,
+    MessageDataConsent,
     PasswordResetToken,
+    PersonaAgentState,
     Reminder,
     ReminderNotification,
     Senior,
@@ -384,6 +389,8 @@ class VoCareService:
     def authorize_reminder(self, user: AuthUser, reminder_id: int) -> None:
         with transaction(self.session_factory) as session:
             reminder = self._require(session, Reminder, reminder_id)
+            if reminder.pickup_batch_id is not None:
+                raise NotFoundError("請在領藥管理中操作此提醒")
             senior_id = reminder.senior_id
         self.authorize_senior_access(user, senior_id, "schedule", "reminders", str(reminder_id))
 
@@ -570,6 +577,8 @@ class VoCareService:
                 session.flush()  # Release the unique rank before assigning its new owner.
             for field, value in payload.items():
                 setattr(link, field, value)
+            if payload.get("can_use_messages") is False:
+                self._delete_conversation_profile(session, senior_id, family_member_id)
             for row in links:
                 after = {field: getattr(row, field) for field in fields}
                 previous = before[row.family_member_id]
@@ -850,6 +859,9 @@ class VoCareService:
     ) -> dict[str, Any]:
         with transaction(self.session_factory) as session:
             medication = self._require(session, Medication, medication_id)
+            if (medication.review_submission_id and payload.get("reminder_times")
+                    and not (medication.course_start and medication.course_end)):
+                raise ConflictError("用藥文件的提醒須有已確認的療程起日及迄日")
             schedule_changed = "reminder_times" in payload or payload.get("active") is False
             if schedule_changed:
                 session.execute(
@@ -869,6 +881,7 @@ class VoCareService:
             medication = self._require(
                 session, Medication, payload["medication_id"]
             )
+            self._check_medication_course(medication, payload["scheduled_at"])
             existing = session.scalar(
                 select(MedicationRecord).where(
                     MedicationRecord.medication_id == payload["medication_id"],
@@ -910,6 +923,7 @@ class VoCareService:
                 select(Medication).where(
                     Medication.senior_id == senior_id,
                     Medication.active.is_(True),
+                    *self._medication_course_bounds(target_date),
                 )
             ).all()
             for medication in medications:
@@ -944,6 +958,20 @@ class VoCareService:
             ).all()
             return [model_dict(row) for row in rows]
 
+    @staticmethod
+    def _medication_course_bounds(day):
+        return (or_(Medication.course_start.is_(None), Medication.course_start <= day),
+                or_(Medication.course_end.is_(None), Medication.course_end >= day))
+
+    @staticmethod
+    def _check_medication_course(medication, when):
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        day = when.astimezone(ZoneInfo(settings.app_timezone)).date()
+        if (medication.course_start and day < medication.course_start
+                or medication.course_end and day > medication.course_end):
+            raise ConflictError("服藥時段超出已確認的療程日期")
+
     def update_medication_record(
         self, record_id: int, payload: dict[str, Any]
     ) -> dict[str, Any]:
@@ -965,10 +993,10 @@ class VoCareService:
                 raise ConflictError("漏服紀錄只能改為補服")
 
             if requested_status == "snoozed":
+                snoozed_until = now + timedelta(minutes=payload["snooze_minutes"])
+                self._check_medication_course(self._require(session, Medication, record.medication_id), snoozed_until)
                 record.status = "snoozed"
-                record.snoozed_until = now + timedelta(
-                    minutes=payload["snooze_minutes"]
-                )
+                record.snoozed_until = snoozed_until
                 record.taken_at = None
             elif requested_status == "taken":
                 record.status = "taken"
@@ -1043,7 +1071,7 @@ class VoCareService:
     ) -> list[dict[str, Any]]:
         with transaction(self.session_factory) as session:
             self._require(session, Senior, senior_id)
-            statement = select(Reminder).where(Reminder.senior_id == senior_id)
+            statement = select(Reminder).where(Reminder.senior_id == senior_id, Reminder.pickup_batch_id.is_(None))
             if target_date is not None:
                 local_reminder_date = cast(
                     func.timezone(settings.app_timezone, Reminder.scheduled_at), Date
@@ -1068,6 +1096,8 @@ class VoCareService:
             )
             if reminder is None:
                 raise NotFoundError("提醒不存在")
+            if reminder.pickup_batch_id is not None:
+                raise NotFoundError("請在領藥管理中操作此提醒")
             requested_status = payload["status"]
             if reminder.status in {"completed", "cancelled"}:
                 if reminder.status == requested_status:
@@ -1148,9 +1178,11 @@ class VoCareService:
             )
         else:
             reminder = session.get(Reminder, notification.reminder_id)
+            is_pickup = reminder is not None and reminder.pickup_batch_id is not None
             result.update(
                 {
-                    "source_type": "reminder",
+                    "source_type": "pickup" if is_pickup else "reminder",
+                    "pickup_batch_id": reminder.pickup_batch_id if is_pickup else None,
                     "source_id": notification.reminder_id,
                     "title": reminder.title if reminder else "行程提醒",
                     "description": reminder.description if reminder else None,
@@ -1169,12 +1201,23 @@ class VoCareService:
         pending_only: bool = False,
         target_date: date | None = None,
         limit: int = 100,
+        *,
+        viewer: AuthUser | None = None,
     ) -> list[dict[str, Any]]:
         with transaction(self.session_factory) as session:
             self._require(session, Senior, senior_id)
             statement = select(ReminderNotification).where(
                 ReminderNotification.senior_id == senior_id
             )
+            statement = statement.outerjoin(Reminder, ReminderNotification.reminder_id == Reminder.id)
+            visible = Reminder.pickup_batch_id.is_(None)
+            if settings.prescription_pickup_enabled and viewer is not None:
+                if viewer.role == "senior" and viewer.profile_id == senior_id:
+                    visible = None
+                elif viewer.role == "family":
+                    visible = or_(visible, pickup_reminders.visible_to_family(viewer.account_id))
+            if visible is not None:
+                statement = statement.where(visible)
             if pending_only:
                 statement = statement.where(
                     ReminderNotification.action == "notified"
@@ -1204,10 +1247,19 @@ class VoCareService:
     ) -> dict[str, Any]:
         now = utc_now()
         with transaction(self.session_factory) as session:
+            source = session.get(ReminderNotification, notification_id)
+            if source is None:
+                raise NotFoundError("提醒通知不存在")
+            # Lock the source before its notification, in the worker's order.
+            record = session.get(MedicationRecord, source.medication_record_id, with_for_update=True) \
+                if source.medication_record_id is not None else None
+            reminder = session.get(Reminder, source.reminder_id, with_for_update=True) \
+                if source.reminder_id is not None else None
             notification = session.scalar(
                 select(ReminderNotification)
                 .where(ReminderNotification.id == notification_id)
                 .with_for_update()
+                .execution_options(populate_existing=True)
             )
             if notification is None:
                 raise NotFoundError("提醒通知不存在")
@@ -1220,14 +1272,6 @@ class VoCareService:
             if notification.medication_record_id is not None:
                 if status not in {"snoozed", "taken", "skipped"}:
                     raise ConflictError("用藥提醒不支援這個操作")
-                record = session.scalar(
-                    select(MedicationRecord)
-                    .where(
-                        MedicationRecord.id
-                        == notification.medication_record_id
-                    )
-                    .with_for_update()
-                )
                 if record is None:
                     raise NotFoundError("服藥紀錄不存在")
                 if status == "snoozed":
@@ -1248,13 +1292,17 @@ class VoCareService:
             else:
                 if status not in {"snoozed", "completed"}:
                     raise ConflictError("行程提醒不支援這個操作")
-                reminder = session.scalar(
-                    select(Reminder)
-                    .where(Reminder.id == notification.reminder_id)
-                    .with_for_update()
-                )
                 if reminder is None:
                     raise NotFoundError("提醒不存在")
+                if reminder.pickup_batch_id is not None:
+                    zone = ZoneInfo(settings.app_timezone)
+                    batch = pickup_reminders.eligible_batch(session, reminder) if settings.prescription_pickup_enabled else None
+                    if (not batch or reminder.status not in pickup_reminders.ACTIVE
+                            or not pickup_reminders.in_window(batch, now, zone)):
+                        raise ConflictError("這張領藥提醒已失效")
+                    if status == "snoozed" and not pickup_reminders.in_window(
+                            batch, now + timedelta(minutes=settings.reminder_snooze_minutes), zone):
+                        raise ConflictError("稍後提醒會超出本批可領期間")
                 if status == "snoozed":
                     snoozed_until = now + timedelta(
                         minutes=settings.reminder_snooze_minutes
@@ -1367,6 +1415,10 @@ class VoCareService:
             from app.recurring_reminders import materialize_recurring_reminders
             materialize_recurring_reminders(session, current_time)
             senior_ids = session.scalars(select(Senior.id)).all()
+            pickup_senior_ids = session.scalars(select(Reminder.senior_id).where(
+                Reminder.pickup_batch_id.is_not(None), Reminder.status.in_(pickup_reminders.ACTIVE),
+                func.coalesce(Reminder.snoozed_until, Reminder.scheduled_at) <= current_time,
+            ).distinct()).all() if settings.prescription_pickup_enabled else []
         for senior_id in senior_ids:
             self.materialize_medication_schedule(senior_id, local_date)
 
@@ -1376,9 +1428,12 @@ class VoCareService:
         reminder_missed = 0
         with transaction(self.session_factory) as session:
             medication_records = session.scalars(
-                select(MedicationRecord).where(
-                    MedicationRecord.status.in_(("pending", "snoozed"))
-                ).with_for_update(skip_locked=True)
+                select(MedicationRecord).join(Medication, Medication.id == MedicationRecord.medication_id).where(
+                    MedicationRecord.status.in_(("pending", "snoozed")),
+                    *self._medication_course_bounds(local_date),
+                    *self._medication_course_bounds(cast(
+                        func.timezone(settings.app_timezone, MedicationRecord.scheduled_at), Date)),
+                ).with_for_update(of=MedicationRecord, skip_locked=True)
             ).all()
             for record in medication_records:
                 due_at = record.snoozed_until or record.scheduled_at
@@ -1442,59 +1497,17 @@ class VoCareService:
                     )
                     medication_notified += int(inserted_id is not None)
 
-            reminders = session.scalars(
-                select(Reminder)
-                .where(Reminder.status.in_(("pending", "snoozed")))
-                .with_for_update(skip_locked=True)
-            ).all()
+            reminders = session.scalars(select(Reminder).where(
+                Reminder.status.in_(pickup_reminders.ACTIVE), Reminder.pickup_batch_id.is_(None),
+            ).with_for_update(skip_locked=True)).all()
             for reminder in reminders:
-                due_at = reminder.snoozed_until or reminder.scheduled_at
-                if current_time < due_at:
-                    continue
-                deadline = due_at + timedelta(
-                    minutes=settings.reminder_missed_after_minutes
-                )
-                notification = session.scalar(
-                    select(ReminderNotification).where(
-                        ReminderNotification.reminder_id == reminder.id,
-                        ReminderNotification.due_at == due_at,
-                    )
-                )
-                if current_time >= deadline:
-                    reminder.status = "missed"
-                    if notification is None:
-                        notification = ReminderNotification(
-                            senior_id=reminder.senior_id,
-                            reminder_id=reminder.id,
-                            scheduled_at=reminder.scheduled_at,
-                            due_at=due_at,
-                            notified_at=None,
-                            action="missed",
-                            action_at=current_time,
-                        )
-                        session.add(notification)
-                    elif notification.action == "notified":
-                        notification.action = "missed"
-                        notification.action_at = current_time
-                    reminder_missed += 1
-                elif notification is None:
-                    inserted_id = session.scalar(
-                        pg_insert(ReminderNotification)
-                        .values(
-                            senior_id=reminder.senior_id,
-                            reminder_id=reminder.id,
-                            scheduled_at=reminder.scheduled_at,
-                            due_at=due_at,
-                            notified_at=current_time,
-                            action="notified",
-                        )
-                        .on_conflict_do_nothing(
-                            constraint="uq_reminder_notifications_reminder_due"
-                        )
-                        .returning(ReminderNotification.id)
-                    )
-                    reminder_notified += int(inserted_id is not None)
-            session.flush()
+                notified, missed = self._process_schedule_reminder(session, reminder, current_time)
+                reminder_notified += notified
+                reminder_missed += missed
+        for senior_id in pickup_senior_ids:
+            notified, missed = self._process_pickup_reminders(senior_id, current_time)
+            reminder_notified += notified
+            reminder_missed += missed
         return {
             "medication_notified": medication_notified,
             "reminder_notified": reminder_notified,
@@ -1502,56 +1515,121 @@ class VoCareService:
             "reminder_missed": reminder_missed,
         }
 
+    @staticmethod
+    def _process_schedule_reminder(session, reminder, current_time) -> tuple[int, int]:
+        due_at = reminder.snoozed_until or reminder.scheduled_at
+        if current_time < due_at:
+            return 0, 0
+        deadline = due_at + timedelta(
+            minutes=settings.reminder_missed_after_minutes
+        )
+        notification = session.scalar(
+            select(ReminderNotification).where(
+                ReminderNotification.reminder_id == reminder.id,
+                ReminderNotification.due_at == due_at,
+            )
+        )
+        if current_time >= deadline:
+            reminder.status = "missed"
+            if notification is None:
+                notification = ReminderNotification(
+                    senior_id=reminder.senior_id,
+                    reminder_id=reminder.id,
+                    scheduled_at=reminder.scheduled_at,
+                    due_at=due_at,
+                    notified_at=None,
+                    action="missed",
+                    action_at=current_time,
+                )
+                session.add(notification)
+            elif notification.action == "notified":
+                notification.action = "missed"
+                notification.action_at = current_time
+            return 0, 1
+        elif notification is None:
+            inserted_id = session.scalar(
+                pg_insert(ReminderNotification)
+                .values(
+                    senior_id=reminder.senior_id,
+                    reminder_id=reminder.id,
+                    scheduled_at=reminder.scheduled_at,
+                    due_at=due_at,
+                    notified_at=current_time,
+                    action="notified",
+                )
+                .on_conflict_do_nothing(
+                    constraint="uq_reminder_notifications_reminder_due"
+                )
+                .returning(ReminderNotification.id)
+            )
+            return int(inserted_id is not None), 0
+        return 0, 0
+
+    def _process_pickup_reminders(self, senior_id, current_time):
+        notified = missed = 0
+        zone = ZoneInfo(settings.app_timezone)
+        with transaction(self.session_factory) as session:
+            # Match batch scheduling and permission revocation: Senior before
+            # locking reminder rows or inserting notification FK references.
+            senior_lock = session.scalar(select(Senior.id).where(Senior.id == senior_id)
+                .with_for_update(read=True, key_share=True, skip_locked=True))
+            if senior_lock is None:
+                return 0, 0
+            reminders = session.scalars(select(Reminder).where(
+                Reminder.senior_id == senior_id, Reminder.pickup_batch_id.is_not(None),
+                Reminder.status.in_(pickup_reminders.ACTIVE),
+                func.coalesce(Reminder.snoozed_until, Reminder.scheduled_at) <= current_time,
+            ).with_for_update(skip_locked=True)).all()
+            for reminder in reminders:
+                batch = pickup_reminders.eligible_batch(session, reminder)
+                due_at = reminder.snoozed_until or reminder.scheduled_at
+                if (not batch or not pickup_reminders.in_window(batch, due_at, zone)
+                        or not pickup_reminders.in_window(batch, current_time, zone)):
+                    pickup_reminders.cancel(session, reminder, current_time)
+                    continue
+                generated, expired = self._process_schedule_reminder(session, reminder, current_time)
+                notified += generated
+                missed += expired
+        return notified, missed
+
     def create_check_in(self, payload: dict[str, Any]) -> dict[str, Any]:
+        with transaction(self.session_factory) as session:
+            return model_dict(self._record_check_in(session, payload))
+
+    @staticmethod
+    def _record_check_in(session, payload, *, suppress_duplicate=False):
         values = dict(payload)
         values["checked_at"] = values.get("checked_at") or utc_now()
-        with transaction(self.session_factory) as session:
-            senior = session.scalar(
-                select(Senior)
-                .where(Senior.id == payload["senior_id"])
-                .with_for_update()
-            )
-            if senior is None:
-                raise NotFoundError("長者不存在")
+        senior = session.scalar(select(Senior).where(Senior.id == payload["senior_id"]).with_for_update(key_share=True))
+        if senior is None:
+            raise NotFoundError("長者不存在")
 
-            is_duplicate_help = False
-            help_type = payload.get("help_type")
-            if payload["status"] == "need_help" and help_type:
-                duplicate_since = utc_now() - timedelta(minutes=5)
-                is_duplicate_help = session.scalar(
-                    select(CheckIn.id).where(
-                        CheckIn.senior_id == payload["senior_id"],
-                        CheckIn.status == "need_help",
-                        CheckIn.help_type == help_type,
-                        CheckIn.created_at >= duplicate_since,
-                    ).limit(1)
-                ) is not None
+        help_type = payload.get("help_type")
+        status = payload["status"]
+        duplicate = status == "need_help" and help_type and session.scalar(
+            select(CheckIn.id).where(
+                CheckIn.senior_id == senior.id,
+                CheckIn.status == "need_help",
+                CheckIn.help_type == help_type,
+                CheckIn.created_at >= utc_now() - timedelta(minutes=5),
+            ).limit(1)
+        ) is not None
+        if duplicate and suppress_duplicate:
+            return None
 
-            check_in = CheckIn(**values)
-            session.add(check_in)
-
-            if payload["status"] in {"need_help", "no_response"} and not is_duplicate_help:
-                severity = (
-                    "critical" if payload["status"] == "need_help" else "warning"
-                )
-                help_titles = {
-                    "discomfort": "長者跌倒或身體不舒服",
-                    "family_assistance": "長者請求家人協助",
-                    "emergency": "長者需要緊急協助",
-                }
-                title = help_titles.get(help_type, "長者需要協助") if payload["status"] == "need_help" else "平安確認未回應"
-                session.add(
-                    Alert(
-                        senior_id=payload["senior_id"],
-                        alert_type="fall" if help_type == "discomfort" else "check_in",
-                        severity=severity,
-                        title=title,
-                        message=payload.get("note") or title,
-                        status="open",
-                    )
-                )
-            session.flush()
-            return model_dict(check_in)
+        check_in = CheckIn(**values)
+        session.add(check_in)
+        if status in {"need_help", "no_response"} and not duplicate:
+            titles = {"discomfort": "長者跌倒或身體不舒服", "family_assistance": "長者請求家人協助",
+                      "emergency": "長者需要緊急協助"}
+            title = titles.get(help_type, "長者需要協助") if status == "need_help" else "平安確認未回應"
+            session.add(Alert(
+                senior_id=senior.id, alert_type="fall" if help_type == "discomfort" else "check_in",
+                severity="critical" if status == "need_help" else "warning", title=title,
+                message=payload.get("note") or title, status="open",
+            ))
+        session.flush()
+        return check_in
 
     def list_check_ins(
         self,
@@ -1687,18 +1765,224 @@ class VoCareService:
             session.delete(memory)
             return result
 
-    def create_message(self, payload: dict[str, Any]) -> dict[str, Any]:
+    MESSAGE_CONSENT_PURPOSES = ("history_retrieval", "personalization_analysis", "input_timing", "unknown_supplement", "reply_preview")
+
+    @staticmethod
+    def _lock_message_link(session, senior_id, family_member_id):
+        link = session.get(SeniorFamilyLink, (senior_id, family_member_id), with_for_update=True)
+        if link is None:
+            raise ConflictError("長者與家屬尚未建立連結")
+        if not link.can_use_messages:
+            raise AuthorizationError("尚未開啟留言分享")
+        return link
+
+    @staticmethod
+    def _message_consents(session, senior_id, family_member_id):
+        return {row.participant_role: row for row in session.scalars(
+            select(MessageDataConsent).where(
+                MessageDataConsent.senior_id == senior_id,
+                MessageDataConsent.family_member_id == family_member_id,
+            )
+        )}
+
+    def _message_consent_status(self, rows, role):
+        return {
+            "own": {key: bool(getattr(rows.get(role), key, False)) for key in self.MESSAGE_CONSENT_PURPOSES},
+            "effective": {
+                key: all(getattr(rows.get(side), key, False) for side in ("senior", "family"))
+                for key in self.MESSAGE_CONSENT_PURPOSES
+            },
+        }
+
+    def message_data_consent(self, user, senior_id, family_member_id, changes=None):
+        profile_for_role = {"senior": senior_id, "family": family_member_id}
+        if profile_for_role.get(user.role) != user.profile_id:
+            raise AuthorizationError("只能管理自己參與的留言資料同意")
         with transaction(self.session_factory) as session:
-            self._require(session, Senior, payload["senior_id"])
-            self._require(
-                session, FamilyMember, payload["family_member_id"]
+            link = session.get(SeniorFamilyLink, (senior_id, family_member_id), with_for_update=True)
+            if link is None:
+                raise AuthorizationError("尚未建立留言對象連結")
+            if not link.can_use_messages and changes and any(changes.values()):
+                raise AuthorizationError("留言分享關閉時只能撤回同意")
+            rows = self._message_consents(session, senior_id, family_member_id)
+            if changes is not None:
+                own = rows.get(user.role)
+                if own is None:
+                    own = MessageDataConsent(senior_id=senior_id, family_member_id=family_member_id,
+                                             participant_role=user.role)
+                    session.add(own)
+                    rows[user.role] = own
+                now = utc_now()
+                if "input_timing" in changes:
+                    if changes["input_timing"] and not own.input_timing:
+                        own.timing_since = now
+                    if not changes["input_timing"]:
+                        own.timing_since = None
+                        session.execute(update(Message).where(
+                            Message.senior_id == senior_id, Message.family_member_id == family_member_id,
+                            Message.input_started_at.is_not(None),
+                        ).values(input_started_at=None, input_duration_ms=None, input_method="unknown"))
+                for key in self.MESSAGE_CONSENT_PURPOSES:
+                    if key in changes:
+                        setattr(own, key, changes[key])
+                own.updated_at = now
+                if any(value is False for value in changes.values()):
+                    self._delete_conversation_profile(session, senior_id, family_member_id)
+                session.flush()
+            status = self._message_consent_status(rows, user.role)
+            if not link.can_use_messages:
+                status["effective"] = dict.fromkeys(self.MESSAGE_CONSENT_PURPOSES, False)
+            return status
+
+    @staticmethod
+    def _delete_conversation_profile(session, senior_id, family_member_id):
+        profile = session.get(ConversationProfile, (senior_id, family_member_id))
+        if profile is not None:
+            session.delete(profile)
+
+    def conversation_profile(self, user: AuthUser, senior_id: int, family_member_id: int, *,
+                             recompute: bool = False) -> dict[str, Any]:
+        self.authorize_message_participant(user, senior_id, family_member_id)
+        with transaction(self.session_factory) as session:
+            self._lock_message_link(session, senior_id, family_member_id)
+            rows = self._message_consents(session, senior_id, family_member_id)
+            effective = self._message_consent_status(rows, user.role)["effective"]
+            if not (effective["history_retrieval"] and effective["personalization_analysis"]):
+                raise AuthorizationError("雙方皆須同意歷史檢索與個人化分析")
+            pair = (senior_id, family_member_id)
+            profile = session.get(ConversationProfile, pair)
+            if recompute:
+                messages = list(session.scalars(select(Message).where(
+                    Message.senior_id == senior_id, Message.family_member_id == family_member_id,
+                ).order_by(Message.created_at, Message.id)))
+                values = analyze(messages, timing_allowed=effective["input_timing"],
+                                 include_unknown=effective["unknown_supplement"])
+                if profile is None:
+                    profile = ConversationProfile(senior_id=senior_id, family_member_id=family_member_id)
+                    session.add(profile)
+                for key, value in values.items():
+                    setattr(profile, key, value)
+                profile.analyzed_at = utc_now()
+                session.flush()
+            if profile is None:
+                raise NotFoundError("尚無此段對話的分析結果")
+            return model_dict(profile)
+
+    def reply_preview_context(self, user: AuthUser, senior_id: int, family_member_id: int, message_id: int,
+                              *, recent: int, examples: int, search: int,
+                              expected_token=None) -> dict[str, Any]:
+        if user.role != "family" or user.profile_id != family_member_id:
+            raise AuthorizationError("只有這段對話中的家屬可以預覽回覆")
+        with transaction(self.session_factory) as session:
+            self._lock_message_link(session, senior_id, family_member_id)
+            consents = self._message_consents(session, senior_id, family_member_id)
+            effective = self._message_consent_status(consents, user.role)["effective"]
+            if not all(effective[key] for key in ("history_retrieval", "personalization_analysis", "reply_preview")):
+                raise AuthorizationError("雙方須同意歷史檢索、個人化及模型回覆預覽")
+            profile = session.get(ConversationProfile, (senior_id, family_member_id))
+            token = (
+                consents["senior"].updated_at, consents["family"].updated_at,
+                profile.analyzed_at if profile is not None else None,
             )
-            self._require_link(
-                session, payload["senior_id"], payload["family_member_id"]
-            )
-            message = Message(**payload)
+            if expected_token is not None:
+                if expected_token != token:
+                    raise ConflictError("回覆預覽期間授權或分析資料已變更，請重新預覽")
+                return {}
+
+            current = session.get(Message, message_id)
+            if (current is None or current.sender_role != "senior"
+                    or (current.senior_id, current.family_member_id) != (senior_id, family_member_id)
+                    or current.source not in {"human", "template"}):
+                raise NotFoundError("找不到可預覽的長者留言")
+            if current.source == "template" and current.content != "我需要協助，請來幫我。":
+                raise NotFoundError("找不到可預覽的長者留言")
+            context = {"current": model_dict(current), "profile": model_dict(profile) if profile else None,
+                       "token": token, "recent": [], "older": [], "examples_max": examples}
+            if current.source == "template":
+                return context
+            query = select(Message).where(
+                Message.senior_id == senior_id, Message.family_member_id == family_member_id,
+                tuple_(Message.created_at, Message.id) < (current.created_at, current.id),
+            ).order_by(Message.created_at.desc(), Message.id.desc())
+            latest = list(session.scalars(query.where(Message.source == "human").limit(recent)))
+            context["recent"] = [model_dict(row) for row in reversed(latest)]
+            if examples:
+                if latest:
+                    earliest = latest[-1]
+                    query = query.where(tuple_(Message.created_at, Message.id) < (earliest.created_at, earliest.id))
+                context["older"] = [model_dict(row) for row in reversed(list(session.scalars(query.limit(search))))]
+            return context
+
+    def create_message(self, payload: dict[str, Any], *, submitted_by: AuthUser | None = None) -> dict[str, Any]:
+        source = "unknown"
+        if submitted_by is not None:
+            self._verify_message_submitter(payload, submitted_by)
+            source = "human"  # Authenticated submission, not attestation of authorship.
+        return self._persist_message(payload, source=source)
+
+    def create_generated_message(self, payload: dict[str, Any], *,
+                                 approved_by: AuthUser | None = None) -> dict[str, Any]:
+        """Internal persistence for future trusted generators. No public route invokes it."""
+        if approved_by is not None:
+            self._verify_message_submitter(payload, approved_by)
+        if payload.get("template_key") is not None:
+            raise ValueError("AI 來源不能使用固定範本入口")
+        return self._persist_message(payload, source="ai_assisted" if approved_by else "ai_generated")
+
+    def _verify_message_submitter(self, payload, user):
+        if payload["sender_role"] != user.role:
+            raise AuthorizationError("留言的 sender_role 必須符合目前登入身分")
+        self.authorize_message_participant(user, payload["senior_id"], payload["family_member_id"])
+
+    def _persist_message(self, payload: dict[str, Any], *, source: str) -> dict[str, Any]:
+        values = payload.copy()
+        senior_id, family_id = values["senior_id"], values["family_member_id"]
+        template = values.pop("template_key", None)
+        values["source"] = source
+        if template == "family_help":
+            if values["sender_role"] != "senior":
+                raise AuthorizationError("只有長者可以使用求助留言範本")
+            values.update(content="我需要協助，請來幫我。", source="template")
+        started = values.pop("input_started_at", None)
+        duration = values.pop("input_duration_ms", None)
+        method = values.pop("input_method", "unknown")
+        with transaction(self.session_factory) as session:
+            self._lock_message_link(session, senior_id, family_id)
+            reply_id = values.get("reply_to_message_id")
+            if reply_id is not None:
+                reply = session.get(Message, reply_id)
+                if reply is None or (reply.senior_id, reply.family_member_id) != (senior_id, family_id):
+                    raise ConflictError("引用的留言必須屬於同一段對話")
+            if values["source"] in {"human", "unknown"} and started is not None and duration is not None:
+                rows = self._message_consents(session, senior_id, family_id)
+                effective = self._message_consent_status(rows, values["sender_role"])["effective"]
+                if effective["input_timing"] and all(row.timing_since is not None for row in rows.values()):
+                    now = utc_now()
+                    earliest = max(row.timing_since.replace(tzinfo=timezone.utc)
+                                   if row.timing_since.tzinfo is None else row.timing_since
+                                   for row in rows.values() if row.timing_since is not None)
+                    if earliest <= started <= now and duration <= (now - started).total_seconds() * 1000:
+                        values.update(input_started_at=started, input_duration_ms=duration, input_method=method)
+            message = Message(**values)
             session.add(message)
             session.flush()
+            if settings.persona_agent_enabled and message.source == "human" and message.sender_role == "family":
+                agent_state = session.get(PersonaAgentState, (senior_id, family_id))
+                if agent_state and agent_state.status == "human_required":
+                    agent_state.status = "human_active"
+            if message.source == "human" and message.sender_role == "senior":
+                from app.chat_safety import ChatTriage, triage_chat_emergency
+                triage = triage_chat_emergency(message.content)
+                if triage == ChatTriage.IMMEDIATE or (
+                        triage == ChatTriage.NEEDS_HUMAN and settings.persona_agent_enabled):
+                    from app.persona_agent_store import PersonaAgentStore
+                    PersonaAgentStore.hold_for_human(
+                        session, (senior_id, family_id), required=triage == ChatTriage.NEEDS_HUMAN)
+                if triage == ChatTriage.IMMEDIATE:
+                    self._record_check_in(session, {
+                        "senior_id": senior_id, "status": "need_help", "help_type": "emergency",
+                        "note": "長者留言出現緊急求助訊號，請立即確認長者狀況。",
+                    }, suppress_duplicate=True)
             return model_dict(message)
 
     def list_messages(
@@ -1837,6 +2121,7 @@ class VoCareService:
                 select(local_date, Reminder.status, func.count(Reminder.id), func.max(Reminder.updated_at))
                 .where(
                     Reminder.senior_id == senior_id,
+                    Reminder.pickup_batch_id.is_(None),
                     Reminder.scheduled_at <= cutoff,
                     Reminder.status != "cancelled",
                     local_date.between(start_date, end_date),

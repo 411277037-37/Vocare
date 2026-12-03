@@ -70,8 +70,9 @@ test("click, success and error use one context, quiet envelopes and release node
   assert.equal(await sounds.playUiSound("error"), true);
   await Promise.resolve();
   assert.equal(contexts.length, 1);
-  assert.deepEqual(contexts[0].oscillators.map(node => node.frequency.values[0][1]), [330, 392, 523.25, 196]);
-  assert.ok(contexts[0].gains.every(node => node.gain.values.some(event => event[0] === "ramp" && event[1] <= .018)));
+  // 11-30: audible on laptop and phone speakers (the old .018 peak at 196–523 Hz was not), still soft (≤ .1).
+  assert.deepEqual(contexts[0].oscillators.map(node => node.frequency.values[0][1]), [740, 659.25, 880, 392]);
+  assert.ok(contexts[0].gains.every(node => node.gain.values.some(event => event[0] === "ramp" && event[1] <= .1)));
   assert.ok(contexts[0].oscillators.every(node => node.stopAt - node.startAt <= .21 && node.disconnected));
   assert.ok(contexts[0].gains.every(node => node.disconnected));
 });

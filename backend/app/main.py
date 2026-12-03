@@ -8,7 +8,7 @@ import logging
 import os
 import tempfile
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 from contextlib import asynccontextmanager, suppress
 from datetime import date
 from typing import Annotated, Literal
@@ -19,6 +19,14 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.concurrency import run_in_threadpool
 
 from app.config import settings
+from app.persona_agent_api import AgentAction
+from app.medication_submission import (
+    Confirmation, ConfirmRequest, DryRun, DryRunRequest, ManualDraftRequest, Submission, SubmitRequest, review_store,
+)
+from app.prescription_pickups import (
+    CreatePrescription, PrepareTransfer, PrescriptionCreated, PrescriptionStore, ResumeTransfer, SetPickupReminder,
+    TransferDraft, UpdateBatch,
+)
 from app.database import check_database, check_schema_revision
 from app.observability import operation, metrics_bytes
 from secrets import compare_digest
@@ -69,7 +77,10 @@ from app.schemas import (
     MedicationRecordAction,
     MedicationRecordOut,
     MedicationScanRequest,
+    MedicationDocumentScanRequest,
     MedicationScanResult,
+    MedicationDocumentDraft,
+    MedicationReviewReference,
     MedicationUpdate,
     MemoryMomentCreate,
     MemoryMomentRead,
@@ -77,6 +88,11 @@ from app.schemas import (
     MemoryVisualDescriptionDraft,
     MemoryVisualDescriptionRequest,
     MessageCreate,
+    MessageConsentOut,
+    ConversationProfileOut,
+    ReplyPreviewRequest,
+    ReplyPreviewOut,
+    MessageConsentPatch,
     MessageOut,
     ReminderAction,
     ReminderCreate,
@@ -140,9 +156,22 @@ async def lifespan(_: FastAPI):
     if settings.app_env == "production":
         check_schema_revision()
     reminder_task = asyncio.create_task(_reminder_scan_loop())
+    async def persona_loop():
+        from app.persona_agent_runtime import tick
+        while True:
+            try:
+                await tick(service,settings)
+            except Exception:
+                logger.warning("persona_agent_scan_failed")
+            await asyncio.sleep(5)
+    persona_task = asyncio.create_task(persona_loop()) if settings.persona_agent_enabled else None
     try:
         yield
     finally:
+        if persona_task is not None:
+            persona_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await persona_task
         reminder_task.cancel()
         with suppress(asyncio.CancelledError):
             await reminder_task
@@ -729,6 +758,127 @@ async def analyze_medication_bag(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
+@app.post(
+    "/api/v1/medications/document-draft",
+    response_model=MedicationDocumentDraft,
+    tags=["Medication"],
+)
+def create_medication_document_draft(payload: MedicationDocumentScanRequest, current_user: CurrentUser, response: Response):
+    from app.medication_document_review import DraftUnavailable, analyze_document_draft
+
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
+    if not settings.medication_draft_enabled:
+        raise HTTPException(503, "文件辨識草稿尚未啟用，可改用手動核對")
+    try:
+        draft = analyze_document_draft(payload.image_data_url)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except DraftUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+    # Honor changes to sharing permission while local inference was running.
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
+    response.headers["Cache-Control"] = "no-store"
+    reference = review_store.issue(current_user.account_id, payload.senior_id, draft,
+                                   auth_session_id=current_user.session_id, replaces_draft_id=payload.replaces_draft_id)
+    return draft.model_copy(update={"review": MedicationReviewReference.model_validate(reference)})
+
+
+@app.post("/api/v1/medications/document-draft/manual", response_model=MedicationDocumentDraft, tags=["Medication"])
+def create_manual_medication_document_draft(payload: ManualDraftRequest, current_user: CurrentUser, response: Response):
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
+    if not settings.medication_draft_enabled:
+        raise HTTPException(503, "文件辨識草稿尚未啟用")
+    draft = MedicationDocumentDraft(
+        schema_version=1, image="", document_type="unknown", classification={"reason": "manual", "sources": []},
+        suggested_purpose=None, requires_confirmation=True, manual_entry_allowed=True, medications=[],
+        prescription=None, warnings=[], ocr_lines=[], corroborating_ocr_lines=[], unassigned_source_line_indices=[],
+    )
+    reference = review_store.issue(current_user.account_id, payload.senior_id, draft, auth_session_id=current_user.session_id)
+    response.headers["Cache-Control"] = "no-store"
+    return draft.model_copy(update={"review": MedicationReviewReference.model_validate(reference)})
+
+
+@app.post("/api/v1/medications/document-draft/confirm", response_model=Confirmation, tags=["Medication"])
+def confirm_medication_document_draft(payload: ConfirmRequest, current_user: CurrentUser, response: Response):
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
+    if not settings.medication_draft_enabled:
+        raise HTTPException(503, "文件辨識草稿尚未啟用")
+    response.headers["Cache-Control"] = "no-store"
+    return review_store.confirm(current_user.account_id, payload, auth_session_id=current_user.session_id)
+
+
+@app.post("/api/v1/medications/document-draft/dry-run", response_model=DryRun, tags=["Medication"])
+def dry_run_medication_document_draft(payload: DryRunRequest, current_user: CurrentUser, response: Response):
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
+    if not settings.medication_draft_enabled:
+        raise HTTPException(503, "文件辨識草稿尚未啟用")
+    response.headers["Cache-Control"] = "no-store"
+    return review_store.dry_run(current_user.account_id, payload, auth_session_id=current_user.session_id,
+                                submit_enabled=settings.medication_submit_enabled,
+                                pickup_enabled=settings.prescription_pickup_enabled)
+
+
+@app.post("/api/v1/medications/document-draft/submit", response_model=Submission, tags=["Medication"])
+def submit_medication_document_draft(payload: SubmitRequest, current_user: CurrentUser):
+    if not (settings.medication_draft_enabled and settings.medication_submit_enabled):
+        raise HTTPException(503, "用藥文件正式提交尚未啟用")
+    service.authorize_senior_access(current_user, payload.senior_id, "health", "medications")
+    return review_store.submit(current_user.account_id, payload, auth_session_id=current_user.session_id,
+                               pickup_enabled=settings.prescription_pickup_enabled)
+
+
+def _prescriptions(user, senior_id):
+    if not settings.prescription_pickup_enabled:
+        raise HTTPException(503, "處方領藥管理尚未啟用")
+    service.authorize_senior_access(user, senior_id, "health", "medications")
+    return PrescriptionStore(review_store)
+
+
+@app.post("/api/v1/medications/document-draft/prescriptions", response_model=PrescriptionCreated, tags=["Medication"])
+def submit_prescription(payload: CreatePrescription, current_user: CurrentUser):
+    if not settings.medication_draft_enabled:
+        raise HTTPException(503, "文件辨識草稿尚未啟用")
+    return _prescriptions(current_user, payload.senior_id).create(
+        current_user.account_id, payload, auth_session_id=current_user.session_id)
+
+
+@app.get("/api/v1/seniors/{senior_id}/prescriptions", tags=["Medication"])
+def list_prescriptions(senior_id: int, current_user: CurrentUser):
+    return _prescriptions(current_user, senior_id).list(
+        current_user.account_id, senior_id, auth_session_id=current_user.session_id)
+
+
+@app.get("/api/v1/seniors/{senior_id}/prescriptions/{prescription_id}", tags=["Medication"])
+def get_prescription(senior_id: int, prescription_id: UUID, current_user: CurrentUser):
+    return _prescriptions(current_user, senior_id).get(
+        current_user.account_id, senior_id, prescription_id, auth_session_id=current_user.session_id)
+
+
+@app.put("/api/v1/seniors/{senior_id}/prescriptions/{prescription_id}/batches/{sequence}", tags=["Medication"])
+def confirm_pickup_batch(senior_id: int, prescription_id: UUID, sequence: int,
+                         payload: UpdateBatch, current_user: CurrentUser):
+    return _prescriptions(current_user, senior_id).change(
+        current_user.account_id, senior_id, prescription_id, sequence, payload, auth_session_id=current_user.session_id)
+
+
+@app.put("/api/v1/seniors/{senior_id}/prescriptions/{prescription_id}/batches/{sequence}/reminder",
+         tags=["Medication"])
+def set_pickup_reminder(senior_id: int, prescription_id: UUID, sequence: int,
+                        payload: SetPickupReminder, current_user: CurrentUser):
+    return _prescriptions(current_user, senior_id).set_reminder(
+        current_user.account_id, senior_id, prescription_id, sequence, payload, auth_session_id=current_user.session_id)
+
+
+@app.post("/api/v1/seniors/{senior_id}/prescriptions/{prescription_id}/batches/{sequence}/transfer",
+          response_model=TransferDraft, tags=["Medication"])
+def prepare_pickup_transfer(senior_id: int, prescription_id: UUID, sequence: int,
+                            payload: PrepareTransfer | ResumeTransfer, current_user: CurrentUser):
+    if not settings.medication_draft_enabled:
+        raise HTTPException(503, "文件辨識草稿尚未啟用")
+    return _prescriptions(current_user, senior_id).transfer(
+        current_user.account_id, senior_id, prescription_id, sequence, payload, auth_session_id=current_user.session_id)
+
+
 @app.get(
     "/api/v1/seniors/{senior_id}/medications",
     response_model=list[MedicationOut],
@@ -880,7 +1030,7 @@ def list_reminder_notifications(
     )
     service.process_due_reminders()
     result = service.list_reminder_notifications(
-        senior_id, pending_only, target_date, limit
+        senior_id, pending_only, target_date, limit, viewer=current_user
     )
     service.record_data_access(current_user, senior_id, "reminder_notifications")
     return result
@@ -1006,13 +1156,73 @@ def update_alert(alert_id: int, payload: AlertUpdate, current_user: CurrentUser)
     "/api/v1/messages", response_model=MessageOut, status_code=201, tags=["Messages"]
 )
 def create_message(payload: MessageCreate, current_user: CurrentUser):
-    expected_role = "senior" if current_user.role == "senior" else "family"
-    if payload.sender_role != expected_role:
-        raise AuthorizationError("留言的 sender_role 必須符合目前登入身分")
-    service.authorize_message_participant(
-        current_user, payload.senior_id, payload.family_member_id
-    )
-    return service.create_message(payload.model_dump())
+    return service.create_message(payload.model_dump(), submitted_by=current_user)
+
+@app.get("/api/v1/messages/data-consent", response_model=MessageConsentOut, tags=["Messages"])
+def get_message_data_consent(current_user: CurrentUser, senior_id: int = Query(gt=0),
+                             family_member_id: int = Query(gt=0)):
+    return service.message_data_consent(current_user, senior_id, family_member_id)
+
+
+@app.patch("/api/v1/messages/data-consent", response_model=MessageConsentOut, tags=["Messages"])
+def update_message_data_consent(payload: MessageConsentPatch, current_user: CurrentUser,
+                                senior_id: int = Query(gt=0), family_member_id: int = Query(gt=0)):
+    return service.message_data_consent(current_user, senior_id, family_member_id,
+                                        payload.model_dump(exclude_unset=True))
+
+
+@app.get("/api/v1/messages/conversation-profile", response_model=ConversationProfileOut, tags=["Messages"])
+def get_conversation_profile(current_user: CurrentUser, senior_id: int = Query(gt=0),
+                             family_member_id: int = Query(gt=0)):
+    return service.conversation_profile(current_user, senior_id, family_member_id)
+
+
+@app.post("/api/v1/messages/conversation-profile", response_model=ConversationProfileOut, tags=["Messages"])
+def analyze_conversation(current_user: CurrentUser, senior_id: int = Query(gt=0),
+                         family_member_id: int = Query(gt=0)):
+    return service.conversation_profile(current_user, senior_id, family_member_id, recompute=True)
+
+
+@app.get("/api/v1/messages/persona-agent/{senior_id}/{family_member_id}", tags=["Messages"])
+def persona_agent_status(senior_id: int,family_member_id: int,current_user: CurrentUser,response: Response):
+    from app.persona_agent_api import dispatch
+    response.headers["Cache-Control"]="no-store"
+    return dispatch(service,settings,current_user,(senior_id,family_member_id))
+
+
+@app.post("/api/v1/messages/persona-agent/{senior_id}/{family_member_id}", tags=["Messages"])
+def persona_agent_action(senior_id: int,family_member_id: int,payload: AgentAction,current_user: CurrentUser,response: Response):
+    from app.persona_agent_api import dispatch
+    response.headers["Cache-Control"]="no-store"
+    try:
+        return dispatch(service,settings,current_user,(senior_id,family_member_id),payload)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+
+
+@app.post("/api/v1/messages/reply-preview", response_model=ReplyPreviewOut, tags=["Messages"])
+async def preview_family_reply(payload: ReplyPreviewRequest, current_user: CurrentUser, response: Response):
+    from starlette.concurrency import run_in_threadpool
+    from app.reply_preview import generate
+
+    if not settings.reply_preview_enabled:
+        raise HTTPException(404, "尚未開放回覆預覽")
+    options = {
+        "recent": max(0, min(settings.reply_preview_recent, 50)),
+        "examples": max(0, min(settings.reply_preview_examples, 5)),
+        "search": max(0, min(settings.reply_preview_search, 500)),
+    }
+    params = (current_user, payload.senior_id, payload.family_member_id, payload.message_id)
+    context = await run_in_threadpool(service.reply_preview_context, *params, **options)
+
+    async def revalidate():
+        await run_in_threadpool(service.reply_preview_context, *params, **options, expected_token=context["token"])
+
+    await revalidate()
+    result = await generate(context, revalidate=revalidate)
+    await revalidate()
+    response.headers["Cache-Control"] = "no-store"
+    return result
 
 
 @app.get("/api/v1/messages", response_model=list[MessageOut], tags=["Messages"])
@@ -1278,7 +1488,10 @@ def logout_all(request: Request, current_user: CurrentUser):
 
 @app.get("/api/v1/auth/config", tags=["Authentication"])
 def auth_config():
-    return {"demo_mode": settings.demo_mode and settings.app_env == "development"}
+    config = {"demo_mode": settings.demo_mode and settings.app_env == "development"}
+    if settings.prescription_pickup_enabled:
+        config["prescription_pickup_enabled"] = True
+    return config
 
 
 @app.post("/api/v1/auth/demo", response_model=TokenResponse, tags=["Authentication"])

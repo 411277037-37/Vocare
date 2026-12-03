@@ -129,7 +129,7 @@ test('four dashboard sections keep family invitation, contact management and hon
   assert.ok(host.querySelector('.family-family-card'));
   assert.ok(host.querySelector('.family-quick-actions'));
   assert.ok(host.querySelector('.family-chat-list'));
-  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意照片/s);
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意/s);
   await click('邀請家人');assert.equal(invites,1);assert.equal(manages,0);
   await act(async()=>host.querySelector('.family-chat-add-contact').click());assert.equal(manages,1);assert.equal(invites,1);
   await act(async()=>[...host.querySelectorAll('.family-quick-actions button')].find(button=>button.textContent.includes('撥打電話')).click());
@@ -161,5 +161,25 @@ test('four dashboard sections keep family invitation, contact management and hon
   await act(async()=>host.querySelector('.family-chat-quick-person').click());
   assert.ok(host.querySelector('textarea'));
   await click('返回家人快照');
-  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意照片/s);
+  assert.match(host.querySelector('.family-chat-stage').textContent,/家人快照.*示意/s);
+});
+
+test('family replies share the incoming bubble styling with separate source labels', async () => {
+  const sources = ['human', 'ai_generated', 'ai_assisted', 'template', 'unknown', undefined];
+  messages[8] = sources.map((source, index) => ({
+    id: index + 10, senior_id: 3, family_member_id: 8, sender_role: 'family',
+    content: '今天的花開得很漂亮。', created_at: '2026-11-02T02:30:00Z', source,
+  }));
+  messages[8].push({ id: 20, senior_id: 3, family_member_id: 8, sender_role: 'senior',
+    content: '我剛剛也去看了。', created_at: '2026-11-02T02:31:00Z', source: 'human' });
+  await render();
+  await settle();
+  await click('測試甲');
+  const bubbles = [...host.querySelectorAll('.family-chat-messages li')];
+  assert.deepEqual(bubbles.map(bubble => bubble.querySelector('.family-chat-message-source')?.textContent),
+    [undefined, 'AI 代理', 'AI 輔助回覆', '系統回覆', undefined, undefined, undefined]);
+  assert.ok(bubbles.slice(0, 6).every(bubble => bubble.className === 'family-chat-incoming'));
+  assert.equal(bubbles[6].className, 'family-chat-own');
+  assert.equal(bubbles[1].querySelector('time').textContent, bubbles[0].querySelector('time').textContent);
+  assert.equal(posts().length, 0);
 });
