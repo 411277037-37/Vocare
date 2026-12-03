@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from .storage import content_confidence
 
@@ -354,14 +354,39 @@ def build_life_story_context(
     return heading + "\n" + "\n".join(lines) if lines else None
 
 
+def pinned_for_context(memory: dict, now: datetime) -> bool:
+    """A long-term allergy or 禁忌, or an event in the next 72 hours: kept ahead of unrelated facts."""
+    if _is_safety_constraint(memory):
+        return True
+    if memory.get("type") == "event" and memory.get("event_time"):
+        try:
+            when = datetime.fromisoformat(str(memory["event_time"]).replace("Z", "+00:00"))
+        except ValueError:
+            return False
+        return timedelta(0) <= when - now <= timedelta(hours=72)
+    return False
+
+
+def order_for_context(rows: list[dict], semantic_ids: set, *, now: datetime) -> list[dict]:
+    """Facts the search found for this sentence first (in their ranked order), then pinned facts, then the rest.
+
+    2026-12-03 (third stage): with a few hundred memories the budget is always full, and the old core-first order
+    (every health, routine and event memory) pushed the facts the search had found out of the reply context.
+    """
+    matched = [row for row in rows if row.get("id") in semantic_ids]
+    rest = [row for row in rows if row.get("id") not in semantic_ids]
+    return matched + [row for row in rest if pinned_for_context(row, now)] + [
+        row for row in rest if not pinned_for_context(row, now)]
+
+
 def build_combined_memory_context(
     memories: list[dict], stories: list[dict], *, token_budget: int,
 ) -> str:
     """Share one budget without letting accumulated facts starve recall.
 
-    Preserve the existing context if everything fits. Only under pressure,
-    reserve space for a whole story and prioritize health/schedule facts in
-    the remaining space. Withheld/oversized stories consume no reservation.
+    Preserve the existing context if everything fits. Only under pressure, reserve space for a whole story and fill
+    the rest with the facts in the order given (order_for_context: what the search found, then allergies and the
+    next days' events). Withheld/oversized stories consume no reservation.
     """
     if token_budget < 1:
         raise ValueError("token_budget must be at least 1")
@@ -378,24 +403,12 @@ def build_combined_memory_context(
     remaining = token_budget - estimate_context_tokens(context)
     story_context = build_life_story_context(stories, token_budget=remaining) if remaining > 0 else None
     if story_context is None:
-        rows = [row for row in memories if row.get("type") != "life_story"]
-        core, other = [], []
-        for row in rows:
-            bucket = core if row.get("sensitive") == "health" or row.get("type") in {"routine", "event"} else other
-            bucket.append(row)
-        # Keep as much core context as fits in half the budget (or one normal
-        # fact if there is no core), and reserve enough for at least one whole
-        # story including its mandatory grounding instructions.
-        protected = general(core or rows[:1], max(1, token_budget // 2))
-        story_cap = token_budget - estimate_context_tokens(protected)
         minimum_story = min(estimate_context_tokens(build_life_story_context([story])) for story in stories)
-        story_budget = min(story_cap, max(token_budget // 2, minimum_story))
-        if story_budget < 1:
-            return context
+        story_budget = min(token_budget, max(token_budget // 2, minimum_story))
         story_context = build_life_story_context(stories, token_budget=story_budget)
         if story_context is None:
             return context
-        context = general(core + other, token_budget - estimate_context_tokens(story_context))
+        context = general(memories, token_budget - estimate_context_tokens(story_context))
     return "\n\n".join(part for part in (context, story_context) if part)
 
 

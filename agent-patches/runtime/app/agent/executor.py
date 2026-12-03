@@ -28,6 +28,7 @@ from app.memory.context import (
     MEMORY_USAGE_INSTRUCTIONS,
     build_combined_memory_context,
     build_memory_context,
+    order_for_context,
     estimate_context_tokens,
     follow_users_lead,
     for_this_photo,
@@ -1456,7 +1457,8 @@ class AgentExecutor:
                     scores = {match.memory["id"]: match.score for match in matches}
                 except Exception:
                     logger.warning("Memory ranking unavailable; using eligible core context")
-            rows = select_context_memories(rows, user_text, semantic_scores=scores)
+            rows = order_for_context(select_context_memories(rows, user_text, semantic_scores=scores), set(scores),
+                                     now=datetime.now().astimezone())
             context = build_memory_context(
                 rows,
                 token_budget=self.memory_token_budget,

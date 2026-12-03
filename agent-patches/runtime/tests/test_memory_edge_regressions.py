@@ -262,7 +262,9 @@ def test_crowded_memory_keeps_requested_story_and_core_general_facts(tmp_path, b
                              memory_token_budget=budget)
     _, context = asyncio.run(executor._load_memory("我想聊聊以前在金門當兵的日子。"))
     assert "晚上站哨" in context
-    assert "使用者對花生過敏" in context and "使用者每天晚上十點睡覺" in context
+    # 2026-12-03 (third stage): the allergy is pinned; an unrelated routine (「每天晚上十點睡覺」) no longer outranks the
+    # facts the search found (it used to be kept as a "core" fact and pushed relevant memories out of the budget).
+    assert "使用者對花生過敏" in context
     assert estimate_context_tokens(context) <= budget
 
 
@@ -270,7 +272,16 @@ def test_withheld_story_does_not_reserve_budget_or_change_general_context(tmp_pa
     store, retriever = _crowded_store(tmp_path, story_content="使用者的女兒美玲過世那年很難過")
     executor = AgentExecutor(llm=None, memory_store=store, life_story_retriever=retriever)
     _, context = asyncio.run(executor._load_memory("我想聊聊金門當兵。"))
-    assert context == build_memory_context(store.retrieve_active(), token_budget=1000)
+    # The general context is ordered as _load_memory orders it (order_for_context, 2026-12-03); without a story
+    # nothing is reserved.
+    from datetime import datetime as _dt
+    from app.memory.context import order_for_context, select_context_memories
+    with store.transaction() as connection:
+        scores = {m.memory["id"]: m.score for m in retriever.search(["我想聊聊金門當兵。"], connection=connection)}
+    rows = order_for_context(select_context_memories(store.retrieve_active(), "我想聊聊金門當兵。", semantic_scores=scores),
+                             set(scores), now=_dt.now().astimezone())
+    assert context == build_memory_context(rows, token_budget=1000)
+    assert "使用者分享過的往事" not in context
 
 
 @pytest.mark.parametrize("story,text", [
@@ -429,3 +440,17 @@ def test_final_llm_context_contains_only_the_named_story_the_user_raised(tmp_pat
     asyncio.run(executor.execute("我女兒小芳過世了。", _memory_plan()))
     context = llm.calls[0][0]["content"]
     assert "小芳" in context and "美玲" not in context
+
+
+def test_context_order_puts_found_facts_then_allergies_and_near_events_first():
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+    from app.memory.context import order_for_context
+    now = _dt(2026, 12, 3, 2, 0, tzinfo=_tz.utc)
+    rows = [{"id": 1, "content": "使用者每天晚上十點睡覺", "type": "routine", "persistence": 2},
+            {"id": 2, "content": "使用者對花生過敏", "type": "fact", "persistence": 2, "sensitive": "health"},
+            {"id": 3, "content": "使用者明天要回診", "type": "event", "persistence": 1,
+             "event_time": (now + _td(hours=30)).isoformat()},
+            {"id": 4, "content": "使用者下個月要旅行", "type": "event", "persistence": 1,
+             "event_time": (now + _td(days=20)).isoformat()},
+            {"id": 5, "content": "使用者喜歡喝綠茶", "type": "preference", "persistence": 2}]
+    assert [r["id"] for r in order_for_context(rows, {5}, now=now)] == [5, 2, 3, 1, 4]
