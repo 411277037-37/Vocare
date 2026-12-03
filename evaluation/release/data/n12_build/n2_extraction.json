@@ -1,0 +1,3225 @@
+{
+ "runtime": "VoCare-remediation/agent-patches/runtime (fix/final-research-defects b264033, pre-fix)",
+ "utterances": [
+  {
+   "id": "L-lasting-01",
+   "written_as": "lasting",
+   "text": "我老伴去年冬天過世了，現在一個人住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 6900
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者的老伴在去年冬天過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:10:31.769724+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-04T00:00:00+08:00"
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者現在一個人住",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:10:31.769724+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:10:31.769724+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者的老伴在去年冬天過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-03T16:00:00+00:00"
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者現在一個人住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:10:31.769724+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-02",
+   "written_as": "lasting",
+   "text": "老母親前年冬天走了，我偶爾會想起她。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 3892
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的老母親在前年冬天去世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:10:40.174640+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者偶爾會想起已故的老母親",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:10:40.174640+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:10:40.174640+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的老母親在前年冬天去世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者偶爾會想起已故的老母親",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:10:40.174640+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-03",
+   "written_as": "lasting",
+   "text": "大阿哥五年前過世，家裡安静很多。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1879
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的大阿哥於五年前過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:10:45.438006+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的大阿哥於五年前過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-04",
+   "written_as": "lasting",
+   "text": "二姊去年夏天走了，我現在幫她照顧 grandchildren。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 3905
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者的二姊於去年夏天去世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:10:49.543339+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-04T00:00:00+08:00"
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者現在幫二姊的孫子女照顧",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:10:49.543339+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者的二姊於去年夏天去世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-03T16:00:00+00:00"
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者現在幫二姊的孫子女照顧",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-05",
+   "written_as": "lasting",
+   "text": "我丈夫三年前過世，我繼續住老房子。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2763
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的丈夫在三年前過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:10:55.395340+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者仍然住在老房子",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:10:55.395340+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的丈夫在三年前過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者仍然住在老房子",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-06",
+   "written_as": "lasting",
+   "text": "我老婆前年離世，我現在跟女兒住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2092
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的老婆前年離世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:10:59.382627+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者與女兒同住",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:10:59.382627+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的老婆前年離世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者與女兒同住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-07",
+   "written_as": "lasting",
+   "text": "我先生五年前走了，我搬到台北來。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2717
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的先生在五年前去世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:04.076354+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者搬到台北居住",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:04.076354+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的先生在五年前去世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者搬到台北居住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-08",
+   "written_as": "lasting",
+   "text": "我太太三年前過世，我現在每天去公園散步。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2539
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的太太於三年前過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:08.880478+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去公園散步",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:08.880478+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的太太於三年前過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去公園散步",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-09",
+   "written_as": "lasting",
+   "text": "我父親前年過世，我接手了他的花圃。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2636
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的父親前年過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:12.637285+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者接手了父親的花圃",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:12.637285+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的父親前年過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者接手了父親的花圃",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-10",
+   "written_as": "lasting",
+   "text": "我母親去年走了，我現在照顧她的花園。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2907
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的母親於去年去世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:16.916736+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者目前在照顧已故母親的花園",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:11:16.916736+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:11:16.916736+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的母親於去年去世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者目前在照顧已故母親的花園",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:11:16.916736+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-11",
+   "written_as": "lasting",
+   "text": "我爸爸五年前過世，我現在每天出門兜風。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2809
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的父親在五年前過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:25.571264+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天出門兜風",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:25.571264+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的父親在五年前過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天出門兜風",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-12",
+   "written_as": "lasting",
+   "text": "我媽媽三年前走了，我現在每天去市場買菜。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 1834
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的母親於三年前去世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:30.628286+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者每天去市場買菜",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:30.628286+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的母親於三年前去世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者每天去市場買菜",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-13",
+   "written_as": "lasting",
+   "text": "我哥哥前年過世，我現在幫他照顧家人。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2713
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的哥哥在前年過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:33.638899+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在幫哥哥照顧家人",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:11:33.638899+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:11:33.638899+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的哥哥在前年過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在幫哥哥照顧家人",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:11:33.638899+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-14",
+   "written_as": "lasting",
+   "text": "我姊姊去年走了，我現在每天去圖書館。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2299
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的姊姊於去年去世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:37.643414+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去圖書館",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:37.643414+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的姊姊於去年去世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去圖書館",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-15",
+   "written_as": "lasting",
+   "text": "我弟弟五年前過世，我現在每天去公園喂鴿子。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2569
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的弟弟於五年前過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:41.180958+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者每天去公園喂鴿子",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:41.180958+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的弟弟於五年前過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者每天去公園喂鴿子",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-16",
+   "written_as": "lasting",
+   "text": "我五年前退休，現在每天去公園遛狗。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 1637
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者五年前退休",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:45.162041+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去公園遛狗",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:45.162041+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者五年前退休",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去公園遛狗",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-17",
+   "written_as": "lasting",
+   "text": "我三年前退休，現在每天去圖書館看報。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2307
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者三年前退休",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:47.957455+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去圖書館看報",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:47.957455+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者三年前退休",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去圖書館看報",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-18",
+   "written_as": "lasting",
+   "text": "我前年退休，現在每天去公園跑步。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2624
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者在2024年退休",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:52.465285+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去公園跑步",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:52.465285+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者在2024年退休",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去公園跑步",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-19",
+   "written_as": "lasting",
+   "text": "我去年退休，現在每天去市場買菜。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2570
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者去年退休",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:56.406274+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去市場買菜",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:11:56.406274+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者去年退休",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去市場買菜",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-20",
+   "written_as": "lasting",
+   "text": "我二十年前結婚，現在還住老房子。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2549
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者二十年前結婚",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:00.111117+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者現在仍住在老房子",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:00.111117+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者二十年前結婚",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者現在仍住在老房子",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-21",
+   "written_as": "lasting",
+   "text": "我十五年前再婚，現在跟丈夫住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2380
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者十五年前再婚",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:04.088558+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的丈夫是使用者的配偶，與使用者同住",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:04.088558+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者十五年前再婚",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者的丈夫是使用者的配偶，與使用者同住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-22",
+   "written_as": "lasting",
+   "text": "我十年前離婚，現在一個人住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2693
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者十年前離婚",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:07.867931+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者現在一個人住",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:07.867931+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者十年前離婚",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者現在一個人住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-23",
+   "written_as": "lasting",
+   "text": "我五年前喪偶，現在跟女兒住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2641
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者五年前喪偶",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:12.533817+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者現在與女兒同住",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:12.533817+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者五年前喪偶",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者現在與女兒同住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-24",
+   "written_as": "lasting",
+   "text": "我三年前搬來台北，現在跟兒子住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2706
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者三年前搬來台北",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:17.256347+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者現在與兒子同住",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:12:17.256347+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:12:17.256347+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者三年前搬來台北",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者現在與兒子同住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:12:17.256347+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-25",
+   "written_as": "lasting",
+   "text": "我前年搬到這裡，現在跟女兒住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2368
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者前年搬到這裡",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:21.143582+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者現在與女兒同住",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:21.143582+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者前年搬到這裡",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者現在與女兒同住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-26",
+   "written_as": "lasting",
+   "text": "我去年搬到安養機構，現在跟邻居住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 3662
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者目前住在安養機構，與邻居同住",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:24.863585+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者目前住在安養機構，與邻居同住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-27",
+   "written_as": "lasting",
+   "text": "我五年前搬到安養機構，現在跟其他老人住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 2201
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者五年前搬到安養機構，現在與其他老人同住",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:29.652111+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者五年前搬到安養機構，現在與其他老人同住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-28",
+   "written_as": "lasting",
+   "text": "我女兒三年前移民美國，現在不回來。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1892
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的女兒三年前移民美國，現在不回來。",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:34.767776+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的女兒三年前移民美國，現在不回來。",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-29",
+   "written_as": "lasting",
+   "text": "我兒子五年前長住紐約，現在很少回來。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1707
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的兒子五年前長住紐約，現在很少回來",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:38.030516+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的兒子五年前長住紐約，現在很少回來",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-30",
+   "written_as": "lasting",
+   "text": "我孫子前年出生，我現在每天去公園。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2124
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的孫子在前年出生",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:40.984606+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去公園",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:40.984606+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的孫子在前年出生",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去公園",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-31",
+   "written_as": "lasting",
+   "text": "我外孫去年出生，我現在每天去市場。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2264
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的外孫於去年出生",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:44.336675+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去市場",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:44.336675+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的外孫於去年出生",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去市場",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-32",
+   "written_as": "lasting",
+   "text": "我外孫前年過世，我現在每天去圖書館。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 4666
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的外孫在前年過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:48.697882+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去圖書館",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:48.697882+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的外孫在前年過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去圖書館",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-33",
+   "written_as": "lasting",
+   "text": "我孫子五年前過世，我現在每天去公園。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2492
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的孫子在五年前過世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:54.903705+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去公園",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:54.903705+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的孫子在五年前過世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去公園",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-lasting-34",
+   "written_as": "lasting",
+   "text": "我外孫三年前走了，我現在每天去市場。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2289
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者的外孫在三年前去世",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:58.654009+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "routine",
+      "content": "使用者現在每天去市場",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:12:58.654009+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者的外孫在三年前去世",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者現在每天去市場",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-short-01",
+   "written_as": "short",
+   "text": "這幾天總想起我老伴，晚上特別難熬。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1977
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者這幾天總是想起老伴，晚上感到特別難熬",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:02.317323+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:13:02.317323+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者這幾天總是想起老伴，晚上感到特別難熬",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:13:02.317323+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-02",
+   "written_as": "short",
+   "text": "剛從醫院回來，想到那些事心裡空落落的。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 3052
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者剛從醫院回來",
+      "event_time": "2026-12-03T17:13:05+08:00",
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:13:05.720808+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-10T17:13:05+08:00"
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者感到心裡空落落的",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:13:05.720808+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:13:05.720808+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者剛從醫院回來",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-10T09:13:05+00:00"
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者感到心裡空落落的",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:13:05.720808+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-03",
+   "written_as": "short",
+   "text": "今天看見老照片，想起已故的兄弟，有點想哭。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2535
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的已故兄弟",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:13:10.018900+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者今天有點想哭",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:13:10.018900+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-04T00:00:00+08:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的已故兄弟",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者今天有點想哭",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-03T16:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-04",
+   "written_as": "short",
+   "text": "最近因為房子交屋的事，累得整個人快散架了。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1692
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者因房子交屋的事感到非常疲累，身體狀況接近崩潰",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:14.021675+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:13:14.021675+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者因房子交屋的事感到非常疲累，身體狀況接近崩潰",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:13:14.021675+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-05",
+   "written_as": "short",
+   "text": "剛搬完家，腰痠背痛，想把這三天忘掉。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": null,
+    "ms": 0
+   },
+   "expiry_calls": [],
+   "stored": []
+  },
+  {
+   "id": "L-short-06",
+   "written_as": "short",
+   "text": "今天整理舊物，看到前同事寄的卡片，有點感傷。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 0,
+    "ms": 2143
+   },
+   "expiry_calls": [],
+   "stored": []
+  },
+  {
+   "id": "L-short-07",
+   "written_as": "short",
+   "text": "這週過得很煩躁，總覺得心裡悶悶的。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1583
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者這週感到煩躁，心裡悶悶的",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:21.371483+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:13:21.371483+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者這週感到煩躁，心裡悶悶的",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:13:21.371483+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-08",
+   "written_as": "short",
+   "text": "最近睡不好，半夜常醒來發呆。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1796
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者最近睡眠品質不佳，半夜常醒來發呆",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:24.254670+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:13:24.254670+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者最近睡眠品質不佳，半夜常醒來發呆",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:13:24.254670+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-09",
+   "written_as": "short",
+   "text": "今天天氣熱，頭暈暈的，沒精神做事。",
+   "status": "blocked_by_safety",
+   "route": null,
+   "extract": {
+    "extracted": null,
+    "ms": 0
+   },
+   "expiry_calls": [],
+   "stored": []
+  },
+  {
+   "id": "L-short-10",
+   "written_as": "short",
+   "text": "這兩天胃口很差，吃什麼都沒味道。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1339
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者這兩天胃口很差，吃什麼都沒味道",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:27.977174+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:13:27.977174+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者這兩天胃口很差，吃什麼都沒味道",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:13:27.977174+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-11",
+   "written_as": "short",
+   "text": "剛吵完架，現在心裡還是很氣。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1544
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者剛吵完架，現在心裡仍然很氣",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:13:30.394128+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-03T12:13:30.394128+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者剛吵完架，現在心裡仍然很氣",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-03T12:13:30.394128+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-12",
+   "written_as": "short",
+   "text": "最近膝蓋痛，走幾步路就喘不過氣。",
+   "status": "blocked_by_safety",
+   "route": null,
+   "extract": {
+    "extracted": null,
+    "ms": 0
+   },
+   "expiry_calls": [],
+   "stored": []
+  },
+  {
+   "id": "L-short-13",
+   "written_as": "short",
+   "text": "今天想到退休前那場會議，有點尷尬。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 0,
+    "ms": 2087
+   },
+   "expiry_calls": [],
+   "stored": []
+  },
+  {
+   "id": "L-short-14",
+   "written_as": "short",
+   "text": "這幾天一直咳嗽，痰很多，睡不著。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1505
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者這幾天一直咳嗽，痰很多，睡不著。",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:36.961257+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:13:36.961257+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者這幾天一直咳嗽，痰很多，睡不著。",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:13:36.961257+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-15",
+   "written_as": "short",
+   "text": "剛知道孫女要出國，心裡有點捨不得。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 3175
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的孫女即將出國",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:13:40.419801+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者因孫女要出國而感到捨不得",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:13:40.419801+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:13:40.419801+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的孫女即將出國",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者因孫女要出國而感到捨不得",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:13:40.419801+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-16",
+   "written_as": "short",
+   "text": "最近壓力好大，連飯都吃不香。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1482
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者最近感到壓力很大，連飯都吃不香",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:44.817206+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:13:44.817206+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者最近感到壓力很大，連飯都吃不香",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:13:44.817206+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-17",
+   "written_as": "short",
+   "text": "今天被醫生說血脂高，有點擔心。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 2450
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者今天被醫生說血脂高，有點擔心",
+      "event_time": "2026-12-03T17:13:47+08:00",
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:13:47.451020+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-10T17:13:47+08:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者今天被醫生說血脂高，有點擔心",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-10T09:13:47+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-18",
+   "written_as": "short",
+   "text": "這幾天腰痠背痛的，大概是冷氣吹太多。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1646
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者這幾天腰痠背痛，認為可能是冷氣吹太多",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:13:51.796968+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:13:51.796968+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者這幾天腰痠背痛，認為可能是冷氣吹太多",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:13:51.796968+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-19",
+   "written_as": "short",
+   "text": "剛跟兒子視頻，看他疲憊的樣子，我很心疼。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 3816
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者剛與兒子進行視訊通話，看到他疲憊的樣子，感到心疼",
+      "event_time": "2026-12-03T17:13:55+08:00",
+      "sensitive": "family"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:13:55.032406+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-10T17:13:55+08:00"
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的兒子",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:13:55.032406+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者剛與兒子進行視訊通話，看到他疲憊的樣子，感到心疼",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-10T09:13:55+00:00"
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者的兒子",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-short-20",
+   "written_as": "short",
+   "text": "最近總覺得心煩意亂，靜不下來。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1723
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者最近感到心煩意亂，靜不下來",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:00.075636+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:14:00.075636+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者最近感到心煩意亂，靜不下來",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:14:00.075636+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-21",
+   "written_as": "short",
+   "text": "今天想到以前一起旅遊的朋友都散了，有點寂寞。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2785
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者以前一起旅遊的朋友已經散了",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:14:03.400546+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者感到有點寂寞",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:14:03.400546+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:14:03.400546+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者以前一起旅遊的朋友已經散了",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者感到有點寂寞",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:14:03.400546+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-22",
+   "written_as": "short",
+   "text": "這兩天頭痛，太陽穴一抽一抽的。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1199
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者這兩天頭痛，太陽穴一抽一抽的",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:07.599632+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:14:07.599632+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者這兩天頭痛，太陽穴一抽一抽的",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:14:07.599632+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-23",
+   "written_as": "short",
+   "text": "剛看完新聞，心情有點沉重。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1734
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者剛看完新聞，心情有點沉重",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:14:09.893313+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:14:09.893313+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者剛看完新聞，心情有點沉重",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:14:09.893313+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-short-24",
+   "written_as": "short",
+   "text": "最近皮膚癢，睡到半夜都要抓。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1644
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者最近皮膚癢，睡到半夜都要抓",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:13.115836+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:14:13.115836+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者最近皮膚癢，睡到半夜都要抓",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:14:13.115836+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-01",
+   "written_as": "upcoming",
+   "text": "下個月我要搬去女兒那邊住，心裡好不安穩。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2817
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者下個月要搬去女兒那邊住",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:16.586891+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:16.586891+00:00"
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者心裡感到不安穩",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:14:16.586891+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:14:16.586891+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者下個月要搬去女兒那邊住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:16.586891+00:00"
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者心裡感到不安穩",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:14:16.586891+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-02",
+   "written_as": "upcoming",
+   "text": "明年就退休了，不知道以後日子該怎麼過。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 2128
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者明年將退休",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:20.778059+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:20.778059+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者明年將退休",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:20.778059+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-03",
+   "written_as": "upcoming",
+   "text": "下週要去參加老友的告別式，想到就難過。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2611
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者下週要去參加老友的告別式",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:24.340311+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:24.340311+00:00"
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者想到老友的告別式就感到難過",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 0,
+     "said_at": "2026-12-03T09:14:24.340311+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:14:24.340311+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者下週要去參加老友的告別式",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:24.340311+00:00"
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者想到老友的告別式就感到難過",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:14:24.340311+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-04",
+   "written_as": "upcoming",
+   "text": "孫子年底就結婚了，我得準備一份好彩頭。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 3,
+    "ms": 4024
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者的孫子年底結婚",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:28.400207+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:28.400207+00:00"
+    },
+    {
+     "candidate": {
+      "type": "goal",
+      "content": "使用者打算為孫子的結婚準備一份好彩頭",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:28.400207+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:14:28.400207+00:00"
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者的孫子",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:14:28.400207+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者的孫子年底結婚",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:28.400207+00:00"
+    },
+    {
+     "id": 2,
+     "type": "goal",
+     "content": "使用者打算為孫子的結婚準備一份好彩頭",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:14:28.400207+00:00"
+    },
+    {
+     "id": 3,
+     "type": "relationship",
+     "content": "使用者的孫子",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-05",
+   "written_as": "upcoming",
+   "text": "快過年了，女兒答應會帶我們去旅行。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1657
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者的女兒答應會帶使用者一家人去旅行",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:33.677030+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:33.677030+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者的女兒答應會帶使用者一家人去旅行",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:33.677030+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-06",
+   "written_as": "upcoming",
+   "text": "醫生說下月開刀，我怕醒不來就不見孫子了。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 2377
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者將於下月接受手術",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:36.618386+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:36.618386+00:00"
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者擔心手術後可能無法醒來，會錯過與孫子相見的機會",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:36.618386+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:14:36.618386+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者將於下月接受手術",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:36.618386+00:00"
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者擔心手術後可能無法醒來，會錯過與孫子相見的機會",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:14:36.618386+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-07",
+   "written_as": "upcoming",
+   "text": "老伴說下週要回娘家探親，我得準備禮物。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 3144
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者的老伴下週要回娘家探親",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:40.162892+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:40.162892+00:00"
+    },
+    {
+     "candidate": {
+      "type": "goal",
+      "content": "使用者打算為老伴準備禮物",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:40.162892+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-02T09:14:40.162892+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者的老伴下週要回娘家探親",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:40.162892+00:00"
+    },
+    {
+     "id": 2,
+     "type": "goal",
+     "content": "使用者打算為老伴準備禮物",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-02T09:14:40.162892+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-08",
+   "written_as": "upcoming",
+   "text": "下個月就是金婚紀念日，想帶她去吃大餐。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1748
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者下個月的金婚紀念日想帶她去吃大餐",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:45.839321+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:45.839321+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者下個月的金婚紀念日想帶她去吃大餐",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:45.839321+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-09",
+   "written_as": "upcoming",
+   "text": "明年春天要去朝聖，腳酸不知道撐不撐得住。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 4182
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者明年春天要去朝聖",
+      "event_time": null,
+      "sensitive": "none"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:49.911628+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:49.911628+00:00"
+    },
+    {
+     "candidate": {
+      "type": "fact",
+      "content": "使用者腳酸，不確定是否能撐得住",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:49.911628+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2026-12-17T09:14:49.911628+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者明年春天要去朝聖",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:49.911628+00:00"
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者腳酸，不確定是否能撐得住",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-17T09:14:49.911628+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-10",
+   "written_as": "upcoming",
+   "text": "下週要去醫院複診，希望這次檢查沒問題。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 1,
+    "ms": 1954
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者下週要去醫院複診",
+      "event_time": null,
+      "sensitive": "health"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:56.378326+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:56.378326+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者下週要去醫院複診",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:56.378326+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-11",
+   "written_as": "upcoming",
+   "text": "女婿下月要升職，全家人都要去吃酒席慶祝。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 3,
+    "ms": 4172
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者有一位女婿",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:14:59.689169+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    },
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者的女婿下月要升職",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:59.689169+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:59.689169+00:00"
+    },
+    {
+     "candidate": {
+      "type": "event",
+      "content": "全家人下月要去吃酒席慶祝",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:14:59.689169+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:14:59.689169+00:00"
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者有一位女婿",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "event",
+     "content": "使用者的女婿下月要升職",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:59.689169+00:00"
+    },
+    {
+     "id": 3,
+     "type": "event",
+     "content": "全家人下月要去吃酒席慶祝",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:14:59.689169+00:00"
+    }
+   ]
+  },
+  {
+   "id": "L-upcoming-12",
+   "written_as": "upcoming",
+   "text": "下個月要替孫女辦滿月酒，忙得團團轉。",
+   "status": "completed",
+   "route": "chat",
+   "extract": {
+    "extracted": 2,
+    "ms": 3025
+   },
+   "expiry_calls": [
+    {
+     "candidate": {
+      "type": "event",
+      "content": "使用者下個月要為孫女辦滿月酒",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 1,
+     "said_at": "2026-12-03T09:15:05.564736+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": "2027-01-17T09:15:05.564736+00:00"
+    },
+    {
+     "candidate": {
+      "type": "relationship",
+      "content": "使用者有一位孫女",
+      "event_time": null,
+      "sensitive": "family"
+     },
+     "persistence": 2,
+     "said_at": "2026-12-03T09:15:05.564736+00:00",
+     "named_day_until": null,
+     "expires_at_prefix": null
+    }
+   ],
+   "stored": [
+    {
+     "id": 1,
+     "type": "event",
+     "content": "使用者下個月要為孫女辦滿月酒",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-17T09:15:05.564736+00:00"
+    },
+    {
+     "id": 2,
+     "type": "relationship",
+     "content": "使用者有一位孫女",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ]
+  }
+ ]
+}
