@@ -1,0 +1,173 @@
+{
+ "run_at": "2026-12-03T11:43:50+08:00",
+ "power_before": {
+  "ac_power": true,
+  "low_power_mode": false,
+  "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t53%; charging; 1:34 remaining present: true"
+ },
+ "power_after": {
+  "ac_power": true,
+  "low_power_mode": false,
+  "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t54%; charging; 1:31 remaining present: true"
+ },
+ "valid": true,
+ "network_rtt_ms": {
+  "groq": 13.7,
+  "gemini": 25.5
+ },
+ "models": {
+  "cloud_stt": "gemini-3.5-transcribe",
+  "local_stt": "mlx-community/whisper-large-v3-turbo",
+  "cloud_tts": "gemini-3.8-flash-lite-tts",
+  "local_tts": "mlx-community/Kokoro-82M-bf16"
+ },
+ "cold": {
+  "retrieval_models_load_ms": 0.3,
+  "local_stt_load_ms": 1076.0,
+  "cloud_stt_first_ms": 1056.9,
+  "cloud_tts_first_ms": 2675.9,
+  "cloud_agent_first_ms": 1300.5,
+  "local_stt_first_ms": 641.2,
+  "local_tts_first_ms": 793.5,
+  "local_agent_first_ms": 1025.3
+ },
+ "rows": [
+  {
+   "id": "V46",
+   "task": "health",
+   "length": "long",
+   "text": "我有糖尿病，醫生說要控制飲食，可是我很喜歡吃水果，哪些水果比較適合我吃？",
+   "voice": "Meijia",
+   "seconds": 8.47,
+   "order": 0,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1352.7222499833442,
+     "transcript": "我有糖尿病，醫生說要控制飲食，可是我很喜歡吃水果，哪些水果比較適合我吃？",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 9806.318833027035,
+     "reply": "糖尿病患者在飲食上可以依照「每天適量攝取六大類食物」的原則，將水果視為「每餐水果拳頭大」的份量，並且保持水果量不超過此建議。這樣既能享受水果的美味，又能符合醫師的飲食控制建議。 [1]",
+     "route": "health_education",
+     "tts_first_ms": 3154.6307079843245,
+     "first_audio_ms": 14314.858625002671,
+     "tts_rest_ms": 2792.656625038944,
+     "complete_audio_ms": 17107.517540978733,
+     "ok": true
+    },
+    "local": {
+     "stt_ms": 469.77125003468245,
+     "transcript": "我有糖尿病,医生说要控制饮食,可是我很喜欢吃水果,哪些水果比较适合我吃?",
+     "cer": 0.1875,
+     "cer_s2t": 0.0,
+     "agent_ms": 2565.868125006091,
+     "reply": "糖尿病患者在飲食上可以「每天早晚一杯奶、每餐水果拳頭大」的量，並且「多選擇高纖食物以穩定血糖」[1]。若還有其他疑問，隨時告訴我喔。",
+     "route": "health_education",
+     "tts_first_ms": 1024.5154579752125,
+     "first_audio_ms": 4061.022999987472,
+     "tts_rest_ms": 129.18662501033396,
+     "complete_audio_ms": 4190.21100003738,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V31",
+   "task": "reminder",
+   "length": "medium",
+   "text": "每天晚上九點提醒我量血壓。",
+   "voice": "Meijia",
+   "seconds": 2.78,
+   "order": 1,
+   "paths": {
+    "local": {
+     "stt_ms": 373.50137502653524,
+     "transcript": "每天晚上九点提醒我凉血压。",
+     "cer": 0.25,
+     "cer_s2t": 0.08333333333333333,
+     "agent_ms": 365.21466600243,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 248.20833298144862,
+     "first_audio_ms": 987.1819170075469,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 987.1823330176994,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 1156.0939169721678,
+     "transcript": "每天晚上 9 點提醒我量血壓。",
+     "cer": 0.08333333333333333,
+     "cer_s2t": 0.08333333333333333,
+     "agent_ms": 450.89220796944574,
+     "reply": "好的，已經幫你設定重複提醒：每天晚上 9:00，量血壓。第一次是今天（12月3日）。",
+     "route": "action",
+     "tts_first_ms": 2695.705582969822,
+     "first_audio_ms": 4302.999708976131,
+     "tts_rest_ms": 0.0,
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V01",
+   "task": "chat",
+   "length": "short",
+   "text": "早安。",
+   "voice": "Meijia",
+   "seconds": 0.55,
+   "order": 2,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 262.7837079926394,
+     "transcript": "早安",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1131.9647919735871,
+     "reply": "早安！今天有什麼計畫或想聊的話題嗎？",
+     "route": "chat",
+     "tts_first_ms": 191.29950000206009,
+     "first_audio_ms": 1586.166291963309,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1586.1666249693371,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V16",
+   "task": "memory",
+   "length": "short",
+   "text": "我生日是哪天？",
+   "voice": "Meijia",
+   "seconds": 1.39,
+   "order": 3,
+   "paths": {
+    "local": {
+     "stt_ms": 241.95320799481124,
+     "transcript": "我生日是哪天?",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 697.336541954428,
+     "reply": "抱歉，我目前沒有這個資訊。",
+     "route": "health_state",
+     "tts_first_ms": 131.61170901730657,
+     "first_audio_ms": 1071.0539169958793,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1071.0542080341838,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  }
+ ],
+ "command": "../../evaluation/extended/voice_latency.py run --dev --work /private/tmp/claude-501/-Users-tiffany-Projects-----/0538e2ff-455d-409e-b673-e52171532279/scratchpad/voice_dev"
+}

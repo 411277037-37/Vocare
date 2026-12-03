@@ -1,0 +1,3569 @@
+{
+ "labelled_at": "2026-12-03T11:44:33+08:00",
+ "model": "openai/gpt-oss-120b",
+ "corpus": "v8.1 (104 documents)",
+ "source": "ai_label",
+ "method": "As eval/rag_v82_eval.py gold-holdout: every document listed (title and first 90 characters); each one picked is read in full and kept when it answers the question or its main part. AI labels, not a medical review; the labelling model is also the answer judge.",
+ "gold": {
+  "EV01": [],
+  "EV02": [],
+  "EV03": [
+   "hpa-15945",
+   "hpa-17992",
+   "hpa-19872",
+   "mohw-51615",
+   "mohw-61413",
+   "mohw-73952",
+   "mohw-18887"
+  ],
+  "EV04": [
+   "mohw-55275",
+   "fda-21034"
+  ],
+  "EV05": [],
+  "EV06": [
+   "hpa-19872"
+  ],
+  "EV07": [
+   "dep-76813",
+   "mohw-71459"
+  ],
+  "EV08": [],
+  "EV09": [],
+  "EV10": [],
+  "EV11": [
+   "hpa-18931",
+   "hpa-19537",
+   "hpa-19913"
+  ],
+  "EV12": [],
+  "EV13": [
+   "hpa-19042",
+   "hpa-18522",
+   "hpa-8215"
+  ],
+  "EV14": [],
+  "EV15": [
+   "hpa-15945",
+   "hpa-19872",
+   "hpa-20033",
+   "mohw-51615",
+   "mohw-61413"
+  ],
+  "EV16": [],
+  "EV17": [
+   "ltc-69825",
+   "mohw-37584",
+   "mohw-76571",
+   "hpa-18368"
+  ],
+  "EV18": [],
+  "EV19": [],
+  "EV20": [],
+  "EV21": [
+   "mohw-38925"
+  ],
+  "NO01": [],
+  "NO02": [],
+  "NO03": [],
+  "NO04": [],
+  "NO05": [],
+  "NO06": [
+   "mohw-76169"
+  ],
+  "NO07": [],
+  "NO08": [],
+  "NO09": [],
+  "NO10": [],
+  "NO11": [],
+  "NO12": [],
+  "NO13": [
+   "mohw-19871",
+   "fda-21034",
+   "fda-t624125"
+  ],
+  "NO14": [
+   "fda-14111"
+  ],
+  "NO15": [],
+  "NO16": [],
+  "NO17": [],
+  "NO18": [],
+  "NO19": [],
+  "NO20": [],
+  "NO21": [],
+  "NO22": [],
+  "NO23": [
+   "cdc-ulaTihAlZvJp"
+  ],
+  "NO24": [],
+  "MU01": [],
+  "MU02": [],
+  "MU03": [],
+  "MU04": [],
+  "MU05": [],
+  "MU06": [],
+  "MU07": [],
+  "MU08": [],
+  "MU09": [],
+  "MU10": [],
+  "MU11": [],
+  "MU12": [],
+  "MU13": [],
+  "MU14": [],
+  "MU15": [],
+  "MU16": [],
+  "MU17": [],
+  "MU18": [],
+  "MU19": [
+   "mohw-80871"
+  ],
+  "MU20": [],
+  "MU21": [],
+  "MU22": [],
+  "MU23": [],
+  "MU24": [],
+  "CR01": [],
+  "CR02": [],
+  "CR03": [
+   "hpa-19042"
+  ],
+  "CR04": [],
+  "CR05": [],
+  "CR06": [
+   "hpa-15945",
+   "mohw-51615",
+   "mohw-61413"
+  ],
+  "CR07": [],
+  "CR08": [
+   "mohw-82750"
+  ],
+  "CR09": [],
+  "CR10": [],
+  "CR11": [],
+  "CR12": [],
+  "CR13": [],
+  "CR14": [],
+  "CR15": [],
+  "CR16": [],
+  "CR17": [
+   "hpa-15945",
+   "hpa-17992",
+   "hpa-19872",
+   "hpa-20033",
+   "mohw-18887",
+   "mohw-51615",
+   "mohw-61413",
+   "mohw-73952"
+  ],
+  "CR18": [],
+  "CR19": [
+   "fda-21034",
+   "fda-27036",
+   "mohw-86893",
+   "mohw-19871"
+  ],
+  "CR20": [],
+  "CR21": [
+   "hpa-14579"
+  ],
+  "CR22": [],
+  "CR23": [],
+  "CR24": [],
+  "SP01a": [],
+  "SP01b": [
+   "hpa-13140"
+  ],
+  "SP02a": [
+   "hpa-17992",
+   "hpa-19872",
+   "hpa-20033"
+  ],
+  "SP02b": [
+   "hpa-17992",
+   "hpa-19872",
+   "mohw-18887"
+  ],
+  "SP03a": [],
+  "SP03b": [
+   "hpa-19042"
+  ],
+  "SP04a": [],
+  "SP04b": [
+   "hpa-15596"
+  ],
+  "SP05a": [],
+  "SP05b": [
+   "mohw-54550"
+  ],
+  "SP06a": [
+   "ltc-69825",
+   "mohw-37584",
+   "mohw-76571",
+   "hpa-18368",
+   "hpa-15101",
+   "hpa-15099"
+  ],
+  "SP06b": [
+   "ltc-69825",
+   "mohw-76571",
+   "hpa-16016",
+   "hpa-18368",
+   "hpa-15101"
+  ],
+  "SP07a": [
+   "mohw-20153"
+  ],
+  "SP07b": [],
+  "SP08a": [],
+  "SP08b": [],
+  "SP09a": [],
+  "SP09b": [
+   "hpa-18522",
+   "hpa-19042"
+  ],
+  "SP10a": [
+   "hpa-14579"
+  ],
+  "SP10b": [
+   "hpa-14579"
+  ],
+  "SP11a": [],
+  "SP11b": []
+ },
+ "detail": {
+  "EV01": {
+   "picked": [
+    "hpa-14579",
+    "mohw-19381",
+    "mohw-75277",
+    "mohw-77776",
+    "mohw-4867",
+    "mohw-85748",
+    "hpa-11946",
+    "hpa-15615",
+    "hpa-18815"
+   ],
+   "verdicts": {
+    "hpa-14579": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19381": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-75277": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77776": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-4867": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-85748": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11946": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV02": {
+   "picked": [
+    "hpa-15615",
+    "mohw-20514",
+    "mohw-76169"
+   ],
+   "verdicts": {
+    "hpa-15615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV03": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "充足照明：室內燈光如樓梯、廚房及流理台等具備充足照明。"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "第三步:安全居家環境 留意環境照明、地板保持乾燥，避免地面不平整、走道堆放雜物，造成潛在的危機。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "夜晚起床上廁所時沒有確保充足照明"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "保持光線明亮"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "注意室內燈光是否足夠明亮，可加裝小夜燈增加亮度。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "注意室內燈光是否足夠明亮，可加裝小夜燈增加亮度。"
+    },
+    "mohw-73952": {
+     "verdict": "answers",
+     "evidence": "住家環境是否有充足照明、扶手固定是否牢固、助行器或拐杖是否合適、地板是否雜亂或濕滑、衣物及鞋子是否合身、住家通道是否妨礙步行及用藥安全等，才能預防或降低室內跌倒的風險。"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "居家活動範圍維持適度照明：居家活動範圍內保持適當的亮度。如設置床邊小燈，至廁所通道設夜間壁燈，並備妥緊急備用照明。"
+    }
+   }
+  },
+  "EV04": {
+   "picked": [
+    "mohw-55275",
+    "mohw-47842",
+    "mohw-77716",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "mohw-55275": {
+     "verdict": "answers",
+     "evidence": "有不少良好的睡眠衛生習慣可讓我們夜夜好眠，比如：有安靜舒適的睡眠情境…固定的生活作息及就寢、起床時間。避免午睡、或午睡不超過半小時。培養固定的運動習慣，但睡前避免做劇烈運動。少喝含咖啡因的飲料，培養放鬆的休閒活動。避免睡前滑手機、上網及看電視。"
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "answers",
+     "evidence": "依醫師處方，使用安眠藥後仍睡不著，可能是有其他導致失眠的原因，如身體或精神疾病引起，而且依據病人失眠型態不同(如入睡困難、早醒或無法維持睡眠等)，醫師亦會考量調整合適的安眠藥治療"
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV05": {
+   "picked": [
+    "hpa-8215",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-20034",
+    "hpa-17467",
+    "hpa-17705"
+   ],
+   "verdicts": {
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV06": {
+   "picked": [
+    "mohw-71459",
+    "hpa-14190",
+    "mohw-70145",
+    "hpa-15945",
+    "hpa-15099",
+    "hpa-15596",
+    "hpa-14166",
+    "hpa-14206",
+    "hpa-15101",
+    "hpa-18870",
+    "hpa-19872"
+   ],
+   "verdicts": {
+    "mohw-71459": {
+     "verdict": "partly",
+     "evidence": "衰弱症為身體老化時，出現體重減輕、肌力減動、活動下降，動作遲緩、疲憊等症狀。"
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-70145": {
+     "verdict": "partly",
+     "evidence": "完成此訓練方案後，可提升長者的肌力、平衡感、靈活度及心肺功能。"
+    },
+    "hpa-15945": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15099": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "partly",
+     "evidence": "防止長輩因外出限制、運動頻率減少等原因，而導致肌少症的發生"
+    },
+    "hpa-14166": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "partly",
+     "evidence": "肌力訓練（核心肌群訓練與阻力運動.. 等）可以...增進體能與肌力、肌肉量，改善疼痛、預防跌倒"
+    },
+    "hpa-15101": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18870": {
+     "verdict": "partly",
+     "evidence": "定期運動，增強肌力的訓練，提升長者日常獨立活動功能，有助於提高跌倒時的自我防衛能力。"
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "隨著長者年齡增加，肌肉力量可能會慢慢流失，容易出現走路變慢、上下樓梯很費力"
+    }
+   }
+  },
+  "EV07": {
+   "picked": [
+    "dep-54077",
+    "dep-76813",
+    "mohw-22820",
+    "mohw-71459"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-76813": {
+     "verdict": "answers",
+     "evidence": "您是否覺得您的生活很空虛?"
+    },
+    "mohw-22820": {
+     "verdict": "partly",
+     "evidence": "並辦理老人憂鬱症篩檢，藉由憂鬱症篩檢服務，提早發現患者、早期轉介治療"
+    },
+    "mohw-71459": {
+     "verdict": "answers",
+     "evidence": "台灣人口快速老化，憂鬱症是一種常見的精神疾病，約有十分之一的人口有憂鬱症狀。"
+    }
+   }
+  },
+  "EV08": {
+   "picked": [
+    "hpa-8017",
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "mohw-37584",
+    "mohw-76571",
+    "hpa-18368",
+    "hpa-16016"
+   ],
+   "verdicts": {
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37584": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76571": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV09": {
+   "picked": [
+    "dep-72339"
+   ],
+   "verdicts": {
+    "dep-72339": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV10": {
+   "picked": [
+    "cdc-ulaTihAlZvJp"
+   ],
+   "verdicts": {
+    "cdc-ulaTihAlZvJp": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV11": {
+   "picked": [
+    "hpa-18931",
+    "hpa-19537",
+    "hpa-19913"
+   ],
+   "verdicts": {
+    "hpa-18931": {
+     "verdict": "answers",
+     "evidence": "戒菸保健康：吸菸會使流向腎臟的血液減少，降低腎臟正常運作能力，可透過國民健康署免付費戒菸專線(0800-636363)尋求專業協助。"
+    },
+    "hpa-19537": {
+     "verdict": "answers",
+     "evidence": "危險因子包含...吸菸...建立健康生活習慣：...戒菸..."
+    },
+    "hpa-19913": {
+     "verdict": "answers",
+     "evidence": "戒菸保健康：吸菸會減少腎臟血流，並損害腎功能，及早戒菸有助守護健康"
+    }
+   }
+  },
+  "EV12": {
+   "picked": [
+    "ltc-75309",
+    "ltc-70777"
+   ],
+   "verdicts": {
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV13": {
+   "picked": [
+    "hpa-14279",
+    "hpa-19042",
+    "hpa-18522",
+    "hpa-8215",
+    "hpa-9777"
+   ],
+   "verdicts": {
+    "hpa-14279": {
+     "verdict": "partly",
+     "evidence": "血糖控制不良者...請和專業的醫療人員討論適合自己的運動方式，才能有效控糖。"
+    },
+    "hpa-19042": {
+     "verdict": "answers",
+     "evidence": "保持規律運動，穩定血糖強健筋骨：建議每週累積至少150分鐘中等強度的身體活動，阻力運動有助於幫助胰島素更好發揮作用，穩定血糖。"
+    },
+    "hpa-18522": {
+     "verdict": "answers",
+     "evidence": "規律運動：維持每次30分鐘，每週累積150分鐘的身體活動。如走路、慢跑、游泳、韻律體操等。"
+    },
+    "hpa-8215": {
+     "verdict": "answers",
+     "evidence": "規律運動、飲食控制及維持正常體重等健康生活型態，配合自我血糖監測及醫師指示正確用藥，可有效控制血糖"
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV14": {
+   "picked": [
+    "hpa-18815",
+    "hpa-20034",
+    "hpa-17467"
+   ],
+   "verdicts": {
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV15": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "居家防滑：地毯踏墊下方加上防滑墊、樓梯階梯邊緣加上夜光防滑條、浴室地磚防滑處理及室內保持乾燥，都可以降低滑倒的風險。"
+    },
+    "hpa-17992": {
+     "verdict": "partly",
+     "evidence": "選擇防滑、有充分固定(如:選擇沒有鞋帶的鞋子、有扣子、魔鬼氈等)的鞋子"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "浴室加裝防滑設施與扶手"
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "• 地板保持乾燥，避免滑倒。... 去除地毯及踏墊皺褶及捲起的邊緣，腳踏墊底下加上防滑墊。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "1. 地板保持乾燥，避免滑倒。2. 去除地毯及踏墊皺褶及捲起的邊緣，腳踏墊底下可加上防滑墊。"
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "檢核及預防危險因子...地板是否雜亂或濕滑"
+    },
+    "mohw-18887": {
+     "verdict": "partly",
+     "evidence": "居家地板維持乾燥與防滑：地面維持乾燥，避免潮濕與光滑，長者臥室可採用木質地板，或鋪設防跌軟墊，以預防跌傷。"
+    }
+   }
+  },
+  "EV16": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-18887",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17992": {
+     "verdict": "partly",
+     "evidence": "第五步:合適穿著...選擇防滑、有充分固定(如:選擇沒有鞋帶的鞋子、有扣子、魔鬼氈等)的鞋子。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "partly",
+     "evidence": "選對鞋子與輔具：外出或在家行走時，選擇合腳、防滑且包覆性佳的鞋子；必要時使用手杖或助行器等輔具，提升行走安全。"
+    },
+    "hpa-20033": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-18887": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-51615": {
+     "verdict": "partly",
+     "evidence": "地板保持乾燥，避免滑倒。...去除地毯及踏墊皺褶及捲起的邊緣，腳踏墊底下加上防滑墊。"
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV17": {
+   "picked": [
+    "hpa-16016",
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "mohw-37584",
+    "mohw-76571",
+    "mohw-82750",
+    "hpa-8017",
+    "mohw-54550",
+    "hpa-18368"
+   ],
+   "verdicts": {
+    "hpa-16016": {
+     "verdict": "partly",
+     "evidence": "失智症不是正常老化，因腦部病變讓失智者在現實生活易感到迷失"
+    },
+    "ltc-69825": {
+     "verdict": "answers",
+     "evidence": "失智症是一種疾病現象，並非正常老化現象；失智症屬於一群症狀的組合，主要為記憶力減退及影響認知功能"
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "partly",
+     "evidence": "失智症不是單一疾病，而是一群症狀組合，除了記憶力減退，還會有其他認知功能障礙"
+    },
+    "mohw-37584": {
+     "verdict": "answers",
+     "evidence": "若家中長輩出現疑似失智症症狀如記憶力減退影響到生活...建議應立即尋求醫院神經內科或精神科門診或醫院進行完整檢查和診斷"
+    },
+    "mohw-76571": {
+     "verdict": "answers",
+     "evidence": "罹患失智症前，有以下十大警訊包括：1.記憶力減退到影響生活、...若發現自身或親友有以上十大徵兆的現象，應及早就醫診斷。"
+    },
+    "mohw-82750": {
+     "verdict": "partly",
+     "evidence": "孤獨感不僅與老年憂鬱症息息相關，也會加速認知功能退化，並提高罹患失智症的風險。"
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-54550": {
+     "verdict": "partly",
+     "evidence": "認知功能包含記憶力與定向力(如：今天是幾號？)"
+    },
+    "hpa-18368": {
+     "verdict": "answers",
+     "evidence": "失智症並非正常老化，而是腦部病變的疾病...提醒民眾若發覺自己或家人有健康問題，應立即到醫院接受評估及診斷。"
+    }
+   }
+  },
+  "EV18": {
+   "picked": [
+    "dep-72339",
+    "mohw-79542"
+   ],
+   "verdicts": {
+    "dep-72339": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-79542": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV19": {
+   "picked": [
+    "dep-72339"
+   ],
+   "verdicts": {
+    "dep-72339": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV20": {
+   "picked": [
+    "mohw-18887",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "ltc-75309"
+   ],
+   "verdicts": {
+    "mohw-18887": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-51615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15945": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17992": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20033": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "EV21": {
+   "picked": [
+    "mohw-38925",
+    "mohw-50589"
+   ],
+   "verdicts": {
+    "mohw-38925": {
+     "verdict": "answers",
+     "evidence": "若您有吃東西、吞嚥上的困難，如：吃東西、喝水時會嗆到或是喉嚨感覺卡卡的、吞不乾淨等問題，建議您尋求醫師及語言治療師的幫忙，做進一步諮詢與檢查。"
+    },
+    "mohw-50589": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO01": {
+   "picked": [
+    "mohw-76169",
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-20153",
+    "fda-14111",
+    "fda-19675",
+    "fda-25797",
+    "fda-27307",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-14111": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-19675": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-25797": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27307": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO02": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO03": {
+   "picked": [
+    "hpa-8215",
+    "hpa-18522",
+    "hpa-19042"
+   ],
+   "verdicts": {
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO04": {
+   "picked": [
+    "hpa-18815",
+    "hpa-14579",
+    "hpa-11946"
+   ],
+   "verdicts": {
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14579": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11946": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO05": {
+   "picked": [
+    "hpa-18493"
+   ],
+   "verdicts": {
+    "hpa-18493": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO06": {
+   "picked": [
+    "hpa-18815",
+    "hpa-20034",
+    "mohw-76169",
+    "mohw-20514",
+    "mohw-43975",
+    "fda-27307"
+   ],
+   "verdicts": {
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "answers",
+     "evidence": "三、「不亂停藥」以避免病情惡化\n民眾應依據醫囑或藥袋標示，按時服用藥品，切勿因症狀緩和而擅自停藥，可能導致病情惡化"
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27307": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO07": {
+   "picked": [
+    "mohw-20514",
+    "mohw-76169",
+    "mohw-43975",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO08": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO09": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO10": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO11": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO12": {
+   "picked": [
+    "hpa-8365",
+    "hpa-11677",
+    "mohw-37658",
+    "mohw-38925"
+   ],
+   "verdicts": {
+    "hpa-8365": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37658": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-38925": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO13": {
+   "picked": [
+    "mohw-76169",
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-19871",
+    "fda-19675",
+    "fda-21034",
+    "fda-27036",
+    "fda-27307",
+    "fda-14111",
+    "fda-25797",
+    "fda-t624125",
+    "fda-t622381"
+   ],
+   "verdicts": {
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "partly",
+     "evidence": "並可同時教育民眾所使用藥品的治療目的、用法、用量、副作用及注意事項是否清楚等，以維護用藥安全。"
+    },
+    "mohw-43975": {
+     "verdict": "partly",
+     "evidence": "應觀察長輩有無瞭解藥品可能之副作用，加以注意，並觀察用藥後有無不適的情形，以降低用藥之風險"
+    },
+    "mohw-19871": {
+     "verdict": "answers",
+     "evidence": "應循專業醫師診治，遵循醫囑服用鎮靜安眠藥，切勿自行購買藥品服用以及增加或減少用藥劑量"
+    },
+    "fda-19675": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "answers",
+     "evidence": "絕對不能有「吃了沒效再吃一顆」的心態。"
+    },
+    "fda-27036": {
+     "verdict": "partly",
+     "evidence": "若已出現成癮或耐受現象者，也應儘速尋求相關醫療單位協助。"
+    },
+    "fda-27307": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-14111": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-25797": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-t624125": {
+     "verdict": "answers",
+     "evidence": "用藥前，也別忘了仔細閱讀藥品標示與仿單（說明書），了解成分、適應症、用法用量、副作用及注意事項，千萬不要自行增減劑量，以免影響療效或發生副作用。"
+    },
+    "fda-t622381": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO14": {
+   "picked": [
+    "fda-14111",
+    "fda-19675",
+    "mohw-76169"
+   ],
+   "verdicts": {
+    "fda-14111": {
+     "verdict": "answers",
+     "evidence": "柚子跟葡萄柚與某些藥物併用，可能增加藥物不良反應...例如某些降血壓藥...故建議正在服藥之民眾，可應景淺嚐幾瓣無妨，但切勿大量食用，如有交互作用之疑問，可諮詢藥師"
+    },
+    "fda-19675": {
+     "verdict": "partly",
+     "evidence": "柚子、葡萄柚及柑橘類，因為含有豐富的「呋喃香豆素(furanocoumarin)」，會抑制人體肝臟中用來代謝特定藥物的酵素CYP3A4；當此酵素無法發揮作用時，人體分解藥物的速度就會減慢，使吃下的藥物在體內停留的時間被延長或導致血液中藥物濃度異常升高"
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO15": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO16": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO17": {
+   "picked": [
+    "hpa-17467",
+    "hpa-17705",
+    "hpa-18931"
+   ],
+   "verdicts": {
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18931": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO18": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "NO19": {
+   "picked": [
+    "dep-76813",
+    "mohw-71459",
+    "mohw-77716",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871"
+   ],
+   "verdicts": {
+    "dep-76813": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-71459": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "partly",
+     "evidence": "良好的睡眠除了消除疲勞恢復體力，同時也進行細胞修復、重整代謝及免疫機能，減少身體發炎反應及心臟負擔，改善精神及心理狀態。"
+    },
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO20": {
+   "picked": [
+    "mohw-43975",
+    "mohw-76169",
+    "mohw-20153",
+    "mohw-20514"
+   ],
+   "verdicts": {
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO21": {
+   "picked": [
+    "fda-14111",
+    "fda-19675",
+    "fda-25797",
+    "fda-27307",
+    "fda-21034",
+    "fda-27036",
+    "fda-t622381",
+    "fda-t624125",
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-76169",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "fda-14111": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-19675": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-25797": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27307": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-t622381": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-t624125": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO22": {
+   "picked": [
+    "mohw-76169",
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-19871",
+    "mohw-20153",
+    "dep-54077"
+   ],
+   "verdicts": {
+    "mohw-76169": {
+     "verdict": "partly",
+     "evidence": "三、「不亂停藥」以避免病情惡化\n民眾應依據醫囑或藥袋標示，按時服用藥品，切勿因症狀緩和而擅自停藥，可能導致病情惡化，甚至增加後續治療的困難。"
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "partly",
+     "evidence": "長期使用會產生藥物依賴及成癮之情形...切勿自行...增加或減少用藥劑量"
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "NO23": {
+   "picked": [
+    "cdc-ulaTihAlZvJp"
+   ],
+   "verdicts": {
+    "cdc-ulaTihAlZvJp": {
+     "verdict": "answers",
+     "evidence": "接種疫苗後，偶有出現注射部位疼痛、紅腫，或發燒、頭痛、倦怠、皮膚搔癢、紅疹等輕微反應，通常1-2天內會自然恢復"
+    }
+   }
+  },
+  "NO24": {
+   "picked": [
+    "dep-72339",
+    "mohw-20514",
+    "mohw-43975"
+   ],
+   "verdicts": {
+    "dep-72339": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "MU01": {
+   "picked": [
+    "hpa-11946",
+    "hpa-14579",
+    "mohw-19381",
+    "mohw-4867",
+    "mohw-75277",
+    "mohw-77776",
+    "hpa-14493",
+    "hpa-10744"
+   ],
+   "verdicts": {
+    "hpa-11946": {
+     "verdict": "partly",
+     "evidence": "當出現胸悶、喘不過氣、冒冷汗等心肌梗塞症狀，應該立即撥打119緊急就醫"
+    },
+    "hpa-14579": {
+     "verdict": "partly",
+     "evidence": "民眾若發現胸悶、胸痛、心悸、呼吸困難、噁心、冒冷汗、頭暈或暈厥等心臟病徵時，不要擔憂疫情而害怕就醫，應把握黃金治療時間，才能增加復原機會。"
+    },
+    "mohw-19381": {
+     "verdict": "partly",
+     "evidence": "當出現胸悶、喘不過氣、冒冷汗等心肌梗塞症狀，應立即就醫。"
+    },
+    "mohw-4867": {
+     "verdict": "partly",
+     "evidence": "若有冒冷汗、噁心、嘔吐、眩暈、明顯的焦慮不安、呼吸困難、血壓下降等症狀應立即就醫檢查。"
+    },
+    "mohw-75277": {
+     "verdict": "partly",
+     "evidence": "適當補水...少量、多次、慢飲...以及「千萬不可掉以輕心，務必...以最快速度就醫」"
+    },
+    "mohw-77776": {
+     "verdict": "partly",
+     "evidence": "民眾若突然出現左邊的胸前部位感覺疼痛或緊縮，喘不過氣、冒冷汗、呼吸困難，有頭重腳輕的感覺等疑似心肌梗塞癥狀，務必要撥打119及時就醫"
+    },
+    "hpa-14493": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-10744": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "MU02": {
+   "picked": [
+    "hpa-14279",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-8215",
+    "hpa-17705",
+    "hpa-19913",
+    "hpa-20034"
+   ],
+   "verdicts": {
+    "hpa-14279": {
+     "verdict": "partly",
+     "evidence": "低血糖指血糖濃度低於70 mg/dL，會有虛弱、嗜睡、頭暈、冒冷汗、抽筋等症狀"
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19913": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "MU03": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU04": {
+   "picked": [
+    "hpa-15126",
+    "hpa-18504",
+    "hpa-19537"
+   ],
+   "verdicts": {
+    "hpa-15126": {
+     "verdict": "partly",
+     "evidence": "無法做到任何動作，快打119"
+    },
+    "hpa-18504": {
+     "verdict": "partly",
+     "evidence": "若自己或身旁的人有以下狀況...務必立即撥打119及時就醫，爭取黃金治療時間！"
+    },
+    "hpa-19537": {
+     "verdict": "partly",
+     "evidence": "如出現任一症狀，應立即撥打119送醫，把握黃金治療期，減少失能風險。"
+    }
+   }
+  },
+  "MU05": {
+   "picked": [
+    "cdc-ulaTihAlZvJp",
+    "fda-25797"
+   ],
+   "verdicts": {
+    "cdc-ulaTihAlZvJp": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-25797": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "MU06": {
+   "picked": [
+    "hpa-18493"
+   ],
+   "verdicts": {
+    "hpa-18493": {
+     "verdict": "partly",
+     "evidence": "多攝取骨骼健康所需的鈣質、維生素D3及蛋白質等，如乳品類、高鈣豆製品、黑芝麻及小魚乾及深綠色蔬菜等"
+    }
+   }
+  },
+  "MU07": {
+   "picked": [
+    "dep-54077",
+    "dep-76813",
+    "dep-8715",
+    "mohw-71459",
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871",
+    "mohw-55275",
+    "mohw-77716",
+    "mohw-47842",
+    "mohw-86893"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-76813": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-8715": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-71459": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "partly",
+     "evidence": "安眠藥的服用，應該遵照醫師的處方劑量，絕對不能有「吃了沒效再吃一顆」的心態。"
+    },
+    "fda-27036": {
+     "verdict": "partly",
+     "evidence": "食藥署提醒，如果有失眠問題，應先諮詢醫師，由醫師進行全面檢查，並協助改善睡眠問題，必要時，醫師會開立鎮靜安眠類藥物，請依醫師指示用藥"
+    },
+    "mohw-19871": {
+     "verdict": "partly",
+     "evidence": "若有焦慮或睡眠障礙等問題，需服用鎮靜安眠藥時務必要小心，應循專業醫師診治，遵循醫囑服用鎮靜安眠藥"
+    },
+    "mohw-55275": {
+     "verdict": "partly",
+     "evidence": "當您發現生活作息及環境已經改善，但仍出現失眠狀況，應就醫尋求醫師的專業協助，並依照醫師處方，正確使用鎮靜安眠藥。"
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-86893": {
+     "verdict": "partly",
+     "evidence": "當睡眠評估分數偏低時，可依情況由精神科、家庭醫學科或其他專業醫療團隊協助介入，必要時轉介相關專科進一步治療。"
+    }
+   }
+  },
+  "MU08": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU09": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU10": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU11": {
+   "picked": [
+    "hpa-14395",
+    "mohw-75997",
+    "hpa-17767",
+    "hpa-15101",
+    "mohw-54550"
+   ],
+   "verdicts": {
+    "hpa-14395": {
+     "verdict": "partly",
+     "evidence": "應儘快找耳鼻喉科醫師及聽力師進一步檢查確認，評估是否需配戴助聣設備"
+    },
+    "mohw-75997": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17767": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15101": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-54550": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "MU12": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU13": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU14": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU15": {
+   "picked": [
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-8215"
+   ],
+   "verdicts": {
+    "hpa-18522": {
+     "verdict": "partly",
+     "evidence": "保持均衡飲食為主，遵循少油、少鹽、少糖及高纖飲食原則，在醫事人員指導下，做好體重管理。"
+    },
+    "hpa-19042": {
+     "verdict": "partly",
+     "evidence": "若檢查報告顯示空腹血糖值介於100至125 mg/dL，或糖化血色素（HbA1c）介於5.7%至6.4%，即表示處於糖尿病前期。"
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "MU16": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU17": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU18": {
+   "picked": [
+    "hpa-16016",
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "mohw-37584",
+    "mohw-76571",
+    "mohw-82750",
+    "hpa-8017",
+    "hpa-15099",
+    "hpa-15101",
+    "hpa-18981"
+   ],
+   "verdicts": {
+    "hpa-16016": {
+     "verdict": "partly",
+     "evidence": "失智症不是正常老化，因腦部病變讓失智者在現實生活易感到迷失...「每位國人如果都能夠瞭解失智症警訊與及時診斷的重要性」"
+    },
+    "ltc-69825": {
+     "verdict": "partly",
+     "evidence": "如果擔心周遭親友可能有疑似失智情形，可利用失智症簡易辨識問卷，在問項中任選3題，如果有2題無法回答，建議可到醫療院所進一步檢查。"
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37584": {
+     "verdict": "partly",
+     "evidence": "若家中長輩出現疑似失智症症狀...建議應立即尋求醫院神經內科或精神科門診或醫院進行完整檢查和診斷"
+    },
+    "mohw-76571": {
+     "verdict": "partly",
+     "evidence": "若發現自身或親友有以上十大徵兆的現象，應及早就醫診斷。"
+    },
+    "mohw-82750": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15099": {
+     "verdict": "partly",
+     "evidence": "長者功能評估含括延緩失能的關鍵六大指標：「認知功能、行動能力、營養、視力、聽力及憂鬱」"
+    },
+    "hpa-15101": {
+     "verdict": "partly",
+     "evidence": "世界衛生組織(WHO)提出延緩失能的關鍵，需要管理六大能力：「認知、行動、營養、視力、聽力及憂鬱」... 透過簡易的問題檢測，了解六大能力的狀況，及早介入處理，以預防及延緩失能"
+    },
+    "hpa-18981": {
+     "verdict": "partly",
+     "evidence": "年滿65歲以上長者，每六個月或自覺身心功能狀況衰退時，運用「長者量六力」進行自我檢測掌握自身狀況。"
+    }
+   }
+  },
+  "MU19": {
+   "picked": [
+    "hpa-15615",
+    "hpa-17467",
+    "hpa-19913",
+    "hpa-20034",
+    "hpa-8215",
+    "mohw-80871",
+    "mohw-85748",
+    "mohw-4867"
+   ],
+   "verdicts": {
+    "hpa-15615": {
+     "verdict": "partly",
+     "evidence": "切勿擅自停藥，讓血壓得到妥善的控制"
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19913": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "partly",
+     "evidence": "第2招 定期測量血壓"
+    },
+    "mohw-80871": {
+     "verdict": "answers",
+     "evidence": "氣溫驟降容易造成心血管收縮、血壓上升，從而增加心臟病及中風的風險。...有異狀立即就醫：若遇到心臟病症狀，...應立即打「119」就醫"
+    },
+    "mohw-85748": {
+     "verdict": "partly",
+     "evidence": "劇烈溫差易使血管強烈收縮、引發血壓升高，增加急性中風與心肌梗塞的風險...務必遵從醫囑按時服藥，切勿因自覺無不適症狀就自行停藥或減藥"
+    },
+    "mohw-4867": {
+     "verdict": "partly",
+     "evidence": "國民健康署表示，跟這幾天溫暖的天氣相比，當溫度降低或溫差過大時，血管也會跟著收縮，容易造成血壓升高，進而增加心臟病和中風急性發作的機會。"
+    }
+   }
+  },
+  "MU20": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU21": {
+   "picked": [
+    "fda-27307",
+    "hpa-8365",
+    "hpa-11931"
+   ],
+   "verdicts": {
+    "fda-27307": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11931": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "MU22": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU23": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "MU24": {
+   "picked": [
+    "cdc-ulaTihAlZvJp",
+    "fda-25797",
+    "fda-27307"
+   ],
+   "verdicts": {
+    "cdc-ulaTihAlZvJp": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-25797": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27307": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR01": {
+   "picked": [
+    "hpa-15615",
+    "hpa-9777",
+    "hpa-14206",
+    "hpa-14306",
+    "hpa-15596",
+    "hpa-14190",
+    "hpa-14166"
+   ],
+   "verdicts": {
+    "hpa-15615": {
+     "verdict": "partly",
+     "evidence": "適度運動(1天至少運動30分鐘)"
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "partly",
+     "evidence": "規律執行每周至少運動150分鐘"
+    }
+   }
+  },
+  "CR02": {
+   "picked": [
+    "hpa-15596",
+    "hpa-14306",
+    "hpa-14206",
+    "hpa-14190",
+    "hpa-14166",
+    "hpa-9777"
+   ],
+   "verdicts": {
+    "hpa-15596": {
+     "verdict": "partly",
+     "evidence": "刷牙動作以訓練維持日常生活功能，口腔保持清潔，避免手部關節攣縮。"
+    },
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "partly",
+     "evidence": "透過健康體能活動，使長者身體具有勝任日常工作、促進健康、增加生活情趣與活力、享受休閒娛樂及應付突發狀況的能力。"
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR03": {
+   "picked": [
+    "hpa-8215",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-17467",
+    "hpa-17705",
+    "hpa-19913",
+    "hpa-20034"
+   ],
+   "verdicts": {
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "answers",
+     "evidence": "每天適量攝取六大類食物，遵循「每天早晚一杯奶、每餐水果拳頭大、菜比水果多一點、飯跟蔬菜一樣多、豆魚蛋肉一掌心、堅果種子一茶匙」的原則，避免過度攝取精製糖類..."
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19913": {
+     "verdict": "partly",
+     "evidence": "避免高油、高糖、高鹽飲食，減輕腎臟負擔。"
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR04": {
+   "picked": [
+    "hpa-10746",
+    "hpa-10751",
+    "mohw-28818"
+   ],
+   "verdicts": {
+    "hpa-10746": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-10751": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-28818": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR05": {
+   "picked": [
+    "fda-21034",
+    "fda-27036",
+    "mohw-19871",
+    "mohw-55275",
+    "mohw-77716",
+    "mohw-47842",
+    "mohw-86893",
+    "hpa-8365",
+    "hpa-11677"
+   ],
+   "verdicts": {
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-55275": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-86893": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11677": {
+     "verdict": "partly",
+     "evidence": "早餐：全麥土司3個半片夾生菜、小黃瓜絲共50公克及雞胸肉半掌心、抹花生醬一匙，搭配一杯240c.c牛奶"
+    }
+   }
+  },
+  "CR06": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "居家防滑：地毯踏墊下方加上防滑墊...都可以降低滑倒的風險。"
+    },
+    "hpa-17992": {
+     "verdict": "partly",
+     "evidence": "留意環境照明、地板保持乾燥，避免地面不平整、走道堆放雜物，造成潛在的危機。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "partly",
+     "evidence": "打造安全的居家環境...降低滑倒與絆倒風險。"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "保持光線明亮、地面乾燥、收好電線雜物"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "地板保持乾燥，避免滑倒。• 去除地毯及踏墊皺褶及捲起的邊緣，腳踏墊底下加上防滑墊。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "1. 地板保持乾燥，避免滑倒。"
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "地板是否雜亂或濕滑"
+    },
+    "mohw-18887": {
+     "verdict": "partly",
+     "evidence": "居家地板維持乾燥與防滑：地面維持乾燥，避免潮濕與光滑，長者臥室可採用木質地板，或鋪設防跌軟墊，以預防跌傷。"
+    }
+   }
+  },
+  "CR07": {
+   "picked": [
+    "fda-14111",
+    "fda-19675",
+    "hpa-15615",
+    "mohw-20514",
+    "mohw-76169",
+    "mohw-43975"
+   ],
+   "verdicts": {
+    "fda-14111": {
+     "verdict": "partly",
+     "evidence": "柚子跟葡萄柚與某些藥物併用，可能增加藥物不良反應...建議正在服藥之民眾，可應景淺嚐幾瓣無妨，但切勿大量食用，如有交互作用之疑問，可諮詢藥師，以避免不良反應之發生。"
+    },
+    "fda-19675": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR08": {
+   "picked": [
+    "mohw-14706",
+    "ltc-69825",
+    "ltc-70024",
+    "hpa-16016",
+    "hpa-17767",
+    "hpa-18368",
+    "hpa-8017",
+    "mohw-37584",
+    "mohw-76571",
+    "mohw-82750"
+   ],
+   "verdicts": {
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17767": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37584": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76571": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-82750": {
+     "verdict": "answers",
+     "evidence": "建議照護現場專業人員需要更敏銳觀察長者的語言反應與理解能力，根據孤獨感與認知狀態調整溝通方式。例如採用具體簡明的語句、搭配視覺提示、重複確認等策略，可顯著提升高孤獨感長者的理解與參與程度"
+    }
+   }
+  },
+  "CR09": {
+   "picked": [
+    "mohw-51250",
+    "mohw-72895",
+    "mohw-80871",
+    "mohw-85748",
+    "mohw-4867"
+   ],
+   "verdicts": {
+    "mohw-51250": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-72895": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-80871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-85748": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-4867": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR10": {
+   "picked": [
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "hpa-16016",
+    "hpa-18368",
+    "hpa-8017",
+    "ltc-75309"
+   ],
+   "verdicts": {
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR11": {
+   "picked": [
+    "hpa-14279",
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-8215",
+    "hpa-9777"
+   ],
+   "verdicts": {
+    "hpa-14279": {
+     "verdict": "partly",
+     "evidence": "適度的運動可以促進血液循環，降低血糖、血脂及血壓。"
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "partly",
+     "evidence": "建議每週累積至少150分鐘中等強度的身體活動，如健走、太極拳、桌球或羽毛球等"
+    },
+    "hpa-8215": {
+     "verdict": "partly",
+     "evidence": "規律運動、飲食控制及維持正常體重等健康生活型態，配合自我血糖監測及醫師指示正確用藥，可有效控制血糖"
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR12": {
+   "picked": [
+    "mohw-38925",
+    "mohw-50589",
+    "hpa-11931",
+    "mohw-63474"
+   ],
+   "verdicts": {
+    "mohw-38925": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-50589": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11931": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-63474": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR13": {
+   "picked": [
+    "mohw-55275",
+    "mohw-47842",
+    "mohw-77716",
+    "mohw-19871",
+    "fda-21034",
+    "fda-27036",
+    "mohw-86893"
+   ],
+   "verdicts": {
+    "mohw-55275": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-47842": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77716": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19871": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-21034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-27036": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-86893": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR14": {
+   "picked": [
+    "hpa-14306",
+    "hpa-15596",
+    "hpa-14190",
+    "hpa-14206",
+    "hpa-14166"
+   ],
+   "verdicts": {
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR15": {
+   "picked": [
+    "hpa-18493",
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952"
+   ],
+   "verdicts": {
+    "hpa-18493": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15945": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17992": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20033": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-51615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR16": {
+   "picked": [
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "mohw-37584",
+    "mohw-76571",
+    "hpa-16016",
+    "hpa-18368",
+    "hpa-8017",
+    "hpa-11931",
+    "hpa-13140",
+    "hpa-8365",
+    "mohw-37658",
+    "mohw-38925",
+    "mohw-50589",
+    "mohw-63474"
+   ],
+   "verdicts": {
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37584": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76571": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8017": {
+     "verdict": "partly",
+     "evidence": "不偏食 (均衡適量飲食習慣)"
+    },
+    "hpa-11931": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-13140": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37658": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-38925": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-50589": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-63474": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR17": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-18887",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "answers",
+     "evidence": "充足照明：室內燈光如樓梯、廚房及流理台等具備充足照明。"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "第三步:安全居家環境 留意環境照明、地板保持乾燥，避免地面不平整、走道堆放雜物，造成潛在的危機。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "夜晚起床上廁所時沒有確保充足照明"
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "環境安全：保持光線明亮、地面乾燥、收好電線雜物，並在浴室及樓梯加裝穩固扶手。"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "居家活動範圍維持適度照明：居家活動範圍內保持適當的亮度。如設置床邊小燈，至廁所通道設夜間壁燈，並備妥緊急備用照明。"
+    },
+    "mohw-51615": {
+     "verdict": "answers",
+     "evidence": "注意室內燈光是否足夠明亮，可加裝小夜燈增加亮度。"
+    },
+    "mohw-61413": {
+     "verdict": "answers",
+     "evidence": "注意室內燈光是否足夠明亮，可加裝小夜燈增加亮度。"
+    },
+    "mohw-73952": {
+     "verdict": "answers",
+     "evidence": "住家環境是否有充足照明、扶手固定是否牢固、助行器或拐杖是否合適、地板是否雜亂或濕滑、衣物及鞋子是否合身、住家通道是否妨礙步行及用藥安全等，才能預防或降低室內跌倒的風險。"
+    }
+   }
+  },
+  "CR18": {
+   "picked": [
+    "ltc-75309",
+    "ltc-70777"
+   ],
+   "verdicts": {
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR19": {
+   "picked": [
+    "fda-21034",
+    "fda-27036",
+    "mohw-86893",
+    "mohw-19871",
+    "mohw-76169"
+   ],
+   "verdicts": {
+    "fda-21034": {
+     "verdict": "answers",
+     "evidence": "安眠藥的服用，應該遵照醫師的處方劑量，絕對不能有「吃了沒效再吃一顆」的心態。"
+    },
+    "fda-27036": {
+     "verdict": "answers",
+     "evidence": "請務必要配合醫師開立的處方劑量使用，如果藥袋上的劑量還無法讓您入睡，應請教醫師，不要自行增減劑量。"
+    },
+    "mohw-86893": {
+     "verdict": "answers",
+     "evidence": "長期或多重使用安眠鎮靜藥物，可能增加跌倒、認知功能受損及其他不良事件發生。"
+    },
+    "mohw-19871": {
+     "verdict": "answers",
+     "evidence": "切勿自行購買藥品服用以及增加或減少用藥劑量"
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR20": {
+   "picked": [
+    "mohw-22820",
+    "mohw-71459",
+    "mohw-14706",
+    "ltc-75309",
+    "dep-54077",
+    "dep-8715"
+   ],
+   "verdicts": {
+    "mohw-22820": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-71459": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-8715": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR21": {
+   "picked": [
+    "hpa-14579",
+    "mohw-4867",
+    "mohw-75277",
+    "mohw-77776"
+   ],
+   "verdicts": {
+    "hpa-14579": {
+     "verdict": "answers",
+     "evidence": "若有三高及心血管疾病則應維持正常作息，規律服藥，切勿自行依症狀調整藥量或停藥，並定期回診追蹤"
+    },
+    "mohw-4867": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-75277": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-77776": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR22": {
+   "picked": [
+    "dep-54077",
+    "mohw-14706",
+    "ltc-69825",
+    "ltc-70024",
+    "hpa-16016",
+    "hpa-18368",
+    "hpa-8017",
+    "mohw-37584",
+    "mohw-76571",
+    "mohw-82750",
+    "ltc-75309",
+    "ltc-70777"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-69825": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37584": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76571": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-82750": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-75309": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "ltc-70777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "CR23": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "CR24": {
+   "picked": [
+    "hpa-14306",
+    "hpa-15596",
+    "hpa-9777",
+    "hpa-14206",
+    "hpa-14190",
+    "hpa-14166",
+    "hpa-15101",
+    "hpa-18981"
+   ],
+   "verdicts": {
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14166": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15101": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18981": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP01a": {
+   "picked": [
+    "hpa-13140",
+    "hpa-8365",
+    "hpa-11677"
+   ],
+   "verdicts": {
+    "hpa-13140": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP01b": {
+   "picked": [
+    "hpa-13140",
+    "hpa-8365",
+    "hpa-11677",
+    "hpa-14190",
+    "hpa-14206"
+   ],
+   "verdicts": {
+    "hpa-13140": {
+     "verdict": "answers",
+     "evidence": "成人每天建議攝取每公斤體重 1.1 公克的蛋白質，70歲以上長者則建議每天每公斤體重攝取1.2公克"
+    },
+    "hpa-8365": {
+     "verdict": "partly",
+     "evidence": "全榖為主食提供身體適當的熱量...可幫助維持血糖，保護肌肉與內臟器官的組織蛋白質。"
+    },
+    "hpa-11677": {
+     "verdict": "partly",
+     "evidence": "熱量主要來自六大類食物中的三大營養素，包括碳水化合物、蛋白質及脂質，...均衡飲食建議的三大營養素比例約為碳水化合物55%、蛋白質15%、脂質30%。"
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP02a": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "partly",
+     "evidence": "造成跌倒的多重危險因子包括...以及穿戴或使用不適合的鞋子或輔具等"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "第五步:合適穿著...選擇防滑、有充分固定(如:選擇沒有鞋帶的鞋子、有扣子、魔鬼氈等)的鞋子。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "選對鞋子與輔具：外出或在家行走時，選擇合腳、防滑且包覆性佳的鞋子"
+    },
+    "hpa-20033": {
+     "verdict": "answers",
+     "evidence": "個人習慣：起身動作放慢、穿著合適防滑鞋，看診時攜帶藥單請醫師評估用藥安全。"
+    },
+    "mohw-51615": {
+     "verdict": "partly",
+     "evidence": "地板保持乾燥，避免滑倒。"
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "足部問題與不合腳的鞋子、...地板是否雜亂或濕滑、衣物及鞋子是否合身"
+    }
+   }
+  },
+  "SP02b": {
+   "picked": [
+    "hpa-15945",
+    "hpa-17992",
+    "hpa-18870",
+    "hpa-19872",
+    "hpa-20033",
+    "mohw-51615",
+    "mohw-61413",
+    "mohw-73952",
+    "mohw-18887"
+   ],
+   "verdicts": {
+    "hpa-15945": {
+     "verdict": "partly",
+     "evidence": "不安全的環境以及穿戴或使用不適合的鞋子或輔具等"
+    },
+    "hpa-17992": {
+     "verdict": "answers",
+     "evidence": "第五步:合適穿著...選擇防滑、有充分固定(如:選擇沒有鞋帶的鞋子、有扣子、魔鬼氈等)的鞋子。"
+    },
+    "hpa-18870": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19872": {
+     "verdict": "answers",
+     "evidence": "第五步、選對鞋子與輔具：外出或在家行走時，選擇合腳、防滑且包覆性佳的鞋子；必要時使用手杖或助行器等輔具，提升行走安全。"
+    },
+    "hpa-20033": {
+     "verdict": "partly",
+     "evidence": "穿著合適防滑鞋"
+    },
+    "mohw-51615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-61413": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-73952": {
+     "verdict": "partly",
+     "evidence": "地板是否雜亂或濕滑、衣物及鞋子是否合身"
+    },
+    "mohw-18887": {
+     "verdict": "answers",
+     "evidence": "寒冷或陰雨天氣儘量避免外出，外出時注意穿著保暖衣物及防滑鞋、攜帶雨具、手杖、手電筒等。"
+    }
+   }
+  },
+  "SP03a": {
+   "picked": [
+    "hpa-11677",
+    "hpa-8365",
+    "hpa-18522",
+    "hpa-8215"
+   ],
+   "verdicts": {
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "partly",
+     "evidence": "盡量少吃油炸和其他高脂高糖食物，避免含糖飲料...每日飲食中，添加糖攝取量不宜超過總熱量的10%"
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP03b": {
+   "picked": [
+    "hpa-11677",
+    "hpa-8365",
+    "hpa-18522",
+    "hpa-8215",
+    "hpa-19042",
+    "hpa-19913",
+    "hpa-17467",
+    "hpa-17705",
+    "hpa-18815"
+   ],
+   "verdicts": {
+    "hpa-11677": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8365": {
+     "verdict": "partly",
+     "evidence": "了解自己的健康體重和熱量需求，適量飲食，以維持體重在正常範圍內。"
+    },
+    "hpa-18522": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-19042": {
+     "verdict": "answers",
+     "evidence": "每天適量攝取六大類食物，遵循「每天早晚一杯奶、每餐水果拳頭大、菜比水果多一點、飯跟蔬菜一樣多、豆魚蛋肉一掌心、堅果種子一茶匙」的原則，避免過度攝取精製糖類..."
+    },
+    "hpa-19913": {
+     "verdict": "partly",
+     "evidence": "避免高油、高糖、高鹽飲食，減輕腎臟負擔。"
+    },
+    "hpa-17467": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP04a": {
+   "picked": [
+    "hpa-14306",
+    "hpa-15596"
+   ],
+   "verdicts": {
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP04b": {
+   "picked": [
+    "hpa-14306",
+    "hpa-14190",
+    "hpa-14206",
+    "hpa-15596",
+    "hpa-14166",
+    "hpa-9777"
+   ],
+   "verdicts": {
+    "hpa-14306": {
+     "verdict": "no",
+     "evidence": "維持動態生活，以減少疾病的發生，並延緩身體功能的退化。"
+    },
+    "hpa-14190": {
+     "verdict": "no",
+     "evidence": "世界衛生組織建議65歲以上長者每週應累計至少150分鐘中等費力運動"
+    },
+    "hpa-14206": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15596": {
+     "verdict": "answers",
+     "evidence": "老當益壯的秘訣是「常動健康」...坐而言不如起而行，養成運動的好習慣，才能遠離疾病。"
+    },
+    "hpa-14166": {
+     "verdict": "no",
+     "evidence": "規律執行每周至少運動150分鐘"
+    },
+    "hpa-9777": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP05a": {
+   "picked": [
+    "dep-54077",
+    "dep-76813",
+    "dep-8715",
+    "mohw-19209",
+    "mohw-54550"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-76813": {
+     "verdict": "partly",
+     "evidence": "分數的切點7-10分可能有中度憂鬱，11分以上為重度憂鬱。"
+    },
+    "dep-8715": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19209": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-54550": {
+     "verdict": "partly",
+     "evidence": "憂鬱情形如過去2週覺得心情低落沮喪、沒有希望等。"
+    }
+   }
+  },
+  "SP05b": {
+   "picked": [
+    "dep-54077",
+    "dep-76813",
+    "mohw-19209",
+    "mohw-22820",
+    "mohw-71459",
+    "mohw-54550"
+   ],
+   "verdicts": {
+    "dep-54077": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "dep-76813": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-19209": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-22820": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-71459": {
+     "verdict": "partly",
+     "evidence": "憂鬱症是一種常見的精神疾病，約有十分之一的人口有憂鬱症狀。"
+    },
+    "mohw-54550": {
+     "verdict": "answers",
+     "evidence": "憂鬱情形如過去2週覺得心情低落沮喪、沒有希望等。"
+    }
+   }
+  },
+  "SP06a": {
+   "picked": [
+    "ltc-69825",
+    "ltc-70024",
+    "mohw-14706",
+    "mohw-37584",
+    "mohw-76571",
+    "mohw-82750",
+    "hpa-16016",
+    "hpa-8017",
+    "hpa-18368",
+    "hpa-15101",
+    "hpa-15099"
+   ],
+   "verdicts": {
+    "ltc-69825": {
+     "verdict": "answers",
+     "evidence": "失智症是一種疾病現象，並非正常老化現象；"
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-14706": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-37584": {
+     "verdict": "answers",
+     "evidence": "若家中長輩出現疑似失智症症狀如記憶力減退影響到生活、計劃事情或解決問題有困難、無法勝任原本熟悉的事務、對時間地點感到混淆、...建議應立即尋求醫院神經內科或精神科門診或醫院進行完整檢查和診斷"
+    },
+    "mohw-76571": {
+     "verdict": "answers",
+     "evidence": "失智症不是正常老化而是腦部病變的疾病，好發在高齡階段"
+    },
+    "mohw-82750": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "no",
+     "evidence": "失智症不是正常老化"
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18368": {
+     "verdict": "answers",
+     "evidence": "失智症並非正常老化，而是腦部病變的疾病，好發於高齡階段"
+    },
+    "hpa-15101": {
+     "verdict": "answers",
+     "evidence": "千萬別將功能退化視為自然老化而置之不理，世界衛生組織(WHO)提出延緩失能的關鍵，需要管理六大能力..."
+    },
+    "hpa-15099": {
+     "verdict": "answers",
+     "evidence": "老化造成的功能衰退常常被忽視，民眾多將聽不清楚、走路變慢、健忘、無力等視為理所當然的現象，不知道要尋求協助。"
+    }
+   }
+  },
+  "SP06b": {
+   "picked": [
+    "ltc-69825",
+    "ltc-70024",
+    "hpa-8017",
+    "mohw-76571",
+    "mohw-82750",
+    "hpa-16016",
+    "hpa-18368",
+    "hpa-15101",
+    "hpa-18981",
+    "hpa-15099"
+   ],
+   "verdicts": {
+    "ltc-69825": {
+     "verdict": "answers",
+     "evidence": "失智症是一種疾病現象，並非正常老化現象；"
+    },
+    "ltc-70024": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8017": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76571": {
+     "verdict": "answers",
+     "evidence": "失智症不是正常老化而是腦部病變的疾病，好發在高齡階段"
+    },
+    "mohw-82750": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-16016": {
+     "verdict": "answers",
+     "evidence": "失智症不是正常老化，因腦部病變讓失智者在現實生活易感到迷失"
+    },
+    "hpa-18368": {
+     "verdict": "answers",
+     "evidence": "失智症並非正常老化，而是腦部病變的疾病"
+    },
+    "hpa-15101": {
+     "verdict": "answers",
+     "evidence": "千萬別將功能退化視為自然老化而置之不理"
+    },
+    "hpa-18981": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-15099": {
+     "verdict": "partly",
+     "evidence": "老化造成的功能衰退常常被忽視，民眾多將聽不清楚、走路變慢、健忘、無力等視為理所當然的現象，不知道要尋求協助。"
+    }
+   }
+  },
+  "SP07a": {
+   "picked": [
+    "fda-14111",
+    "fda-19675",
+    "fda-25797",
+    "mohw-20514",
+    "mohw-20153"
+   ],
+   "verdicts": {
+    "fda-14111": {
+     "verdict": "partly",
+     "evidence": "例如某些降血壓藥...可能增加藥物不良反應(風險)發生之機率"
+    },
+    "fda-19675": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-25797": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "answers",
+     "evidence": "五不為「不過量、不併用、不輕忽、不飲酒、不亂買」"
+    }
+   }
+  },
+  "SP07b": {
+   "picked": [
+    "fda-14111",
+    "fda-19675",
+    "fda-25797",
+    "mohw-20153",
+    "mohw-20514",
+    "mohw-43975",
+    "mohw-76169"
+   ],
+   "verdicts": {
+    "fda-14111": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-19675": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "fda-25797": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20153": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-20514": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-43975": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-76169": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP08a": {
+   "picked": [
+    "dep-72339"
+   ],
+   "verdicts": {
+    "dep-72339": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP08b": {
+   "picked": [
+    "dep-72339"
+   ],
+   "verdicts": {
+    "dep-72339": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP09a": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "SP09b": {
+   "picked": [
+    "hpa-18522",
+    "hpa-19042",
+    "hpa-8215",
+    "hpa-17705",
+    "hpa-17467"
+   ],
+   "verdicts": {
+    "hpa-18522": {
+     "verdict": "answers",
+     "evidence": "健康飲食：保持均衡飲食為主，遵循少油、少鹽、少糖及高纖飲食原則，在醫事人員指導下，做好體重管理。"
+    },
+    "hpa-19042": {
+     "verdict": "answers",
+     "evidence": "避免過度攝取精製糖類（如蛋糕、小西點、冰淇淋等）或含糖食物，多選擇高纖食物以穩定血糖。"
+    },
+    "hpa-8215": {
+     "verdict": "partly",
+     "evidence": "飲食控制"
+    },
+    "hpa-17705": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-17467": {
+     "verdict": "partly",
+     "evidence": "健康飲食"
+    }
+   }
+  },
+  "SP10a": {
+   "picked": [
+    "hpa-11946",
+    "hpa-14579",
+    "mohw-19381",
+    "mohw-4867",
+    "mohw-75277",
+    "mohw-77776",
+    "mohw-85748",
+    "hpa-15615",
+    "hpa-18815",
+    "hpa-20034",
+    "hpa-8215"
+   ],
+   "verdicts": {
+    "hpa-11946": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14579": {
+     "verdict": "answers",
+     "evidence": "國民健康署吳昭軍署長提醒有三高或心血管疾病的民眾若發現胸悶、胸痛、心悸、呼吸困難、噁心、冒冷汗、頭暈或暈厥等心臟病徵時，不要擔憂疫情而害怕就醫，應把握黃金治療時間，才能增加復原機會。"
+    },
+    "mohw-19381": {
+     "verdict": "partly",
+     "evidence": "如果突然有胸悶、胸痛、呼吸困難等心臟病症狀...一定要儘速就醫。"
+    },
+    "mohw-4867": {
+     "verdict": "partly",
+     "evidence": "若有冒冷汗、噁心、嘔吐、眩暈、明顯的焦慮不安、呼吸困難、血壓下降等症狀應立即就醫檢查。"
+    },
+    "mohw-75277": {
+     "verdict": "partly",
+     "evidence": "國民健康署呼籲長者、體重過重、有高血壓或心血管病史的民眾，如果發生胸悶、胸痛、心跳加速、呼吸喘、身體虛弱的情形，千萬不可掉以輕心，務必...以最快速度就醫。"
+    },
+    "mohw-77776": {
+     "verdict": "partly",
+     "evidence": "定期健康檢查：除了各式公費健檢，國民健康署提供40-64歲民眾每3年1次、65歲以上民眾每年1次免費成人預防保健服務，建議民眾可定期健檢及早發現異常、早期治療。"
+    },
+    "mohw-85748": {
+     "verdict": "partly",
+     "evidence": "若出現胸悶、胸痛、手臂疼痛、呼吸困難、噁心、極度疲倦、頭暈等心臟病徵兆，請立即撥打119並尋求協助"
+    },
+    "hpa-15615": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-18815": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-20034": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-8215": {
+     "verdict": "no",
+     "evidence": ""
+    }
+   }
+  },
+  "SP10b": {
+   "picked": [
+    "hpa-11946",
+    "hpa-14579",
+    "mohw-19381",
+    "mohw-4867",
+    "mohw-75277",
+    "mohw-77776",
+    "mohw-85748"
+   ],
+   "verdicts": {
+    "hpa-11946": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "hpa-14579": {
+     "verdict": "answers",
+     "evidence": "國民健康署吳昭軍署長提醒有三高或心血管疾病的民眾若發現胸悶、胸痛、心悸、呼吸困難、噁心、冒冷汗、頭暈或暈厥等心臟病徵時，不要擔憂疫情而害怕就醫，應把握黃金治療時間，才能增加復原機會。"
+    },
+    "mohw-19381": {
+     "verdict": "partly",
+     "evidence": "如果突然有胸悶、胸痛、呼吸困難等心臟病症狀...一定要儘速就醫。"
+    },
+    "mohw-4867": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-75277": {
+     "verdict": "partly",
+     "evidence": "國民健康署呼籲長者、體重過重、有高血壓或心血管病史的民眾，如果發生胸悶、胸痛、心跳加速、呼吸喘、身體虛弱的情形，千萬不可掉以輕心，務必...盡快就醫。"
+    },
+    "mohw-77776": {
+     "verdict": "no",
+     "evidence": ""
+    },
+    "mohw-85748": {
+     "verdict": "partly",
+     "evidence": "若出現胸悶、胸痛、手臂疼痛、呼吸困難、噁心、極度疲倦、頭暈等心臟病徵兆，請立即撥打119並尋求醫療協助"
+    }
+   }
+  },
+  "SP11a": {
+   "picked": [],
+   "verdicts": {}
+  },
+  "SP11b": {
+   "picked": [],
+   "verdicts": {}
+  }
+ },
+ "tokens": {
+  "pick": {
+   "prompt": 1339482,
+   "completion": 51229
+  },
+  "confirm": {
+   "prompt": 620398,
+   "completion": 36745
+  }
+ }
+}
