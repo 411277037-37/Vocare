@@ -586,6 +586,15 @@ def build_unified_agent_plan(
             route_guard_type, route_guard_reason = "family_fact_chat", "family_fact_question_not_health_state"
             router_reason = f"{router_reason.strip()}（問的是自己說過的家人資料，不是健康紀錄，以聊天並查記憶回應）"
             raw_decision = fallback_decision(route)
+        if route == "health_education" and asks_own_non_health_fact(text):
+            # N-1 (2026-12-03, found on the v2 items, not independently verified): 「我年輕在哪裡賣魚？」「我幾歲去當兵？」
+            # were planned as general knowledge for the health corpus; a question about the user's own life with no
+            # health word is answered from what they told before.
+            _validated_decision(raw_decision, route)
+            route, route_guard_applied = "chat", True
+            route_guard_type, route_guard_reason = "own_fact_chat", "own_fact_question_not_health_education"
+            router_reason = f"{router_reason.strip()}（問的是自己說過的事，不是衛教問題，以聊天並查記憶回應）"
+            raw_decision = fallback_decision(route)
         prevention = route == "chat" and is_explicit_health_prevention_question(text)
         if prevention or (route == "chat" and is_explicit_health_care_question(text)):
             _validated_decision(raw_decision, route)

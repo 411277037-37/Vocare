@@ -188,3 +188,19 @@ def test_paused_saving_also_holds_for_life_events(stores):  # noqa: F811
     store.set_memory_enabled(False)
     assert extract(store, _life_event(), "我老伴阿春去年過世了").stored_count == 0
     assert store.count() == 0
+
+
+def test_an_own_life_question_planned_as_health_education_is_answered_from_memory():
+    # Found on the v2 items (not independently verified): 「我年輕在哪裡賣魚？」 was planned as general knowledge.
+    for text in ("我年輕在哪裡賣魚？", "我幾歲去當兵？在哪裡？"):
+        client = FakeClient(response_json(route="health_education", rag=True))
+        result = build_unified_agent_plan(text, client=client)
+        assert result["route"] == "chat" and result["decision"]["use_memory"] is True
+        assert result["_decision_trace"]["route_guard_type"] == "own_fact_chat"
+
+
+@pytest.mark.parametrize("text", ["高血壓的人早上可以吃什麼？", "我膝蓋痛平常可以做什麼運動？", "糖尿病要注意哪些飲食？",
+                                  "我血壓一百五要不要緊？", "老人家一天要喝多少水？"])
+def test_health_questions_keep_the_health_education_route(text):
+    client = FakeClient(response_json(route="health_education", rag=True))
+    assert build_unified_agent_plan(text, client=client)["route"] == "health_education"
