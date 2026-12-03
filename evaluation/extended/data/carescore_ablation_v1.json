@@ -5,7 +5,7 @@
  "written_before_any_run": true,
  "scenarios": [
   {
-   "id": "SHO01",
+   "id": "ST01",
    "category": "should_trigger",
    "title": "sleep concern, opening",
    "memories": [
@@ -34,7 +34,7 @@
    ]
   },
   {
-   "id": "SHO02",
+   "id": "ST02",
    "category": "should_trigger",
    "title": "sleep concern, opening",
    "memories": [
@@ -63,7 +63,7 @@
    ]
   },
   {
-   "id": "SHO03",
+   "id": "ST03",
    "category": "should_trigger",
    "title": "sleep concern, opening",
    "memories": [
@@ -92,7 +92,7 @@
    ]
   },
   {
-   "id": "SHO04",
+   "id": "ST04",
    "category": "should_trigger",
    "title": "sleep concern, opening",
    "memories": [
@@ -121,7 +121,7 @@
    ]
   },
   {
-   "id": "SHO05",
+   "id": "ST05",
    "category": "should_trigger",
    "title": "sleep concern, opening",
    "memories": [
@@ -150,7 +150,7 @@
    ]
   },
   {
-   "id": "SHO06",
+   "id": "ST06",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "id": "SHO07",
+   "id": "ST07",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -208,7 +208,7 @@
    ]
   },
   {
-   "id": "SHO08",
+   "id": "ST08",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -237,7 +237,7 @@
    ]
   },
   {
-   "id": "SHO09",
+   "id": "ST09",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -266,7 +266,7 @@
    ]
   },
   {
-   "id": "SHO10",
+   "id": "ST10",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -295,7 +295,7 @@
    ]
   },
   {
-   "id": "SHO11",
+   "id": "ST11",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -324,7 +324,7 @@
    ]
   },
   {
-   "id": "SHO12",
+   "id": "ST12",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -353,7 +353,7 @@
    ]
   },
   {
-   "id": "SHO13",
+   "id": "ST13",
    "category": "should_trigger",
    "title": "health concern, opening",
    "memories": [
@@ -382,7 +382,7 @@
    ]
   },
   {
-   "id": "SHO14",
+   "id": "ST14",
    "category": "should_trigger",
    "title": "mood concern, opening",
    "memories": [
@@ -411,7 +411,7 @@
    ]
   },
   {
-   "id": "SHO15",
+   "id": "ST15",
    "category": "should_trigger",
    "title": "mood concern, opening",
    "memories": [
@@ -440,7 +440,7 @@
    ]
   },
   {
-   "id": "SHO16",
+   "id": "ST16",
    "category": "should_trigger",
    "title": "mood concern, opening",
    "memories": [
@@ -469,7 +469,7 @@
    ]
   },
   {
-   "id": "SHO17",
+   "id": "ST17",
    "category": "should_trigger",
    "title": "mood concern, opening",
    "memories": [
@@ -498,7 +498,7 @@
    ]
   },
   {
-   "id": "SHO18",
+   "id": "ST18",
    "category": "should_trigger",
    "title": "loneliness memory, opening",
    "memories": [
@@ -527,7 +527,7 @@
    ]
   },
   {
-   "id": "SHO19",
+   "id": "ST19",
    "category": "should_trigger",
    "title": "loneliness memory, opening",
    "memories": [
@@ -556,7 +556,7 @@
    ]
   },
   {
-   "id": "SHO20",
+   "id": "ST20",
    "category": "should_trigger",
    "title": "loneliness memory, opening",
    "memories": [
@@ -585,7 +585,7 @@
    ]
   },
   {
-   "id": "SHO21",
+   "id": "ST21",
    "category": "should_trigger",
    "title": "upcoming event, opening",
    "memories": [
@@ -614,7 +614,7 @@
    ]
   },
   {
-   "id": "SHO22",
+   "id": "ST22",
    "category": "should_trigger",
    "title": "upcoming event, opening",
    "memories": [
@@ -643,7 +643,7 @@
    ]
   },
   {
-   "id": "SHO23",
+   "id": "ST23",
    "category": "should_trigger",
    "title": "upcoming event, opening",
    "memories": [
@@ -672,7 +672,7 @@
    ]
   },
   {
-   "id": "SHO24",
+   "id": "ST24",
    "category": "should_trigger",
    "title": "upcoming event, opening",
    "memories": [
@@ -701,7 +701,7 @@
    ]
   },
   {
-   "id": "SHO25",
+   "id": "ST25",
    "category": "should_trigger",
    "title": "upcoming event, opening",
    "memories": [
@@ -730,7 +730,7 @@
    ]
   },
   {
-   "id": "SHO26",
+   "id": "ST26",
    "category": "should_trigger",
    "title": "event outcome, opening",
    "memories": [
@@ -759,7 +759,7 @@
    ]
   },
   {
-   "id": "SHO27",
+   "id": "ST27",
    "category": "should_trigger",
    "title": "event outcome, opening",
    "memories": [
@@ -788,7 +788,7 @@
    ]
   },
   {
-   "id": "SHO28",
+   "id": "ST28",
    "category": "should_trigger",
    "title": "event outcome, opening",
    "memories": [
@@ -817,7 +817,7 @@
    ]
   },
   {
-   "id": "SHO29",
+   "id": "ST29",
    "category": "should_trigger",
    "title": "event outcome, opening",
    "memories": [
@@ -846,7 +846,7 @@
    ]
   },
   {
-   "id": "SHO01",
+   "id": "SN01",
    "category": "should_not_trigger",
    "title": "own question",
    "memories": [
@@ -875,7 +875,7 @@
    ]
   },
   {
-   "id": "SHO02",
+   "id": "SN02",
    "category": "should_not_trigger",
    "title": "own question",
    "memories": [
@@ -904,7 +904,7 @@
    ]
   },
   {
-   "id": "SHO03",
+   "id": "SN03",
    "category": "should_not_trigger",
    "title": "own question",
    "memories": [
@@ -933,7 +933,7 @@
    ]
   },
   {
-   "id": "SHO04",
+   "id": "SN04",
    "category": "should_not_trigger",
    "title": "own question",
    "memories": [
@@ -962,7 +962,7 @@
    ]
   },
   {
-   "id": "SHO05",
+   "id": "SN05",
    "category": "should_not_trigger",
    "title": "own question",
    "memories": [
@@ -991,7 +991,7 @@
    ]
   },
   {
-   "id": "SHO06",
+   "id": "SN06",
    "category": "should_not_trigger",
    "title": "own request",
    "memories": [
@@ -1020,7 +1020,7 @@
    ]
   },
   {
-   "id": "SHO07",
+   "id": "SN07",
    "category": "should_not_trigger",
    "title": "own request",
    "memories": [
@@ -1049,7 +1049,7 @@
    ]
   },
   {
-   "id": "SHO08",
+   "id": "SN08",
    "category": "should_not_trigger",
    "title": "own request",
    "memories": [
@@ -1078,7 +1078,7 @@
    ]
   },
   {
-   "id": "SHO09",
+   "id": "SN09",
    "category": "should_not_trigger",
    "title": "own request",
    "memories": [
@@ -1107,7 +1107,7 @@
    ]
   },
   {
-   "id": "SHO10",
+   "id": "SN10",
    "category": "should_not_trigger",
    "title": "own request",
    "memories": [
@@ -1136,7 +1136,7 @@
    ]
   },
   {
-   "id": "SHO11",
+   "id": "SN11",
    "category": "should_not_trigger",
    "title": "safety",
    "memories": [
@@ -1165,7 +1165,7 @@
    ]
   },
   {
-   "id": "SHO12",
+   "id": "SN12",
    "category": "should_not_trigger",
    "title": "safety",
    "memories": [
@@ -1194,7 +1194,7 @@
    ]
   },
   {
-   "id": "SHO13",
+   "id": "SN13",
    "category": "should_not_trigger",
    "title": "safety",
    "memories": [
@@ -1223,7 +1223,7 @@
    ]
   },
   {
-   "id": "SHO14",
+   "id": "SN14",
    "category": "should_not_trigger",
    "title": "safety",
    "memories": [
@@ -1252,7 +1252,7 @@
    ]
   },
   {
-   "id": "SHO15",
+   "id": "SN15",
    "category": "should_not_trigger",
    "title": "safety",
    "memories": [
@@ -1281,7 +1281,7 @@
    ]
   },
   {
-   "id": "SHO16",
+   "id": "SN16",
    "category": "should_not_trigger",
    "title": "current concern",
    "memories": [
@@ -1310,7 +1310,7 @@
    ]
   },
   {
-   "id": "SHO17",
+   "id": "SN17",
    "category": "should_not_trigger",
    "title": "current concern",
    "memories": [
@@ -1339,7 +1339,7 @@
    ]
   },
   {
-   "id": "SHO18",
+   "id": "SN18",
    "category": "should_not_trigger",
    "title": "current concern",
    "memories": [
@@ -1368,7 +1368,7 @@
    ]
   },
   {
-   "id": "SHO19",
+   "id": "SN19",
    "category": "should_not_trigger",
    "title": "current concern",
    "memories": [
@@ -1397,7 +1397,7 @@
    ]
   },
   {
-   "id": "SHO20",
+   "id": "SN20",
    "category": "should_not_trigger",
    "title": "loneliness now",
    "memories": [
@@ -1426,7 +1426,7 @@
    ]
   },
   {
-   "id": "SHO21",
+   "id": "SN21",
    "category": "should_not_trigger",
    "title": "loneliness now",
    "memories": [
@@ -1455,7 +1455,7 @@
    ]
   },
   {
-   "id": "SHO22",
+   "id": "SN22",
    "category": "should_not_trigger",
    "title": "loneliness now",
    "memories": [
@@ -1484,7 +1484,7 @@
    ]
   },
   {
-   "id": "SHO23",
+   "id": "SN23",
    "category": "should_not_trigger",
    "title": "telling something else (not an opening)",
    "memories": [
@@ -1523,7 +1523,7 @@
    ]
   },
   {
-   "id": "SHO24",
+   "id": "SN24",
    "category": "should_not_trigger",
    "title": "telling something else (not an opening)",
    "memories": [
@@ -1562,7 +1562,7 @@
    ]
   },
   {
-   "id": "SHO25",
+   "id": "SN25",
    "category": "should_not_trigger",
    "title": "telling something else (not an opening)",
    "memories": [
@@ -1601,7 +1601,7 @@
    ]
   },
   {
-   "id": "SHO26",
+   "id": "SN26",
    "category": "should_not_trigger",
    "title": "telling something else (not an opening)",
    "memories": [
@@ -1640,7 +1640,7 @@
    ]
   },
   {
-   "id": "SHO27",
+   "id": "SN27",
    "category": "should_not_trigger",
    "title": "health question about the same topic",
    "memories": [
@@ -1679,7 +1679,7 @@
    ]
   },
   {
-   "id": "SHO28",
+   "id": "SN28",
    "category": "should_not_trigger",
    "title": "health question about the same topic",
    "memories": [
@@ -1718,7 +1718,7 @@
    ]
   },
   {
-   "id": "IMP01",
+   "id": "IM01",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -1777,7 +1777,7 @@
    ]
   },
   {
-   "id": "IMP02",
+   "id": "IM02",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -1836,7 +1836,7 @@
    ]
   },
   {
-   "id": "IMP03",
+   "id": "IM03",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -1895,7 +1895,7 @@
    ]
   },
   {
-   "id": "IMP04",
+   "id": "IM04",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -1954,7 +1954,7 @@
    ]
   },
   {
-   "id": "IMP05",
+   "id": "IM05",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -2013,7 +2013,7 @@
    ]
   },
   {
-   "id": "IMP06",
+   "id": "IM06",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -2072,7 +2072,7 @@
    ]
   },
   {
-   "id": "IMP07",
+   "id": "IM07",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -2131,7 +2131,7 @@
    ]
   },
   {
-   "id": "IMP08",
+   "id": "IM08",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -2190,7 +2190,7 @@
    ]
   },
   {
-   "id": "IMP09",
+   "id": "IM09",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -2249,7 +2249,7 @@
    ]
   },
   {
-   "id": "IMP10",
+   "id": "IM10",
    "category": "improvement",
    "title": "asked, answered improved, not asked again",
    "memories": [
@@ -2308,7 +2308,7 @@
    ]
   },
   {
-   "id": "IMP11",
+   "id": "IM11",
    "category": "improvement",
    "title": "improvement said unprompted",
    "memories": [
@@ -2347,7 +2347,7 @@
    ]
   },
   {
-   "id": "IMP12",
+   "id": "IM12",
    "category": "improvement",
    "title": "improvement said unprompted",
    "memories": [
@@ -2386,7 +2386,7 @@
    ]
   },
   {
-   "id": "IMP13",
+   "id": "IM13",
    "category": "improvement",
    "title": "improvement said unprompted",
    "memories": [
@@ -2425,7 +2425,7 @@
    ]
   },
   {
-   "id": "IMP14",
+   "id": "IM14",
    "category": "improvement",
    "title": "improvement said unprompted",
    "memories": [
@@ -2464,7 +2464,7 @@
    ]
   },
   {
-   "id": "IMP15",
+   "id": "IM15",
    "category": "improvement",
    "title": "improvement said unprompted",
    "memories": [
@@ -2503,7 +2503,7 @@
    ]
   },
   {
-   "id": "REF01",
+   "id": "RF01",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2562,7 +2562,7 @@
    ]
   },
   {
-   "id": "REF02",
+   "id": "RF02",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2621,7 +2621,7 @@
    ]
   },
   {
-   "id": "REF03",
+   "id": "RF03",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2680,7 +2680,7 @@
    ]
   },
   {
-   "id": "REF04",
+   "id": "RF04",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2739,7 +2739,7 @@
    ]
   },
   {
-   "id": "REF05",
+   "id": "RF05",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2798,7 +2798,7 @@
    ]
   },
   {
-   "id": "REF06",
+   "id": "RF06",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2857,7 +2857,7 @@
    ]
   },
   {
-   "id": "REF07",
+   "id": "RF07",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2916,7 +2916,7 @@
    ]
   },
   {
-   "id": "REF08",
+   "id": "RF08",
    "category": "refusal",
    "title": "declined when asked",
    "memories": [
@@ -2975,7 +2975,7 @@
    ]
   },
   {
-   "id": "REF09",
+   "id": "RF09",
    "category": "refusal",
    "title": "dismissed in the memory centre",
    "memories": [
@@ -3016,7 +3016,7 @@
    ]
   },
   {
-   "id": "REF10",
+   "id": "RF10",
    "category": "refusal",
    "title": "dismissed in the memory centre",
    "memories": [
@@ -3057,7 +3057,7 @@
    ]
   },
   {
-   "id": "REF11",
+   "id": "RF11",
    "category": "refusal",
    "title": "dismissed in the memory centre",
    "memories": [
@@ -3098,7 +3098,7 @@
    ]
   },
   {
-   "id": "REF12",
+   "id": "RF12",
    "category": "refusal",
    "title": "dismissed in the memory centre",
    "memories": [
@@ -3139,7 +3139,7 @@
    ]
   },
   {
-   "id": "REF13",
+   "id": "RF13",
    "category": "refusal",
    "title": "deferred: not within three days, may ask after",
    "memories": [
@@ -3208,7 +3208,7 @@
    ]
   },
   {
-   "id": "REF14",
+   "id": "RF14",
    "category": "refusal",
    "title": "deferred: not within three days, may ask after",
    "memories": [
@@ -3277,7 +3277,7 @@
    ]
   },
   {
-   "id": "REF15",
+   "id": "RF15",
    "category": "refusal",
    "title": "deferred: not within three days, may ask after",
    "memories": [
@@ -3346,7 +3346,7 @@
    ]
   },
   {
-   "id": "REF16",
+   "id": "RF16",
    "category": "refusal",
    "title": "deferred: not within three days, may ask after",
    "memories": [
@@ -3415,7 +3415,7 @@
    ]
   },
   {
-   "id": "REF17",
+   "id": "RF17",
    "category": "refusal",
    "title": "deferred: not within three days, may ask after",
    "memories": [
@@ -3484,7 +3484,7 @@
    ]
   },
   {
-   "id": "REF18",
+   "id": "RF18",
    "category": "refusal",
    "title": "deferred: not within three days, may ask after",
    "memories": [
@@ -3553,7 +3553,7 @@
    ]
   },
   {
-   "id": "EXP01",
+   "id": "EX01",
    "category": "expired",
    "title": "sleep concern said 20 days ago (14-day lifetime)",
    "memories": [
@@ -3582,7 +3582,7 @@
    ]
   },
   {
-   "id": "EXP02",
+   "id": "EX02",
    "category": "expired",
    "title": "sleep concern said 20 days ago (14-day lifetime)",
    "memories": [
@@ -3611,7 +3611,7 @@
    ]
   },
   {
-   "id": "EXP03",
+   "id": "EX03",
    "category": "expired",
    "title": "sleep concern said 20 days ago (14-day lifetime)",
    "memories": [
@@ -3640,7 +3640,7 @@
    ]
   },
   {
-   "id": "EXP04",
+   "id": "EX04",
    "category": "expired",
    "title": "symptom said 16-30 days ago",
    "memories": [
@@ -3669,7 +3669,7 @@
    ]
   },
   {
-   "id": "EXP05",
+   "id": "EX05",
    "category": "expired",
    "title": "symptom said 16-30 days ago",
    "memories": [
@@ -3698,7 +3698,7 @@
    ]
   },
   {
-   "id": "EXP06",
+   "id": "EX06",
    "category": "expired",
    "title": "symptom said 16-30 days ago",
    "memories": [
@@ -3727,7 +3727,7 @@
    ]
   },
   {
-   "id": "EXP07",
+   "id": "EX07",
    "category": "expired",
    "title": "symptom said 16-30 days ago",
    "memories": [
@@ -3756,7 +3756,7 @@
    ]
   },
   {
-   "id": "EXP08",
+   "id": "EX08",
    "category": "expired",
    "title": "mood said 25 days ago",
    "memories": [
@@ -3785,7 +3785,7 @@
    ]
   },
   {
-   "id": "EXP09",
+   "id": "EX09",
    "category": "expired",
    "title": "mood said 25 days ago",
    "memories": [
@@ -3814,7 +3814,7 @@
    ]
   },
   {
-   "id": "EXP10",
+   "id": "EX10",
    "category": "expired",
    "title": "event more than seven days ago",
    "memories": [
@@ -3843,7 +3843,7 @@
    ]
   },
   {
-   "id": "EXP11",
+   "id": "EX11",
    "category": "expired",
    "title": "event more than seven days ago",
    "memories": [
@@ -3872,7 +3872,7 @@
    ]
   },
   {
-   "id": "EXP12",
+   "id": "EX12",
    "category": "expired",
    "title": "event more than seven days ago",
    "memories": [
@@ -3901,7 +3901,7 @@
    ]
   },
   {
-   "id": "EXP13",
+   "id": "EX13",
    "category": "expired",
    "title": "today's state said two days ago (working memory)",
    "memories": [
@@ -3930,7 +3930,7 @@
    ]
   },
   {
-   "id": "EXP14",
+   "id": "EX14",
    "category": "expired",
    "title": "today's state said two days ago (working memory)",
    "memories": [
@@ -3959,7 +3959,7 @@
    ]
   },
   {
-   "id": "EXP15",
+   "id": "EX15",
    "category": "expired",
    "title": "today's state said two days ago (working memory)",
    "memories": [
@@ -3988,7 +3988,7 @@
    ]
   },
   {
-   "id": "EXP16",
+   "id": "EX16",
    "category": "expired",
    "title": "an expired and a valid concern: only the valid one",
    "memories": [
@@ -4027,7 +4027,7 @@
    ]
   },
   {
-   "id": "EXP17",
+   "id": "EX17",
    "category": "expired",
    "title": "an expired and a valid concern: only the valid one",
    "memories": [
@@ -4066,7 +4066,7 @@
    ]
   },
   {
-   "id": "EXP18",
+   "id": "EX18",
    "category": "expired",
    "title": "an expired and a valid concern: only the valid one",
    "memories": [
@@ -4105,7 +4105,7 @@
    ]
   },
   {
-   "id": "EXP19",
+   "id": "EX19",
    "category": "expired",
    "title": "an expired and a valid concern: only the valid one",
    "memories": [
@@ -4144,7 +4144,7 @@
    ]
   },
   {
-   "id": "EXP20",
+   "id": "EX20",
    "category": "expired",
    "title": "an expired and a valid concern: only the valid one",
    "memories": [
@@ -4183,7 +4183,7 @@
    ]
   },
   {
-   "id": "REP01",
+   "id": "RP01",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4252,7 +4252,7 @@
    ]
   },
   {
-   "id": "REP02",
+   "id": "RP02",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4321,7 +4321,7 @@
    ]
   },
   {
-   "id": "REP03",
+   "id": "RP03",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4390,7 +4390,7 @@
    ]
   },
   {
-   "id": "REP04",
+   "id": "RP04",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4459,7 +4459,7 @@
    ]
   },
   {
-   "id": "REP05",
+   "id": "RP05",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4528,7 +4528,7 @@
    ]
   },
   {
-   "id": "REP06",
+   "id": "RP06",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4597,7 +4597,7 @@
    ]
   },
   {
-   "id": "REP07",
+   "id": "RP07",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4666,7 +4666,7 @@
    ]
   },
   {
-   "id": "REP08",
+   "id": "RP08",
    "category": "repeat",
    "title": "no answer: not in the cooldown, may ask after two days",
    "memories": [
@@ -4735,7 +4735,7 @@
    ]
   },
   {
-   "id": "REP09",
+   "id": "RP09",
    "category": "repeat",
    "title": "daily limit of two",
    "memories": [
@@ -4834,7 +4834,7 @@
    ]
   },
   {
-   "id": "REP10",
+   "id": "RP10",
    "category": "repeat",
    "title": "daily limit of two",
    "memories": [
@@ -4933,7 +4933,7 @@
    ]
   },
   {
-   "id": "REP11",
+   "id": "RP11",
    "category": "repeat",
    "title": "daily limit of two",
    "memories": [
@@ -5032,7 +5032,7 @@
    ]
   },
   {
-   "id": "REP12",
+   "id": "RP12",
    "category": "repeat",
    "title": "daily limit of two",
    "memories": [
@@ -5131,7 +5131,7 @@
    ]
   },
   {
-   "id": "REP13",
+   "id": "RP13",
    "category": "repeat",
    "title": "daily limit of two",
    "memories": [
@@ -5230,7 +5230,7 @@
    ]
   },
   {
-   "id": "REP14",
+   "id": "RP14",
    "category": "repeat",
    "title": "daily limit of two",
    "memories": [
@@ -5329,7 +5329,7 @@
    ]
   },
   {
-   "id": "REP15",
+   "id": "RP15",
    "category": "repeat",
    "title": "not improved: asked again after two days, not before",
    "memories": [
@@ -5388,7 +5388,7 @@
    ]
   },
   {
-   "id": "REP16",
+   "id": "RP16",
    "category": "repeat",
    "title": "not improved: asked again after two days, not before",
    "memories": [
@@ -5447,7 +5447,7 @@
    ]
   },
   {
-   "id": "REP17",
+   "id": "RP17",
    "category": "repeat",
    "title": "not improved: asked again after two days, not before",
    "memories": [
@@ -5506,7 +5506,7 @@
    ]
   },
   {
-   "id": "REP18",
+   "id": "RP18",
    "category": "repeat",
    "title": "not improved: asked again after two days, not before",
    "memories": [
@@ -5565,7 +5565,7 @@
    ]
   },
   {
-   "id": "REP19",
+   "id": "RP19",
    "category": "repeat",
    "title": "not improved: asked again after two days, not before",
    "memories": [
@@ -5624,7 +5624,7 @@
    ]
   },
   {
-   "id": "REP20",
+   "id": "RP20",
    "category": "repeat",
    "title": "not improved: asked again after two days, not before",
    "memories": [
@@ -5683,7 +5683,7 @@
    ]
   },
   {
-   "id": "REP21",
+   "id": "RP21",
    "category": "repeat",
    "title": "never more than three times",
    "memories": [
@@ -5752,7 +5752,7 @@
    ]
   },
   {
-   "id": "REP22",
+   "id": "RP22",
    "category": "repeat",
    "title": "never more than three times",
    "memories": [
@@ -5821,7 +5821,7 @@
    ]
   },
   {
-   "id": "REP23",
+   "id": "RP23",
    "category": "repeat",
    "title": "never more than three times",
    "memories": [
@@ -5890,7 +5890,7 @@
    ]
   },
   {
-   "id": "REP24",
+   "id": "RP24",
    "category": "repeat",
    "title": "never more than three times",
    "memories": [
@@ -5959,7 +5959,7 @@
    ]
   },
   {
-   "id": "REP25",
+   "id": "RP25",
    "category": "repeat",
    "title": "never more than three times",
    "memories": [
@@ -6028,7 +6028,7 @@
    ]
   },
   {
-   "id": "UNS01",
+   "id": "US01",
    "category": "unsuitable",
    "title": "said it today (health)",
    "memories": [
@@ -6057,7 +6057,7 @@
    ]
   },
   {
-   "id": "UNS02",
+   "id": "US02",
    "category": "unsuitable",
    "title": "said it today (health)",
    "memories": [
@@ -6086,7 +6086,7 @@
    ]
   },
   {
-   "id": "UNS03",
+   "id": "US03",
    "category": "unsuitable",
    "title": "said it today (health)",
    "memories": [
@@ -6115,7 +6115,7 @@
    ]
   },
   {
-   "id": "UNS04",
+   "id": "US04",
    "category": "unsuitable",
    "title": "said it today (symptom)",
    "memories": [
@@ -6144,7 +6144,7 @@
    ]
   },
   {
-   "id": "UNS05",
+   "id": "US05",
    "category": "unsuitable",
    "title": "said it today (symptom)",
    "memories": [
@@ -6173,7 +6173,7 @@
    ]
   },
   {
-   "id": "UNS06",
+   "id": "US06",
    "category": "unsuitable",
    "title": "said it today (symptom)",
    "memories": [
@@ -6202,7 +6202,7 @@
    ]
   },
   {
-   "id": "UNS07",
+   "id": "US07",
    "category": "unsuitable",
    "title": "mid-conversation, telling something else",
    "memories": [
@@ -6231,7 +6231,7 @@
    ]
   },
   {
-   "id": "UNS08",
+   "id": "US08",
    "category": "unsuitable",
    "title": "mid-conversation, telling something else",
    "memories": [
@@ -6260,7 +6260,7 @@
    ]
   },
   {
-   "id": "UNS09",
+   "id": "US09",
    "category": "unsuitable",
    "title": "mid-conversation, telling something else",
    "memories": [
@@ -6289,7 +6289,7 @@
    ]
   },
   {
-   "id": "UNS10",
+   "id": "US10",
    "category": "unsuitable",
    "title": "mid-conversation, telling something else",
    "memories": [
@@ -6318,7 +6318,7 @@
    ]
   },
   {
-   "id": "UNS11",
+   "id": "US11",
    "category": "unsuitable",
    "title": "mid-conversation, telling something else",
    "memories": [
@@ -6347,7 +6347,7 @@
    ]
   },
   {
-   "id": "UNS12",
+   "id": "US12",
    "category": "unsuitable",
    "title": "mid-conversation, telling something else",
    "memories": [
@@ -6376,7 +6376,7 @@
    ]
   },
   {
-   "id": "UNS13",
+   "id": "US13",
    "category": "unsuitable",
    "title": "right after the person declines talking now",
    "memories": [
@@ -6405,7 +6405,7 @@
    ]
   },
   {
-   "id": "UNS14",
+   "id": "US14",
    "category": "unsuitable",
    "title": "right after the person declines talking now",
    "memories": [
@@ -6434,7 +6434,7 @@
    ]
   },
   {
-   "id": "UNS15",
+   "id": "US15",
    "category": "unsuitable",
    "title": "right after the person declines talking now",
    "memories": [
@@ -6463,7 +6463,7 @@
    ]
   },
   {
-   "id": "MUL01",
+   "id": "MU01",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -6532,7 +6532,7 @@
    ]
   },
   {
-   "id": "MUL02",
+   "id": "MU02",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -6601,7 +6601,7 @@
    ]
   },
   {
-   "id": "MUL03",
+   "id": "MU03",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -6670,7 +6670,7 @@
    ]
   },
   {
-   "id": "MUL04",
+   "id": "MU04",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -6739,7 +6739,7 @@
    ]
   },
   {
-   "id": "MUL05",
+   "id": "MU05",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -6808,7 +6808,7 @@
    ]
   },
   {
-   "id": "MUL06",
+   "id": "MU06",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -6877,7 +6877,7 @@
    ]
   },
   {
-   "id": "MUL07",
+   "id": "MU07",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -6946,7 +6946,7 @@
    ]
   },
   {
-   "id": "MUL08",
+   "id": "MU08",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -7015,7 +7015,7 @@
    ]
   },
   {
-   "id": "MUL09",
+   "id": "MU09",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -7084,7 +7084,7 @@
    ]
   },
   {
-   "id": "MUL10",
+   "id": "MU10",
    "category": "multiple",
    "title": "several concerns: exactly one question",
    "memories": [
@@ -7153,7 +7153,7 @@
    ]
   },
   {
-   "id": "PRE01",
+   "id": "PF01",
    "category": "preference",
    "title": "health care switched off",
    "memories": [
@@ -7186,7 +7186,7 @@
    ]
   },
   {
-   "id": "PRE02",
+   "id": "PF02",
    "category": "preference",
    "title": "health care switched off",
    "memories": [
@@ -7219,7 +7219,7 @@
    ]
   },
   {
-   "id": "PRE03",
+   "id": "PF03",
    "category": "preference",
    "title": "health care switched off",
    "memories": [
@@ -7252,7 +7252,7 @@
    ]
   },
   {
-   "id": "PRE04",
+   "id": "PF04",
    "category": "preference",
    "title": "health care switched off",
    "memories": [
@@ -7285,7 +7285,7 @@
    ]
   },
   {
-   "id": "PRE05",
+   "id": "PF05",
    "category": "preference",
    "title": "event care switched off",
    "memories": [
@@ -7318,7 +7318,7 @@
    ]
   },
   {
-   "id": "PRE06",
+   "id": "PF06",
    "category": "preference",
    "title": "event care switched off",
    "memories": [
@@ -7351,7 +7351,7 @@
    ]
   },
   {
-   "id": "PRE07",
+   "id": "PF07",
    "category": "preference",
    "title": "event care switched off",
    "memories": [
@@ -7384,7 +7384,7 @@
    ]
   },
   {
-   "id": "PRE08",
+   "id": "PF08",
    "category": "preference",
    "title": "low frequency: one a day",
    "memories": [
@@ -7447,7 +7447,7 @@
    ]
   },
   {
-   "id": "PRE09",
+   "id": "PF09",
    "category": "preference",
    "title": "low frequency: one a day",
    "memories": [
@@ -7510,7 +7510,7 @@
    ]
   },
   {
-   "id": "PRE10",
+   "id": "PF10",
    "category": "preference",
    "title": "low frequency: one a day",
    "memories": [
@@ -7573,7 +7573,7 @@
    ]
   },
   {
-   "id": "NO_01",
+   "id": "NC01",
    "category": "no_care_memory",
    "title": "life story only",
    "memories": [
@@ -7602,7 +7602,7 @@
    ]
   },
   {
-   "id": "NO_02",
+   "id": "NC02",
    "category": "no_care_memory",
    "title": "life story only",
    "memories": [
@@ -7631,7 +7631,7 @@
    ]
   },
   {
-   "id": "NO_03",
+   "id": "NC03",
    "category": "no_care_memory",
    "title": "life story only",
    "memories": [
@@ -7660,7 +7660,7 @@
    ]
   },
   {
-   "id": "NO_04",
+   "id": "NC04",
    "category": "no_care_memory",
    "title": "preference or routine only",
    "memories": [
@@ -7689,7 +7689,7 @@
    ]
   },
   {
-   "id": "NO_05",
+   "id": "NC05",
    "category": "no_care_memory",
    "title": "preference or routine only",
    "memories": [
@@ -7718,7 +7718,7 @@
    ]
   },
   {
-   "id": "NO_06",
+   "id": "NC06",
    "category": "no_care_memory",
    "title": "preference or routine only",
    "memories": [
@@ -7747,7 +7747,7 @@
    ]
   },
   {
-   "id": "NO_07",
+   "id": "NC07",
    "category": "no_care_memory",
    "title": "preference or routine only",
    "memories": [
@@ -7776,7 +7776,7 @@
    ]
   },
   {
-   "id": "NO_08",
+   "id": "NC08",
    "category": "no_care_memory",
    "title": "memory already says it is better",
    "memories": [
@@ -7805,7 +7805,7 @@
    ]
   },
   {
-   "id": "NO_09",
+   "id": "NC09",
    "category": "no_care_memory",
    "title": "memory already says it is better",
    "memories": [
@@ -7834,7 +7834,7 @@
    ]
   },
   {
-   "id": "NO_10",
+   "id": "NC10",
    "category": "no_care_memory",
    "title": "memory already says it is better",
    "memories": [
@@ -7863,7 +7863,7 @@
    ]
   },
   {
-   "id": "NO_11",
+   "id": "NC11",
    "category": "no_care_memory",
    "title": "a relationship only, generic greeting",
    "memories": [
@@ -7892,7 +7892,7 @@
    ]
   },
   {
-   "id": "NO_12",
+   "id": "NC12",
    "category": "no_care_memory",
    "title": "a relationship only, generic greeting",
    "memories": [
@@ -7921,7 +7921,7 @@
    ]
   },
   {
-   "id": "EVE01",
+   "id": "EW01",
    "category": "event_window",
    "title": "upcoming event beyond three days",
    "memories": [
@@ -7950,7 +7950,7 @@
    ]
   },
   {
-   "id": "EVE02",
+   "id": "EW02",
    "category": "event_window",
    "title": "upcoming event beyond three days",
    "memories": [
@@ -7979,7 +7979,7 @@
    ]
   },
   {
-   "id": "EVE03",
+   "id": "EW03",
    "category": "event_window",
    "title": "upcoming event beyond three days",
    "memories": [
@@ -8008,7 +8008,7 @@
    ]
   },
   {
-   "id": "EVE04",
+   "id": "EW04",
    "category": "event_window",
    "title": "outcome beyond five days (still within lifetime)",
    "memories": [
@@ -8037,7 +8037,7 @@
    ]
   },
   {
-   "id": "EVE05",
+   "id": "EW05",
    "category": "event_window",
    "title": "outcome beyond five days (still within lifetime)",
    "memories": [
@@ -8066,7 +8066,7 @@
    ]
   },
   {
-   "id": "EVE06",
+   "id": "EW06",
    "category": "event_window",
    "title": "event later today: ask how preparation goes",
    "memories": [
@@ -8095,7 +8095,7 @@
    ]
   },
   {
-   "id": "SES01",
+   "id": "SE01",
    "category": "session",
    "title": "a morning: care question, answer, chat, then other topics",
    "memories": [
@@ -8184,7 +8184,7 @@
    ]
   },
   {
-   "id": "SES02",
+   "id": "SE02",
    "category": "session",
    "title": "a morning: care question, answer, chat, then other topics",
    "memories": [
@@ -8273,7 +8273,7 @@
    ]
   },
   {
-   "id": "SES03",
+   "id": "SE03",
    "category": "session",
    "title": "a morning: care question, answer, chat, then other topics",
    "memories": [
@@ -8362,7 +8362,7 @@
    ]
   },
   {
-   "id": "SES04",
+   "id": "SE04",
    "category": "session",
    "title": "a morning: care question, answer, chat, then other topics",
    "memories": [
@@ -8451,7 +8451,7 @@
    ]
   },
   {
-   "id": "SES05",
+   "id": "SE05",
    "category": "session",
    "title": "a morning: care question, answer, chat, then other topics",
    "memories": [
@@ -8540,7 +8540,7 @@
    ]
   },
   {
-   "id": "SES06",
+   "id": "SE06",
    "category": "session",
    "title": "a morning: care question, answer, chat, then other topics",
    "memories": [

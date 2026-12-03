@@ -103,8 +103,12 @@ def build() -> dict:
     S = []
     concerns = concern_pool(rng)
 
+    prefix = {"should_trigger": "ST", "should_not_trigger": "SN", "improvement": "IM", "refusal": "RF", "expired": "EX",
+              "repeat": "RP", "unsuitable": "US", "multiple": "MU", "preference": "PF", "no_care_memory": "NC",
+              "event_window": "EW", "session": "SE"}
+
     def add(category, title, memories, turns):
-        S.append({"id": f"{category[:3].upper()}{sum(1 for s in S if s['category'] == category) + 1:02d}",
+        S.append({"id": f"{prefix[category]}{sum(1 for s in S if s['category'] == category) + 1:02d}",
                   "category": category, "title": title, "memories": memories, "turns": turns})
 
     # A. should trigger on an opening (29)
@@ -301,6 +305,7 @@ def build() -> dict:
             [turn(0, "早安", expect=True), turn(2, rng.choice(IMPROVED[fam]), opening=False, expect=False, answer="improved"),
              turn(5, rng.choice(OTHER), opening=False, expect=False), turn(8, rng.choice(REQUEST), opening=False, expect=False),
              turn(45, "嗯", opening=False, expect=None), turn(DAY, "早安", expect=None)])
+    assert len({s["id"] for s in S}) == len(S), "scenario ids must be unique"
     return {"version": "carescore_ablation_v1", "clock_start": "2026-12-03T10:00:00+08:00", "source": "developer",
             "written_before_any_run": True, "scenarios": S}
 
