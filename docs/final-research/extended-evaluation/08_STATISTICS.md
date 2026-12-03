@@ -48,3 +48,5 @@
 | 圖表 | `$PY evaluation/extended/make_figures.py` | matplotlib |
 
 鎖定後重跑會被程式拒絕（結果檔已存在）；要重做請另開新的結果資料夾並在 PROTOCOL 記錄原因。LLM 呼叫（Groq、Gemini）即使設定 temperature 0 也可能每次略有不同，E4 以兩次執行量測了這個差異（一致率 98.9%）。
+
+**路徑**：已鎖定的程式（`memory_scale.py`、`rag_extended.py`、`voice_latency.py`）保留執行時的寫法，其中有本機預設路徑（語音專案的 `.env`、第一輪資料、`VoCare-rag82` worktree）；在其他電腦重現時請改用自己的路徑，並在 PROTOCOL 記錄這是路徑變更、不是邏輯變更。結果檔中的本機路徑已改寫為 `<語音模型>/`。

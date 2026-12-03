@@ -11,7 +11,7 @@ import threading
 import time
 from pathlib import Path
 
-ENV_FILE = Path(os.environ.get("VOCARE_ENV_FILE", "/Users/tiffany/Projects/語音模型/.env"))
+ENV_FILE = Path(os.environ.get("VOCARE_ENV_FILE", Path(__file__).resolve().parents[3] / ".env"))  # the voice project
 
 
 def load_keys() -> None:

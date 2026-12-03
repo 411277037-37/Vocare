@@ -1,5 +1,5 @@
 {
- "agent": "/Users/tiffany/Projects/語音模型/VoCare-extended/agent-patches/runtime",
+ "agent": "<語音模型>/VoCare-extended/agent-patches/runtime",
  "name": "demo",
  "planner_model": "openai/gpt-oss-20b",
  "dataset_sha256": "96c13262f73280204aec24cb27155a61b0f9f4c5d65a47914561aef13baf84a5",

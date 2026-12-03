@@ -124,7 +124,7 @@
 ## 6. 重現
 
 ```sh
-PY=/Users/tiffany/Projects/語音模型/.venv-companion/bin/python   # 或任一裝好 Agent 依賴的環境
+PY=<語音模型>/.venv-companion/bin/python   # 或任一裝好 Agent 依賴的環境
 HF_HUB_OFFLINE=1 $PY evaluation/extended/memory_scale.py run --work <暫存資料夾>      # 鎖定後只執行一次
 $PY evaluation/extended/memory_scale.py analyze --run docs/final-research/extended-evaluation/results/memory_scale/holdout
 HF_HUB_OFFLINE=1 $PY evaluation/extended/memory_context_diagnose.py --work <暫存資料夾> --sizes 211 1000 5000
