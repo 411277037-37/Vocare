@@ -1,0 +1,276 @@
+{
+ "valid_power": true,
+ "power": [
+  {
+   "ac_power": true,
+   "low_power_mode": false,
+   "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t55%; charging; 1:22 remaining present: true"
+  },
+  {
+   "ac_power": true,
+   "low_power_mode": false,
+   "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t72%; charging; 1:00 remaining present: true"
+  }
+ ],
+ "network_rtt_ms": {
+  "groq": 15.4,
+  "gemini": 23.2
+ },
+ "models": {
+  "cloud_stt": "gemini-3.5-transcribe",
+  "local_stt": "mlx-community/whisper-large-v3-turbo",
+  "cloud_tts": "gemini-3.8-flash-lite-tts",
+  "local_tts": "mlx-community/Kokoro-82M-bf16"
+ },
+ "cold": {
+  "retrieval_models_load_ms": 0.3,
+  "local_stt_load_ms": 346.1,
+  "cloud_stt_first_ms": 747.6,
+  "cloud_tts_first_ms": 2130.2,
+  "cloud_agent_first_ms": 1233.4,
+  "local_stt_first_ms": 340.0,
+  "local_tts_first_ms": 474.0,
+  "local_agent_first_ms": 1034.0,
+  "warmup_errors": [
+   "cloud W1: UnboundLocalError",
+   "local W1: UnboundLocalError",
+   "cloud W2: UnboundLocalError",
+   "local W2: UnboundLocalError"
+  ]
+ },
+ "paths": {
+  "cloud": {
+   "n": 60,
+   "complete_ok": 0,
+   "errors": {
+    "SynthesisError 429": 19,
+    "LLMRequestError": 1,
+    "TranscriptionError 429": 40
+   },
+   "stt_ms": {
+    "n": 20,
+    "p50": {
+     "estimate": 1166.4928335230798,
+     "lower": 1058.5829374904279,
+     "upper": 1272.5174789957236,
+     "n": 20
+    },
+    "p95": {
+     "estimate": 2006.9504042301562,
+     "lower": 1281.743809801992,
+     "upper": 2186.4962090039626,
+     "n": 20
+    },
+    "mean": 1217.4189917044714,
+    "max": 2186.4962090039626
+   },
+   "agent_ms": {
+    "n": 19,
+    "p50": {
+     "estimate": 1047.4932080251165,
+     "lower": 690.5529999639839,
+     "upper": 1369.819000014104,
+     "n": 19
+    },
+    "p95": {
+     "estimate": 2208.567654498619,
+     "lower": 1423.6687500379048,
+     "upper": 2498.8242919789627,
+     "n": 19
+    },
+    "mean": 1087.75466011445,
+    "max": 2498.8242919789627
+   },
+   "tts_first_ms": null,
+   "tts_rest_ms": null,
+   "first_audio_ms": null,
+   "complete_audio_ms": null,
+   "cer_mean": 0.21831014080006014,
+   "cer_s2t_mean": 0.21831014080006014,
+   "stt_failures": 40,
+   "by_length_first_audio_p50": {
+    "short": null,
+    "medium": null,
+    "long": null
+   },
+   "by_task_first_audio_p50": {
+    "chat": null,
+    "memory": null,
+    "reminder": null,
+    "health": null,
+    "info": null
+   },
+   "by_task_agent_p50": {
+    "chat": 1122.3563749808818,
+    "memory": 1052.6321040233597,
+    "reminder": 346.3849580148235,
+    "health": 1346.3084585091565,
+    "info": 1423.6687500379048
+   }
+  },
+  "local": {
+   "n": 60,
+   "complete_ok": 59,
+   "errors": {
+    "EmptyReplyError": 1
+   },
+   "stt_ms": {
+    "n": 60,
+    "p50": {
+     "estimate": 308.8214580202475,
+     "lower": 285.39920900948346,
+     "upper": 324.79729200713336,
+     "n": 60
+    },
+    "p95": {
+     "estimate": 399.59445242711803,
+     "lower": 368.483424981241,
+     "upper": 433.68181842088194,
+     "n": 60
+    },
+    "mean": 316.2349770514993,
+    "max": 561.1406669486314
+   },
+   "agent_ms": {
+    "n": 59,
+    "p50": {
+     "estimate": 1096.9206659938209,
+     "lower": 1047.6000419585034,
+     "upper": 1242.939833959099,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 2336.156158312223,
+     "lower": 1594.9065419845283,
+     "upper": 3005.6626672972648,
+     "n": 59
+    },
+    "mean": 1244.3209795421385,
+    "max": 7415.135791990906
+   },
+   "tts_first_ms": {
+    "n": 59,
+    "p50": {
+     "estimate": 283.6608749930747,
+     "lower": 223.86754100443795,
+     "upper": 343.2623750413768,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 737.3684006044639,
+     "lower": 627.0965497416909,
+     "upper": 846.9019705604293,
+     "n": 59
+    },
+    "mean": 354.83716524075874,
+    "max": 892.249708995223
+   },
+   "tts_rest_ms": {
+    "n": 59,
+    "p50": {
+     "estimate": 103.31316699739546,
+     "lower": 0.0,
+     "upper": 121.23991700354964,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 1237.604549684329,
+     "lower": 266.0979664418845,
+     "upper": 1382.0311165996811,
+     "n": 59
+    },
+    "mean": 191.91866872784823,
+    "max": 1628.1450410024263
+   },
+   "first_audio_ms": {
+    "n": 59,
+    "p50": {
+     "estimate": 1717.9969999706373,
+     "lower": 1547.5430009537376,
+     "upper": 1840.596791007556,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 3013.406128081259,
+     "lower": 2539.5920297887624,
+     "upper": 3790.600287861861,
+     "n": 59
+    },
+    "mean": 1914.8064491238397,
+    "max": 8237.439499935135
+   },
+   "complete_audio_ms": {
+    "n": 59,
+    "p50": {
+     "estimate": 1763.5439169825986,
+     "lower": 1646.012416051235,
+     "upper": 1976.0993749951012,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 3785.056249750774,
+     "lower": 3007.4580751825115,
+     "upper": 5009.553841926363,
+     "n": 59
+    },
+    "mean": 2106.725117851688,
+    "max": 9262.677540944424
+   },
+   "cer_mean": 0.3560530450609501,
+   "cer_s2t_mean": 0.16125727321469732,
+   "stt_failures": 0,
+   "by_length_first_audio_p50": {
+    "short": 1547.5128339894582,
+    "medium": 1806.4344165031798,
+    "long": 1901.5183750307187
+   },
+   "by_task_first_audio_p50": {
+    "chat": 1871.0575830191374,
+    "memory": 1600.4950004862621,
+    "reminder": 1163.9297089714091,
+    "health": 2370.6980410788674,
+    "info": 1656.464874977246
+   },
+   "by_task_agent_p50": {
+    "chat": 1160.9438744781073,
+    "memory": 1125.4385000211187,
+    "reminder": 380.65191652276553,
+    "health": 1425.2457705151755,
+    "info": 1096.9206659938209
+   }
+  }
+ },
+ "paired_stt_local_minus_cloud": {
+  "mean": -912.8097167122178,
+  "sd": 363.24582368803294,
+  "n": 20,
+  "lower": -1082.8139952700874,
+  "upper": -742.8054381543483,
+  "method": "t 95% CI",
+  "d_z": -2.512925564964424,
+  "wilcoxon_p": 1.9073486328125e-06,
+  "wins": 0,
+  "ties": 0,
+  "losses": 20
+ },
+ "paired_cer_s2t_local_minus_cloud": {
+  "mean": -0.05984467817129108,
+  "sd": 0.21967718013432286,
+  "n": 20,
+  "lower": -0.16265676323585795,
+  "upper": 0.0429674068932758,
+  "method": "t 95% CI",
+  "d_z": -0.2724210049250391,
+  "wilcoxon_p": 0.44126813332892967,
+  "wins": 4,
+  "ties": 11,
+  "losses": 5
+ },
+ "routes": {
+  "chat": 39,
+  "health_state": 2,
+  "action": 13,
+  "health_education": 5,
+  "null": 1
+ }
+}

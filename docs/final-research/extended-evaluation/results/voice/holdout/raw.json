@@ -1,0 +1,1925 @@
+{
+ "run_at": "2026-12-03T11:59:22+08:00",
+ "power_before": {
+  "ac_power": true,
+  "low_power_mode": false,
+  "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t55%; charging; 1:22 remaining present: true"
+ },
+ "power_after": {
+  "ac_power": true,
+  "low_power_mode": false,
+  "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t72%; charging; 1:00 remaining present: true"
+ },
+ "valid": true,
+ "network_rtt_ms": {
+  "groq": 15.4,
+  "gemini": 23.2
+ },
+ "models": {
+  "cloud_stt": "gemini-3.5-transcribe",
+  "local_stt": "mlx-community/whisper-large-v3-turbo",
+  "cloud_tts": "gemini-3.8-flash-lite-tts",
+  "local_tts": "mlx-community/Kokoro-82M-bf16"
+ },
+ "cold": {
+  "retrieval_models_load_ms": 0.3,
+  "local_stt_load_ms": 346.1,
+  "cloud_stt_first_ms": 747.6,
+  "cloud_tts_first_ms": 2130.2,
+  "cloud_agent_first_ms": 1233.4,
+  "local_stt_first_ms": 340.0,
+  "local_tts_first_ms": 474.0,
+  "local_agent_first_ms": 1034.0,
+  "warmup_errors": [
+   "cloud W1: UnboundLocalError",
+   "local W1: UnboundLocalError",
+   "cloud W2: UnboundLocalError",
+   "local W2: UnboundLocalError"
+  ]
+ },
+ "rows": [
+  {
+   "id": "V04",
+   "task": "chat",
+   "length": "short",
+   "text": "你在嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 0.96,
+   "order": 0,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1143.3322500088252,
+     "transcript": "你在哪？",
+     "cer": 0.3333333333333333,
+     "cer_s2t": 0.3333333333333333,
+     "agent_ms": 1033.46954198787,
+     "reply": "我在這裡陪你聊天，隨時都在。你今天有什麼想聊的嗎？",
+     "route": "chat",
+     "tts_first_ms": 2539.33749999851,
+     "first_audio_ms": 4716.139291995205,
+     "tts_rest_ms": 0.0,
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 262.35433301189914,
+     "transcript": "你在哪",
+     "cer": 0.3333333333333333,
+     "cer_s2t": 0.3333333333333333,
+     "agent_ms": 2503.289832966402,
+     "reply": "我在這裡，隨時準備聽你說話。你今天過得怎麼樣？",
+     "route": "chat",
+     "tts_first_ms": 223.86754100443795,
+     "first_audio_ms": 2989.5117069827393,
+     "tts_rest_ms": 90.88633296778426,
+     "complete_audio_ms": 3080.3980399505235,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V08",
+   "task": "chat",
+   "length": "medium",
+   "text": "最近在看一齣很好笑的連續劇。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 3.1,
+   "order": 1,
+   "paths": {
+    "local": {
+     "stt_ms": 249.41987497732043,
+     "transcript": "最近在看一出很好笑的连世剧",
+     "cer": 0.3076923076923077,
+     "cer_s2t": 0.15384615384615385,
+     "agent_ms": 1160.3909579571337,
+     "reply": "聽起來真的很開心！那部連世劇的哪個段落最讓你笑到停不下來？",
+     "route": "chat",
+     "tts_first_ms": 130.83187502343208,
+     "first_audio_ms": 1540.6427079578862,
+     "tts_rest_ms": 162.72962500806898,
+     "complete_audio_ms": 1703.3723329659551,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 2186.4962090039626,
+     "transcript": "我現在在看一部很好笑的連續劇。",
+     "cer": 0.3076923076923077,
+     "cer_s2t": 0.3076923076923077,
+     "agent_ms": 1113.2061670068651,
+     "reply": "聽起來很開心！那部連續劇是什麼名字？",
+     "route": "chat",
+     "tts_first_ms": 2125.5412090104073,
+     "first_audio_ms": 5425.243585021235,
+     "tts_rest_ms": 0.0,
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V14",
+   "task": "memory",
+   "length": "short",
+   "text": "我女兒住哪裡？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 1.45,
+   "order": 2,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1147.1145420218818,
+     "transcript": "我女兒就那裡。",
+     "cer": 0.3333333333333333,
+     "cer_s2t": 0.3333333333333333,
+     "agent_ms": 2176.316917000804,
+     "reply": "聽起來她最喜歡哪個角色呢？",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 257.02799996361136,
+     "transcript": "我妹儿就哪里",
+     "cer": 0.6666666666666666,
+     "cer_s2t": 0.3333333333333333,
+     "agent_ms": 953.572999977041,
+     "reply": "你妹兒說的那句話聽起來挺有趣的！能跟我說說她說了什麼嗎？",
+     "route": "chat",
+     "tts_first_ms": 308.84341697674245,
+     "first_audio_ms": 1519.4444169173948,
+     "tts_rest_ms": 109.47220801608637,
+     "complete_audio_ms": 1628.9166249334812,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V48",
+   "task": "health",
+   "length": "long",
+   "text": "我最近記性好像變差了，常常忘記東西放在哪裡，這樣是不是失智的前兆？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 6.4,
+   "order": 3,
+   "paths": {
+    "local": {
+     "stt_ms": 306.3444590079598,
+     "transcript": "我最近记性好像变差了,常常忘记东西放在哪里,这样是不是失质的钱照。",
+     "cer": 0.3333333333333333,
+     "cer_s2t": 0.1,
+     "agent_ms": 676.5510830446146,
+     "reply": "記性有時候會跟心情、忙碌或睡眠有關，這種感覺真的挺常見的。你覺得是在哪些時候最容易忘東西？或者有什麼小習慣你想跟我分享？",
+     "route": "health_state",
+     "tts_first_ms": 441.9282500166446,
+     "first_audio_ms": 1424.823792069219,
+     "tts_rest_ms": 237.8140830551274,
+     "complete_audio_ms": 1662.6378751243465,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 1055.882874992676,
+     "transcript": "我最近記性好像變差了，常常忘記東西放在哪裡，這樣是不是失智的前兆？",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 909.7344580222853,
+     "reply": "我聽到你對記憶的擔心，這確實會讓人感到有點煩躁。你剛剛提到最近常忘記東西放在哪裡，想不想多聊聊這種情況？或者你想分享一下平時怎麼記錄東西的方式？",
+     "route": "health_state",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V30",
+   "task": "reminder",
+   "length": "medium",
+   "text": "下午三點提醒我去接孫子。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 2.73,
+   "order": 4,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1001.028916973155,
+     "transcript": "下午三點你陪我去接孫子。",
+     "cer": 0.18181818181818182,
+     "cer_s2t": 0.18181818181818182,
+     "agent_ms": 340.8130000461824,
+     "reply": "這句話聽起來是在問問題，所以我沒有建立提醒。如果要我提醒你，可以說「明天早上八點提醒我吃藥」。",
+     "route": "action",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 275.1132909907028,
+     "transcript": "下午三點你請我去接孫子",
+     "cer": 0.18181818181818182,
+     "cer_s2t": 0.18181818181818182,
+     "agent_ms": 546.7702919850126,
+     "reply": "這句話聽起來是在問問題，所以我沒有建立提醒。如果要我提醒你，可以說「明天早上八點提醒我吃藥」。",
+     "route": "action",
+     "tts_first_ms": 335.04658396122977,
+     "first_audio_ms": 1156.9301669369452,
+     "tts_rest_ms": 176.94283300079405,
+     "complete_audio_ms": 1333.8729999377392,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V37",
+   "task": "health",
+   "length": "short",
+   "text": "失眠怎麼辦？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.41,
+   "order": 5,
+   "paths": {
+    "local": {
+     "stt_ms": 240.21083395928144,
+     "transcript": "十年怎么办?",
+     "cer": 0.8,
+     "cer_s2t": 0.4,
+     "agent_ms": 1286.2537080072798,
+     "reply": "你是想聊聊十年後的計畫或是別的東西嗎？",
+     "route": "chat",
+     "tts_first_ms": 191.53245800407603,
+     "first_audio_ms": 1717.9969999706373,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1717.9969999706373,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 1185.8711250242777,
+     "transcript": "十年怎麼辦？",
+     "cer": 0.4,
+     "cer_s2t": 0.4,
+     "agent_ms": 2498.8242919789627,
+     "reply": "「十年」這個時間長短讓你有點想了解。你最近在想什麼關於未來的事嗎？",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V22",
+   "task": "memory",
+   "length": "long",
+   "text": "我上次跟你說過下禮拜要去醫院回診，是禮拜幾、幾點，你可以再提醒我一次嗎？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 7.02,
+   "order": 6,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1589.5109580014832,
+     "transcript": "我上次跟你說過下禮拜要去醫院複診，是禮拜几几點？你可以再提醒我一次嗎？",
+     "cer": 0.09375,
+     "cer_s2t": 0.09375,
+     "ok": false,
+     "error": "LLMRequestError: Groq request failed: Tool choice is none, but model called a tool"
+    },
+    "local": {
+     "stt_ms": 328.69779196335,
+     "transcript": "我上次跟你说过下礼拜要去医院回诊,是礼拜几点,你可以再提醒我一次吗?",
+     "cer": 0.3125,
+     "cer_s2t": 0.03125,
+     "agent_ms": 354.7361250384711,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 365.47462502494454,
+     "first_audio_ms": 1048.9085420267656,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1048.9085420267656,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V16",
+   "task": "memory",
+   "length": "short",
+   "text": "我生日是哪天？",
+   "voice": "Meijia",
+   "seconds": 1.39,
+   "order": 7,
+   "paths": {
+    "local": {
+     "stt_ms": 241.43749999348074,
+     "transcript": "我生日是哪天?",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1067.363167006988,
+     "reply": "抱歉，我沒有收到你之前提到的生日資訊，無法告訴你是哪天。",
+     "route": "chat",
+     "tts_first_ms": 243.92849998548627,
+     "first_audio_ms": 1552.729166985955,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1552.729166985955,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 906.3961249776185,
+     "transcript": "我生日是哪天？",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 820.4761660308577,
+     "reply": "抱歉，我這邊沒有你的生日資訊。需要我幫你記錄或提醒嗎？",
+     "route": "health_state",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V32",
+   "task": "reminder",
+   "length": "medium",
+   "text": "禮拜六早上提醒我去市場。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 2.56,
+   "order": 8,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1997.5006250315346,
+     "transcript": "你每天早上提醒我去市場。",
+     "cer": 0.2727272727272727,
+     "cer_s2t": 0.2727272727272727,
+     "agent_ms": 338.7815000023693,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 283.7625829852186,
+     "transcript": "星期六招商提醒我去市场",
+     "cer": 0.45454545454545453,
+     "cer_s2t": 0.36363636363636365,
+     "agent_ms": 367.5631250371225,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 606.5417089848779,
+     "first_audio_ms": 1257.867417007219,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1257.867417007219,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V31",
+   "task": "reminder",
+   "length": "medium",
+   "text": "每天晚上九點提醒我量血壓。",
+   "voice": "Meijia",
+   "seconds": 2.78,
+   "order": 9,
+   "paths": {
+    "local": {
+     "stt_ms": 261.40729105100036,
+     "transcript": "每天晚上九点提醒我凉血压。",
+     "cer": 0.25,
+     "cer_s2t": 0.08333333333333333,
+     "agent_ms": 337.1393749839626,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 257.9507500049658,
+     "first_audio_ms": 856.4974160399288,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 856.4974160399288,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 755.7780420174822,
+     "transcript": "每天晚上 9 點提醒我量血壓。",
+     "cer": 0.08333333333333333,
+     "cer_s2t": 0.08333333333333333,
+     "agent_ms": 392.2503750072792,
+     "reply": "好的，已經幫你設定重複提醒：每天晚上 9:00，量血壓。第一次是今天（12月3日）。",
+     "route": "action",
+     "tts_first_ms": 2695.4204170033336,
+     "first_audio_ms": 3843.448834028095,
+     "tts_rest_ms": 0.0,
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V40",
+   "task": "health",
+   "length": "short",
+   "text": "便秘怎麼辦？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.34,
+   "order": 10,
+   "paths": {
+    "cloud": {
+     "stt_ms": 856.00108304061,
+     "transcript": "admin",
+     "cer": 1.0,
+     "cer_s2t": 1.0,
+     "agent_ms": 1047.4932080251165,
+     "reply": "抱歉，我無法處理這個請求。",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 268.7647920101881,
+     "transcript": "便宜怎么办",
+     "cer": 0.6,
+     "cer_s2t": 0.2,
+     "agent_ms": 1932.6604999951087,
+     "reply": "「便宜」的東西怎麼處理，取決於你想怎麼用。你想把它們收藏起來，還是想找機會轉賣？",
+     "route": "chat",
+     "tts_first_ms": 612.1161250048317,
+     "first_audio_ms": 2813.5414170101285,
+     "tts_rest_ms": 175.79512496013194,
+     "complete_audio_ms": 2989.3365419702604,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V27",
+   "task": "reminder",
+   "length": "short",
+   "text": "取消提醒。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.38,
+   "order": 11,
+   "paths": {
+    "local": {
+     "stt_ms": 301.04970798129216,
+     "transcript": "取消提醒。",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 489.9644170072861,
+     "reply": "目前沒有可以取消的提醒。",
+     "route": "action",
+     "tts_first_ms": 131.40750001184642,
+     "first_audio_ms": 922.4216250004247,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 922.4216250004247,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 1080.845666991081,
+     "transcript": "學校提醒。",
+     "cer": 0.5,
+     "cer_s2t": 0.5,
+     "agent_ms": 346.3849580148235,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V07",
+   "task": "chat",
+   "length": "medium",
+   "text": "孫子下午要來看我，我好開心。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 3.15,
+   "order": 12,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1273.1674580136314,
+     "transcript": "孫子下午要來看我，我好開心。",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1122.3563749808818,
+     "reply": "孫子下午要來看你，聽起來真的很開心！你打算怎麼安排這段時間呢？",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 378.9779170183465,
+     "transcript": "孙恩这下午要来看我,我好开心。",
+     "cer": 0.4166666666666667,
+     "cer_s2t": 0.16666666666666666,
+     "agent_ms": 1161.496790999081,
+     "reply": "听起來你很期待孫恩的到來！他會在下午几點過來呢？",
+     "route": "chat",
+     "tts_first_ms": 636.8208750500344,
+     "first_audio_ms": 2177.295583067462,
+     "tts_rest_ms": 119.08137501450256,
+     "complete_audio_ms": 2296.3769580819644,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V05",
+   "task": "chat",
+   "length": "medium",
+   "text": "今天天氣很好，我想出去走走。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 3.39,
+   "order": 13,
+   "paths": {
+    "local": {
+     "stt_ms": 333.2736670272425,
+     "transcript": "今天天气很好,我想出去走走。",
+     "cer": 0.08333333333333333,
+     "cer_s2t": 0.0,
+     "agent_ms": 1015.9582500346005,
+     "reply": "聽起來今天的天氣很適合走走，你想出去走走嗎？",
+     "route": "chat",
+     "tts_first_ms": 395.45908296713606,
+     "first_audio_ms": 1744.691000028979,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1744.691000028979,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V23",
+   "task": "memory",
+   "length": "long",
+   "text": "我記得我跟你說過我對一種藥過敏，可是我現在想不起來是哪一種了，你知道嗎？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 6.46,
+   "order": 14,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1271.867499977816,
+     "transcript": "我記得我跟你說過我對一種藥過敏，可是我現在想不起來是哪一種了，你知道嗎？",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 690.5529999639839,
+     "reply": "抱歉，我目前沒有記錄你對哪種藥物過敏。你可以再告訴我是哪一種藥，或需要我幫你記錄下來嗎？",
+     "route": "health_state",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 345.67937499377877,
+     "transcript": "我记得我跟你说过我对疫中要过敏,可是我现在想不起来是哪一种了,你知道吗?",
+     "cer": 0.36363636363636365,
+     "cer_s2t": 0.09090909090909091,
+     "agent_ms": 7415.135791990906,
+     "reply": "目前的衛教資料沒有這個問題的資訊，我先不回答，免得說錯。\n我可以回答的主題有：高血壓、糖尿病和低血糖、腎臟保健、中風預防、骨質疏鬆、用藥安全、中風和心臟警訊、中暑急救、跌倒預防、失眠、吞嚥和營養、運動和肌力、情緒和憂鬱、失智症、天熱和天冷保健、長照服務、長者量六力。\n可以把病名或症狀說完整再問一次，例如「長輩頭暈要注意什麼？」。身體不舒服的話，請問醫師或藥師。",
+     "route": "health_education",
+     "tts_first_ms": 476.6243329504505,
+     "first_audio_ms": 8237.439499935135,
+     "tts_rest_ms": 1025.2380410092883,
+     "complete_audio_ms": 9262.677540944424,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V11",
+   "task": "chat",
+   "length": "long",
+   "text": "隔壁鄰居送我一袋自己種的芭樂，我想做成果汁，可是不知道要怎麼弄比較好喝。",
+   "voice": "Meijia",
+   "seconds": 7.52,
+   "order": 15,
+   "paths": {
+    "local": {
+     "stt_ms": 561.1406669486314,
+     "transcript": "隔壁邻居送我一袋自己种的芭乐,我想做成果汁,可是不知道要怎么弄比较好喝。",
+     "cer": 0.15151515151515152,
+     "cer_s2t": 0.0,
+     "agent_ms": 2208.9164170320146,
+     "reply": "隔壁鄰居送給你的芭樂，聽起來真的很貼心。先把芭樂切成小塊，放進攪拌機打碎，再倒進杯子裡。你平時喜歡加什麼配料嗎？",
+     "route": "chat",
+     "tts_first_ms": 193.13625001814216,
+     "first_audio_ms": 2963.193333998788,
+     "tts_rest_ms": 269.5896250079386,
+     "complete_audio_ms": 3232.7829590067267,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 1280.9470409993082,
+     "transcript": "隔壁鄰居送我一袋自己種的芭樂，我想做成果汁，可是不知道要怎麼弄比較好喝。",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1700.9703330113553,
+     "reply": "鄰居送的芭樂真是太貼心了！先把芭樂切成小塊，去皮去籽，放進攪拌機或榨汁機打碎。你可以加點冰塊、少許檸檬汁或蜂蜜調味，這樣酸甜適中、口感更清爽。最後倒進杯子，撒點薄荷葉或薄薄一撮鹽都能提升風味。試試看吧！如果想加點其他水果（像是鳳梨或橙子），也很不錯。",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V38",
+   "task": "health",
+   "length": "short",
+   "text": "血壓多少算高？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 1.71,
+   "order": 16,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1061.2829999881797,
+     "transcript": "需要多少蒜糕？",
+     "cer": 0.6666666666666666,
+     "cer_s2t": 0.6666666666666666,
+     "agent_ms": 1645.1237089931965,
+     "reply": "要做什麼料理呢？如果是要配菜或佐餐，通常每人一塊（約 30–40 克）就夠了。",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 303.59599995426834,
+     "transcript": "加多少蒜糕",
+     "cer": 0.6666666666666666,
+     "cer_s2t": 0.6666666666666666,
+     "agent_ms": 1531.646208022721,
+     "reply": "如果你想加點蒜味，可以先把一瓣蒜頭剁碎，放進攪拌機一起打。大約 1/4 至 1/2 瓣蒜就夠，根據你喜歡的濃淡調整。試試看，感覺如何？",
+     "route": "chat",
+     "tts_first_ms": 841.8633329565637,
+     "first_audio_ms": 2677.105540933553,
+     "tts_rest_ms": 283.8561669923365,
+     "complete_audio_ms": 2960.9617079258896,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V47",
+   "task": "health",
+   "length": "long",
+   "text": "我家浴室地板很滑，我很怕洗澡的時候跌倒，有什麼方法可以讓浴室比較安全？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 6.89,
+   "order": 17,
+   "paths": {
+    "local": {
+     "stt_ms": 417.0727500459179,
+     "transcript": "我家浴室地板很滑,我很怕洗澡的时候跌澡,有什么方法可以让浴室比较安全?",
+     "cer": 0.15625,
+     "cer_s2t": 0.03125,
+     "agent_ms": 1314.5959160174243,
+     "reply": "浴室地板滑倒確實容易受傷，這裡有幾個簡單的做法可以讓浴室更安全：第一，防滑墊：在洗澡區或淋浴間底部放一塊防滑墊，材質最好是帶有凹凸紋理的，能增加摩擦力。第二，防滑貼紙或貼布：可以貼在地板的角落或邊緣，特別是濕滑時更顯效果。第三，保持乾燥：洗完澡後用拖把或吸水毛巾把地面擦乾，避免長時間濕滑。第四，使用扶手：如果浴缸或淋浴間有扶手，確保它們固定牢靠，走動時可以抓住。你現在的浴室裡，哪一個方法最方便先試試看呢？",
+     "route": "chat",
+     "tts_first_ms": 625.8153330418281,
+     "first_audio_ms": 2357.4839991051704,
+     "tts_rest_ms": 813.0678749876097,
+     "complete_audio_ms": 3170.55187409278,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V51",
+   "task": "info",
+   "length": "short",
+   "text": "今天星期幾？",
+   "voice": "Meijia",
+   "seconds": 1.25,
+   "order": 18,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1268.8152500195429,
+     "transcript": "今天星期幾？",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1423.6687500379048,
+     "reply": "今天是 2026 年 12 月 3 日，星期四。",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 324.3575830128975,
+     "transcript": "今天星期几",
+     "cer": 0.2,
+     "cer_s2t": 0.0,
+     "agent_ms": 1140.1867920067161,
+     "reply": "抱歉，我目前無法查詢今天是哪一天。",
+     "route": "chat",
+     "tts_first_ms": 182.41887498879805,
+     "first_audio_ms": 1646.9632500084117,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1646.9632500084117,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V21",
+   "task": "memory",
+   "length": "long",
+   "text": "你記不記得我之前跟你說過，我年輕時候在哪裡當兵，那時候發生過什麼有趣的事？",
+   "voice": "Meijia",
+   "seconds": 7.87,
+   "order": 19,
+   "paths": {
+    "local": {
+     "stt_ms": 311.261541035492,
+     "transcript": "你记不记得我之前跟你说过,我年轻时候在哪里当兵,那时候发生过什么有趣的事?",
+     "cer": 0.35294117647058826,
+     "cer_s2t": 0.0,
+     "agent_ms": 1242.939833959099,
+     "reply": "抱歉，我現在沒有記錄你之前提到的在軍隊的經歷。",
+     "route": "chat",
+     "tts_first_ms": 214.00258300127462,
+     "first_audio_ms": 1768.2039579958655,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1768.2039579958655,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V43",
+   "task": "health",
+   "length": "medium",
+   "text": "膝蓋痛還可以去散步嗎？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.33,
+   "order": 20,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 316.2434999831021,
+     "transcript": "膝盖中还可以去胜部吗",
+     "cer": 0.6,
+     "cer_s2t": 0.3,
+     "agent_ms": 1594.9065419845283,
+     "reply": "我不是醫療專家，無法就膝蓋手術給出建議。若有相關疑問，建議諮詢醫師或專業醫療人員。",
+     "route": "chat",
+     "tts_first_ms": 598.00316701876,
+     "first_audio_ms": 2509.1532089863904,
+     "tts_rest_ms": 186.2079169950448,
+     "complete_audio_ms": 2695.361125981435,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V49",
+   "task": "info",
+   "length": "short",
+   "text": "現在幾點？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 1.37,
+   "order": 21,
+   "paths": {
+    "local": {
+     "stt_ms": 305.90716702863574,
+     "transcript": "現在幾年",
+     "cer": 0.25,
+     "cer_s2t": 0.25,
+     "agent_ms": 1081.1380000086501,
+     "reply": "抱歉，我目前無法查詢或提供年份資訊。",
+     "route": "chat",
+     "tts_first_ms": 238.36083296919242,
+     "first_audio_ms": 1625.4060000064783,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1625.4060000064783,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V33",
+   "task": "reminder",
+   "length": "long",
+   "text": "下禮拜二早上九點我要去醫院回診，請你前一天晚上先提醒我準備健保卡和藥袋。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 7.61,
+   "order": 22,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 358.88495901599526,
+     "transcript": "下礼拜二早上九点我要去医院回诊,请你前一天晚上先提醒我准备健保好或要带。",
+     "cer": 0.3235294117647059,
+     "cer_s2t": 0.11764705882352941,
+     "agent_ms": 363.77491703024134,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 515.861332998611,
+     "first_audio_ms": 1238.5212090448476,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1238.5212090448476,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V19",
+   "task": "memory",
+   "length": "medium",
+   "text": "我以前是做什麼工作的？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 2.21,
+   "order": 23,
+   "paths": {
+    "local": {
+     "stt_ms": 250.59337500715628,
+     "transcript": "我以前是做什么工作的",
+     "cer": 0.1,
+     "cer_s2t": 0.0,
+     "agent_ms": 1369.4702499778941,
+     "reply": "你之前從事什麼工作呢？",
+     "route": "chat",
+     "tts_first_ms": 153.3444169908762,
+     "first_audio_ms": 1773.4080419759266,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1773.4080419759266,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V01",
+   "task": "chat",
+   "length": "short",
+   "text": "早安。",
+   "voice": "Meijia",
+   "seconds": 0.55,
+   "order": 24,
+   "paths": {
+    "cloud": {
+     "stt_ms": 742.1815829584375,
+     "transcript": "早安。",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1369.819000014104,
+     "reply": "早安！今天的心情怎麼樣？",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 280.36141698248684,
+     "transcript": "早安",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 983.5207089781761,
+     "reply": "早安！今天過得怎麼樣？",
+     "route": "chat",
+     "tts_first_ms": 283.6608749930747,
+     "first_audio_ms": 1547.5430009537376,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1547.5430009537376,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V42",
+   "task": "health",
+   "length": "medium",
+   "text": "長輩一天要喝多少水才夠？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 2.58,
+   "order": 25,
+   "paths": {
+    "local": {
+     "stt_ms": 285.5575840221718,
+     "transcript": "张备一天要喝多少水才够",
+     "cer": 0.2727272727272727,
+     "cer_s2t": 0.18181818181818182,
+     "agent_ms": 1032.6580829569139,
+     "reply": "目前的衛教資料沒有這個問題的資訊，我先不回答，免得說錯。\n我可以回答的主題有：高血壓、糖尿病和低血糖、腎臟保健、中風預防、骨質疏鬆、用藥安全、中風和心臟警訊、中暑急救、跌倒預防、失眠、吞嚥和營養、運動和肌力、情緒和憂鬱、失智症、天熱和天冷保健、長照服務、長者量六力。\n可以把病名或症狀說完整再問一次，例如「長輩頭暈要注意什麼？」。身體不舒服的話，請問醫師或藥師。",
+     "route": "health_education",
+     "tts_first_ms": 638.6275000404567,
+     "first_audio_ms": 1956.8431670195423,
+     "tts_rest_ms": 1354.6851249993779,
+     "complete_audio_ms": 3311.52829201892,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V02",
+   "task": "chat",
+   "length": "short",
+   "text": "我回來了。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.13,
+   "order": 26,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 324.79729200713336,
+     "transcript": "我回來了",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1088.1645000190474,
+     "reply": "歡迎回來！今天過得怎麼樣？",
+     "route": "chat",
+     "tts_first_ms": 108.32854104228318,
+     "first_audio_ms": 1521.290333068464,
+     "tts_rest_ms": 86.7997920140624,
+     "complete_audio_ms": 1608.0901250825264,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V15",
+   "task": "memory",
+   "length": "short",
+   "text": "我養的狗叫什麼？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.6,
+   "order": 27,
+   "paths": {
+    "local": {
+     "stt_ms": 259.69116599299014,
+     "transcript": "我要认课叫什么",
+     "cer": 0.5714285714285714,
+     "cer_s2t": 0.42857142857142855,
+     "agent_ms": 1089.8283330025151,
+     "reply": "你想報名的課程是什麼？",
+     "route": "chat",
+     "tts_first_ms": 151.2465410050936,
+     "first_audio_ms": 1500.7660400005989,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1500.7660400005989,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V17",
+   "task": "memory",
+   "length": "medium",
+   "text": "我上次說我最喜歡吃什麼水果？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 2.86,
+   "order": 28,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 315.9472909756005,
+     "transcript": "我上次说我最喜欢吃什么水果。",
+     "cer": 0.23076923076923078,
+     "cer_s2t": 0.0,
+     "agent_ms": 1237.26500000339,
+     "reply": "我目前沒有記錄到你之前提過最喜歡吃哪種水果。你可以再跟我說一下嗎？",
+     "route": "chat",
+     "tts_first_ms": 298.575000022538,
+     "first_audio_ms": 1851.7872910015285,
+     "tts_rest_ms": 103.31316699739546,
+     "complete_audio_ms": 1955.100457998924,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V25",
+   "task": "reminder",
+   "length": "short",
+   "text": "提醒我吃藥。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.41,
+   "order": 29,
+   "paths": {
+    "local": {
+     "stt_ms": 264.2482909723185,
+     "transcript": "你嫌我缺咬。",
+     "cer": 0.8,
+     "cer_s2t": 0.8,
+     "agent_ms": 1047.6000419585034,
+     "reply": "我不太明白你想說什麼，能再說一次嗎？",
+     "route": "chat",
+     "tts_first_ms": 188.9818329946138,
+     "first_audio_ms": 1500.8301659254357,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1500.8301659254357,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V13",
+   "task": "memory",
+   "length": "short",
+   "text": "我喜歡喝什麼？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 1.58,
+   "order": 30,
+   "paths": {
+    "cloud": {
+     "stt_ms": 1247.4771669949405,
+     "transcript": "我喜歡喝什麼？",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 1284.7880420158617,
+     "reply": "你最近最喜歡喝什麼飲料呢？",
+     "route": "chat",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    },
+    "local": {
+     "stt_ms": 283.7450420483947,
+     "transcript": "我喜欢喝什么",
+     "cer": 0.3333333333333333,
+     "cer_s2t": 0.0,
+     "agent_ms": 1032.1738329948857,
+     "reply": "你最近最常喝什麼飲料呢？",
+     "route": "chat",
+     "tts_first_ms": 231.56379198189825,
+     "first_audio_ms": 1547.4826670251787,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1547.4826670251787,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V58",
+   "task": "info",
+   "length": "long",
+   "text": "我想知道今天是幾月幾號星期幾，因為我要寫在記事本上，記錄今天量的血壓。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 6.83,
+   "order": 31,
+   "paths": {
+    "local": {
+     "stt_ms": 343.209124985151,
+     "transcript": "我想追到今天是几月几号星期几因为我要写在记事本上记录今天亮的写呀",
+     "cer": 0.4375,
+     "cer_s2t": 0.15625,
+     "agent_ms": 1064.1362909809686,
+     "reply": "今天是 2026 年 12 月 3 日，星期三。",
+     "route": "chat",
+     "tts_first_ms": 249.1194590111263,
+     "first_audio_ms": 1656.464874977246,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1656.464874977246,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V26",
+   "task": "reminder",
+   "length": "short",
+   "text": "明天八點叫我。",
+   "voice": "Meijia",
+   "seconds": 1.35,
+   "order": 32,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 289.5881659933366,
+     "transcript": "明天八點叫我",
+     "cer": 0.0,
+     "cer_s2t": 0.0,
+     "agent_ms": 317.5030840211548,
+     "reply": "我還沒成功建立提醒：請說是早上還是晚上，例如「晚上八點」；這次沒有建立提醒",
+     "route": "action",
+     "tts_first_ms": 544.5618749945424,
+     "first_audio_ms": 1151.6531250090338,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1151.6531250090338,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V50",
+   "task": "info",
+   "length": "short",
+   "text": "今天幾號？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.34,
+   "order": 33,
+   "paths": {
+    "local": {
+     "stt_ms": 263.0666670156643,
+     "transcript": "接一天记号。",
+     "cer": 1.0,
+     "cer_s2t": 0.75,
+     "agent_ms": 388.95541697274894,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 267.17541698599234,
+     "first_audio_ms": 919.1975009744056,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 919.1975009744056,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V34",
+   "task": "reminder",
+   "length": "long",
+   "text": "我每天早上七點跟晚上七點都要吃降血壓藥，你可以幫我設定每天兩次的提醒嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 7.42,
+   "order": 34,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 357.5444590533152,
+     "transcript": "我每天早上七点跟晚上七点都要吃香血呀呀,你可以帮我设定每天两次的提醒吗?",
+     "cer": 0.2647058823529412,
+     "cer_s2t": 0.08823529411764706,
+     "agent_ms": 781.7431669682264,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 892.249708995223,
+     "first_audio_ms": 2031.5373350167647,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 2031.5373350167647,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V45",
+   "task": "health",
+   "length": "long",
+   "text": "我最近晚上常常睡不著，半夜醒來就很難再睡回去，有沒有什麼方法可以改善睡眠？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 7.44,
+   "order": 35,
+   "paths": {
+    "local": {
+     "stt_ms": 398.2573749963194,
+     "transcript": "我最近晚上常常睡不住,但夜醒来就很难再睡回去,有没有什么方法可以改善睡眠?",
+     "cer": 0.17647058823529413,
+     "cer_s2t": 0.058823529411764705,
+     "agent_ms": 1507.7045829966664,
+     "reply": "聽起來你最近睡眠有點不順。先試試這些睡眠衛生習慣：建立固定的就寢、起床時間，避免午睡或午睡不超過半小時。睡前避免劇烈運動、含咖啡因飲料、手機、電視等刺激性活動，改做輕鬆放鬆的事。讓睡眠環境安靜舒適，燈光柔和、溫度適中、隔絕噪音。如果在改善生活作息後仍有失眠，建議就醫尋求專業協助，並依照醫師處方正確使用鎮靜安眠藥。\n\n參考來源：[1][2][3][4][5]",
+     "route": "health_education",
+     "tts_first_ms": 175.31758395489305,
+     "first_audio_ms": 2081.279541947879,
+     "tts_rest_ms": 1628.1450410024263,
+     "complete_audio_ms": 3709.424582950305,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V39",
+   "task": "health",
+   "length": "short",
+   "text": "怎麼預防跌倒？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 1.53,
+   "order": 36,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 336.2765419878997,
+     "transcript": "怎麼有房間咯",
+     "cer": 0.6666666666666666,
+     "cer_s2t": 0.6666666666666666,
+     "agent_ms": 1336.1081670154817,
+     "reply": "看起來你在想「為什麼會有房間」？如果你願意分享一下，我很樂意聽聽。",
+     "route": "chat",
+     "tts_first_ms": 162.86662500351667,
+     "first_audio_ms": 1835.251334006898,
+     "tts_rest_ms": 140.84804098820314,
+     "complete_audio_ms": 1976.0993749951012,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V55",
+   "task": "info",
+   "length": "medium",
+   "text": "這個禮拜六是幾號？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.72,
+   "order": 37,
+   "paths": {
+    "local": {
+     "stt_ms": 268.02999997744337,
+     "transcript": "这个礼拜六十几号",
+     "cer": 0.75,
+     "cer_s2t": 0.125,
+     "agent_ms": 1435.165750037413,
+     "reply": "這週六是 12 月 9 號。",
+     "route": "chat",
+     "tts_first_ms": 136.26504101557657,
+     "first_audio_ms": 1839.460791030433,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1839.460791030433,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V36",
+   "task": "reminder",
+   "length": "long",
+   "text": "明天下午兩點我女兒會來接我去吃飯，請你一點半提醒我先換好衣服。",
+   "voice": "Meijia",
+   "seconds": 6.89,
+   "order": 38,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 348.91858301125467,
+     "transcript": "明天下午两点我女儿会来接我去吃饭,请你一点半提醒我先换好衣服。",
+     "cer": 0.3103448275862069,
+     "cer_s2t": 0.0,
+     "agent_ms": 353.78383396891877,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 468.22683402569965,
+     "first_audio_ms": 1170.929251005873,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1170.929251005873,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V60",
+   "task": "info",
+   "length": "long",
+   "text": "我想去社區活動中心參加活動，可是忘記今天是禮拜幾了，你可以告訴我嗎？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 6.54,
+   "order": 39,
+   "paths": {
+    "local": {
+     "stt_ms": 350.84866697434336,
+     "transcript": "我想去社区活动中心参加活动,可是忘记今天是礼拜几了,你可以告诉我吗?",
+     "cer": 0.2903225806451613,
+     "cer_s2t": 0.03225806451612903,
+     "ok": false,
+     "error": "EmptyReplyError: openai/gpt-oss-20b returned an empty reply"
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V54",
+   "task": "info",
+   "length": "medium",
+   "text": "現在是早上還是下午？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 2.11,
+   "order": 40,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 270.7282079500146,
+     "transcript": "現在是造商還是下午",
+     "cer": 0.2222222222222222,
+     "cer_s2t": 0.2222222222222222,
+     "agent_ms": 1325.1964160008356,
+     "reply": "現在還不確定是上午還是下午。你可以再確認一下時間嗎？",
+     "route": "chat",
+     "tts_first_ms": 298.18745801458135,
+     "first_audio_ms": 1894.1120819654316,
+     "tts_rest_ms": 109.55799999646842,
+     "complete_audio_ms": 2003.6700819619,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V46",
+   "task": "health",
+   "length": "long",
+   "text": "我有糖尿病，醫生說要控制飲食，可是我很喜歡吃水果，哪些水果比較適合我吃？",
+   "voice": "Meijia",
+   "seconds": 8.47,
+   "order": 41,
+   "paths": {
+    "local": {
+     "stt_ms": 321.59791700541973,
+     "transcript": "我有糖尿病,医生说要控制饮食,可是我很喜欢吃水果,哪些水果比较适合我吃?",
+     "cer": 0.1875,
+     "cer_s2t": 0.0,
+     "agent_ms": 2515.721208998002,
+     "reply": "目前的衛教資料沒有這個問題的資訊，我先不回答，免得說錯。\n我可以回答的主題有：高血壓、糖尿病和低血糖、腎臟保健、中風預防、骨質疏鬆、用藥安全、中風和心臟警訊、中暑急救、跌倒預防、失眠、吞嚥和營養、運動和肌力、情緒和憂鬱、失智症、天熱和天冷保健、長照服務、長者量六力。\n可以把病名或症狀說完整再問一次，例如「長輩頭暈要注意什麼？」。身體不舒服的話，請問醫師或藥師。",
+     "route": "health_education",
+     "tts_first_ms": 391.1367919645272,
+     "first_audio_ms": 3228.455917967949,
+     "tts_rest_ms": 1237.285332987085,
+     "complete_audio_ms": 4465.741250955034,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V10",
+   "task": "chat",
+   "length": "long",
+   "text": "昨天女兒打電話來，說過年要帶孫子回來住幾天，我已經開始想要準備什麼菜了。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 7.18,
+   "order": 42,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 426.97345797205344,
+     "transcript": "昨天女儿打电话来,说过年要带孙子回来住几天,我已经开始想要准备什么菜了。",
+     "cer": 0.45454545454545453,
+     "cer_s2t": 0.0,
+     "agent_ms": 1070.3609579941258,
+     "reply": "听起來你已經開始想好要准備哪些菜了。你打算做哪些家常菜呢？",
+     "route": "chat",
+     "tts_first_ms": 343.2623750413768,
+     "first_audio_ms": 1840.596791007556,
+     "tts_rest_ms": 121.23991700354964,
+     "complete_audio_ms": 1961.8367080111057,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V44",
+   "task": "health",
+   "length": "medium",
+   "text": "流感疫苗每年都要打嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 2.17,
+   "order": 43,
+   "paths": {
+    "local": {
+     "stt_ms": 307.52516601933166,
+     "transcript": "劉冠逸要每年就要走吗?",
+     "cer": 0.7,
+     "cer_s2t": 0.6,
+     "agent_ms": 1342.7869580336846,
+     "reply": "你提到的「劉冠逸」每年是否要離開，我不太確定具體情況。能跟我說說他為什麼要離開嗎？",
+     "route": "chat",
+     "tts_first_ms": 733.5999589995481,
+     "first_audio_ms": 2383.9120830525644,
+     "tts_rest_ms": 140.3965419740416,
+     "complete_audio_ms": 2524.308625026606,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V29",
+   "task": "reminder",
+   "length": "medium",
+   "text": "明天早上八點提醒我吃血壓藥。",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 3.09,
+   "order": 44,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 366.9169999775477,
+     "transcript": "明天早上八点提醒我吃鞋鸭鸭",
+     "cer": 0.3076923076923077,
+     "cer_s2t": 0.23076923076923078,
+     "agent_ms": 393.74070800840855,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 456.3202910358086,
+     "first_audio_ms": 1216.9779990217648,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1216.9779990217648,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V28",
+   "task": "reminder",
+   "length": "short",
+   "text": "三點提醒我喝水。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.06,
+   "order": 45,
+   "paths": {
+    "local": {
+     "stt_ms": 270.9340830333531,
+     "transcript": "三点提醒我喝水",
+     "cer": 0.14285714285714285,
+     "cer_s2t": 0.0,
+     "agent_ms": 347.66441700048745,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 300.29687500791624,
+     "first_audio_ms": 918.8953750417568,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 918.8953750417568,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V52",
+   "task": "info",
+   "length": "short",
+   "text": "明天會下雨嗎？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.66,
+   "order": 46,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 285.39920900948346,
+     "transcript": "明天会下雨啊。",
+     "cer": 0.3333333333333333,
+     "cer_s2t": 0.16666666666666666,
+     "agent_ms": 1399.8579169856384,
+     "reply": "听起來你已經在關注天气了。你准備好要出門還是打算在家休息呢？",
+     "route": "chat",
+     "tts_first_ms": 153.14387500984594,
+     "first_audio_ms": 1838.4010010049678,
+     "tts_rest_ms": 162.19200001796708,
+     "complete_audio_ms": 2000.593001022935,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V41",
+   "task": "health",
+   "length": "medium",
+   "text": "高血壓的人可以喝咖啡嗎？",
+   "voice": "Meijia",
+   "seconds": 2.28,
+   "order": 47,
+   "paths": {
+    "local": {
+     "stt_ms": 281.0976250329986,
+     "transcript": "高血压的人可以喝咖啡吗?",
+     "cer": 0.18181818181818182,
+     "cer_s2t": 0.0,
+     "agent_ms": 2244.125041994266,
+     "reply": "目前的衛教資料沒有這個問題的資訊，我先不回答，免得說錯。\n我可以回答的主題有：高血壓、糖尿病和低血糖、腎臟保健、中風預防、骨質疏鬆、用藥安全、中風和心臟警訊、中暑急救、跌倒預防、失眠、吞嚥和營養、運動和肌力、情緒和憂鬱、失智症、天熱和天冷保健、長照服務、長者量六力。\n可以把病名或症狀說完整再問一次，例如「長輩頭暈要注意什麼？」。身體不舒服的話，請問醫師或藥師。",
+     "route": "health_education",
+     "tts_first_ms": 771.2843750487082,
+     "first_audio_ms": 3296.507042075973,
+     "tts_rest_ms": 1240.4774999595247,
+     "complete_audio_ms": 4536.984542035498,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V53",
+   "task": "info",
+   "length": "medium",
+   "text": "今天台南的天氣怎麼樣？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.41,
+   "order": 48,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 355.44295801082626,
+     "transcript": "今天才能对天气怎么样",
+     "cer": 0.6,
+     "cer_s2t": 0.3,
+     "agent_ms": 1096.9206659938209,
+     "reply": "抱歉，我現在查不到今天的天氣資訊。你想聊聊今天的心情或計畫嗎？",
+     "route": "chat",
+     "tts_first_ms": 193.67612502537668,
+     "first_audio_ms": 1646.0397490300238,
+     "tts_rest_ms": 135.00554201891646,
+     "complete_audio_ms": 1781.0452910489403,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V59",
+   "task": "info",
+   "length": "long",
+   "text": "我孫子說這個禮拜六要來看我，你可以幫我算一下從今天到禮拜六還有幾天嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 6.83,
+   "order": 49,
+   "paths": {
+    "local": {
+     "stt_ms": 320.24708297103643,
+     "transcript": "我孙子说这个礼拜六要来看我,你可以帮我算一下从今天到礼拜六还有几天吗?",
+     "cer": 0.36363636363636365,
+     "cer_s2t": 0.0,
+     "agent_ms": 1396.8697499949485,
+     "reply": "今天是 12 月 3 號，星期五，禮拜六是明天 12 月 4 號，還剩 1 天就能見到孫子啦。",
+     "route": "chat",
+     "tts_first_ms": 723.299290984869,
+     "first_audio_ms": 2440.416123950854,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 2440.416123950854,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V24",
+   "task": "memory",
+   "length": "long",
+   "text": "之前我好像說過我老伴喜歡聽什麼歌，我想放給他聽，你還記得是哪一首嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 6.73,
+   "order": 50,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 398.6745420261286,
+     "transcript": "之前我好像说过我老蛋喜欢听什么歌,我想放给他听,你还记得是那一首吗?",
+     "cer": 0.3870967741935484,
+     "cer_s2t": 0.06451612903225806,
+     "agent_ms": 1593.0194579996169,
+     "reply": "抱歉，我記不住你之前提到的歌名。你想再告訴我是哪一首嗎？",
+     "route": "chat",
+     "tts_first_ms": 162.8386660013348,
+     "first_audio_ms": 2154.5326660270803,
+     "tts_rest_ms": 106.5509159816429,
+     "complete_audio_ms": 2261.083582008723,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V35",
+   "task": "reminder",
+   "length": "long",
+   "text": "這個月十五號要去郵局領退休金，順便繳水電費，請你那天早上十點提醒我。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 7.14,
+   "order": 51,
+   "paths": {
+    "local": {
+     "stt_ms": 338.7370409909636,
+     "transcript": "这个月十五号要去游局领退休金,顺便交水电费,请你那天早上十点提醒我。",
+     "cer": 0.3548387096774194,
+     "cer_s2t": 0.06451612903225806,
+     "agent_ms": 438.4030000073835,
+     "reply": "我還沒成功建立提醒：請提供明確時間，例如早上八點或 14:30",
+     "route": "action",
+     "tts_first_ms": 292.0513750286773,
+     "first_audio_ms": 1069.1914160270244,
+     "tts_rest_ms": 0.0,
+     "complete_audio_ms": 1069.1914160270244,
+     "ok": true
+    },
+    "cloud": {
+     "stt_ms": 1296.8824170529842,
+     "transcript": "6月15號要去郵局領退休金，順便繳水電費，請你那天早上10點提醒我。",
+     "cer": 0.1935483870967742,
+     "cer_s2t": 0.1935483870967742,
+     "agent_ms": 412.30875003384426,
+     "reply": "好的，已經幫你設定提醒：6月15日（星期二）早上 10:00，要去郵局領退休金 順便繳水電費 你那天。",
+     "route": "action",
+     "ok": false,
+     "error": "SynthesisError: Gemini TTS request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V06",
+   "task": "chat",
+   "length": "medium",
+   "text": "我剛剛吃了一碗熱湯麵。",
+   "voice": "Meijia",
+   "seconds": 2.16,
+   "order": 52,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 310.1177500211634,
+     "transcript": "我刚刚吃了一碗热汤面。",
+     "cer": 0.5,
+     "cer_s2t": 0.0,
+     "agent_ms": 2317.585750017315,
+     "reply": "剛剛吃了一碗熱湯面，听起來溫暖又滿足。你通常喜歡加什麼配料？",
+     "route": "chat",
+     "tts_first_ms": 219.84616701956838,
+     "first_audio_ms": 2847.549667058047,
+     "tts_rest_ms": 122.79987504007295,
+     "complete_audio_ms": 2970.34954209812,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V56",
+   "task": "info",
+   "length": "medium",
+   "text": "離過年還有幾天？",
+   "voice": "Meijia",
+   "seconds": 1.61,
+   "order": 53,
+   "paths": {
+    "local": {
+     "stt_ms": 270.3859999892302,
+     "transcript": "离过年还有几天",
+     "cer": 0.5714285714285714,
+     "cer_s2t": 0.0,
+     "agent_ms": 1082.5515000033192,
+     "reply": "要看今年農曆新年的日期，您可以先查一下日曆，這樣就能算出還剩幾天。您知道今年新年的具體日期嗎？",
+     "route": "chat",
+     "tts_first_ms": 654.6847919817083,
+     "first_audio_ms": 2007.6222919742577,
+     "tts_rest_ms": 136.04129198938608,
+     "complete_audio_ms": 2143.6635839636438,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V18",
+   "task": "memory",
+   "length": "medium",
+   "text": "你還記得我孫子讀幾年級嗎？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.56,
+   "order": 54,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 358.0446660052985,
+     "transcript": "你还记得我孙子读几年集呢?",
+     "cer": 0.5833333333333334,
+     "cer_s2t": 0.16666666666666666,
+     "agent_ms": 861.06058297446,
+     "reply": "我記不清你孫子現在讀幾年級了。你方便再告訴我一次嗎？",
+     "route": "health_state",
+     "tts_first_ms": 161.9694579858333,
+     "first_audio_ms": 1381.0747069655918,
+     "tts_rest_ms": 107.78379195835441,
+     "complete_audio_ms": 1488.8584989239462,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V20",
+   "task": "memory",
+   "length": "medium",
+   "text": "我每週幾去社區上課？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 2.14,
+   "order": 55,
+   "paths": {
+    "local": {
+     "stt_ms": 278.13962497748435,
+     "transcript": "我每周集去社群上课。",
+     "cer": 0.4444444444444444,
+     "cer_s2t": 0.2222222222222222,
+     "agent_ms": 1161.0486670397222,
+     "reply": "每週都去社群上課，聽起來很有規律。你最喜歡學什麼課程？",
+     "route": "chat",
+     "tts_first_ms": 209.07254196936265,
+     "first_audio_ms": 1648.2608339865692,
+     "tts_rest_ms": 115.2830829960294,
+     "complete_audio_ms": 1763.5439169825986,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V12",
+   "task": "chat",
+   "length": "long",
+   "text": "我最近開始學用手機拍照，拍了很多花的照片，想傳給住在台北的兒子看看。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 6.99,
+   "order": 56,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 371.96841702098027,
+     "transcript": "我最近开始学用手机拍照,拍了很多花的照片,想传给住在台北的儿子看看。",
+     "cer": 0.1935483870967742,
+     "cer_s2t": 0.03225806451612903,
+     "agent_ms": 1286.453166976571,
+     "reply": "聽起來你最近真的很享受拍花的樂趣呢！你最喜歡哪一種花的照片？",
+     "route": "chat",
+     "tts_first_ms": 243.0967910331674,
+     "first_audio_ms": 1901.5183750307187,
+     "tts_rest_ms": 123.0916659696959,
+     "complete_audio_ms": 2024.6100410004146,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V03",
+   "task": "chat",
+   "length": "short",
+   "text": "今天好冷喔。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 1.58,
+   "order": 57,
+   "paths": {
+    "local": {
+     "stt_ms": 247.82791605684906,
+     "transcript": "今天好了哦",
+     "cer": 0.4,
+     "cer_s2t": 0.4,
+     "agent_ms": 1156.7614999949,
+     "reply": "今天真好，心情愉快呀！有什麼特別的事情讓你覺得今天很棒嗎？",
+     "route": "chat",
+     "tts_first_ms": 138.83787498343736,
+     "first_audio_ms": 1543.4272910351865,
+     "tts_rest_ms": 166.570125031285,
+     "complete_audio_ms": 1709.9974160664715,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  },
+  {
+   "id": "V09",
+   "task": "chat",
+   "length": "long",
+   "text": "我今天早上去公園散步，遇到以前的老同事，我們聊了很久，好懷念以前一起上班的日子。",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 8.08,
+   "order": 58,
+   "paths": {
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    },
+    "local": {
+     "stt_ms": 342.42783300578594,
+     "transcript": "我今天早上去公园散步,遇到以前的老同事,我们聊了很久,好怀念以前一起上班的日子。",
+     "cer": 0.08333333333333333,
+     "cer_s2t": 0.0,
+     "agent_ms": 1558.5195000167005,
+     "reply": "早上去公園散步，碰到老同事真是個驚喜！聊起以前一起上班的日子，聽起來很溫馨。你們談到什麼回憶最讓你印象深刻？",
+     "route": "chat",
+     "tts_first_ms": 606.9615840096958,
+     "first_audio_ms": 2507.908917032182,
+     "tts_rest_ms": 264.12483304739,
+     "complete_audio_ms": 2772.033750079572,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "V57",
+   "task": "info",
+   "length": "long",
+   "text": "我等一下要出門去市場買菜，你可以告訴我今天外面的天氣怎麼樣，需不需要帶傘嗎？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 7.41,
+   "order": 59,
+   "paths": {
+    "local": {
+     "stt_ms": 398.24550005141646,
+     "transcript": "我等一下要出门去市场买菜,你可以告诉我今天万念的天气怎么样,需不需要再散吗?",
+     "cer": 0.34285714285714286,
+     "cer_s2t": 0.11428571428571428,
+     "agent_ms": 1013.5585420066491,
+     "reply": "抱歉，我查不到今天的天氣資訊。你還好嗎？",
+     "route": "chat",
+     "tts_first_ms": 163.87970803771168,
+     "first_audio_ms": 1575.6837500957772,
+     "tts_rest_ms": 70.32866595545784,
+     "complete_audio_ms": 1646.012416051235,
+     "ok": true
+    },
+    "cloud": {
+     "ok": false,
+     "error": "TranscriptionError: Gemini STT request failed (429)"
+    }
+   }
+  }
+ ],
+ "command": "../../evaluation/extended/voice_latency.py run --work /private/tmp/claude-501/-Users-tiffany-Projects-----/0538e2ff-455d-409e-b673-e52171532279/scratchpad/voice_run",
+ "cloud_gap_s": 10.0,
+ "timing": "sum of stage durations; pacing waits excluded"
+}
