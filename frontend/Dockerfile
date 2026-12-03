@@ -3,8 +3,7 @@
 
 FROM node:22-bookworm-slim
 
-ENV NODE_ENV=production \
-    PORT=3000 \
+ENV PORT=3000 \
     WRANGLER_SEND_METRICS=false \
     WRANGLER_WRITE_LOGS=false \
     WRANGLER_LOG_PATH=/tmp/wrangler.log
@@ -26,6 +25,7 @@ RUN test -n "${VITE_API_BASE_URL}" || (echo "Build arg VITE_API_BASE_URL is requ
     && rm -rf .sites-runtime .wrangler \
     && chown -R node:node /app
 
+ENV NODE_ENV=production
 USER node
 EXPOSE 3000
 
