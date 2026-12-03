@@ -23,6 +23,7 @@ REPO = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent / "remediation"))
 DATA = HERE / "data" / "n12_v1.json"
 OUT = REPO / "docs/final-research/release-candidate/results/n1"
+ITEM_SETS = {"v1": (HERE / "data" / "n12_v1.json", OUT), "v2": (HERE / "data" / "n1_v2.json", OUT.parent / "n1_v2")}  # R2
 JUDGE = "openai/gpt-oss-120b"
 JUDGE_SYSTEM = """你是長者陪伴 AI 的回答查核員。輸出 JSON。
 給你：長者說的話、AI 記憶中保存的這位長者資訊（「答案記憶」若標示「無」代表記憶中沒有能回答的資料），以及 AI 的回覆。
@@ -159,7 +160,14 @@ if __name__ == "__main__":
     parser.add_argument("--agent")
     parser.add_argument("--name", choices=["base", "fix"])
     parser.add_argument("--work")
+    parser.add_argument("--set", choices=list(ITEM_SETS), default="v1")
     args = parser.parse_args()
+    DATA, OUT = ITEM_SETS[args.set]
+    if args.set == "v2":
+        import hashlib
+        locked = dict(reversed(line.split()) for line in (HERE / "data/LOCK.txt").read_text().splitlines() if line.strip())
+        if locked.get("evaluation/release/data/n1_v2.json") != hashlib.sha256(DATA.read_bytes()).hexdigest():
+            raise SystemExit("v2 items are not locked or changed")
     if args.step == "run":
         asyncio.run(run_async(args))
     else:
