@@ -47,6 +47,42 @@ _SYMPTOM = re.compile(
     r"痛|痠|酸|暈|麻|喘|咳|累|疲|睡不著|睡不好|失眠|半夜醒|醒來|胃口|吃不下|口乾|模糊|無力|沒力氣|不舒服|忘記事情|健忘"
     r"|發燒|拉肚子|便秘|頻尿|腫|癢"
 )
+# N-2 (2026-12-03, 14-day persona simulation): 「使用者的老伴阿春於去年過世」 was scored persistence 0 by the extractor
+# and lasted until the end of that day, leaving only 「老伴叫阿春」. A life event that has happened and lasts — a death,
+# retirement, marriage, divorce or widowhood, a move or a new home, emigration, a birth in the family — is a life fact
+# and does not expire, whatever lifetime the extractor guessed. Not when it is still ahead (「下個月要搬」), when the
+# memory is about a feeling (「最近很想念過世的老伴」, which stays a recent state), or about attending someone else's
+# occasion (「參加朋友的婚禮」). The person can still correct or delete it like any memory.
+_KIN = r"(?:老伴|太太|老婆|先生|老公|丈夫|妻子|爸爸|媽媽|父親|母親|阿爸|阿母|兒子|女兒|哥哥|姊姊|姐姐|弟弟|妹妹|朋友|公公|婆婆|岳父|岳母)"
+_LIFE_EVENT_DONE = re.compile(
+    r"過世|去世|逝世|往生|離世|已故|仙逝|過身|不在人世|辭世"
+    rf"|{_KIN}[^，,。]{{0,6}}(?:已經|早就|去年|前年|上個?月|[0-9一二三四五六七八九十幾多]+年前)[^，,。]{{0,3}}(?:走了|不在了)"
+    rf"|{_KIN}(?:已經)?(?:走了|不在了)[0-9一二三四五六七八九十幾多]+年"
+    r"|退休|結婚|再婚|離婚|離異|喪偶|守寡|分居"
+    r"|搬(?:到|去|來|進|回)|搬了?家|(?:住進|入住)(?!醫院|病房|加護)"
+    r"|(?:跟|和|與)[^，,。]{0,6}(?:兒子|女兒|子女|孩子|媳婦|女婿|孫)[^，,。]{0,4}(?:一起|同)住"
+    r"|移民|定居|長住(?:國外|海外)|(?:孫子|孫女|外孫|外孫女|曾孫)[^，,。]{0,6}(?:出生|出世)"
+)
+_LIFE_EVENT_AHEAD = re.compile(
+    r"(?<![主需重必只想])要(?!是)|將(?!近)|打算|準備|預計|計畫|計劃|快要|即將|想要|考慮|下(?:個|週|周|禮拜|星期)"
+    r"|明年|明天|後天|年底|過幾天"
+)
+_LIFE_EVENT_ATTENDED = re.compile(r"參加|出席|喜宴|婚禮|喜酒|典禮|告別式|喪禮|葬禮|公祭")
+_LIFE_EVENT_FEELING = re.compile(r"想念|思念|難過|傷心|悲傷|感傷|不捨|捨不得|不習慣|寂寞|孤單|心情|哭|累")
+
+
+def is_lasting_life_event(memory: dict[str, Any], *, said_at: datetime | None = None) -> bool:
+    """A life event that has happened and lasts (N-2): kept like a core fact, never only until the day's end."""
+    content = str(memory.get("content", ""))
+    if not _LIFE_EVENT_DONE.search(content):
+        return False
+    if _LIFE_EVENT_AHEAD.search(content) or _LIFE_EVENT_ATTENDED.search(content) or _LIFE_EVENT_FEELING.search(content):
+        return False
+    event_time = _parse(memory.get("event_time"))
+    reference = said_at or _parse(memory.get("observed_at")) or _parse(memory.get("created_at"))
+    if event_time is not None and reference is not None and event_time > reference:
+        return False  # dated in the future: still ahead
+    return True
 
 
 def _parse(value: Any) -> datetime | None:
@@ -73,6 +109,8 @@ def memory_layer(memory: dict[str, Any]) -> Layer:
     persistence = int(persistence) if isinstance(persistence, (int, float)) else 1
     if kind in {"event", "life_story"}:
         return "episodic"
+    if is_lasting_life_event(memory):
+        return "core"
     # Who someone is lasts (persistence 2, as the extractor scores it); 「最近和女兒少聯絡」 is a recent change.
     # A lasting preference, routine, relationship or goal stays core even when it names a symptom or a feeling as its
     # reason (2026-12-01 migration review: 「晚上很少喝茶，因怕睡不著」 was given a 14-day lifetime).
@@ -108,6 +146,8 @@ def expires_at_for(
     layer = memory_layer({**candidate, "persistence": persistence})
     if candidate.get("type") == "life_story":
         return None
+    if candidate.get("type") == "event" and is_lasting_life_event(candidate, said_at=said_at):
+        return None  # 「上個月搬來和女兒一起住」 saved as an event: it has happened and lasts (N-2)
     if candidate.get("type") == "event":
         event_time = _parse(candidate.get("event_time"))
         if event_time is not None:
