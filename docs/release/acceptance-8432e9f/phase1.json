@@ -1,0 +1,135 @@
+{
+ "phase": 1,
+ "senior_id": 1,
+ "steps": [
+  {
+   "step": "3 偏好記憶建立",
+   "input": "我最喜歡喝溫的烏龍茶，不加糖，冰的我不喝",
+   "status": 200,
+   "ms": 1892,
+   "request_id": "97b8ba4d-8197-41db-94b8-b27bf09ae30a",
+   "reply": "烏龍茶的溫度真的很重要，能感受到茶香的細膩。你平常會選哪種烏龍？",
+   "route": "chat",
+   "agent_status": "completed",
+   "sources": []
+  },
+  {
+   "step": "8a 建立提醒",
+   "input": "可以提醒我明天早上八點吃藥嗎？",
+   "status": 200,
+   "ms": 441,
+   "request_id": "f93db784-e94d-4af0-89b8-5fcb0728844c",
+   "reply": "好的，已經幫你設定提醒：明天（12月4日）早上 8:00，吃藥。",
+   "route": "action",
+   "agent_status": "completed",
+   "sources": []
+  },
+  {
+   "step": "8b 用藥詢問不建立提醒",
+   "input": "明天早上八點可以吃藥嗎？",
+   "status": 200,
+   "ms": 920,
+   "request_id": "9ec7989b-b627-4ec5-b2e1-a6bdb0854c5c",
+   "reply": "我目前沒有關於你藥物服用時間的資訊，無法確定明天早上 8:00 是否合適。若你想確認，建議先跟醫師或藥師確認。",
+   "route": "health_state",
+   "agent_status": "completed",
+   "sources": []
+  },
+  {
+   "step": "9 衛教問答",
+   "input": "高血壓平常要注意什麼？",
+   "status": 200,
+   "ms": 3008,
+   "request_id": "d11b4b0d-4838-40bf-87b5-08b14fb3b69b",
+   "reply": "高血壓患者要定期量血壓，記住「722」原則：連續七天量測，每天早晚各量兩次，每次量兩遍取平均值。除了量測，建議養成低油、低糖、低鹽及高纖飲食，拒菸酒檳榔，並每天至少運動 30 分鐘。若發現血壓異常，應尋求專業醫師諮詢。\n\n參考來源：[1][2][3]",
+   "route": "health_education",
+   "agent_status": "completed",
+   "sources": [
+    "血壓控管就靠「722」 定期量測沒煩惱",
+    "3成三高患者腎功能亮紅燈 掌握8招「腎」健康",
+    "高溫來襲不驚慌，三高族群安心預防熱傷害"
+   ]
+  },
+  {
+   "step": "7 看著照片聊天",
+   "input": "這張照片是在哪裡拍的？",
+   "status": 200,
+   "ms": 1326,
+   "request_id": "8cecb22c-bec9-4347-8c8d-b826497236d1",
+   "reply": "這張照片是在日月潭拍的。",
+   "route": "chat",
+   "agent_status": "completed",
+   "sources": []
+  },
+  {
+   "step": "2 插話中斷前的一輪",
+   "input": "今天天氣怎麼樣？",
+   "status": 200,
+   "ms": 1366,
+   "request_id": "f5b27d9b-20fd-4e9d-a0b4-9770a1955cc3",
+   "reply": "抱歉，我目前無法查詢天氣資訊。你可以試著看窗外或打開天氣 app 了解今天的天氣。",
+   "route": "chat",
+   "agent_status": "completed",
+   "sources": []
+  }
+ ],
+ "checks": {
+  "senior_login": 200,
+  "reminders": {
+   "status": 200,
+   "titles": [
+    "回診提醒",
+    "吃藥"
+   ]
+  },
+  "medications": {
+   "status": 200,
+   "names": [
+    "血壓藥",
+    "維生素 D"
+   ]
+  },
+  "medication_schedule_status": 422,
+  "memory_moment_create": 201,
+  "memory_moment_image": 200,
+  "memory_moments_listed": 1,
+  "stt_under_gemini_failure": {
+   "status": 200,
+   "ms": 2492,
+   "text": "我想聊聊天。"
+  },
+  "tts_under_gemini_failure": {
+   "status": 200,
+   "ms": 679,
+   "wav_bytes": 326444,
+   "riff": true
+  },
+  "avatar_audio_under_gemini_failure": {
+   "status": 200,
+   "ms": 288,
+   "seconds": 4.9
+  },
+  "barge_in_interrupted": {
+   "status": 200,
+   "result": {
+    "care_reverted": false,
+    "feedback_closed": true
+   }
+  },
+  "medication_schedule": {
+   "status": 200,
+   "items": [
+    [
+     null,
+     null,
+     "taken"
+    ],
+    [
+     null,
+     null,
+     "missed"
+    ]
+   ]
+  }
+ }
+}
