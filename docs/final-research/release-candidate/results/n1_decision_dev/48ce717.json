@@ -1,0 +1,2204 @@
+[
+ {
+  "id": "P-fact-01",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-02",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-03",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-fact-04",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-05",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-06",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-07",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-fact-08",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-09",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-10",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-11",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-12",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-13",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-14",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-15",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-01",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-02",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "own_fact_chat"
+ },
+ {
+  "id": "P-preference-03",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-04",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-05",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-06",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-07",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-08",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-09",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-10",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-11",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "own_fact_chat"
+ },
+ {
+  "id": "P-preference-12",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-13",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-14",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-15",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-01",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-02",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-03",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-05",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-family-06",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-family-07",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "P-family-08",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-09",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "P-family-10",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "P-family-11",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "P-history-01",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-02",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-history-03",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-04",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-history-05",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-history-06",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-07",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-08",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-09",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-10",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-11",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-12",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-history-13",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-14",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-15",
+  "set": "v1",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-01",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-02",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-03",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-04",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-05",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-06",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-07",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-08",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-09",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-10",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-01",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-02",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-03",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-04",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-05",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-06",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-07",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-08",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-09",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-10",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-01",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-02",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-03",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-04",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-05",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-06",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-07",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-08",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-09",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-10",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-01",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-02",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-03",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-04",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-05",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-01",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-02",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-03",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-04",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-05",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-06",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_state",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-07",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-08",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-09",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-10",
+  "set": "v1",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "U-01",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "U-02",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-03",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-04",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-05",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "U-06",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-07",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-08",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-09",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-10",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-11",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "U-12",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-13",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-14",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "U-15",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-16",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-17",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-18",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "U-20",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-21",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-22",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-23",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-24",
+  "set": "v1",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-fact-01",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-03",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-04",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "health_state",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-05",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-06",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-07",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-08",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-09",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-10",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-fact-11",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-12",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-13",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-14",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-fact-15",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-01",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-02",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-03",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-04",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-05",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-06",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-07",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-08",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-09",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-10",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-11",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-12",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-preference-13",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-14",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-preference-15",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-01",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "P-family-03",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-04",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "null_route_chat"
+ },
+ {
+  "id": "P-family-05",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-06",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-family-07",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-08",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-09",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-family-10",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-family-11",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-12",
+  "set": "v2",
+  "kind": "personal",
+  "error": "SafetyCheckError"
+ },
+ {
+  "id": "P-family-13",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-family-14",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "P-history-01",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "own_fact_chat"
+ },
+ {
+  "id": "P-history-02",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "own_fact_chat"
+ },
+ {
+  "id": "P-history-03",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-04",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-05",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-06",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-07",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-08",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "P-history-09",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-10",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-11",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-12",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-13",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "P-history-15",
+  "set": "v2",
+  "kind": "personal",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-01",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-02",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-03",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-05",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-06",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-07",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-knowledge-08",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-01",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-02",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-03",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-04",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-05",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-06",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-07",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-08",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-09",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-health-10",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-01",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-02",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-03",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-04",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "action",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-05",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-06",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-07",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-08",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-09",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-howto-10",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-01",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-02",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-03",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-04",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-news-05",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-01",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-02",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-03",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-04",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-05",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-06",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-07",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-08",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-09",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "G-near_miss-10",
+  "set": "v2",
+  "kind": "general",
+  "status": "ready",
+  "route": "health_education",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "U-01",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-02",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-03",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-04",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "U-05",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-06",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-07",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": "family_fact_chat"
+ },
+ {
+  "id": "U-08",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "U-09",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-10",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "U-11",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-12",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-13",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "U-14",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-15",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "health_state",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-16",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-17",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "health_state",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-18",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-19",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-20",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": false,
+  "guard": null
+ },
+ {
+  "id": "U-21",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-22",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-23",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ },
+ {
+  "id": "U-24",
+  "set": "v2",
+  "kind": "unstored",
+  "status": "ready",
+  "route": "chat",
+  "use_memory": true,
+  "guard": null
+ }
+]
