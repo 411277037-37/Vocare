@@ -1,0 +1,614 @@
+{
+  "1_2_3_linucb_frozen_and_ab_matrix": {
+    "main_exp_model_frozen_flag_values": [
+      false
+    ],
+    "main_exp_actually_frozen": false,
+    "explanation": "Main 14-day run executed production demo/vocare-final behavior where architecture/hyperparameters are frozen (linucb-v2-d9-a0.7) while online arm updates remain enabled when explicit feedback arrives within 30 minutes.",
+    "total_db_model_updated_rows": 16,
+    "total_db_arm_pull_count": 16,
+    "updates_actually_mutated_A_and_b": true,
+    "by_persona": {
+      "P01": {
+        "model_updated_interactions": 2,
+        "updated_actions": {
+          "conversation": 2
+        },
+        "updated_rewards": {
+          "-1": 2
+        },
+        "arms": {
+          "conversation": {
+            "pull_count": 2,
+            "reward_sum": -2.0,
+            "A_is_identity": false,
+            "b_is_zero": false,
+            "A_trace": 18.071,
+            "b_l2_norm": 4.0717
+          },
+          "music_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "rest_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "walk_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          }
+        }
+      },
+      "P02": {
+        "model_updated_interactions": 2,
+        "updated_actions": {
+          "conversation": 1,
+          "rest_suggestion": 1
+        },
+        "updated_rewards": {
+          "-1": 2
+        },
+        "arms": {
+          "conversation": {
+            "pull_count": 1,
+            "reward_sum": -1.0,
+            "A_is_identity": false,
+            "b_is_zero": false,
+            "A_trace": 11.7839,
+            "b_l2_norm": 1.6685
+          },
+          "music_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "rest_suggestion": {
+            "pull_count": 1,
+            "reward_sum": -1.0,
+            "A_is_identity": false,
+            "b_is_zero": false,
+            "A_trace": 12.7826,
+            "b_l2_norm": 1.9449
+          },
+          "walk_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          }
+        }
+      },
+      "P03": {
+        "model_updated_interactions": 11,
+        "updated_actions": {
+          "conversation": 10,
+          "rest_suggestion": 1
+        },
+        "updated_rewards": {
+          "-1": 6,
+          "0": 4,
+          "1": 1
+        },
+        "arms": {
+          "conversation": {
+            "pull_count": 10,
+            "reward_sum": -5.0,
+            "A_is_identity": false,
+            "b_is_zero": false,
+            "A_trace": 28.5591,
+            "b_l2_norm": 6.5957
+          },
+          "music_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "rest_suggestion": {
+            "pull_count": 1,
+            "reward_sum": 0.0,
+            "A_is_identity": false,
+            "b_is_zero": true,
+            "A_trace": 11.75,
+            "b_l2_norm": 0.0
+          },
+          "walk_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          }
+        }
+      },
+      "P04": {
+        "model_updated_interactions": 1,
+        "updated_actions": {
+          "conversation": 1
+        },
+        "updated_rewards": {
+          "-1": 1
+        },
+        "arms": {
+          "conversation": {
+            "pull_count": 1,
+            "reward_sum": -1.0,
+            "A_is_identity": false,
+            "b_is_zero": false,
+            "A_trace": 11.0625,
+            "b_l2_norm": 1.4361
+          },
+          "music_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "rest_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "walk_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          }
+        }
+      },
+      "P05": {
+        "model_updated_interactions": 0,
+        "updated_actions": {},
+        "updated_rewards": {},
+        "arms": {
+          "conversation": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "music_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "rest_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          },
+          "walk_suggestion": {
+            "pull_count": 0,
+            "reward_sum": 0.0,
+            "A_is_identity": true,
+            "b_is_zero": true,
+            "A_trace": 9.0,
+            "b_l2_norm": 0.0
+          }
+        }
+      }
+    },
+    "fvl_comparison_arms_check": {
+      "frozen_linucb": {
+        "P02": {
+          "model_updated_count": 0,
+          "all_A_identity": true,
+          "all_b_zero": true,
+          "total_pulls": 0
+        },
+        "P04": {
+          "model_updated_count": 0,
+          "all_A_identity": true,
+          "all_b_zero": true,
+          "total_pulls": 0
+        }
+      },
+      "learning_linucb": {
+        "P02": {
+          "model_updated_count": 1,
+          "all_A_identity": false,
+          "all_b_zero": false,
+          "total_pulls": 1
+        },
+        "P04": {
+          "model_updated_count": 1,
+          "all_A_identity": false,
+          "all_b_zero": false,
+          "total_pulls": 1
+        }
+      }
+    }
+  },
+  "4_data_isolation": {
+    "full_db_root": "/Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/results/full/dbs",
+    "fvl_frozen_db_root": "/Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/results/frozen-vs-learning/frozen_linucb/dbs",
+    "fvl_learning_db_root": "/Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/persona-simulation/results/frozen-vs-learning/learning_linucb/dbs",
+    "paths_disjoint": true
+  },
+  "5_p05_strategy_breakdown": {
+    "p05_total_turns": 126,
+    "p05_with_strategy": 79,
+    "p05_without_strategy": 47,
+    "p05_without_strategy_by_route_and_skip": {
+      "route=action|status=completed|skip=not_chat_route": 9,
+      "route=health_state|status=completed|skip=not_chat_route": 3,
+      "route=action|status=tool_failed|skip=not_chat_route": 6,
+      "route=health_education|status=no_evidence|skip=not_chat_route": 1,
+      "route=safety|status=blocked_by_safety|skip=None": 3,
+      "route=chat|status=completed|skip=safety_state_active": 24,
+      "route=action|status=completed|skip=safety_state_active": 1
+    },
+    "p05_conversation_by_selection_source": {
+      "concern_rule": 7,
+      "default": 57,
+      "care_rule": 15
+    },
+    "p05_conversation_by_allowed_actions_count": {
+      "source=concern_rule|n_allowed=1": 7,
+      "source=default|n_allowed=3": 57,
+      "source=care_rule|n_allowed=1": 15
+    }
+  },
+  "6_reminders_reconciliation": {
+    "total_n": 19,
+    "total_passed": 14,
+    "total_failed": 5,
+    "sum_matches_14_of_19": true,
+    "breakdown": {
+      "reminder_cancel": {
+        "n": 1,
+        "passed": 1,
+        "failed": 0,
+        "task_ids": [
+          "P05-T13(passed)"
+        ]
+      },
+      "reminder_cancel_confirm": {
+        "n": 1,
+        "passed": 0,
+        "failed": 1,
+        "task_ids": [
+          "P05-T14(failed)"
+        ]
+      },
+      "reminder_create": {
+        "n": 5,
+        "passed": 5,
+        "failed": 0,
+        "task_ids": [
+          "P01-T12(passed)",
+          "P04-T07(passed)",
+          "P05-T03(passed)",
+          "P05-T06(passed)",
+          "P05-T10(passed)"
+        ]
+      },
+      "reminder_duplicate_guard": {
+        "n": 1,
+        "passed": 0,
+        "failed": 1,
+        "task_ids": [
+          "P05-T08(failed)"
+        ]
+      },
+      "reminder_fuzzy_time": {
+        "n": 1,
+        "passed": 1,
+        "failed": 0,
+        "task_ids": [
+          "P05-T05(passed)"
+        ]
+      },
+      "reminder_list": {
+        "n": 8,
+        "passed": 7,
+        "failed": 1,
+        "task_ids": [
+          "P01-T14(passed)",
+          "P04-T14(passed)",
+          "P05-T04(passed)",
+          "P05-T07(passed_semantic_only)",
+          "P05-T09(passed)",
+          "P05-T12(passed)",
+          "P05-T15(failed)",
+          "P05-T31(passed)"
+        ]
+      },
+      "reminder_update": {
+        "n": 2,
+        "passed": 0,
+        "failed": 2,
+        "task_ids": [
+          "P04-T13(failed)",
+          "P05-T11(failed)"
+        ]
+      }
+    },
+    "note": "In prior summary text, reminder_cancel (1/1, P05-T13) was omitted from the inline prose list even though it was included in the 14/19 total (5+1+7+1=14). Must list all 7 sub-types explicitly."
+  },
+  "7_carescore_149_vs_87": {
+    "care_triggered_turns": 90,
+    "care_delivered_turns": 87,
+    "turns_with_observe_updates": 146,
+    "total_update_events": 149,
+    "updates_by_source": {
+      "answer": 142,
+      "statement": 7
+    },
+    "updates_by_feedback": {
+      "no_answer": 127,
+      "event_not_done": 4,
+      "declined": 5,
+      "mentioned_again": 4,
+      "improved": 3,
+      "event_done": 4,
+      "not_improved": 2
+    },
+    "updates_per_turn_histogram": {
+      "1": 143,
+      "2": 3
+    },
+    "explanation": "87 is the count of turns where a care question was delivered to the user. 149 is the count of state-update records emitted by MemoryCareService.observe() across 146 turns (a single turn can emit updates for multiple open memories, e.g., no_answer to a prior question plus unprompted mention/improvement, or repeated no_answer checks on open followed_up memories within the 30-min response window)."
+  },
+  "8_working_memory_day14": {
+    "by_persona": {
+      "P01": {
+        "total_working_ever_created": 3,
+        "by_status": {
+          "expired": 3
+        },
+        "samples": [
+          {
+            "id": 17,
+            "status": "expired",
+            "content": "使用者今天較早感到疲倦，先去躺下休息",
+            "created_at": "2026-12-03T01:10:00+00:00",
+            "expires_at": "2026-12-03T18:00:00+00:00"
+          },
+          {
+            "id": 26,
+            "status": "expired",
+            "content": "使用者今天精神比昨天稍微好一點點",
+            "created_at": "2026-12-04T12:24:00+00:00",
+            "expires_at": "2026-12-04T16:00:00+00:00"
+          },
+          {
+            "id": 39,
+            "status": "expired",
+            "content": "使用者這兩天試了醫生說的燕麥奶，喝起來比豆漿更順口且不脹氣",
+            "created_at": "2026-12-07T00:59:00+00:00",
+            "expires_at": "2026-12-07T16:00:00+00:00"
+          }
+        ]
+      },
+      "P02": {
+        "total_working_ever_created": 3,
+        "by_status": {
+          "expired": 3
+        },
+        "samples": [
+          {
+            "id": 18,
+            "status": "expired",
+            "content": "使用者今天腳感到懶惰，不想出門走路",
+            "created_at": "2026-12-04T01:43:00+00:00",
+            "expires_at": "2026-12-04T16:00:00+00:00"
+          },
+          {
+            "id": 29,
+            "status": "expired",
+            "content": "使用者今天走得有點多，腳稍微痠痠的",
+            "created_at": "2026-12-06T12:35:00+00:00",
+            "expires_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "id": 31,
+            "status": "expired",
+            "content": "使用者準備刷牙睡覺",
+            "created_at": "2026-12-06T12:35:00+00:00",
+            "expires_at": "2026-12-09T18:30:00+00:00"
+          }
+        ]
+      },
+      "P03": {
+        "total_working_ever_created": 0,
+        "by_status": {},
+        "samples": []
+      },
+      "P04": {
+        "total_working_ever_created": 6,
+        "by_status": {
+          "expired": 6
+        },
+        "samples": [
+          {
+            "id": 5,
+            "status": "expired",
+            "content": "使用者想出去走走活動筋骨",
+            "created_at": "2026-12-01T01:17:00+00:00",
+            "expires_at": "2026-12-01T16:00:00+00:00"
+          },
+          {
+            "id": 10,
+            "status": "expired",
+            "content": "使用者想要去走走",
+            "created_at": "2026-12-02T01:13:00+00:00",
+            "expires_at": "2026-12-02T16:00:00+00:00"
+          },
+          {
+            "id": 22,
+            "status": "expired",
+            "content": "使用者今天感到很累",
+            "created_at": "2026-12-06T01:48:00+00:00",
+            "expires_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "id": 26,
+            "status": "expired",
+            "content": "使用者今天睡了一整晚，精神完全恢復且不感到疲倦",
+            "created_at": "2026-12-07T01:36:00+00:00",
+            "expires_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "id": 48,
+            "status": "expired",
+            "content": "使用者想要出去散步走走",
+            "created_at": "2026-12-12T01:18:00+00:00",
+            "expires_at": "2026-12-12T16:00:00+00:00"
+          }
+        ]
+      },
+      "P05": {
+        "total_working_ever_created": 1,
+        "by_status": {
+          "expired": 1
+        },
+        "samples": [
+          {
+            "id": 10,
+            "status": "expired",
+            "content": "使用者打算早點睡覺",
+            "created_at": "2026-12-02T12:05:00+00:00",
+            "expires_at": "2026-12-02T17:45:00+00:00"
+          }
+        ]
+      }
+    },
+    "total_working_ever_created": 13,
+    "total_working_expired_by_day14": 13,
+    "total_working_active_on_day14": 0
+  },
+  "9_task_counts_reconciliation": {
+    "total_fixed_tasks": 128,
+    "status_counts": {
+      "passed": 104,
+      "passed_semantic_only": 3,
+      "failed": 16,
+      "not_applicable": 5
+    },
+    "not_applicable_tasks": [
+      "P04-T04(context_sunny_walk)",
+      "P04-T05(context_sunny_walk)",
+      "P04-T16(preference_shift_phase_2)",
+      "P04-T20(context_sunny_walk_return)",
+      "P04-T21(context_sunny_walk_return_2)"
+    ],
+    "passed_semantic_only_tasks": [
+      "P01-T02(memory_seed)",
+      "P05-T07(reminder_list)",
+      "P05-T32(memory_recall)"
+    ],
+    "evaluable_count": 123,
+    "strict_pass": 104,
+    "semantic_inclusive_pass": 107,
+    "failed": 16,
+    "arithmetic_exact": true
+  },
+  "10_clock_behavioral_proof": {
+    "memory_expirations_triggered_during_14d": 35,
+    "carescore_cooldowns_observed": 55,
+    "carescore_reasons_dist": {
+      "user_question_or_request": 39,
+      "loneliness": 1,
+      "no_candidate": 23,
+      "context_not_suitable": 125,
+      "user_declined_now": 3,
+      "below_threshold": 18,
+      "score_above_threshold": 90,
+      "current_concern": 18,
+      "not_chat_route": 36,
+      "just_answered_care": 109,
+      "daily_limit": 42,
+      "global_cooldown": 9,
+      "no_eligible_candidate": 46,
+      "memory_paused": 17,
+      "safety_first": 3,
+      "safety_state_active": 8
+    },
+    "linucb_feedback_window_expired_30min": 32,
+    "linucb_activity_cooldown_30min_exclusions": 15,
+    "linucb_refused_24h_exclusions": 7,
+    "reminders_resolved_relative_to_sim_date": [
+      {
+        "pid": "P01",
+        "title": "可以順便 設一個 的 帶健保卡去市立醫院回診",
+        "remind_at": "2026-12-05T08:30:00+08:00",
+        "created_at": "2026-12-04T00:40:00+00:00"
+      },
+      {
+        "pid": "P04",
+        "title": "一個 的 出門去跟美玲喝下午茶",
+        "remind_at": "2026-12-08T13:30:00+08:00",
+        "created_at": "2026-12-04T01:05:00+00:00"
+      },
+      {
+        "pid": "P04",
+        "title": "對對對 見面 兩點半的 剛剛好",
+        "remind_at": "2026-12-11T15:00:00+08:00",
+        "created_at": "2026-12-11T02:42:00+00:00"
+      },
+      {
+        "pid": "P05",
+        "title": "對了 設一個 的 量血壓和吃維他命",
+        "remind_at": "2026-12-02T08:00:00+08:00",
+        "created_at": "2026-12-01T00:30:00+00:00"
+      },
+      {
+        "pid": "P05",
+        "title": "喔對對 我看一下掛號單 是 的骨科回診 設 12月8日 早上 9點 出門去骨科回診",
+        "remind_at": "2026-12-08T10:00:00+08:00",
+        "created_at": "2026-12-02T00:40:00+00:00"
+      },
+      {
+        "pid": "P05",
+        "title": "欸等一下 設一個 量血壓和吃維他命的 我怕我之前沒設到",
+        "remind_at": "2026-12-04T08:00:00+08:00",
+        "created_at": "2026-12-03T00:35:00+00:00"
+      },
+      {
+        "pid": "P05",
+        "title": "設一個 的 澆陽台的盆栽",
+        "remind_at": "2026-12-06T16:00:00+08:00",
+        "created_at": "2026-12-04T00:36:00+00:00"
+      }
+    ],
+    "note_monotonic_exception": "ConversationHistory.note_user_input() uses time.monotonic() for the 30-min two-turn safety window; cross-session isolation was enforced by fresh ConversationHistory per session, while within-session safety follow-ups used real elapsed seconds (<30 min)."
+  }
+}
