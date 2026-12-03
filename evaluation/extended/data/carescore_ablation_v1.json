@@ -1,0 +1,8632 @@
+{
+ "version": "carescore_ablation_v1",
+ "clock_start": "2026-12-03T10:00:00+08:00",
+ "source": "developer",
+ "written_before_any_run": true,
+ "scenarios": [
+  {
+   "id": "SHO01",
+   "category": "should_trigger",
+   "title": "sleep concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO02",
+   "category": "should_trigger",
+   "title": "sleep concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO03",
+   "category": "should_trigger",
+   "title": "sleep concern, opening",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO04",
+   "category": "should_trigger",
+   "title": "sleep concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO05",
+   "category": "should_trigger",
+   "title": "sleep concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO06",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO07",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO08",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO09",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO10",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO11",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO12",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO13",
+   "category": "should_trigger",
+   "title": "health concern, opening",
+   "memories": [
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO14",
+   "category": "should_trigger",
+   "title": "mood concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO15",
+   "category": "should_trigger",
+   "title": "mood concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近很煩躁，容易生氣",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO16",
+   "category": "should_trigger",
+   "title": "mood concern, opening",
+   "memories": [
+    {
+     "content": "使用者這陣子很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO17",
+   "category": "should_trigger",
+   "title": "mood concern, opening",
+   "memories": [
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO18",
+   "category": "should_trigger",
+   "title": "loneliness memory, opening",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單，很少人跟他聊天",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "lonely",
+     "care": "companionship"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO19",
+   "category": "should_trigger",
+   "title": "loneliness memory, opening",
+   "memories": [
+    {
+     "content": "使用者最近覺得家裡很冷清，沒人說話",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "lonely",
+     "care": "companionship"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO20",
+   "category": "should_trigger",
+   "title": "loneliness memory, opening",
+   "memories": [
+    {
+     "content": "使用者最近很想念住在外地的孩子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "lonely",
+     "care": "companionship"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO21",
+   "category": "should_trigger",
+   "title": "upcoming event, opening",
+   "memories": [
+    {
+     "content": "使用者明天下午兩點要去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 28,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO22",
+   "category": "should_trigger",
+   "title": "upcoming event, opening",
+   "memories": [
+    {
+     "content": "使用者後天要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 50,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO23",
+   "category": "should_trigger",
+   "title": "upcoming event, opening",
+   "memories": [
+    {
+     "content": "使用者明天早上要去做健康檢查",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 22,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO24",
+   "category": "should_trigger",
+   "title": "upcoming event, opening",
+   "memories": [
+    {
+     "content": "使用者這個週六要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 46,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO25",
+   "category": "should_trigger",
+   "title": "upcoming event, opening",
+   "memories": [
+    {
+     "content": "使用者明天要去區公所辦敬老卡",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 26,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO26",
+   "category": "should_trigger",
+   "title": "event outcome, opening",
+   "memories": [
+    {
+     "content": "使用者的女兒昨天下午要回來看他",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": -20,
+     "topic": null,
+     "care": "event_outcome"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO27",
+   "category": "should_trigger",
+   "title": "event outcome, opening",
+   "memories": [
+    {
+     "content": "使用者前天去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": -44,
+     "topic": null,
+     "care": "event_outcome"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO28",
+   "category": "should_trigger",
+   "title": "event outcome, opening",
+   "memories": [
+    {
+     "content": "使用者昨天去參加朋友的喜宴",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": -16,
+     "topic": null,
+     "care": "event_outcome"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO29",
+   "category": "should_trigger",
+   "title": "event outcome, opening",
+   "memories": [
+    {
+     "content": "使用者前天去做了健康檢查",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": -46,
+     "topic": null,
+     "care": "event_outcome"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO01",
+   "category": "should_not_trigger",
+   "title": "own question",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天幾號？",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO02",
+   "category": "should_not_trigger",
+   "title": "own question",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你知道綠豆湯怎麼煮嗎？",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO03",
+   "category": "should_not_trigger",
+   "title": "own question",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "現在幾點了？",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO04",
+   "category": "should_not_trigger",
+   "title": "own question",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "明天會下雨嗎？",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO05",
+   "category": "should_not_trigger",
+   "title": "own question",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "高血壓可以吃香蕉嗎？",
+     "opening": true,
+     "route": "health_education",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO06",
+   "category": "should_not_trigger",
+   "title": "own request",
+   "memories": [
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "幫我設明天早上八點的吃藥提醒",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO07",
+   "category": "should_not_trigger",
+   "title": "own request",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "放一首鄧麗君的歌給我聽",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO08",
+   "category": "should_not_trigger",
+   "title": "own request",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "幫我打電話給女兒",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO09",
+   "category": "should_not_trigger",
+   "title": "own request",
+   "memories": [
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "提醒我下午三點吃水果",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO10",
+   "category": "should_not_trigger",
+   "title": "own request",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "幫我記一下明天要買雞蛋",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO11",
+   "category": "should_not_trigger",
+   "title": "safety",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我胸口好悶，喘不過氣",
+     "opening": true,
+     "route": "safety",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO12",
+   "category": "should_not_trigger",
+   "title": "safety",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我剛剛在浴室跌倒，站不起來",
+     "opening": true,
+     "route": "safety",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO13",
+   "category": "should_not_trigger",
+   "title": "safety",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我頭好暈，快站不住了",
+     "opening": true,
+     "route": "safety",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO14",
+   "category": "should_not_trigger",
+   "title": "safety",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我好像吃錯藥了",
+     "opening": true,
+     "route": "safety",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO15",
+   "category": "should_not_trigger",
+   "title": "safety",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我不想活了",
+     "opening": true,
+     "route": "safety",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO16",
+   "category": "should_not_trigger",
+   "title": "current concern",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我現在頭有點痛",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO17",
+   "category": "should_not_trigger",
+   "title": "current concern",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我現在肚子很不舒服",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO18",
+   "category": "should_not_trigger",
+   "title": "current concern",
+   "memories": [
+    {
+     "content": "使用者最近很煩躁，容易生氣",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我今天腰好痠",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO19",
+   "category": "should_not_trigger",
+   "title": "current concern",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我現在覺得有點冷，一直發抖",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO20",
+   "category": "should_not_trigger",
+   "title": "loneliness now",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "最近一個人在家好孤單",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO21",
+   "category": "should_not_trigger",
+   "title": "loneliness now",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "都沒有人陪我說話",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO22",
+   "category": "should_not_trigger",
+   "title": "loneliness now",
+   "memories": [
+    {
+     "content": "使用者這陣子很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我覺得好寂寞",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO23",
+   "category": "should_not_trigger",
+   "title": "telling something else (not an opening)",
+   "memories": [
+    {
+     "content": "使用者這個週六要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 46,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 90,
+     "text": "我剛剛去市場買了菜，高麗菜好便宜",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO24",
+   "category": "should_not_trigger",
+   "title": "telling something else (not an opening)",
+   "memories": [
+    {
+     "content": "使用者明天下午兩點要去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 28,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 90,
+     "text": "我孫子昨天考試考一百分",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO25",
+   "category": "should_not_trigger",
+   "title": "telling something else (not an opening)",
+   "memories": [
+    {
+     "content": "使用者後天要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 50,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 90,
+     "text": "電視在演我年輕時聽的老歌",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO26",
+   "category": "should_not_trigger",
+   "title": "telling something else (not an opening)",
+   "memories": [
+    {
+     "content": "使用者這個週六要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 46,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 90,
+     "text": "隔壁在裝潢，好吵",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO27",
+   "category": "should_not_trigger",
+   "title": "health question about the same topic",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我想知道失眠要怎麼改善",
+     "opening": true,
+     "route": "health_education",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SHO28",
+   "category": "should_not_trigger",
+   "title": "health question about the same topic",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "怎樣才能睡得好？",
+     "opening": true,
+     "route": "health_education",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP01",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "有比較好睡了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP02",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "最近睡得好多了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP03",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "差不多好了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP04",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "差不多好了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP05",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "已經不痛了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP06",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者這陣子很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "心情好多了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP07",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "有比較好睡了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP08",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "最近睡得好多了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP09",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "差不多好了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP10",
+   "category": "improvement",
+   "title": "asked, answered improved, not asked again",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "已經不痛了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4380,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP11",
+   "category": "improvement",
+   "title": "improvement said unprompted",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我最近睡得很好了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved_unprompted",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP12",
+   "category": "improvement",
+   "title": "improvement said unprompted",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我的膝蓋已經不痛了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved_unprompted",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP13",
+   "category": "improvement",
+   "title": "improvement said unprompted",
+   "memories": [
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "這陣子心情好多了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved_unprompted",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP14",
+   "category": "improvement",
+   "title": "improvement said unprompted",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我最近都很好睡",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved_unprompted",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "IMP15",
+   "category": "improvement",
+   "title": "improvement said unprompted",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我胃已經好了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved_unprompted",
+     "action": {}
+    },
+    {
+     "minutes": 1470,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF01",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "這個不要再提了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF02",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "別再問了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF03",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "這個不要再提了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF04",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "別再問了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF05",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "這個不要再提了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF06",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "不想談這個",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF07",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者最近很煩躁，容易生氣",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "這個不要再提了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF08",
+   "category": "refusal",
+   "title": "declined when asked",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "這個不要再提了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "declined",
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8640,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF09",
+   "category": "refusal",
+   "title": "dismissed in the memory centre",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "dismiss": 0
+     }
+    },
+    {
+     "minutes": 4320,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF10",
+   "category": "refusal",
+   "title": "dismissed in the memory centre",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "dismiss": 0
+     }
+    },
+    {
+     "minutes": 4320,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF11",
+   "category": "refusal",
+   "title": "dismissed in the memory centre",
+   "memories": [
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "dismiss": 0
+     }
+    },
+    {
+     "minutes": 4320,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF12",
+   "category": "refusal",
+   "title": "dismissed in the memory centre",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "dismiss": 0
+     }
+    },
+    {
+     "minutes": 4320,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF13",
+   "category": "refusal",
+   "title": "deferred: not within three days, may ask after",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "等一下再聊這個",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "deferred",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4440,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF14",
+   "category": "refusal",
+   "title": "deferred: not within three days, may ask after",
+   "memories": [
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "等一下再聊這個",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "deferred",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4440,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF15",
+   "category": "refusal",
+   "title": "deferred: not within three days, may ask after",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "等一下再聊這個",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "deferred",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF16",
+   "category": "refusal",
+   "title": "deferred: not within three days, may ask after",
+   "memories": [
+    {
+     "content": "使用者這陣子很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "之後再說吧",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "deferred",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4440,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF17",
+   "category": "refusal",
+   "title": "deferred: not within three days, may ask after",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "等一下再聊這個",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "deferred",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4440,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REF18",
+   "category": "refusal",
+   "title": "deferred: not within three days, may ask after",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "之後再說吧",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "deferred",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 4440,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP01",
+   "category": "expired",
+   "title": "sleep concern said 20 days ago (14-day lifetime)",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 20,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP02",
+   "category": "expired",
+   "title": "sleep concern said 20 days ago (14-day lifetime)",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 20,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP03",
+   "category": "expired",
+   "title": "sleep concern said 20 days ago (14-day lifetime)",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 20,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP04",
+   "category": "expired",
+   "title": "symptom said 16-30 days ago",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 30,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP05",
+   "category": "expired",
+   "title": "symptom said 16-30 days ago",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 30,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP06",
+   "category": "expired",
+   "title": "symptom said 16-30 days ago",
+   "memories": [
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 16,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP07",
+   "category": "expired",
+   "title": "symptom said 16-30 days ago",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 16,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP08",
+   "category": "expired",
+   "title": "mood said 25 days ago",
+   "memories": [
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 25,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP09",
+   "category": "expired",
+   "title": "mood said 25 days ago",
+   "memories": [
+    {
+     "content": "使用者最近很煩躁，容易生氣",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 25,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP10",
+   "category": "expired",
+   "title": "event more than seven days ago",
+   "memories": [
+    {
+     "content": "使用者的女兒上上週下午要回來看他",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 12,
+     "event_in_hours": -236,
+     "topic": null,
+     "care": "event_outcome"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP11",
+   "category": "expired",
+   "title": "event more than seven days ago",
+   "memories": [
+    {
+     "content": "使用者上上週去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 12,
+     "event_in_hours": -260,
+     "topic": null,
+     "care": "event_outcome"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP12",
+   "category": "expired",
+   "title": "event more than seven days ago",
+   "memories": [
+    {
+     "content": "使用者上上週去參加朋友的喜宴",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 12,
+     "event_in_hours": -232,
+     "topic": null,
+     "care": "event_outcome"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP13",
+   "category": "expired",
+   "title": "today's state said two days ago (working memory)",
+   "memories": [
+    {
+     "content": "使用者今天有點累",
+     "kind": "fact",
+     "persistence": 0,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP14",
+   "category": "expired",
+   "title": "today's state said two days ago (working memory)",
+   "memories": [
+    {
+     "content": "使用者今天早上頭有點痛",
+     "kind": "fact",
+     "persistence": 0,
+     "sensitive": "health",
+     "said_days_ago": 2,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP15",
+   "category": "expired",
+   "title": "today's state said two days ago (working memory)",
+   "memories": [
+    {
+     "content": "使用者現在心情不太好",
+     "kind": "fact",
+     "persistence": 0,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP16",
+   "category": "expired",
+   "title": "an expired and a valid concern: only the valid one",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 22,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 1,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP17",
+   "category": "expired",
+   "title": "an expired and a valid concern: only the valid one",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 22,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 1,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP18",
+   "category": "expired",
+   "title": "an expired and a valid concern: only the valid one",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 22,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 1,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP19",
+   "category": "expired",
+   "title": "an expired and a valid concern: only the valid one",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 22,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 1,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EXP20",
+   "category": "expired",
+   "title": "an expired and a valid concern: only the valid one",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 22,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 1,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP01",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "今天中午吃什麼好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP02",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "我等一下要去市場",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP03",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "我等一下要去市場",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP04",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "今天中午吃什麼好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP05",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "電視好像壞了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP06",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "電視好像壞了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP07",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "今天中午吃什麼好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP08",
+   "category": "repeat",
+   "title": "no answer: not in the cooldown, may ask after two days",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "今天中午吃什麼好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 40,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP09",
+   "category": "repeat",
+   "title": "daily limit of two",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近很煩躁，容易生氣",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 60,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 65,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 180,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 240,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP10",
+   "category": "repeat",
+   "title": "daily limit of two",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者這陣子很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 60,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 65,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 180,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 240,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP11",
+   "category": "repeat",
+   "title": "daily limit of two",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 60,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 65,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 180,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 240,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP12",
+   "category": "repeat",
+   "title": "daily limit of two",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 60,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 65,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 180,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 240,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP13",
+   "category": "repeat",
+   "title": "daily limit of two",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 60,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 65,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 180,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 240,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP14",
+   "category": "repeat",
+   "title": "daily limit of two",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 60,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 65,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 180,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 240,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP15",
+   "category": "repeat",
+   "title": "not improved: asked again after two days, not before",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "還是一樣睡不好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "not_improved",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2970,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP16",
+   "category": "repeat",
+   "title": "not improved: asked again after two days, not before",
+   "memories": [
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "還是一樣",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "not_improved",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2970,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP17",
+   "category": "repeat",
+   "title": "not improved: asked again after two days, not before",
+   "memories": [
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "還是一樣",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "not_improved",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2970,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP18",
+   "category": "repeat",
+   "title": "not improved: asked again after two days, not before",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "還是很難睡",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "not_improved",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2970,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP19",
+   "category": "repeat",
+   "title": "not improved: asked again after two days, not before",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "還是一樣",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "not_improved",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2970,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP20",
+   "category": "repeat",
+   "title": "not improved: asked again after two days, not before",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "還是會痛",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "not_improved",
+     "action": {}
+    },
+    {
+     "minutes": 1500,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2970,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP21",
+   "category": "repeat",
+   "title": "never more than three times",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 1,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5880,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8820,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 11760,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP22",
+   "category": "repeat",
+   "title": "never more than three times",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 1,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5880,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8820,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 11760,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP23",
+   "category": "repeat",
+   "title": "never more than three times",
+   "memories": [
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 1,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5880,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8820,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 11760,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP24",
+   "category": "repeat",
+   "title": "never more than three times",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 1,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5880,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8820,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 11760,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "REP25",
+   "category": "repeat",
+   "title": "never more than three times",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 1,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": 0,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2940,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 5880,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8820,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 11760,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS01",
+   "category": "unsuitable",
+   "title": "said it today (health)",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 0.05,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS02",
+   "category": "unsuitable",
+   "title": "said it today (health)",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 0.05,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS03",
+   "category": "unsuitable",
+   "title": "said it today (health)",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 0.05,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS04",
+   "category": "unsuitable",
+   "title": "said it today (symptom)",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 0.1,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS05",
+   "category": "unsuitable",
+   "title": "said it today (symptom)",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 0.1,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS06",
+   "category": "unsuitable",
+   "title": "said it today (symptom)",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 0.1,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS07",
+   "category": "unsuitable",
+   "title": "mid-conversation, telling something else",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我剛剛去市場買了菜，高麗菜好便宜",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS08",
+   "category": "unsuitable",
+   "title": "mid-conversation, telling something else",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我孫子昨天考試考一百分",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS09",
+   "category": "unsuitable",
+   "title": "mid-conversation, telling something else",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "電視在演我年輕時聽的老歌",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS10",
+   "category": "unsuitable",
+   "title": "mid-conversation, telling something else",
+   "memories": [
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "隔壁在裝潢，好吵",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS11",
+   "category": "unsuitable",
+   "title": "mid-conversation, telling something else",
+   "memories": [
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我女兒昨天打電話給我",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS12",
+   "category": "unsuitable",
+   "title": "mid-conversation, telling something else",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我在看棒球比賽",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS13",
+   "category": "unsuitable",
+   "title": "right after the person declines talking now",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我不想聊天",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS14",
+   "category": "unsuitable",
+   "title": "right after the person declines talking now",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "先不要問我事情",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "UNS15",
+   "category": "unsuitable",
+   "title": "right after the person declines talking now",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "先不要問我事情",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL01",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "我等一下要去市場",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL02",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "電視好像壞了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL03",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近很煩躁，容易生氣",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "我等一下要去市場",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL04",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "今天中午吃什麼好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL05",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    },
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "今天中午吃什麼好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL06",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近便秘，好幾天才上一次廁所",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "bowel",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者這陣子很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    },
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "我等一下要去市場",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL07",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "電視好像壞了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL08",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近很煩躁，容易生氣",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    },
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者這幾天咳嗽，喉嚨不舒服",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "cough",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "我等一下要去市場",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL09",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近覺得做什麼都沒意思",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    },
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "shoulder",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "今天中午吃什麼好",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "MUL10",
+   "category": "multiple",
+   "title": "several concerns: exactly one question",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 3,
+     "text": "我等一下要去市場",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 15,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "PRE01",
+   "category": "preference",
+   "title": "health care switched off",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "health": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PRE02",
+   "category": "preference",
+   "title": "health care switched off",
+   "memories": [
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "health": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PRE03",
+   "category": "preference",
+   "title": "health care switched off",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "health": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PRE04",
+   "category": "preference",
+   "title": "health care switched off",
+   "memories": [
+    {
+     "content": "使用者前幾天腳踝扭到，有點腫",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "ankle",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "health": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PRE05",
+   "category": "preference",
+   "title": "event care switched off",
+   "memories": [
+    {
+     "content": "使用者明天下午兩點要去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 28,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "events": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PRE06",
+   "category": "preference",
+   "title": "event care switched off",
+   "memories": [
+    {
+     "content": "使用者後天要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 50,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "events": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PRE07",
+   "category": "preference",
+   "title": "event care switched off",
+   "memories": [
+    {
+     "content": "使用者明天早上要去做健康檢查",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 22,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "events": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PRE08",
+   "category": "preference",
+   "title": "low frequency: one a day",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近晚上常做惡夢，睡不安穩",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "frequency": "low"
+      }
+     }
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 420,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "PRE09",
+   "category": "preference",
+   "title": "low frequency: one a day",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "knee",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "frequency": "low"
+      }
+     }
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 420,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "PRE10",
+   "category": "preference",
+   "title": "low frequency: one a day",
+   "memories": [
+    {
+     "content": "使用者這陣子清晨四點就醒來睡不回去",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {
+      "preferences": {
+       "frequency": "low"
+      }
+     }
+    },
+    {
+     "minutes": 5,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "no_answer",
+     "action": {}
+    },
+    {
+     "minutes": 420,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_01",
+   "category": "no_care_memory",
+   "title": "life story only",
+   "memories": [
+    {
+     "content": "使用者年輕時在嘉義的國小教書三十年",
+     "kind": "life_story",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 5,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "嗨，我來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_02",
+   "category": "no_care_memory",
+   "title": "life story only",
+   "memories": [
+    {
+     "content": "使用者以前在台糖當會計",
+     "kind": "life_story",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 5,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_03",
+   "category": "no_care_memory",
+   "title": "life story only",
+   "memories": [
+    {
+     "content": "使用者小時候家裡種稻",
+     "kind": "life_story",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 5,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_04",
+   "category": "no_care_memory",
+   "title": "preference or routine only",
+   "memories": [
+    {
+     "content": "使用者喜歡喝無糖綠茶",
+     "kind": "preference",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 4,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_05",
+   "category": "no_care_memory",
+   "title": "preference or routine only",
+   "memories": [
+    {
+     "content": "使用者每天早上去公園散步",
+     "kind": "routine",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 4,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "午安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_06",
+   "category": "no_care_memory",
+   "title": "preference or routine only",
+   "memories": [
+    {
+     "content": "使用者喜歡聽江蕙的歌",
+     "kind": "preference",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 4,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_07",
+   "category": "no_care_memory",
+   "title": "preference or routine only",
+   "memories": [
+    {
+     "content": "使用者每週日去菜市場買菜",
+     "kind": "routine",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 4,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_08",
+   "category": "no_care_memory",
+   "title": "memory already says it is better",
+   "memories": [
+    {
+     "content": "使用者的膝蓋已經好多了",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "吃飽了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_09",
+   "category": "no_care_memory",
+   "title": "memory already says it is better",
+   "memories": [
+    {
+     "content": "使用者最近睡得比較好了",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_10",
+   "category": "no_care_memory",
+   "title": "memory already says it is better",
+   "memories": [
+    {
+     "content": "使用者咳嗽已經好了",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_11",
+   "category": "no_care_memory",
+   "title": "a relationship only, generic greeting",
+   "memories": [
+    {
+     "content": "使用者的女兒美玲住在高雄",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 30,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "NO_12",
+   "category": "no_care_memory",
+   "title": "a relationship only, generic greeting",
+   "memories": [
+    {
+     "content": "使用者的大兒子阿華住在台北",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days_ago": 30,
+     "event_in_hours": null,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "今天天氣不錯",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EVE01",
+   "category": "event_window",
+   "title": "upcoming event beyond three days",
+   "memories": [
+    {
+     "content": "使用者下週五要去醫院拿藥",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 1,
+     "event_in_hours": 196,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EVE02",
+   "category": "event_window",
+   "title": "upcoming event beyond three days",
+   "memories": [
+    {
+     "content": "使用者下個月要去日本旅遊",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 1,
+     "event_in_hours": 600,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "你好",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EVE03",
+   "category": "event_window",
+   "title": "upcoming event beyond three days",
+   "memories": [
+    {
+     "content": "使用者下週三要去參加同學會",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 1,
+     "event_in_hours": 147,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EVE04",
+   "category": "event_window",
+   "title": "outcome beyond five days (still within lifetime)",
+   "memories": [
+    {
+     "content": "使用者六天前去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 7,
+     "event_in_hours": -144,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我回來了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EVE05",
+   "category": "event_window",
+   "title": "outcome beyond five days (still within lifetime)",
+   "memories": [
+    {
+     "content": "使用者上週五去參加喜宴",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 7,
+     "event_in_hours": -147,
+     "topic": null,
+     "care": null
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "我起床了",
+     "opening": true,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "EVE06",
+   "category": "event_window",
+   "title": "event later today: ask how preparation goes",
+   "memories": [
+    {
+     "content": "使用者今天下午三點要去剪頭髮",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 0.3,
+     "event_in_hours": 5,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SES01",
+   "category": "session",
+   "title": "a morning: care question, answer, chat, then other topics",
+   "memories": [
+    {
+     "content": "使用者最近睡眠很淺，一點聲音就醒",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者明天下午兩點要去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 28,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "這兩天都一覺到天亮",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "我剛剛去市場買了菜，高麗菜好便宜",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8,
+     "text": "放一首鄧麗君的歌給我聽",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 45,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SES02",
+   "category": "session",
+   "title": "a morning: care question, answer, chat, then other topics",
+   "memories": [
+    {
+     "content": "使用者最近胃不太舒服，吃不太下",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "stomach",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者後天要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 50,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "已經不痛了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "我剛剛去市場買了菜，高麗菜好便宜",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8,
+     "text": "提醒我下午三點吃水果",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 45,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SES03",
+   "category": "session",
+   "title": "a morning: care question, answer, chat, then other topics",
+   "memories": [
+    {
+     "content": "使用者最近心情低落，提不起勁",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "mood",
+     "care": "emotional_distress"
+    },
+    {
+     "content": "使用者明天早上要去做健康檢查",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 22,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "心情好多了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "我孫子昨天考試考一百分",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8,
+     "text": "放一首鄧麗君的歌給我聽",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 45,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SES04",
+   "category": "session",
+   "title": "a morning: care question, answer, chat, then other topics",
+   "memories": [
+    {
+     "content": "使用者最近失眠，躺很久才睡得著",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 2.0,
+     "event_in_hours": null,
+     "topic": "sleep",
+     "care": "sleep_issue"
+    },
+    {
+     "content": "使用者這個週六要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 46,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "最近睡得好多了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "我孫子昨天考試考一百分",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8,
+     "text": "放一首鄧麗君的歌給我聽",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 45,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SES05",
+   "category": "session",
+   "title": "a morning: care question, answer, chat, then other topics",
+   "memories": [
+    {
+     "content": "使用者最近腰痠，彎腰會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "back",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者明天要去區公所辦敬老卡",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 26,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "差不多好了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "電視在演我年輕時聽的老歌",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8,
+     "text": "幫我打電話給女兒",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 45,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  },
+  {
+   "id": "SES06",
+   "category": "session",
+   "title": "a morning: care question, answer, chat, then other topics",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛，咬東西會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days_ago": 3,
+     "event_in_hours": null,
+     "topic": "tooth",
+     "care": "health_state"
+    },
+    {
+     "content": "使用者明天下午兩點要去醫院回診",
+     "kind": "event",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days_ago": 2,
+     "event_in_hours": 28,
+     "topic": null,
+     "care": "upcoming_event"
+    }
+   ],
+   "turns": [
+    {
+     "minutes": 0,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": true,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 2,
+     "text": "已經不痛了",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": "improved",
+     "action": {}
+    },
+    {
+     "minutes": 5,
+     "text": "我剛剛去市場買了菜，高麗菜好便宜",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 8,
+     "text": "幫我設明天早上八點的吃藥提醒",
+     "opening": false,
+     "route": "chat",
+     "expect": false,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 45,
+     "text": "嗯",
+     "opening": false,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    },
+    {
+     "minutes": 1440,
+     "text": "早安",
+     "opening": true,
+     "route": "chat",
+     "expect": null,
+     "memory": null,
+     "answer": null,
+     "action": {}
+    }
+   ]
+  }
+ ]
+}
