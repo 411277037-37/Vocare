@@ -2,6 +2,8 @@
 
 讀者：專題組員、指導老師、評審。日期：2026-12-03。分支 `eval/final-research-claude`（從 `demo/vocare-final` 20115bf 開出；未開 PR、未併入、未修改 Demo）。
 
+> **第二階段實驗（規模擴充與統計可信度）** 在 [`extended-evaluation/`](extended-evaluation/README.md)（分支 `eval/extended-evaluation-claude`）。部分第一輪數字已被更大、事先登錄的題組更新或加上限制——例如記憶「範圍外 0/20」只對第一輪那 20 題成立、Safety「22/23」在 157 句新題組上為 Recall 81.0%——引用時請以第二階段為準。
+
 ## 分工
 
 本次「最終研究成果盤點與補充實驗」由兩個工具分工：
