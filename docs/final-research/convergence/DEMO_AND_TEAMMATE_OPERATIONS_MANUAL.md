@@ -1,6 +1,8 @@
 # VoCare 最終展示操作手冊與組員實機部署指南
 
-- **適用版本**：正式展示凍結版 **`demo/vocare-final`（`20115bf`）**（推薦現場展示採用）
+- **版本區分（必讀）**：
+  - **原研究基準與保留回復版**：`demo/vocare-final`（commit `20115bf`，工作區 `/Users/tiffany/Projects/語音模型/VoCare-demo`）— 三階段研究所有量化數據之量測基準，完整保留未動，作為可一鍵回復版本。
+  - **最終封版候選展示版（✅ GO 核准）**：**`release/vocare-final-candidate`**（commit **`b9b0cb0`**，工作區 `/Users/tiffany/Projects/語音模型/VoCare-release`）— 修補研究揭露之 P0 安全與 P1 核心缺陷、Manifest 557/557 一致、Playwright 44/44、並直接實測通過 Gemini 429 語音備援＋`check-avatar.sh` 9/9＋主要展示流程全鏈路（不更動 RAG `v8-limited` 或 LinUCB）。
 - **適用對象**：現場展示操作者、同組組員（Apple Silicon Mac）
 - **重要限制**：本手冊不包含實體自走車（Raspberry Pi／ESP32／LiDAR）連線操作；所有展示與驗證均不需加購額外 API 額度。
 
@@ -86,7 +88,41 @@
 
 ## 四、組員電腦安裝、啟動與待驗項目手冊
 
-> **說明**：本次部署前驗收無法實體取得第二台組員電腦進行實機安裝，因此已完成腳本完整稽核（`setup_agent.py`、`start_integration.py`、`check_avatar.py`、`AVATAR_SETUP.md`），並整理以下標準操作步驟與組員待填驗收表。
+> **說明**：本次部署前驗收無法實體取得第二台組員電腦進行實機安裝，因此已完成乾淨 `git clone` 啟動實測與腳本稽核（`setup_agent.py`、`start_integration.py`、`check_avatar.py`、`AVATAR_SETUP.md`），並整理以下「正式展示分支整合指令」、「組員更新指令」與「待驗項目清單」。
+
+### 4.0 負責人專用：正式展示分支人工整合指令（保留 `20115bf` 可回復點）
+> ⚠️ 以下指令僅供負責人在人工確認採用 `release/vocare-final-candidate`（`b9b0cb0`）時手動執行（本系統不自動合併）。
+
+```bash
+# 1. 先在任一工作樹替原 demo/vocare-final (20115bf) 建立永久回復標籤與備份分支（絕不覆蓋 VoCare-demo 未提交檔）
+git -C /Users/tiffany/Projects/語音模型/VoCare-release tag -a backup/demo-vocare-final-20115bf 20115bf -m "Preserve original study & frozen demo baseline 20115bf"
+git -C /Users/tiffany/Projects/語音模型/VoCare-release push origin backup/demo-vocare-final-20115bf
+
+# 2. 推送最終封版候選分支至遠端（可獨立給組員切換，不覆蓋原 demo/vocare-final）
+git -C /Users/tiffany/Projects/語音模型/VoCare-release push -u origin release/vocare-final-candidate
+
+# 3.（選擇性）若決定將 demo/vocare-final 正式推進至 b9b0cb0：
+#    請先備份並處理 VoCare-demo 內的 4 個未提交前端檔（已另保存於 wip/demo-medication-draft-editor 95adce6），
+#    再於乾淨工作樹執行 fast-forward 合併：
+#    git checkout demo/vocare-final
+#    git merge --ff-only release/vocare-final-candidate
+#    git push origin demo/vocare-final
+```
+
+### 4.0b 組員電腦更新至最終展示版指令
+```bash
+# 已 clone 過的組員：
+cd Vocare
+git fetch origin
+git checkout release/vocare-final-candidate   # 若負責人已將 demo/vocare-final 推進至 b9b0cb0，則改為 git checkout demo/vocare-final && git pull --ff-only
+python3 scripts/verify_agent_snapshot.py      # 預期輸出：snapshot: 557 files, 0 differ from the manifest
+
+# 啟動展示與健康檢查（不需要重跑 setup-agent.sh，除非首次安裝）：
+bash start-integration.sh
+# 另開終端機執行：
+bash check-avatar.sh
+```
+> 提醒：組員執行 `setup-agent.sh` 時，第 4 步因遺留自 `20115bf` 的舊檔名檢查（`v7_1`）會顯示缺 `v7_1` 索引，但實際執行期載入的是已隨 repo 附帶的 `v8-limited`（`health_education_v8_limited_c220.sqlite3`），不影響啟動與檢索。
 
 ### 4.1 硬體與系統需求
 - **必備**：Apple Silicon（M1/M2/M3/M4）Mac、macOS 14+、至少 **15 GB** 可用磁碟空間（Python 套件 ~6 GB、模型權重 ~4.5 GB）。
@@ -124,3 +160,4 @@ bash check-avatar.sh
 | T6 | Barge-in 插話中斷（D5–D8） | 回覆朗讀中途說「等一下」 | 朗讀與嘴型立即停止；AI 決策分析顯示「語音播放中被長者打斷，不計送達、不學習」 | ☐ 待實機驗證 |
 | T7 | 429 本機備援實測（D9） | `GEMINI_API_KEY=invalid bash start-integration.sh` 後說「你好」 | 仍可正常聽見本機 Kokoro 回覆，`.integration/runtime.log` 出現 `using the on-device voice` | ☐ 待實機驗證 |
 | T8 | 校內／展示場地網路實測 | 連至實際發表場地 Wi-Fi（或手機熱點）重跑 T4＋T5 | `api.groq.com`、`api.anam.ai` 與 `wss://*.anam.ai` 皆可正常連線不逾時 | ☐ 待實機驗證 |
+

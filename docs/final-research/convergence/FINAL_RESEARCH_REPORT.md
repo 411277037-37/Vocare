@@ -12,7 +12,11 @@
 | **第一階段：核心功能與端到端基準** | `eval/final-research-claude` (`8561789`)、`eval/final-research-validation` (`90ab2df`) | 記憶檢索（211 筆／60 題）、記憶完整流程（96 題）、CareScore（26 情境）、LinUCB（8 類 × 20 種子）、Safety（38 題）、RAG v8-limited（42 篇 284 段）、隔離網頁 E2E（16/16） | `自建合成資料`、`實際系統執行`、`工程驗收` | 基準盤點，未改 Demo |
 | **第二階段：規模擴充與統計可信度** | `eval/extended-evaluation-claude` (`aa9930f`，已推送 origin) | 記憶擴展至 5,000 筆（551 查詢）、CareScore 16 組消融（194 情境 443 輪）、LinUCB 18 類 × 50 種子 × 1,000 輪、Safety 255 情境（180 單輪＋30 跨輪＋45 狀態）、RAG 累計 274 題、語音 60 段、感知 7 資料集盤點 | `自建合成資料`、`演算法數值模擬`、`實際系統執行` | 擴充評估，未改 Demo |
 | **第三階段：14 天長期整合模擬** | `eval/persona-longitudinal-study` (`1a6600d`，已推送 origin) | 5 位差異化虛擬長者 × 14 天模擬時鐘＝**604 輪真實 Agent 對話**（128 項鎖定任務）、獨立 30+ 天過期時間跳轉、Frozen vs Learning 配對對照（Day 01–07） | `虛擬使用者模擬`、`實際系統執行` | 隔離 SQLite，未改 Demo |
-| **最終收斂：稽核、修正與一致性驗證** | `fix/convergence-p0-p1` (`281ae0a`，基於 `fix/final-research-defects` `f5fff56`) | 10 點一致性稽核更正、P0＋P1 缺陷修正與 737 項單元回歸全綠、獨立拋棄式 PostgreSQL FORCE RLS（21/21＋7/7 一致）、Gemini 429 本機語音備援實測（零新花費） | `工程驗收`、`實際系統執行` | 候選修正分支，**未合併 Demo** |
+| **最終收斂與封版驗收（Go 候選）** | `release/vocare-final-candidate` (`b9b0cb0`，整合 `b264033`＋`281ae0a` 並修正 6 項記憶退化與 Manifest) | 10 點一致性稽核更正、P0＋P1 缺陷修正與 994 項記憶/安全/提醒回歸、Agent 3,957 通過（0 實質退化；49 缺檔獨立保留）、Manifest 557/557、Backend 400/400、Frontend 413/413、Playwright **44/44**、PG 17 遷移 `20261202_0028`＋備份還原＋21/21 整合、**直接於 `b9b0cb0` 實測 Gemini 429 語音備援＋`check-avatar.sh` 9/9＋主要展示流程全 200** | `工程驗收`、`實際系統執行` | **唯一封版 Go 候選**；原 `demo/vocare-final` (`20115bf`) 完整保留未動 |
+
+> **版本邊界聲明（必讀）**：
+> - **原研究基準版本**：`demo/vocare-final`（commit `20115bf`）— 第一階段、第二階段（E1–E7）與第三階段（14 天 5 位虛擬使用者 604 輪模擬）所有量化研究指標皆量測自此基準版本。
+> - **最終展示封版候選版本**：`release/vocare-final-candidate`（commit `b9b0cb0`）— 在不更動 RAG（`v8-limited`）與 LinUCB 演算法之前提下，僅修補研究揭露之 P0 安全與 P1 核心缺陷、解決舊候選 `281ae0a` 之 6 項記憶退化與 Manifest 不同步、並通過全部封版驗收（未重跑 604 輪大型模擬；研究數據仍歸屬於原研究基準版本 `20115bf`）。
 
 ---
 
@@ -64,8 +68,9 @@
 
 | 優先級 | 缺陷項目 | 修正分支狀態 | 驗證結果 | 建議部署時機 |
 |---|---|---|---|---|
-| **P0** | 重複服藥、隱晦危機、安全狀態退出辨識 | 已於 `fix/final-research-defects` (`f5fff56`) 修正，並於 `fix/convergence-p0-p1` (`281ae0a`) 補齊保留集漏網詞彙 | 737 項單元／回歸測試全綠（0 失敗） | **強烈建議專題展示後／經負責人審核優先部署**（展示前不自動合併） |
-| **P1** | 偏好衝突 DB 取代、語意記憶排序與 OOS 過濾、口語提醒清洗／去重／改刪、CareScore 禮讓明確活動要求、壞天氣詞彙 | 已全部於 `fix/convergence-p0-p1` (`281ae0a`) 修正 | 737 項測試＋PG 21/21＋7/7 一致性驗證全綠 | 隨 `fix/convergence-p0-p1` 一併審核部署 |
-| **尚未解決（列為已知限制）** | CareScore 口語換句話說擔憂主題辨識（E2 漏 6 類）、RAG 檢索前 3 篇覆蓋率約 50%、長者音色本機 STT 錯字率 ~23–24%、無真人長者與醫療人員盲審 | 保留為未來工作，不於收斂期硬改 | 已完整記載於 `LIMITATIONS.md` 與 `FINAL_QA.md` | 下一階段 IRB 真人試驗與醫療審查後迭代 |
+| **P0** | 重複服藥、隱晦危機、安全狀態退出辨識 | 承接 `f5fff56`＋`281ae0a`，整合至唯一封版候選 `release/vocare-final-candidate` (`b9b0cb0`) | 994 項記憶/安全/提醒測試＋於 `b9b0cb0` 實測重複服藥與胸痛 119 HTTP 全鏈路通過 | **已達封版 Go 條件**（由人工依操作手冊切版整合） |
+| **P1** | 偏好衝突 DB 取代、語意記憶排序與暫態雜訊過濾（與 `order_for_context`＋人生故事共存）、口語提醒清洗／去重／改刪、CareScore 禮讓明確活動要求、壞天氣詞彙 | 已全部整合並於 `release/vocare-final-candidate` (`b9b0cb0`) 修正舊候選 `281ae0a` 之 6 項人生故事／核心記憶退化與 7 檔 Manifest 不一致 | Agent 3,957 通過（0 實質退化；49 缺檔另存紀錄）、Manifest 557/557、PG 21/21、Frontend 413/413、Playwright **44/44**、語音 429＋Avatar 9/9 全過 | 隨 `release/vocare-final-candidate` (`b9b0cb0`) 一併整合 |
+| **尚未解決（列為已知限制）** | CareScore 口語換句話說擔憂主題辨識（E2 漏 6 類）、RAG 檢索前 3 篇覆蓋率約 50%、長者音色本機 STT 錯字率 ~23–24%、無真人長者與醫療人員盲審、`setup_agent.py` 第 33 行舊版 v7.1 檢查路徑、WIP 用藥編輯器重構（`wip/demo-medication-draft-editor`） | 保留為未來工作或獨立 WIP 分支，不於封版期硬改 | 已完整記載於 `LIMITATIONS.md`、`FINAL_QA.md` 與 `RELEASE_CANDIDATE_VERDICT.md` | 下一階段迭代與 IRB 真人試驗 |
 
-- **建議候選部署版本**：**`fix/convergence-p0-p1`（commit `281ae0a`）**（完整涵蓋 `demo/vocare-final` `20115bf` → `fix/final-research-defects` `f5fff56` → 收斂 P0/P1 修正，且已通過 737 項單元回歸與拋棄式 PostgreSQL 28 項整合一致性驗證）。依凍結規則，**正式展示前維持 `demo/vocare-final` (`20115bf`) 不自動合併**，由專題負責人決定是否於展示後或經人工核驗後採用。
+- **唯一核准封版候選版本（✅ GO）**：**`release/vocare-final-candidate`（commit `b9b0cb0`）**（取代已發現 6 項記憶退化之過渡分支 `fix/convergence-p0-p1` `281ae0a`）。原研究與凍結展示基線 **`demo/vocare-final`（`20115bf`）** 及 4 個未提交前端檔完整保留未動，作為可立即回復之基線版本；人工切版與組員更新指令詳見 [RELEASE_CANDIDATE_VERDICT.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/RELEASE_CANDIDATE_VERDICT.md) 與 [DEMO_AND_TEAMMATE_OPERATIONS_MANUAL.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/DEMO_AND_TEAMMATE_OPERATIONS_MANUAL.md)。
+

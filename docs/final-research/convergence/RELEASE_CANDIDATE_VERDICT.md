@@ -83,29 +83,57 @@
 | **PostgreSQL 17 整合驗證** | ✅ **21/21 通過（1.89 s）** | 拋棄式 PG 17、`alembic upgrade head` (`20261202_0028`)、非超級使用者 `vocare_runtime`＋FORCE RLS |
 | **前端 CI（TypeScript / ESLint / Build / 單元測試 / 產物驗證）** | ✅ **全數通過** | `tsc` 0 錯、ESLint 0 錯（313 既有警告）、`build` 通過、單元測試 **413/413 通過**、`validate:artifact` 通過 |
 | **Playwright 44 項 E2E** | ✅ **44/44 通過（100.2 s）** | 隔離 PG 17（UTC）＋Mailpit、retries=0、產物白名單與敏資掃描通過 |
+| **直接於 `b9b0cb0` 實測 Gemini 429 語音備援＋真人 Avatar＋主要展示流程**（獨立重測，未沿用舊候選） | ✅ **全數通過（HTTP 200）** | 隔離啟動 `b9b0cb0` 完整 Frontend＋Backend＋Agent（`GEMINI_API_KEY=invalid` 零額度消耗）：`check-avatar.sh` **9/9 通過**（0 Anam 分鐘）；本機 Whisper STT 轉寫成功（3.16 s 冷啟動）；本機 Kokoro TTS WAV（304 KB，valid RIFF）；Avatar 16 kHz 嘴型音檔（134.7 ms，2.88 s）；Barge-in 撤回 200；提醒建立（「明天早上 8:00，吃藥」）、醫療問句不誤建（轉介醫師／藥師）、P0 重複服藥緊急攔截、胸痛跨輪升級 119、AI 決策分析 8 欄位與家屬登入全數 200（[release_b9b0cb0_voice_avatar_demo_e2e.json](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/results/release_b9b0cb0_voice_avatar_demo_e2e.json)） |
+| **直接於 `b9b0cb0` 驗證後端遷移／備份還原／正式合約** | ✅ **通過** | `backend/` 與 `20115bf` 零差異；`test_contacts_migration`＋`test_auth_migration` **2/2**、`test_operations_backup` **1/1**、`test_production` **14/14** |
+| **49 項既有缺檔失敗留存與 4 檔前端 SHA256 稽核** | ✅ **完整留存** | 49 筆失敗逐條留存於 [release_b9b0cb0_agent_49_missing_artifacts.json](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/results/release_b9b0cb0_agent_49_missing_artifacts.json)（絕不計為通過）；`VoCare-demo` 原 4 個前端檔與備份及 `wip/demo-medication-draft-editor` SHA256 100% 相同 |
 
 ---
 
-## 六、未解決／須留意項目
+## 六、未解決／須留意項目（明確區分：0 阻斷項／已知限制／待人工驗證）
 
-1. **`scripts/setup_agent.py` 第 33 行既有檢查路徑（遺留自 `demo/vocare-final` `20115bf`）**：該檢查行仍檢查舊檔名 `health_education_v7_1_c220.sqlite3`，而實際隨 repo 出貨與執行期載入的是凍結版 `health_education_v8_limited_c220.sqlite3`。此問題不影響 `start-integration.sh` 啟動與 `v8-limited` 檢索（已於乾淨 clone `/health` 驗證），組員執行 `setup-agent.sh` 若看到該行紅字請知悉為已知舊檢查路徑，無須切換 RAG。
-2. **WIP 用藥編輯器重構**：完整 4 檔保留於 `wip/demo-medication-draft-editor`（`95adce6`）與 `VoCare-demo`，需待展示後同步更新 E2E 測試再行合併。
-3. **既有研究／系統邊界**：Stage 2 E4 安全基準 Recall 81.0%（AI 輔助不能取代專業醫療與 119）、老年語音合成 CER ~23–24%、組員實機 Mac 待驗表 T1–T8、實體自走車未連線實測。
-4. **開發機啟動提醒**：於開發機執行 `start-integration.sh` 時，若要確保載入 `release/vocare-final-candidate` 的 Agent 程式碼（而非外層 `語音模型` 資料夾），務必加上 `--voice-project agent-patches/runtime`。
+- **部署阻斷項（Blockers）**：**0 項**。
+- **已知研究與工程限制**：
+  1. Stage 2 E4 安全基準 Recall 81.0%（255 案例）— AI 輔助守門不可取代專業醫療與 119；
+  2. 本機 Whisper 對老年合成語音 CER 約 23–24%；CareScore AI 第二標註者 $\kappa=0.18$；RAG `v8-limited` 新題庫 Hit@3 為 6/20；無真人長者長期試用；實體自走車未連線實測；
+  3. `scripts/setup_agent.py` 第 33 行舊版檢查路徑（遺留自 `20115bf`，檢查 `v7_1` 而實際執行期已正確載入出貨之 `v8-limited`）；
+  4. 未完成之 WIP 用藥編輯器重構已完整保留於 `wip/demo-medication-draft-editor`（`95adce6`）與 `VoCare-demo`，待展示後補齊 E2E 再合併。
+- **待人工／組員實機驗證項目**：組員第二台 Mac 實機安裝與展示場地網路／真人語音嘴型同步／Barge-in 實測（詳見操作手冊 T1–T8）。
+- **開發機啟動提醒**：開發機啟動候選版時務必帶 `--voice-project agent-patches/runtime`，避免載入外層 `語音模型` 資料夾。
 
 ---
 
-## 七、人工切版與快速回復方式（Rollback）
+## 七、正式展示分支整合指令、組員更新指令與回復方式（Rollback）
 
-> 本次不自動合併或部署。若人工決定以 `release/vocare-final-candidate`（`b9b0cb0`）作為展示版，建議採**獨立 worktree 啟動**（零風險，完全不覆蓋 `VoCare-demo`）：
+> 本次不自動合併或部署；原 `demo/vocare-final`（`20115bf`）完整保留作為可回復版本。
 
-1. **以候選版直接展示（不覆蓋 `VoCare-demo`）**：
-   - 先停止原展示服務並備份資料庫（`pg_dump`）。
-   - 於 `/Users/tiffany/Projects/語音模型/VoCare-release` 執行：
-     ```bash
-     bash start-integration.sh --voice-project agent-patches/runtime
-     bash check-avatar.sh
-     ```
-2. **一鍵回復原正式展示版（Rollback）**：
-   - 停止 `VoCare-release` 服務（Ctrl+C）。
-   - 切回 `/Users/tiffany/Projects/語音模型/VoCare-demo`（分支維持未動之 `demo/vocare-final` `20115bf` 含原資料庫），直接執行 `bash start-integration.sh` 即秒級回復；若曾套用資料庫變更，以事前 `pg_dump` 備份檔還原即可（且 `20261202_0028` 原本已存在於 `20115bf`，完全相容）。
+### 7.1 正式展示分支整合指令（由負責人人工執行）
+```bash
+# 1. 先替原研究與展示基線 demo/vocare-final (20115bf) 建立永久回復標籤（不觸碰 VoCare-demo 未提交檔）
+git -C /Users/tiffany/Projects/語音模型/VoCare-release tag -a backup/demo-vocare-final-20115bf 20115bf -m "Preserve original study & demo baseline 20115bf"
+git -C /Users/tiffany/Projects/語音模型/VoCare-release push origin backup/demo-vocare-final-20115bf
+
+# 2. 推送唯一封版候選分支至遠端
+git -C /Users/tiffany/Projects/語音模型/VoCare-release push -u origin release/vocare-final-candidate
+
+# 3.（選擇性）確認已備份 VoCare-demo 的 4 個未提交前端檔與正式資料庫後，推進 demo/vocare-final（fast-forward）：
+#    git checkout demo/vocare-final
+#    git merge --ff-only release/vocare-final-candidate
+#    git push origin demo/vocare-final
+```
+
+### 7.2 組員更新指令
+```bash
+cd Vocare
+git fetch origin
+git checkout release/vocare-final-candidate   # 若已推進 demo/vocare-final 則改用 demo/vocare-final && git pull --ff-only
+python3 scripts/verify_agent_snapshot.py      # 預期：snapshot: 557 files, 0 differ from the manifest
+bash start-integration.sh
+# 另開終端機檢查真人陪伴：
+bash check-avatar.sh
+```
+
+### 7.3 獨立 Worktree 直接展示與一鍵回復（Rollback）
+1. **零風險直接以候選版展示（完全不覆蓋 `VoCare-demo`）**：
+   - 先停原展示服務並備份資料庫（`pg_dump`），於 `/Users/tiffany/Projects/語音模型/VoCare-release` 執行 `bash start-integration.sh --voice-project agent-patches/runtime` 與 `bash check-avatar.sh`。
+2. **一鍵回復至原 `demo/vocare-final`（`20115bf`）**：
+   - 停止 `VoCare-release` 服務，切回 `/Users/tiffany/Projects/語音模型/VoCare-demo` 啟動 `bash start-integration.sh`；若已合併遠端 `demo/vocare-final`，可用 `git checkout backup/demo-vocare-final-20115bf` 秒級回滾（資料庫 `20261202_0028` 原本即存在於 `20115bf`，雙向完全相容）。

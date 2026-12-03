@@ -71,3 +71,4 @@
 - 展示操作與組員安裝手冊：[DEMO_AND_TEAMMATE_OPERATIONS_MANUAL.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/DEMO_AND_TEAMMATE_OPERATIONS_MANUAL.md)
 - 前期 SQLite vs PostgreSQL 7/7 對照結果：[pg_parity_result.json](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/results/pg_parity_result.json)
 - 既有正式展示檢查基準：[VoCare-demo/docs/DEMO_CHECKLIST.md](file:///Users/tiffany/Projects/語音模型/VoCare-demo/docs/DEMO_CHECKLIST.md)
+

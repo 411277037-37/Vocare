@@ -10,13 +10,15 @@
 
 | 用途角色 | 分支名稱 | 最新 Commit | 遠端狀態 | 本機 Worktree 路徑 | 備註 |
 |---|---|---|---|---|---|
-| **正式展示凍結版（不可動）** | `demo/vocare-final` | `20115bf` | `origin/demo/vocare-final` | `/Users/tiffany/Projects/語音模型/VoCare-demo` | 含使用者未提交前端修改（4 檔），本次完全未更動 |
+| **原研究基準與凍結展示基線（保留可回復）** | `demo/vocare-final` | `20115bf` | `origin/demo/vocare-final` | `/Users/tiffany/Projects/語音模型/VoCare-demo` | 第一、二、三階段研究量化數據之基準版本；含使用者未提交前端 4 檔，全程零更動 |
 | **第一階段研究（基礎驗證）** | `eval/final-research-claude` | `8561789` | 本機保留 | `/Users/tiffany/Projects/語音模型/VoCare-research-claude` | 211 筆記憶檢索、94/96 完整記憶流程、16/16 隔離網頁 E2E、D-1～D-8 發現 |
 | **第一階段研究（驗證文件）** | `eval/final-research-validation` | `90ab2df` | 本機保留 | `/Users/tiffany/Projects/語音模型/VoCare-research` | 既有最終研究驗證報告與文檔 |
 | **第二階段擴展性研究（已推送）** | `eval/extended-evaluation-claude` | `aa9930f` | `origin/eval/extended-evaluation-claude` | —（由 `VoCare-extended` 同源） | E1–E7 完整擴展實驗、10 張核心圖表、敏資掃描通過 |
-| **第三階段 14 天長期互動＋最終收斂（已推送）** | `eval/persona-longitudinal-study` | 本次收斂 commit（前版 `1a6600d`） | `origin/eval/persona-longitudinal-study` | `/Users/tiffany/Projects/語音模型/VoCare-persona-study` | 604 輪長期互動、30 天過期跳躍、Frozen vs Learning、10 項稽核、23 張圖表、6 份最終交付文件 |
-| **既有候選修正（上游基底）** | `fix/final-research-defects` | `f5fff56`（後續演進至 `b264033`） | 本機保留 | `/Users/tiffany/Projects/語音模型/VoCare-remediation` | 包含 D-1～D-8 與第一批 P0 安全邊界修正 |
-| **最終收斂候選修正版（未合併）** | `fix/convergence-p0-p1` | `281ae0a` | 本機候選（不開 PR、不自動合併） | `/Users/tiffany/Projects/語音模型/VoCare-convergence-fix` | 基於 `f5fff56` 補齊 P0 安全語句漏攔＋全部 P1 核心缺陷，737 tests passed |
+| **第三階段 14 天長期互動＋最終收斂（已推送）** | `eval/persona-longitudinal-study` | 最新收斂 commit（`e9f7105` 後續更新） | `origin/eval/persona-longitudinal-study` | `/Users/tiffany/Projects/語音模型/VoCare-persona-study` | 604 輪長期互動、30 天過期跳躍、Frozen vs Learning、10 項稽核、23 張圖表、最終交付與封版驗收文件 |
+| **上游候選修正** | `fix/final-research-defects` | `b264033` | 本機保留 | `/Users/tiffany/Projects/語音模型/VoCare-remediation` | D-1～D-8、P0 第一批與 `order_for_context` |
+| **過渡候選分支（已被取代）** | `fix/convergence-p0-p1` | `281ae0a` | 本機留存（因 6 記憶退化與 Manifest 不符遭擋下） | `/Users/tiffany/Projects/語音模型/VoCare-convergence-fix` | 由 `release/vocare-final-candidate` 取代 |
+| **唯一最終展示封版候選（✅ GO）** | `release/vocare-final-candidate` | **`b9b0cb0`** | 本機封版候選（不開 PR、不自動合併） | `/Users/tiffany/Projects/語音模型/VoCare-release` | 整合 `b264033`＋`281ae0a`、修畢 6 記憶退化、Manifest 557/557、Playwright 44/44、直接實測語音 429＋Avatar 9/9＋主展示流程全過 |
+| **WIP 前端保留分支** | `wip/demo-medication-draft-editor` | `95adce6` | 本機保留 | — | 原樣保存 `VoCare-demo` 4 個未提交用藥編輯器重構檔（與原工作區 SHA256 完全一致） |
 
 ---
 
@@ -104,3 +106,9 @@
 | `FINAL_EVIDENCE_INDEX.md` | [FINAL_EVIDENCE_INDEX.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/FINAL_EVIDENCE_INDEX.md) | 本文件：跨分支、圖表、原始數據、腳本與測試之完整追溯索引 |
 | `FINAL_QA.md` | [FINAL_QA.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/FINAL_QA.md) | 畢業專題口試與評審尖銳提問標準應答手冊（15 題） |
 | `DEMO_CHECKLIST.md` | [DEMO_CHECKLIST.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/DEMO_CHECKLIST.md) | 正式展示前檢核、語音/Avatar 降級操作、安全腳本與現場避雷指南 |
+| `PRE_DEPLOYMENT_ACCEPTANCE_REPORT.md` | [PRE_DEPLOYMENT_ACCEPTANCE_REPORT.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/PRE_DEPLOYMENT_ACCEPTANCE_REPORT.md) | 過渡候選 `281ae0a` 部署前驗收報告（揭露 6 項記憶退化與 7 檔 Manifest 不符） |
+| `RELEASE_CANDIDATE_VERDICT.md` | [RELEASE_CANDIDATE_VERDICT.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/RELEASE_CANDIDATE_VERDICT.md) | 最終封版候選 `release/vocare-final-candidate` (`b9b0cb0`) 之正式 **Go** 封版判定書、整合／組員更新／回復指令 |
+| `DEMO_AND_TEAMMATE_OPERATIONS_MANUAL.md` | [DEMO_AND_TEAMMATE_OPERATIONS_MANUAL.md](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/DEMO_AND_TEAMMATE_OPERATIONS_MANUAL.md) | 最終展示帳號、測試資料、Demo 順序、故障應變與組員實機部署手冊 |
+| `release_b9b0cb0_voice_avatar_demo_e2e.json` | [release_b9b0cb0_voice_avatar_demo_e2e.json](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/results/release_b9b0cb0_voice_avatar_demo_e2e.json) | 直接於 `b9b0cb0` 實測之 Gemini 429 語音備援＋`check-avatar.sh` 9/9＋主要展示流程全鏈路 JSON 證據 |
+| `release_b9b0cb0_agent_49_missing_artifacts.json` | [release_b9b0cb0_agent_49_missing_artifacts.json](file:///Users/tiffany/Projects/語音模型/VoCare-persona-study/docs/final-research/convergence/results/release_b9b0cb0_agent_49_missing_artifacts.json) | `b9b0cb0` 完整 Agent 回歸之 49 項既有缺檔失敗留存紀錄（嚴格不計入通過） |
+

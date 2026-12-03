@@ -103,3 +103,4 @@
 | 10 | RAG 版本選擇與取捨 | `VoCare-extended/docs/final-research/extended-evaluation/figures/09_rag_independent.png` | 第 17 頁 |
 | 11 | 本機語音效能 | `VoCare-extended/docs/final-research/extended-evaluation/figures/10_voice_latency.png` | 第 18 頁 |
 | 12 | 長期整合任務完成率與總覽 | `VoCare-persona-study/docs/final-research/persona-simulation/figures/fig22_overall_metrics_comparison.png` | 第 20 頁 |
+

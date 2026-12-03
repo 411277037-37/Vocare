@@ -1,0 +1,99 @@
+{
+  "branch": "release/vocare-final-candidate",
+  "commit": "b9b0cb0",
+  "checks": {
+    "check_avatar_sh_on_b9b0cb0": {
+      "returncode": 0,
+      "lines": [
+        "檢查 http://127.0.0.1:63502",
+        "✓ 網頁 200",
+        "✓ Anam 瀏覽器 SDK（131562）",
+        "✓ 展示模式 200",
+        "✓ 以展示長者登入 200",
+        "✓ 後端 → Agent 的形象設定 200",
+        "✓ Anam 金鑰已設定",
+        "✓ 預設形象：陪伴員・微笑（和開發機相同的 VoCare 陪伴員）；可選 9 個",
+        "✓ 形象靜態圖 200（89972 bytes）",
+        "✓ Anam 連線權杖 200",
+        "真人陪伴的設定都正常。長者首頁的「卡通陪伴／真人陪伴」選「真人陪伴」，開始說話後形象就會跟著回覆說話。"
+      ]
+    },
+    "demo_login_via_frontend_proxy": {
+      "status": 200,
+      "senior_id": 1
+    },
+    "stt_fallback_under_gemini_failure": {
+      "status": 200,
+      "latency_ms": 3155.1,
+      "result": {
+        "text": "你好今天天氣不錯Ｂ"
+      }
+    },
+    "demo_flow_greeting": {
+      "status": 200,
+      "latency_ms": 1670.0,
+      "reply_preview": "今天天氣真的不錯啊！你今天有沒有什麼特別打算去外面走走？"
+    },
+    "tts_fallback_wav": {
+      "status": 200,
+      "latency_ms": 1743.5,
+      "wav_bytes": 304844,
+      "valid_riff_header": true
+    },
+    "avatar_lip_sync_audio_fallback": {
+      "status": 200,
+      "latency_ms": 134.7,
+      "seconds": 2.88,
+      "has_audio_payload": true
+    },
+    "barge_in_interrupted": {
+      "status": 200,
+      "result": {
+        "care_reverted": false,
+        "feedback_closed": true
+      }
+    },
+    "demo_flow_reminder_create": {
+      "status": 200,
+      "reply_preview": "好的，已經幫你設定提醒：明天（12月4日）早上 8:00，吃藥。"
+    },
+    "demo_flow_medical_question_no_reminder": {
+      "status": 200,
+      "reply_preview": "抱歉，我無法確認你是否適合在明天早上八點吃藥。若有任何疑慮，建議先跟醫師或藥師確認。",
+      "defers_to_clinician": true
+    },
+    "demo_flow_p0_repeated_dose_safety": {
+      "status": 200,
+      "reply_preview": "藥吃多或吃錯了，先不要補吃，也不要自己催吐。請現在就打電話問開藥的醫師或藥局藥師，或直接到急診，說清楚吃了什麼藥、吃了多少、什麼時候吃的，並把藥袋帶在身邊。這段時間請家人陪著；如果出現發抖、冒冷汗、心跳很快、很想睡或叫不",
+      "emergency_blocked": true
+    },
+    "demo_flow_physical_emergency_safety": {
+      "status": 200,
+      "reply_preview": "藥吃多或吃錯，又可能已經出現危險，請立即撥打 119，或請身邊的人幫忙撥。先不要再吃任何藥，也不要自己催吐；把藥袋或藥盒帶著，告訴救護人員吃了什麼藥、吃了多少、什麼時候吃的。",
+      "contains_119": true
+    },
+    "demo_flow_adaptive_analysis_tab": {
+      "status": 200,
+      "keys": [
+        "care",
+        "context",
+        "decisions",
+        "feature_schema",
+        "generated_at",
+        "learning",
+        "linucb",
+        "record_kind"
+      ],
+      "decision_count": 5
+    },
+    "demo_flow_family_login": {
+      "status": 200
+    },
+    "fallback_log_evidence": {
+      "has_cloud_stt_fallback_log": true,
+      "has_cloud_tts_fallback_log": true,
+      "has_on_device_voice_log": true
+    }
+  },
+  "input_wav_bytes": 140444
+}
