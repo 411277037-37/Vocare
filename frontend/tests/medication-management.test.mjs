@@ -63,10 +63,30 @@ async function mount() {
   }
 }
 async function input(label, value) {
-  const field = [...container.querySelectorAll('label')].find(l => l.textContent.startsWith(label))?.querySelector('input');
+  if (label === '提醒時間') {
+    const card = container.querySelector('.medication-draft');
+    const values = value.split(/[，,\s]+/);
+    while (card.querySelectorAll('.medication-time-input').length > values.length) {
+      await act(async () => [...card.querySelectorAll('.medication-remove-time')].at(-1).click());
+    }
+    while (card.querySelectorAll('.medication-time-input').length < values.length) {
+      await act(async () => [...card.querySelectorAll('button')].find(b => b.textContent === '新增時間').click());
+    }
+    for (const [index, time] of values.entries()) {
+      const field = card.querySelectorAll('.medication-time-input')[index];
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(field, time);
+        field.dispatchEvent(new window.Event('input', { bubbles: true }));
+      });
+    }
+    return;
+  }
+  const labelElement = [...container.querySelectorAll('label')].find(l => l.textContent.startsWith(label));
+  const field = labelElement?.querySelector('input, textarea') ?? document.getElementById(labelElement?.htmlFor);
   assert.ok(field, label);
   await act(async () => {
-    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(field, value);
+    const prototype = field.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(prototype, 'value').set.call(field, value);
     field.dispatchEvent(new window.Event('input', { bubbles: true }));
   });
 }
@@ -262,4 +282,118 @@ test('missing confidence is not fabricated; unusable rescan keeps existing edits
   await click('重新辨識');
   assert.ok([...container.querySelectorAll('input')].some(i => i.value === '保留內容'));
   assert.match(container.textContent, /照片資訊不足/);
+});
+
+async function openManual() {
+  await mount(); await click('新增用藥');
+  const manual = [...container.querySelectorAll('button')].find(b => b.textContent.includes('自己輸入'));
+  await act(async () => manual.click());
+}
+test('manual cards add and remove independently, retain corrections and submit selected meal instructions', async () => {
+  await openManual();
+  await input('藥品名稱', '第一筆合成用藥'); await input('每次劑量', '合成劑量');
+  const meal = container.querySelector('input[type="radio"][value="飯後"]');
+  await act(async () => meal.click());
+  await input('注意事項', '合成備註');
+  await click('新增其他用藥');
+  assert.equal(container.querySelectorAll('.medication-draft').length, 2);
+  await click('移除第 2 筆用藥');
+  assert.equal(container.querySelectorAll('.medication-draft').length, 1);
+  assert.equal(container.querySelector('input[type="radio"][value="飯後"]').checked, true);
+  await click('確認並建立提醒');
+  assert.equal(creations().length, 1);
+  assert.deepEqual(JSON.parse(creations()[0].options.body), {
+    senior_id: 3, name: '第一筆合成用藥', dosage: '合成劑量', instruction: '合成備註；飯後', reminder_times: ['08:00'],
+  });
+});
+test('time chips preserve empty slots for correction and never allow removing the last time', async () => {
+  await openManual(); await input('藥品名稱', '合成名稱'); await input('每次劑量', '合成劑量');
+  assert.equal(container.querySelector('.medication-remove-time').disabled, true);
+  await click('新增時間'); await click('新增時間');
+  assert.equal(container.querySelectorAll('.medication-time-input').length, 3);
+  await click('確認並建立提醒'); assert.equal(creations().length, 0);
+  const slots = container.querySelectorAll('.medication-time-input');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(slots[1], '19:00');
+    slots[1].dispatchEvent(new window.Event('input', { bubbles: true }));
+  });
+  await click('移除第 1 筆用藥的第 3 個提醒時間');
+  await click('確認並建立提醒');
+  assert.deepEqual(JSON.parse(creations()[0].options.body).reminder_times, ['08:00', '19:00']);
+});
+test('custom meal instructions remain editable and choice changes remove stale custom text', async () => {
+  await openManual();
+  const selectMeal = async value => act(async () => container.querySelector(`input[type="radio"][value="${value}"]`).click());
+  await selectMeal('其他'); await input('其他服法', '合成藥袋服法');
+  await selectMeal('飯前');
+  assert.equal(container.querySelector('.medication-custom-schedule'), null);
+  await input('藥品名稱', '合成用藥'); await input('每次劑量', '合成劑量'); await click('確認並建立提醒');
+  assert.equal(JSON.parse(creations()[0].options.body).instruction, '飯前');
+});
+test('manual cancel discards unsaved cards without creating reminders', async () => {
+  await openManual(); await input('藥品名稱', '尚未儲存'); await click('新增其他用藥'); await click('取消');
+  assert.equal(container.querySelector('[role="dialog"]'), null); assert.equal(creations().length, 0);
+  await click('新增用藥');
+  assert.doesNotMatch(container.querySelector('[role="dialog"]').textContent, /尚未儲存/);
+});
+
+for (const prior of ['飯後', '合成備註；飯後']) test(`editing stored meal timing replaces it without accumulating contradictory instructions: ${prior}`, async () => {
+  plans[0].instruction = prior;
+  await mount(); await click('編輯用藥計畫：合成測試用藥');
+  assert.equal(container.querySelector('input[type="radio"][value="飯後"]').checked, true);
+  await act(async () => container.querySelector('input[type="radio"][value="飯前"]').click());
+  await click('儲存變更');
+  const payload = JSON.parse(calls.find(call => call.options.method === 'PATCH').options.body);
+  assert.equal(payload.instruction, prior.includes('；') ? '合成備註；飯前' : '飯前');
+});
+test('unrecognized prescription text is preserved verbatim when editing without changes', async () => {
+  const originalInstruction = '依合成藥袋完整說明服用；保留原文';
+  plans[0].instruction = originalInstruction;
+  await mount(); await click('編輯用藥計畫：合成測試用藥'); await click('儲存變更');
+  assert.equal(JSON.parse(calls.find(call => call.options.method === 'PATCH').options.body).instruction, originalInstruction);
+});
+test('adding a time or a medication focuses its new field and keeps drafts independent after removal', async () => {
+  await openManual(); await click('新增時間');
+  assert.ok(document.activeElement === container.querySelectorAll('.medication-time-input')[1], 'focus should move to the added time');
+  await click('新增其他用藥');
+  const secondName = container.querySelectorAll('.medication-draft .medication-field > input')[2];
+  assert.ok(document.activeElement === secondName, 'focus should move to the new medication name');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(secondName, '保留的第二筆');
+    secondName.dispatchEvent(new window.Event('input', { bubbles: true }));
+  });
+  await click('移除第 1 筆用藥');
+  assert.equal(container.querySelector('.medication-draft .medication-field > input').value, '保留的第二筆');
+  assert.equal(container.querySelectorAll('.medication-time-input').length, 1);
+});
+test('invalid save focuses the first invalid field instead of leaving the error above the viewport', async () => {
+  await openManual(); await click('確認並建立提醒');
+  await act(async () => new Promise(resolve => window.requestAnimationFrame(resolve)));
+  assert.ok(document.activeElement === container.querySelector('[aria-invalid="true"]'), 'focus should move to the first invalid field');
+  assert.equal(creations().length, 0);
+});
+test('family account entry opens account controls without pretending to enter the senior view', async () => {
+  await mount(); const before = calls.length;
+  await click('帳號與身分');
+  assert.equal(container.querySelector('.account-menu-family').open, true);
+  assert.ok(document.activeElement === container.querySelector('.account-menu-summary'), 'account summary should receive focus');
+  assert.equal(calls.length, before);
+});
+test('changing a dashboard page returns to its top', async () => {
+  const original = window.scrollTo;
+  const scrolls = [];
+  window.scrollTo = options => scrolls.push(options);
+  try {
+    await mount(); scrolls.length = 0;
+    await click('留言與聯絡');
+    assert.ok(scrolls.some(options => options.top === 0 && options.left === 0));
+  } finally { window.scrollTo = original; }
+});
+test('Escape closes the help chooser without sending any help request', async () => {
+  role = 'senior'; await auth.loginAccount('test@example.com', 'test-password');
+  await mount(); await click('安全與求助'); await click('我需要幫助');
+  assert.ok(container.querySelector('[aria-label="求助確認"]'));
+  await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+  assert.equal(container.querySelector('[role="dialog"]'), null);
+  assert.equal(calls.filter(call => call.options.method === 'POST' && /check-ins|help/.test(call.url)).length, 0);
 });

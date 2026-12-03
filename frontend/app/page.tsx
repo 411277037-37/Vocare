@@ -29,6 +29,7 @@ import {
 import type { LocationRecord, DeviceStatusRecord } from "./vocare-api";
 
 import { AccessibleDialog } from "./accessible-dialog";
+import { MedicationDraftEditor, medicationDraftErrors, readMedicationInstructions, type MedicationDraft } from "./medication-draft-editor";
 import { AuthGate } from "./auth-gate";
 import type { LoginSession } from "./auth-session";
 
@@ -139,17 +140,6 @@ function profileInitial(name: string, fallback: string) {
 }
 type MedicationSetupMode = "choose" | "manual" | "scan";
 type MedicationEditorRole = "senior" | "family";
-type MedicationDraft = {
-  name: string;
-  dosage: string;
-  instruction: string;
-  scheduleText: string;
-  timesText: string;
-  confidence?: number;
-  savedId?: number;
-  saveError?: string;
-  saveUncertain?: boolean;
-};
 
 const permissionOptions: { key: FamilyPermissionField; title: string; copy: string }[] = [
   { key: "can_view_health", title: "健康與用藥", copy: "讓家人查看用藥和健康紀錄" },
@@ -368,6 +358,7 @@ const sectionInfo: Record<Exclude<SectionId, "overview" | "memories">, { eyebrow
 
 function draftFromScan(item: MedicationScanItem): MedicationDraft {
   return {
+    clientId: crypto.randomUUID(),
     name: item.name,
     dosage: item.dosage,
     instruction: item.instruction ?? "",
@@ -379,21 +370,12 @@ function draftFromScan(item: MedicationScanItem): MedicationDraft {
 
 function emptyMedicationDraft(): MedicationDraft {
   return {
+    clientId: crypto.randomUUID(),
     name: "",
     dosage: "",
     instruction: "",
     scheduleText: "",
     timesText: "08:00",
-  };
-}
-
-function medicationDraftErrors(draft: MedicationDraft) {
-  const times = [...new Set(draft.timesText.split(/[，,\s]+/).filter(Boolean))].sort();
-  return {
-    name: !draft.name.trim() ? "請填寫藥品名稱" : draft.name.length > 100 ? "藥品名稱不可超過 100 字" : "",
-    dosage: !draft.dosage.trim() ? "請填寫每次劑量" : draft.dosage.length > 100 ? "劑量不可超過 100 字" : "",
-    timesText: !times.length || times.length > 8 || times.some(time => !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) ? "請填寫 1 至 8 個 HH:MM 時間，例如 08:00；重複時間只會保存一次。" : "",
-    instruction: [draft.instruction.trim(), draft.scheduleText.trim()].filter(Boolean).join("；").length > 300 ? "注意事項與藥袋服法合計不可超過 300 字" : "",
   };
 }
 
@@ -436,6 +418,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   const visibleSection = section === "health" || section === "companion" ? "overview" : section;
   const activeNavSection = visibleSection;
   const [familySection, setFamilySection] = useState<FamilySectionId>("family-overview");
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [screen, visibleSection, familySection]);
   const [requestedFamilyAlertId, setRequestedFamilyAlertId] = useState<number | null>(null);
   const clearRequestedFamilyAlert = useCallback(() => setRequestedFamilyAlertId(null), []);
   const familySectionRef = useRef(familySection);
@@ -1249,7 +1234,9 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       reminderTimes: [...new Set(draft.timesText.split(/[，,\s]+/).map((value) => value.trim()).filter(Boolean))].sort(),
     }));
     if (normalized.some(draft => !draft.savedId && Object.values(medicationDraftErrors(draft)).some(Boolean))) {
-      setMedicationError("尚未建立提醒，請修正標示的欄位。"); return;
+      setMedicationError("尚未建立提醒，請修正標示的欄位。");
+      window.requestAnimationFrame(() => document.querySelector<HTMLElement>('.medication-setup-dialog [aria-invalid="true"]')?.focus());
+      return;
     }
     const review = reviewGeneration.current;
     medicationWrite.current = true;
@@ -1320,7 +1307,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     setEditingMedication(plan);
     setMedicationSetupMode("manual");
     setMedicationDrafts([{ ...emptyMedicationDraft(), name: plan.name, dosage: plan.dosage,
-      instruction: plan.instruction ?? "", timesText: plan.reminder_times.join(", ") }]);
+      ...readMedicationInstructions(plan.instruction), timesText: plan.reminder_times.join(", ") }]);
   }
 
   async function deactivateMedication() {
@@ -3181,37 +3168,31 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
   }
 
   function renderFamilyPortal() {
+    function openFamilyAccount() {
+      if (session.role === "senior") { setScreen("face"); return; }
+      const menu = document.querySelector<HTMLDetailsElement>(".account-menu-family");
+      if (menu) { menu.open = true; menu.querySelector<HTMLElement>(".account-menu-summary")?.focus(); }
+    }
     return <section className={"dashboard-shell family-portal" + (familySection === "family-overview" ? " family-overview-shell" : "")}>
-      <aside className="sidebar family-sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>家屬端</small></span></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setFamilySection(id); }}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft />返回長者端</button></div></aside>
-      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare 家屬端</div><button aria-label="返回長者端" onClick={() => session.role === "senior" ? setScreen("face") : showToast("請以長者帳號登入長者端")}><ChevronLeft /></button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
+      <aside className="sidebar family-sidebar"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" /><span className="sidebar-brand-copy"><strong>VoCare</strong><small>家屬端</small></span></div><div className="profile-chip"><ProfileAvatar session={session} name={session.name} source={{ kind: "self" }} /><div><strong>{session.name}</strong><small>{seniorName} 的主要家屬</small></div></div><nav>{familyNavItems.map(({ id, label, icon: Icon }) => { const pendingAlertCount = alerts.filter((alert) => alert.status !== "resolved").length; return <button className={familySection === id ? "active" : ""} aria-label={label} key={id} onClick={() => { void playUiSound("click"); setFamilySection(id); }}><Icon /><span>{label}</span>{id === "family-alerts" && pendingAlertCount ? <i aria-label={`${pendingAlertCount} 件未處理警報`} title={`${pendingAlertCount} 件未處理警報`}>{pendingAlertCount > 99 ? "99+" : pendingAlertCount}</i> : null}</button>; })}</nav><div className="sidebar-footer"><button className="back-face" onClick={openFamilyAccount}>{session.role === "senior" ? <ChevronLeft /> : <UserRound />}{session.role === "senior" ? "返回長者端" : "帳號與身分"}</button></div></aside>
+      <div className="dashboard-content"><header className="mobile-header"><div className="sidebar-brand system-brand"><img className="brand-logo" src="/vocare-logo-transparent.png" alt="" />VoCare 家屬端</div><button aria-label={session.role === "senior" ? "返回長者端" : "帳號與身分"} onClick={openFamilyAccount}>{session.role === "senior" ? <ChevronLeft /> : <UserRound />}</button></header><div className="content-inner">{familySection === "family-overview" ? renderFamilyOverview() : renderFamilyPage(familySection)}</div></div>
     </section>;
   }
 
   function renderMedicationDraftEditors() {
-    return <div className="medication-draft-list">{medicationDrafts.map((draft, index) => {
-      const errors = medicationDraftErrors(draft);
-      const fields = [
-        ["name", "藥品名稱", 100], ["dosage", "每次劑量", 100],
-        ["scheduleText", "藥袋服法", 200], ["timesText", "提醒時間", undefined],
-        ["instruction", "注意事項", 300],
-      ] as const;
-      return <section className="medication-draft" key={index} aria-label={`第 ${index + 1} 筆用藥`}>
-        <header><strong>第 {index + 1} 筆用藥</strong>{draft.confidence != null && <small>AI 辨識信心 {Math.round(draft.confidence * 100)}%</small>}</header>
-        {draft.savedId && <p role="status">這筆已建立提醒，不會再次送出。</p>}
-        {draft.saveError && <p role="alert">{draft.saveError}</p>}
-        {fields.map(([key, label, maxLength]) => {
-          const error = showDraftErrors && key in errors ? errors[key as keyof typeof errors] : "";
-          const id = `medication-${index}-${key}`;
-          return <div key={key}><label htmlFor={id}>{label}
-            <input id={id} maxLength={maxLength} disabled={medicationSaving || medicationScanState === "analyzing" || !!draft.savedId || !!draft.saveUncertain}
-              aria-invalid={!!error} aria-describedby={error ? `${id}-error` : key === "timesText" ? `${id}-hint` : undefined}
-              value={draft[key]} onChange={event => updateMedicationDraft(index, key, event.target.value)} /></label>
-            {key === "timesText" && <small id={`${id}-hint`}>例如 08:00, 19:00；重複時間只保存一次，請依藥袋或醫囑確認。</small>}
-            {error && <p id={`${id}-error`} role="alert">{error}</p>}
-          </div>;
-        })}
-      </section>;
-    })}</div>;
+    const structureLocked = medicationSaving || medicationScanState === "analyzing" || medicationDrafts.some(draft => draft.savedId || draft.saveUncertain);
+    return <div className="medication-draft-list">{medicationDrafts.map((draft, index) => <MedicationDraftEditor
+      key={draft.clientId ?? index} draft={draft} index={index} showErrors={showDraftErrors} structureLocked={structureLocked}
+      focusOnMount={medicationSetupMode === "manual" && index > 0}
+      disabled={medicationSaving || medicationScanState === "analyzing" || !!draft.savedId || !!draft.saveUncertain}
+      onChange={(key, value) => updateMedicationDraft(index, key, value)}
+      onAdd={!editingMedication && index === 0 && medicationDrafts.length < 20 ? () => {
+        if (!structureLocked) setMedicationDrafts(items => [...items, emptyMedicationDraft()]);
+      } : undefined}
+      onRemove={!editingMedication && medicationDrafts.length > 1 ? () => {
+        if (!structureLocked) setMedicationDrafts(items => items.filter((_, i) => i !== index));
+      } : undefined}
+    />)}</div>;
   }
 
   function renderMedicationSetup() {
@@ -3225,10 +3206,10 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
     </>;
 
     if (medicationSetupMode === "manual") return <>
-      {medicationError && <p role="alert">{medicationError}</p>}
-      <div className="info-note"><ShieldCheck /><span><strong>請依藥袋或醫囑填寫</strong><small>VoCare 不會自行更改劑量或補服方式。</small></span></div>
+      {medicationError && <p className="medication-form-error" role="alert">{medicationError}</p>}
+      <aside className="medication-safety-note" aria-label="提醒說明"><ShieldCheck aria-hidden="true" /><strong>提醒說明</strong><p>請依藥袋或醫囑填寫，VoCare 不會自行更改劑量或建議補服方式。<br />若需調整用藥，請先與醫師或藥師討論。</p></aside>
       {renderMedicationDraftEditors()}
-      <div className="confirm-buttons"><button disabled={medicationSaving} onClick={() => void saveMedicationDrafts()}><Check />{medicationSaving ? "正在儲存…" : editingMedication ? "儲存變更" : "確認並建立提醒"}</button><button disabled={medicationSaving} onClick={() => editingMedication ? closeOverlay() : setMedicationSetupMode("choose")}><ChevronLeft />返回</button></div>
+      <div className="confirm-buttons medication-dialog-actions"><button disabled={medicationSaving} onClick={() => void saveMedicationDrafts()}><Check aria-hidden="true" />{medicationSaving ? "正在儲存…" : editingMedication ? "儲存變更" : "確認並建立提醒"}</button><button disabled={medicationSaving} onClick={closeOverlay}><X aria-hidden="true" />取消</button></div>
     </>;
 
     const partiallySaved = medicationDrafts.some(draft => draft.savedId || draft.saveUncertain);
@@ -3725,7 +3706,18 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
 
     {overlay === "tool" && activeTool && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label={activeToolTitle[activeTool]} onDismiss={closeOverlay} className="dialog tool-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">VOCARE FUNCTION</p><h2>{activeToolTitle[activeTool]}</h2>{renderTool()}</AccessibleDialog></div>}
 
-    {overlay === "medication-setup" && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label={editingMedication ? "編輯用藥計畫" : "新增用藥資訊"} onDismiss={closeOverlay} className="dialog medication-setup-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><p className="eyebrow">MEDICATION SETUP</p><h2>{editingMedication ? "編輯用藥計畫" : medicationEditorRole === "family" ? `替${seniorName}設定用藥` : "新增用藥資訊"}</h2>{renderMedicationSetup()}</AccessibleDialog></div>}
+    {overlay === "medication-setup" && <div className="overlay medication-setup-overlay" onMouseDown={closeOverlay}>
+      <AccessibleDialog aria-label={editingMedication ? "編輯用藥計畫" : medicationSetupMode === "manual" ? "設定用藥提醒" : "新增用藥資訊"}
+        aria-describedby="medication-dialog-description" onDismiss={closeOverlay} className="dialog medication-setup-dialog" onMouseDown={(event) => event.stopPropagation()}>
+        <button className="dialog-close" disabled={medicationSaving} onClick={closeOverlay} aria-label="關閉"><X /></button>
+        <p className="eyebrow">MEDICATION SETUP</p>
+        <header className="medication-dialog-heading"><span className="medication-heading-icon"><Pill aria-hidden="true" /></span><div>
+          <h2>{editingMedication ? "編輯用藥計畫" : medicationEditorRole === "family" ? `替${seniorName}設定用藥` : medicationSetupMode === "manual" ? "設定用藥提醒" : "新增用藥資訊"}</h2>
+          <p id="medication-dialog-description">{medicationSetupMode === "choose" ? "依照藥袋建立用藥資訊，讓每天的提醒更安心。" : "設定藥品、服用時間與注意事項，VoCare 會在時間到時主動提醒您。"}</p>
+        </div></header>
+        {renderMedicationSetup()}
+      </AccessibleDialog>
+    </div>}
 
     {overlay === "medication-disable" && disablingMedication && <div className="overlay" onMouseDown={closeOverlay}><AccessibleDialog className="dialog" aria-labelledby="disable-medication-title" onDismiss={closeOverlay} onMouseDown={event => event.stopPropagation()}>
       <button className="dialog-close" disabled={medicationSaving} onClick={closeOverlay} aria-label="關閉"><X /></button>
@@ -3734,7 +3726,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
       {medicationError && <p role="alert">{medicationError}</p>}
       <div className="confirm-buttons"><button disabled={medicationSaving} onClick={closeOverlay}>取消</button><button disabled={medicationSaving} onClick={() => void deactivateMedication()}>{medicationSaving ? "正在停用…" : "確認停用"}</button></div>
     </AccessibleDialog></div>}
-    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="求助確認" className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol" aria-hidden="true"><Siren /></span><p className="eyebrow">求助</p><h2 aria-live="assertive">{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : helpStep === "family" ? "確認通知的家人" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 模擬通話流程"); }}><Phone /><span><strong>需要緊急協助</strong><small>立即查看 119 求助指引（通話為模擬，不會真的撥出）</small></span></button><button onClick={async () => { setHelpStep("assess"); void submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>立即確認危險狀況，並嘗試記錄求助</small></span></button><button onClick={() => setHelpStep("family")}><Users /><span><strong>請家人來幫我</strong><small>確認要通知的家人</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : helpStep === "family" && seniorSession ? <FamilyHelpRequest key={seniorId} session={seniorSession} seniorId={seniorId} onBack={() => setHelpStep("choose")} /> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話為模擬，不會真的撥出。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助"); }}><Phone />有，需要緊急協助</button><button onClick={() => setHelpStep("family")}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</AccessibleDialog></div>}
+    {overlay === "help" && <div className="overlay help-overlay" onMouseDown={closeOverlay}><AccessibleDialog aria-label="求助確認" onDismiss={closeOverlay} className="dialog help-dialog" onMouseDown={(event) => event.stopPropagation()}><button className="dialog-close" onClick={closeOverlay} aria-label="關閉"><X /></button><span className="help-symbol" aria-hidden="true"><Siren /></span><p className="eyebrow">求助</p><h2 aria-live="assertive">{helpStep === "choose" ? "我在這裡，您需要什麼幫助？" : helpStep === "family" ? "確認通知的家人" : "請確認是否有危險狀況"}</h2>{helpStep === "choose" ? <div className="help-choice-grid"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人表示需要緊急協助，準備進入 119 模擬通話流程"); }}><Phone /><span><strong>需要緊急協助</strong><small>立即查看 119 求助指引（通話為模擬，不會真的撥出）</small></span></button><button onClick={async () => { setHelpStep("assess"); void submitHelpRequest("discomfort", "本人表示跌倒或身體不舒服，待進一步確認狀況"); }}><CircleAlert /><span><strong>跌倒或身體不舒服</strong><small>立即確認危險狀況，並嘗試記錄求助</small></span></button><button onClick={() => setHelpStep("family")}><Users /><span><strong>請家人來幫我</strong><small>確認要通知的家人</small></span></button><button onClick={() => { closeOverlay(); showToast("已取消求助，VoCare 會繼續陪著您"); }}><Check /><span><strong>我沒事</strong><small>返回陪伴畫面</small></span></button></div> : helpStep === "family" && seniorSession ? <FamilyHelpRequest key={seniorId} session={seniorSession} seniorId={seniorId} onBack={() => setHelpStep("choose")} /> : <><div className="danger-question"><strong>是否撞到頭、胸痛、呼吸困難，或完全無法起身？</strong><small>若有任何一項，請自行撥打 119 或請身邊的人協助；本頁通話為模擬，不會真的撥出。</small></div><div className="help-assess-actions"><button className="emergency" onClick={async () => { startEmergencyDemo(); void submitHelpRequest("emergency", "本人確認有危險症狀，需要緊急協助"); }}><Phone />有，需要緊急協助</button><button onClick={() => setHelpStep("family")}><Users />沒有，先請家人協助</button><button onClick={() => { setVoiceState("listening"); setOverlay("voice"); }}><Mic />我可以繼續說明</button></div><button className="secondary-wide" onClick={() => setHelpStep("choose")}><ChevronLeft />返回</button></>}</AccessibleDialog></div>}
 
     {overlay === "medication-reminder" && dueNotification && <div className="overlay medication-reminder-overlay"><AccessibleDialog aria-label="到期提醒" className="dialog medication-reminder-dialog"><span className="reminder-pill">{dueNotification.source_type === "medication" ? <Pill /> : <CalendarClock />}</span><p className="eyebrow">{dueNotification.source_type === "medication" ? "MEDICATION REMINDER" : "SCHEDULE REMINDER"}</p><h2>{dueNotification.source_type === "medication" ? "吃藥時間到了" : dueNotification.title}</h2>{dueNotification.source_type === "medication" ? <><strong>{dueNotification.medication_name}・{dueNotification.dosage}</strong><p>使用方式：{dueNotification.instruction ?? "請依照藥袋或醫囑使用"}</p><p>原定時間：{formatUiTime(dueNotification.scheduled_at)}</p><p>備註：{dueNotification.note || "無"}</p></> : <><strong>{formatUiTime(dueNotification.scheduled_at)}{dueNotification.location ? `・${dueNotification.location}` : ""}</strong><p>備註：{dueNotification.description || "無"}</p></>}<button className="repeat-reminder" onClick={() => speakReminderNotification(dueNotification)}><Volume2 />再說一次</button><div className="medication-reminder-actions">{dueNotification.source_type === "medication" ? <><button onClick={() => void handleReminderNotification(dueNotification, "taken")}><Check />已服用</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button><button onClick={() => void handleReminderNotification(dueNotification, "skipped")}><X />略過</button></> : <><button onClick={() => void handleReminderNotification(dueNotification, "completed")}><Check />我知道了</button><button onClick={() => void handleReminderNotification(dueNotification, "snoozed")}><Clock3 />10 分鐘後提醒</button></>}</div></AccessibleDialog></div>}
 
