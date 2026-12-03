@@ -21,8 +21,8 @@ def pct(values, q):
     return values[min(len(values) - 1, int(round(q * (len(values) - 1))))]
 
 
-def main():
-    data = json.loads((RES / "persona_sim.json").read_text())
+def main(source: Path = RES / "persona_sim.json", target: Path = RES / "summary.json"):
+    data = json.loads(source.read_text())
     out = {"nature": data["nature"], "start": data["start"], "personas": [], "totals": {}}
     all_ms, statuses, recall_rows = [], Counter(), []
     for persona in data["personas"]:
@@ -99,7 +99,7 @@ def main():
         "recall_by_day": {day: f"{sum(r['hit'] for r in recall_rows if r['day'] == day)}/"
                                f"{sum(1 for r in recall_rows if r['day'] == day)}"
                           for day in sorted({r["day"] for r in recall_rows})}}
-    (RES / "summary.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    target.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out["totals"], ensure_ascii=False, indent=1))
     for p in out["personas"]:
         print(p["id"], p["status"], "memories", p["final_memory_status"], "superseded", len(p["superseded_pairs"]),
@@ -108,4 +108,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", type=Path, default=RES / "persona_sim.json")
+    parser.add_argument("--out", type=Path, default=RES / "summary.json")
+    options = parser.parse_args()
+    main(options.input, options.out)

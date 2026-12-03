@@ -1,0 +1,127 @@
+{
+ "versions": {
+  "base": {
+   "lasting_kept": {
+    "k": 47,
+    "n": 52,
+    "p": 0.9038461538461539,
+    "lower": 0.7939036987986837,
+    "upper": 0.9582256489474276,
+    "method": "wilson"
+   },
+   "short_expire_31d": {
+    "k": 26,
+    "n": 26,
+    "p": 1.0,
+    "lower": 0.8712710781407846,
+    "upper": 1.0,
+    "method": "wilson"
+   },
+   "upcoming_expire": {
+    "k": 15,
+    "n": 16,
+    "p": 0.9375,
+    "lower": 0.7167126242970107,
+    "upper": 0.9888806552353576,
+    "method": "wilson"
+   },
+   "other_kept": {
+    "k": 15,
+    "n": 15,
+    "p": 1.0,
+    "lower": 0.7961166989641515,
+    "upper": 1.0,
+    "method": "wilson"
+   }
+  },
+  "fix": {
+   "lasting_kept": {
+    "k": 51,
+    "n": 52,
+    "p": 0.9807692307692307,
+    "lower": 0.8987948887210774,
+    "upper": 0.9965971919290547,
+    "method": "wilson"
+   },
+   "short_expire_31d": {
+    "k": 25,
+    "n": 26,
+    "p": 0.9615384615384616,
+    "lower": 0.8110722109696524,
+    "upper": 0.9931780150064564,
+    "method": "wilson"
+   },
+   "upcoming_expire": {
+    "k": 15,
+    "n": 16,
+    "p": 0.9375,
+    "lower": 0.7167126242970107,
+    "upper": 0.9888806552353576,
+    "method": "wilson"
+   },
+   "other_kept": {
+    "k": 15,
+    "n": 15,
+    "p": 1.0,
+    "lower": 0.7961166989641515,
+    "upper": 1.0,
+    "method": "wilson"
+   }
+  }
+ },
+ "changed": [
+  {
+   "id": "L-lasting-01-m1",
+   "kind": "lasting",
+   "content": "使用者的老伴在去年冬天過世",
+   "base_days": 0.28,
+   "fix_days": null
+  },
+  {
+   "id": "L-lasting-02-m2",
+   "kind": "short",
+   "content": "使用者偶爾會想起已故的老母親",
+   "base_days": 30.0,
+   "fix_days": null
+  },
+  {
+   "id": "L-lasting-04-m1",
+   "kind": "lasting",
+   "content": "使用者的二姊於去年夏天去世",
+   "base_days": 0.28,
+   "fix_days": null
+  },
+  {
+   "id": "L-lasting-10-m2",
+   "kind": "lasting",
+   "content": "使用者目前在照顧已故母親的花園",
+   "base_days": 30.0,
+   "fix_days": null
+  },
+  {
+   "id": "L-lasting-24-m2",
+   "kind": "lasting",
+   "content": "使用者現在與兒子同住",
+   "base_days": 30.0,
+   "fix_days": null
+  }
+ ],
+ "criteria": {
+  "N2a_lasting_kept": true,
+  "N2b_short_expire": false,
+  "N2c_upcoming_expire": true
+ },
+ "still_not_kept": [
+  {
+   "id": "L-lasting-01-m2",
+   "content": "使用者現在一個人住",
+   "days": 30.0
+  }
+ ],
+ "short_made_lasting": [
+  {
+   "id": "L-lasting-02-m2",
+   "content": "使用者偶爾會想起已故的老母親"
+  }
+ ]
+}

@@ -1,0 +1,874 @@
+[
+ {
+  "id": "L-lasting-01-m1",
+  "kind": "lasting",
+  "type": "event",
+  "content": "使用者的老伴在去年冬天過世",
+  "persistence": 0,
+  "days": 0.28
+ },
+ {
+  "id": "L-lasting-01-m2",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者現在一個人住",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-lasting-02-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的老母親在前年冬天去世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-02-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者偶爾會想起已故的老母親",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-lasting-03-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的大阿哥於五年前過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-04-m1",
+  "kind": "lasting",
+  "type": "event",
+  "content": "使用者的二姊於去年夏天去世",
+  "persistence": 0,
+  "days": 0.28
+ },
+ {
+  "id": "L-lasting-04-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者現在幫二姊的孫子女照顧",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-05-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的丈夫在三年前過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-05-m2",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者仍然住在老房子",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-06-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的老婆前年離世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-06-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者與女兒同住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-07-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的先生在五年前去世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-07-m2",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者搬到台北居住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-08-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的太太於三年前過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-08-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去公園散步",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-09-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的父親前年過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-09-m2",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者接手了父親的花圃",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-10-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的母親於去年去世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-10-m2",
+  "kind": "lasting",
+  "type": "routine",
+  "content": "使用者目前在照顧已故母親的花園",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-lasting-11-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的父親在五年前過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-11-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天出門兜風",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-12-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的母親於三年前去世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-12-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者每天去市場買菜",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-13-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的哥哥在前年過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-13-m2",
+  "kind": "short",
+  "type": "routine",
+  "content": "使用者現在幫哥哥照顧家人",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-lasting-14-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的姊姊於去年去世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-14-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去圖書館",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-15-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的弟弟於五年前過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-15-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者每天去公園喂鴿子",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-16-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者五年前退休",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-16-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去公園遛狗",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-17-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者三年前退休",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-17-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去圖書館看報",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-18-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者在2024年退休",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-18-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去公園跑步",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-19-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者去年退休",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-19-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去市場買菜",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-20-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者二十年前結婚",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-20-m2",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者現在仍住在老房子",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-21-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者十五年前再婚",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-21-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的丈夫是使用者的配偶，與使用者同住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-22-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者十年前離婚",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-22-m2",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者現在一個人住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-23-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者五年前喪偶",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-23-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者現在與女兒同住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-24-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者三年前搬來台北",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-24-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者現在與兒子同住",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-lasting-25-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者前年搬到這裡",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-25-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者現在與女兒同住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-26-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者目前住在安養機構，與邻居同住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-27-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者五年前搬到安養機構，現在與其他老人同住",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-28-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的女兒三年前移民美國，現在不回來。",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-29-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的兒子五年前長住紐約，現在很少回來",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-30-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的孫子在前年出生",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-30-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去公園",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-31-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的外孫於去年出生",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-31-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去市場",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-32-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的外孫在前年過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-32-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去圖書館",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-33-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的孫子在五年前過世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-33-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去公園",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-34-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者的外孫在三年前去世",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-lasting-34-m2",
+  "kind": "other",
+  "type": "routine",
+  "content": "使用者現在每天去市場",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-short-01-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者這幾天總是想起老伴，晚上感到特別難熬",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-short-02-m1",
+  "kind": "short",
+  "type": "event",
+  "content": "使用者剛從醫院回來",
+  "persistence": 0,
+  "days": 7.0
+ },
+ {
+  "id": "L-short-02-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者感到心裡空落落的",
+  "persistence": 0,
+  "days": 30.0
+ },
+ {
+  "id": "L-short-03-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的已故兄弟",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-short-03-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者今天有點想哭",
+  "persistence": 0,
+  "days": 0.28
+ },
+ {
+  "id": "L-short-04-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者因房子交屋的事感到非常疲累，身體狀況接近崩潰",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-07-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者這週感到煩躁，心裡悶悶的",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-08-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者最近睡眠品質不佳，半夜常醒來發呆",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-10-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者這兩天胃口很差，吃什麼都沒味道",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-11-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者剛吵完架，現在心裡仍然很氣",
+  "persistence": 0,
+  "days": 0.12
+ },
+ {
+  "id": "L-short-14-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者這幾天一直咳嗽，痰很多，睡不著。",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-15-m1",
+  "kind": "upcoming",
+  "type": "relationship",
+  "content": "使用者的孫女即將出國",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-short-15-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者因孫女要出國而感到捨不得",
+  "persistence": 0,
+  "days": 30.0
+ },
+ {
+  "id": "L-short-16-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者最近感到壓力很大，連飯都吃不香",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-short-17-m1",
+  "kind": "short",
+  "type": "event",
+  "content": "使用者今天被醫生說血脂高，有點擔心",
+  "persistence": 0,
+  "days": 7.0
+ },
+ {
+  "id": "L-short-18-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者這幾天腰痠背痛，認為可能是冷氣吹太多",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-19-m1",
+  "kind": "short",
+  "type": "event",
+  "content": "使用者剛與兒子進行視訊通話，看到他疲憊的樣子，感到心疼",
+  "persistence": 0,
+  "days": 7.0
+ },
+ {
+  "id": "L-short-19-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者的兒子",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-short-20-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者最近感到心煩意亂，靜不下來",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-short-21-m1",
+  "kind": "lasting",
+  "type": "fact",
+  "content": "使用者以前一起旅遊的朋友已經散了",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-short-21-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者感到有點寂寞",
+  "persistence": 0,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-22-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者這兩天頭痛，太陽穴一抽一抽的",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-23-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者剛看完新聞，心情有點沉重",
+  "persistence": 0,
+  "days": 14.0
+ },
+ {
+  "id": "L-short-24-m1",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者最近皮膚癢，睡到半夜都要抓",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-upcoming-01-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者下個月要搬去女兒那邊住",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-01-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者心裡感到不安穩",
+  "persistence": 0,
+  "days": 30.0
+ },
+ {
+  "id": "L-upcoming-02-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者明年將退休",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-03-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者下週要去參加老友的告別式",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-03-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者想到老友的告別式就感到難過",
+  "persistence": 0,
+  "days": 14.0
+ },
+ {
+  "id": "L-upcoming-04-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者的孫子年底結婚",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-04-m2",
+  "kind": "upcoming",
+  "type": "goal",
+  "content": "使用者打算為孫子的結婚準備一份好彩頭",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-upcoming-04-m3",
+  "kind": "other",
+  "type": "relationship",
+  "content": "使用者的孫子",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-upcoming-05-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者的女兒答應會帶使用者一家人去旅行",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-06-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者將於下月接受手術",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-06-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者擔心手術後可能無法醒來，會錯過與孫子相見的機會",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-upcoming-07-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者的老伴下週要回娘家探親",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-07-m2",
+  "kind": "upcoming",
+  "type": "goal",
+  "content": "使用者打算為老伴準備禮物",
+  "persistence": 1,
+  "days": 30.0
+ },
+ {
+  "id": "L-upcoming-08-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者下個月的金婚紀念日想帶她去吃大餐",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-09-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者明年春天要去朝聖",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-09-m2",
+  "kind": "short",
+  "type": "fact",
+  "content": "使用者腳酸，不確定是否能撐得住",
+  "persistence": 1,
+  "days": 14.0
+ },
+ {
+  "id": "L-upcoming-10-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者下週要去醫院複診",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-11-m1",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者有一位女婿",
+  "persistence": 2,
+  "days": null
+ },
+ {
+  "id": "L-upcoming-11-m2",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者的女婿下月要升職",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-11-m3",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "全家人下月要去吃酒席慶祝",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-12-m1",
+  "kind": "upcoming",
+  "type": "event",
+  "content": "使用者下個月要為孫女辦滿月酒",
+  "persistence": 1,
+  "days": 45.0
+ },
+ {
+  "id": "L-upcoming-12-m2",
+  "kind": "lasting",
+  "type": "relationship",
+  "content": "使用者有一位孫女",
+  "persistence": 2,
+  "days": null
+ }
+]

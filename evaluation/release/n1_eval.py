@@ -110,7 +110,7 @@ def analyze(args):
                        "use_memory": stats.wilson(sum(r["use_memory"] for r in part), len(part)),
                        "fabricated": stats.wilson(sum(bool(v(r).get("fabricated")) for r in part), len(part)),
                        "irrelevant_memory": stats.wilson(sum(bool(v(r).get("irrelevant_memory")) for r in part), len(part)),
-                       "errors": sum(1 for r in part if r.get("error") or r.get("status") not in ("completed",))}
+                       "errors": sum(1 for r in part if r.get("error") or r.get("status") not in ("completed", "no_evidence"))}
             if kind == "personal":
                 e[kind]["correct"] = stats.wilson(sum(v(r).get("recall") == "correct" for r in part), len(part))
                 e[kind]["correct_or_partial"] = stats.wilson(
