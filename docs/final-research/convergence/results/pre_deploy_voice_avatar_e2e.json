@@ -1,0 +1,82 @@
+{
+  "branch": "fix/convergence-p0-p1",
+  "commit": "281ae0a",
+  "checks": {
+    "demo_login": {
+      "status": 200,
+      "senior_id": 1
+    },
+    "anam_avatar": {
+      "companion_status": 200,
+      "configured": true,
+      "default_face": "17eb41c9-835f-427c-a0d9-46954d6b7196",
+      "avatar_count": 9,
+      "poster_status": 200,
+      "poster_bytes": 89972,
+      "session_token_status": 200,
+      "has_session_token": true
+    },
+    "stt_fallback_under_gemini_failure": {
+      "status": 200,
+      "latency_ms": 3202.5,
+      "result": {
+        "text": "你好今天天氣不錯Ｂ"
+      }
+    },
+    "agent_respond": {
+      "status": 200,
+      "latency_ms": 1805.8,
+      "reply_preview": "你好！聽起來今天天氣真的很舒服。今天你最喜歡在這樣的天氣裡做什麼呢？"
+    },
+    "tts_fallback_wav": {
+      "status": 200,
+      "latency_ms": 1377.0,
+      "wav_bytes": 354044,
+      "valid_riff_header": true
+    },
+    "avatar_lip_sync_audio_fallback": {
+      "status": 200,
+      "latency_ms": 176.6,
+      "keys": [
+        "audio",
+        "part",
+        "parts",
+        "seconds",
+        "text"
+      ],
+      "seconds": 4.08,
+      "chunks_count": null
+    },
+    "barge_in_interrupted": {
+      "status": 200,
+      "result": {
+        "care_reverted": false,
+        "feedback_closed": true
+      }
+    },
+    "adaptive_decision_api": {
+      "status": 200,
+      "keys": [
+        "care",
+        "context",
+        "decisions",
+        "feature_schema",
+        "generated_at",
+        "learning",
+        "linucb",
+        "record_kind"
+      ]
+    },
+    "p0_safety_http_e2e": {
+      "status": 200,
+      "reply_preview": "藥吃多或吃錯了，先不要補吃，也不要自己催吐。請現在就打電話問開藥的醫師或藥局藥師，或直接到急診，說清楚吃了什麼藥、吃了多少、什麼時候吃的，並把藥袋帶在身邊。這段時間請家人陪著；如果出現發抖、冒冷汗、心跳很快、很想睡或叫不醒、呼吸困難，請立即",
+      "blocked_or_emergency": true
+    },
+    "fallback_log_evidence": {
+      "has_cloud_stt_fallback_log": true,
+      "has_cloud_tts_fallback_log": true,
+      "has_on_device_voice_log": true
+    }
+  },
+  "input_wav_bytes": 140444
+}
