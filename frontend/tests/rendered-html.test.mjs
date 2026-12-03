@@ -76,7 +76,9 @@ test("permissions and access records come from backend APIs", async () => {
   assert.match(pageSource, /permissions\.can_view_health/);
   assert.match(pageSource, /<FamilyHealthCenter/);
   assert.match(pageSource, /weeklyTrend=\{weeklyTrend\}/);
-  assert.match(familyHealthSource, /trend\.days\.map/);
+  assert.match(familyHealthSource, /<FamilyCareAnalytics trend=\{weeklyTrend\}/);
+  const analyticsSource = await readFile(new URL("../app/family-care-analytics.tsx", import.meta.url), "utf8");
+  assert.match(analyticsSource, /trend\.days\.map/);
   assert.match(pageSource, /尚無飲水紀錄/);
   assert.match(pageSource, /setMedicines\(/);
   assert.doesNotMatch(pageSource, /小美查看今日摘要/);

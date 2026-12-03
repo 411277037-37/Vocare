@@ -1,0 +1,20 @@
+{
+  "version": "memory-assessment-20261202-v1",
+  "protocol": "Scorer and development material frozen before held-out wording was drafted or evaluated. The same developer authored both sets. Keep the first holdout result and do not tune on it.",
+  "holdout_plan": {
+    "design": "Use unseen targets, actions and clause forms. Include valid and invalid states with independent semantic and contradiction labels.",
+    "categories": [
+      "negation scope",
+      "double negation",
+      "target and subject",
+      "time conditions",
+      "past/current change",
+      "reversal with and without contradiction"
+    ]
+  },
+  "sha256": {
+    "assess_memory.py": "8edc46feb8e7d29ccdee3f4380cc5568f60090ca0422bb97802d733945e59623",
+    "development.json": "e392fbb20f33b0e64af8af321eae572eaf6791ea2b060d1dfad2058b9e646d5f",
+    "archive-annotations.json": "8682774287f040ec46ad32ef3b75010f3df35387b8bdd808538f7217a82c5be6"
+  }
+}

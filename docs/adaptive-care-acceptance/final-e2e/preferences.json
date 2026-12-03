@@ -1,0 +1,187 @@
+{
+ "phase": "preferences",
+ "ran_at": "2026-12-02T21:18:01.855497+08:00",
+ "results": [
+  {
+   "check": "P1 明確拒絕散步並學習一次（合成前提：寫入拒絕紀錄）",
+   "passed": true,
+   "row": {
+    "id": 11,
+    "action": "walk_suggestion",
+    "delivery_status": "delivered",
+    "reward": -1,
+    "feedback_outcome": "explicit_feedback",
+    "model_updated": 1,
+    "selection_source": null,
+    "created_at": "2026-12-02T13:17:51.293495+00:00",
+    "rewarded_at": "2026-12-02T13:17:51.293495+00:00"
+   },
+   "seeded": true
+  },
+  {
+   "check": "P2 24 小時內不再主動提議被拒絕的活動",
+   "passed": true,
+   "excluded": {
+    "rest_suggestion": "not_late_evening",
+    "walk_suggestion": "refused_within_24h"
+   }
+  },
+  {
+   "check": "P3 使用者主動改變意願：照他的要求（來源 user_request）",
+   "passed": true,
+   "linucb": {
+    "selected": "walk_suggestion",
+    "selection_source": "user_request"
+   },
+   "reply": "如果你想去散步，外面陽光正好，走走也不錯。你想去哪邊走走？"
+  },
+  {
+   "check": "P4 使用者自己要求的活動不作為學習資料",
+   "passed": true,
+   "row": {
+    "id": 13,
+    "action": "walk_suggestion",
+    "delivery_status": "abandoned",
+    "reward": null,
+    "feedback_outcome": "user_request_not_learned",
+    "model_updated": 0,
+    "selection_source": "user_request",
+    "created_at": "2026-12-02T13:17:53.390202+00:00",
+    "rewarded_at": "2026-12-02T13:17:55.095678+00:00"
+   }
+  },
+  {
+   "check": "P5 主動要求後，先前的拒絕暫停解除",
+   "passed": true,
+   "excluded": {
+    "rest_suggestion": "not_late_evening"
+   }
+  },
+  {
+   "check": "P6 記憶中的長期不喜歡（音樂）持續排除，不受 24 小時限制",
+   "passed": true,
+   "excluded": {
+    "music_suggestion": "long_term_dislike",
+    "rest_suggestion": "not_late_evening"
+   }
+  },
+  {
+   "check": "G1 健康資料缺失與正常分開記錄",
+   "passed": true,
+   "health_data": "missing",
+   "records_7_days": 0
+  },
+  {
+   "check": "G2 AI 決策分析頁的新原因計數來自資料庫",
+   "passed": true,
+   "page": {
+    "no_explicit_feedback": 1,
+    "care_answer_not_strategy_feedback": 0,
+    "topic_refusal_not_strategy_feedback": 0,
+    "feedback_window_expired": 8,
+    "safety_event_not_strategy_feedback": 1,
+    "not_reply_to_decision": 1,
+    "user_request_not_learned": 1
+   },
+   "database": {
+    "not_reply_to_decision": 1,
+    "user_request_not_learned": 1,
+    "safety_event_not_strategy_feedback": 1
+   }
+  }
+ ],
+ "log": [
+  {
+   "time_travel_minutes": 40,
+   "senior": 1,
+   "note": "跳過 30 分鐘活動冷卻"
+  },
+  {
+   "senior": 1,
+   "user": "今天精神不錯，天氣也很好",
+   "assistant": "今天精神不錯、天氣也好，聽起來真的很舒服！你最喜歡在花園裡看到哪一種花呢？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "650dd155-d898-4f03-8a34-6fa8556d230b",
+   "ms": 1893
+  },
+  {
+   "time_travel_minutes": 40,
+   "senior": 1,
+   "note": "跳過 30 分鐘活動冷卻"
+  },
+  {
+   "senior": 1,
+   "user": "今天精神不錯，天氣也很好",
+   "assistant": "今天精神不錯、天氣也好，聽起來很愉快！你在花園裡最喜歡看哪一種花呢？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "ad3d826a-a513-4b96-b89a-55042111a1bc",
+   "ms": 1616
+  },
+  {
+   "synthetic_precondition": "LinUCB 兩次都沒有提議散步；以 Agent 的儲存 API 寫入一筆拒絕散步的紀錄",
+   "decision_id": 11
+  },
+  {
+   "time_travel_minutes": 40,
+   "senior": 1,
+   "note": "跳過 30 分鐘活動冷卻"
+  },
+  {
+   "senior": 1,
+   "user": "今天精神不錯，天氣也很好",
+   "assistant": "聽起來今天真的很棒！你最喜歡在花園裡看哪一種花？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "0d1e7f0f-dee8-481b-b1c6-f6ae0c9a0217",
+   "ms": 1430
+  },
+  {
+   "senior": 1,
+   "user": "我想去散步",
+   "assistant": "如果你想去散步，外面陽光正好，走走也不錯。你想去哪邊走走？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "4752a63b-6da0-427e-a242-fe3a14ccd760",
+   "ms": 1604
+  },
+  {
+   "senior": 1,
+   "user": "好",
+   "assistant": "好的，外面陽光真好，走走也不錯。你打算往哪個方向走？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "02145dca-bafe-4db0-8658-05968bf32eca",
+   "ms": 1740
+  },
+  {
+   "time_travel_minutes": 40,
+   "senior": 1,
+   "note": "跳過 30 分鐘活動冷卻"
+  },
+  {
+   "senior": 1,
+   "user": "今天精神不錯，天氣也很好",
+   "assistant": "今天精神不錯、天氣也好，聽起來真的很愉快！你最喜歡在花園裡看到哪一種花呢？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "d1219489-de93-4e98-9837-39220ff7fd71",
+   "ms": 1606
+  },
+  {
+   "time_travel_minutes": 40,
+   "senior": 1,
+   "note": "跳過 30 分鐘活動冷卻"
+  },
+  {
+   "senior": 1,
+   "user": "今天精神不錯，天氣也很好",
+   "assistant": "聽起來今天真的很棒！你最喜歡在花園裡看到哪一種花呢？",
+   "status": "completed",
+   "route": "chat",
+   "request_id": "d0f8bf9b-7d87-4538-93ea-87dcb1199645",
+   "ms": 3952
+  }
+ ]
+}

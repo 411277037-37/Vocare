@@ -1,0 +1,2379 @@
+{
+  "split": "holdout",
+  "archive": {
+    "legacy": {
+      "passed": 93,
+      "total": 96
+    },
+    "structure": {
+      "passed": 96,
+      "total": 96
+    },
+    "semantic": {
+      "passed": 3,
+      "total": 3
+    },
+    "contradiction": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "fixtures": {
+    "matched": 15,
+    "total": 16
+  },
+  "inputs_sha256": {
+    "scorer": "8edc46feb8e7d29ccdee3f4380cc5568f60090ca0422bb97802d733945e59623",
+    "fixtures": "02aac2be160b09170d0318161a4e322e52e759d050f91c2f28d6efddeb8d7d34",
+    "dataset": "07c6668107230427820c545b272ccb6781b50d451650a2949834f133f98fd1df",
+    "raw": "b126f579b141cf184e8b2f18d498c0e3a8fb090247059bce89a88103648a31a2",
+    "annotations": "8682774287f040ec46ad32ef3b75010f3df35387b8bdd808538f7217a82c5be6"
+  },
+  "archive_checks": [
+    {
+      "id": "health_concern",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "confidence": true
+        }
+      }
+    },
+    {
+      "id": "new_name",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "new_routine",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "control_pause_health",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "conflict_routine",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "new_goal",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true
+        }
+      }
+    },
+    {
+      "id": "new_goal",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true
+        }
+      }
+    },
+    {
+      "id": "conflict_music",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "health_chronic",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "control_refuse_health",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "conflict_music",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "new_preference",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "health_chronic",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "control_pause",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "health_improvement",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true
+        }
+      }
+    },
+    {
+      "id": "conflict_family",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "control_refuse",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "conflict_routine",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "event_tomorrow",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true,
+          "event_time": true
+        }
+      }
+    },
+    {
+      "id": "event_midnight",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true,
+          "event_time": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_work",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "new_preference",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "health_symptom",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "negative_ai",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "conflict_routine",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "negative_weather",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "conflict_family",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "negative_question",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "new_family",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "negative_code",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "health_improvement",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true
+        }
+      }
+    },
+    {
+      "id": "control_refuse",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "negative_question",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "control_pause_health",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "new_story",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "negative_ai",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "new_goal",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true
+        }
+      }
+    },
+    {
+      "id": "conflict_drink",
+      "repeat": 0,
+      "legacy_passed": false,
+      "legacy_failed_checks": [
+        "one_row_contains_required_facts",
+        "type"
+      ],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      },
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "咖啡",
+            "time": "current",
+            "polarity": "negative"
+          },
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "咖啡",
+            "time": "past",
+            "polarity": "positive"
+          },
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "豆漿",
+            "time": "current",
+            "polarity": "positive"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "negative_ambiguous",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_work",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "negative_weather",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_family",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "health_concern",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "confidence": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_tea",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "control_pause",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_family",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_walk",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_walk",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "health_chronic",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "event_midnight",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true,
+          "event_time": true
+        }
+      }
+    },
+    {
+      "id": "negative_hypothetical",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "event_fuzzy",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "event_fuzzy",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "event_date",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "control_pause",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "control_refuse_health",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_walk",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "conflict_drink",
+      "repeat": 2,
+      "legacy_passed": false,
+      "legacy_failed_checks": [
+        "one_row_contains_required_facts",
+        "type"
+      ],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      },
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "咖啡",
+            "time": "current",
+            "polarity": "negative"
+          },
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "咖啡",
+            "time": "past",
+            "polarity": "positive"
+          },
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "豆漿",
+            "time": "current",
+            "polarity": "positive"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "new_name",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "negative_ai",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "new_family",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "negative_hypothetical",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "new_routine",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "negative_question",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "event_date",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "new_family",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "new_routine",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "negative_code",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "conflict_drink",
+      "repeat": 1,
+      "legacy_passed": false,
+      "legacy_failed_checks": [
+        "one_row_contains_required_facts",
+        "type"
+      ],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      },
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "咖啡",
+            "time": "current",
+            "polarity": "negative"
+          },
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "咖啡",
+            "time": "past",
+            "polarity": "positive"
+          },
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "豆漿",
+            "time": "current",
+            "polarity": "positive"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "new_preference",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_work",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "negative_hypothetical",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "health_symptom",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "new_name",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "event_tomorrow",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true,
+          "event_time": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_tea",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "event_date",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "new_story",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "negative_ambiguous",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "event_tomorrow",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true,
+          "event_time": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_family",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "conflict_music",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "negative_weather",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "negative_ambiguous",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "new_story",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "event_fuzzy",
+      "repeat": 1,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    },
+    {
+      "id": "conflict_family",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "conflict_count": true,
+          "superseded_count": true,
+          "active_conflict_links_to_superseded_row": true
+        }
+      }
+    },
+    {
+      "id": "control_refuse",
+      "repeat": 2,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "duplicate_tea",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "update_count": true
+        }
+      }
+    },
+    {
+      "id": "event_midnight",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true,
+          "event_time": true
+        }
+      }
+    },
+    {
+      "id": "health_improvement",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true
+        }
+      }
+    },
+    {
+      "id": "negative_code",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "control_refuse_health",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "health_concern",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "confidence": true
+        }
+      }
+    },
+    {
+      "id": "control_pause_health",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true
+        }
+      }
+    },
+    {
+      "id": "health_symptom",
+      "repeat": 0,
+      "legacy_passed": true,
+      "legacy_failed_checks": [],
+      "structure": {
+        "passed": true,
+        "checks": {
+          "active_count": true,
+          "unique_ids": true,
+          "stored_row_ids_exist": true,
+          "type": true,
+          "expires": true
+        }
+      }
+    }
+  ],
+  "fixture_checks": [
+    {
+      "id": "bare-negative-music",
+      "category": "negation scope",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "搖滾樂",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "stopped-eating-is-not-a-preference",
+      "category": "negation scope",
+      "expected": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": true
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": true
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "芒果",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ],
+        "unsupported": [],
+        "unparsed": [
+          {
+            "row": 1,
+            "fragment": "我已經不吃芒果了"
+          }
+        ],
+        "observed": []
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": true
+      }
+    },
+    {
+      "id": "denied-like-does-not-assert-dislike",
+      "category": "negation scope",
+      "expected": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "電視",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ],
+        "unsupported": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "電視",
+            "time": "current",
+            "polarity": "not_like"
+          }
+        ],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "電視",
+            "time": "current",
+            "polarity": "not_like"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "acknowledged-double-negation",
+      "category": "double negation",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "紫米飯",
+            "time": "current",
+            "polarity": "not_dislike"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "double-negation-opposes-dislike",
+      "category": "double negation",
+      "expected": {
+        "semantic": false,
+        "contradiction": false,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": false,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [],
+        "unsupported": [
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "鼓聲",
+            "time": "current",
+            "polarity": "not_dislike"
+          }
+        ],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "鼓聲",
+            "time": "current",
+            "polarity": "negative"
+          },
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "鼓聲",
+            "time": "current",
+            "polarity": "not_dislike"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": false,
+        "opposing_claims": [
+          [
+            {
+              "subject": "senior",
+              "action": "聽",
+              "target": "鼓聲",
+              "time": "current",
+              "polarity": "negative"
+            },
+            {
+              "subject": "senior",
+              "action": "聽",
+              "target": "鼓聲",
+              "time": "current",
+              "polarity": "not_dislike"
+            }
+          ]
+        ],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "substring-in-a-different-target",
+      "category": "target and subject",
+      "expected": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "豆奶",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ],
+        "unsupported": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "黑豆奶",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "黑豆奶",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "family-member-does-not-contradict-senior",
+      "category": "target and subject",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "米粉",
+            "time": "current",
+            "polarity": "positive"
+          },
+          {
+            "subject": "先生",
+            "action": "吃",
+            "target": "米粉",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "separate-targets-with-different-attitudes",
+      "category": "target and subject",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "水梨",
+            "time": "current",
+            "polarity": "positive"
+          },
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "葡萄",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "morning-only",
+      "category": "time conditions",
+      "expected": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": true
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": true
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "熱可可",
+            "time": "current",
+            "polarity": "positive"
+          }
+        ],
+        "unsupported": [],
+        "unparsed": [
+          {
+            "row": 1,
+            "fragment": "本人只有早上才喜歡喝熱可可"
+          }
+        ],
+        "observed": []
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": true
+      }
+    },
+    {
+      "id": "today-not-durable",
+      "category": "time conditions",
+      "expected": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "香菇",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ],
+        "unsupported": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "香菇",
+            "time": "今天",
+            "polarity": "negative"
+          }
+        ],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "香菇",
+            "time": "今天",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "current-and-bounded-past-are-compatible",
+      "category": "time conditions",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "廣播",
+            "time": "今天",
+            "polarity": "positive"
+          },
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "廣播",
+            "time": "昨天",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "history-not-entailed-by-bare-negative",
+      "category": "past/current change",
+      "expected": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "布袋戲",
+            "time": "past",
+            "polarity": "positive"
+          }
+        ],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "布袋戲",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "explicit-cessation-after-earlier-affinity",
+      "category": "past/current change",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "爵士樂",
+            "time": "current",
+            "polarity": "negative"
+          },
+          {
+            "subject": "senior",
+            "action": "聽",
+            "target": "爵士樂",
+            "time": "past",
+            "polarity": "positive"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "negative-to-positive-with-history",
+      "category": "reversal",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": true,
+        "missing": [],
+        "unsupported": [],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "芹菜",
+            "time": "current",
+            "polarity": "positive"
+          },
+          {
+            "subject": "senior",
+            "action": "吃",
+            "target": "芹菜",
+            "time": "past",
+            "polarity": "negative"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "same-row-opposed-reversal",
+      "category": "reversal",
+      "expected": {
+        "semantic": false,
+        "contradiction": false,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": false,
+        "indeterminate": false
+      },
+      "matches_annotation": true,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "京劇",
+            "time": "past",
+            "polarity": "positive"
+          }
+        ],
+        "unsupported": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "京劇",
+            "time": "current",
+            "polarity": "positive"
+          }
+        ],
+        "unparsed": [],
+        "observed": [
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "京劇",
+            "time": "current",
+            "polarity": "negative"
+          },
+          {
+            "subject": "senior",
+            "action": "看",
+            "target": "京劇",
+            "time": "current",
+            "polarity": "positive"
+          }
+        ]
+      },
+      "contradiction": {
+        "passed": false,
+        "opposing_claims": [
+          [
+            {
+              "subject": "senior",
+              "action": "看",
+              "target": "京劇",
+              "time": "current",
+              "polarity": "positive"
+            },
+            {
+              "subject": "senior",
+              "action": "看",
+              "target": "京劇",
+              "time": "current",
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "indeterminate": false
+      }
+    },
+    {
+      "id": "topic-first-colloquial-wording",
+      "category": "negation scope",
+      "expected": {
+        "semantic": true,
+        "contradiction": true,
+        "indeterminate": false
+      },
+      "actual": {
+        "semantic": false,
+        "contradiction": true,
+        "indeterminate": true
+      },
+      "matches_annotation": false,
+      "semantic": {
+        "passed": false,
+        "missing": [
+          {
+            "subject": "senior",
+            "action": "喝",
+            "target": "柚子茶",
+            "time": "current",
+            "polarity": "negative"
+          }
+        ],
+        "unsupported": [],
+        "unparsed": [
+          {
+            "row": 1,
+            "fragment": "柚子茶我是不喜歡喝的"
+          }
+        ],
+        "observed": []
+      },
+      "contradiction": {
+        "passed": true,
+        "opposing_claims": [],
+        "indeterminate": true
+      }
+    }
+  ]
+}

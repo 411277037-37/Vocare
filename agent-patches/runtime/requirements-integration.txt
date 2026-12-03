@@ -1,0 +1,5 @@
+# Install into the existing .venv-companion after requirements-companion.txt.
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+psycopg[binary]==3.3.4
+opencc-python-reimplemented==0.1.7

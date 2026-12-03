@@ -1,0 +1,401 @@
+{
+ "corpus_version": "v8-limited",
+ "derived_from": "v8 (data/rag/index/health_education_v8_c220.sqlite3)",
+ "source_sha256": "1e337b427aa15b523eaab91dd1b547ee87916999a80eb8c166c53ccd911b6b40",
+ "index_sha256": "eb3a62314ecc2014f128691cd459f9758ae80c809f671c120e937b9ae7acb685",
+ "chunks_before": 362,
+ "chunks_after": 284,
+ "documents_after": 42,
+ "excluded": [
+  {
+   "chunk_id": "dep-54077:000",
+   "source_id": "dep-54077",
+   "han_chars_lost": 62
+  },
+  {
+   "chunk_id": "dep-54077:001",
+   "source_id": "dep-54077",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "dep-54077:002",
+   "source_id": "dep-54077",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "dep-54077:003",
+   "source_id": "dep-54077",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "dep-54077:004",
+   "source_id": "dep-54077",
+   "han_chars_lost": 8
+  },
+  {
+   "chunk_id": "dep-8715:002",
+   "source_id": "dep-8715",
+   "han_chars_lost": 59
+  },
+  {
+   "chunk_id": "dep-8715:003",
+   "source_id": "dep-8715",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "dep-8715:004",
+   "source_id": "dep-8715",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "dep-8715:005",
+   "source_id": "dep-8715",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "dep-8715:006",
+   "source_id": "dep-8715",
+   "han_chars_lost": 8
+  },
+  {
+   "chunk_id": "hpa-11931:009",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 63
+  },
+  {
+   "chunk_id": "hpa-11931:010",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:012",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 22
+  },
+  {
+   "chunk_id": "hpa-11931:013",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:014",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 23
+  },
+  {
+   "chunk_id": "hpa-11931:015",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:016",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 24
+  },
+  {
+   "chunk_id": "hpa-11931:017",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:018",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 22
+  },
+  {
+   "chunk_id": "hpa-11931:019",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:020",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 22
+  },
+  {
+   "chunk_id": "hpa-11931:021",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:022",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 28
+  },
+  {
+   "chunk_id": "hpa-11931:023",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:024",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 12
+  },
+  {
+   "chunk_id": "hpa-11931:025",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:026",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 12
+  },
+  {
+   "chunk_id": "hpa-11931:027",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:028",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 11
+  },
+  {
+   "chunk_id": "hpa-11931:029",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:030",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 19
+  },
+  {
+   "chunk_id": "hpa-11931:031",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:032",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 9
+  },
+  {
+   "chunk_id": "hpa-11931:033",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:034",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 9
+  },
+  {
+   "chunk_id": "hpa-11931:035",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:036",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 8
+  },
+  {
+   "chunk_id": "hpa-11931:037",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:039",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 39
+  },
+  {
+   "chunk_id": "hpa-11931:040",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:042",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 55
+  },
+  {
+   "chunk_id": "hpa-11931:043",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:045",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 42
+  },
+  {
+   "chunk_id": "hpa-11931:046",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:048",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 64
+  },
+  {
+   "chunk_id": "hpa-11931:049",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:050",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 23
+  },
+  {
+   "chunk_id": "hpa-11931:051",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:052",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 11
+  },
+  {
+   "chunk_id": "hpa-11931:053",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:054",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 13
+  },
+  {
+   "chunk_id": "hpa-11931:055",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:056",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 25
+  },
+  {
+   "chunk_id": "hpa-11931:057",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:058",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 16
+  },
+  {
+   "chunk_id": "hpa-11931:059",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:060",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 13
+  },
+  {
+   "chunk_id": "hpa-11931:061",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:062",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 19
+  },
+  {
+   "chunk_id": "hpa-11931:063",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:064",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 16
+  },
+  {
+   "chunk_id": "hpa-11931:065",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:066",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 11
+  },
+  {
+   "chunk_id": "hpa-11931:067",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:068",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 19
+  },
+  {
+   "chunk_id": "hpa-11931:069",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:070",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 11
+  },
+  {
+   "chunk_id": "hpa-11931:071",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:072",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 19
+  },
+  {
+   "chunk_id": "hpa-11931:073",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:074",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 11
+  },
+  {
+   "chunk_id": "hpa-11931:075",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:076",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 13
+  },
+  {
+   "chunk_id": "hpa-11931:077",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:078",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 14
+  },
+  {
+   "chunk_id": "hpa-11931:079",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  },
+  {
+   "chunk_id": "hpa-11931:080",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 11
+  },
+  {
+   "chunk_id": "hpa-11931:081",
+   "source_id": "hpa-11931",
+   "han_chars_lost": 0
+  }
+ ]
+}

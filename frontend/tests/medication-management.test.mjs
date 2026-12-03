@@ -44,6 +44,7 @@ function installFetch() {
       plans[0] = { ...plans[0], ...JSON.parse(options.body) };
       return Response.json(plans[0]);
     }
+    if (url.includes('/conversation-health?')) return Response.json({ days: 30, total: 0, entries: [] });
     if (/daily-summary|weekly-trend/.test(url)) return Response.json(null);
     return Response.json([]);
   };
@@ -261,4 +262,32 @@ test('missing confidence is not fabricated; unusable rescan keeps existing edits
   await click('重新辨識');
   assert.ok([...container.querySelectorAll('input')].some(i => i.value === '保留內容'));
   assert.match(container.textContent, /照片資訊不足/);
+});
+async function openManual() {
+  await mount(); await click('新增用藥');
+  const manual = [...container.querySelectorAll('button')].find(b => b.textContent.includes('自己輸入'));
+  await act(async () => manual.click());
+}
+test('invalid save focuses the first invalid field instead of leaving the error above the viewport', async () => {
+  await openManual(); await click('確認並建立提醒');
+  await act(async () => new Promise(resolve => window.requestAnimationFrame(resolve)));
+  assert.ok(document.activeElement === container.querySelector('[aria-invalid="true"]'), 'focus should move to the first invalid field');
+  assert.equal(creations().length, 0);
+});
+test('family account entry opens account controls without pretending to enter the senior view', async () => {
+  await mount(); const before = calls.length;
+  await click('帳號與身分');
+  assert.equal(container.querySelector('.account-menu-family').open, true);
+  assert.ok(document.activeElement === container.querySelector('.account-menu-summary'), 'account summary should receive focus');
+  assert.equal(calls.length, before);
+});
+test('changing a dashboard page returns to its top', async () => {
+  const original = window.scrollTo;
+  const scrolls = [];
+  window.scrollTo = options => scrolls.push(options);
+  try {
+    await mount(); scrolls.length = 0;
+    await click('留言與聯絡');
+    assert.ok(scrolls.some(options => options.top === 0 && options.left === 0));
+  } finally { window.scrollTo = original; }
 });

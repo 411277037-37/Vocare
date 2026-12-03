@@ -1,0 +1,7 @@
+locked_at 2026-12-02T16:12:31.514476+08:00
+# Locked after the dev seeds (1-5) and before any held-out seed (1001-1020) was run.
+651f71b3ed08624056264955a94260f44e447924f8fc821002937ff95166f67b  eval/data/care_policy_rule.md
+ef6c0ebb2e5f94e24624b6614a461455d367ae37dfc77f3c9e1d34b6707e0d3f  eval/care_policy_sim.py
+16ef99b01cf0b1271f9aed26c5e44b55849199d44354105b3a29fc35df58ef2c  app/personalization/linucb.py
+3adea0ed9aff8d566459248df3345557345fbdc80397c7138c07653d17b233ca  app/personalization/context.py
+bc8611096e4e372bfb61ab3d3487b754a622ba64e7f3ba55f5b64ff607d34a00  app/personalization/service.py

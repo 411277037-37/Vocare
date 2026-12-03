@@ -208,3 +208,24 @@ def test_the_companion_face_is_the_senior_s_own(gateway):
                      client.get('/api/v1/assistant/companion/poster/hana')):
         assert response.status_code==403
     assert len(calls)==count
+
+
+def test_the_adaptive_analysis_is_only_for_the_senior_themself(gateway):
+    client,calls,user=gateway
+    assert client.get('/api/v1/assistant/adaptive?senior_id=3&limit=10').status_code==200
+    assert calls[-1].url.path=='/adaptive' and calls[-1].url.params['limit']=='10'
+    count=len(calls)
+    assert client.get('/api/v1/assistant/adaptive?senior_id=4').status_code==403
+    assert client.get('/api/v1/assistant/adaptive?senior_id=3&limit=500').status_code==422
+    assert len(calls)==count
+
+
+def test_a_barge_in_report_is_only_for_the_senior_themself(gateway):
+    client,calls,user=gateway
+    identifier=str(uuid4())
+    assert client.post(f'/api/v1/assistant/requests/{identifier}/interrupted?senior_id=3').status_code==200
+    assert calls[-1].url.path==f'/turns/{identifier}/interrupted' and calls[-1].url.params['senior_id']=='3'
+    count=len(calls)
+    assert client.post(f'/api/v1/assistant/requests/{identifier}/interrupted?senior_id=4').status_code==403
+    assert client.post('/api/v1/assistant/requests/not-a-uuid/interrupted?senior_id=3').status_code==422
+    assert len(calls)==count

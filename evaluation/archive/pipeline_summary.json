@@ -1,0 +1,89 @@
+{
+  "planned": 96,
+  "completed": 96,
+  "complete": true,
+  "passed": 93,
+  "errors": 0,
+  "failed_cases": [
+    {
+      "id": "conflict_drink",
+      "repeat": 0,
+      "status": "ok",
+      "failed_checks": [
+        "one_row_contains_required_facts",
+        "type"
+      ]
+    },
+    {
+      "id": "conflict_drink",
+      "repeat": 2,
+      "status": "ok",
+      "failed_checks": [
+        "one_row_contains_required_facts",
+        "type"
+      ]
+    },
+    {
+      "id": "conflict_drink",
+      "repeat": 1,
+      "status": "ok",
+      "failed_checks": [
+        "one_row_contains_required_facts",
+        "type"
+      ]
+    }
+  ],
+  "all_repeats_passed": 31,
+  "unique_cases": 32,
+  "case_cluster_interval": {
+    "estimate": 0.96875,
+    "cluster_n": 32,
+    "observation_n": 96,
+    "lower": 0.90625,
+    "upper": 1.0,
+    "resamples": 4000,
+    "seed": 20261201,
+    "method": "cluster percentile bootstrap mean",
+    "scope": "Variation within the fixed synthetic benchmark, not population confidence"
+  },
+  "api_calls": 84,
+  "reported_tokens": 567130,
+  "duration_ms": {
+    "n": 96,
+    "mean": 1096.4723532997596,
+    "median": 1161.7483960289974,
+    "min": 1.0001249611377716,
+    "max": 3145.2942499890924,
+    "p95": 1867.4134264729219
+  },
+  "by_group": {
+    "conflict": {
+      "n": 12,
+      "passed": 9
+    },
+    "control": {
+      "n": 12,
+      "passed": 12
+    },
+    "duplicate": {
+      "n": 12,
+      "passed": 12
+    },
+    "event": {
+      "n": 12,
+      "passed": 12
+    },
+    "health": {
+      "n": 12,
+      "passed": 12
+    },
+    "negative": {
+      "n": 18,
+      "passed": 18
+    },
+    "new": {
+      "n": 18,
+      "passed": 18
+    }
+  }
+}

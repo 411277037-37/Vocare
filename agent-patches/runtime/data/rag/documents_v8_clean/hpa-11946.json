@@ -1,0 +1,48 @@
+{
+ "source": {
+  "source_id": "hpa-11946",
+  "title": "心血管疾病發作時，應大聲咳嗽才能救命？",
+  "category": "緊急健康警訊",
+  "url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=11946",
+  "organization": "衛生福利部國民健康署"
+ },
+ "content": "網路上流傳一項心肌梗塞的自救法，如果突然感到胸痛不適，懷疑自己心肌梗塞時，要不停地大力咳嗽，這樣子可以使快要停止的心臟打出血液，是這樣嗎?\n針對急性心肌梗塞處理，應遵循正確救命之道，當出現胸悶、喘不過氣、冒冷汗等心肌梗塞症狀，應該立即撥打119緊急就醫，由專業救護人員提供緊急送醫急救處理，盡速爭取時間打通阻塞之冠狀動脈，有助於搶回寶貴性命及減少後遺症！\n資料來源：諮詢心臟學會、國民健康署慢性疾病防治組新聞稿",
+ "revision_date": "2020-01-14",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "679c4c09a70d041443951ec74e54397f962b0fc31fefdc5e9a3c763feb95b3f9",
+ "content_raw": "網路上流傳一項心肌梗塞的自救法，如果突然感到胸痛不適，懷疑自己心肌梗塞時，要不停地大力咳嗽，這樣子可以使快要停止的心臟打出血液，是這樣嗎?\n針對急性心肌梗塞處理，應遵循正確救命之道，當出現胸悶、喘不過氣、冒冷汗等心肌梗塞症狀，應該立即撥打119緊急就醫，由專業救護人員提供緊急送醫急救處理，盡速爭取時間打通阻塞之冠狀動脈，有助於搶回寶貴性命及減少後遺症！\n資料來源：諮詢心臟學會、國民健康署慢性疾病防治組新聞稿\n• 上一則\n• 下一則",
+ "raw_page_sha256": "4eeb72ada7938f8b3da3eec09ac0073304d4f7ef8302b5759eb0bcaf0fd8c5fb",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 12
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  }
+ ],
+ "document_id": "hpa-11946",
+ "publisher": "衛生福利部國民健康署",
+ "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=11946",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&pid=5141",
+ "attribution": "衛生福利部國民健康署：心血管疾病發作時，應大聲咳嗽才能救命？",
+ "published_at": "2020-01-14",
+ "updated_at": "2020-01-14",
+ "corpus_version": "v8-clean",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "文末「資料來源：諮詢心臟學會、國民健康署慢性疾病防治組新聞稿」：學會為諮詢對象，文章由國健署發布，不是第三方撰文",
+ "derived_from": "v8"
+}

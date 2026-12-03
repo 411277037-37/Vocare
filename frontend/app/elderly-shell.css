@@ -49,20 +49,29 @@
   box-shadow: 0 30px 70px rgba(17, 19, 24, .16), 0 4px 12px rgba(17, 19, 24, .05);
 }
 .account-menu:has(+ .app-shell .senior-dashboard) { --account-panel-width: 420px; }
+/* 11-30: white cards on the shared cool backdrop — the cream surfaces (rgba(255,253,248)) read yellow on it. */
+.senior-dashboard :is(.panel, .quick-section, .settings-summary-card, .settings-page-panel) { background: #fff; }
+/* Keyboard focus rings on the senior pages use the navy accent (the global default is the old violet), like the family portal. */
+.senior-dashboard :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible { outline-color: #24506f; }
 
 @media (min-width: 921px) {
   .senior-dashboard {
     min-height: 100svh;
-    padding: 18px;
+    /* The sidebar card sits 54px from the left like the family sidebar; part of that is the card's own
+       translate, so the gap between the card and the main column stays what it was. */
+    --senior-sidebar-shift: clamp(16px, 1.25vw, 20px);
+    padding: 18px 18px 18px calc(54px - var(--senior-sidebar-shift));
     grid-template-columns: clamp(250px, 17vw, 286px) minmax(0, 1fr);
     gap: clamp(16px, 1.5vw, 24px);
     background: #f2f5f6;
   }
+  /* Same placement as the family sidebar: 54px from the left, 24px from top and bottom. */
   .senior-dashboard > .sidebar {
     position: sticky;
-    top: 18px;
-    translate: clamp(16px, 1.25vw, 20px) 0;
-    height: calc(100svh - 36px);
+    top: 24px;
+    translate: var(--senior-sidebar-shift) 0;
+    margin-block: 6px;
+    height: calc(100svh - 48px);
     min-height: 0;
     padding: 24px 17px 17px;
     border: 1px solid #dce5ea;
@@ -112,13 +121,13 @@
     height: auto;
     padding: 10px 13px;
     border-radius: 17px;
-    color: #4e6a7d;
+    color: #4c5f6f;
     line-height: 1.3;
   }
-  .senior-dashboard > .sidebar nav button:hover { background: #f0f4f6; }
+  .senior-dashboard > .sidebar nav button:hover { background: #f0f4f6; color: #24506f; }
   .senior-dashboard > .sidebar nav button.active {
-    color: #315f7c;
-    background: #e8f0f5;
+    color: #24506f;
+    background: #e8f0f6;
   }
   .senior-dashboard > .sidebar nav button.active::before {
     content: "";
@@ -127,7 +136,7 @@
     width: 4px;
     height: 28px;
     border-radius: 999px;
-    background: #426f8b;
+    background: #2d5d84;
   }
   .senior-dashboard > .sidebar nav svg {
     width: 21px;
@@ -163,7 +172,7 @@
     min-height: 48px;
     margin-top: 0;
     border-radius: 15px;
-    color: #315f7c;
+    color: #24506f;
   }
   .senior-dashboard > .sidebar .back-face:hover { background: #eef3f6; }
   .senior-dashboard > .dashboard-content {
@@ -176,6 +185,13 @@
 
 @media (max-width: 920px) {
   .account-menu { top: 8px; right: 12px; }
+  /* 11-30: the phone top bar matches the desktop sidebar — white, navy selection — instead of the old cream and violet. */
+  .senior-dashboard > .sidebar { background: rgba(255, 255, 255, .96); border-bottom-color: #dde6ec; }
+  .senior-dashboard > .sidebar nav button { color: #4c5f6f; }
+  .senior-dashboard > .sidebar nav button:hover { background: #f0f4f6; color: #24506f; }
+  .senior-dashboard > .sidebar nav button.active { background: #e8f0f6; color: #24506f; }
+  .senior-dashboard .mobile-header .sidebar-brand { color: #2d5776; }
+  .senior-dashboard .mobile-header button { background: #e8f0f6; color: #24506f; }
 }
 
 @media (max-width: 680px) {

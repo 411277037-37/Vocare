@@ -1,0 +1,121 @@
+/* Scoped to the health page's two analytics sections. */
+.care-analytics {
+  --care-ink: #383838;
+  --care-muted: #666;
+  --care-line: #e8e8e8;
+  --care-accent: #4f4f4f;
+  --care-chart: #858585;
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+  padding: 0;
+  color: var(--care-ink);
+  background: #f6f6f6;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.care-analytics .care-analytics-panel { min-width: 0; overflow: hidden; border: 1px solid var(--care-line); border-radius: 10px; background: #fff; box-shadow: none; }
+.care-analytics h2 { margin: 0; color: var(--care-ink); font-size: 1.3rem; font-weight: var(--font-weight-action); line-height: 1.5; }
+.care-analytics .care-analytics-heading { padding: 24px 28px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.care-analytics-heading > div { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+.care-date-range { padding-left: 20px; border-left: 1px solid var(--care-line); color: var(--care-muted); font-size: 1rem; white-space: nowrap; }
+.care-period { flex: 0 0 auto; padding: 7px 12px; border: 1px solid var(--care-line); border-radius: 5px; color: #555; font-size: .95rem; }
+.care-tabs { display: flex; gap: 28px; padding: 0 28px; border-bottom: 1px solid var(--care-line); overflow-x: auto; }
+.family-health-center .care-tabs button { position: relative; flex: 0 0 auto; min-height: 49px; padding: 10px 0 13px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--care-muted); font-size: 1rem; font-weight: 650; cursor: pointer; }
+.family-health-center .care-tabs button[aria-selected="true"] { color: var(--care-accent); }
+.care-tabs button[aria-selected="true"]::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--care-accent); content: ""; }
+.family-health-center .care-tabs button:hover { color: var(--care-ink); filter: none; }
+.care-chart-panel { padding: 24px 24px 20px; animation: care-chart-enter .18s ease-out; }
+.care-chart-heading { padding: 0 4px 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.care-chart-heading h3 { margin: 0; font-size: 1rem; font-weight: 650; }
+.care-chart-heading > span { color: var(--care-muted); font-size: .875rem; }
+.care-chart-scroll { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.care-chart { position: relative; max-width: none; animation: care-chart-enter .18s ease-out; }
+.care-chart svg { display: block; overflow: visible; font-family: var(--font-vocare-sans); }
+.care-chart-grid { stroke: var(--care-line); stroke-width: 1; shape-rendering: crispEdges; }
+.care-chart-axis { fill: var(--care-muted); font-size: 14px; font-weight: 500; }
+.care-chart-date { fill: #555; font-size: 15px; font-weight: 550; }
+.care-chart-ratio { fill: var(--care-muted); font-size: 14px; }
+.care-chart-value { fill: var(--care-ink); font-size: 15px; font-weight: 650; }
+.care-chart-value.is-empty { fill: #767676; font-weight: 400; }
+.care-chart-bar { fill: var(--care-chart); transition: fill .15s ease; }
+.care-chart-day.is-active .care-chart-bar { fill: var(--care-accent); }
+.care-chart-hit { cursor: pointer; outline: none; }
+.care-chart-hit:focus-visible { stroke: var(--care-accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.care-chart-tooltip { position: absolute; z-index: 2; top: 2px; width: 208px; padding: 12px 14px; display: grid; gap: 5px; transform: translateX(-50%); border: 1px solid #d6d6d6; border-radius: 6px; background: #fff; color: var(--care-ink); pointer-events: none; }
+.care-chart-tooltip > span, .care-chart-tooltip small { font-size: .875rem; color: var(--care-muted); }
+.care-chart-tooltip strong { font-size: 1.1rem; font-weight: var(--font-weight-action); }
+.care-chart-note { margin: 14px 4px 0; padding-top: 16px; border-top: 1px solid var(--care-line); color: var(--care-muted); font-size: .875rem; line-height: 1.7; }
+.care-analytics-state { min-height: 240px; padding: 32px 28px; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; color: var(--care-muted); }
+.care-analytics-state strong { color: var(--care-ink); font-size: 1.1rem; }
+.care-analytics-state p { margin: 0; line-height: 1.6; }
+.care-analytics-state.is-error strong { color: #a34e4e; }
+.care-details-heading { padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.care-details-heading > span { color: var(--care-muted); font-size: .875rem; white-space: nowrap; }
+.care-analytics .care-table-scroll { width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }
+.care-analytics .care-table { width: 100%; min-width: 960px; border: 0; border-collapse: separate; border-spacing: 0; background: #fff; color: var(--care-ink); font-size: 1rem; }
+.care-analytics .care-table th, .care-analytics .care-table td { height: 90px; padding: 18px 22px; border: 0; border-bottom: 1px solid var(--care-line); text-align: left; vertical-align: middle; line-height: 1.5; }
+.care-analytics .care-table thead th { height: 48px; padding-block: 12px; background: #f8f8f8; color: #616161; font-size: .875rem; font-weight: 650; white-space: nowrap; }
+.care-analytics .care-table th:first-child { width: 114px; padding-left: 28px; }
+.care-analytics .care-table td:nth-child(2) { min-width: 158px; }
+.care-analytics .care-table td:nth-child(3) { min-width: 112px; }
+.care-analytics .care-table td:nth-child(4) { min-width: 154px; }
+.care-analytics .care-table td:nth-child(5) { min-width: 132px; }
+.care-analytics .care-table td:nth-child(6) { min-width: 152px; }
+.care-analytics .care-table th:last-child, .care-analytics .care-table td:last-child { padding-right: 28px; }
+.care-analytics .care-table tbody tr:last-child > * { border-bottom: 0; }
+.care-analytics .care-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 114px; background: #fff; color: var(--care-ink); font-weight: 650; }
+.care-analytics .care-table tbody tr:hover > * { background: #fafafa; }
+.care-analytics .care-table thead th:first-child { position: sticky; left: 0; z-index: 2; }
+.care-analytics .care-table tbody th small { display: block; margin-top: 3px; color: var(--care-muted); font-size: .8125rem; font-weight: 450; white-space: nowrap; }
+.care-value { color: var(--care-ink); font-weight: 650; }
+.care-value > small:not(.care-source) { color: var(--care-muted); font-size: .875rem; font-weight: 450; }
+.care-cell-state { color: var(--care-muted); font-size: .875rem; }
+.care-empty { color: #767676; font-weight: 400; }
+.care-source { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--care-muted); font-size: .8125rem; font-style: normal; font-weight: 450; line-height: 1.5; white-space: nowrap; }
+.care-source .apple-health-mark { flex: 0 0 auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.care-medication-cell { display: grid; gap: 9px; }
+.care-medication-progress { width: 96px; height: 5px; overflow: hidden; border-radius: 2px; background: #eee; }
+.care-medication-progress i { display: block; height: 100%; border-radius: 2px; background: var(--care-chart); }
+.care-safety-help { display: inline-block; color: #a34e4e; font-weight: 650; }
+.care-safety-help .care-source { color: #a34e4e; }
+.care-analytics .care-alert-count { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 30px; padding: 3px 8px; border: 0; border-radius: 5px; background: #fbeded; color: #a34e4e; font-size: .875rem; font-weight: 650; white-space: nowrap; }
+.care-analytics button.care-alert-count { position: relative; cursor: pointer; }
+.care-analytics button.care-alert-count::before { position: absolute; inset: -7px -1px; content: ""; }
+.care-analytics .care-alert-count.is-zero { background: #f2f2f2; color: #666; font-weight: 500; }
+.care-analytics .care-table .care-alert-detail-row td { padding: 20px 28px; background: #fcfcfc; }
+.care-alert-details { max-width: 880px; }
+.care-alert-details > strong { font-size: .95rem; }
+.care-alert-details p { margin: 5px 0; color: var(--care-muted); font-size: .9rem; line-height: 1.6; }
+.care-alert-details ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.care-alert-details li { padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--care-line); }
+.care-alert-details li strong { font-size: .95rem; }
+.care-alert-details small { color: var(--care-muted); font-size: .8125rem; }
+.care-analytics .care-alert-details button { min-height: 44px; padding: 7px 12px; border: 1px solid var(--care-line); border-radius: 5px; background: #fff; color: var(--care-accent); font-size: .875rem; white-space: nowrap; cursor: pointer; }
+.care-analytics :is(button, [tabindex]):focus-visible { outline: 2px solid var(--care-accent); outline-offset: 3px; }
+.care-analytics .care-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@keyframes care-chart-enter { from { opacity: .65; } to { opacity: 1; } }
+@media (max-width: 1100px) {
+  .care-analytics .care-table th, .care-analytics .care-table td { padding-inline: 16px; }
+  .care-analytics .care-table th:first-child { padding-left: 22px; }
+  .care-analytics .care-table th:last-child, .care-analytics .care-table td:last-child { padding-right: 22px; }
+}
+@media (max-width: 680px) {
+  .care-analytics { gap: 16px; }
+  .care-analytics .care-analytics-heading { padding: 20px 18px 12px; gap: 12px; }
+  .care-analytics-heading > div { gap: 6px 12px; }
+  .care-date-range { padding-left: 12px; font-size: .875rem; }
+  .care-period { padding: 5px 8px; font-size: .8125rem; }
+  .care-analytics h2 { font-size: 1.15rem; }
+  .care-tabs { gap: 24px; padding-inline: 18px; }
+  .care-chart-panel { padding: 20px 12px 18px; }
+  .care-chart-note { font-size: .875rem; }
+  .care-details-heading { padding: 20px 18px; }
+  .care-analytics .care-table { font-size: 1rem; }
+  .care-analytics .care-table tbody th { min-width: 100px; }
+  .care-analytics .care-table th:first-child { padding-left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .care-chart-panel, .care-chart { animation: none; }
+  .care-chart-bar { transition: none; }
+}

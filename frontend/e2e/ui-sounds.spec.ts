@@ -127,7 +127,10 @@ test("button sounds are user controlled, persist per account and never replace s
   await page.getByRole("button", { name: "關閉通話視窗", exact: true }).click();
 
   await accountMenu(page);
-  await page.locator(".account-menu").getByRole("button", { name: "登出帳號", exact: true }).click();
+  await Promise.all([
+    page.waitForResponse(response => new URL(response.url()).pathname.endsWith("/auth/logout") && response.ok()),
+    page.locator(".account-menu").getByRole("button", { name: "登出帳號", exact: true }).click(),
+  ]);
   await login(page, family);
   await accountMenu(page);
   await expect(page.locator(".account-menu .ui-sound-preference")).toHaveCount(0);

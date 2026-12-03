@@ -1,0 +1,52 @@
+{
+ "source": {
+  "source_id": "dep-54077",
+  "title": "1925安心專線（依舊愛我）",
+  "category": "心理健康",
+  "url": "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html",
+  "organization": "衛生福利部心理健康司"
+ },
+ "content": "1925安心專線（依舊愛我）\n您倘有心理壓力或情緒困擾， 可撥打本部1925安心專線（依舊愛我），提供24小時免付費心理諮詢服務。\n• 1925安心專線宣導素材：\n• 影音專區\n• 海報專區",
+ "revision_date": "2025-08-28",
+ "document_code": null,
+ "retrieved_at": "2026-12-01",
+ "content_sha256": "a84adaf80797bf04e1243dc51f826580276881052d6b8441cc554e38fd9b989c",
+ "content_raw": "1925安心專線（依舊愛我）\n• 資料來源：心理健康司\n• 建檔日期：109-05-27\n• 更新時間：114-08-28\n您倘有心理壓力或情緒困擾， 可撥打本部1925安心專線（依舊愛我），提供24小時免付費心理諮詢服務。\n• 1925安心專線宣導素材：\n• 影音專區\n• 海報專區\n• 回上一頁( alt + ← 回上一頁)",
+ "raw_page_sha256": "10924e0661018927693c2b1818e117140a73dce08a3bcadb858cf5a5194e1d68",
+ "processing": [
+  {
+   "step": "drop page navigation and trailing reference lists",
+   "removed_chars": 47
+  },
+  {
+   "step": "compatibility ideographs to standard characters",
+   "changed_chars": 0
+  },
+  {
+   "step": "simplified characters missing from Big5 to traditional",
+   "changed_chars": 0
+  },
+  {
+   "step": "remove_outdated_text (delete-only production rules)",
+   "removed_chars": 0
+  },
+  {
+   "step": "v8.1 erratum: inline scripts/styles and back links removed (re-extracted without <script>/<style>)",
+   "removed_chars": 664
+  }
+ ],
+ "document_id": "dep-54077",
+ "publisher": "衛生福利部心理健康司",
+ "source_url": "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html",
+ "license": "OGDL-TW-1.0（政府資料開放授權條款-第1版）",
+ "license_url": "https://data.gov.tw/license",
+ "license_declaration_url": "https://www.mohw.gov.tw/cp-81-155-1.html",
+ "attribution": "衛生福利部心理健康司：1925安心專線（依舊愛我）",
+ "published_at": "2020-05-27",
+ "updated_at": "2025-08-28",
+ "corpus_version": "v8-clean",
+ "audience": "一般民眾（含長者）",
+ "license_review_status": "approved_with_note",
+ "license_review_note": "內容多為服務說明（電話與服務時間），篩檢的內容過短警示為誤判；心理健康司頁尾連結衛福部的開放宣告",
+ "derived_from": "v8"
+}

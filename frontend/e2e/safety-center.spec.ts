@@ -184,11 +184,9 @@ test("safety-event preview prioritizes records and the read-only browser filters
     { width: 1440, height: 900 },
   ]) {
     await page.setViewportSize(viewport);
-    const boxes = await center.locator(".safety-status-grid").evaluate(element => {
-      const [checkIn, events] = [...element.children].map(child => child.getBoundingClientRect());
-      return { checkInHeight: checkIn.height, eventsHeight: events.height };
-    });
-    expect(boxes.checkInHeight).toBeLessThan(boxes.eventsHeight);
+    const events = center.locator(".safety-events-card");
+    await expect(events).toBeVisible();
+    expect(await events.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 

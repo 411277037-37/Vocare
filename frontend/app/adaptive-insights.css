@@ -1,0 +1,446 @@
+/* AI 自適應決策分析 (2026-12-01): white cards on a light gray ground, graphite text, one muted gray-blue accent,
+   thin borders, no gradients. Lives inside the memory dialog, so it uses the dialog's --mc-* tokens. */
+.adaptive-insights {
+  display: grid;
+  gap: 14px;
+  padding: 4px 0 8px;
+  color: var(--mc-ink, #293238);
+}
+
+.adaptive-note {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.adaptive-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--mc-border, #e1e5e6);
+  border-radius: 10px;
+  background: var(--mc-card, #ffffff);
+  color: var(--mc-accent, #496675);
+  font-size: 1rem;
+  font-weight: var(--font-weight-action, 600);
+  cursor: pointer;
+}
+
+.adaptive-refresh svg {
+  width: 16px;
+  height: 16px;
+}
+
+.adaptive-refresh:focus-visible,
+.adaptive-decision summary:focus-visible {
+  outline: 3px solid var(--mc-accent-strong, #39525f);
+  outline-offset: 2px;
+}
+
+.adaptive-card {
+  padding: 18px 20px;
+  border: 1px solid var(--mc-border, #e1e5e6);
+  border-radius: 14px;
+  background: var(--mc-card, #ffffff);
+}
+
+.adaptive-card h3 {
+  margin: 0 0 12px;
+  color: var(--mc-ink, #293238);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-title, 700);
+}
+
+.adaptive-empty,
+.adaptive-state {
+  margin: 0;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+}
+
+.adaptive-state {
+  padding: 24px;
+  text-align: center;
+}
+
+.adaptive-state button {
+  margin-left: 8px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid var(--mc-border, #e1e5e6);
+  border-radius: 10px;
+  background: var(--mc-card, #ffffff);
+  color: var(--mc-accent, #496675);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.adaptive-muted {
+  margin: 10px 0 0;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.adaptive-facts,
+.adaptive-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 18px;
+}
+
+.adaptive-facts div,
+.adaptive-stats div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--mc-subtle, #f2f4f4);
+}
+
+.adaptive-facts dt,
+.adaptive-stats dt {
+  color: #56626a;   /* on the light gray tile; the dialog's muted gray is 4.3:1 there */
+  font-size: 1rem;
+}
+
+.adaptive-facts dd,
+.adaptive-stats dd {
+  margin: 0;
+  color: var(--mc-ink, #293238);
+  font-size: 1rem;
+  font-weight: var(--font-weight-action, 600);
+  line-height: 1.5;
+}
+
+.adaptive-stats dd {
+  font-size: 1.25rem;
+}
+
+/* CareScore against its threshold */
+.adaptive-care-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--mc-subtle, #f2f4f4);
+}
+
+.adaptive-care-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--mc-accent, #496675);
+}
+
+.adaptive-care-bar b {
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 20px;
+  margin-left: -1px;
+  background: var(--mc-ink, #293238);
+}
+
+.adaptive-care-score p {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.adaptive-candidates,
+.adaptive-ucb-list,
+.adaptive-distribution {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.adaptive-candidates li {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--mc-border, #e1e5e6);
+  font-size: 1rem;
+}
+
+.adaptive-candidates li.is-muted {
+  color: var(--mc-muted, #68747c);
+}
+
+.adaptive-candidate-kind {
+  grid-row: span 2;
+  font-weight: var(--font-weight-action, 600);
+}
+
+.adaptive-candidate-score {
+  color: var(--mc-muted, #68747c);
+}
+
+/* LinUCB: expected reward from zero, then the exploration bonus up to the UCB dot. Not a percentage. */
+.adaptive-ucb-list li {
+  display: grid;
+  grid-template-columns: 128px minmax(120px, 1fr);
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 1rem;
+}
+
+.adaptive-ucb-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--font-weight-action, 600);
+}
+
+.adaptive-ucb-name em {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--mc-accent-tint, #edf2f5);
+  color: var(--mc-accent-strong, #39525f);
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.adaptive-ucb-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--mc-subtle, #f2f4f4);
+}
+
+.adaptive-ucb-track i {
+  position: absolute;
+  top: 3px;
+  height: 8px;
+}
+
+.adaptive-ucb-zero {
+  top: -2px !important;
+  width: 1px;
+  height: 18px !important;
+  background: var(--mc-border-strong, #c8d2d7);
+}
+
+.adaptive-ucb-expected {
+  border-radius: 4px;
+  background: #8aa1ad;
+}
+
+.adaptive-ucb-explore {
+  border-radius: 0 4px 4px 0;
+  background: #d3dde3;
+}
+
+.adaptive-ucb-dot {
+  top: 1px !important;
+  width: 12px;
+  height: 12px !important;
+  margin-left: -6px;
+  border: 2px solid var(--mc-card, #ffffff);
+  border-radius: 50%;
+  background: var(--mc-accent-strong, #39525f);
+}
+
+.adaptive-ucb-list li.is-selected .adaptive-ucb-expected {
+  background: var(--mc-accent, #496675);
+}
+
+.adaptive-ucb-values {
+  grid-column: 2;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+}
+
+.adaptive-ucb-list li.is-excluded {
+  color: var(--mc-muted, #68747c);
+}
+
+.adaptive-ucb-excluded {
+  font-size: 1rem;
+}
+
+.adaptive-legend {
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+}
+
+.adaptive-legend i {
+  display: inline-block;
+  width: 18px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.adaptive-legend i.is-expected {
+  background: #8aa1ad;
+}
+
+.adaptive-legend i.is-explore {
+  background: #d3dde3;
+}
+
+.adaptive-legend i.is-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mc-accent-strong, #39525f);
+}
+
+.adaptive-distribution li {
+  display: grid;
+  grid-template-columns: 96px 1fr 56px;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+}
+
+.adaptive-distribution-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--mc-subtle, #f2f4f4);
+  overflow: hidden;
+}
+
+.adaptive-distribution-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mc-accent, #496675);
+}
+
+/* Decision process: context → Safety Gate → CareScore → LinUCB → reply → feedback → update */
+.adaptive-decision-list {
+  display: grid;
+  gap: 8px;
+}
+
+.adaptive-decision {
+  border: 1px solid var(--mc-border, #e1e5e6);
+  border-radius: 10px;
+}
+
+.adaptive-decision summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.adaptive-decision summary::-webkit-details-marker {
+  display: none;
+}
+
+.adaptive-decision summary svg {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--mc-muted, #68747c);
+  transition: transform 0.15s ease;
+}
+
+.adaptive-decision[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.adaptive-sim {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--mc-expired-bg, #f0f1f2);
+  color: var(--mc-expired-ink, #777c80);
+  font-style: normal;
+}
+
+.adaptive-steps {
+  margin: 0;
+  padding: 4px 14px 14px 34px;
+  display: grid;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.adaptive-steps li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  line-height: 1.55;
+}
+
+.adaptive-steps strong {
+  font-weight: var(--font-weight-action, 600);
+}
+
+@media (max-width: 640px) {
+  .adaptive-ucb-list li,
+  .adaptive-steps li {
+    grid-template-columns: 1fr;
+  }
+
+  .adaptive-ucb-values {
+    grid-column: 1;
+  }
+
+  .adaptive-candidates li {
+    grid-template-columns: 1fr;
+  }
+
+  .adaptive-candidate-kind {
+    grid-row: auto;
+  }
+}
+
+/* 舊版紀錄 (before the adaptive decision records): what is known, nothing filled in. */
+.adaptive-legacy-note {
+  margin: 0;
+  padding: 2px 14px 14px;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.adaptive-legacy-count {
+  margin: 0 0 10px;
+}
+
+/* The shadow model's scores: shown for comparison only, never as the choice. */
+.adaptive-shadow-scores {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adaptive-shadow-scores li {
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px dashed var(--mc-border-strong, #c8d2d7);
+  border-radius: 999px;
+  color: var(--mc-muted, #68747c);
+  font-size: 1rem;
+}
+

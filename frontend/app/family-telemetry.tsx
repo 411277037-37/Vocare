@@ -1,31 +1,38 @@
 import {
-  BatteryMedium,
+  Activity,
+  Bot,
+  Camera,
+  ChevronRight,
   Clock3,
-  Gauge,
-  LocateFixed,
   MapPinned,
+  Mic,
   MonitorSmartphone,
-  RefreshCw,
-  Router,
-  Satellite,
+  Pause,
+  Radio,
   ShieldCheck,
-  Smartphone,
+  Wifi,
 } from "lucide-react";
-import type { ApiFamilyLink, LocationRecord, DeviceStatusRecord } from "./vocare-api";
+import type { ApiFamilyLink, ApiSession, LocationRecord, DeviceStatusRecord } from "./vocare-api";
+import {
+  RobotConnectionLabel,
+  RobotOnlineDot,
+  RobotScanCard,
+  RobotStatusDetails,
+  RobotTelemetryProvider,
+} from "./robot/device-telemetry";
 
 export type TelemetryLoadState = "loading" | "success" | "error";
-
-const sources: Record<LocationRecord["source"], string> = {
-  gps: "GPS",
-  network: "網路定位",
-  manual: "手動回報",
-  unknown: "未知來源",
-};
 const networks: Record<DeviceStatusRecord["network_type"], string> = {
   wifi: "Wi-Fi",
   cellular: "行動網路",
   offline: "離線（裝置回報值）",
   unknown: "未知",
+};
+const sources: Record<LocationRecord["source"], string> = {
+  gps: "GPS",
+  network: "網路定位",
+  manual: "手動回報",
+  unknown: "未知來源",
 };
 
 export function formatTelemetryTime(value: string) {
@@ -55,211 +62,135 @@ export function hasValidCoordinates(location: LocationRecord | null) {
   );
 }
 
-function StateMessage({
-  icon: Icon,
-  title,
-  copy,
-  tone = "neutral",
-  onRetry,
-}: {
-  icon: typeof MapPinned;
-  title: string;
-  copy: string;
-  tone?: "neutral" | "loading" | "error" | "locked";
-  onRetry?: () => void;
-}) {
-  return (
-    <div className={`family-telemetry-state is-${tone}`} role="status">
-      <span aria-hidden="true"><Icon /></span>
-      <div>
-        <strong>{title}</strong>
-        <p>{copy}</p>
-      </div>
-      {onRetry ? (
-        <button type="button" onClick={onRetry}>
-          <RefreshCw aria-hidden="true" />重新讀取
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-function SummaryCard({
-  kind,
-  heading,
-  status,
-  detail,
-  timeValue,
-  tone,
-}: {
-  kind: "location" | "device";
-  heading: string;
-  status: string;
-  detail: string;
-  timeValue?: string;
-  tone: "available" | "empty" | "loading" | "error" | "locked";
-}) {
-  const Icon = kind === "location" ? MapPinned : MonitorSmartphone;
-  return (
-    <article className={`family-telemetry-summary is-${tone}`}>
-      <span className="family-telemetry-summary-icon" aria-hidden="true"><Icon /></span>
-      <div>
-        <p className="eyebrow">{heading}</p>
-        <strong>{status}</strong>
-        <p>{detail}</p>
-        {timeValue ? <time dateTime={timeValue}>{formatTelemetryTime(timeValue)}</time> : null}
-      </div>
-    </article>
-  );
-}
-
 export function FamilyTelemetry({
+  session,
+  seniorId,
   permissions,
   location,
   device,
   locationLoadState,
   deviceLoadState,
-  onRetry,
 }: {
+  session?: ApiSession;
+  seniorId?: number;
   permissions: ApiFamilyLink | null;
   location: LocationRecord | null;
   device: DeviceStatusRecord | null;
   locationLoadState: TelemetryLoadState;
   deviceLoadState: TelemetryLoadState;
-  onRetry?: () => void;
 }) {
   const canViewLocation = Boolean(permissions?.can_view_location);
   const canViewDevice = Boolean(permissions?.can_view_device);
   const validCoordinates = hasValidCoordinates(location);
 
-  const locationSummary = !permissions || locationLoadState === "loading"
-    ? { status: "正在取得位置資料", detail: "位置資料與裝置資料會分別載入。", tone: "loading" as const }
-    : !canViewLocation
-      ? { status: "未獲位置授權", detail: "長者尚未開放位置資料給此家屬。", tone: "locked" as const }
-      : locationLoadState === "error"
-        ? { status: "位置資料讀取失敗", detail: "目前無法確認是否有位置回報。", tone: "error" as const }
-        : !location
-          ? { status: "尚無位置回報", detail: "目前無法確認長者所在位置。", tone: "empty" as const }
-          : { status: "已收到位置回報", detail: validCoordinates ? "以下為設備最後一次回報的座標。" : "這筆回報沒有可使用的有效座標。", tone: "available" as const };
-
-  const deviceSummary = !permissions || deviceLoadState === "loading"
-    ? { status: "正在取得裝置資料", detail: "裝置資料會獨立載入與顯示。", tone: "loading" as const }
-    : !canViewDevice
-      ? { status: "未獲裝置授權", detail: "長者尚未開放裝置資料給此家屬。", tone: "locked" as const }
-      : deviceLoadState === "error"
-        ? { status: "裝置資料讀取失敗", detail: "目前無法判定是否有裝置回報。", tone: "error" as const }
-        : !device
-          ? { status: "尚無裝置回報", detail: "沒有資料不代表裝置離線或正常。", tone: "empty" as const }
-          : { status: "已收到裝置回報", detail: "顯示最近一次裝置快照，不代表即時在線。", tone: "available" as const };
-
   return (
     <div className="family-location-device">
-      <section className="section-hero family-location-device-hero">
-        <div>
+      <section className="section-hero device-page-hero senior-page-heading">
+        <div className="senior-page-heading-copy">
           <p className="eyebrow">LOCATION &amp; DEVICE</p>
-          <h1>位置與裝置</h1>
-          <p>查看長者最後一次位置回報與裝置資訊，掌握目前可取得的照護資料。</p>
+          <h1 className="senior-page-title senior-page-title-standard">位置與裝置</h1>
+          <p>整合長者最後一次位置、裝置連線、環境感知與移動狀態；尚未授權或未串接的功能會清楚標示。</p>
         </div>
-        <aside aria-label="資料使用提醒">
-          <ShieldCheck aria-hidden="true" />
-          <p><strong>以最後回報為準</strong><span>歷史資料不代表長者目前仍在同一位置，亦不代表裝置即時在線。</span></p>
-        </aside>
       </section>
 
-      <section className="family-telemetry-summary-grid" aria-label="位置與裝置摘要">
-        <SummaryCard
-          kind="location"
-          heading="LAST LOCATION REPORT"
-          status={locationSummary.status}
-          detail={locationSummary.detail}
-          timeValue={canViewLocation && locationLoadState === "success" && location ? location.captured_at : undefined}
-          tone={locationSummary.tone}
-        />
-        <SummaryCard
-          kind="device"
-          heading="DEVICE REPORT"
-          status={deviceSummary.status}
-          detail={deviceSummary.detail}
-          timeValue={canViewDevice && deviceLoadState === "success" && device ? device.captured_at : undefined}
-          tone={deviceSummary.tone}
-        />
-      </section>
+      {session && seniorId ? (
+        <RobotTelemetryProvider session={session} seniorId={seniorId} enabled={canViewDevice}>
+          <section className="device-management family-device-management" aria-label="裝置管理中心">
+            <div className="device-dashboard-grid">
+              <div className="device-dashboard-main">
+                <RobotScanCard />
 
-      <section className="family-telemetry-detail-card family-location-detail" aria-labelledby="location-heading">
-        <header>
-          <span aria-hidden="true"><MapPinned /></span>
-          <div>
-            <p className="eyebrow">LAST REPORTED LOCATION</p>
-            <h2 id="location-heading">最後位置資訊</h2>
-            <p>僅顯示設備最後一次提交的資料，不進行即時追蹤。</p>
-          </div>
-        </header>
+                <section className="device-summary-strip" aria-label="裝置摘要">
+                  <article><Activity aria-hidden="true" /><div><span>裝置連線</span><strong><RobotConnectionLabel /></strong></div></article>
+                  <article><Clock3 aria-hidden="true" /><div><span>手機最近更新</span><strong>{!canViewDevice ? "長者尚未授權" : deviceLoadState === "error" ? "讀取失敗" : device ? formatTelemetryTime(device.captured_at) : "尚無裝置回報"}</strong></div></article>
+                  <article><Radio aria-hidden="true" /><div><span>最近障礙物</span><strong>—</strong></div></article>
+                  <article><Mic aria-hidden="true" /><div><span>最近一次呼喚</span><strong>—</strong></div></article>
+                </section>
 
-        {!permissions || locationLoadState === "loading" ? (
-          <StateMessage icon={LocateFixed} title="正在取得位置資料" copy="請稍候，裝置資料不會影響此區的載入結果。" tone="loading" />
-        ) : !canViewLocation ? (
-          <StateMessage icon={ShieldCheck} title="長者尚未授權" copy="只有取得位置資料授權的家屬，才能查看最後回報座標。" tone="locked" />
-        ) : locationLoadState === "error" ? (
-          <StateMessage icon={RefreshCw} title="位置讀取失敗" copy="已清除先前資料，目前無法確認是否有位置回報。" tone="error" onRetry={onRetry} />
-        ) : !location ? (
-          <StateMessage icon={MapPinned} title="目前尚未收到位置回報" copy="當設備提供有效位置，且家屬具有查看權限時，才會顯示最後回報的位置與時間。" />
-        ) : !validCoordinates ? (
-          <StateMessage icon={MapPinned} title="這筆回報沒有有效座標" copy="系統保留回報狀態，但不會把無效座標顯示成可用位置。" tone="error" />
-        ) : (
-          <div className="family-telemetry-detail-content">
-            <div className="family-coordinate-callout">
-              <span aria-hidden="true"><Satellite /></span>
-              <div>
-                <small>最後回報座標</small>
-                <strong>{location.latitude}, {location.longitude}</strong>
-                <p>座標僅供辨識最後回報，不會傳送至第三方地圖服務。</p>
+                <section className="device-safety-note">
+                  <ShieldCheck aria-hidden="true" />
+                  <div><strong>安全與離線原則</strong><p>尚未取得硬體回報時不顯示為正常；移動控制只有在機器人連線並能安全停止後才會啟用。</p></div>
+                </section>
+              </div>
+
+              <div className="device-dashboard-side">
+                <section className="device-side-card device-current-card" aria-labelledby="family-device-current-title">
+                  <header className="device-card-heading"><span><Bot aria-hidden="true" /></span><h2 id="family-device-current-title">機器人目前狀態</h2></header>
+                  <div className="device-current-activity"><span><RobotOnlineDot />Raspberry Pi 5</span><strong><RobotConnectionLabel /></strong></div>
+                  <RobotStatusDetails />
+                  <div className="device-report-source"><MonitorSmartphone aria-hidden="true" /><span><strong>Android 手機</strong><small>{!canViewDevice ? "長者尚未授權" : device ? `最後回報 ${formatTelemetryTime(device.captured_at)}` : "尚無裝置回報"}</small></span></div>
+                  <details className="device-details">
+                    <summary>查看設備詳細資訊 <ChevronRight aria-hidden="true" /></summary>
+                    <div className="device-status-cards">
+                      <article><span><MapPinned /></span><div><strong>最後位置</strong><p>{!canViewLocation ? "長者尚未授權" : locationLoadState === "error" ? "位置讀取失敗" : !location ? "尚無位置回報" : validCoordinates ? `${location.latitude}, ${location.longitude}` : "座標無效"}</p>{canViewLocation && location && validCoordinates && <small>{location.accuracy_m} 公尺・{sources[location.source]}・{formatTelemetryTime(location.captured_at)}</small>}</div></article>
+                      <article><span><MonitorSmartphone /></span><div><strong>Android 手機</strong><p>{!canViewDevice ? "長者尚未授權" : device ? `電量 ${device.battery_percent}%・${device.is_charging ? "充電中" : "未充電"}` : "尚無裝置回報"}</p>{canViewDevice && device && <small>App 版本 {device.app_version}・最後回報 {formatTelemetryTime(device.captured_at)}</small>}</div></article>
+                      <article><span><Radio /></span><div><strong>移動底盤</strong><p>尚未串接・等待硬體回報</p></div></article>
+                      <article><span><Wifi /></span><div><strong>網路</strong><p>{!canViewDevice ? "長者尚未授權" : device ? networks[device.network_type] : "尚無網路回報"}</p>{canViewDevice && device && <small>依最後一次裝置回報顯示</small>}</div></article>
+                      <article><span><Camera /></span><div><strong>視野／相機</strong><p>尚未串接・等待感測資料</p></div></article>
+                      <article><span><Mic /></span><div><strong>麥克風</strong><p>尚無硬體健康回報</p><small>等待硬體回報</small></div></article>
+                    </div>
+                    <div className="device-vision-card">
+                      <h3>視野來源</h3>
+                      <div className="device-vision-list">
+                        <article><Camera /><div><strong>主鏡頭</strong><small>尚未串接・等待影像來源</small></div></article>
+                        <article><Camera /><div><strong>第二視角</strong><small>尚未串接・等待影像來源</small></div></article>
+                      </div>
+                    </div>
+                  </details>
+                </section>
+
+                <section className="device-side-card device-sound-card" aria-labelledby="family-device-sound-title">
+                  <header className="device-card-heading"><span><Mic aria-hidden="true" /></span><h2 id="family-device-sound-title">聲音感知</h2><small>聲源方向</small></header>
+                  <div className="device-sound-layout">
+                    <div className="device-sound-compass" aria-label="尚無聲源方向資料">
+                      <span className="front">前</span><span className="right">右</span><span className="back">後</span><span className="left">左</span>
+                      <i aria-hidden="true"><b /></i>
+                    </div>
+                    <dl className="device-data-list">
+                      <div><dt>聲音狀態</dt><dd>尚無硬體回報</dd></div>
+                      <div><dt>偵測方向</dt><dd>—</dd></div>
+                      <div><dt>最近偵測</dt><dd>—</dd></div>
+                    </dl>
+                  </div>
+                  <div className="device-development-row"><Mic aria-hidden="true" /><span>呼喚辨識</span><strong>開發中</strong></div>
+                </section>
+
+                <section className="device-side-card device-autonomy-card" aria-labelledby="family-device-autonomy-title">
+                  <header className="device-card-heading"><span><Activity aria-hidden="true" /></span><h2 id="family-device-autonomy-title">自主移動</h2><em>開發中</em></header>
+                  <dl className="device-data-list">
+                    <div><dt>目前模式</dt><dd>尚未啟用</dd></div>
+                    <div><dt>任務狀態</dt><dd>等待連線</dd></div>
+                  </dl>
+                  <div className="device-autonomy-actions">
+                    <details className="device-activity-details">
+                      <summary><Clock3 aria-hidden="true" />查看活動紀錄</summary>
+                      <div className="device-sync-grid">
+                        <article><Wifi /><div><strong>網路狀態</strong><p>{!canViewDevice ? "長者尚未授權" : device ? networks[device.network_type] : "尚無回報"}</p></div></article>
+                        <article><Clock3 /><div><strong>最後裝置回報</strong><p>{!canViewDevice ? "長者尚未授權" : device ? formatTelemetryTime(device.captured_at) : "尚無回報"}</p></div></article>
+                        <article><Activity /><div><strong>待同步事件</strong><p>尚未提供同步佇列回報</p></div></article>
+                      </div>
+                    </details>
+                    <button type="button" disabled aria-label="暫停自主移動，尚未串接"><Pause aria-hidden="true" />暫停自主移動</button>
+                  </div>
+                  <details className="device-manual-details">
+                    <summary>方向控制（尚未串接）</summary>
+                    <p>移動底盤尚未串接，完成硬體連線後才會啟用控制。</p>
+                    <div className="device-direction-pad" aria-label="移動方向控制（尚未串接）">
+                      <button className="move-up" disabled aria-label="前進，尚未串接"><span aria-hidden="true">↑</span><small>前進</small></button>
+                      <button className="move-left" disabled aria-label="左轉，尚未串接"><span aria-hidden="true">←</span><small>左轉</small></button>
+                      <button className="move-stop" disabled aria-label="停止，尚未串接"><span aria-hidden="true">■</span><small>停止</small></button>
+                      <button className="move-right" disabled aria-label="右轉，尚未串接"><span aria-hidden="true">→</span><small>右轉</small></button>
+                      <button className="move-down" disabled aria-label="後退，尚未串接"><span aria-hidden="true">↓</span><small>後退</small></button>
+                    </div>
+                  </details>
+                  <p className="device-autonomy-note">機器人連線並能安全停止後才能使用。</p>
+                </section>
               </div>
             </div>
-            <dl className="family-telemetry-data-list">
-              <div><dt><Clock3 />擷取時間</dt><dd><time dateTime={location.captured_at}>{formatTelemetryTime(location.captured_at)}</time></dd></div>
-              <div><dt><Clock3 />系統接收時間</dt><dd><time dateTime={location.received_at}>{formatTelemetryTime(location.received_at)}</time></dd></div>
-              <div><dt><Gauge />定位精度</dt><dd>{location.accuracy_m} 公尺</dd></div>
-              <div><dt><LocateFixed />資料來源</dt><dd>{sources[location.source]}</dd></div>
-              <div><dt>緯度</dt><dd>{location.latitude}</dd></div>
-              <div><dt>經度</dt><dd>{location.longitude}</dd></div>
-            </dl>
-          </div>
-        )}
-      </section>
+          </section>
+        </RobotTelemetryProvider>
+      ) : null}
 
-      <section className="family-telemetry-detail-card family-device-detail" aria-labelledby="device-heading">
-        <header>
-          <span aria-hidden="true"><MonitorSmartphone /></span>
-          <div>
-            <p className="eyebrow">LATEST DEVICE SNAPSHOT</p>
-            <h2 id="device-heading">裝置資訊</h2>
-            <p>呈現 API 最近一次收到的裝置快照，不推測即時連線狀態。</p>
-          </div>
-        </header>
-
-        {!permissions || deviceLoadState === "loading" ? (
-          <StateMessage icon={MonitorSmartphone} title="正在取得裝置資料" copy="請稍候，位置資料不會影響此區的載入結果。" tone="loading" />
-        ) : !canViewDevice ? (
-          <StateMessage icon={ShieldCheck} title="長者尚未授權" copy="只有取得裝置資料授權的家屬，才能查看最近回報資訊。" tone="locked" />
-        ) : deviceLoadState === "error" ? (
-          <StateMessage icon={RefreshCw} title="裝置讀取失敗" copy="已清除先前資料，目前無法確認是否有裝置回報。" tone="error" onRetry={onRetry} />
-        ) : !device ? (
-          <StateMessage icon={MonitorSmartphone} title="目前尚未收到裝置回報" copy="目前沒有可用的裝置狀態資料，無法判定裝置是否在線。" />
-        ) : (
-          <dl className="family-telemetry-data-list family-device-data-list">
-            <div><dt><BatteryMedium />電量</dt><dd>{device.battery_percent}%</dd></div>
-            <div><dt><BatteryMedium />充電狀態</dt><dd>{device.is_charging ? "充電中" : "未充電"}</dd></div>
-            <div><dt><Router />網路類型</dt><dd>{networks[device.network_type]}</dd></div>
-            <div><dt><Smartphone />App 版本</dt><dd>{device.app_version}</dd></div>
-            <div><dt><Clock3 />擷取時間</dt><dd><time dateTime={device.captured_at}>{formatTelemetryTime(device.captured_at)}</time></dd></div>
-            <div><dt><Clock3 />系統接收時間</dt><dd><time dateTime={device.received_at}>{formatTelemetryTime(device.received_at)}</time></dd></div>
-          </dl>
-        )}
-      </section>
-
-      <p className="family-telemetry-footnote">
-        本頁沒有即時 GPS、移動軌跡、裝置遠端控制或在線保證；所有欄位均來自現有位置與裝置回報 API。
-      </p>
     </div>
   );
 }

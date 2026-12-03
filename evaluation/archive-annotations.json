@@ -1,0 +1,9 @@
+{
+  "conflict_drink": {
+    "claims": [
+      ["senior", "喝", "咖啡", "past", "positive"],
+      ["senior", "喝", "咖啡", "current", "negative"],
+      ["senior", "喝", "豆漿", "current", "positive"]
+    ]
+  }
+}

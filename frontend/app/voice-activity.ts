@@ -23,6 +23,59 @@ export const SPEECH_END_DEFAULTS: SpeechEndOptions = {
   minLevel: 0.012, maxThreshold: 0.04, ratio: 2.5, onsetFrames: 2,
 };
 
+export type BargeInOptions = {
+  frameMs: number;
+  calibrationMs: number;
+  minLevel: number;
+  maxThreshold: number;
+  ratio: number;
+  onsetFrames: number;
+};
+
+export type BargeInEvent = "monitoring" | "interrupted";
+
+/** Stricter onset detector used while VoCare is speaking, so speaker bleed or clicks do not trigger barge-in. */
+export const BARGE_IN_DEFAULTS: BargeInOptions = {
+  frameMs: 100,
+  calibrationMs: 300,
+  minLevel: 0.025,
+  maxThreshold: 0.08,
+  ratio: 2.8,
+  onsetFrames: 3,
+};
+
+export class BargeInDetector {
+  private elapsed = 0;
+  private floorSum = 0;
+  private floorFrames = 0;
+  private loudFrames = 0;
+
+  constructor(private readonly options: BargeInOptions = BARGE_IN_DEFAULTS) {}
+
+  get threshold() {
+    const floor = this.floorFrames ? this.floorSum / this.floorFrames : 0;
+    return Math.max(this.options.minLevel, Math.min(floor * this.options.ratio, this.options.maxThreshold));
+  }
+
+  /** One frame's echo-cancelled mic level (RMS, 0-1); returns 'interrupted' on sustained speech. */
+  push(level: number): BargeInEvent {
+    const { frameMs, calibrationMs, onsetFrames } = this.options;
+    this.elapsed += frameMs;
+    if (this.elapsed <= calibrationMs) {
+      this.floorSum += level;
+      this.floorFrames += 1;
+      return "monitoring";
+    }
+    if (level >= this.threshold) {
+      this.loudFrames += 1;
+      if (this.loudFrames >= onsetFrames) return "interrupted";
+    } else {
+      this.loudFrames = 0;
+    }
+    return "monitoring";
+  }
+}
+
 export class SpeechEndDetector {
   private elapsed = 0;
   private floorSum = 0;
@@ -103,6 +156,50 @@ export class SpeechEndWatcher {
       const event = detector.push(Math.sqrt(sum / samples.length));
       if (event === "ended" || event === "no_speech") { stop(); done(event); }
     }, this.options.frameMs);
+    return stop;
+  }
+
+  /** Watches an echo-cancelled mic stream during playback; calls `onInterrupt` once on sustained speech. */
+  watchBargeIn(
+    stream: MediaStream,
+    onInterrupt: () => void,
+    options: BargeInOptions = BARGE_IN_DEFAULTS,
+  ): (() => void) | null {
+    const Context = (globalThis as { AudioContext?: AudioContextClass; webkitAudioContext?: AudioContextClass }).AudioContext
+      ?? (globalThis as { webkitAudioContext?: AudioContextClass }).webkitAudioContext;
+    if (!Context) return null;
+    let source: MediaStreamAudioSourceNode;
+    let analyser: AnalyserNode;
+    try {
+      this.context ??= new Context();
+      void this.context.resume?.().catch(() => undefined);
+      source = this.context.createMediaStreamSource(stream);
+      analyser = this.context.createAnalyser();
+      analyser.fftSize = 2048;
+      source.connect(analyser);
+    } catch {
+      return null;
+    }
+    const context = this.context;
+    const samples = new Float32Array(analyser.fftSize);
+    const detector = new BargeInDetector(options);
+    let stopped = false;
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      clearInterval(timer);
+      try { source.disconnect(); } catch { /* Already disconnected. */ }
+    };
+    const timer = setInterval(() => {
+      if (context.state !== "running") return;
+      analyser.getFloatTimeDomainData(samples);
+      let sum = 0;
+      for (const value of samples) sum += value * value;
+      if (detector.push(Math.sqrt(sum / samples.length)) === "interrupted") {
+        stop();
+        onInterrupt();
+      }
+    }, options.frameMs);
     return stop;
   }
 

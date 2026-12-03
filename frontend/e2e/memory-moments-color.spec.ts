@@ -4,7 +4,7 @@ import { test, expect, login } from "./fixtures";
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
 
 const rgb = {
-  paper: "rgb(255, 253, 248)",
+  paper: "rgba(255, 255, 255, 0.94)",
   mist: "rgb(240, 244, 245)",
   blue: "rgb(66, 122, 153)",
   blueHover: "rgb(53, 107, 136)",
@@ -12,7 +12,7 @@ const rgb = {
   ink: "rgb(36, 62, 82)",
 };
 
-test("memory moments uses the warm mist palette for browse, image states, add and manage modes", async ({ world }) => {
+test("memory moments uses a white surface and mist accents for browse, image states, add and manage modes", async ({ world }) => {
   const senior = await world.account();
   const page = senior.page;
   const records = [

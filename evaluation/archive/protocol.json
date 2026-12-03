@@ -1,0 +1,67 @@
+{
+  "prepared_at": "2026-12-02T04:31:23.243705+08:00",
+  "dataset_sha256": "07c6668107230427820c545b272ccb6781b50d451650a2949834f133f98fd1df",
+  "sources": {
+    "app/memory/__init__.py": "56b059aa3ef5d906a6fcc2a2c680b07778ce339b384d2cc7525b7a6b358f25c3",
+    "app/memory/context.py": "74f734f503152e5673fb8016a67ec9d146dbcd9a9b410585f134879c9ecc62ac",
+    "app/memory/extractor.py": "cca93de561fb9fe05590a80ea20b70542c6b6d8111ca0a4b5f7c8cd2fc2f39a4",
+    "app/memory/prompts.py": "9cef4c1c49c88dbe781cf28c2dc3d14392a8a232555474af5cb5a9101306aff0",
+    "app/memory/runtime.py": "be2bed2deec195bb70788e159f2ab65a90f14c8864e8e89b654d73387331ea26",
+    "app/memory/save_blocks.py": "083d8a2813323200ba3199e98f85a9a82dab352b15e5cc9b445cade0e3c8ec5d",
+    "app/memory/scorer.py": "8b8feea008dd7b535728eb8da71ec02c53b9d6f0fb25d01584f72cf51f532720",
+    "app/memory/semantic.py": "6bd02b8c5f5fcbbc320fcf76e7e44fad53ea7beee359d2715e9536a268df17b5",
+    "app/memory/service.py": "738b87f063c92379d307b9fc796895262c7e5c05b76d173c77e8fb348c92238c",
+    "app/memory/storage.py": "6c8b019e77514828cf5dba8e7f234c2b07b2579d887b328d722099d6d3012ad1",
+    "app/memory/temporal.py": "12a724e716fcd17f1c62cadae68cbcf9527a303e736d7e7e2921b148c2255c19",
+    "app/memory/test_memory_pipeline.py": "d881573be576f42035e8c5e9967df596c821bd0b36f5230fb42cb327dbb5dc77",
+    "app/memory/transcript.py": "33422aa46619ee11373fb284930156cea1d17c6eb70e4deb6b1c074b2ab324a8",
+    "app/health/__init__.py": "84b41ea65dfe9a6be0fc3ba6ffbe91adca144562bb42cf6c50cd486cccef6d66",
+    "app/health/analyzer.py": "36e6426653363ef84e2f4250522a42977d74f69dca55b0fcaf186b82dc44e182",
+    "app/health/cli.py": "e9a34c045d83242566665a8a01db3f04dc6e65cd261dd1b4c4c2bb8896bac5d0",
+    "app/health/device.py": "0411f4b3fdec9ac181d57ec704958fa465ac9f1548d931d0930433670f4fb5c6",
+    "app/health/provider.py": "fbd107443f81f6fdb560a042504a438c7a2cc33b4bd29113e94baeb1e4b494fe",
+    "app/health/schemas.py": "c7d3e84088d08e84a2f9c212dd6cb5298ecac63f2c83e3fc4a7e9170967aea9b",
+    "app/health/storage.py": "56e35aedc9026acca1d1ca75b8218e506a79a78af0cdb89353486cd192ede47b",
+    "app/health/test_device.py": "fae464724602102b40501db3a3e54114dba7b4f18edd0ba57d702b6a6adea3f5",
+    "app/rag/embedder.py": "0906811481428f1996d183282c400d08a99e13fc0313370ee84241798abfc85b",
+    "app/reminders/parser.py": "f1e1708aeea0715d2ed9e883f65d50c44e83a51cfbba41d07443ab72a3cc41ca",
+    "evaluation/common.py": "9f39ee6a2847332cfcb34d56519becd6017620e35ad7db2aa927272d02b0aa4b",
+    "evaluation/data/memory_distractors.json": "9b32090c60256ea7e741cccde3529b326b1f68128f6070aceef716ba829a8120",
+    "/Users/tiffany/Projects/語音模型/evaluation/memory_benchmark.py": "3a9309728116ab01a4231b0bdb1afb641887da4fcf044d8d66c49bf111842d58"
+  },
+  "repeats": 3,
+  "shuffle_seed": 20261201,
+  "store_sizes": [
+    20,
+    95,
+    211
+  ],
+  "distractor_counts": [
+    0,
+    75,
+    191
+  ],
+  "top_k": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "min_score": 0.86,
+  "recency_layout_seeds": [
+    20261201,
+    20261202,
+    20261203,
+    20261204,
+    20261205
+  ],
+  "api_call_cap": 96,
+  "reported_token_cap": 800000,
+  "memory_model": "openai/gpt-oss-120b",
+  "sdk_retries": 0,
+  "extractor_attempts": 1,
+  "claim": "Developer-authored synthetic task/stability evaluation; not independent or human evaluation",
+  "real_user_data": false,
+  "production_database_modified": false,
+  "statistics": "Repeated model calls are clustered by case; query paraphrases by memory family. Bootstrap intervals describe this benchmark only, not a sampled population."
+}

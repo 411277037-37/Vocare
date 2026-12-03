@@ -134,7 +134,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "script_location", str(project_root / "alembic")
         )
         heads = ScriptDirectory.from_config(alembic_config).get_heads()
-        self.assertEqual(heads, ["20261130_0025"])
+        self.assertEqual(heads, ["20261202_0028"])
 
     def test_valid_production_settings_pass(self) -> None:
         from tests.production_fixtures import production_settings
@@ -160,8 +160,11 @@ class RuntimeConfigurationTest(unittest.TestCase):
             for method, operation in path.items()
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
-        self.assertEqual(len(schema["paths"]), 93)
-        self.assertEqual(len(operations), 110)
+        # 2026-12-01: + GET /api/v1/assistant/adaptive (AI 自適應決策分析, senior only)
+        # and POST /api/v1/assistant/requests/{request_id}/interrupted (voice barge-in report, senior only).
+        self.assertEqual(len(schema["paths"]), 95)
+        self.assertEqual(len(operations), 112)
+        self.assertIn("get", schema["paths"]["/api/v1/assistant/adaptive"])
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
         telemetry_operations = {
             "/api/v1/seniors/{senior_id}/water-intake": ("get",),

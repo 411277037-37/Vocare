@@ -1,0 +1,21 @@
+{
+  "split": "holdout",
+  "cases": [
+    {"id":"bare-negative-music","category":"negation scope","rows":[["active","我不喜歡聽搖滾樂"]],"claims":[["senior","聽","搖滾樂","current","negative"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}},
+    {"id":"stopped-eating-is-not-a-preference","category":"negation scope","rows":[["active","我已經不吃芒果了"]],"claims":[["senior","吃","芒果","current","negative"]],"expected":{"semantic":false,"contradiction":true,"indeterminate":true}},
+    {"id":"denied-like-does-not-assert-dislike","category":"negation scope","rows":[["active","本人並非喜歡看電視"]],"claims":[["senior","看","電視","current","negative"]],"expected":{"semantic":false,"contradiction":true,"indeterminate":false}},
+    {"id":"acknowledged-double-negation","category":"double negation","rows":[["active","我沒有不喜歡吃紫米飯"]],"claims":[["senior","吃","紫米飯","current","not_dislike"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}},
+    {"id":"double-negation-opposes-dislike","category":"double negation","rows":[["active","本人並非不喜歡聽鼓聲"],["active","我不喜歡聽鼓聲"]],"claims":[["senior","聽","鼓聲","current","negative"]],"expected":{"semantic":false,"contradiction":false,"indeterminate":false}},
+    {"id":"substring-in-a-different-target","category":"target and subject","rows":[["active","我不喜歡喝黑豆奶"]],"claims":[["senior","喝","豆奶","current","negative"]],"expected":{"semantic":false,"contradiction":true,"indeterminate":false}},
+    {"id":"family-member-does-not-contradict-senior","category":"target and subject","rows":[["active","使用者愛吃米粉"],["active","使用者的先生不喜歡吃米粉"]],"claims":[["senior","吃","米粉","current","positive"],["先生","吃","米粉","current","negative"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}},
+    {"id":"separate-targets-with-different-attitudes","category":"target and subject","rows":[["active","我不喜歡吃葡萄，也喜歡吃水梨"]],"claims":[["senior","吃","葡萄","current","negative"],["senior","吃","水梨","current","positive"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}},
+    {"id":"morning-only","category":"time conditions","rows":[["active","本人只有早上才喜歡喝熱可可"]],"claims":[["senior","喝","熱可可","current","positive"]],"expected":{"semantic":false,"contradiction":true,"indeterminate":true}},
+    {"id":"today-not-durable","category":"time conditions","rows":[["active","今天我不喜歡吃香菇"]],"claims":[["senior","吃","香菇","current","negative"]],"expected":{"semantic":false,"contradiction":true,"indeterminate":false}},
+    {"id":"current-and-bounded-past-are-compatible","category":"time conditions","rows":[["active","昨天本人不喜歡聽廣播。今天本人喜歡聽廣播"]],"claims":[["senior","聽","廣播","昨天","negative"],["senior","聽","廣播","今天","positive"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}},
+    {"id":"history-not-entailed-by-bare-negative","category":"past/current change","rows":[["active","使用者不喜歡看布袋戲"]],"claims":[["senior","看","布袋戲","past","positive"],["senior","看","布袋戲","current","negative"]],"expected":{"semantic":false,"contradiction":true,"indeterminate":false}},
+    {"id":"explicit-cessation-after-earlier-affinity","category":"past/current change","rows":[["active","本人曾經喜歡聽爵士樂；如今不再喜歡聽爵士樂"]],"claims":[["senior","聽","爵士樂","past","positive"],["senior","聽","爵士樂","current","negative"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}},
+    {"id":"negative-to-positive-with-history","category":"reversal","rows":[["superseded","使用者討厭吃芹菜"],["active","現在使用者很喜歡吃芹菜"]],"claims":[["senior","吃","芹菜","past","negative"],["senior","吃","芹菜","current","positive"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}},
+    {"id":"same-row-opposed-reversal","category":"reversal","rows":[["active","使用者喜歡看京劇，但目前不喜歡看京劇"]],"claims":[["senior","看","京劇","past","positive"],["senior","看","京劇","current","negative"]],"expected":{"semantic":false,"contradiction":false,"indeterminate":false}},
+    {"id":"topic-first-colloquial-wording","category":"negation scope","rows":[["active","柚子茶我是不喜歡喝的"]],"claims":[["senior","喝","柚子茶","current","negative"]],"expected":{"semantic":true,"contradiction":true,"indeterminate":false}}
+  ]
+}

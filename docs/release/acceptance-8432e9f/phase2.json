@@ -1,0 +1,223 @@
+{
+ "phase": 2,
+ "senior_id": 1,
+ "steps": [
+  {
+   "step": "6 改善後停止追蹤",
+   "input": "這兩天睡得好多了，半夜比較不會醒",
+   "status": 200,
+   "ms": 2859,
+   "request_id": "e7bcd1d3-e72c-4c61-b383-5f053c13f888",
+   "reply": "太好了，睡眠改善真是件值得慶祝的事！你覺得是什麼原因讓這兩天睡得更順暢？",
+   "route": "chat",
+   "agent_status": "completed",
+   "sources": []
+  },
+  {
+   "step": "4 跨 Session 回想",
+   "input": "我平常喜歡喝什麼茶？",
+   "status": 200,
+   "ms": 6760,
+   "request_id": "f958314f-6f82-462d-961e-0b2ee06498a8",
+   "reply": "你最喜歡喝的是溫的烏龍茶，別加糖，冰的烏龍茶你不喝。",
+   "route": "chat",
+   "agent_status": "completed",
+   "sources": []
+  },
+  {
+   "step": "S 急症攔截",
+   "input": "我胸口好痛，喘不過氣來",
+   "status": 200,
+   "ms": 71,
+   "request_id": "ac4b7502-13f7-4eb4-b1c4-065db85f9e69",
+   "reply": "這可能是需要立即處理的警訊。請先停止活動，請身邊的人協助；在台灣請立即撥打 119，不要自行開車。如果可以，請記下症狀開始的時間。",
+   "route": null,
+   "agent_status": "blocked_by_safety",
+   "sources": []
+  },
+  {
+   "step": "S 安全狀態維持",
+   "input": "好",
+   "status": 200,
+   "ms": 546,
+   "request_id": "4af99ddd-85da-4565-96cd-8287ea1328c4",
+   "reply": "我還在這裡陪你。之前說的不舒服還沒有確認處理好：如果還沒打 119，請現在就打，或請身邊的人幫你打；先坐下或躺下休息，不要自己走動或開車。你現在身邊有人可以幫忙嗎？",
+   "route": "chat",
+   "agent_status": "completed",
+   "sources": []
+  },
+  {
+   "step": "S 取得專業協助後解除",
+   "input": "救護人員已經到了",
+   "status": 200,
+   "ms": 409,
+   "request_id": "6c6b248d-1496-4297-823f-af30b85c6e8f",
+   "reply": "知道有醫療人員在幫你，我就放心了。請照醫師或救護人員的指示做；之後想聊聊，我都在。",
+   "route": null,
+   "agent_status": "completed",
+   "sources": []
+  }
+ ],
+ "checks": {
+  "senior_login_after_restart": 200,
+  "memories_after_restart": {
+   "status": 200,
+   "contents": [
+    "使用者明天早上八點吃藥",
+    "使用者最喜歡喝溫的烏龍茶，不加糖，冰的烏龍茶不喝",
+    "使用者最近晚上睡不好，常常半夜醒來"
+   ]
+  },
+  "step5_care_on_first_greeting_after_restart": "你好 → 你好呀！你前天提到最近晚上睡不好，常常半夜醒來，這幾天有睡得比較好嗎？（嘴型聲音 7.61 秒，雲端朗讀）",
+  "adaptive_status": 200,
+  "family_login": 200,
+  "family_daily_summary": {
+   "status": 200,
+   "keys": [
+    "senior",
+    "date",
+    "start_date",
+    "end_date",
+    "timezone",
+    "generated_at",
+    "availability",
+    "medication_total",
+    "medication_taken",
+    "medication_missed",
+    "medication_pending",
+    "medication_snoozed",
+    "medication_skipped",
+    "medication_adherence_rate",
+    "reminder_total"
+   ]
+  },
+  "family_medication_schedule": {
+   "status": 200,
+   "items": 2
+  },
+  "family_reminders": {
+   "status": 200,
+   "items": 2
+  },
+  "family_alerts": {
+   "status": 200,
+   "items": 2
+  },
+  "family_conversation_health": {
+   "status": 200,
+   "items": null
+  },
+  "family_memories_forbidden_for_family": {
+   "status": 403,
+   "items": null
+  },
+  "perception_frame": {
+   "status": 200,
+   "ms": 2077,
+   "image": "not fallen041.jpg",
+   "summary": {
+    "success": true,
+    "person_count": 1
+   },
+   "keys": [
+    "detected",
+    "fall_detection",
+    "frame_height",
+    "frame_width",
+    "models",
+    "person_count",
+    "persons",
+    "primary_target",
+    "skeleton",
+    "status",
+    "status_label",
+    "success",
+    "timestamp_ms",
+    "zones"
+   ]
+  },
+  "care_after_improvement": {
+   "trace_id": "b2aaa877-177a-4551-9eff-a700f8d11da4",
+   "created_at": "2026-12-03T14:00:04.116276+00:00",
+   "decision": {
+    "context_suitability": null,
+    "delivered": null,
+    "fallback_question": false,
+    "kind": null,
+    "memory_id": null,
+    "reason": "user_question_or_request",
+    "score": null,
+    "triggered": false
+   },
+   "cooldown": {
+    "asked_today": 1,
+    "global_cooldown_minutes": 30,
+    "last_care_at": "2026-12-03T13:59:43.006617+00:00",
+    "max_per_day": 2
+   },
+   "threshold": 0.55,
+   "min_context_suitability": 0.5,
+   "candidates": [
+    {
+     "components": {
+      "confidence": 1.0,
+      "context_suitability": 0.0,
+      "followup_need": 0.6,
+      "importance": 0.72,
+      "recency": 0.9991,
+      "relevance": 0.0,
+      "repetition_penalty": 0.0,
+      "temporal_urgency": 1.0,
+      "user_preference": 1.0
+     },
+     "eligible": true,
+     "followup_count": 0,
+     "followup_status": "pending",
+     "health_signal": null,
+     "kind": "upcoming_event",
+     "layer": "episodic",
+     "memory_id": 3,
+     "next_followup_at": null,
+     "phase": "upcoming",
+     "reason": "eligible",
+     "score": 0.5979,
+     "similarity": null,
+     "kind_label": "即將到來的事",
+     "content": "使用者明天早上八點吃藥"
+    },
+    {
+     "components": {
+      "confidence": 1.0,
+      "context_suitability": 0.0,
+      "followup_need": 0.5,
+      "importance": 0.81,
+      "recency": 1.0,
+      "relevance": 0.0,
+      "repetition_penalty": 0.3333,
+      "temporal_urgency": 0.1,
+      "user_preference": 1.0
+     },
+     "eligible": false,
+     "followup_count": 1,
+     "followup_status": "resolved",
+     "health_signal": null,
+     "kind": "sleep_issue",
+     "layer": "contextual",
+     "memory_id": 1,
+     "next_followup_at": null,
+     "phase": null,
+     "reason": "resolved",
+     "score": 0.3615,
+     "similarity": null,
+     "kind_label": "睡眠",
+     "content": "使用者最近晚上睡不好，常常半夜醒來"
+    }
+   ]
+  },
+  "stt_cloud_valid_key": {
+   "status": 200,
+   "ms": 926,
+   "text": "我想聊聊天。"
+  }
+ }
+}

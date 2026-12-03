@@ -1,585 +1,1108 @@
+/* Senior「行程與提醒」— luminous coastal ocean-blue (#2b5d86) & airy sky-porcelain palette,
+   aligned with 今日總覽 (today-overview.css) and 安全與求助 (safety-center.css). */
 .schedule-care-page {
+  --violet: #2b5d86;
+  --violet-dark: #224c6e;
+  --violet-soft: #eaf2f9;
+  --surface: #fff;
+  --muted: #566879;
+  --sc-ink: #183044;
+  --sc-text: #3d5265;
+  --sc-muted: #566879;
+  --sc-accent: #2b5d86;
+  --sc-accent-strong: #224c6e;
+  --sc-accent-soft: #eaf2f9;
+  --sc-chip: #eef3f8;
+  --sc-line: #dce6ef;
+  --sc-hair: #eaeff4;
   position: relative;
   isolation: isolate;
   overflow: clip;
   display: grid;
-  gap: 1.25rem;
+  gap: 1.35rem;
   min-width: 0;
   padding: clamp(1rem, 2vw, 1.75rem) 0 2.5rem;
 }
 
-.schedule-care-page::before {
-  position: absolute;
-  z-index: -1;
-  inset: -4rem -3rem auto 32%;
-  height: 32rem;
-  content: "";
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 72% 22%, rgba(255, 247, 218, .78), transparent 30%),
-    radial-gradient(ellipse at 92% 12%, rgba(216, 229, 223, .55), transparent 42%),
-    linear-gradient(135deg, rgba(255, 252, 242, 0), rgba(245, 239, 220, .52));
-  filter: blur(10px);
+/* ---------- Heading ---------- */
+.schedule-care-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(43, 93, 134, .14);
+  color: var(--sc-accent);
+  font-size: .95rem;
+  font-weight: var(--font-weight-action);
+  letter-spacing: 0;
+  text-transform: none;
+  backdrop-filter: blur(8px);
 }
-
 .schedule-care-hero {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 1.5rem;
   min-width: 0;
-  padding: .4rem .25rem .7rem;
+  padding: .35rem .15rem .55rem;
 }
-
 .schedule-care-hero h1 {
-  margin: .3rem 0 .45rem;
-  color: #20394d;
-  font-size: clamp(2.15rem, 4vw, 3.4rem);
-  line-height: 1.12;
-  letter-spacing: -.035em;
+  margin: .5rem 0 .4rem;
+  color: var(--sc-ink);
+  letter-spacing: -.02em;
 }
-
 .schedule-care-hero > div > p:last-child {
   max-width: 42rem;
   margin: 0;
-  color: #5a6d7b;
+  color: var(--sc-muted);
   line-height: 1.65;
 }
-
-.schedule-add-button,
-.schedule-plan-button {
+.schedule-add-button {
+  flex: 0 0 auto;
   min-height: 48px;
-  border: 0;
-  border-radius: 15px;
+  padding: .7rem 1.3rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  padding: .75rem 1.1rem;
-  background: #3f708f;
-  color: white;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #346c99 0%, #244f73 100%);
+  color: #fff;
   font: inherit;
   font-weight: var(--font-weight-action);
-  box-shadow: 0 9px 22px rgba(51, 93, 119, .18);
+  box-shadow: 0 10px 22px -12px rgba(36, 79, 115, .65), inset 0 1px 0 rgba(255, 255, 255, .22);
+  cursor: pointer;
+  transition: filter .16s ease, transform .16s ease;
+}
+.schedule-add-button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
 }
 
-.schedule-add-button {
-  flex: 0 0 auto;
-}
-
+/* ---------- Cards ---------- */
 .schedule-care-card {
   min-width: 0;
-  border: 1px solid rgba(87, 111, 125, .15);
-  border-radius: 28px;
-  padding: clamp(1.15rem, 2vw, 1.65rem);
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 15px 40px rgba(61, 79, 88, .07);
+  padding: clamp(1.4rem, 2.2vw, 1.85rem);
+  border: 1px solid rgba(24, 48, 68, .08);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(23, 44, 61, .04),
+    0 16px 36px -20px rgba(23, 44, 61, .14);
 }
-
 .schedule-card-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem 1.5rem;
   min-width: 0;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(87, 111, 125, .14);
 }
-
-.schedule-card-heading > div {
-  min-width: 0;
-}
-
+.schedule-card-heading > div { min-width: 0; }
 .schedule-card-heading h2 {
-  margin: .18rem 0 .4rem;
-  color: #243e52;
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  margin: 0;
+  color: var(--sc-ink);
+  font-size: 1.46rem;
+  font-weight: var(--font-weight-title);
   line-height: 1.25;
+  letter-spacing: -.02em;
 }
-
 .schedule-card-heading p:last-child {
   max-width: 46rem;
-  margin: 0;
-  color: #60727f;
+  margin: .32rem 0 0;
+  color: var(--sc-muted);
+  font-size: .98rem;
   line-height: 1.55;
+}
+.schedule-subheading {
+  margin: 1.35rem 0 .7rem;
+  color: var(--sc-ink);
+  font-size: 1.08rem;
+  font-weight: var(--font-weight-title);
 }
 
 .schedule-view-switch {
   flex: 0 0 auto;
-  display: inline-grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: .25rem;
-  padding: .3rem;
-  border-radius: 14px;
-  background: #edf3f5;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--sc-chip);
 }
-
 .schedule-view-switch button {
   min-height: 42px;
+  padding: 0 1.1rem;
   border: 0;
-  border-radius: 11px;
-  padding: 0 .9rem;
+  border-radius: 999px;
   background: transparent;
-  color: #496476;
+  color: var(--sc-text);
   font: inherit;
   font-weight: var(--font-weight-action);
+  cursor: pointer;
 }
-
 .schedule-view-switch button[aria-pressed="true"] {
-  background: white;
-  color: #275875;
-  box-shadow: 0 4px 12px rgba(55, 81, 96, .1);
+  background: #fff;
+  color: var(--sc-accent-strong);
+  box-shadow: 0 1px 3px rgba(23, 44, 61, .1);
 }
 
+/* ---------- New reminder form ---------- */
 .schedule-add-form {
+  margin: 1rem 0 0;
+  padding: 1.1rem;
   display: grid;
   grid-template-columns: minmax(12rem, 1.6fr) repeat(2, minmax(9rem, .7fr));
   gap: .85rem;
-  margin: 1rem 0;
-  padding: 1rem;
-  border: 1px solid rgba(89, 118, 135, .16);
-  border-radius: 20px;
-  background: #f5f6f2;
+  border: 1px solid var(--sc-line);
+  border-radius: 18px;
+  background: #f5f9fc;
 }
-
 .schedule-add-form h3,
 .schedule-add-note,
-.schedule-form-actions {
-  grid-column: 1 / -1;
-}
-
-.schedule-add-form h3 {
-  margin: 0;
-  color: #29485c;
-}
-
+.schedule-form-actions { grid-column: 1 / -1; }
+.schedule-add-form h3 { margin: 0; color: var(--sc-ink); }
 .schedule-add-form label {
-  display: flex;
   min-width: 0;
+  display: flex;
   flex-direction: column;
   gap: .4rem;
-  color: #354f60;
+  color: var(--sc-text);
   font-weight: var(--font-weight-action);
 }
-
 .schedule-add-form input {
   width: 100%;
   min-width: 0;
   min-height: 46px;
-  border: 1px solid #becdd5;
-  border-radius: 12px;
   padding: .65rem .75rem;
-  background: white;
-  color: #243b4b;
+  border: 1px solid #c9d7e3;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--sc-ink);
   font: inherit;
 }
-
-.schedule-form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: .65rem;
-}
-
+.schedule-form-actions { display: flex; justify-content: flex-end; gap: .65rem; }
 .schedule-form-actions button {
   min-height: 44px;
-  border: 1px solid #bfd0d8;
-  border-radius: 12px;
-  padding: .55rem 1rem;
-  background: white;
-  color: #315f7c;
+  padding: .55rem 1.1rem;
+  border: 1px solid #c9d7e3;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sc-accent-strong);
   font: inherit;
   font-weight: var(--font-weight-action);
+  cursor: pointer;
 }
-
 .schedule-form-actions button[type="submit"] {
-  border-color: #3f708f;
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  background: #3f708f;
-  color: white;
+  border-color: var(--sc-accent);
+  background: var(--sc-accent);
+  color: #fff;
 }
 
-.schedule-timeline {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  margin-top: .25rem;
+/* ---------- Today / Upcoming: one list in time order ---------- */
+.schedule-today-card {
+  --sc-time-col: 7.4rem;
+  container: schedule-today / inline-size;
 }
-
+.schedule-timeline { position: relative; min-width: 0; margin-top: .9rem; display: grid; }
 .schedule-timeline::before {
-  position: absolute;
-  top: 1.3rem;
-  bottom: 1.3rem;
-  left: 7.15rem;
-  width: 1px;
   content: "";
-  background: #cfdae0;
+  position: absolute;
+  top: 1.6rem;
+  bottom: 1.6rem;
+  left: calc(var(--sc-time-col) + .9rem + 1.25rem - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--sc-hair);
 }
-
 .schedule-timeline-item {
   position: relative;
-  display: grid;
-  grid-template-columns: 5.8rem 2.65rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .75rem;
   min-width: 0;
-  min-height: 5.8rem;
-  padding: .8rem .25rem;
-  border-bottom: 1px solid rgba(87, 111, 125, .12);
+  min-height: 5rem;
+  padding: .85rem 0;
+  display: grid;
+  grid-template-columns: var(--sc-time-col) 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .9rem;
+  row-gap: .6rem;
+  border-top: 1px solid var(--sc-hair);
 }
-
-.schedule-timeline-item:last-child {
-  border-bottom: 0;
-}
-
+.schedule-timeline > .schedule-timeline-item:first-child,
+.schedule-now + .schedule-timeline-item { border-top: 0; }
 .schedule-timeline-item time {
   display: flex;
   flex-direction: column;
-  color: #315f7c;
-  font-size: 1.05rem;
+  gap: 2px;
+  color: var(--sc-ink);
+  font-size: 1.08rem;
   font-weight: var(--font-weight-action);
   line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-
 .schedule-timeline-item time span {
-  color: #657784;
-  font-size: var(--font-size-helper);
+  color: var(--sc-muted);
+  font-size: .96rem;
+  font-weight: var(--font-weight-body);
+  white-space: nowrap;
 }
-
 .schedule-timeline-icon {
   z-index: 1;
-  width: 2.65rem;
-  height: 2.65rem;
-  border: 5px solid white;
-  border-radius: 999px;
+  width: 2.5rem;
+  height: 2.5rem;
   display: grid;
   place-items: center;
-  background: #e4f0f5;
-  color: #3d728e;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--sc-accent-soft);
+  color: var(--sc-accent);
 }
-
-.schedule-timeline-icon svg {
-  width: 1.12rem;
+.schedule-timeline-icon svg { width: 1.1rem; height: 1.1rem; }
+.schedule-item-body { min-width: 0; display: grid; gap: 2px; }
+.schedule-item-body small {
+  color: var(--sc-muted);
+  font-size: 1rem;
+  font-weight: var(--font-weight-body);
 }
-
-.schedule-timeline-item.medicine .schedule-timeline-icon {
-  background: #f3e8e3;
-  color: #8a5e58;
+.schedule-item-body strong {
+  color: var(--sc-ink);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
-
-.schedule-timeline-item > div {
-  min-width: 0;
-}
-
-.schedule-timeline-item small {
-  color: #567589;
-  font-weight: var(--font-weight-action);
-}
-
-.schedule-timeline-item strong {
-  display: block;
-  margin-top: .12rem;
-  color: #263e4e;
-  font-size: 1.08rem;
-}
-
-.schedule-timeline-item p {
-  margin: .2rem 0 0;
-  color: #647580;
+.schedule-item-body p {
+  margin: 0;
+  color: var(--sc-muted);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-
-.schedule-timeline-item > button {
+.schedule-item-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.schedule-item-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.schedule-item-actions button {
   min-height: 42px;
-  border: 1px solid #c3d4dc;
-  border-radius: 12px;
+  padding: 0 15px;
   display: inline-flex;
   align-items: center;
-  gap: .35rem;
-  padding: .45rem .8rem;
-  background: #f2f7f8;
-  color: #315f7c;
+  gap: 6px;
+  border: 1px solid #cad8e4;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sc-accent-strong);
   font: inherit;
+  font-size: .98rem;
   font-weight: var(--font-weight-action);
+  white-space: nowrap;
+  cursor: pointer;
 }
-
-.schedule-timeline-item.completed {
-  opacity: .72;
+.schedule-item-actions button svg { width: 18px; height: 18px; }
+.schedule-item-actions button:hover { background: var(--sc-chip); }
+.schedule-item-actions button.is-primary {
+  border-color: var(--sc-accent);
+  background: var(--sc-accent);
+  color: #fff;
 }
+.schedule-item-actions button.is-primary:hover { background: var(--sc-accent-strong); }
 
-.schedule-empty {
-  display: flex;
+.schedule-state {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: var(--font-weight-action);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.schedule-state.is-due { background: var(--sc-accent-soft); color: var(--sc-accent-strong); }
+.schedule-state.is-good { background: #e8f5ee; color: #2b6b4f; }
+.schedule-state.is-bad { background: #fdecee; color: #b93846; }
+.schedule-state.is-warn { background: #fdf2e3; color: #8c5216; }
+.schedule-state.is-neutral { background: #eef2f6; color: #4b5f70; }
+.schedule-timeline-item.is-good .schedule-timeline-icon { background: #e8f5ee; color: #2b6b4f; }
+.schedule-timeline-item.is-bad .schedule-timeline-icon { background: #fdecee; color: #b93846; }
+.schedule-timeline-item.is-warn .schedule-timeline-icon { background: #fdf2e3; color: #a1591b; }
+.schedule-timeline-item.is-neutral .schedule-timeline-icon { background: #eef2f6; color: #4b5f70; }
+
+.schedule-now {
+  position: relative;
+  z-index: 1;
+  margin: .2rem 0;
+  display: grid;
+  grid-template-columns: var(--sc-time-col) 2.5rem minmax(0, 1fr);
+  column-gap: .9rem;
   align-items: center;
-  gap: 1rem;
-  min-height: 9rem;
-  padding: 1.25rem;
-  color: #567084;
+}
+.schedule-now span {
+  grid-row: 1;
+  grid-column: 1;
+  color: var(--sc-accent);
+  font-size: .96rem;
+  font-weight: var(--font-weight-action);
+  white-space: nowrap;
+}
+.schedule-now::before {
+  content: "";
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sc-accent);
+  box-shadow: 0 0 0 3px #fff;
+}
+.schedule-now::after {
+  content: "";
+  grid-row: 1;
+  grid-column: 3;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sc-accent);
 }
 
+.schedule-empty { min-height: 8rem; padding: 1.25rem; display: flex; align-items: center; gap: 1rem; color: var(--sc-muted); }
 .schedule-empty > svg {
   flex: 0 0 auto;
   width: 3rem;
   height: 3rem;
   padding: .75rem;
   border-radius: 16px;
-  background: #e8f1f4;
+  background: var(--sc-accent-soft);
+  color: var(--sc-accent);
 }
-
-.schedule-empty strong {
-  color: #2e4a5d;
-  font-size: 1.08rem;
-}
-
-.schedule-empty p {
-  margin: .3rem 0 0;
-  line-height: 1.55;
-}
-
+.schedule-empty strong { color: var(--sc-ink); font-size: 1.1rem; }
+.schedule-empty p { margin: .3rem 0 0; line-height: 1.55; }
 .schedule-medication-note {
+  margin: .6rem 0 0;
+  padding-top: .8rem;
   display: flex;
   align-items: flex-start;
   gap: .5rem;
-  margin: .4rem 0 0;
-  padding: .75rem .9rem;
-  border-radius: 13px;
-  background: #f8f2e9;
-  color: #665c50;
+  border-top: 1px solid var(--sc-hair);
+  color: var(--sc-muted);
   line-height: 1.5;
 }
+.schedule-medication-note svg { flex: 0 0 auto; width: 1.15rem; margin-top: .15rem; color: var(--sc-accent); }
 
-.schedule-medication-note svg {
-  flex: 0 0 auto;
-  width: 1.15rem;
+@container schedule-today (max-width: 46rem) {
+  .schedule-timeline-item { grid-template-columns: var(--sc-time-col) 2.5rem minmax(0, 1fr); align-items: start; }
+  .schedule-timeline-item time { padding-top: .45rem; }
+  .schedule-item-side { grid-column: 3; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .schedule-item-actions { justify-content: flex-start; }
+}
+@container schedule-today (max-width: 30rem) {
+  .schedule-timeline::before { left: 1.25rem; }
+  .schedule-timeline-item { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: .75rem; }
+  .schedule-timeline-icon { grid-column: 1; grid-row: 1 / span 3; }
+  .schedule-timeline-item time { grid-column: 2; grid-row: 1; padding-top: 0; flex-direction: row; gap: .4rem; }
+  .schedule-item-body, .schedule-item-side { grid-column: 2; }
+  .schedule-now { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: .75rem; }
+  .schedule-now::before { grid-column: 1; }
+  .schedule-now span { grid-column: 2; grid-row: 1; justify-self: start; padding-right: .5rem; background: #fff; z-index: 1; }
+  .schedule-now::after { grid-column: 2; }
 }
 
+/* ---------- Two equal columns below (每日生活狀態 | 用藥提醒與家屬協作) ---------- */
 .schedule-care-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: start;
-  gap: 1.25rem;
+  --sc-ink: #293e4d;
+  --sc-text: #455561;
+  --sc-muted: #68737d;
+  --sc-accent: #5d7180;
+  --sc-accent-strong: #465c6b;
+  --sc-accent-soft: #eef2f4;
+  --sc-chip: #f1f3f5;
+  --sc-line: #e2e6e9;
+  --sc-hair: #e9ecee;
   min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.35rem;
 }
 
+.schedule-life-card,
+.schedule-medication-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.2vw, 1.85rem);
+  border: 1px solid rgba(24, 48, 68, .08);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(23, 44, 61, .04),
+    0 16px 36px -20px rgba(23, 44, 61, .14);
+}
+
+/* ---------- Left Card: 每日生活狀態 (Neutral Hydration + Status Cards) ---------- */
 .schedule-life-card .water-intake {
-  margin: 1rem 0;
-  border-color: rgba(91, 125, 120, .17);
-  background: #eef5f0;
-}
-
-.schedule-life-card .water-presets {
-  flex-wrap: wrap;
-}
-
-.schedule-life-checks {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 1rem;
-}
-
-.schedule-life-checks button {
-  min-height: 7.4rem;
-  padding: .75rem .4rem;
-  text-align: center;
-}
-
-.schedule-medication-card .schedule-card-heading {
-  align-items: center;
-}
-
-.schedule-plan-button {
-  flex: 0 0 auto;
-  min-height: 44px;
+  margin: 1.15rem 0 0;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #e2e6e9;
+  border-radius: 20px;
+  background: #f7f8f9;
   box-shadow: none;
 }
-
-.schedule-medication-card .info-note {
-  margin-top: 1rem;
-  background: #f7f1e9;
+.schedule-life-card .water-intake-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
 }
-
-.schedule-subheading {
-  margin: 1.25rem 0 .5rem;
-  color: #29485c;
-  font-size: 1.18rem;
+.schedule-life-card .water-intake h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sc-ink);
+  font-size: 1.04rem;
+  font-weight: var(--font-weight-title);
 }
-
-.schedule-inline-empty {
-  margin: .4rem 0 1rem;
-  padding: 1rem;
-  border-radius: 14px;
-  background: #f2f5f5;
-  color: #60727f;
+.schedule-life-card .water-intake h3 svg {
+  width: 20px;
+  height: 20px;
+  color: var(--sc-accent);
 }
-
-.schedule-medication-card .medication-plans {
-  margin-top: 1.4rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid rgba(87, 111, 125, .14);
+.schedule-life-card .water-goal-pill {
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sc-accent-strong);
+  font-size: .88rem;
+  font-weight: var(--font-weight-action);
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
 }
-
-.schedule-medication-card .medication-plans > h2 {
-  color: #29485c;
+.schedule-life-card .water-goal-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--sc-accent);
+}
+.schedule-life-card .water-intake .water-total {
+  margin: 2px 0 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-life-card .water-intake .water-total b {
+  color: var(--sc-ink);
+  font-size: 2.85rem;
+  font-weight: var(--font-weight-title);
+  letter-spacing: -.03em;
+}
+.schedule-life-card .water-intake .water-total small {
+  color: var(--sc-muted);
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-action);
+}
+.schedule-life-card .water-intake .water-total-empty {
+  color: var(--sc-text);
   font-size: 1.25rem;
+  font-weight: var(--font-weight-action);
+  line-height: 1.35;
+}
+.schedule-life-card .water-progress-row {
+  margin: -2px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.schedule-life-card .water-progress-track {
+  flex: 1 1 auto;
+  height: 9px;
+  border-radius: 999px;
+  background: #e3e7ea;
+  overflow: hidden;
+}
+.schedule-life-card .water-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #697d8b;
+  transition: width .3s ease;
+}
+.schedule-life-card .water-progress-row > small {
+  flex: 0 0 auto;
+  color: var(--sc-muted);
+  font-size: .88rem;
+  font-weight: var(--font-weight-action);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.schedule-life-card .water-presets {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.schedule-life-card .water-presets button {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dce2e6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--sc-accent-strong);
+  font-size: 1rem;
+  font-weight: var(--font-weight-action);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px -4px rgba(24, 48, 68, .12);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+.schedule-life-card .water-presets button:hover:not(:disabled) {
+  border-color: #aab7c0;
+  background: #eef2f4;
+  transform: translateY(-1px);
+}
+.schedule-life-card .water-presets button:active:not(:disabled) {
+  transform: translateY(0);
 }
 
+/* Collapsible custom water disclosure */
+.schedule-life-card .water-custom {
+  margin-top: 12px;
+}
+.schedule-life-card .water-custom > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--sc-accent-strong);
+  font-size: .92rem;
+  font-weight: var(--font-weight-action);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+.schedule-life-card .water-custom > summary::-webkit-details-marker {
+  display: none;
+}
+.schedule-life-card .water-custom > summary::after {
+  content: "+";
+  font-size: 1rem;
+  line-height: 1;
+}
+.schedule-life-card .water-custom[open] > summary::after {
+  content: "−";
+}
+.schedule-life-card .water-custom > summary:hover {
+  color: var(--sc-ink);
+}
+.schedule-life-card .water-intake form {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sc-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label label" "input submit" "help help";
+  align-items: center;
+  gap: 8px 10px;
+}
+.schedule-life-card .water-intake label {
+  grid-area: label;
+  margin: 0;
+  color: var(--sc-text);
+  font-size: .92rem;
+  font-weight: var(--font-weight-action);
+}
+.schedule-life-card .water-input {
+  grid-area: input;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #dce2e6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--sc-muted);
+  font-size: .96rem;
+  font-weight: var(--font-weight-action);
+}
+.schedule-life-card .water-input input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sc-ink);
+  font-size: 1.02rem;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-life-card .water-input input:focus-visible { outline: none; }
+.schedule-life-card .water-input:focus-within {
+  border-color: var(--sc-accent);
+  box-shadow: 0 0 0 3px rgba(93, 113, 128, .15);
+}
+.schedule-life-card .water-intake #water-help {
+  grid-area: help;
+  margin: 0;
+  color: var(--sc-muted);
+  font-size: .88rem;
+}
+.schedule-life-card .water-intake .primary-wide {
+  grid-area: submit;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--sc-accent);
+  color: #fff;
+  font-size: .95rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.schedule-life-card .water-intake .primary-wide:hover:not(:disabled) {
+  background: var(--sc-accent-strong);
+}
+.schedule-life-card .water-intake #water-message {
+  margin: 8px 0 0;
+  color: var(--sc-text);
+  font-size: .92rem;
+}
+.schedule-life-card .water-intake #water-message:empty { display: none; }
+
+/* 今天的狀況: 3 tactile cards with soft semantic icon tints */
+.schedule-life-card .schedule-subheading {
+  margin: 1.4rem 0 .75rem;
+  font-size: 1.08rem;
+  font-weight: var(--font-weight-title);
+  color: var(--sc-ink);
+}
+.schedule-life-checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 1.45rem;
+}
+.schedule-care-page .schedule-life-checks button {
+  position: relative;
+  min-height: 6.8rem;
+  padding: 1rem .65rem .9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1.5px solid #e3e7ea;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--sc-ink);
+  font-size: .98rem;
+  font-weight: var(--font-weight-action);
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.schedule-care-page .schedule-life-checks button:hover {
+  transform: translateY(-2px);
+  border-color: #b4bec6;
+  background: #fff;
+  box-shadow: 0 8px 18px -12px rgba(24, 48, 68, .22);
+}
+.schedule-care-page .schedule-life-checks button > svg:first-child {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 13px;
+  background: #f0f2f4;
+  color: var(--sc-accent);
+  box-shadow: none;
+  transition: background-color .16s ease, color .16s ease;
+}
+.schedule-care-page .schedule-life-checks button:nth-child(1) > svg:first-child {
+  background: #f3f1ec;
+  color: #8a765f;
+}
+.schedule-care-page .schedule-life-checks button:nth-child(2) > svg:first-child {
+  background: #edf0f3;
+  color: #69758a;
+}
+.schedule-care-page .schedule-life-checks button:nth-child(3) > svg:first-child {
+  background: #edf3ef;
+  color: #657d70;
+}
+.schedule-life-checks button span { word-break: keep-all; }
+.schedule-care-page .schedule-life-checks button.selected {
+  border-color: #718491;
+  background: #eef2f4;
+  color: var(--sc-ink);
+  box-shadow: none;
+}
+.schedule-care-page .schedule-life-checks button.selected > svg:last-child {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--sc-accent);
+  color: #fff;
+}
+
+.schedule-life-card > .primary-wide {
+  margin-top: auto;
+  min-height: 54px;
+  border: 0;
+  border-radius: 15px;
+  background: #536a7a;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-action);
+  box-shadow: none;
+  cursor: pointer;
+  transition: filter .16s ease, transform .16s ease;
+}
+.schedule-life-card > .primary-wide svg {
+  width: 19px;
+  height: 19px;
+}
+.schedule-life-card > .primary-wide:hover {
+  background: #465c6b;
+  filter: none;
+  transform: translateY(-1px);
+}
+
+/* ---------- Right Card: 用藥提醒與家屬協作 ---------- */
+.schedule-med-today {
+  margin-top: 1.15rem;
+  padding: 20px 22px;
+  border: 1px solid #e2e6e9;
+  border-radius: 20px;
+  background: #f7f8f9;
+  box-shadow: none;
+}
+.schedule-med-today.is-done {
+  border-color: #e2e6e9;
+  background: #f7f8f9;
+}
+.schedule-med-today-copy {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.schedule-med-today-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.schedule-med-today small {
+  color: var(--sc-ink);
+  font-size: 1.04rem;
+  font-weight: var(--font-weight-title);
+}
+.schedule-med-today-pill {
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sc-accent-strong);
+  font-size: .88rem;
+  font-weight: var(--font-weight-action);
+  font-variant-numeric: tabular-nums;
+}
+.schedule-med-today-pill svg {
+  width: 15px;
+  height: 15px;
+}
+.schedule-med-today.is-missed .schedule-med-today-pill {
+  border-color: #f8cfd4;
+  background: #fdecee;
+  color: #c43645;
+}
+.schedule-med-today.is-done .schedule-med-today-pill {
+  border-color: #c5e3d3;
+  background: #e6f5ed;
+  color: #266549;
+}
+.schedule-med-today strong {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0 4px;
+  color: var(--sc-ink);
+  font-size: 1.08rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.schedule-med-today strong b {
+  color: var(--sc-ink);
+  font-size: 2.75rem;
+  font-weight: var(--font-weight-title);
+  letter-spacing: -.03em;
+}
+.schedule-med-today strong span {
+  color: var(--sc-text);
+  font-size: 1.06rem;
+  font-weight: var(--font-weight-action);
+}
+.schedule-med-progress {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #e3e7ea;
+  overflow: hidden;
+}
+.schedule-med-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #697d8b;
+  transition: width .3s ease;
+}
+.schedule-med-today.is-done .schedule-med-progress {
+  background: #e2e9e5;
+}
+.schedule-med-today.is-done .schedule-med-progress > span {
+  background: #657f72;
+}
+
+/* 有效用藥計畫 */
+.schedule-medication-card .medication-plans {
+  margin: 1.4rem 0 1.4rem;
+  padding: 0;
+  border: 0;
+}
+.medication-plans-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding-bottom: .8rem;
+  margin: 0;
+  border-bottom: 1px solid var(--sc-hair);
+}
+.schedule-medication-card .medication-plans-head > h2 {
+  margin: 0;
+  color: var(--sc-ink);
+  font-size: 1.08rem;
+  font-weight: var(--font-weight-title);
+}
+.medication-plans-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--sc-muted);
+  font-size: .88rem;
+}
+.schedule-plan-link {
+  min-height: 36px;
+  padding: 4px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sc-accent-strong);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: var(--font-weight-action);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.schedule-plan-link svg { width: 15px; height: 15px; }
+.schedule-plan-link:hover {
+  border-color: #b4bec6;
+  background: #f1f3f5;
+}
+.schedule-medication-card .medication-plans > p {
+  margin: 12px 0 0;
+  padding: 18px 20px;
+  border: 1px dashed var(--sc-line);
+  border-radius: 16px;
+  background: #f8f9fa;
+  color: var(--sc-muted);
+}
 .schedule-medication-card .medication-plans article {
-  background: #f7f5ef;
+  margin: 0;
+  padding: 15px 4px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--sc-hair);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.schedule-medication-card .medication-plans article + article {
+  margin-top: 0;
+}
+.medication-plan-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #eaf3fb;
+  color: #2b6391;
+}
+.schedule-medication-card .medication-plan-icon {
+  background: #f0f2f4;
+  color: var(--sc-accent);
+}
+.medication-plan-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.medication-plan-main { min-width: 0; }
+.schedule-medication-card .medication-plan-main h3 {
+  margin: 0 0 4px;
+  color: var(--sc-ink);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-title);
+}
+.schedule-medication-card .medication-plan-main p {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sc-muted);
+  font-size: .95rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-medication-card .medication-plan-main p svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  color: var(--sc-muted);
+}
+.schedule-medication-card .confirm-buttons {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.schedule-care-page .schedule-medication-card .confirm-buttons button {
+  position: relative;
+  min-height: 36px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sc-accent);
+  font-size: .94rem;
+  font-weight: var(--font-weight-action);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .16s ease, background-color .16s ease;
+}
+.schedule-care-page .schedule-medication-card .confirm-buttons button svg {
+  width: 15px;
+  height: 15px;
+}
+.schedule-care-page .schedule-medication-card .confirm-buttons button:hover {
+  background: #f0f2f4;
+  color: var(--sc-accent-strong);
+}
+.schedule-care-page .schedule-medication-card .confirm-buttons button:last-child {
+  margin-left: 6px;
+  color: var(--sc-muted);
+  font-weight: var(--font-weight-body);
+}
+.schedule-care-page .schedule-medication-card .confirm-buttons button:last-child::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background: var(--sc-line);
+}
+.schedule-care-page .schedule-medication-card .confirm-buttons button:last-child:hover {
+  background: #fdecee;
+  color: #c43645;
+}
+
+.schedule-care-page .secondary-wide {
+  margin-top: auto;
+  min-height: 54px;
+  border: 1.5px solid #dce2e6;
+  border-radius: 15px;
+  background: #f5f6f7;
+  color: var(--sc-accent-strong);
+  font-size: 1.04rem;
+  font-weight: var(--font-weight-action);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+.schedule-care-page .secondary-wide svg {
+  width: 18px;
+  height: 18px;
+}
+.schedule-care-page .secondary-wide:hover {
+  border-color: #aebbc4;
+  background: #eceff2;
+  transform: translateY(-1px);
 }
 
 .schedule-care-page button:focus-visible,
+.schedule-care-page summary:focus-visible,
 .schedule-care-page input:focus-visible {
-  outline: 3px solid #315f7c;
+  outline: 3px solid var(--sc-accent-strong);
   outline-offset: 3px;
 }
 
 @media (max-width: 70rem) {
-  .schedule-care-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .schedule-life-checks {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  .schedule-care-grid { grid-template-columns: 1fr; }
 }
-
 @media (max-width: 52rem) {
-  .schedule-care-page {
-    padding-top: .7rem;
-  }
-
-  .schedule-care-page::before {
-    inset: -2rem -2rem auto 5%;
-    height: 24rem;
-    opacity: .68;
-  }
-
-  .schedule-care-hero,
-  .schedule-card-heading {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .schedule-add-button,
-  .schedule-plan-button {
-    width: 100%;
-  }
-
-  .schedule-view-switch {
-    align-self: flex-start;
-  }
-
-  .schedule-add-form {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .schedule-add-form h3,
-  .schedule-add-form label:first-of-type,
-  .schedule-add-note,
-  .schedule-form-actions {
-    grid-column: 1 / -1;
-  }
-
-  .schedule-timeline::before {
-    left: 5.55rem;
-  }
-
-  .schedule-timeline-item {
-    grid-template-columns: 4.2rem 2.35rem minmax(0, 1fr);
-  }
-
-  .schedule-timeline-item > button {
-    grid-column: 3;
-    justify-self: start;
-  }
-
-  .schedule-timeline-icon {
-    width: 2.35rem;
-    height: 2.35rem;
-  }
+  .schedule-care-page { padding-top: .7rem; }
+  .schedule-care-hero, .schedule-card-heading { align-items: stretch; flex-direction: column; }
+  .schedule-add-button { width: 100%; }
+  .schedule-view-switch { align-self: flex-start; }
+  .schedule-add-form { grid-template-columns: 1fr 1fr; }
+  .schedule-add-form h3, .schedule-add-form label:first-of-type, .schedule-add-note, .schedule-form-actions { grid-column: 1 / -1; }
 }
-
 @media (max-width: 30rem) {
-  .schedule-care-page {
-    gap: .9rem;
-    padding-bottom: 1.25rem;
-  }
-
-  .schedule-care-card {
-    border-radius: 22px;
-    padding: 1rem;
-  }
-
-  .schedule-care-hero h1 {
-    font-size: 2.05rem;
-  }
-
-  .schedule-add-form {
-    grid-template-columns: 1fr;
-  }
-
-  .schedule-add-form label,
-  .schedule-add-form h3,
-  .schedule-form-actions {
-    grid-column: 1;
-  }
-
-  .schedule-form-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .schedule-view-switch {
-    width: 100%;
-  }
-
-  .schedule-timeline::before {
-    left: 1.18rem;
-  }
-
-  .schedule-timeline-item {
-    grid-template-columns: 2.35rem minmax(0, 1fr);
-    align-items: start;
-    gap: .65rem;
-    padding: .9rem 0;
-  }
-
-  .schedule-timeline-item time {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: .92rem;
-  }
-
-  .schedule-timeline-icon {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-
-  .schedule-timeline-item > div {
-    grid-column: 2;
-  }
-
-  .schedule-timeline-item > button {
-    grid-column: 2;
-  }
-
-  .schedule-life-checks {
-    grid-template-columns: 1fr;
-  }
-
-  .schedule-life-checks button {
-    min-height: 5.5rem;
-  }
-
-  .schedule-medication-card .medicine-list article {
-    grid-template-columns: 2.65rem minmax(0, 1fr);
-  }
-
-  .schedule-medication-card .medicine-list article button {
-    grid-column: 2;
-  }
-
-  .schedule-medication-card .three-actions {
-    grid-template-columns: 1fr;
-  }
+  .schedule-care-page { gap: .9rem; padding-bottom: 1.25rem; }
+  .schedule-care-card { padding: 1.1rem; border-radius: 20px; }
+  .schedule-add-form { grid-template-columns: 1fr; }
+  .schedule-add-form label, .schedule-add-form h3, .schedule-form-actions { grid-column: 1; }
+  .schedule-form-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .schedule-view-switch { width: 100%; }
+  .schedule-view-switch button { flex: 1; }
+  .schedule-life-checks { grid-template-columns: 1fr; }
+  .schedule-care-page .schedule-life-checks button { min-height: 4.2rem; flex-direction: row; justify-content: flex-start; padding: .75rem 1rem; text-align: left; }
+  .schedule-medication-card .medication-plans article { grid-template-columns: 40px minmax(0, 1fr); }
+  .schedule-medication-card .confirm-buttons { grid-column: 1 / -1; justify-self: end; }
 }

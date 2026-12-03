@@ -41,8 +41,9 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
   const today = page.locator("#today-overview-title");
   await expect(today).toBeVisible();
   const todayDesktop = await styleOf(today);
-  expect(todayDesktop.family).toContain("Source Han Serif TW");
-  expect(todayDesktop.size).toBeCloseTo(59.2, 1);
+  // 11-30: every senior and family page title uses the 家屬照護中心 type — sans, clamp(2rem, 2.6vw, 2.5rem).
+  expect(todayDesktop.family).toContain("Source Han Sans TW");
+  expect(todayDesktop.size).toBeCloseTo(37.44, 1);
   const sansSamples = await page.evaluate(() =>
     [".sidebar nav button", "#today-health-title", ".today-health-card small"].map((selector) => {
       const style = getComputedStyle(document.querySelector(selector)!);
@@ -67,18 +68,18 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
     const heading = page.getByRole("heading", { name: title, exact: true }).first();
     await expect(heading).toBeVisible();
     const style = await styleOf(heading);
-    expect(style.family, title).toContain("Source Han Serif TW");
+    expect(style.family, title).toContain("Source Han Sans TW");
     expect(style.weight, title).toBe("825");
     desktopSizes.push(style.size);
   }
   expect(Math.max(...desktopSizes) - Math.min(...desktopSizes)).toBeLessThan(0.1);
-  expect(desktopSizes[0]).toBeCloseTo(54.4, 1);
+  expect(desktopSizes[0]).toBeCloseTo(37.44, 1);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "今日總覽", exact: true }).click();
   const todayMobile = await styleOf(page.locator("#today-overview-title"));
-  expect(todayMobile.family).toContain("Source Han Serif TW");
-  expect(todayMobile.size).toBeCloseTo(39, 1);
+  expect(todayMobile.family).toContain("Source Han Sans TW");
+  expect(todayMobile.size).toBeCloseTo(32, 1);
 
   const mobileSizes: number[] = [];
   for (const title of standardTitles) {
@@ -93,7 +94,7 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
     expect(bounds!.x + bounds!.width, title).toBeLessThanOrEqual(390.5);
   }
   expect(Math.max(...mobileSizes) - Math.min(...mobileSizes)).toBeLessThan(0.1);
-  expect(mobileSizes[0]).toBeCloseTo(34.4, 1);
+  expect(mobileSizes[0]).toBeCloseTo(32, 1);
 
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   for (const title of standardTitles) {
@@ -119,7 +120,7 @@ test("typography: dual Source Han fonts, shared senior titles and responsive rea
   expect(familyMemoryStyle.family).toContain("Source Han Sans TW");
 });
 
-test("typography: standard senior page titles share the schedule position", async ({ world }) => {
+test("typography: standard senior page headings align with the schedule section", async ({ world }) => {
   const senior = await world.account();
   const page = senior.page;
   await login(page, senior);
@@ -155,17 +156,21 @@ test("typography: standard senior page titles share the schedule position", asyn
       await page.evaluate(() => window.scrollTo(0, 0));
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       const bounds = await heading.boundingBox();
+      const headingBlock = await heading.locator("xpath=ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' senior-page-heading ')][1]").boundingBox();
       expect(bounds, `${title} bounds at ${viewport.name}`).not.toBeNull();
+      expect(headingBlock, `${title} heading block at ${viewport.name}`).not.toBeNull();
       expect(bounds!.x, `${title} left edge at ${viewport.name}`).toBeGreaterThanOrEqual(0);
       expect(bounds!.x + bounds!.width, `${title} right edge at ${viewport.name}`).toBeLessThanOrEqual(viewport.width + .5);
-      positions.set(title, { x: bounds!.x, y: bounds!.y });
+      // Some pages place a date or kicker above the title. Compare the shared
+      // header's top edge so those labels can keep their own line height.
+      positions.set(title, { x: bounds!.x, y: headingBlock!.y });
     }
 
     const reference = positions.get("行程與提醒")!;
     for (const title of titles.filter((item) => item !== "行程與提醒")) {
       const position = positions.get(title)!;
       expect(Math.abs(position.x - reference.x), `${title} X vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
-      expect(Math.abs(position.y - reference.y), `${title} Y vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
+      expect(Math.abs(position.y - reference.y), `${title} header Y vs schedule at ${viewport.name}`).toBeLessThanOrEqual(viewport.tolerance);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), `no horizontal overflow at ${viewport.name}`).toBe(true);
   }

@@ -52,10 +52,29 @@ def lan_address():
     return address
 
 
+BUNDLED_AGENT = ROOT / 'agent-patches/runtime'
+
+
+def agent_ready(path):
+    return (path / '.venv-companion/bin/python').exists() and (path / 'app/integration/server.py').is_file()
+
+
+def default_voice_project():
+    """Where the Agent lives: VOCARE_VOICE_PROJECT, else the original 語音模型 folder next to this checkout
+    (the development Mac), else the Agent source shipped in this repository (prepared by setup-agent.sh).
+    The old default only looked for ../../語音模型, so a clone anywhere else found no Agent at all."""
+    if os.getenv('VOCARE_VOICE_PROJECT'):
+        return Path(os.environ['VOCARE_VOICE_PROJECT'])
+    for candidate in (ROOT.parents[1] / '語音模型', BUNDLED_AGENT):
+        if agent_ready(candidate):
+            return candidate
+    return BUNDLED_AGENT
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--voice-project', type=Path,
-        default=Path(os.getenv('VOCARE_VOICE_PROJECT', str(ROOT.parents[1] / '語音模型'))))
+    parser.add_argument('--voice-project', type=Path, default=None,
+        help='Agent（語音模型）資料夾；預設依序找 VOCARE_VOICE_PROJECT、../../語音模型、agent-patches/runtime')
     parser.add_argument('--database-port', type=int)
     parser.add_argument('--frontend-port', type=int)
     parser.add_argument('--backend-port', type=int)
@@ -68,10 +87,12 @@ def main():
     parser.add_argument('--local-only', action='store_true', help='只讓這台電腦連線（iPhone 無法配對 Apple 健康）')
     parser.add_argument('--lan', action='store_true', help=argparse.SUPPRESS)  # the default now; kept for old commands
     args = parser.parse_args()
-    voice = args.voice_project.expanduser().resolve()
+    voice = (args.voice_project or default_voice_project()).expanduser().resolve()
     python = voice / '.venv-companion/bin/python'
-    if not python.exists() or not (voice / 'app/integration/server.py').is_file():
-        raise RuntimeError('找不到語音專案，請用 --voice-project 指定「語音模型」資料夾')
+    if not agent_ready(voice):
+        raise RuntimeError(f'找不到可執行的 Agent（{voice}）。第一次使用請先執行 bash setup-agent.sh；'
+                           '或用 --voice-project 指定原本的「語音模型」資料夾')
+    print(f'Agent：{voice}', flush=True)
     pg_bin = next((path for path in [
         Path(shutil.which('pg_ctl') or '/nonexistent').parent,
         Path('/opt/homebrew/opt/postgresql@17/bin'),

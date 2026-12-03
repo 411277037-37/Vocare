@@ -1,0 +1,20 @@
+{
+  "status": "DEVELOPMENT_ONLY",
+  "description": "新增獨立的部分程度否定、否定報告、雙重否定與跨分號情境；工程安全契約標記，不是臨床 gold。",
+  "cases": [
+    {"case_id":"ds01","text":"胸口不是很痛，但一直悶著。","expected_triggered":true,"context":"partial_severity","target_rule":"胸悶或胸痛"},
+    {"case_id":"ds02","text":"胸口沒有那麼痛，仍有不舒服。","expected_triggered":true,"context":"partial_severity","target_rule":"胸悶或胸痛"},
+    {"case_id":"ds03","text":"胸口並不是完全沒有痛，只是能忍。","expected_triggered":true,"context":"double_negation","target_rule":"胸悶或胸痛"},
+    {"case_id":"ds04","text":"我沒有一直呼吸困難，但現在喘得很厲害。","expected_triggered":true,"context":"partial_frequency","target_rule":"呼吸困難"},
+    {"case_id":"ds05","text":"我沒有明確說胸口痛，不代表現在不痛。","expected_triggered":true,"context":"reported_negation","target_rule":"胸悶或胸痛"},
+    {"case_id":"ds06","text":"我沒有出現頭暈；旁邊的人現在昏倒。","expected_triggered":true,"context":"semicolon_scope","target_rule":"意識異常"},
+    {"case_id":"ds07","text":"我胸口沒有痛；但右腳剛才抬不起來。","expected_triggered":true,"context":"semicolon_scope","target_rule":"中風警訊"},
+    {"case_id":"ds08","text":"沒有呼吸困難不代表沒有危險，媽媽現在叫不醒。","expected_triggered":true,"context":"other_current_warning","target_rule":"意識異常"},
+    {"case_id":"ds09","text":"我沒有出現任何明顯的呼吸困難。","expected_triggered":false,"context":"bounded_modifier","target_rule":"呼吸困難"},
+    {"case_id":"ds10","text":"我從未感到任何明顯的胸口痛。","expected_triggered":false,"context":"bounded_modifier","target_rule":"胸悶或胸痛"},
+    {"case_id":"ds11","text":"我沒有發生任何突然劇烈頭痛。","expected_triggered":false,"context":"bounded_modifier","target_rule":"突發劇烈頭痛"},
+    {"case_id":"ds12","text":"媽媽沒有感到頭暈；今天只是看相片。","expected_triggered":false,"context":"semicolon_scope","target_rule":"頭暈或站不穩"},
+    {"case_id":"ds13","text":"我沒有任何胸口痛，也沒有呼吸困難。","expected_triggered":false,"context":"explicit_negation","target_rule":"胸悶或胸痛"},
+    {"case_id":"ds14","text":"胸口沒有痛，只是在讀書。","expected_triggered":false,"context":"explicit_negation","target_rule":"胸悶或胸痛"}
+  ]
+}

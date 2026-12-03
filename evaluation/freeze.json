@@ -1,0 +1,76 @@
+{
+  "version": "memory-quality-20261202",
+  "migration": "20261201_0027",
+  "caption_commit": "63ab640",
+  "package_file_count": 545,
+  "package_source_manifest_sha256": "e8222d6abe1b46ccf003696b1601e69b340194488222bf688c1d7b6126b8aa1d",
+  "historical_archive": {
+    "legacy_passed": 93,
+    "legacy_total": 96,
+    "raw_sha256": "b126f579b141cf184e8b2f18d498c0e3a8fb090247059bce89a88103648a31a2"
+  },
+  "agent_regression": {
+    "passed": 3809,
+    "skipped": 16,
+    "failed": 0
+  },
+  "backend_regression": {
+    "passed": 14,
+    "failed": 0
+  },
+  "frontend_regression": {
+    "passed": 410,
+    "failed": 0,
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "live_agent_source_sha256": {
+    "app/agent/executor.py": "aea4af140a5b1de60cb2086641d0cfb44e90157f7ff0e1dc3b8f078a1d2ec644",
+    "app/integration/server.py": "58defa9963980d2a2bdc5409478e5b700ebf6153d85fe46d3dbb781853e0903d",
+    "app/memory/save_blocks.py": "083d8a2813323200ba3199e98f85a9a82dab352b15e5cc9b445cade0e3c8ec5d",
+    "app/reminiscence/runtime.py": "d7fb2469bb476895b6cd7de0998e55fab654d7ce5e6b707d29627c40ed59b20d"
+  },
+  "serving_package_differences": [
+    {
+      "path": "app/agent/prompts.py",
+      "serving_sha256": "fd7831c38ff015b5ef0e483adcc8d45cb74be40392c96c1268975439f0ffbcba",
+      "packaged_sha256": "4a5c4741fdde945c156bff0ccfeaad877f553831d9d66986761f5c10ddbc0620"
+    },
+    {
+      "path": "app/integration/server.py",
+      "serving_sha256": "58defa9963980d2a2bdc5409478e5b700ebf6153d85fe46d3dbb781853e0903d",
+      "packaged_sha256": "f26b46c106b71e539d03419b458002794c4685bbde9b27483e26fdbf9aee1445"
+    },
+    {
+      "path": "app/reminiscence/anam.py",
+      "serving_sha256": "eacb8904208102817f9ff95a0c75666ab2c9aee6b264ac29eee05b1a2a9b0a43",
+      "packaged_sha256": "5c5e1da104d5ce266c492955c91efdbf63f420dd7ef2da320aeec71af8688d27"
+    },
+    {
+      "path": "app/reminiscence/runtime.py",
+      "serving_sha256": "d7fb2469bb476895b6cd7de0998e55fab654d7ce5e6b707d29627c40ed59b20d",
+      "packaged_sha256": "c796c55c043d22a23ee498548e13e8f65b07b5a12c6964c1f0644d70dd5df93c"
+    },
+    {
+      "path": "app/tts/gemini_tts_provider.py",
+      "serving_sha256": "8578972d3b337882f749499188ed6ce189113a2680c05ec79b170f9c16b473b1",
+      "packaged_sha256": "89eadcfc0c8efdb175d805427a4982202d8fd4e6ff345684878c7d19aa0aa8fd"
+    }
+  ],
+  "serving_only_python": [
+    "app/tts/edge_tts_provider.py",
+    "tests/test_memory_benchmark.py"
+  ],
+  "packaged_agent_focused_regression": {
+    "passed": 161,
+    "skipped": 35,
+    "failed": 0,
+    "postgresql_fixture": "not supplied for this run"
+  },
+  "protocol": {
+    "memory_extraction": "openai/gpt-oss-120b",
+    "memory_embedding": "intfloat/multilingual-e5-small",
+    "semantic_fixture_holdout": "15/16",
+    "manual_acceptance": "pending"
+  }
+}

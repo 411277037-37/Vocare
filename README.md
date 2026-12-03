@@ -1,5 +1,88 @@
 # VoCare 本機整合版 v1.3.0
 
+## Demo 整合版（`demo/vocare-final`，2026-12-01）— 組員從這裡開始
+
+這個分支是專題展示與組員 clone 的標準版本：網頁（長者端、家屬照護中心、快照、Apple 健康同步、每日生活回報、用藥提醒）、
+完整 Agent（長期記憶與四層期限、記憶驅動主動關懷與 CareScore、LinUCB v2 正式＋v3 影子、AI 決策分析與 DecisionTrace、
+衛教 RAG 與安全決策、本機語音備援、Barge-in、繁體整理）與真人陪伴（Anam）。
+
+**需要 Apple Silicon 的 Mac**（本機語音用 Apple MLX）。Windows／Intel 電腦請用下方 Docker 版，沒有 Agent 與真人陪伴。
+
+```bash
+brew install python@3.12 postgresql@17 node@22 ffmpeg   # 一次
+git clone --branch demo/vocare-final https://github.com/411277037-37/Vocare.git
+cd Vocare
+bash setup-agent.sh          # 一次：Agent 的 Python 環境、套件、金鑰（不顯示輸入）、模型下載與試跑
+bash start-integration.sh    # 每次：PostgreSQL、Agent、FastAPI、網頁；開它印出的網址
+bash check-avatar.sh         # 另開終端機：檢查真人陪伴整條路徑
+```
+
+- 金鑰：`GROQ_API_KEY` 必填；`GEMINI_API_KEY` 選填（雲端語音，失敗時自動改用本機）；`ANAM_API_KEY` 真人陪伴必填。
+  要看到和開發機相同的「VoCare 陪伴員」，必須用同一個 Anam 帳號的金鑰，向專案負責人私下索取。金鑰只寫在被 git 忽略的
+  `agent-patches/runtime/.env`，不要提交或貼到任何地方。
+- 登入頁選「進入展示模式：長者」或「家屬」。資料存在本機 `.integration/`（被 git 忽略），停止後保留。
+- 文件：[docs/AVATAR_SETUP.md](docs/AVATAR_SETUP.md)（真人陪伴安裝與排錯）、[docs/DEMO_CHECKLIST.md](docs/DEMO_CHECKLIST.md)（展示流程與實測結果）、
+  [docs/MEMORY_ADAPTIVE_CARE.md](docs/MEMORY_ADAPTIVE_CARE.md)（記憶驅動自適應關懷）、[docs/ADAPTIVE_CARE_OPERATIONS.md](docs/ADAPTIVE_CARE_OPERATIONS.md)（備份與回復）、
+  [INTEGRATION.md](INTEGRATION.md)（網頁與 Agent 的接點）。
+- 開發機（已有原本的「語音模型」資料夾）照舊執行 `bash start-integration.sh`，會優先使用那個資料夾；
+  `python3 scripts/verify_agent_snapshot.py --agent ../語音模型` 可確認它和 repo 內的 Agent 程式相同。
+
+## 人體感知、人物追蹤與自走車控制模擬（交接與 LiDAR 融合前導）
+
+本分支已納入 `fall-detection/` 視覺感知後端（含訓練完成的 YOLO 權重 `fall-detection/runs/detect/fall_train2/weights/best.pt`，約 6 MB，已隨 Git 同步，**無須另外傳送模型檔**）與獨立網頁 `/human-perception`，共用既有的 YOLO + MediaPipe Pose 單例模型，保留原有跌倒偵測功能。
+
+### 1. 安裝與啟動（另一台電腦）
+
+1. 啟動人體感知與跌倒偵測後端（需 Python 3.11，監聽 `http://127.0.0.1:5001`）：
+
+```bash
+cd fall-detection
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+cp .env.example .env          # 已預設本機 CORS（localhost:5173），請勿提交 .env
+.venv/bin/python backend/app.py
+```
+
+2. 另開終端機啟動 VoCare 前端（只需要測 `/human-perception` 時可直接啟動前端，不必先設定 AI 金鑰）：
+
+```bash
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+> 若同時需要完整 VoCare 長者端／家屬端（含 PostgreSQL 與 AI 陪伴），改執行根目錄 `bash start-integration.sh` 即可。
+
+### 2. 開啟測試頁面
+
+- **獨立人體感知與自走車模擬頁**：http://localhost:5173/human-perception
+  - 提供「啟動攝影機／停止攝影機／切換攝影機」與「鏡像顯示（同步座標）」切換。
+  - 即時疊加水平三區（左側／中央／右側）、33 點人體骨架、多人 Bounding Box、鎖定主目標與中心點座標。
+  - 內建「虛擬自走車控制模擬」：支援主目標鎖定、多人防跳轉、EMA 座標平滑、轉向死區與遲滯防抖動、無人／資料過期／斷線即時 `STOP`。
+  - 僅模擬轉向（`linear_x = 0`），不以人物框大小推算距離，待後續整合 LiDAR 距離與安全停靠機制。
+- **家屬端安全與跌倒偵測頁**：http://localhost:5173 → 家屬端 →「安全與跌倒偵測」。
+
+### 3. 模組與 ROS 2 / Raspberry Pi 交接介面
+
+- 前端純邏輯模組位於 `frontend/app/human-perception/`（`types.ts`、`geometry.ts`、`camera.ts`、`overlay.ts`、`client.ts`、`tracking-controller.ts`、`robot-simulator.tsx`）。
+- 已預留 `PerceptionPositionPublisher`（`vocare.human_perception.v1`）與 `RoverControlCommandPublisher`（`vocare.rover_control_cmd.v1`，含 `angular_z` 與固定為 `0` 的 `linear_x`），後續可直接接上 Raspberry Pi／ROS 2 橋接與 LiDAR 融合模組，不需更動現有感測與 UI 程式碼。
+
+### 4. 驗證測試
+
+```bash
+# 跌倒偵測與人體感知後端測試（確認未破壞跌倒偵測）
+cd fall-detection && .venv/bin/python -m unittest discover -v
+
+# 前端型別、Lint 與追蹤／感知單元測試
+cd frontend
+npm run typecheck
+npm run lint
+node --experimental-strip-types --test tests/human-perception.test.mjs tests/tracking-controller.test.mjs tests/family-fall-detection.test.mjs
+```
+
+
 ## 原語音系統整合（2026-11-16）
 
 已加入 Mac 本機 Agent、Whisper、Kokoro 與 PostgreSQL 整合。請依 [INTEGRATION.md](INTEGRATION.md) 執行 `bash start-integration.sh`。原本 Docker／OpenAI 啟動方式保留於下方。

@@ -33,22 +33,19 @@ test("telemetry permissions: location revoke clears coordinates while device rem
 
   await login(family.page, family);
   await family.page.getByRole("button", { name: "位置與裝置", exact: true }).click();
-  const location = family.page.getByRole("region", { name: "最後位置資訊", exact: true });
-  const device = family.page.getByRole("region", { name: "裝置資訊", exact: true });
-  const field = (region: typeof location, label: string) => region.locator("dt").filter({ hasText: new RegExp(`^${label}$`) }).locator("+ dd");
   await expect(family.page.getByRole("heading", { name: "位置與裝置", exact: true })).toBeVisible();
-  await expect(family.page.getByText("已收到位置回報", { exact: true })).toBeVisible();
-  await expect(family.page.getByText("已收到裝置回報", { exact: true })).toBeVisible();
-  await expect(field(location, "緯度")).toHaveText("0");
-  await expect(field(location, "經度")).toHaveText("0");
-  await expect(field(location, "定位精度")).toHaveText("10 公尺");
-  const verifyDevice = async () => {
-    await expect(field(device, "電量")).toHaveText("50%");
-    await expect(field(device, "充電狀態")).toHaveText("未充電");
-    await expect(field(device, "網路類型")).toHaveText("Wi-Fi");
-    await expect(field(device, "App 版本")).toHaveText("0.1-test");
-  };
-  await verifyDevice();
+  const dashboard = family.page.locator('[aria-label="裝置管理中心"]');
+  await expect(dashboard).toBeVisible();
+  for (const title of ["環境即時掃描", "機器人目前狀態", "聲音感知", "自主移動"]) {
+    await expect(dashboard.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  }
+  await dashboard.getByText("查看設備詳細資訊", { exact: true }).click();
+  await expect(dashboard.getByText("最後位置", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("0, 0", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("Android 手機", { exact: true }).first()).toBeVisible();
+  await expect(dashboard.getByText("電量 50%・未充電", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("Wi-Fi", { exact: true }).first()).toBeVisible();
+  await expect(dashboard.getByText(/App 版本 0\.1-test/)).toBeVisible();
 
   const telemetry = family.page.locator(".family-location-device");
   for (const viewport of [
@@ -59,8 +56,7 @@ test("telemetry permissions: location revoke clears coordinates while device rem
     await family.page.setViewportSize(viewport);
     await expect(telemetry).toBeVisible();
     expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await expect(family.page.getByRole("heading", { name: "最後位置資訊", exact: true })).toBeVisible();
-    await expect(family.page.getByRole("heading", { name: "裝置資訊", exact: true })).toBeVisible();
+    await expect(dashboard.getByRole("heading", { name: "機器人目前狀態", exact: true })).toBeVisible();
   }
   await family.page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   expect(await family.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -76,13 +72,21 @@ test("telemetry permissions: location revoke clears coordinates while device rem
   expect(permissions.can_view_location).toBe(false);
   expect(permissions.can_view_device).toBe(true);
   // Observe the existing five-second authorization poll; no sleep or mocked API.
-  await expect(location.getByRole("status")).toContainText("長者尚未授權");
-  await expect(location.locator("dd")).toHaveCount(0);
-  await verifyDevice();
+  await expect(dashboard.getByText("長者尚未授權", { exact: true })).toBeVisible();
+  await expect(dashboard.getByText("電量 50%・未充電", { exact: true })).toBeVisible();
 
   await family.page.setViewportSize({ width: 390, height: 844 });
   const overflow = await family.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
-  await expect(family.page.getByRole("heading", { name: "最後位置資訊", exact: true })).toBeVisible();
-  await expect(family.page.getByRole("heading", { name: "裝置資訊", exact: true })).toBeVisible();
+  await expect(dashboard.getByRole("heading", { name: "機器人目前狀態", exact: true })).toBeVisible();
+
+  const deviceToggle = permissionsPanel.getByRole("button", { name: /裝置狀態/ });
+  await deviceToggle.click();
+  await expect(deviceToggle).toHaveAttribute("aria-pressed", "false");
+  const revokedPermissions = await value(`family-links/${senior.id}/${family.id}`, senior.token);
+  expect(revokedPermissions.can_view_location).toBe(false);
+  expect(revokedPermissions.can_view_device).toBe(false);
+  await expect(dashboard.getByText("長者尚未授權", { exact: true }).first()).toBeVisible();
+  await expect(dashboard.getByText(/電量 50%/)).toHaveCount(0);
+  await expect(dashboard.getByText(/App 版本 0\.1-test/)).toHaveCount(0);
 });
