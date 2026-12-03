@@ -118,3 +118,8 @@
 ## 8. 圖表與重現
 
 每張圖由 `evaluation/extended/make_figures.py` 從 `results/` 的原始資料產生；所有程式記錄固定種子與執行指令（見各章「重現」）。
+
+## 修正紀錄（只附加）
+
+- **R1（2026-12-03 11:4x，E1 資料建立中、任何檢索執行前）**：第一次篩檢的評審標籤（answers／conflicts／related）不適合陳述句與更新句——更新句推翻目標時被標成 conflicts、重述記憶的陳述句被標成 related，造成 213 題誤排除（例如「我早餐最喜歡吃什麼粥？」）。改為 same_fact／related／unrelated（same_fact＝講的就是同一個人、同一個屬性的那件事，不論內容是否一致），評審推理強度由 low 改 medium，重跑篩檢。第一次的輸出保留為 `memory_build/screen_v1_rejected.json`、`assemble_v1_rejected.json`。
+- **R2（同上）**：對篩檢排除的正向與更新題做**一輪**補題（同類型重寫一句，經同一評審篩檢；失敗則留空）。最終：正向 285（計畫 300）、更新／衝突 91（計畫 100）、範圍外 150、過期 25。未補足的部分不再重試，報告以實際分母呈現。
