@@ -41,5 +41,5 @@
    "with_story": 239
   }
  },
- "command": "evaluation/extended/memory_context_diagnose.py --work /private/tmp/claude-501/-Users-tiffany-Projects-----/0538e2ff-455d-409e-b673-e52171532279/scratchpad/memdiag --sizes 211 1000 5000"
+ "command": "evaluation/extended/memory_context_diagnose.py --work <scratch>/memdiag --sizes 211 1000 5000"
 }

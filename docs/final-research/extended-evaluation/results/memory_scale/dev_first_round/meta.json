@@ -18,7 +18,7 @@
    "db_bytes": 950272
   }
  },
- "command": "evaluation/extended/memory_scale.py run --dev --work /private/tmp/claude-501/-Users-tiffany-Projects-----/0538e2ff-455d-409e-b673-e52171532279/scratchpad/memwork",
+ "command": "evaluation/extended/memory_scale.py run --dev --work <scratch>/memwork",
  "warmup_searches_per_size": 20,
  "finished_at": "2026-12-03T11:21:08+08:00"
 }

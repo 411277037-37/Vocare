@@ -1919,7 +1919,7 @@
    }
   }
  ],
- "command": "../../evaluation/extended/voice_latency.py run --work /private/tmp/claude-501/-Users-tiffany-Projects-----/0538e2ff-455d-409e-b673-e52171532279/scratchpad/voice_run",
+ "command": "../../evaluation/extended/voice_latency.py run --work <scratch>/voice_run",
  "cloud_gap_s": 10.0,
  "timing": "sum of stage durations; pacing waits excluded"
 }
