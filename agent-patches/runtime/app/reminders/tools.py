@@ -317,6 +317,41 @@ class ReminderTools:
             )
         try:
             parsed = self._parse_with_previous(user_text, now)
+            # Duplicate reminder guard: avoid creating a second active reminder with the same
+            # recurrence, clock time (and date for one-off reminders), and matching core title.
+            existing_active = self.store.list(status="active", limit=_RESOLUTION_LIMIT)
+            parsed_local = parsed.remind_at.astimezone(ZoneInfo(self.timezone_name))
+            for item in existing_active:
+                if item.recurrence != parsed.recurrence:
+                    continue
+                item_local = datetime.fromisoformat(item.remind_at).astimezone(ZoneInfo(self.timezone_name))
+                same_slot = (
+                    (item_local.hour, item_local.minute) == (parsed_local.hour, parsed_local.minute)
+                    and (parsed.recurrence != "none" or item_local.date() == parsed_local.date())
+                )
+                if same_slot and (
+                    names_same_reminder(parsed.title, item.title)
+                    or names_same_reminder(item.title, parsed.title)
+                ):
+                    current = now or datetime.now(item_local.tzinfo)
+                    when_desc = (
+                        describe_repeat(item_local, item.recurrence, now=current)
+                        if item.recurrence in {"daily", "weekly"}
+                        else describe_reminder_time(item_local, now=current)
+                    )
+                    self._remember(item, "create")
+                    return ToolResult(
+                        success=True,
+                        tool="set_reminder",
+                        message=f"你已經有相同的提醒了：{when_desc}，{item.title}，所以沒有重複建立。",
+                        final=True,
+                        data={
+                            "reminder_id": item.id,
+                            "title": item.title,
+                            "remind_at": item.remind_at,
+                            "duplicate": True,
+                        },
+                    )
             if parsed.recurrence == "none":
                 reminder = self.store.create(
                     parsed.title,
@@ -569,7 +604,13 @@ class ReminderTools:
             self._forget_pending_cancel()
             return ToolResult(success=True, tool="cancel_reminder", message="好的，沒有取消，這個提醒還在。", final=True,
                               data={"operation": "cancel", "committed": False, "declined": True})
-        if pending is not None and _CONFIRM.match(text):
+        if pending is not None and (
+            _CONFIRM.match(text)
+            or (
+                re.match(r"^(?:對|好|是的|嗯)[，,\s]*確定|^確定(?:要?(?:取消|刪除|刪掉|停止))", text)
+                and (not named_reminder(text) or names_same_reminder(named_reminder(text), pending.title))
+            )
+        ):
             self._forget_pending_cancel()
             return self._commit_cancel(pending, now=now, current_now=current_now)
         self._forget_pending_cancel()

@@ -54,7 +54,14 @@ _CHINESE_TIME = re.compile(
     rf"(?:(?P<half>半)|(?P<minute>{_NUMBER})\s*分?)?"
 )
 _TITLE_NOISE = re.compile(
-    r"提醒一下|提醒我|提醒|叫我|通知我|幫我|請幫我|麻煩你|麻煩|請|設定|建立|記得"
+    r"提醒一下|提醒我|提醒|叫我|通知我|請幫我|幫我|麻煩你|麻煩|請|設定|建立|記得"
+    r"|設一個|設個|建一個|建個|一個"
+)
+_SPOKEN_LEAD_FILLER = re.compile(
+    r"^(?:對了|欸|哎|唉|喔對對|喔對|對對對|好喔|好的|那|嗯|可以順便|順便|等一下|欸等一下|我看一下掛號單|我看一下|是|的)+\s*"
+)
+_SPOKEN_TAIL_FILLER = re.compile(
+    r"\s*(?:我怕我?(?:之前)?沒設到|怕(?:我)?忘記|免得(?:我)?忘記|以免忘記|好嗎|可以嗎|嗎|喔|喔喔|啦|吧|呢)+$"
 )
 _TIME_START = rf"[0-9零〇一二兩三四五六七八九十]|凌晨|早上|上午|中午|下午|傍晚|晚上|今天|明天|後天|{_WEEK_PREFIX}"
 # A change to something that already exists. "改" alone is not enough: "提醒我
@@ -259,6 +266,17 @@ def _parse_title(text: str, spans: tuple[tuple[int, int], ...]) -> str:
     framed = bool(_REQUEST_FRAME_START.search(remaining)) or text.rstrip("？?。！! ").endswith(("嗎", "呢"))
     if framed:
         remaining = _REQUEST_FRAME_END.sub("", _REQUEST_FRAME_START.sub("", remaining)).strip()
+    # Iteratively trim spoken lead/tail fillers left over from natural elderly utterances.
+    for _ in range(4):
+        before = remaining
+        remaining = _SPOKEN_LEAD_FILLER.sub("", remaining).strip()
+        remaining = _SPOKEN_TAIL_FILLER.sub("", remaining).strip()
+        remaining = re.sub(r"^(?:設|的|個|是|跟)\s+", "", remaining).strip()
+        remaining = re.sub(r"\s+的$", "", remaining).strip()
+        remaining = re.sub(r"的$", "", remaining).strip() if remaining.endswith("的") and len(remaining) > 2 else remaining
+        if remaining == before:
+            break
+    remaining = re.sub(r"\s+", "", remaining) if all("\u4e00" <= ch <= "\u9fff" or ch.isspace() for ch in remaining) else remaining
     if not remaining:
         raise ReminderParseError("missing_title", "請告訴我要提醒你做什麼")
     return remaining
@@ -278,6 +296,13 @@ def parse_reminder_request(
         raise ReminderParseError("empty_input", "提醒內容不能空白")
     if is_reminder_cancel_request(text):
         raise ReminderParseError("unsupported_cancel", "目前無法取消提醒，沒有建立任何提醒")
+    # If the utterance states an appointment time first and then says 「幫我設 <time> 提醒我...」,
+    # parse the reminder-setting clause so the event time does not hijack the reminder time or title.
+    clause_directive = re.search(r"(?:幫我設|請幫我設|麻煩你幫我設|設一個|設定一個|建立一個|幫我建)", text)
+    if clause_directive is not None and clause_directive.start() > 0:
+        tail = text[clause_directive.start() :].strip()
+        if _find_time(tail) is not None:
+            text = tail
     # 每晚／每早 say the period too: "每晚八點" is 每天晚上八點.
     text = re.sub(r"每晚(?:上)?", "每天晚上", text)
     text = re.sub(r"每早(?:上)?", "每天早上", text)
@@ -484,9 +509,10 @@ def is_contextual_reminder_update_request(
 # Words around the name of a reminder that say nothing about which one is meant.
 _REFERENCE_FILLER = re.compile(
     r"取消|刪除|刪掉|移除|停止|停掉|關掉|不要再|不用再|不用|不必|別再|"
+    r"確定要|確定|對了|原本|原來|本來|以前|之前|跟|"
     r"幫我|請|麻煩你?|把|將|我的|我|你|那個|這個|那|這|它|剛剛|剛才|第[0-9一二兩三四五六七八九十]+個|"
     r"設定|建立|新增|所有|全部|每天|每日|每(?:個)?(?:週|星期|禮拜)|重複|"
-    r"提醒|鬧鐘|時間|一下|好了|謝謝|可以|掉|吧|了|嗎|好|的"
+    r"提醒|鬧鐘|時間|一下|好了|謝謝|可以|掉|吧|了|嗎|好|對|的"
 )
 _REFERENCE_TIME = re.compile(r"凌晨|早上|上午|中午|下午|傍晚|晚上|半夜")
 _REFERENCE_STOP_VERB = re.compile(r"取消|刪除|刪掉|移除|停止|停掉|關掉|不要再|不用再|不用|不必|別再")
@@ -553,6 +579,15 @@ def names_same_reminder(name: str, title: str) -> bool:
             if position < 0:
                 break
         else:
+            return True
+    # Allow matching when a multi-char spoken reference (e.g. 「美玲喝下午茶」「澆盆栽」)
+    # shares a distinctive >=2-char core span with a longer stored title (e.g. 「出門去跟美玲喝下午茶」「澆陽台的盆栽」).
+    if len(name) >= 3 and len(title) >= 3:
+        stop_bg = {"今天", "明天", "早上", "下午", "晚上", "提醒", "出門", "一下", "一個", "時間", "原本"}
+        name_bgs = {name[i : i + 2] for i in range(len(name) - 1) if name[i : i + 2] not in stop_bg}
+        title_bgs = {title[i : i + 2] for i in range(len(title) - 1) if title[i : i + 2] not in stop_bg}
+        shared = name_bgs & title_bgs
+        if len(shared) >= 2:
             return True
     return False
 

@@ -23,7 +23,7 @@ def _is_safety_constraint(memory: dict) -> bool:
 # invented here: while a newer memory says the person no longer drinks or eats something, older memories that say
 # they do are left out of the reply's context (they stay in the store and in the memory page).
 _NO_LONGER = re.compile(
-    r"(?:不再|不)(?:喜歡|喜欢|愛|爱|想)?(?:再)?(?:喝|吃)(?P<object>[\u4e00-\u9fff]{1,6}?)(?=的|了|，|,|。|、|；|;|\s|$)"
+    r"(?:不再|不|戒掉?|改掉)(?:喜歡|喜欢|愛|爱|想|常)?(?:再)?(?:喝|吃)(?P<object>[\u4e00-\u9fff]{1,6}?)(?=的|了|，|,|。|、|；|;|\s|$)"
     r"|(?:討厭|讨厌)(?:喝|吃)(?P<object2>[\u4e00-\u9fff]{1,6}?)(?=的|了|，|,|。|、|；|;|\s|$)"
 )
 
@@ -88,6 +88,32 @@ def select_context_memories(
     stale = contradicted_by_later_memory(
         [memory for memory in memories if memory.get("status", "active") == "active"]
     )
+    # Scope semantic statistics strictly to non-life_story memories present in `memories`.
+    # A life-story hit (handled separately by build_combined_memory_context) must never
+    # suppress general/core memories in this pass.
+    general_sem = {
+        memory.get("id"): semantic_scores[memory.get("id")]
+        for memory in memories
+        if semantic_scores and memory.get("id") in semantic_scores and memory.get("type") != "life_story"
+    }
+    has_general_sem = bool(general_sem)
+    max_general_sem = max(general_sem.values()) if has_general_sem else 0.0
+    user_clean = re.sub(r"\s+", "", user_text or "")
+
+    def _has_lexical_overlap(content: str) -> bool:
+        if len(user_clean) < 2:
+            return False
+        c_clean = re.sub(r"\s+", "", content or "")
+        for i in range(len(user_clean) - 1):
+            bg = user_clean[i : i + 2]
+            if (
+                re.fullmatch(r"[\u4e00-\u9fff]{2}", bg)
+                and bg not in {"使用者", "我的", "你的", "今天", "昨天", "明天", "平常", "喜歡", "記得", "什麼", "怎麼", "沒有", "可以"}
+                and bg in c_clean
+            ):
+                return True
+        return False
+
     for memory in memories:
         if memory.get("status", "active") != "active" or memory.get("sensitive") == "financial":
             continue
@@ -104,14 +130,34 @@ def select_context_memories(
         if memory.get("sensitive") == "health":
             if not broad_health and not _is_safety_constraint(memory) and (category == "general" or category != classify_health_category(memory["content"])):
                 continue
-        score = (semantic_scores or {}).get(memory.get("id"), 0.0)
-        score += 0.04 if memory_category(memory) == "core" else 0.0
-        score += {"high": 0.03, "medium": 0.01, "low": 0.0}[content_confidence(memory)]
+        sem_val = (semantic_scores or {}).get(memory.get("id"), 0.0)
+        is_core = memory_category(memory) == "core"
+        is_pinned = pinned_for_context(memory, current)
+        # Transient noise guard (trade-off documented in release candidate verdict):
+        # When general semantic retrieval finds a clear topic match (max_general_sem >= 0.86),
+        # drop low-similarity non-core, non-pinned episodic/contextual noise lacking lexical overlap.
+        # Core persistent lifestyle facts and pinned allergies/72h events are retained here and
+        # prioritized behind matched facts by order_for_context() + build_combined_memory_context().
+        if has_general_sem and max_general_sem >= 0.86 and not is_core and not is_pinned:
+            if sem_val < 0.835 and not _has_lexical_overlap(str(memory.get("content", ""))):
+                continue
+        if has_general_sem:
+            # E5 similarities cluster tightly in [0.82, 0.93]; scale relevance so category/recency
+            # act strictly as tie-breakers and never crowd out genuinely relevant memories.
+            score = sem_val * 3.0
+            score += 0.015 if is_core else 0.0
+            score += {"high": 0.010, "medium": 0.004, "low": 0.0}[content_confidence(memory)]
+            if _has_lexical_overlap(str(memory.get("content", ""))):
+                score += 0.025
+        else:
+            score = sem_val
+            score += 0.04 if is_core else 0.0
+            score += {"high": 0.03, "medium": 0.01, "low": 0.0}[content_confidence(memory)]
         try:
             observed = memory.get("observed_at") or memory.get("updated_at")
             if observed:
                 age = max(0, (current - datetime.fromisoformat(observed.replace("Z", "+00:00"))).total_seconds() / 86400)
-                score += 0.02 / (1 + age / 30)
+                score += (0.005 if has_general_sem else 0.02) / (1 + age / 30)
         except (ValueError, TypeError):
             pass
         selected.append((score, memory))

@@ -86,7 +86,7 @@ from app.rag.schemas import SearchResult
 from app.reminders.parser import is_reminder_cancel_request
 from app.tools.schemas import ToolResult
 
-from app.personalization.context import mentions_current_concern, mentions_loneliness
+from app.personalization.context import mentions_current_concern, mentions_loneliness, requested_activity
 from app.agent.jokes import asks_for_joke, joke_reply
 from app.agent.loneliness import worth_judging
 from app.agent import loneliness as loneliness_module
@@ -382,6 +382,8 @@ def care_block_reason(text: str, *, tool_turn: bool = False, photo_turn: bool = 
         return "loneliness"
     if is_question_or_request(text) or is_memory_irrelevant_request(text):
         return "user_question_or_request"
+    if requested_activity(text) is not None:
+        return "user_requested_activity"
     if declines_talking(text):
         return "user_declined_now"
     return None

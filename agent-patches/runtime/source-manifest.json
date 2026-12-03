@@ -28,8 +28,8 @@
     },
     {
       "path": "app/agent/executor.py",
-      "sha256": "0ad205710595d66fd2751aa134245de07f896ab3538c19d5ae6313ca1e9c19c1",
-      "bytes": 103499
+      "sha256": "a3ab2bd5e33d02c278d2cb2f11aebc08a18dbedb363ded45496c73a9884e5e4e",
+      "bytes": 103605
     },
     {
       "path": "app/agent/jokes.py",
@@ -53,8 +53,8 @@
     },
     {
       "path": "app/agent/safety.py",
-      "sha256": "44dc2672623f0f128d689ad703b8444fb41d8387dbb396b9d4e06669c24fd0ec",
-      "bytes": 50254
+      "sha256": "25ec6ac10a94d5f6f2323c0c78872dfc3984d5c3b1f0596c84d970021cc50390",
+      "bytes": 50422
     },
     {
       "path": "app/agent/safety_state.py",
@@ -458,8 +458,8 @@
     },
     {
       "path": "app/memory/context.py",
-      "sha256": "f7cd4e182cf8f0288d7d8d9324d1b98075a9544cb2c1e2fdc1703d001e85f95d",
-      "bytes": 20245
+      "sha256": "d73c060b67c1dde84c2ac2cc6726a3dd0c865f66b9ba2ffcdec7151eaa4600d6",
+      "bytes": 22815
     },
     {
       "path": "app/memory/extractor.py",
@@ -498,8 +498,8 @@
     },
     {
       "path": "app/memory/storage.py",
-      "sha256": "6c8b019e77514828cf5dba8e7f234c2b07b2579d887b328d722099d6d3012ad1",
-      "bytes": 46262
+      "sha256": "a633e6f88028664902d39d90a45d9296c0f0a99d839f1b8c9f5523711077dcc2",
+      "bytes": 47342
     },
     {
       "path": "app/memory/temporal.py",
@@ -533,8 +533,8 @@
     },
     {
       "path": "app/personalization/context.py",
-      "sha256": "b538df4232708b0d11cec9c5d92bbd6e7353bf66832ff3b8159244a31d8344da",
-      "bytes": 13980
+      "sha256": "b7e229b5fc60dd76382a52023d3d16c620f041a1d7716a8c5ded57a8afc62e7f",
+      "bytes": 14117
     },
     {
       "path": "app/personalization/delivery.py",
@@ -683,8 +683,8 @@
     },
     {
       "path": "app/reminders/parser.py",
-      "sha256": "f1e1708aeea0715d2ed9e883f65d50c44e83a51cfbba41d07443ab72a3cc41ca",
-      "bytes": 30304
+      "sha256": "67a3b4412561fea631804d5373a1cd160629020d2ca62a0a4d7a283f606ad50e",
+      "bytes": 32789
     },
     {
       "path": "app/reminders/scheduler.py",
@@ -708,8 +708,8 @@
     },
     {
       "path": "app/reminders/tools.py",
-      "sha256": "cabc3b2efc31cd903f8f4778d4245c15abad361aaef625c6a8bd2296fd679206",
-      "bytes": 30551
+      "sha256": "324dce32fa3f05ca9abecedbda9cda2ee5f2b6e517e14a77e4025632087ee7ef",
+      "bytes": 32839
     },
     {
       "path": "app/reminiscence/__init__.py",
@@ -2080,6 +2080,11 @@
       "path": "tests/test_chat_repair_flow.py",
       "sha256": "0bc92315267441035d1d8614799d043defec03b2cd3e9080e06be6925412e639",
       "bytes": 5988
+    },
+    {
+      "path": "tests/test_convergence_p0_p1.py",
+      "sha256": "dca20724b2bd0345c2e123021028af1718564f4ddb6adc098f8cac2629d628a3",
+      "bytes": 16898
     },
     {
       "path": "tests/test_conversation.py",

@@ -632,6 +632,7 @@ class MemoryStore:
                 now=resolved_now,
                 named_day_until=named_day_until,
             )
+            self._supersede_contradicted(connection, now_iso=now_iso)
             return MemoryApplyResult(int(cursor.lastrowid), relation, None)
 
         if relation not in {"update", "conflict"}:
@@ -730,7 +731,31 @@ class MemoryStore:
             now=resolved_now,
             named_day_until=named_day_until,
         )
+        self._supersede_contradicted(connection, now_iso=now_iso)
         return MemoryApplyResult(int(cursor.lastrowid), relation, target_id)
+
+    def _supersede_contradicted(self, connection: sqlite3.Connection, *, now_iso: str) -> int:
+        """Retire older active preference/routine/fact rows contradicted by a newer negative statement."""
+        from .context import contradicted_by_later_memory
+
+        rows = [
+            dict(r)
+            for r in connection.execute(
+                "SELECT id, type, content, status, observed_at, created_at, updated_at "
+                "FROM memories WHERE status = 'active'"
+            ).fetchall()
+        ]
+        stale_ids = contradicted_by_later_memory(rows)
+        if not stale_ids:
+            return 0
+        count = 0
+        for stale_id in sorted(stale_ids):
+            cur = connection.execute(
+                "UPDATE memories SET status = 'superseded', updated_at = ? WHERE id = ? AND status = 'active'",
+                (now_iso, int(stale_id)),
+            )
+            count += cur.rowcount
+        return count
 
     def link_reminder_turn(
         self,
