@@ -1,0 +1,9 @@
+flowchart TB
+  IN["對話送達後放入記憶佇列"] --> EXT["抽取 gpt-oss-120b<br/>類型、內容、原話引文、三項評分"]
+  EXT --> GATE["保存判斷（規則）<br/>拒存語、純假設、未回想照片細節、診斷需原話支持<br/>總分 ≥ 4 或穩定個人資訊"]
+  GATE --> LAYER{"memory_layer()<br/>依類型、persistence、內容分層"}
+  LAYER --> CORE["Core 核心<br/>家人、長期偏好、慢性病、過敏<br/>不會到期，本人更正或刪除"]
+  LAYER --> CTX["Contextual 近期情境<br/>近期症狀與心情 14 天<br/>其他近期變化 30 天"]
+  LAYER --> EPI["Episodic 事件與往事<br/>事件：時間後再保留 7 天<br/>人生故事：不到期"]
+  LAYER --> WRK["Working 當下<br/>今天的狀態到當天結束<br/>此刻狀態 3 小時"]
+  CORE & CTX & EPI & WRK --> USE["取用<br/>回覆：SQL 只取未過期 → E5 排序 → 健康需同主題<br/>關懷：CareScore 候選（Contextual／Episodic 為主）"]

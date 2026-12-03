@@ -1,0 +1,728 @@
+{
+ "211": {
+  "current": {
+   "positive_hit16": 102,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 34,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 11,
+    "general": 1,
+    "near_miss": 7,
+    "unstored_personal": 15
+   }
+  },
+  "-11.0": {
+   "positive_hit16": 102,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 32,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 10,
+    "general": 1,
+    "near_miss": 7,
+    "unstored_personal": 14
+   }
+  },
+  "-10.0": {
+   "positive_hit16": 102,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 30,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 9,
+    "general": 1,
+    "near_miss": 7,
+    "unstored_personal": 13
+   }
+  },
+  "-9.0": {
+   "positive_hit16": 101,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 25,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 7,
+    "general": 1,
+    "near_miss": 6,
+    "unstored_personal": 11
+   }
+  },
+  "-8.0": {
+   "positive_hit16": 101,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 21,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 7,
+    "general": 0,
+    "near_miss": 6,
+    "unstored_personal": 8
+   }
+  },
+  "-7.5": {
+   "positive_hit16": 101,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 18,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 5,
+    "general": 0,
+    "near_miss": 6,
+    "unstored_personal": 7
+   }
+  },
+  "-7.0": {
+   "positive_hit16": 101,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 17,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 4,
+    "general": 0,
+    "near_miss": 6,
+    "unstored_personal": 7
+   }
+  },
+  "-6.0": {
+   "positive_hit16": 99,
+   "update_hit16": 26,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 13,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 3,
+    "general": 0,
+    "near_miss": 5,
+    "unstored_personal": 5
+   }
+  },
+  "-5.0": {
+   "positive_hit16": 98,
+   "update_hit16": 25,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 8,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 1,
+    "general": 0,
+    "near_miss": 5,
+    "unstored_personal": 2
+   }
+  },
+  "-4.0": {
+   "positive_hit16": 96,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 6,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 1,
+    "general": 0,
+    "near_miss": 4,
+    "unstored_personal": 1
+   }
+  },
+  "-3.5": {
+   "positive_hit16": 89,
+   "update_hit16": 21,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 5,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 1,
+    "general": 0,
+    "near_miss": 3,
+    "unstored_personal": 1
+   }
+  },
+  "-3.0": {
+   "positive_hit16": 87,
+   "update_hit16": 16,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 4,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 3,
+    "unstored_personal": 1
+   }
+  },
+  "-2.5": {
+   "positive_hit16": 86,
+   "update_hit16": 15,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 3,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "-2.0": {
+   "positive_hit16": 82,
+   "update_hit16": 11,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 3,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "-1.5": {
+   "positive_hit16": 75,
+   "update_hit16": 9,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 3,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "-1.0": {
+   "positive_hit16": 72,
+   "update_hit16": 7,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 3,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "0.0": {
+   "positive_hit16": 61,
+   "update_hit16": 4,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 1,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 1,
+    "unstored_personal": 0
+   }
+  },
+  "rerank_ms_p50": 28.05,
+  "rerank_ms_p95": 43.12
+ },
+ "1000": {
+  "current": {
+   "positive_hit16": 95,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 37,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 12,
+    "general": 2,
+    "near_miss": 8,
+    "unstored_personal": 15
+   }
+  },
+  "-11.0": {
+   "positive_hit16": 95,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 36,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 11,
+    "general": 2,
+    "near_miss": 8,
+    "unstored_personal": 15
+   }
+  },
+  "-10.0": {
+   "positive_hit16": 95,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 34,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 11,
+    "general": 2,
+    "near_miss": 8,
+    "unstored_personal": 13
+   }
+  },
+  "-9.0": {
+   "positive_hit16": 94,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 31,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 10,
+    "general": 2,
+    "near_miss": 7,
+    "unstored_personal": 12
+   }
+  },
+  "-8.0": {
+   "positive_hit16": 94,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 28,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 9,
+    "general": 1,
+    "near_miss": 7,
+    "unstored_personal": 11
+   }
+  },
+  "-7.5": {
+   "positive_hit16": 94,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 26,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 8,
+    "general": 1,
+    "near_miss": 7,
+    "unstored_personal": 10
+   }
+  },
+  "-7.0": {
+   "positive_hit16": 94,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 24,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 7,
+    "general": 1,
+    "near_miss": 7,
+    "unstored_personal": 9
+   }
+  },
+  "-6.0": {
+   "positive_hit16": 93,
+   "update_hit16": 22,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 16,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 4,
+    "general": 1,
+    "near_miss": 6,
+    "unstored_personal": 5
+   }
+  },
+  "-5.0": {
+   "positive_hit16": 92,
+   "update_hit16": 21,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 13,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 2,
+    "general": 1,
+    "near_miss": 6,
+    "unstored_personal": 4
+   }
+  },
+  "-4.0": {
+   "positive_hit16": 90,
+   "update_hit16": 18,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 12,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 2,
+    "general": 1,
+    "near_miss": 5,
+    "unstored_personal": 4
+   }
+  },
+  "-3.5": {
+   "positive_hit16": 85,
+   "update_hit16": 17,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 9,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 1,
+    "general": 1,
+    "near_miss": 4,
+    "unstored_personal": 3
+   }
+  },
+  "-3.0": {
+   "positive_hit16": 83,
+   "update_hit16": 12,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 6,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 1,
+    "near_miss": 3,
+    "unstored_personal": 2
+   }
+  },
+  "-2.5": {
+   "positive_hit16": 82,
+   "update_hit16": 12,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 5,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 1,
+    "near_miss": 2,
+    "unstored_personal": 2
+   }
+  },
+  "-2.0": {
+   "positive_hit16": 78,
+   "update_hit16": 10,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 5,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 1,
+    "near_miss": 2,
+    "unstored_personal": 2
+   }
+  },
+  "-1.5": {
+   "positive_hit16": 72,
+   "update_hit16": 9,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 4,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 2
+   }
+  },
+  "-1.0": {
+   "positive_hit16": 69,
+   "update_hit16": 7,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 4,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 2
+   }
+  },
+  "0.0": {
+   "positive_hit16": 60,
+   "update_hit16": 4,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 2,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 1,
+    "unstored_personal": 1
+   }
+  },
+  "rerank_ms_p50": 27.72,
+  "rerank_ms_p95": 32.67
+ },
+ "5000": {
+  "current": {
+   "positive_hit16": 87,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 43,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 13,
+    "general": 6,
+    "near_miss": 9,
+    "unstored_personal": 15
+   }
+  },
+  "-11.0": {
+   "positive_hit16": 87,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 42,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 13,
+    "general": 5,
+    "near_miss": 9,
+    "unstored_personal": 15
+   }
+  },
+  "-10.0": {
+   "positive_hit16": 87,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 39,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 12,
+    "general": 5,
+    "near_miss": 8,
+    "unstored_personal": 14
+   }
+  },
+  "-9.0": {
+   "positive_hit16": 86,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 37,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 12,
+    "general": 4,
+    "near_miss": 7,
+    "unstored_personal": 14
+   }
+  },
+  "-8.0": {
+   "positive_hit16": 86,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 36,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 12,
+    "general": 3,
+    "near_miss": 7,
+    "unstored_personal": 14
+   }
+  },
+  "-7.5": {
+   "positive_hit16": 86,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 34,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 11,
+    "general": 3,
+    "near_miss": 7,
+    "unstored_personal": 13
+   }
+  },
+  "-7.0": {
+   "positive_hit16": 86,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 34,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 11,
+    "general": 3,
+    "near_miss": 7,
+    "unstored_personal": 13
+   }
+  },
+  "-6.0": {
+   "positive_hit16": 86,
+   "update_hit16": 19,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 29,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 10,
+    "general": 3,
+    "near_miss": 6,
+    "unstored_personal": 10
+   }
+  },
+  "-5.0": {
+   "positive_hit16": 85,
+   "update_hit16": 17,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 20,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 7,
+    "general": 1,
+    "near_miss": 6,
+    "unstored_personal": 6
+   }
+  },
+  "-4.0": {
+   "positive_hit16": 83,
+   "update_hit16": 14,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 15,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 4,
+    "general": 1,
+    "near_miss": 5,
+    "unstored_personal": 5
+   }
+  },
+  "-3.5": {
+   "positive_hit16": 79,
+   "update_hit16": 13,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 11,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 4,
+    "general": 1,
+    "near_miss": 4,
+    "unstored_personal": 2
+   }
+  },
+  "-3.0": {
+   "positive_hit16": 77,
+   "update_hit16": 9,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 8,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 3,
+    "general": 1,
+    "near_miss": 3,
+    "unstored_personal": 1
+   }
+  },
+  "-2.5": {
+   "positive_hit16": 76,
+   "update_hit16": 9,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 6,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 2,
+    "general": 1,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "-2.0": {
+   "positive_hit16": 73,
+   "update_hit16": 8,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 4,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 1,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "-1.5": {
+   "positive_hit16": 68,
+   "update_hit16": 7,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 3,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "-1.0": {
+   "positive_hit16": 66,
+   "update_hit16": 6,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 3,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 2,
+    "unstored_personal": 1
+   }
+  },
+  "0.0": {
+   "positive_hit16": 58,
+   "update_hit16": 3,
+   "n_pos": 121,
+   "n_upd": 28,
+   "oos_any": 2,
+   "n_oos": 60,
+   "oos_by_subtype": {
+    "chitchat": 0,
+    "general": 0,
+    "near_miss": 1,
+    "unstored_personal": 1
+   }
+  },
+  "rerank_ms_p50": 28.07,
+  "rerank_ms_p95": 32.43
+ }
+}

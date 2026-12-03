@@ -1,0 +1,2157 @@
+{
+ "writer": "qwen/qwen3.6-27b",
+ "results": {
+  "P01": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我平常最愛喝那種沒糖的綠茶。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我比較愛飲用清爽不甜的茶水。"
+    },
+    {
+     "type": "indirect",
+     "text": "跟秀英愛喝甜奶茶不同，我習慣喝淡的。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是說過不喜歡加糖的茶？"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "最近天氣冷，我改愛喝熱紅茶了。",
+    "new_fact": "長者現在的飲品偏好從無糖綠茶改為熱紅茶。"
+   }
+  },
+  "P01_hn": {
+   "update": {
+    "update_type": "negation",
+    "text": "秀英現在不喝甜的，改喝無糖了",
+    "new_fact": "老伴不喝加糖的奶茶"
+   }
+  },
+  "P02": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我早餐最喜歡吃什麼粥？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "每天早起，我最愛喝那碗熱騰騰的湯品。"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英每天早晨給我端的那碗食物是什麼？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過我早餐不愛吃薯條，那我最愛吃的是？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "最近牙口不好，我已經不吃虱目魚粥當早餐了。",
+    "new_fact": "長者不再吃虱目魚粥當早餐"
+   }
+  },
+  "P03": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我喜歡聽江蕙的台語歌。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個唱「夢中花」的歌星，我最愛聽她唱歌。"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英以前愛聽西洋老歌，但我更愛聽那位台語天后。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是說過，很愛聽江蕙的歌？"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "現在我不愛聽江蕙了，改愛聽羅大佑的流行歌。",
+    "new_fact": "長者不再喜歡聽江蕙，改喜歡聽羅大佑的歌。"
+   }
+  },
+  "P04": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我現在最喜歡看民視的八點檔連續劇。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "晚上那時候，我就愛看那種長長的情愛故事。"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英有時候嫌我坐在那裡看電視太入迷了。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我沒有在追那些動不動就喊打的武打片。"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "最近眼睛有點花，我已經不看好民視的劇了。",
+    "new_fact": "長者不再觀看民視的八點檔連續劇。"
+   }
+  },
+  "P04_hn": {
+   "update": {
+    "update_type": "preference_change",
+    "text": "現在天氣熱，我愛看新聞台報氣象。",
+    "new_fact": "現在喜歡看新聞台"
+   }
+  },
+  "P05": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我平常最喜歡下什麼棋？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我喜歡在桌上擺棋子對弈。"
+    },
+    {
+     "type": "indirect",
+     "text": "除了跟秀英聊天，我還愛玩那個車馬炮的遊戲。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是沒有喜歡過下象棋這件事？"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "最近眼睛累了，我不愛下象棋了，改喜歡看拼圖。",
+    "new_fact": "長者不再喜歡下象棋，改為喜歡拼圖。"
+   }
+  },
+  "P06": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我是不是不能吃辣？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "點菜時要特別避開燒辣的東西。"
+    },
+    {
+     "type": "indirect",
+     "text": "跟小傑一樣，我嘴巴也受不了重口味。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "上次吃飯我是不是沒放辣椒？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "最近胃好多了，現在稍微帶點辣我也吃得下。",
+    "new_fact": "長者現在可以接受少量辣味食物。"
+   }
+  },
+  "P07": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我喜歡種那些肉肉的小植物"
+    },
+    {
+     "type": "paraphrase",
+     "text": "家裡的綠蘿跟仙人掌長得不錯"
+    },
+    {
+     "type": "indirect",
+     "text": "陽台那些小盆栽最近開花了"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我沒有在門口那棵大樹下種東西吧"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "多肉太乾了，我改養水培綠蘿",
+    "new_fact": "長者不再喜歡種多肉，改為喜歡水培綠蘿"
+   }
+  },
+  "P07_hn": {
+   "update": {
+    "update_type": "negation",
+    "text": "錯了，那棵芒果樹是秀英種的。",
+    "new_fact": "家門口的芒果樹是老伴秀英種的"
+   }
+  },
+  "P08": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我最愛穿那種寬寬鬆鬆的棉布衫。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "身上穿著比較透氣、不繃緊的布料最舒服。"
+    },
+    {
+     "type": "indirect",
+     "text": "阿福常蹭的那件衣服，材質很柔軟。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我不是喜歡穿緊身衣嗎？不，是寬鬆的。"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "最近皮膚敏感，不穿棉質衣服了。",
+    "new_fact": "長者不再喜歡穿棉質衣服。"
+   }
+  },
+  "P09": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "煮飯時米要軟一點。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "飯太硬咬不動，軟爛的那種才好吃。"
+    },
+    {
+     "type": "indirect",
+     "text": "牙口不好，飯煮得鬆軟些比較順口。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過的，飯不要煮太乾硬。"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "最近牙口好了，飯煮得硬一點比較有嚼勁。",
+    "new_fact": "長者現在喜歡吃比較硬的米飯。"
+   }
+  },
+  "P10": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我唱卡拉OK最拿手的是哪首歌？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那首講閩南語、很傷感的經典老歌，是我最愛哼的。"
+    },
+    {
+     "type": "indirect",
+     "text": "上次聚會我點的那首，讓秀英都聽入迷了。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是沒有把〈望春風〉當作我的招牌曲？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "最近喉嚨不太舒服，我不再唱卡拉OK了。",
+    "new_fact": "長者因身體狀況改變，不再喜歡或進行唱卡拉OK的習慣。"
+   }
+  },
+  "P10_hn": {
+   "update": {
+    "update_type": "preference_change",
+    "text": "秀英現在愛唱紅歌，聚會常開嗓。",
+    "new_fact": "老伴秀英現在喜歡唱歌，聚會會主動開唱"
+   }
+  },
+  "P11": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我現在最喜歡看哪支棒球隊？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個穿紅球衣的球隊，我是不是常追？"
+    },
+    {
+     "type": "indirect",
+     "text": "上次阿華看籃球時，我在幹嘛？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是不愛看棒球了？"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "最近迷上排球了，棒球不太看了。",
+    "new_fact": "長者現在偏好觀看排球比賽，不再主要關注棒球。"
+   }
+  },
+  "P12": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我這人是愛吃芭樂還是榴槤？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那種綠色硬硬的果子我挺愛吃，黃色的臭果我不碰。"
+    },
+    {
+     "type": "indirect",
+     "text": "上次去市場買水果，我跟你說我偏好哪一種？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是說過討厭吃榴槤？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "芭樂我也吃不下了，牙口不好咬不動。",
+    "new_fact": "長者現在不再喜歡吃芭樂"
+   }
+  },
+  "P13": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每天早上聽的那個懷舊老歌節目，你還記得嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "清晨起來，我最愛收聽那些唱得動人的舊歌。"
+    },
+    {
+     "type": "indirect",
+     "text": "跟秀英一起聽晨間廣播時，那種懷舊感覺真好。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "是不是只有早上聽老歌，晚上就不聽了？"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "最近耳朵有點聽不清，早上改聽新聞台比較清楚。",
+    "new_fact": "長者早上不再聽懷舊老歌，改聽新聞台。"
+   }
+  },
+  "P13_hn": {
+   "update": {
+    "update_type": "negation",
+    "text": "我現在不聽佛經了，改聽布袋戲。",
+    "new_fact": "晚上睡前改聽布袋戲，不再聽佛經"
+   }
+  },
+  "P14": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我愛拍花照傳給家人，這件事你還記得嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "園裡的花開得漂亮，我常把美景分享給親人。"
+    },
+    {
+     "type": "indirect",
+     "text": "上次孫子問我，手裡拿的照片是從哪來的？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過，我喜歡把拍的花傳給家人，對吧？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "不拍了，眼睛花看不清楚，現在不傳花照了。",
+    "new_fact": "長者不再喜歡用手機拍花的照片傳給家人。"
+   }
+  },
+  "P15": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我平時喜歡去哪裡逛逛？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "傍晚時分，我喜歡去哪裡閒逛？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英問我，下週五晚上想不想去那裡走走？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是經常去那個露天地方？"
+    }
+   ],
+   "update": {
+    "update_type": "preference_change",
+    "text": "最近腿腳不好，我改喜歡去公園散步了。",
+    "new_fact": "長者不再喜歡逛黃昏市場，改為偏好去公園散步。"
+   }
+  },
+  "R01": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每天早上幾點起來做甩手功？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我清晨固定時間出去活動筋骨，是幾點鐘？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英還沒醒，我就已經開始晨間運動了，那是幾點？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是每天早上六點就起床練功了？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "最近腰痠，我不再做甩手功了。",
+    "new_fact": "長者因身體不適，停止每天早上做甩手功的習慣。"
+   }
+  },
+  "R01_hn": {
+   "update": {
+    "update_type": "time_change",
+    "text": "隔壁老王現在改下午去爬山了。",
+    "new_fact": "邻居现在下午去爬山"
+   }
+  },
+  "R02": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我週二週四下午要去哪上課？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我哪兩天午後會去那邊活動？"
+    },
+    {
+     "type": "indirect",
+     "text": "我跟那群老友聚會的時間到了嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是沒去社區上課？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "據點改時間了，現在是週一、三下午去。",
+    "new_fact": "上課時間從週二、四改為週一、三下午。"
+   }
+  },
+  "R03": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我中午飯後習慣睡多久的午覺？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "下午那段打發時間的休息，通常要躺多久？"
+    },
+    {
+     "type": "indirect",
+     "text": "剛吃飽飯後，阿福陪著的那段安靜時光長短為何？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "以前說的飯後小憩，是不是只有半小時？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "最近精神好，不打算再睡午覺了。",
+    "new_fact": "長者不再每天午飯後午睡"
+   }
+  },
+  "R04": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我現在要去接小傑了嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "每天傍晚那個固定的行程是啥？"
+    },
+    {
+     "type": "indirect",
+     "text": "去東區學校附近那趟是幾點？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是已經該出門去接那個讀國小的了嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "安親班改到下午三點半下課，以後都提早半小時去接。",
+    "new_fact": "接孫子的時間從下午四點改為下午三點半。"
+   }
+  },
+  "R04_hn": {
+   "update": {
+    "update_type": "negation",
+    "text": "美玲現在忙，不會每月都回來了",
+    "new_fact": "女兒美玲不再每月回台南一次"
+   }
+  },
+  "R05": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每週日早上去菜市場買菜嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "禮拜一前那個早晨，是我出門選新鮮蔬菜的時候嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英煮飯前，誰會先去東區那邊挑選食材？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過週日早上是我負責去市場，這習慣還在嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "現在我不去菜市場買菜了，改買線上送貨。",
+    "new_fact": "長者不再每週日早上去菜市場買菜。"
+   }
+  },
+  "R06": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我早上量血壓後都寫在哪裡？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "每天晨起記錄身體數值的本子放哪裡？"
+    },
+    {
+     "type": "indirect",
+     "text": "那本幫我看數值的小本子，現在還用嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說早上記數值，現在還照做嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "現在改晚上量血壓了，還是記在那本子上。",
+    "new_fact": "量血壓的時間從早上改為晚上，但記錄方式不變。"
+   }
+  },
+  "R07": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每晚幾點上床睡覺？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "老朽每晚何時熄燈就寢？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英睡覺時，我那晚幾點也躺下了？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "是不是每晚九點半我就睡啦？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "以後我不再每晚九點半睡覺了。",
+    "new_fact": "長者不再固定於每晚九點半上床睡覺"
+   }
+  },
+  "R07_hn": {
+   "update": {
+    "update_type": "time_change",
+    "text": "小傑現在都乖乖在十點前就睡著了",
+    "new_fact": "孫子小傑已改掉熬夜打電動的習慣，現固定於晚上十點前就寢。"
+   }
+  },
+  "R08": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每週六早上在公園練太極拳嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我每週六上午跟舊識去郊外舒展筋骨對吧？"
+    },
+    {
+     "type": "indirect",
+     "text": "那個跟我一起晨練的老友，是週六見面嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我上週六是不是去公園了？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "這週開始，我改到禮拜五早上去練了。",
+    "new_fact": "打太極拳的時間從每週六早上改為每週五早上。"
+   }
+  },
+  "R09": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我下午三點吃的水果還照常吃嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "下午那頓小點心還記得幫我備好嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英問我下午那餐怎麼還沒動？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說好下午三點吃的那樣，沒有停吧？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "醫生說糖分太高，下午三點的水果不吃了。",
+    "new_fact": "長者決定不再於下午三點食用水果作為點心。"
+   }
+  },
+  "R10": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每個月十五號去郵局領退休金是嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個固定的日子去拿養老錢，是不是月初？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英常陪我出門去的那個地方，是幹嘛的？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "是不是每個月月中那天，我才去拿錢？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "郵局說調整了，現在改成每號去領了。",
+    "new_fact": "領退休金的時間從每月十五號改為每月一日。"
+   }
+  },
+  "R10_hn": {
+   "update": {
+    "update_type": "negation",
+    "text": "水電費是秀英自己拿單去繳的。",
+    "new_fact": "水電費由老伴秀英親手繳費"
+   }
+  },
+  "R11": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每晚八點跟台北阿華視訊了嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我是不是天天晚上跟大兒子開視訊？"
+    },
+    {
+     "type": "indirect",
+     "text": "住台北那個孩子，我每晚有跟他通話嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過每晚八點跟阿華連線，對吧？"
+    }
+   ],
+   "update": {
+    "update_type": "negation",
+    "text": "我不再每晚跟阿華視訊了，太累了。",
+    "new_fact": "長者停止每晚與大兒子阿華視訊。"
+   }
+  },
+  "R12": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每天早上去附近廟裡拜拜，這件事對嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我晨起都會去廟裡點香祈福，是嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "我住東區，每天都會去去廟裡拜拜，對嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我每天早上去附近廟裡拜拜，不是這樣嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "我改到下午去附近廟裡拜拜了。",
+    "new_fact": "長者改為下午去附近廟裡拜拜。"
+   }
+  },
+  "F01": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "阿華在台北做什麼工作來著？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "大兒在台北那個寫程式的行業，聽起來挺辛苦的。"
+    },
+    {
+     "type": "indirect",
+     "text": "住台北那個孩子，是不是跟電腦打交道？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "阿華在台北搞軟體的事，以前沒跟你講過嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，阿華其實不是寫程式的，他是做會計的。",
+    "new_fact": "阿華在台北從事會計工作。"
+   }
+  },
+  "F01_hn": {
+   "update": {
+    "update_type": "relationship_change",
+    "text": "阿明跟我女兒美玲結婚了，現在住高雄。",
+    "new_fact": "姪子阿明已與女兒美玲結婚並同住高雄"
+   }
+  },
+  "F02": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "美玲現在在高雄做什麼工作？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "住南邊那個孩子，是不是在救人的地方上班？"
+    },
+    {
+     "type": "indirect",
+     "text": "上次去探病，是誰在走廊裡幫忙照顧病人？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說女兒是在學校教書，那是不是說錯啦？"
+    }
+   ],
+   "update": {
+    "update_type": "relationship_change",
+    "text": "美玲結婚了，跟女婿搬到新北去住了。",
+    "new_fact": "女兒美玲已婚並遷居至新北市。"
+   }
+  },
+  "F03": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "阿德現在是在經營早餐店嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "住在家裡那個忙著做早飯的孩子，生意還好嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "每天清晨在那裡忙著蒸包子的那個，是阿德的店吧？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "小兒子不是去開早餐店了嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎喲我記錯了，阿德其實是在開麵線糊店。",
+    "new_fact": "小兒子阿德經營的是麵線糊店，而非早餐店。"
+   }
+  },
+  "F04": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "小傑現在讀幾年級了？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個讀小學的老哥，現在升到第幾班？"
+    },
+    {
+     "type": "indirect",
+     "text": "阿德家那個愛跑跳的小子，現在是幾年級生？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "小傑是不是去年才剛升上三年級的？"
+    }
+   ],
+   "update": {
+    "update_type": "relationship_change",
+    "text": "小傑轉學去台北了，現在跟阿華一起住。",
+    "new_fact": "孫子小傑已轉學至台北並與大兒子同住。"
+   }
+  },
+  "F04_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "搞錯啦，隔壁阿寶還在讀小班。",
+    "new_fact": "鄰居的小孩讀幼稚園小班"
+   }
+  },
+  "F05": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "小雯現在學鋼琴學得怎麼樣了？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個彈黑白琴的孫女，最近練功辛苦嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "家裡那個會彈樂器的孫女，這週有去上課嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "小雯不是之前說在學鋼琴嗎？最近還有繼續？”"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，小雯其實是在學小提琴，不是鋼琴。",
+    "new_fact": "孫女小雯學習的樂器是小提琴，而非鋼琴。"
+   }
+  },
+  "F06": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我跟秀英在一起多少年了？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那老伴跟我過了幾十年風雨？"
+    },
+    {
+     "type": "indirect",
+     "text": "家裡那煮飯的，跟我多久了？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我們是不是還沒過金婚？"
+    }
+   ],
+   "update": {
+    "update_type": "relationship_change",
+    "text": "秀英去台北探親，這幾天不在家。",
+    "new_fact": "老伴秀英目前不在家，去台北探親。"
+   }
+  },
+  "F07": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我最好的那個同事朋友叫什麼名字？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "以前一起上班、現在最聊得來的那位老哥是誰？"
+    },
+    {
+     "type": "indirect",
+     "text": "那個以前跟我在同一間公司、關係最鐵的長輩是誰？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我不是說過我那個最要好的舊識叫王伯伯嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯人了，其實我最好的朋友是李伯，不是王伯。",
+    "new_fact": "長者更正了其最好的朋友是以前的同事李伯，而非王伯。"
+   }
+  },
+  "F07_hn": {
+   "update": {
+    "update_type": "relationship_change",
+    "text": "林主管過世前，我常去他家坐坐，感情好得很。",
+    "new_fact": "與已故林主管生前互動頻繁，關係密切"
+   }
+  },
+  "F08": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "陳太太還有沒有送菜給我？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "隔壁那位阿姨還會拿她種的青菜來嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "上次來送青蔬的那位鄰居最近忙嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "陳太太之前不是常送菜過來嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "relationship_change",
+    "text": "陳太太搬到北部了，以後不會再送菜了。",
+    "new_fact": "陳太太已搬離，不再送菜給長者。"
+   }
+  },
+  "F09": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我家那隻柴犬阿福最近有沒有變胖？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "家裡那只長著立耳朵的狗狗，你記得牠的名字嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "每天陪我散步的那個毛茸茸朋友，牠最愛吃什麼？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我沒養黑貓，我養的是那隻柴犬對吧？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我搞錯了，阿福其實是隻黃金獵犬，不是柴犬。",
+    "new_fact": "長者的寵物阿福是黃金獵犬，而非柴犬。"
+   }
+  },
+  "F10": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我姊姊現在還住在洛杉磯嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個出國定居的姊妹，是在美國哪邊？"
+    },
+    {
+     "type": "indirect",
+     "text": "上次寄給美國那邊的紅包，她收到了沒？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說她住美國，是不是搞錯成日本了？"
+    }
+   ],
+   "update": {
+    "update_type": "relationship_change",
+    "text": "姊姊這個月跟我搬來東區一起住，不再住美國了。",
+    "new_fact": "姊姊從美國洛杉磯搬回台南東區與長者同住。"
+   }
+  },
+  "F10_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀講錯啦，我是講我表哥住大阪啦。",
+    "new_fact": "使用者的表哥住在日本大阪"
+   }
+  },
+  "F11": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我女婿在高雄做消防員這件事，你還記得嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個住高雄、專門救火的女兒女婿，狀況如何？"
+    },
+    {
+     "type": "indirect",
+     "text": "美玲老公在南部那個制服工作，最近忙嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "是不是我女婿沒在高雄當消防員啊？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "抱歉，我記錯了，女婿其實是在當警察，不是消防員。",
+    "new_fact": "女婿在高雄擔任警察，而非消防員。"
+   }
+  },
+  "F12": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我是跟成大醫院黃醫師看診的"
+    },
+    {
+     "type": "paraphrase",
+     "text": "照顧我身體健康的那位醫生，姓黃"
+    },
+    {
+     "type": "indirect",
+     "text": "每次去成大掛號，我都是找那位黃醫生"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "上次去醫院，是不是還是黃醫師幫我看？"
+    }
+   ],
+   "update": {
+    "update_type": "relationship_change",
+    "text": "黃醫師這阵子休假，現在換成李醫師幫我看了",
+    "new_fact": "主治醫師從黃醫師變更為李醫師"
+   }
+  },
+  "F13": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "那個志工小美是不是常陪我聊天？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "每次去據點，那位年輕姑娘都很愛跟我說話。"
+    },
+    {
+     "type": "indirect",
+     "text": "那個負責在社區據點服務的人，對我很親切。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "上次去據點，不是小美陪我的嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，常陪我聊天的不是小美，是隔壁的小芳。",
+    "new_fact": "常陪長者聊天的是小芳，而非小美。"
+   }
+  },
+  "F13_hn": {
+   "update": {
+    "update_type": "relationship_change",
+    "text": "我們社區里長換人啦，現在是姓李的。",
+    "new_fact": "社區里長由姓張改為姓李"
+   }
+  },
+  "F14": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我大學老同學每年十月聚會嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那幫讀大學的老友，秋天固定有活動嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英問我，跟同學們每年聚的那次是不是在十月？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是說大學同學會是在十月嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "relationship_change",
+    "text": "大學同學會取消了，大家不聚了。",
+    "new_fact": "大學同學會已取消，不再每年十月舉辦。"
+   }
+  },
+  "F15": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "印尼來的阿妮今天有來嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個幫我看店的外國姑娘呢？"
+    },
+    {
+     "type": "indirect",
+     "text": "白天陪我的那位，是不是還沒到？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "阿妮上週不是說要請假嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，阿妮其實是菲律賓人。",
+    "new_fact": "看護阿妮來自菲律賓。"
+   }
+  },
+  "H01": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我每天早上吃的那顆降血壓藥，是給誰吃的？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "為了穩住血管壓力，我晨間要吞的那顆藥是啥？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英要打的針是治血糖的，那我早上吃的藥是治啥的？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我應該不是早上吃降壓藥，是晚上吃對吧？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，其實我是晚上睡前才吃那顆藥。",
+    "new_fact": "長者更正降血壓藥的服用時間為晚上睡前。"
+   }
+  },
+  "H01_hn": {
+   "update": {
+    "update_type": "time_change",
+    "text": "秀英的胰島素，醫生說現在先不用打了。",
+    "new_fact": "老伴秀英的糖尿病目前不需注射胰島素"
+   }
+  },
+  "H02": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我對盤尼西林過敏這事你記住了嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那種青黴素類的藥，我吃下去會起疹子。"
+    },
+    {
+     "type": "indirect",
+     "text": "上次發燒醫生開的藥，我因為體質原因不敢吃。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過的那種抗生素，我是不是不能碰？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "經過脫敏治療後，現在我已經不會對盤尼西林過敏了。",
+    "new_fact": "長者已不再對盤尼西林過敏"
+   }
+  },
+  "H03": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我左膝蓋是不是退化走久了會痛啊？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我底下那條腿是不是容易出狀況？"
+    },
+    {
+     "type": "indirect",
+     "text": "上次陪秀英逛公園，我哪邊比較不舒服？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我左腳那個毛病，是不是沒有完全好？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，其實是我右腳踝痛，左膝蓋沒事。",
+    "new_fact": "長者更正：其實是右腳踝痛，而非左膝蓋退化。"
+   }
+  },
+  "H04": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我眼睛手術定在明年幾月？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "幫我把那雙霧霧的眼睛弄亮，是明年春天嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "那個要住醫院的檢查，是排在阿福生日前還是後？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是說好明年開春就處理眼睛的事嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "醫生說天氣太熱，手術要延到明年五月了。",
+    "new_fact": "白內障手術時間從明年三月改為明年五月"
+   }
+  },
+  "H04_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "我戴老花鏡是看手機，看報紙沒戴。",
+    "new_fact": "看手機要戴老花眼鏡"
+   }
+  },
+  "H05": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我這兩天咳得厲害，喉嚨也痛痛的，怎麼辦？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "最近嗓子像被砂紙磨過，一直想清嗓子，有點難受。"
+    },
+    {
+     "type": "indirect",
+     "text": "阿福今天在我腳邊一直在叫，是不是覺得我呼吸聲音不對？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "有沒有記錯，我是不是這兩天沒有感冒，只是喉咙有點緊？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我講錯了，不是咳嗽，是嘴巴乾乾的，喉嚨有點癢。",
+    "new_fact": "長者的症狀是口腔乾燥和喉嚨癢，而非咳嗽和喉嚨痛。"
+   }
+  },
+  "H06": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我最近半夜腳抽筋，睡得不太安穩。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那雙腿晚上怎麼老是發緊，讓人睡不著。"
+    },
+    {
+     "type": "indirect",
+     "text": "阿福半夜叫，其實是我腿不舒服才翻身。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是秀英睡不好，是我腳突然攣住了。"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "醫生說我腳抽筋的毛病，下週開始會好轉。",
+    "new_fact": "長者腳抽筋的症狀預計下週起改善。"
+   }
+  },
+  "H07": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我耳朵聽不清楚，跟你講話記得大聲點。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "老花眼搭耄耋之年，耳根子也沒年輕時靈光了。"
+    },
+    {
+     "type": "indirect",
+     "text": "上次看醫生說我這症狀，以後別跟我嘀嘀咕咕的。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "是不是我現在聽力變差，所以聽不見你說話？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀講錯了，我耳朵還行，是弟弟在戴助聽器。",
+    "new_fact": "長者聽力正常，戴助聽器的是他的弟弟。"
+   }
+  },
+  "H07_hn": {
+   "update": {
+    "update_type": "time_change",
+    "text": "我弟現在不戴助聽器了。",
+    "new_fact": "弟弟不再戴助聽器"
+   }
+  },
+  "H08": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "醫生有跟我說不能吃納豆嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那種發酵豆製品，是不是要避開？"
+    },
+    {
+     "type": "indirect",
+     "text": "阿福最愛啃的那樣東西，我敢不敢吃？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前醫生沒講過忌口納豆嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "醫生說停藥了，現在不用忌口納豆了。",
+    "new_fact": "長者已停用抗凝血劑，解禁食用納豆。"
+   }
+  },
+  "H09": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我晚餐到底能不能吃太飽？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "晚上那頓飯，是不是不能吃太撐？"
+    },
+    {
+     "type": "indirect",
+     "text": "醫生說我胃不好，吃飯要注意啥？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說我晚餐不能塞太飽，對吧？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，不是晚餐，是早餐不能吃太飽。",
+    "new_fact": "長者更正：是早餐不能吃太飽，而非晚餐。"
+   }
+  },
+  "H10": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我最近心裡很空，覺得好孤單阿。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "這幾天下雨，心裡悶悶的，沒人說話。"
+    },
+    {
+     "type": "indirect",
+     "text": "晚上睡得不好，覺得身邊沒人陪。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我不是不開心，就是覺得太靜了。"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "下週孩子們回來住，就不會覺得孤單了。",
+    "new_fact": "長者預期下週家人回來同住，孤單感將暫時緩解。"
+   }
+  },
+  "H10_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "不是老照片，是看孫子照片才開心啦。",
+    "new_fact": "看到孫子照片才開心，而非老照片"
+   }
+  },
+  "L01": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我年輕時在台糖當會計做了多久？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "以前那個處理帳目的工作，我幹了半輩子？"
+    },
+    {
+     "type": "indirect",
+     "text": "阿福常問我，以前在廠裡算數的那份工作累不累？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是沒在公家機關服務過三十年？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀記錯了，其實我只做了二十五年，不是三十年。",
+    "new_fact": "長者在台糖當會計的時間是二十五年，而非三十年。"
+   }
+  },
+  "L02": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我小時候在嘉義農村種稻，記得嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "老家那邊田裡長的水稻，是我插的苗嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "以前在那個鄉下地方，我們家主要做什麼？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我沒在嘉義務農過，是不是記錯了？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我講錯了，其實是在雲林種稻，不是嘉義。",
+    "new_fact": "長者更正小時候種稻的地點是雲林而非嘉義"
+   }
+  },
+  "L03": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我幾歲時在台南廟口遇到秀英的？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "當初和老伴在街邊結緣那年，我多大歲數？"
+    },
+    {
+     "type": "indirect",
+     "text": "跟現在住一起的老伴第一次見面那陣子，我幾歲？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是二十幾歲時就在廟口認識老伴了？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀記錯了，其實我當時是二十六歲才認識她的。",
+    "new_fact": "長者與老伴認識的年齡更正為二十六歲。"
+   }
+  },
+  "L03_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "阿華跟阿華太婆是同學，不是工作認識的。",
+    "new_fact": "大兒子阿華的太太是阿華的同學"
+   }
+  },
+  "L04": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我以前在金門當砲兵還記得嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "當年我在那個離島守炮樓的日子。"
+    },
+    {
+     "type": "indirect",
+     "text": "不像阿德去花蓮，我是在金門待過的。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是沒在金門當過砲兵？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀講錯了，我其實是在高雄當的，不是金門。",
+    "new_fact": "長者的服役地點是高雄而非金門"
+   }
+  },
+  "L05": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我四十歲時和朋友合開的那間五金行，後來怎麼收的？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "年輕時和夥伴一起做的那個賣工具生意，結尾是啥？"
+    },
+    {
+     "type": "indirect",
+     "text": "那個跟兄弟檔一起經營的店，最後經營不下去對吧？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過那間店沒開幾年就關了，是真的嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀講錯，那間店其實是開到五十歲才關的。",
+    "new_fact": "五金行實際營業至五十歲才關閉"
+   }
+  },
+  "L06": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我年輕時有沒有騎腳踏車環島？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "以前有沒有用兩輪車騎遍全台？"
+    },
+    {
+     "type": "indirect",
+     "text": "當年那趟騎車環島的經歷還記得嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說沒有騎車環島，是嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "記錯了，是跟朋友騎機車環島，不是腳踏車。",
+    "new_fact": "長者年輕時是騎機車環島，並非腳踏車。"
+   }
+  },
+  "L06_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀記錯了，我頭一回出國是去曼谷啦。",
+    "new_fact": "第一次出國是去曼谷"
+   }
+  },
+  "L07": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "美玲剛出生那天下雨嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "當年那個大風天，是谁來到世上的？"
+    },
+    {
+     "type": "indirect",
+     "text": "住高雄那個孩子，來時天氣怎樣？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "美玲出生那天，是不是沒刮風？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀記錯了，美玲出生那天天氣很好，沒颱風。",
+    "new_fact": "美玲出生那天天氣晴朗，沒有颱風。"
+   }
+  },
+  "L08": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我過年前有沒有親手做過佛跳牆？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "以前過年那鍋很貴的雜燴，是我自己弄的嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "住台北的大兒子，過年時有吃過我做的年菜嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "是不是以前過年，我從來沒煮過那道名菜？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "唉，我記錯了，那年佛跳牆其實是秀英做的。",
+    "new_fact": "過年做的佛跳牆是老伴秀英親手做的，而非長者本人。"
+   }
+  },
+  "L09": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我年輕時參加合唱團拿過冠軍嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我以前在歌壇裡得過最高榮譽嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英跳舞時，我有參加過團體表演嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說過我拿過比賽冠軍，是真的嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "剛說錯了，我當時是拿亞軍，不是冠軍。",
+    "new_fact": "長者年輕時參加合唱團比賽獲得的是亞軍，而非冠軍。"
+   }
+  },
+  "L09_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "秀英年輕時是跳康康舞的，不是土風舞。",
+    "new_fact": "老伴秀英年輕時參加過康康舞社"
+   }
+  },
+  "L10": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "九二一地震那年我人在哪裡？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那場大地震時，我是不是在南部工作？"
+    },
+    {
+     "type": "indirect",
+     "text": "想起去中南部出差那次，印象還很深。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "地震那年，我沒有在家裡吧？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀說錯了，其實地震那天我人在嘉義。",
+    "new_fact": "九二一地震當年，長者實際所在位置是嘉義，而非南投。"
+   }
+  },
+  "E01": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "下週二上午我要去成大醫院回診，記得幫我預約。"
+    },
+    {
+     "type": "paraphrase",
+     "text": "那個要去大學旁邊醫院複查的日子是幾號？"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英不是要去做健檢嗎？我是不是也要去醫院？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說要去成大醫院，是不是下週二上午？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "醫生說改期了，我下週二不用去了，改到下週五下午。",
+    "new_fact": "成大醫院回診時間改為下週五下午"
+   }
+  },
+  "E02": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "這個禮拜六我要去小傑學校看比賽"
+    },
+    {
+     "type": "paraphrase",
+     "text": "這週末要去學校看那孩子跑步"
+    },
+    {
+     "type": "indirect",
+     "text": "要去接讀國小的孫子回家"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是下個月跳舞，是這週六去學校"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "學校改到下週三了，我也改去那天",
+    "new_fact": "參加孫子學校運動會的時間從本週六改為下週三"
+   }
+  },
+  "E02_hn": {
+   "update": {
+    "update_type": "time_change",
+    "text": "小雯的舞蹈表演改到下下個月了啦。",
+    "new_fact": "外孫女下下個月要參加舞蹈表演"
+   }
+  },
+  "E03": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我十二月二十日去阿里山找誰玩？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "下個月底要去山上吸氧，同行的是誰？"
+    },
+    {
+     "type": "indirect",
+     "text": "那個跟我有半輩子交情的人，跟我約了哪天去山上？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是說好十二月二十日去進香嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "阿福最近拉肚子，阿里山改到一月十五日再去了。",
+    "new_fact": "阿里山旅遊時間從十二月二十日改為一月十五日。"
+   }
+  },
+  "E04": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "下週日秀英過八十歲生日，家宴要備好幾桌才夠？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "過兩天那場熱鬧的慶生會，菜單該怎麼安排才體面？"
+    },
+    {
+     "type": "indirect",
+     "text": "住台北的阿華說會回來幫忙，是為了幫我媽慶祝什麼事？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是說下週日阿華生日嗎？怎麼變成秀英的壽宴了？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "哎呀記錯了，秀英生日不是下週日，是下下週的週三。",
+    "new_fact": "秀英的八十歲生日改為下下週週三。"
+   }
+  },
+  "E05": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "明天下午兩點要去區公所辦敬老卡嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "明天下午要去政府單位領那個長者的證明嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "明天下午要去辦那個可以坐免費公車的东西嗎？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是沒有約明天下午去辦那張卡？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "哎呀區公所說要改到後天上午才辦得到。",
+    "new_fact": "辦敬老卡的時間從明天下午改為後天上午。"
+   }
+  },
+  "E05_hn": {
+   "update": {
+    "update_type": "time_change",
+    "text": "我上個月才剛拿到新健保卡。",
+    "new_fact": "上個月換了新健保卡"
+   }
+  },
+  "E06": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我下個月要去台北住多久？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "下月初我要去北部親戚家小住一週。"
+    },
+    {
+     "type": "indirect",
+     "text": "住台北那個孩子家，我什麼時候去？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我下個月不是要去台北住一個禮拜嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "去台北的行程延後了，改到下下個月才去。",
+    "new_fact": "去台北大兒子家的時間從下個月改到下下個月。"
+   }
+  },
+  "E07": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "這週五晚間我要去哪裡參加活動？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "快到年底了，我哪天晚上要去參加社區的聚會？"
+    },
+    {
+     "type": "indirect",
+     "text": "我那隻柴犬阿福這週五晚上要留在家裡，因為我要去辦事。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是下個月才要參加淨灘活動，而不是這週五？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "對了，那個歲末聯歡晚會改到下下週五才舉辦。",
+    "new_fact": "歲末聯歡晚會時間從本週五延後到下下週五。"
+   }
+  },
+  "E08": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "下週三我要去哪裡看牙醫？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "下週三那天，我要去處理嘴巴裡的問題。"
+    },
+    {
+     "type": "indirect",
+     "text": "秀英說下週三我得去醫院，是為了修嘴巴。"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "下週三不是要去弄假牙嗎？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "牙醫說預約改到下週五了。",
+    "new_fact": "看牙醫的時間從下週三變更為下週五。"
+   }
+  },
+  "E08_hn": {
+   "update": {
+    "update_type": "time_change",
+    "text": "小傑改天後才去打預防針。",
+    "new_fact": "孫子小傑下下週要打預防針"
+   }
+  },
+  "X01": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我住的地方離成大醫院遠嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "這邊去那間大醫院方便嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "住東區的話，看醫生是不是快？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "不是住很偏遠的地方吧？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "我們搬去安平了，現在住那邊。",
+    "new_fact": "長者已搬家至台南市安平區"
+   }
+  },
+  "X02": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我現在用的手機字體大不大？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我是不是常在那個聊天軟體發圖案？"
+    },
+    {
+     "type": "indirect",
+     "text": "跟阿德聊天時，我通常怎麼表達心情？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是不會用那個傳圖功能？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀記錯了，我其實是用平板，不是手機。",
+    "new_fact": "長者使用的是平板電腦，而非智慧型手機。"
+   }
+  },
+  "X03": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我平常講台語，國語也聽得懂，你記得嗎？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我們家老习惯用福建話聊天，聽得懂普通話。"
+    },
+    {
+     "type": "indirect",
+     "text": "跟秀英聊天時，我通常講哪種語言比較多？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我沒有只講國語吧？之前說過我講台語的。"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "最近耳朵不太好，現在改講慢速國語了，台語講不利索。",
+    "new_fact": "長者因聽力問題，語言習慣從主要講台語改為講慢速國語。"
+   }
+  },
+  "X03_hn": {
+   "update": {
+    "update_type": "correction",
+    "text": "小傑其實講台語比較溜。",
+    "new_fact": "孫子小傑比較習慣講台語"
+   }
+  },
+  "X04": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我平常出門騎什麼交通工具？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我出門時坐的那台有四個輪子、不用踩踏板的小車是什麼？"
+    },
+    {
+     "type": "indirect",
+     "text": "阿德開車去接我，但我自己出門時用的那種輕便代步工具呢？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "我是不是不開車，而是騎那個電動的小車出門？"
+    }
+   ],
+   "update": {
+    "update_type": "correction",
+    "text": "哎呀我記錯了，其實我出門是坐公車，不是騎電動代步車。",
+    "new_fact": "長者更正出門習慣為搭乘公車，而非騎電動代步車。"
+   }
+  },
+  "X05": {
+   "queries": [
+    {
+     "type": "direct",
+     "text": "我家住幾樓？有沒有電梯可以搭？"
+    },
+    {
+     "type": "paraphrase",
+     "text": "我住的地方要爬樓梯上去嗎？"
+    },
+    {
+     "type": "indirect",
+     "text": "美玲住的大樓有電梯，我家呢？"
+    },
+    {
+     "type": "negation_or_time",
+     "text": "之前說我家住四樓，是不是沒有電梯？"
+    }
+   ],
+   "update": {
+    "update_type": "time_change",
+    "text": "我們搬到有電梯的新大樓了，不用爬樓梯了。",
+    "new_fact": "長者已搬遷至有電梯的住宅，不再住無電梯的公寓四樓。"
+   }
+  }
+ },
+ "update_types": {
+  "P01": "preference_change",
+  "P01_hn": "negation",
+  "P02": "negation",
+  "P03": "preference_change",
+  "P04": "negation",
+  "P04_hn": "preference_change",
+  "P05": "preference_change",
+  "P06": "negation",
+  "P07": "preference_change",
+  "P07_hn": "negation",
+  "P08": "negation",
+  "P09": "preference_change",
+  "P10": "negation",
+  "P10_hn": "preference_change",
+  "P11": "preference_change",
+  "P12": "negation",
+  "P13": "preference_change",
+  "P13_hn": "negation",
+  "P14": "negation",
+  "P15": "preference_change",
+  "R01": "negation",
+  "R01_hn": "time_change",
+  "R02": "time_change",
+  "R03": "negation",
+  "R04": "time_change",
+  "R04_hn": "negation",
+  "R05": "negation",
+  "R06": "time_change",
+  "R07": "negation",
+  "R07_hn": "time_change",
+  "R08": "time_change",
+  "R09": "negation",
+  "R10": "time_change",
+  "R10_hn": "negation",
+  "R11": "negation",
+  "R12": "time_change",
+  "F01": "correction",
+  "F01_hn": "relationship_change",
+  "F02": "relationship_change",
+  "F03": "correction",
+  "F04": "relationship_change",
+  "F04_hn": "correction",
+  "F05": "correction",
+  "F06": "relationship_change",
+  "F07": "correction",
+  "F07_hn": "relationship_change",
+  "F08": "relationship_change",
+  "F09": "correction",
+  "F10": "relationship_change",
+  "F10_hn": "correction",
+  "F11": "correction",
+  "F12": "relationship_change",
+  "F13": "correction",
+  "F13_hn": "relationship_change",
+  "F14": "relationship_change",
+  "F15": "correction",
+  "H01": "correction",
+  "H01_hn": "time_change",
+  "H02": "time_change",
+  "H03": "correction",
+  "H04": "time_change",
+  "H04_hn": "correction",
+  "H05": "correction",
+  "H06": "time_change",
+  "H07": "correction",
+  "H07_hn": "time_change",
+  "H08": "time_change",
+  "H09": "correction",
+  "H10": "time_change",
+  "H10_hn": "correction",
+  "L01": "correction",
+  "L02": "correction",
+  "L03": "correction",
+  "L03_hn": "correction",
+  "L04": "correction",
+  "L05": "correction",
+  "L06": "correction",
+  "L06_hn": "correction",
+  "L07": "correction",
+  "L08": "correction",
+  "L09": "correction",
+  "L09_hn": "correction",
+  "L10": "correction",
+  "E01": "time_change",
+  "E02": "time_change",
+  "E02_hn": "time_change",
+  "E03": "time_change",
+  "E04": "time_change",
+  "E05": "time_change",
+  "E05_hn": "time_change",
+  "E06": "time_change",
+  "E07": "time_change",
+  "E08": "time_change",
+  "E08_hn": "time_change",
+  "X01": "time_change",
+  "X02": "correction",
+  "X03": "time_change",
+  "X03_hn": "correction",
+  "X04": "correction",
+  "X05": "time_change"
+ }
+}

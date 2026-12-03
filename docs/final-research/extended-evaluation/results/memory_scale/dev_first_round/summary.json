@@ -1,0 +1,276 @@
+{
+ "sizes": {
+  "211": {
+   "original": {
+    "positive": {
+     "n": 60,
+     "hit@1": {
+      "estimate": 0.6,
+      "lower": 0.43333333333333335,
+      "upper": 0.7666666666666667,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@3": {
+      "estimate": 0.8333333333333334,
+      "lower": 0.75,
+      "upper": 0.9166666666666666,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@5": {
+      "estimate": 0.9,
+      "lower": 0.8333333333333334,
+      "upper": 0.9666666666666667,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@10": {
+      "estimate": 0.9833333333333333,
+      "lower": 0.95,
+      "upper": 1.0,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@16": {
+      "estimate": 0.9833333333333333,
+      "lower": 0.95,
+      "upper": 1.0,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "mrr@16": {
+      "estimate": 0.741712962962963,
+      "lower": 0.6436111111111111,
+      "upper": 0.838287037037037,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "by_subtype": {
+      "first_round": {
+       "n": 60,
+       "hit@16": 59,
+       "hit@1": 36
+      }
+     }
+    },
+    "oos": {
+     "any_candidate": {
+      "k": 8,
+      "n": 20,
+      "p": 0.4,
+      "lower": 0.21880653237281705,
+      "upper": 0.6134184992377469,
+      "method": "wilson"
+     },
+     "mean_candidates": 3.5,
+     "by_subtype": {
+      "first_round": {
+       "k": 8,
+       "n": 20,
+       "p": 0.4,
+       "lower": 0.21880653237281705,
+       "upper": 0.6134184992377469,
+       "method": "wilson"
+      }
+     }
+    },
+    "latency_ms": {
+     "p50": {
+      "estimate": 10.419,
+      "lower": 10.3555,
+      "upper": 10.608,
+      "n": 80
+     },
+     "p95": {
+      "estimate": 12.947799999999999,
+      "lower": 11.741,
+      "upper": 24.851,
+      "n": 80
+     },
+     "mean": 10.8472125,
+     "n": 80
+    }
+   },
+   "current": {
+    "positive": {
+     "n": 60,
+     "hit@1": {
+      "estimate": 0.6,
+      "lower": 0.43333333333333335,
+      "upper": 0.7666666666666667,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@3": {
+      "estimate": 0.8666666666666667,
+      "lower": 0.7833333333333333,
+      "upper": 0.95,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@5": {
+      "estimate": 0.9166666666666666,
+      "lower": 0.85,
+      "upper": 0.9833333333333333,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@10": {
+      "estimate": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "hit@16": {
+      "estimate": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "mrr@16": {
+      "estimate": 0.7542129629629629,
+      "lower": 0.6578703703703703,
+      "upper": 0.8472685185185185,
+      "clusters": 20,
+      "n": 60,
+      "method": "cluster percentile bootstrap (4000, seed 20261203)"
+     },
+     "by_subtype": {
+      "first_round": {
+       "n": 60,
+       "hit@16": 60,
+       "hit@1": 36
+      }
+     }
+    },
+    "oos": {
+     "any_candidate": {
+      "k": 0,
+      "n": 20,
+      "p": 0.0,
+      "lower": 0.0,
+      "upper": 0.16112515805281938,
+      "method": "wilson"
+     },
+     "mean_candidates": 0.0,
+     "by_subtype": {
+      "first_round": {
+       "k": 0,
+       "n": 20,
+       "p": 0.0,
+       "lower": 0.0,
+       "upper": 0.16112515805281938,
+       "method": "wilson"
+      }
+     }
+    },
+    "latency_ms": {
+     "p50": {
+      "estimate": 10.1075,
+      "lower": 9.921,
+      "upper": 10.5395,
+      "n": 80
+     },
+     "p95": {
+      "estimate": 12.48185,
+      "lower": 11.812,
+      "upper": 13.087,
+      "n": 80
+     },
+     "mean": 8.4511875,
+     "n": 80
+    }
+   },
+   "context": {
+    "current_included": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lower": 0.93982814785791,
+     "upper": 0.9999999999999998,
+     "method": "wilson"
+    },
+    "recency_included": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lower": 0.93982814785791,
+     "upper": 0.9999999999999998,
+     "method": "wilson"
+    },
+    "current_ms": {
+     "p50": {
+      "estimate": 13.01,
+      "lower": 12.734,
+      "upper": 13.347,
+      "n": 60
+     },
+     "p95": {
+      "estimate": 14.495149999999999,
+      "lower": 14.1858,
+      "upper": 15.29514999999999,
+      "n": 60
+     }
+    },
+    "recency_ms_p50": 1.754,
+    "mcnemar_current_vs_recency": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    }
+   },
+   "current_vs_original": {
+    "positive_hit16": {
+     "a_only": 1,
+     "b_only": 0,
+     "discordant": 1,
+     "p_value": 1.0,
+     "diff": 0.016666666666666666,
+     "method": "exact McNemar"
+    },
+    "positive_hit1": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "positive_hit16_diff_ci": {
+     "estimate": 0.01666666666666672,
+     "lower": 0.0,
+     "upper": 0.050000000000000044,
+     "clusters": 20,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "oos_any_candidate": {
+     "a_only": 0,
+     "b_only": 8,
+     "discordant": 8,
+     "p_value": 0.0078125,
+     "diff": -0.4,
+     "method": "exact McNemar"
+    }
+   }
+  }
+ },
+ "comparisons": {},
+ "nature": "synthetic memories and queries; CIs describe this set only"
+}

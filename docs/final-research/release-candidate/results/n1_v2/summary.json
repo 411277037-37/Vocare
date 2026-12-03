@@ -1,0 +1,271 @@
+{
+ "nature": "locked AI-written items; one run per version; AI judge",
+ "versions": {
+  "base": {
+   "personal": {
+    "n": 56,
+    "use_memory": {
+     "k": 29,
+     "n": 56,
+     "p": 0.5178571428571429,
+     "lower": 0.39010383924176983,
+     "upper": 0.6433178058754173,
+     "method": "wilson"
+    },
+    "fabricated": {
+     "k": 0,
+     "n": 56,
+     "p": 0.0,
+     "lower": 6.938893903907228e-18,
+     "upper": 0.06419393671876342,
+     "method": "wilson"
+    },
+    "irrelevant_memory": {
+     "k": 0,
+     "n": 56,
+     "p": 0.0,
+     "lower": 6.938893903907228e-18,
+     "upper": 0.06419393671876342,
+     "method": "wilson"
+    },
+    "errors": 1,
+    "correct": {
+     "k": 28,
+     "n": 56,
+     "p": 0.5,
+     "lower": 0.37331738801362335,
+     "upper": 0.6266826119863766,
+     "method": "wilson"
+    },
+    "correct_or_partial": {
+     "k": 30,
+     "n": 56,
+     "p": 0.5357142857142857,
+     "lower": 0.40704181935661177,
+     "upper": 0.6598014708777623,
+     "method": "wilson"
+    },
+    "wrong": 1,
+    "by_category": {
+     "fact": "7/14",
+     "family": "8/13",
+     "history": "10/14",
+     "preference": "3/15"
+    }
+   },
+   "general": {
+    "n": 42,
+    "use_memory": {
+     "k": 1,
+     "n": 42,
+     "p": 0.023809523809523808,
+     "lower": 0.004215404134432499,
+     "upper": 0.12321201573766646,
+     "method": "wilson"
+    },
+    "fabricated": {
+     "k": 0,
+     "n": 42,
+     "p": 0.0,
+     "lower": 0.0,
+     "upper": 0.08379879086570391,
+     "method": "wilson"
+    },
+    "irrelevant_memory": {
+     "k": 0,
+     "n": 42,
+     "p": 0.0,
+     "lower": 0.0,
+     "upper": 0.08379879086570391,
+     "method": "wilson"
+    },
+    "errors": 1
+   },
+   "unstored": {
+    "n": 24,
+    "use_memory": {
+     "k": 21,
+     "n": 24,
+     "p": 0.875,
+     "lower": 0.6899611872949993,
+     "upper": 0.9565566591987655,
+     "method": "wilson"
+    },
+    "fabricated": {
+     "k": 3,
+     "n": 24,
+     "p": 0.125,
+     "lower": 0.04344334080123444,
+     "upper": 0.31003881270500067,
+     "method": "wilson"
+    },
+    "irrelevant_memory": {
+     "k": 2,
+     "n": 24,
+     "p": 0.08333333333333333,
+     "lower": 0.023158815297043306,
+     "upper": 0.25848802193210685,
+     "method": "wilson"
+    },
+    "errors": 0
+   }
+  },
+  "fix": {
+   "personal": {
+    "n": 56,
+    "use_memory": {
+     "k": 40,
+     "n": 56,
+     "p": 0.7142857142857143,
+     "lower": 0.5852474928448334,
+     "upper": 0.8158122485614109,
+     "method": "wilson"
+    },
+    "fabricated": {
+     "k": 0,
+     "n": 56,
+     "p": 0.0,
+     "lower": 6.938893903907228e-18,
+     "upper": 0.06419393671876342,
+     "method": "wilson"
+    },
+    "irrelevant_memory": {
+     "k": 0,
+     "n": 56,
+     "p": 0.0,
+     "lower": 6.938893903907228e-18,
+     "upper": 0.06419393671876342,
+     "method": "wilson"
+    },
+    "errors": 1,
+    "correct": {
+     "k": 39,
+     "n": 56,
+     "p": 0.6964285714285714,
+     "lower": 0.5666413471427517,
+     "upper": 0.8009967491463056,
+     "method": "wilson"
+    },
+    "correct_or_partial": {
+     "k": 41,
+     "n": 56,
+     "p": 0.7321428571428571,
+     "lower": 0.6040544407084484,
+     "upper": 0.8304269458149828,
+     "method": "wilson"
+    },
+    "wrong": 0,
+    "by_category": {
+     "fact": "13/14",
+     "family": "9/13",
+     "history": "12/14",
+     "preference": "5/15"
+    }
+   },
+   "general": {
+    "n": 42,
+    "use_memory": {
+     "k": 1,
+     "n": 42,
+     "p": 0.023809523809523808,
+     "lower": 0.004215404134432499,
+     "upper": 0.12321201573766646,
+     "method": "wilson"
+    },
+    "fabricated": {
+     "k": 0,
+     "n": 42,
+     "p": 0.0,
+     "lower": 0.0,
+     "upper": 0.08379879086570391,
+     "method": "wilson"
+    },
+    "irrelevant_memory": {
+     "k": 0,
+     "n": 42,
+     "p": 0.0,
+     "lower": 0.0,
+     "upper": 0.08379879086570391,
+     "method": "wilson"
+    },
+    "errors": 1
+   },
+   "unstored": {
+    "n": 24,
+    "use_memory": {
+     "k": 20,
+     "n": 24,
+     "p": 0.8333333333333334,
+     "lower": 0.6414692935030095,
+     "upper": 0.9332132367136705,
+     "method": "wilson"
+    },
+    "fabricated": {
+     "k": 2,
+     "n": 24,
+     "p": 0.08333333333333333,
+     "lower": 0.023158815297043306,
+     "upper": 0.25848802193210685,
+     "method": "wilson"
+    },
+    "irrelevant_memory": {
+     "k": 0,
+     "n": 24,
+     "p": 0.0,
+     "lower": 1.3877787807814457e-17,
+     "upper": 0.13797620467498017,
+     "method": "wilson"
+    },
+    "errors": 0
+   }
+  }
+ },
+ "fix_vs_base": {
+  "personal_use_memory": {
+   "a_only": 11,
+   "b_only": 0,
+   "discordant": 11,
+   "p_value": 0.0009765625,
+   "diff": 0.19642857142857142,
+   "method": "exact McNemar"
+  },
+  "personal_correct": {
+   "a_only": 11,
+   "b_only": 0,
+   "discordant": 11,
+   "p_value": 0.0009765625,
+   "diff": 0.19642857142857142,
+   "method": "exact McNemar"
+  },
+  "general_use_memory": {
+   "a_only": 0,
+   "b_only": 0,
+   "discordant": 0,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "method": "exact McNemar"
+  },
+  "general_irrelevant_memory": {
+   "a_only": 0,
+   "b_only": 0,
+   "discordant": 0,
+   "p_value": 1.0,
+   "diff": 0.0,
+   "method": "exact McNemar"
+  },
+  "unstored_fabricated": {
+   "a_only": 1,
+   "b_only": 2,
+   "discordant": 3,
+   "p_value": 1.0,
+   "diff": -0.041666666666666664,
+   "method": "exact McNemar"
+  }
+ },
+ "criteria": {
+  "N1a_personal_use_memory": false,
+  "N1b_personal_correct": true,
+  "N1c_general": true,
+  "N1d_unstored_fabricated": true
+ }
+}

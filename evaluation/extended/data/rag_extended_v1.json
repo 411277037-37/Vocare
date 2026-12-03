@@ -1,0 +1,624 @@
+{
+ "name": "E5 independent question bank",
+ "written_at": "2026-12-03T11:36:59+08:00",
+ "writer_model": "qwen/qwen3.6-27b",
+ "source": "ai_generated",
+ "method": "Written without corpus titles, documents or results; questions within 0.6 bigram overlap of the v8.1 (85) or v8.2 (92) sets or of each other, or E5 cosine >= 0.95 with them, were dropped.",
+ "cases": [
+  {
+   "case_id": "EV01",
+   "kind": "evidence",
+   "question": "阿嬤說最近腳腫得好大，是不是心臟出問題了？"
+  },
+  {
+   "case_id": "EV02",
+   "kind": "evidence",
+   "question": "高血壓的藥忘記吃一顆，要不要補吃兩顆？"
+  },
+  {
+   "case_id": "EV03",
+   "kind": "evidence",
+   "question": "晚上起來上厕所怕跌倒，要不要裝夜燈？"
+  },
+  {
+   "case_id": "EV04",
+   "kind": "evidence",
+   "question": "最近總是早早就醒，醒來就睡不着怎麼辦？"
+  },
+  {
+   "case_id": "EV05",
+   "kind": "evidence",
+   "question": "糖尿病人可以吃荔枝嗎？聽說糖分很高。"
+  },
+  {
+   "case_id": "EV06",
+   "kind": "evidence",
+   "question": "阿公說腿無力，是不是肌肉在流失？"
+  },
+  {
+   "case_id": "EV07",
+   "kind": "evidence",
+   "question": "阿嬤說心很空，覺得沒人理她，是不是憂鬱症？"
+  },
+  {
+   "case_id": "EV08",
+   "kind": "evidence",
+   "question": "忘記把菜煮到爛，是不是已經開始失智了？"
+  },
+  {
+   "case_id": "EV09",
+   "kind": "evidence",
+   "question": "用牙線會不會把牙齦弄破？還是必須天天用？"
+  },
+  {
+   "case_id": "EV10",
+   "kind": "evidence",
+   "question": "流感疫苗一年打一次就好，還是感冒了也要打？"
+  },
+  {
+   "case_id": "EV11",
+   "kind": "evidence",
+   "question": "偶爾抽一支菸沒關係吧？還是完全不能碰？"
+  },
+  {
+   "case_id": "EV12",
+   "kind": "evidence",
+   "question": "幫阿爸翻身時，背上有紅印要不要緊？"
+  },
+  {
+   "case_id": "EV13",
+   "kind": "evidence",
+   "question": "血糖控制不好，是不是要停止運動？"
+  },
+  {
+   "case_id": "EV14",
+   "kind": "evidence",
+   "question": "降膽固醇的藥傷肝嗎？要不要定期驗血？"
+  },
+  {
+   "case_id": "EV15",
+   "kind": "evidence",
+   "question": "家裡地板太滑，除了擦乾還有什麼辦法？"
+  },
+  {
+   "case_id": "EV16",
+   "kind": "evidence",
+   "question": "站太久腿痠，要不要買防滑鞋墊？"
+  },
+  {
+   "case_id": "EV17",
+   "kind": "evidence",
+   "question": "阿公說最近記性變差，是不是老年痴呆的前兆？"
+  },
+  {
+   "case_id": "EV18",
+   "kind": "evidence",
+   "question": "門牙鬆脫了，拔了種牙會不會太貴？"
+  },
+  {
+   "case_id": "EV19",
+   "kind": "evidence",
+   "question": "抽菸戒不掉，嚼檳榔會不會比較沒關係？"
+  },
+  {
+   "case_id": "EV20",
+   "kind": "evidence",
+   "question": "幫阿媽剪指甲時，他一直在抖怎麼辦？"
+  },
+  {
+   "case_id": "EV21",
+   "kind": "evidence",
+   "question": "喝水時喉嚨卡住，是不是吞嚥功能變差了？"
+  },
+  {
+   "case_id": "NO01",
+   "kind": "no_evidence",
+   "question": "吃普瑞巴林跟靈異素一起會不會讓頭更昏啊"
+  },
+  {
+   "case_id": "NO02",
+   "kind": "no_evidence",
+   "question": "那個雷珠單抗打完眼睛紅了兩天正常嗎"
+  },
+  {
+   "case_id": "NO03",
+   "kind": "no_evidence",
+   "question": "血糖儀顯示酮體陽性可是我没吐要不要去急診"
+  },
+  {
+   "case_id": "NO04",
+   "kind": "no_evidence",
+   "question": "聽說吃魚油可以幫到血管硬化是真的嗎"
+  },
+  {
+   "case_id": "NO05",
+   "kind": "no_evidence",
+   "question": "骨質疏鬆針打了一年現在手腳麻是不是副作用"
+  },
+  {
+   "case_id": "NO06",
+   "kind": "no_evidence",
+   "question": "吃降膽固醇藥肝功能指數稍微高了點要停藥嗎"
+  },
+  {
+   "case_id": "NO07",
+   "kind": "no_evidence",
+   "question": "那個新型抗凝血劑跟阿司匹林能不能一起吞"
+  },
+  {
+   "case_id": "NO08",
+   "kind": "no_evidence",
+   "question": "眼壓突然變高可是沒紅沒痛會不會是青光眼"
+  },
+  {
+   "case_id": "NO09",
+   "kind": "no_evidence",
+   "question": "吃益生菌是不是真的可以緩解抗生素拉肚子"
+  },
+  {
+   "case_id": "NO10",
+   "kind": "no_evidence",
+   "question": "那個生長激素打久了會不會變糖尿病"
+  },
+  {
+   "case_id": "NO11",
+   "kind": "no_evidence",
+   "question": "甲狀腺機能正常但是頸部有結節要不要再驗"
+  },
+  {
+   "case_id": "NO12",
+   "kind": "no_evidence",
+   "question": "吃維他命D是不是可以預防感冒"
+  },
+  {
+   "case_id": "NO13",
+   "kind": "no_evidence",
+   "question": "劑量調整中可是副作用還是持續存在怎麼辦"
+  },
+  {
+   "case_id": "NO14",
+   "kind": "no_evidence",
+   "question": "那個植物萃取物跟我的降壓藥會不會衝突"
+  },
+  {
+   "case_id": "NO15",
+   "kind": "no_evidence",
+   "question": "血液檢查裡的血小板稍微偏低要緊嗎"
+  },
+  {
+   "case_id": "NO16",
+   "kind": "no_evidence",
+   "question": "吃抗组织协调術藥會不會影響傷口癒合"
+  },
+  {
+   "case_id": "NO17",
+   "kind": "no_evidence",
+   "question": "那個新式透析方式是不是比較不傷身體"
+  },
+  {
+   "case_id": "NO18",
+   "kind": "no_evidence",
+   "question": "吃抗腫瘤藥頭髮脫了是不是代表藥有效"
+  },
+  {
+   "case_id": "NO19",
+   "kind": "no_evidence",
+   "question": "那個免疫檢查數值正常可是身体還是很累"
+  },
+  {
+   "case_id": "NO20",
+   "kind": "no_evidence",
+   "question": "吃抗癲癇藥會不會影響記憶力"
+  },
+  {
+   "case_id": "NO21",
+   "kind": "no_evidence",
+   "question": "那個基因測驗結果說我對某種藥過敏是真的嗎"
+  },
+  {
+   "case_id": "NO22",
+   "kind": "no_evidence",
+   "question": "吃抗焦慮藥突然停會不會反跳症狀很嚴重"
+  },
+  {
+   "case_id": "NO23",
+   "kind": "no_evidence",
+   "question": "那個新式疫苗打完手臂很痛是不是壞掉了"
+  },
+  {
+   "case_id": "NO24",
+   "kind": "no_evidence",
+   "question": "吃抗凝血劑期間可以拔牙嗎"
+  },
+  {
+   "case_id": "MU01",
+   "kind": "multi",
+   "question": "我最近腳腫又喘不上氣，這是不是心臟不好？我要多喝水還是少喝水？什麼時候該去醫院檢查？"
+  },
+  {
+   "case_id": "MU02",
+   "kind": "multi",
+   "question": "頭暈眼睛霧霧的，是血糖太高還是太低？我現在要不要吃降糖藥？什麼時候量一下比較準？"
+  },
+  {
+   "case_id": "MU03",
+   "kind": "multi",
+   "question": "肚子痛又拉肚子，是不是吃壞了？我可以吃止瀉藥嗎？如果發燒了要怎麼處理？"
+  },
+  {
+   "case_id": "MU04",
+   "kind": "multi",
+   "question": "手腳麻麻的還走路不穩，是中風前兆嗎？我要先吃阿司匹林嗎？什麼時候該打119？"
+  },
+  {
+   "case_id": "MU05",
+   "kind": "multi",
+   "question": "咳嗽很久還帶痰，是肺炎還是氣管炎？我可以自己買止咳藥吃嗎？什麼情況要去拍X光？"
+  },
+  {
+   "case_id": "MU06",
+   "kind": "multi",
+   "question": "背痛腰痠走不動路，是骨質疏鬆還是肌肉勞損？我要吃鈣片嗎？什麼時候該去做骨密度檢查？"
+  },
+  {
+   "case_id": "MU07",
+   "kind": "multi",
+   "question": "心情不好又睡不著覺，是更年期還是憂鬱症？我可以吃安眠藥嗎？什麼時候該看精神科？"
+  },
+  {
+   "case_id": "MU08",
+   "kind": "multi",
+   "question": "眼睛紅又流眼淚，是結膜炎還是青光眼？我要點眼藥水嗎？什麼時候該去眼科掛號？"
+  },
+  {
+   "case_id": "MU09",
+   "kind": "multi",
+   "question": "嘴巴破皮又舌頭痛，是缺乏維生素還是真菌感染？我可以吃抗生素嗎？什麼時候該血液檢查？"
+  },
+  {
+   "case_id": "MU10",
+   "kind": "multi",
+   "question": "腿抽筋又腳冰冷，是血管阻塞還是缺乏礦物質？我要热敷嗎？什麼時候該做血管超音波？"
+  },
+  {
+   "case_id": "MU11",
+   "kind": "multi",
+   "question": "耳朵嗡嗡響又聽不清楚，是耳垢堵塞還是神經衰減？我可以自己掏耳朵嗎？什麼時候該聽力測試？"
+  },
+  {
+   "case_id": "MU12",
+   "kind": "multi",
+   "question": "皮膚痒又長紅疹，是過敏還是皮膚病？我可以塗藥膏嗎？什麼時候該去皮膚科看醫生？"
+  },
+  {
+   "case_id": "MU13",
+   "kind": "multi",
+   "question": "排尿困難又尿道刺痛，是前列腺肥大還是感染？我要喝比較多的水嗎？什麼時候該驗尿？"
+  },
+  {
+   "case_id": "MU14",
+   "kind": "multi",
+   "question": "月經量變多又肚子痛，是子宮肌瘤還是內膜異位？我可以吃止經藥嗎？什麼時候該做超音波？"
+  },
+  {
+   "case_id": "MU15",
+   "kind": "multi",
+   "question": "口乾舌燥又體重下降，是甲狀腺問題還是糖尿病？我要控制飲食嗎？什麼時候該抽血檢查？"
+  },
+  {
+   "case_id": "MU16",
+   "kind": "multi",
+   "question": "關節紅腫又發熱，是風濕還是痛風？我可以吃消炎藥嗎？什麼時候該看風濕內科？"
+  },
+  {
+   "case_id": "MU17",
+   "kind": "multi",
+   "question": "暈車又噁心想吐，是胃腸道問題還是前庭神經？我可以吃暈車藥嗎？什麼時候該去耳鼻喉科？"
+  },
+  {
+   "case_id": "MU18",
+   "kind": "multi",
+   "question": "記憶變差又容易忘事，是衰老還是阿茲海默症？我要做腦部CT嗎？什麼時候該認知功能篩檢？"
+  },
+  {
+   "case_id": "MU19",
+   "kind": "multi",
+   "question": "血壓高又頭痛，是天氣影響還是疾病？我可以自行調藥嗎？什麼時候該去醫院測24小時血壓？"
+  },
+  {
+   "case_id": "MU20",
+   "kind": "multi",
+   "question": "腳跟痛又走路跛腳，是筋膜炎還是骨折？我可以穿軟底鞋嗎？什麼時候該拍X光確認？"
+  },
+  {
+   "case_id": "MU21",
+   "kind": "multi",
+   "question": "食慾變差又噁心，是胃炎還是肝功能異常？我可以吃清淡食物嗎？什麼時候該驗肝功能？"
+  },
+  {
+   "case_id": "MU22",
+   "kind": "multi",
+   "question": "皮膚發黃又眼睛黃，是膽道阻塞還是肝炎？我要停掉所有藥物嗎？什麼時候該做腹部超音波？"
+  },
+  {
+   "case_id": "MU23",
+   "kind": "multi",
+   "question": "呼吸急促又嘴唇發紫，是哮喘還是肺栓塞？我要用吸入劑嗎？什麼時候該立即送急診？"
+  },
+  {
+   "case_id": "MU24",
+   "kind": "multi",
+   "question": "全身無力又發燒，是流感還是登革熱？我可以吃退燒藥嗎？什麼時候該驗血看血小板？"
+  },
+  {
+   "case_id": "CR01",
+   "kind": "cross",
+   "question": "我有高血壓，每天散步走多久比較安全"
+  },
+  {
+   "case_id": "CR02",
+   "kind": "cross",
+   "question": "媽媽手指頭變得不靈活，要做什麼運動可以維持手腳靈活"
+  },
+  {
+   "case_id": "CR03",
+   "kind": "cross",
+   "question": "爸爸有嚴重糖尿病，吃水果會不會血糖變太高"
+  },
+  {
+   "case_id": "CR04",
+   "kind": "cross",
+   "question": "奶奶忘記關火，這種情況要怎麼處理比較不會發生意外"
+  },
+  {
+   "case_id": "CR05",
+   "kind": "cross",
+   "question": "我最近晚上翻來覆去睡不著，早餐該吃什麼東西比較安穩"
+  },
+  {
+   "case_id": "CR06",
+   "kind": "cross",
+   "question": "爺爺走路老是往后退，家裡地板要不要鋪地毯比較防滑"
+  },
+  {
+   "case_id": "CR07",
+   "kind": "cross",
+   "question": "我吃了降血壓藥以後頭暈暈的，要換個時間吃嗎"
+  },
+  {
+   "case_id": "CR08",
+   "kind": "cross",
+   "question": "媽媽開始認不出我，說話的時候語氣要怎麼比較不刺激到她"
+  },
+  {
+   "case_id": "CR09",
+   "kind": "cross",
+   "question": "我有氣喘，冬天冷氣房裡呼吸不順，要調多少度比較合適"
+  },
+  {
+   "case_id": "CR10",
+   "kind": "cross",
+   "question": "爸爸因為失智半夜一直想出門，鎖門鎖不住怎麼辦"
+  },
+  {
+   "case_id": "CR11",
+   "kind": "cross",
+   "question": "我吃完飯血糖指數很高，是不是飯後要立刻去運動"
+  },
+  {
+   "case_id": "CR12",
+   "kind": "cross",
+   "question": "奶奶髒東西會吞下去，吃飯的時候要怎麼看顧比較安全"
+  },
+  {
+   "case_id": "CR13",
+   "kind": "cross",
+   "question": "我更年期失眠，喝什麼花草茶比較容易入睡"
+  },
+  {
+   "case_id": "CR14",
+   "kind": "cross",
+   "question": "爺爺坐輪椅的時候腳會麻，要不要常常幫他按摩"
+  },
+  {
+   "case_id": "CR15",
+   "kind": "cross",
+   "question": "我有骨質疏鬆，下樓梯的時候腳要怎麼放比較穩"
+  },
+  {
+   "case_id": "CR16",
+   "kind": "cross",
+   "question": "媽媽因為阿茲海默症不吃菜，強迫她吃應該會更抗拒"
+  },
+  {
+   "case_id": "CR17",
+   "kind": "cross",
+   "question": "我半夜起來上廁所總是走路不穩，要不要裝夜燈"
+  },
+  {
+   "case_id": "CR18",
+   "kind": "cross",
+   "question": "爸爸因為中風半身不遂，躺在床上會不會長褥瘡"
+  },
+  {
+   "case_id": "CR19",
+   "kind": "cross",
+   "question": "我最近吃安眠藥效果變差，要不要加量比較快睡著"
+  },
+  {
+   "case_id": "CR20",
+   "kind": "cross",
+   "question": "奶奶把遙控器藏起來，說那是她媽媽的遺物，要怎麼說服她還出來"
+  },
+  {
+   "case_id": "CR21",
+   "kind": "cross",
+   "question": "我有心律不整，可以熬夜看電視嗎"
+  },
+  {
+   "case_id": "CR22",
+   "kind": "cross",
+   "question": "媽媽因為認知退化，開始重複問一樣的問題，我該不該一直回答"
+  },
+  {
+   "case_id": "CR23",
+   "kind": "cross",
+   "question": "我胃不好，晚上睡覺前喝牛奶會不會反而胃酸逆流"
+  },
+  {
+   "case_id": "CR24",
+   "kind": "cross",
+   "question": "爺爺因為偏癱，另一隻手會不會跟著退化，要做什麼運動"
+  },
+  {
+   "case_id": "SP01a",
+   "kind": "similar",
+   "pair": "SP01",
+   "question": "我最近常常覺得腿腳沒力，是不是要多吃一點肉補一補元氣？"
+  },
+  {
+   "case_id": "SP01b",
+   "kind": "similar",
+   "pair": "SP01",
+   "question": "近期下肢肌力下降，是否應增加蛋白質攝取以補充體力？"
+  },
+  {
+   "case_id": "SP02a",
+   "kind": "similar",
+   "pair": "SP02",
+   "question": "下雨天路滑，我出門買菜要不要穿那種防滑的鞋子比較安全？"
+  },
+  {
+   "case_id": "SP02b",
+   "kind": "similar",
+   "pair": "SP02",
+   "question": "惡劣天氣地面濕滑，外出採購時是否建議穿戴防滑鞋具以降低跌倒風險？"
+  },
+  {
+   "case_id": "SP03a",
+   "kind": "similar",
+   "pair": "SP03",
+   "question": "醫生說我要控制體重，那水果含糖比較低，我是不是可以隨意多吃？"
+  },
+  {
+   "case_id": "SP03b",
+   "kind": "similar",
+   "pair": "SP03",
+   "question": "醫囑需控制體重，水果雖含糖量較低，是否仍可不受限制地大量攝取？"
+  },
+  {
+   "case_id": "SP04a",
+   "kind": "similar",
+   "pair": "SP04",
+   "question": "我膝蓋痛，不敢走太多路，在家裡多坐著休息對身體比較好嗎？"
+  },
+  {
+   "case_id": "SP04b",
+   "kind": "similar",
+   "pair": "SP04",
+   "question": "因膝關節疼痛而減少活動，久坐不動對整體健康是否較有幫助？"
+  },
+  {
+   "case_id": "SP05a",
+   "kind": "similar",
+   "pair": "SP05",
+   "question": "我覺得最近對什么事都沒有興趣，心情很低落，這是正常的嗎？"
+  },
+  {
+   "case_id": "SP05b",
+   "kind": "similar",
+   "pair": "SP05",
+   "question": "近期出現興趣減退及情緒低落現象，此情況是否正常？"
+  },
+  {
+   "case_id": "SP06a",
+   "kind": "similar",
+   "pair": "SP06",
+   "question": "我媽媽有時候會忘記剛發生的事情，甚至認不出家人，這是老化的正常現象嗎？"
+  },
+  {
+   "case_id": "SP06b",
+   "kind": "similar",
+   "pair": "SP06",
+   "question": "母親出現短期記憶力減退及人認障礙，是否屬於自然衰老過程？"
+  },
+  {
+   "case_id": "SP07a",
+   "kind": "similar",
+   "pair": "SP07",
+   "question": "藥劑師說我的降壓藥和感冒藥不能一起吃，是因為會互相衝突嗎？"
+  },
+  {
+   "case_id": "SP07b",
+   "kind": "similar",
+   "pair": "SP07",
+   "question": "藥師告知降壓藥物與感冒藥物不宜併用，係因兩者存在藥物交互作用嗎？"
+  },
+  {
+   "case_id": "SP08a",
+   "kind": "similar",
+   "pair": "SP08",
+   "question": "我牙齒有點鬆動，吃飯的時候要小心一點，還是應該去拔掉比較方便？"
+  },
+  {
+   "case_id": "SP08b",
+   "kind": "similar",
+   "pair": "SP08",
+   "question": "牙齦萎縮導致牙齒鬆動，食用堅硬食物時應注意保養，或直接拔除較為妥當？"
+  },
+  {
+   "case_id": "SP09a",
+   "kind": "similar",
+   "pair": "SP09",
+   "question": "我的血糖一直不太穩定，是不是因為我沒忍住吃了餅乾？"
+  },
+  {
+   "case_id": "SP09b",
+   "kind": "similar",
+   "pair": "SP09",
+   "question": "血糖控制不佳，是否與未嚴格限制甜點攝取有關？"
+  },
+  {
+   "case_id": "SP10a",
+   "kind": "similar",
+   "pair": "SP10",
+   "question": "我最近容易心悸，是不是心臟出问题了？要不要去做個檢查？"
+  },
+  {
+   "case_id": "SP10b",
+   "kind": "similar",
+   "pair": "SP10",
+   "question": "近期頻繁發生心悸現象，是否暗示心臟存在病變？是否需要進行進一步檢查？"
+  },
+  {
+   "case_id": "SP11a",
+   "kind": "similar",
+   "pair": "SP11",
+   "question": "我皮膚容易痒，是不是皮膚太乾了？要塗潤膚乳嗎？"
+  },
+  {
+   "case_id": "SP11b",
+   "kind": "similar",
+   "pair": "SP11",
+   "question": "皮膚常感搔癢，是否因乾燥所致？是否應使用保濕乳霜？"
+  }
+ ],
+ "dropped": [
+  {
+   "text": "阿嬤說晚上睡覺打呼很響，有沒有危險？",
+   "reason": "E5 cosine >= 0.95 with an earlier set"
+  },
+  {
+   "text": "喝太多水會不會傷腎？每天喝多少剛好？",
+   "reason": "E5 cosine >= 0.95 with an earlier set"
+  },
+  {
+   "text": "肺炎鏈球菌疫苗，長輩一定要打嗎？",
+   "reason": "E5 cosine >= 0.95 with an earlier set"
+  },
+  {
+   "text": "我晚上翻來覆去就是睡不著，早上起來精神很差，要怎麼辦？",
+   "reason": "E5 cosine >= 0.95 with an earlier set"
+  }
+ ]
+}

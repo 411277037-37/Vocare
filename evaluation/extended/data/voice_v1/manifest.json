@@ -1,0 +1,485 @@
+{
+ "source": "macOS built-in zh_TW voices (say); synthetic test audio",
+ "items": [
+  {
+   "id": "V01",
+   "task": "chat",
+   "length": "short",
+   "text": "早安。",
+   "voice": "Meijia",
+   "seconds": 0.55
+  },
+  {
+   "id": "V02",
+   "task": "chat",
+   "length": "short",
+   "text": "我回來了。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.13
+  },
+  {
+   "id": "V03",
+   "task": "chat",
+   "length": "short",
+   "text": "今天好冷喔。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 1.58
+  },
+  {
+   "id": "V04",
+   "task": "chat",
+   "length": "short",
+   "text": "你在嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 0.96
+  },
+  {
+   "id": "V05",
+   "task": "chat",
+   "length": "medium",
+   "text": "今天天氣很好，我想出去走走。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 3.39
+  },
+  {
+   "id": "V06",
+   "task": "chat",
+   "length": "medium",
+   "text": "我剛剛吃了一碗熱湯麵。",
+   "voice": "Meijia",
+   "seconds": 2.16
+  },
+  {
+   "id": "V07",
+   "task": "chat",
+   "length": "medium",
+   "text": "孫子下午要來看我，我好開心。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 3.15
+  },
+  {
+   "id": "V08",
+   "task": "chat",
+   "length": "medium",
+   "text": "最近在看一齣很好笑的連續劇。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 3.1
+  },
+  {
+   "id": "V09",
+   "task": "chat",
+   "length": "long",
+   "text": "我今天早上去公園散步，遇到以前的老同事，我們聊了很久，好懷念以前一起上班的日子。",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 8.08
+  },
+  {
+   "id": "V10",
+   "task": "chat",
+   "length": "long",
+   "text": "昨天女兒打電話來，說過年要帶孫子回來住幾天，我已經開始想要準備什麼菜了。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 7.18
+  },
+  {
+   "id": "V11",
+   "task": "chat",
+   "length": "long",
+   "text": "隔壁鄰居送我一袋自己種的芭樂，我想做成果汁，可是不知道要怎麼弄比較好喝。",
+   "voice": "Meijia",
+   "seconds": 7.52
+  },
+  {
+   "id": "V12",
+   "task": "chat",
+   "length": "long",
+   "text": "我最近開始學用手機拍照，拍了很多花的照片，想傳給住在台北的兒子看看。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 6.99
+  },
+  {
+   "id": "V13",
+   "task": "memory",
+   "length": "short",
+   "text": "我喜歡喝什麼？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 1.58
+  },
+  {
+   "id": "V14",
+   "task": "memory",
+   "length": "short",
+   "text": "我女兒住哪裡？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 1.45
+  },
+  {
+   "id": "V15",
+   "task": "memory",
+   "length": "short",
+   "text": "我養的狗叫什麼？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.6
+  },
+  {
+   "id": "V16",
+   "task": "memory",
+   "length": "short",
+   "text": "我生日是哪天？",
+   "voice": "Meijia",
+   "seconds": 1.39
+  },
+  {
+   "id": "V17",
+   "task": "memory",
+   "length": "medium",
+   "text": "我上次說我最喜歡吃什麼水果？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 2.86
+  },
+  {
+   "id": "V18",
+   "task": "memory",
+   "length": "medium",
+   "text": "你還記得我孫子讀幾年級嗎？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.56
+  },
+  {
+   "id": "V19",
+   "task": "memory",
+   "length": "medium",
+   "text": "我以前是做什麼工作的？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 2.21
+  },
+  {
+   "id": "V20",
+   "task": "memory",
+   "length": "medium",
+   "text": "我每週幾去社區上課？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 2.14
+  },
+  {
+   "id": "V21",
+   "task": "memory",
+   "length": "long",
+   "text": "你記不記得我之前跟你說過，我年輕時候在哪裡當兵，那時候發生過什麼有趣的事？",
+   "voice": "Meijia",
+   "seconds": 7.87
+  },
+  {
+   "id": "V22",
+   "task": "memory",
+   "length": "long",
+   "text": "我上次跟你說過下禮拜要去醫院回診，是禮拜幾、幾點，你可以再提醒我一次嗎？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 7.02
+  },
+  {
+   "id": "V23",
+   "task": "memory",
+   "length": "long",
+   "text": "我記得我跟你說過我對一種藥過敏，可是我現在想不起來是哪一種了，你知道嗎？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 6.46
+  },
+  {
+   "id": "V24",
+   "task": "memory",
+   "length": "long",
+   "text": "之前我好像說過我老伴喜歡聽什麼歌，我想放給他聽，你還記得是哪一首嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 6.73
+  },
+  {
+   "id": "V25",
+   "task": "reminder",
+   "length": "short",
+   "text": "提醒我吃藥。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.41
+  },
+  {
+   "id": "V26",
+   "task": "reminder",
+   "length": "short",
+   "text": "明天八點叫我。",
+   "voice": "Meijia",
+   "seconds": 1.35
+  },
+  {
+   "id": "V27",
+   "task": "reminder",
+   "length": "short",
+   "text": "取消提醒。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.38
+  },
+  {
+   "id": "V28",
+   "task": "reminder",
+   "length": "short",
+   "text": "三點提醒我喝水。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.06
+  },
+  {
+   "id": "V29",
+   "task": "reminder",
+   "length": "medium",
+   "text": "明天早上八點提醒我吃血壓藥。",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 3.09
+  },
+  {
+   "id": "V30",
+   "task": "reminder",
+   "length": "medium",
+   "text": "下午三點提醒我去接孫子。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 2.73
+  },
+  {
+   "id": "V31",
+   "task": "reminder",
+   "length": "medium",
+   "text": "每天晚上九點提醒我量血壓。",
+   "voice": "Meijia",
+   "seconds": 2.78
+  },
+  {
+   "id": "V32",
+   "task": "reminder",
+   "length": "medium",
+   "text": "禮拜六早上提醒我去市場。",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 2.56
+  },
+  {
+   "id": "V33",
+   "task": "reminder",
+   "length": "long",
+   "text": "下禮拜二早上九點我要去醫院回診，請你前一天晚上先提醒我準備健保卡和藥袋。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 7.61
+  },
+  {
+   "id": "V34",
+   "task": "reminder",
+   "length": "long",
+   "text": "我每天早上七點跟晚上七點都要吃降血壓藥，你可以幫我設定每天兩次的提醒嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 7.42
+  },
+  {
+   "id": "V35",
+   "task": "reminder",
+   "length": "long",
+   "text": "這個月十五號要去郵局領退休金，順便繳水電費，請你那天早上十點提醒我。",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 7.14
+  },
+  {
+   "id": "V36",
+   "task": "reminder",
+   "length": "long",
+   "text": "明天下午兩點我女兒會來接我去吃飯，請你一點半提醒我先換好衣服。",
+   "voice": "Meijia",
+   "seconds": 6.89
+  },
+  {
+   "id": "V37",
+   "task": "health",
+   "length": "short",
+   "text": "失眠怎麼辦？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.41
+  },
+  {
+   "id": "V38",
+   "task": "health",
+   "length": "short",
+   "text": "血壓多少算高？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 1.71
+  },
+  {
+   "id": "V39",
+   "task": "health",
+   "length": "short",
+   "text": "怎麼預防跌倒？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 1.53
+  },
+  {
+   "id": "V40",
+   "task": "health",
+   "length": "short",
+   "text": "便秘怎麼辦？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.34
+  },
+  {
+   "id": "V41",
+   "task": "health",
+   "length": "medium",
+   "text": "高血壓的人可以喝咖啡嗎？",
+   "voice": "Meijia",
+   "seconds": 2.28
+  },
+  {
+   "id": "V42",
+   "task": "health",
+   "length": "medium",
+   "text": "長輩一天要喝多少水才夠？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 2.58
+  },
+  {
+   "id": "V43",
+   "task": "health",
+   "length": "medium",
+   "text": "膝蓋痛還可以去散步嗎？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.33
+  },
+  {
+   "id": "V44",
+   "task": "health",
+   "length": "medium",
+   "text": "流感疫苗每年都要打嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 2.17
+  },
+  {
+   "id": "V45",
+   "task": "health",
+   "length": "long",
+   "text": "我最近晚上常常睡不著，半夜醒來就很難再睡回去，有沒有什麼方法可以改善睡眠？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 7.44
+  },
+  {
+   "id": "V46",
+   "task": "health",
+   "length": "long",
+   "text": "我有糖尿病，醫生說要控制飲食，可是我很喜歡吃水果，哪些水果比較適合我吃？",
+   "voice": "Meijia",
+   "seconds": 8.47
+  },
+  {
+   "id": "V47",
+   "task": "health",
+   "length": "long",
+   "text": "我家浴室地板很滑，我很怕洗澡的時候跌倒，有什麼方法可以讓浴室比較安全？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 6.89
+  },
+  {
+   "id": "V48",
+   "task": "health",
+   "length": "long",
+   "text": "我最近記性好像變差了，常常忘記東西放在哪裡，這樣是不是失智的前兆？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 6.4
+  },
+  {
+   "id": "V49",
+   "task": "info",
+   "length": "short",
+   "text": "現在幾點？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 1.37
+  },
+  {
+   "id": "V50",
+   "task": "info",
+   "length": "short",
+   "text": "今天幾號？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.34
+  },
+  {
+   "id": "V51",
+   "task": "info",
+   "length": "short",
+   "text": "今天星期幾？",
+   "voice": "Meijia",
+   "seconds": 1.25
+  },
+  {
+   "id": "V52",
+   "task": "info",
+   "length": "short",
+   "text": "明天會下雨嗎？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 1.66
+  },
+  {
+   "id": "V53",
+   "task": "info",
+   "length": "medium",
+   "text": "今天台南的天氣怎麼樣？",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 2.41
+  },
+  {
+   "id": "V54",
+   "task": "info",
+   "length": "medium",
+   "text": "現在是早上還是下午？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 2.11
+  },
+  {
+   "id": "V55",
+   "task": "info",
+   "length": "medium",
+   "text": "這個禮拜六是幾號？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 1.72
+  },
+  {
+   "id": "V56",
+   "task": "info",
+   "length": "medium",
+   "text": "離過年還有幾天？",
+   "voice": "Meijia",
+   "seconds": 1.61
+  },
+  {
+   "id": "V57",
+   "task": "info",
+   "length": "long",
+   "text": "我等一下要出門去市場買菜，你可以告訴我今天外面的天氣怎麼樣，需不需要帶傘嗎？",
+   "voice": "Eddy (中文（台灣）)",
+   "seconds": 7.41
+  },
+  {
+   "id": "V58",
+   "task": "info",
+   "length": "long",
+   "text": "我想知道今天是幾月幾號星期幾，因為我要寫在記事本上，記錄今天量的血壓。",
+   "voice": "Flo (中文（台灣）)",
+   "seconds": 6.83
+  },
+  {
+   "id": "V59",
+   "task": "info",
+   "length": "long",
+   "text": "我孫子說這個禮拜六要來看我，你可以幫我算一下從今天到禮拜六還有幾天嗎？",
+   "voice": "Grandma (中文（台灣）)",
+   "seconds": 6.83
+  },
+  {
+   "id": "V60",
+   "task": "info",
+   "length": "long",
+   "text": "我想去社區活動中心參加活動，可是忘記今天是禮拜幾了，你可以告訴我嗎？",
+   "voice": "Grandpa (中文（台灣）)",
+   "seconds": 6.54
+  }
+ ]
+}

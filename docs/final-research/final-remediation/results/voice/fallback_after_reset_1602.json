@@ -1,0 +1,84 @@
+{
+ "phase": "after_reset_1602",
+ "run_at": "2026-12-03T16:02:20+08:00",
+ "modes": {
+  "stt": "gemini",
+  "tts": "gemini"
+ },
+ "cloud_pause_s": 600,
+ "fallback_counts": {
+  "stt": 0,
+  "tts": 0
+ },
+ "steps": [
+  {
+   "label": "first TTS",
+   "kind": "tts",
+   "ok": true,
+   "error": null,
+   "ms": 4942,
+   "answered_by": "cloud",
+   "cloud_was_paused": false,
+   "valid_wav": true,
+   "seconds": 4.21,
+   "rate": 24000,
+   "channels": 1
+  },
+  {
+   "label": "second TTS (inside the pause if the first fell back)",
+   "kind": "tts",
+   "ok": true,
+   "error": null,
+   "ms": 3703,
+   "answered_by": "cloud",
+   "cloud_was_paused": false,
+   "valid_wav": true,
+   "seconds": 4.41,
+   "rate": 24000,
+   "channels": 1
+  },
+  {
+   "label": "first STT",
+   "kind": "stt",
+   "ok": true,
+   "error": null,
+   "ms": 910,
+   "answered_by": "cloud",
+   "cloud_was_paused": false,
+   "transcribed_chars": 6
+  },
+  {
+   "label": "second STT",
+   "kind": "stt",
+   "ok": true,
+   "error": null,
+   "ms": 879,
+   "answered_by": "cloud",
+   "cloud_was_paused": false,
+   "transcribed_chars": 6
+  },
+  {
+   "label": "TTS after the pause ends",
+   "kind": "tts",
+   "ok": true,
+   "error": null,
+   "ms": 4050,
+   "answered_by": "cloud",
+   "cloud_was_paused": false,
+   "valid_wav": true,
+   "seconds": 4.41,
+   "rate": 24000,
+   "channels": 1
+  },
+  {
+   "label": "STT after the pause ends",
+   "kind": "stt",
+   "ok": true,
+   "error": null,
+   "ms": 847,
+   "answered_by": "cloud",
+   "cloud_was_paused": false,
+   "transcribed_chars": 6
+  }
+ ]
+}

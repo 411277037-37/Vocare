@@ -1,0 +1,45 @@
+{
+ "nature": "post-hoc exploratory diagnosis (PROTOCOL R4); the counterfactual is not deployed or tuned",
+ "sizes": {
+  "211": {
+   "n": 376,
+   "causes": {
+    "included": 227,
+    "reordered_out_with_story": 81,
+    "not_retrieved_by_search": 11,
+    "health_topic_gate": 30,
+    "life_story_not_in_top2": 27
+   },
+   "included": 227,
+   "counterfactual_included": 308,
+   "with_story": 239
+  },
+  "1000": {
+   "n": 376,
+   "causes": {
+    "included": 185,
+    "reordered_out_with_story": 107,
+    "not_retrieved_by_search": 30,
+    "health_topic_gate": 27,
+    "life_story_not_in_top2": 27
+   },
+   "included": 185,
+   "counterfactual_included": 290,
+   "with_story": 239
+  },
+  "5000": {
+   "n": 376,
+   "causes": {
+    "included": 179,
+    "reordered_out_with_story": 100,
+    "not_retrieved_by_search": 47,
+    "health_topic_gate": 23,
+    "life_story_not_in_top2": 27
+   },
+   "included": 179,
+   "counterfactual_included": 279,
+   "with_story": 239
+  }
+ },
+ "command": "evaluation/extended/memory_context_diagnose.py --work <scratch>/memdiag --sizes 211 1000 5000"
+}

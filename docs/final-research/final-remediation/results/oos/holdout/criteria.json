@@ -1,0 +1,300 @@
+{
+ "threshold": -7.5,
+ "sizes": {
+  "211": {
+   "stage1_oos_any_candidate": {
+    "current": {
+     "k": 34,
+     "n": 60,
+     "p": 0.5666666666666667,
+     "lower": 0.44103438776125564,
+     "upper": 0.6842760319531324,
+     "method": "wilson"
+    },
+    "R": {
+     "k": 18,
+     "n": 60,
+     "p": 0.3,
+     "lower": 0.19898166138769108,
+     "upper": 0.42508707946914487,
+     "method": "wilson"
+    },
+    "reduction_pp": 26.7,
+    "mcnemar": {
+     "a_only": 16,
+     "b_only": 0,
+     "discordant": 16,
+     "p_value": 3.0517578125e-05,
+     "diff": 0.26666666666666666,
+     "method": "exact McNemar"
+    }
+   },
+   "stage2_oos_candidates_in_context": {
+    "current_mean": 5.033333333333333,
+    "R_mean": 0.5833333333333334
+   },
+   "positive_hit16": {
+    "current": {
+     "k": 102,
+     "n": 121,
+     "p": 0.8429752066115702,
+     "lower": 0.7677344176119717,
+     "upper": 0.8971088226389315,
+     "method": "wilson"
+    },
+    "R": {
+     "k": 101,
+     "n": 121,
+     "p": 0.8347107438016529,
+     "lower": 0.7584457954318083,
+     "upper": 0.8903771257769045,
+     "method": "wilson"
+    },
+    "diff_cluster_bootstrap": {
+     "estimate": -0.008264462809917328,
+     "lower": -0.0267857142857143,
+     "upper": 0.0,
+     "clusters": 40,
+     "method": "paired cluster bootstrap (10000, seed 20261203)"
+    },
+    "diff_newcombe": {
+     "estimate": -0.008264462809917328,
+     "lower": -0.035438263125313924,
+     "upper": 0.0169423470317134,
+     "method": "Newcombe paired score (method 10)"
+    },
+    "lost": 1,
+    "gained": 0
+   },
+   "update_hit16": {
+    "current": 26,
+    "R": 26,
+    "n": 28
+   },
+   "rerank_ms_p50": 28.05,
+   "O1": true,
+   "O2": true,
+   "O2_newcombe_sensitivity": true
+  },
+  "1000": {
+   "stage1_oos_any_candidate": {
+    "current": {
+     "k": 37,
+     "n": 60,
+     "p": 0.6166666666666667,
+     "lower": 0.49017595824099924,
+     "upper": 0.7291172762591798,
+     "method": "wilson"
+    },
+    "R": {
+     "k": 26,
+     "n": 60,
+     "p": 0.43333333333333335,
+     "lower": 0.3157239680468677,
+     "upper": 0.5589656122387444,
+     "method": "wilson"
+    },
+    "reduction_pp": 18.3,
+    "mcnemar": {
+     "a_only": 11,
+     "b_only": 0,
+     "discordant": 11,
+     "p_value": 0.0009765625,
+     "diff": 0.18333333333333332,
+     "method": "exact McNemar"
+    }
+   },
+   "stage2_oos_candidates_in_context": {
+    "current_mean": 6.383333333333334,
+    "R_mean": 1.0333333333333334
+   },
+   "positive_hit16": {
+    "current": {
+     "k": 95,
+     "n": 121,
+     "p": 0.7851239669421488,
+     "lower": 0.7037686638672551,
+     "upper": 0.8489323430883153,
+     "method": "wilson"
+    },
+    "R": {
+     "k": 94,
+     "n": 121,
+     "p": 0.7768595041322314,
+     "lower": 0.6948104852927252,
+     "upper": 0.8418702026206545,
+     "method": "wilson"
+    },
+    "diff_cluster_bootstrap": {
+     "estimate": -0.008264462809917439,
+     "lower": -0.0267857142857143,
+     "upper": 0.0,
+     "clusters": 40,
+     "method": "paired cluster bootstrap (10000, seed 20261203)"
+    },
+    "diff_newcombe": {
+     "estimate": -0.008264462809917439,
+     "lower": -0.03240317154791233,
+     "upper": 0.014531567307042196,
+     "method": "Newcombe paired score (method 10)"
+    },
+    "lost": 1,
+    "gained": 0
+   },
+   "update_hit16": {
+    "current": 22,
+    "R": 22,
+    "n": 28
+   },
+   "rerank_ms_p50": 27.72,
+   "O1": true,
+   "O2": true,
+   "O2_newcombe_sensitivity": true,
+   "stage3_final_answer_irrelevant": {
+    "A": {
+     "k": 2,
+     "n": 60,
+     "p": 0.03333333333333333,
+     "lower": 0.009189319256197877,
+     "upper": 0.113637742743086,
+     "method": "wilson"
+    },
+    "CAND": {
+     "k": 4,
+     "n": 60,
+     "p": 0.06666666666666667,
+     "lower": 0.026228698724506214,
+     "upper": 0.1592535731319717,
+     "method": "wilson"
+    },
+    "CANDR": {
+     "k": 0,
+     "n": 60,
+     "p": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185214208986,
+     "method": "wilson"
+    },
+    "CANDR_vs_CAND": {
+     "a_only": 0,
+     "b_only": 4,
+     "discordant": 4,
+     "p_value": 0.125,
+     "diff": -0.06666666666666667,
+     "method": "exact McNemar"
+    },
+    "O3": true
+   }
+  },
+  "5000": {
+   "stage1_oos_any_candidate": {
+    "current": {
+     "k": 43,
+     "n": 60,
+     "p": 0.7166666666666667,
+     "lower": 0.5923271483560882,
+     "upper": 0.8149317157156729,
+     "method": "wilson"
+    },
+    "R": {
+     "k": 34,
+     "n": 60,
+     "p": 0.5666666666666667,
+     "lower": 0.44103438776125564,
+     "upper": 0.6842760319531324,
+     "method": "wilson"
+    },
+    "reduction_pp": 15.0,
+    "mcnemar": {
+     "a_only": 9,
+     "b_only": 0,
+     "discordant": 9,
+     "p_value": 0.00390625,
+     "diff": 0.15,
+     "method": "exact McNemar"
+    }
+   },
+   "stage2_oos_candidates_in_context": {
+    "current_mean": 7.45,
+    "R_mean": 2.25
+   },
+   "positive_hit16": {
+    "current": {
+     "k": 87,
+     "n": 121,
+     "p": 0.71900826446281,
+     "lower": 0.6331352631884987,
+     "upper": 0.7914031914295482,
+     "method": "wilson"
+    },
+    "R": {
+     "k": 86,
+     "n": 121,
+     "p": 0.7107438016528925,
+     "lower": 0.6244586367567668,
+     "upper": 0.7840594988190894,
+     "method": "wilson"
+    },
+    "diff_cluster_bootstrap": {
+     "estimate": -0.008264462809917439,
+     "lower": -0.0267857142857143,
+     "upper": 0.0,
+     "clusters": 40,
+     "method": "paired cluster bootstrap (10000, seed 20261203)"
+    },
+    "diff_newcombe": {
+     "estimate": -0.008264462809917439,
+     "lower": -0.029328129814442,
+     "upper": 0.011993902634853483,
+     "method": "Newcombe paired score (method 10)"
+    },
+    "lost": 1,
+    "gained": 0
+   },
+   "update_hit16": {
+    "current": 19,
+    "R": 19,
+    "n": 28
+   },
+   "rerank_ms_p50": 28.07,
+   "O1": true,
+   "O2": true,
+   "O2_newcombe_sensitivity": true,
+   "stage3_final_answer_irrelevant": {
+    "A": {
+     "k": 1,
+     "n": 60,
+     "p": 0.016666666666666666,
+     "lower": 0.0029481597947862495,
+     "upper": 0.08855129727590061,
+     "method": "wilson"
+    },
+    "CAND": {
+     "k": 3,
+     "n": 60,
+     "p": 0.05,
+     "lower": 0.01714950216439568,
+     "upper": 0.1370051647634852,
+     "method": "wilson"
+    },
+    "CANDR": {
+     "k": 0,
+     "n": 60,
+     "p": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185214208986,
+     "method": "wilson"
+    },
+    "CANDR_vs_CAND": {
+     "a_only": 0,
+     "b_only": 3,
+     "discordant": 3,
+     "p_value": 0.25,
+     "diff": -0.05,
+     "method": "exact McNemar"
+    },
+    "O3": true
+   }
+  }
+ }
+}

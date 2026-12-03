@@ -1,0 +1,44 @@
+{
+ "personal_n": 32,
+ "personal_use_memory": 26,
+ "personal_rescued_by_48ce717": 3,
+ "personal_without_guard_would_be": 23,
+ "personal_still_without_memory": [
+  [
+   "我喝喜歡喝冰的還是熱的？",
+   "chat"
+  ],
+  [
+   "我老伴還在不在身邊？",
+   "chat"
+  ],
+  [
+   "我吃不吃得下蛋糕？",
+   "chat"
+  ],
+  [
+   "我只喝哪種茶，因為怕睡不着覺？",
+   "health_education"
+  ],
+  [
+   "老二現在住哪邊？",
+   "chat"
+  ],
+  [
+   "老張住哪一棟？",
+   "chat"
+  ]
+ ],
+ "health_n": 30,
+ "health_diverted_by_48ce717": [],
+ "health_routes": {
+  "health_education": 25,
+  "chat": 2,
+  "health_state": 2,
+  "null": 1
+ },
+ "errors": [],
+ "criteria": {
+  "no_health_question_diverted": true
+ }
+}

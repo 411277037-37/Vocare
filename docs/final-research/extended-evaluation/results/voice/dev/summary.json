@@ -1,0 +1,322 @@
+{
+ "valid": true,
+ "power": [
+  {
+   "ac_power": true,
+   "low_power_mode": false,
+   "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t53%; charging; 1:34 remaining present: true"
+  },
+  {
+   "ac_power": true,
+   "low_power_mode": false,
+   "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t54%; charging; 1:31 remaining present: true"
+  }
+ ],
+ "cold": {
+  "retrieval_models_load_ms": 0.3,
+  "local_stt_load_ms": 1076.0,
+  "cloud_stt_first_ms": 1056.9,
+  "cloud_tts_first_ms": 2675.9,
+  "cloud_agent_first_ms": 1300.5,
+  "local_stt_first_ms": 641.2,
+  "local_tts_first_ms": 793.5,
+  "local_agent_first_ms": 1025.3
+ },
+ "models": {
+  "cloud_stt": "gemini-3.5-transcribe",
+  "local_stt": "mlx-community/whisper-large-v3-turbo",
+  "cloud_tts": "gemini-3.8-flash-lite-tts",
+  "local_tts": "mlx-community/Kokoro-82M-bf16"
+ },
+ "paths": {
+  "cloud": {
+   "n": 4,
+   "failures": 3,
+   "failure_rate": {
+    "k": 3,
+    "n": 4,
+    "p": 0.75,
+    "lower": 0.30064184258240184,
+    "upper": 0.9544127391902995,
+    "method": "wilson"
+   },
+   "stt_ms": {
+    "p50": {
+     "estimate": 1352.7222499833442,
+     "lower": 1352.7222499833442,
+     "upper": 1352.7222499833442,
+     "n": 1
+    },
+    "p95": {
+     "estimate": 1352.7222499833442,
+     "lower": 1352.7222499833442,
+     "upper": 1352.7222499833442,
+     "n": 1
+    },
+    "mean": 1352.7222499833442
+   },
+   "agent_ms": {
+    "p50": {
+     "estimate": 9806.318833027035,
+     "lower": 9806.318833027035,
+     "upper": 9806.318833027035,
+     "n": 1
+    },
+    "p95": {
+     "estimate": 9806.318833027035,
+     "lower": 9806.318833027035,
+     "upper": 9806.318833027035,
+     "n": 1
+    },
+    "mean": 9806.318833027035
+   },
+   "tts_first_ms": {
+    "p50": {
+     "estimate": 3154.6307079843245,
+     "lower": 3154.6307079843245,
+     "upper": 3154.6307079843245,
+     "n": 1
+    },
+    "p95": {
+     "estimate": 3154.6307079843245,
+     "lower": 3154.6307079843245,
+     "upper": 3154.6307079843245,
+     "n": 1
+    },
+    "mean": 3154.6307079843245
+   },
+   "first_audio_ms": {
+    "p50": {
+     "estimate": 14314.858625002671,
+     "lower": 14314.858625002671,
+     "upper": 14314.858625002671,
+     "n": 1
+    },
+    "p95": {
+     "estimate": 14314.858625002671,
+     "lower": 14314.858625002671,
+     "upper": 14314.858625002671,
+     "n": 1
+    },
+    "mean": 14314.858625002671
+   },
+   "complete_audio_ms": {
+    "p50": {
+     "estimate": 17107.517540978733,
+     "lower": 17107.517540978733,
+     "upper": 17107.517540978733,
+     "n": 1
+    },
+    "p95": {
+     "estimate": 17107.517540978733,
+     "lower": 17107.517540978733,
+     "upper": 17107.517540978733,
+     "n": 1
+    },
+    "mean": 17107.517540978733
+   },
+   "cer": 0.0,
+   "cer_s2t": 0.0,
+   "by_length": {
+    "short": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "medium": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "long": {
+     "n": 1,
+     "first_audio_p50": 14314.858625002671
+    }
+   },
+   "by_task": {
+    "chat": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "memory": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "reminder": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "health": {
+     "n": 1,
+     "first_audio_p50": 14314.858625002671
+    },
+    "info": {
+     "n": 0,
+     "first_audio_p50": null
+    }
+   }
+  },
+  "local": {
+   "n": 4,
+   "failures": 0,
+   "failure_rate": {
+    "k": 0,
+    "n": 4,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.4898908364545973,
+    "method": "wilson"
+   },
+   "stt_ms": {
+    "p50": {
+     "estimate": 318.1425415095873,
+     "lower": 241.95320799481124,
+     "upper": 469.77125003468245,
+     "n": 4
+    },
+    "p95": {
+     "estimate": 455.33076878346037,
+     "lower": 262.7837079926394,
+     "upper": 469.77125003468245,
+     "n": 4
+    },
+    "mean": 337.0023852621671
+   },
+   "agent_ms": {
+    "p50": {
+     "estimate": 914.6506669640075,
+     "lower": 365.21466600243,
+     "upper": 2565.868125006091,
+     "n": 4
+    },
+    "p95": {
+     "estimate": 2350.782625051215,
+     "lower": 697.336541954428,
+     "upper": 2565.868125006091,
+     "n": 4
+    },
+    "mean": 1190.096031234134
+   },
+   "tts_first_ms": {
+    "p50": {
+     "estimate": 219.75391649175435,
+     "lower": 131.61170901730657,
+     "upper": 1024.5154579752125,
+     "n": 4
+    },
+    "p95": {
+     "estimate": 908.0693892261477,
+     "lower": 191.29950000206009,
+     "upper": 1024.5154579752125,
+     "n": 4
+    },
+    "mean": 398.90874999400694
+   },
+   "first_audio_ms": {
+    "p50": {
+     "estimate": 1328.6101044795942,
+     "lower": 987.1819170075469,
+     "upper": 4061.022999987472,
+     "n": 4
+    },
+    "p95": {
+     "estimate": 3689.7944937838465,
+     "lower": 1071.0539169958793,
+     "upper": 4061.022999987472,
+     "n": 4
+    },
+    "mean": 1926.3562814885518
+   },
+   "complete_audio_ms": {
+    "p50": {
+     "estimate": 1328.6104165017605,
+     "lower": 987.1823330176994,
+     "upper": 4190.21100003738,
+     "n": 4
+    },
+    "p95": {
+     "estimate": 3799.6043437771723,
+     "lower": 1071.0542080341838,
+     "upper": 4190.21100003738,
+     "n": 4
+    },
+    "mean": 1958.65354151465
+   },
+   "cer": 0.109375,
+   "cer_s2t": 0.020833333333333332,
+   "by_length": {
+    "short": {
+     "n": 2,
+     "first_audio_p50": 1328.6101044795942
+    },
+    "medium": {
+     "n": 1,
+     "first_audio_p50": 987.1819170075469
+    },
+    "long": {
+     "n": 1,
+     "first_audio_p50": 4061.022999987472
+    }
+   },
+   "by_task": {
+    "chat": {
+     "n": 1,
+     "first_audio_p50": 1586.166291963309
+    },
+    "memory": {
+     "n": 1,
+     "first_audio_p50": 1071.0539169958793
+    },
+    "reminder": {
+     "n": 1,
+     "first_audio_p50": 987.1819170075469
+    },
+    "health": {
+     "n": 1,
+     "first_audio_p50": 4061.022999987472
+    },
+    "info": {
+     "n": 0,
+     "first_audio_p50": null
+    }
+   }
+  }
+ },
+ "paired_local_minus_cloud_stt_ms": {
+  "mean": -882.9509999486618,
+  "sd": 0.0,
+  "n": 1,
+  "lower": -882.9509999486618,
+  "upper": -882.9509999486618,
+  "method": "t 95% CI",
+  "d_z": null,
+  "wilcoxon_p": 1.0,
+  "wins": 0,
+  "ties": 0,
+  "losses": 1
+ },
+ "paired_local_minus_cloud_first_audio_ms": {
+  "mean": -10253.8356250152,
+  "sd": 0.0,
+  "n": 1,
+  "lower": -10253.8356250152,
+  "upper": -10253.8356250152,
+  "method": "t 95% CI",
+  "d_z": null,
+  "wilcoxon_p": 1.0,
+  "wins": 0,
+  "ties": 0,
+  "losses": 1
+ },
+ "paired_local_minus_cloud_complete_audio_ms": {
+  "mean": -12917.306540941354,
+  "sd": 0.0,
+  "n": 1,
+  "lower": -12917.306540941354,
+  "upper": -12917.306540941354,
+  "method": "t 95% CI",
+  "d_z": null,
+  "wilcoxon_p": 1.0,
+  "wins": 0,
+  "ties": 0,
+  "losses": 1
+ }
+}

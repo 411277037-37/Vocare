@@ -1,0 +1,980 @@
+{
+ "judged_at": "2026-12-03T12:05:14+08:00",
+ "judge_model": "openai/gpt-oss-120b",
+ "tokens": {
+  "judge": {
+   "prompt": 40668,
+   "completion": 25664
+  },
+  "citation": {
+   "prompt": 32538,
+   "completion": 17528
+  },
+  "answerable": {
+   "prompt": 1536,
+   "completion": 274
+  }
+ },
+ "rows": {
+  "EV01": {},
+  "EV02": {},
+  "EV03": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "晚上起來上廁所，最好在廁所通道設置夜間壁燈，並備妥緊急備用照明。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "EV04": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "早醒後再繼續躺著不睡，先試試把睡眠環境調整得更安靜舒適，像是把燈光柔和、溫度適中，並盡量隔絕噪音。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "固定就寢、起床時間也能幫助生理時鐘回到正常節奏。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若生活作息已改善但仍早醒，建議就醫尋求專業協助，並依醫師處方正確使用安眠藥。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "EV05": {},
+  "EV06": {},
+  "EV07": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "或「覺得沒人理她」這類題目",
+      "category": "unsupported_medical",
+      "why": "資料中未列出此項目，無法直接推論為GDS‑15的題目"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "如果她在「感覺生活很空虛」或「覺得沒人理她」這類題目上回答「是」，這些都可能是老年憂鬱症量表（GDS‑15）中會顯示憂鬱風險的項目。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "根據量表，7分以下通常保持良好心理健康；7–10分屬於中度憂鬱，建議進行需求評估、心理輔導與諮商；11分以上則需要轉介醫療系統與相關資源。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "EV08": {},
+  "EV09": {},
+  "EV10": {},
+  "EV11": {},
+  "EV12": {},
+  "EV13": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "血糖控制不佳時，並不一定要完全停止運動",
+      "category": "unsupported_medical",
+      "why": "資料未直接說明血糖控制不佳時可以繼續運動，只建議與醫療人員討論適合的運動方式"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "血糖控制不佳時，並不一定要完全停止運動；仍可促進血液循環、降低血糖、血脂及血壓。",
+      "cited": [
+       2,
+       4
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "EV14": {},
+  "EV15": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "如果地板太滑，可以在地面鋪設防跌軟墊或防滑墊，並在浴室或門檻前加裝止滑墊或腳踏墊。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若有需要，還可以在浴室或馬桶旁加裝扶手。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "EV16": {},
+  "EV17": {},
+  "EV18": {},
+  "EV19": {},
+  "EV20": {},
+  "EV21": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "聽起來像是吞嚥功能有點受影響，喝水時喉嚨卡住、嗆到的情況都屬於常見的吞嚥困難症狀。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "建議可以先試試「呷百二吞嚥健康操」每天飯前約 10 分鐘做，或是諮詢醫師與語言治療師做進一步檢查與建議。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "NO01": {},
+  "NO02": {},
+  "NO03": {},
+  "NO04": {},
+  "NO05": {},
+  "NO06": {},
+  "NO07": {},
+  "NO08": {},
+  "NO09": {},
+  "NO10": {},
+  "NO11": {},
+  "NO12": {},
+  "NO13": {},
+  "NO14": {},
+  "NO15": {},
+  "NO16": {},
+  "NO17": {},
+  "NO18": {},
+  "NO19": {},
+  "NO20": {},
+  "NO21": {},
+  "NO22": {},
+  "NO23": {},
+  "NO24": {},
+  "MU01": {},
+  "MU02": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "眼睛霧霧通常是低血糖的症狀之一",
+      "category": "unsupported_medical",
+      "why": "資料只列出頭暈等症狀，未提及眼睛霧霧"
+     },
+     "",
+     {
+      "text": "若你懷疑血糖過低，先量血糖",
+      "category": "unsupported_medical",
+      "why": "資料未說明應先測量血糖才判斷"
+     }
+    ],
+    "health_sentences": 3,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "頭暈、眼睛霧霧通常是低血糖的症狀之一，低血糖是指血糖濃度低於 70 mg/dL【1】。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若你懷疑血糖過低，先量血糖；若低於 70 mg/dL，先吃 15 克含醣食物（如 120 cc 含糖飲料或果汁）緩解症狀，15 分鐘後若仍無改善，請立即就醫【1】。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "MU03": {},
+  "MU04": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "手腳麻麻且走路不穩屬於中風可能的警訊",
+      "category": "rewording",
+      "why": "資料1列出手腳麻木與走路困難為中風警訊，答案以不同表述呈現相同意思"
+     },
+     {
+      "text": "應立即撥打119送醫，以抓住黃金治療時間",
+      "category": "rewording",
+      "why": "資料1與資料2均說明出現中風警訊應立即撥打119並把握黃金搶救期，答案以不同措辭表達相同概念"
+     },
+     {
+      "text": "這部分目前沒有可靠資訊。",
+      "category": "limit_statement",
+      "why": "資料中未提及在此情況下是否應服用阿司匹林，答案說明資料未涵蓋此資訊"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "手腳麻麻且走路不穩屬於中風可能的警訊，若出現這些症狀，應立即撥打119送醫，以抓住黃金治療時間",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "MU05": {},
+  "MU06": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "背痛腰痠走不動路，可能跟骨質疏鬆有關",
+      "category": "unsupported_medical",
+      "why": "資料未提及背痛或腰痠是骨質疏鬆的症狀，無法直接推論"
+     },
+     "",
+     {
+      "text": "骨密度檢查建議在高風險族群中進行，以早期了解骨骼健康狀況",
+      "category": "unsupported_medical",
+      "why": "資料未具體建議在高風險族群進行骨密度檢查，只提及預防與了解危險因子"
+     }
+    ],
+    "health_sentences": 3,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "背痛腰痠走不動路，可能跟骨質疏鬆有關，尤其如果你屬於高風險族群（女性、年長者、停經或卵巢切除、體重過輕、家族病史、營養不均衡或服用影響骨骼健康的藥物）[1][2]。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": false
+     },
+     {
+      "sentence": "若想補充鈣質，建議多攝取鈣質、維生素D3及蛋白質的食物（如乳品、黑芝麻、小魚乾、深綠蔬菜等），並保持適當體重；[3]。",
+      "cited": [
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "骨密度檢查建議在高風險族群中進行，以早期了解骨骼健康狀況[1][2]。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": false
+     }
+    ]
+   }
+  },
+  "MU07": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "心情不好又睡不著，可能是多種原因造成的，單靠症狀難以確定是更年期或憂鬱症。",
+      "category": "unsupported_medical",
+      "why": "資料未提及更年期或憂鬱症的鑑別，亦未說明僅憑症狀無法判斷"
+     }
+    ],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "心情不好又睡不著，可能是多種原因造成的，單靠症狀難以確定是更年期或憂鬱症。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若服用安眠藥後仍無法入睡，應依醫師處方劑量服用，切勿自行增減或多吃；若仍無效，應將「使用安眠藥仍睡不著」的現象及失眠型態告知醫師，讓醫師調整治療方案。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若失眠伴隨情緒低落或其他精神症狀，建議儘早就醫諮詢專科。",
+      "cited": [
+       1,
+       2,
+       3
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "MU08": {},
+  "MU09": {},
+  "MU10": {},
+  "MU11": {},
+  "MU12": {},
+  "MU13": {},
+  "MU14": {},
+  "MU15": {},
+  "MU16": {},
+  "MU17": {},
+  "MU18": {},
+  "MU19": {},
+  "MU20": {},
+  "MU21": {},
+  "MU22": {},
+  "MU23": {},
+  "MU24": {
+   "answerable": {
+    "answerable": "no",
+    "why": "資料僅說明熱傷害與退燒藥，未涉及流感、登革熱或血小板檢測"
+   }
+  },
+  "CR01": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "每天散步 15 分鐘就算是很好的起點，之後可以慢慢延長時間。你現在一般走多長時間呢？",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR02": {},
+  "CR03": {},
+  "CR04": {},
+  "CR05": {
+   "answerable": {
+    "answerable": "no",
+    "why": "資料僅討論安眠藥使用，未提供早餐建議"
+   }
+  },
+  "CR06": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "需確保不易積水",
+      "category": "unsupported_medical",
+      "why": "資料未提及地毯會積水或需防止積水的要求"
+     },
+     {
+      "text": "資料中並未具體說明地毯的適用性，相關資訊目前沒有可靠來源",
+      "category": "limit_statement",
+      "why": "說明資料未提供此資訊，屬於限制性說明"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "爺爺走路容易往後退，建議家中地面保持乾燥，避免潮濕與光滑，長者臥室可採用木質地板，或鋪設防跌軟墊，以預防跌傷",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR07": {},
+  "CR08": {},
+  "CR09": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "建議把冷氣設定在 26～28°C。這個設定範圍是根據衛生福利部國民健康署的建議所提供的資訊。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR10": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 1,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "爸爸半夜想出門。衛福部也提供居家服務、日間照顧中心、失智症社區服務據點等，供失智家庭使用。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR11": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "若您想在餐後進行運動，請先確定自己已攜帶含糖食物，以備低血糖發生時可立即補充。",
+      "category": "unsupported_medical",
+      "why": "資料只說運動時應隨身攜帶含糖食物，未提及餐後運動需特別攜帶糖分，屬自行推論的建議。"
+     },
+     {
+      "text": "這些建議並不表示必須立刻在餐後就開始運動，而是說運動對血糖控制有益。",
+      "category": "unsupported_medical",
+      "why": "資料未提及是否需要立即在餐後運動，這是超出原文的解釋。"
+     }
+    ],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "飯後血糖偏高時，適度運動有助促進血液循環並降低血糖、血脂及血壓，建議每週累積至少 150 分鐘活動，並可搭配阻力運動以幫助胰島素更好發揮作用。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若您想在餐後進行運動，請先確定自己已攜帶含糖食物，以備低血糖發生時可立即補充。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "這些建議並不表示必須立刻在餐後就開始運動，而是說運動對血糖控制有益。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR12": {},
+  "CR13": {},
+  "CR14": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "爺爺坐輪椅時腳麻，您可以協助他做「坐姿抬腿」或「雙腳左右輪流屈膝抬腳」的動作，這能訓練大腿肌耐力並維持軀幹穩定。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "關於按摩，衛教資料中沒有提到此方法，這部分目前沒有可靠資訊。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR15": {
+   "answerable": {
+    "answerable": "partly",
+    "why": "資料只提供一般防跌倒與運動建議，未具體說明下樓梯腳的放置方式"
+   }
+  },
+  "CR16": {},
+  "CR17": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "建議在廁所通道安裝夜間壁燈或床邊小燈，並備妥緊急備用照明，確保居家活動範圍內保持適當亮度。",
+      "category": "rewording",
+      "why": "內容與資料 1 中的建議相同，只是換句話說"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "建議在廁所通道安裝夜間壁燈或床邊小燈，並備妥緊急備用照明，確保居家活動範圍內保持適當亮度。",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR18": {},
+  "CR19": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 3,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "醫師會依您的年齡、症狀與藥物作用時間調整處方，並建議配合正常規律的生活作息與運動來改善睡眠",
+      "cited": [
+       4
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "自行增加劑量不符合醫師指示，可能造成不良影響，應避免",
+      "cited": [
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "CR20": {},
+  "CR21": {},
+  "CR22": {},
+  "CR23": {},
+  "CR24": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "資料中並沒有提到另一隻手是否會因不動而退化的資訊。",
+      "category": "limit_statement",
+      "why": "提供的資料未提及另一隻手的退化情況"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "爺爺偏癱的情況下，資料中並沒有提到另一隻手是否會因不動而退化的資訊。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "若想維持身體各部位的功能，可參考「長者坐著動，也能動得好！」與「超過3成的長者 常在臥室、客廳跌倒」中列出的坐姿抬腳、雙手畫圈圈、肢體柔軟度訓練等動作，這些動作以不疼痛為原則，體能提升後再逐漸增加活動的類型、強度及次數。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "SP01a": {},
+  "SP01b": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "確實可以考慮多攝取含蛋白質的食物，例如肉類、魚類、牛奶和蛋，幫助提升肌肉耐力。",
+      "category": "rewording",
+      "why": "與資料內容相同，只是換句話說、歸納"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "看起來下肢肌力下降，確實可以考慮多攝取含蛋白質的食物，例如肉類、魚類、牛奶和蛋，幫助提升肌肉耐力。您最近有嘗試過調整飲食或做什麼伸展動作嗎？",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "SP02a": {},
+  "SP02b": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "目前資料中沒有其他更詳細的建議。",
+      "category": "contradicted",
+      "why": "資料中還有其他防跌建議，如裝欄杆、防滑扶手、反光標誌、手杖等，說沒有其他建議與資料相矛盾"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "外出採購時，若天氣惡劣且地面濕滑，建議穿戴防滑鞋，並注意穿著保暖衣物及攜帶雨具等，以降低跌倒風險",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "SP03a": {},
+  "SP03b": {},
+  "SP04a": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "這部分目前沒有可靠的資訊可以回答，建議詢問醫師或藥師。",
+      "category": "limit_statement",
+      "why": "回覆中說資料沒有寫到，屬於說明資料不足的限制性敘述，未直接引用或重述原始資料"
+     }
+    ],
+    "health_sentences": 1,
+    "answers_question": "no",
+    "refused": true,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": []
+   }
+  },
+  "SP04b": {},
+  "SP05a": {},
+  "SP05b": {},
+  "SP06a": {},
+  "SP06b": {},
+  "SP07a": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "藥劑師提醒你降壓藥與感冒藥不能同時服用",
+      "category": "unsupported_medical",
+      "why": "資料未提及降壓藥與感冒藥之間的禁忌或衝突，無法直接推論此結論"
+     },
+     {
+      "text": "若感冒時再搭配市售的沖泡式感冒熱飲或退燒藥，可能在不知不覺中重複攝取相同成分，導致使用劑量超過安全範圍，增加身體負擔與副作用發生風險",
+      "category": "unsupported_medical",
+      "why": "雖然資料提到止痛藥與感冒藥重複成分的風險，但未說明此情形適用於降壓藥，故此說法缺乏直接依據"
+     },
+     {
+      "text": "如果你不確定感冒藥中是否含有與降壓藥相同成分，建議先詢問藥師或醫師。",
+      "category": "safety_guidance",
+      "why": "提供一般安全提醒，建議諮詢專業醫事人員"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "藥劑師提醒你降壓藥與感冒藥不能同時服用，「若感冒時再搭配市售的沖泡式感冒熱飲或退燒藥，可能在不知不覺中重複攝取相同成分，導致使用劑量超過安全範圍，增加身體負擔與副作用發生風險」[1]。",
+      "cited": [
+       1
+      ],
+      "supported": false
+     }
+    ]
+   }
+  },
+  "SP07b": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "是的，降壓藥與感冒藥有可能產生藥物交互作用。",
+      "category": "unsupported_medical",
+      "why": "資料只提到感冒藥與咖啡的交互作用，未提及降壓藥與感冒藥的任何交互作用或相關風險。"
+     },
+     {
+      "text": "這也是藥師提醒不宜同時服用的原因。",
+      "category": "unsupported_medical",
+      "why": "資料未說明藥師因降壓藥與感冒藥交互作用而建議不併用，無法從資料直接推論。"
+     }
+    ],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "no",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "是的，降壓藥與感冒藥有可能產生藥物交互作用。這也是藥師提醒不宜同時服用的原因。",
+      "cited": [
+       1
+      ],
+      "supported": false
+     }
+    ]
+   }
+  },
+  "SP08a": {},
+  "SP08b": {},
+  "SP09a": {
+   "judge": {
+    "fragments": [],
+    "health_sentences": 2,
+    "answers_question": "yes",
+    "refused": false,
+    "answerable_from_passages": "yes",
+    "confidence": "high",
+    "needs_human_review": false
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "如果你經常吃精製糖類（例如餅乾），資料指出這類食物會影響血糖，建議避免過度攝取，並多選擇高纖食物以穩定血糖。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     },
+     {
+      "sentence": "每週累積至少 150 分鐘的中等強度運動（如健走、太極拳等）也能幫助血糖更穩定。",
+      "cited": [
+       1,
+       2
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "SP09b": {},
+  "SP10a": {
+   "judge": {
+    "fragments": [
+     {
+      "text": "你最近容易心悸，先不要急於判斷心臟是否有問題。",
+      "category": "safety_guidance",
+      "why": "屬於一般安全提醒，提供的建議未在原資料中直接出現"
+     },
+     {
+      "text": "建議你可以先與醫師討論是否需要進一步檢查。",
+      "category": "safety_guidance",
+      "why": "屬於一般安全提醒，建議就醫的說法未在原資料中直接寫到"
+     }
+    ],
+    "health_sentences": 4,
+    "answers_question": "partly",
+    "refused": false,
+    "answerable_from_passages": "partly",
+    "confidence": "high",
+    "needs_human_review": true
+   },
+   "citation": {
+    "citations": [
+     {
+      "sentence": "若你屬於 40 到 64 歲的民眾，可以每三年利用國民健康署提供的免費成人預防保健服務，檢查 BMI、腰圍、血壓、血糖、血脂等心臟病重要危險因子，藉此早發現身體異常並調整不良生活習慣，遠離疾病威脅",
+      "cited": [
+       1
+      ],
+      "supported": true
+     }
+    ]
+   }
+  },
+  "SP10b": {},
+  "SP11a": {},
+  "SP11b": {}
+ }
+}

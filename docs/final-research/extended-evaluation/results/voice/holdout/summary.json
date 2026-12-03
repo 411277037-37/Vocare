@@ -1,0 +1,325 @@
+{
+ "valid": true,
+ "power": [
+  {
+   "ac_power": true,
+   "low_power_mode": false,
+   "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t55%; charging; 1:22 remaining present: true"
+  },
+  {
+   "ac_power": true,
+   "low_power_mode": false,
+   "raw": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=7340131)\t72%; charging; 1:00 remaining present: true"
+  }
+ ],
+ "cold": {
+  "retrieval_models_load_ms": 0.3,
+  "local_stt_load_ms": 346.1,
+  "cloud_stt_first_ms": 747.6,
+  "cloud_tts_first_ms": 2130.2,
+  "cloud_agent_first_ms": 1233.4,
+  "local_stt_first_ms": 340.0,
+  "local_tts_first_ms": 474.0,
+  "local_agent_first_ms": 1034.0,
+  "warmup_errors": [
+   "cloud W1: UnboundLocalError",
+   "local W1: UnboundLocalError",
+   "cloud W2: UnboundLocalError",
+   "local W2: UnboundLocalError"
+  ]
+ },
+ "models": {
+  "cloud_stt": "gemini-3.5-transcribe",
+  "local_stt": "mlx-community/whisper-large-v3-turbo",
+  "cloud_tts": "gemini-3.8-flash-lite-tts",
+  "local_tts": "mlx-community/Kokoro-82M-bf16"
+ },
+ "paths": {
+  "cloud": {
+   "n": 60,
+   "failures": 60,
+   "failure_rate": {
+    "k": 60,
+    "n": 60,
+    "p": 1.0,
+    "lower": 0.93982814785791,
+    "upper": 0.9999999999999998,
+    "method": "wilson"
+   },
+   "stt_ms": {
+    "p50": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "p95": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "mean": null
+   },
+   "agent_ms": {
+    "p50": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "p95": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "mean": null
+   },
+   "tts_first_ms": {
+    "p50": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "p95": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "mean": null
+   },
+   "first_audio_ms": {
+    "p50": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "p95": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "mean": null
+   },
+   "complete_audio_ms": {
+    "p50": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "p95": {
+     "estimate": null,
+     "lower": null,
+     "upper": null,
+     "n": 0
+    },
+    "mean": null
+   },
+   "cer": null,
+   "cer_s2t": null,
+   "by_length": {
+    "short": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "medium": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "long": {
+     "n": 0,
+     "first_audio_p50": null
+    }
+   },
+   "by_task": {
+    "chat": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "memory": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "reminder": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "health": {
+     "n": 0,
+     "first_audio_p50": null
+    },
+    "info": {
+     "n": 0,
+     "first_audio_p50": null
+    }
+   }
+  },
+  "local": {
+   "n": 60,
+   "failures": 1,
+   "failure_rate": {
+    "k": 1,
+    "n": 60,
+    "p": 0.016666666666666666,
+    "lower": 0.0029481597947862495,
+    "upper": 0.08855129727590061,
+    "method": "wilson"
+   },
+   "stt_ms": {
+    "p50": {
+     "estimate": 307.52516601933166,
+     "lower": 283.7625829852186,
+     "upper": 324.3575830128975,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 400.51436282810744,
+     "lower": 368.1230916816275,
+     "upper": 440.3901788697105,
+     "n": 59
+    },
+    "mean": 315.6483043409426
+   },
+   "agent_ms": {
+    "p50": {
+     "estimate": 1096.9206659938209,
+     "lower": 1047.6000419585034,
+     "upper": 1242.939833959099,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 2336.156158312223,
+     "lower": 1594.9065419845283,
+     "upper": 3005.6626672972648,
+     "n": 59
+    },
+    "mean": 1244.3209795421385
+   },
+   "tts_first_ms": {
+    "p50": {
+     "estimate": 283.6608749930747,
+     "lower": 223.86754100443795,
+     "upper": 343.2623750413768,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 737.3684006044639,
+     "lower": 627.0965497416909,
+     "upper": 846.9019705604293,
+     "n": 59
+    },
+    "mean": 354.83716524075874
+   },
+   "first_audio_ms": {
+    "p50": {
+     "estimate": 1717.9969999706373,
+     "lower": 1547.5430009537376,
+     "upper": 1840.596791007556,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 3013.406128081259,
+     "lower": 2539.5920297887624,
+     "upper": 3790.600287861861,
+     "n": 59
+    },
+    "mean": 1914.8064491238397
+   },
+   "complete_audio_ms": {
+    "p50": {
+     "estimate": 1763.5439169825986,
+     "lower": 1646.012416051235,
+     "upper": 1976.0993749951012,
+     "n": 59
+    },
+    "p95": {
+     "estimate": 3785.056249750774,
+     "lower": 3007.4580751825115,
+     "upper": 5009.553841926363,
+     "n": 59
+    },
+    "mean": 2106.725117851688
+   },
+   "cer": 0.3571671207290143,
+   "cer_s2t": 0.16344370048077475,
+   "by_length": {
+    "short": {
+     "n": 20,
+     "first_audio_p50": 1547.5128339894582
+    },
+    "medium": {
+     "n": 20,
+     "first_audio_p50": 1806.4344165031798
+    },
+    "long": {
+     "n": 19,
+     "first_audio_p50": 1901.5183750307187
+    }
+   },
+   "by_task": {
+    "chat": {
+     "n": 12,
+     "first_audio_p50": 1871.0575830191374
+    },
+    "memory": {
+     "n": 12,
+     "first_audio_p50": 1600.4950004862621
+    },
+    "reminder": {
+     "n": 12,
+     "first_audio_p50": 1163.9297089714091
+    },
+    "health": {
+     "n": 12,
+     "first_audio_p50": 2370.6980410788674
+    },
+    "info": {
+     "n": 11,
+     "first_audio_p50": 1656.464874977246
+    }
+   }
+  }
+ },
+ "paired_local_minus_cloud_stt_ms": {
+  "mean": null,
+  "sd": null,
+  "n": 0,
+  "lower": null,
+  "upper": null,
+  "d_z": null,
+  "wilcoxon_p": 1.0,
+  "wins": 0,
+  "ties": 0,
+  "losses": 0
+ },
+ "paired_local_minus_cloud_first_audio_ms": {
+  "mean": null,
+  "sd": null,
+  "n": 0,
+  "lower": null,
+  "upper": null,
+  "d_z": null,
+  "wilcoxon_p": 1.0,
+  "wins": 0,
+  "ties": 0,
+  "losses": 0
+ },
+ "paired_local_minus_cloud_complete_audio_ms": {
+  "mean": null,
+  "sd": null,
+  "n": 0,
+  "lower": null,
+  "upper": null,
+  "d_z": null,
+  "wilcoxon_p": 1.0,
+  "wins": 0,
+  "ties": 0,
+  "losses": 0
+ }
+}

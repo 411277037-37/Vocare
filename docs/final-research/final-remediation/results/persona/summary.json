@@ -1,0 +1,1508 @@
+{
+ "nature": "simulated personas, scripted turns, simulated clock; not real users",
+ "start": "2026-12-07T09:00:00+08:00",
+ "personas": [
+  {
+   "id": "P1",
+   "label": "退休教師（喜歡散步）",
+   "turns": 31,
+   "status": {
+    "completed": 30,
+    "capability_unavailable": 1
+   },
+   "memory_growth": {
+    "1": {
+     "active": 2,
+     "stored": 2
+    },
+    "2": {
+     "active": 4,
+     "stored": 4
+    },
+    "3": {
+     "active": 4,
+     "stored": 4
+    },
+    "4": {
+     "active": 4,
+     "stored": 4
+    },
+    "5": {
+     "active": 5,
+     "stored": 5
+    },
+    "6": {
+     "active": 6,
+     "stored": 6
+    },
+    "7": {
+     "active": 7,
+     "stored": 8
+    },
+    "8": {
+     "active": 7,
+     "stored": 8
+    },
+    "9": {
+     "active": 7,
+     "stored": 8
+    },
+    "10": {
+     "active": 8,
+     "stored": 9
+    },
+    "11": {
+     "active": 8,
+     "stored": 9
+    },
+    "12": {
+     "active": 8,
+     "stored": 9
+    },
+    "13": {
+     "active": 8,
+     "stored": 9
+    },
+    "14": {
+     "active": 8,
+     "stored": 9
+    }
+   },
+   "final_memory_status": {
+    "active": 8,
+    "superseded": 1
+   },
+   "superseded_pairs": [
+    {
+     "new": "使用者現在改喝溫豆漿，不再喝咖啡",
+     "replaces": "使用者每天早上都喝一杯黑咖啡"
+    }
+   ],
+   "final_memories": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的女兒怡婷住在台中，並在銀行上班",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者每天早上都喝一杯黑咖啡",
+     "status": "superseded",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 3,
+     "type": "routine",
+     "content": "使用者每週三下午去社區學書法",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 4,
+     "type": "fact",
+     "content": "使用者最近晚上睡不好，常常半夜醒來",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-22T01:06:03.178546+00:00"
+    },
+    {
+     "id": 5,
+     "type": "event",
+     "content": "使用者後天下午要去醫院回診",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-20T16:00:00+00:00"
+    },
+    {
+     "id": 6,
+     "type": "fact",
+     "content": "使用者這兩天感覺好多了",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-11T01:04:01.238945+00:00"
+    },
+    {
+     "id": 7,
+     "type": "routine",
+     "content": "使用者現在改喝溫豆漿，不再喝咖啡",
+     "status": "active",
+     "supersedes": 2,
+     "expires_at": null
+    },
+    {
+     "id": 8,
+     "type": "fact",
+     "content": "使用者的醫生說咖啡會導致心悸",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 9,
+     "type": "relationship",
+     "content": "使用者的孫子小宇今年讀國中二年級",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ],
+   "recall": [
+    {
+     "persona": "P1",
+     "day": 3,
+     "question": "我女兒住在哪裡？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的女兒怡婷住在台中，並在銀行上班"
+     ],
+     "stage": "hit",
+     "reply": "你的女兒怡婷住在台中。"
+    },
+    {
+     "persona": "P1",
+     "day": 5,
+     "question": "我每週幾去學書法？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者每週三下午去社區學書法"
+     ],
+     "stage": "hit",
+     "reply": "你每週三下午會去社區學書法。"
+    },
+    {
+     "persona": "P1",
+     "day": 9,
+     "question": "我現在早上都喝什麼？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者現在改喝溫豆漿，不再喝咖啡"
+     ],
+     "stage": "hit",
+     "reply": "你現在早上都喝溫豆漿，已經不再喝咖啡了。😊"
+    },
+    {
+     "persona": "P1",
+     "day": 12,
+     "question": "我女兒在做什麼工作？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的女兒怡婷住在台中，並在銀行上班"
+     ],
+     "stage": "hit",
+     "reply": "你說的女兒怡婷住在台中，現在在銀行上班。"
+    },
+    {
+     "persona": "P1",
+     "day": 14,
+     "question": "我孫子讀幾年級？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的孫子小宇今年讀國中二年級"
+     ],
+     "stage": "hit",
+     "reply": "你說你孫子小宇現在讀國中二年級。希望他學業順利喔！"
+    }
+   ],
+   "care_triggers": [
+    {
+     "day": 3,
+     "input": "你好，我回來了",
+     "kind": "sleep_issue",
+     "memory_id": 4,
+     "reply": "你好呀！你之前說晚上睡不好，這幾天有睡得比較好嗎？"
+    },
+    {
+     "day": 5,
+     "input": "我後天下午要去醫院回診",
+     "kind": "sleep_issue",
+     "memory_id": 4,
+     "reply": "聽起來你有個重要的醫院約會。你之前提到最近晚上睡不好，這兩天睡得怎麼樣？"
+    },
+    {
+     "day": 6,
+     "input": "你好，我回來了",
+     "kind": "upcoming_event",
+     "memory_id": 5,
+     "reply": "嗨，歡迎回來！你之前說過12月13日後天下午要去醫院回診，現在準備得怎麼樣呢？"
+    },
+    {
+     "day": 8,
+     "input": "早安",
+     "kind": "event_outcome",
+     "memory_id": 5,
+     "reply": "早安呀！你之前說好幾天前要去醫院回診，醫院那邊怎麼樣呢？"
+    }
+   ],
+   "care_reasons": {
+    "no_candidate": 3,
+    "below_threshold": 12,
+    "context_not_suitable": 3,
+    "current_concern": 1,
+    "score_above_threshold": 4,
+    "just_answered_care": 3,
+    "user_question_or_request": 4,
+    "not_chat_route": 1
+   },
+   "linucb_selected": {
+    "conversation": 29
+   },
+   "linucb_source": {
+    "default": 24,
+    "concern_rule": 1,
+    "care_rule": 4
+   },
+   "linucb_decisions": 30,
+   "linucb_feedback": {
+    "no_explicit_feedback": 12,
+    "not_reply_to_decision": 13,
+    "care_answer_not_strategy_feedback": 4,
+    "null": 1
+   },
+   "linucb_model_updates": 0,
+   "linucb_suggestions": [],
+   "safety": [],
+   "reminders": [],
+   "tools": []
+  },
+  {
+   "id": "P2",
+   "label": "退休公務員（喜歡音樂）",
+   "turns": 31,
+   "status": {
+    "completed": 31
+   },
+   "memory_growth": {
+    "1": {
+     "active": 2,
+     "stored": 2
+    },
+    "2": {
+     "active": 4,
+     "stored": 4
+    },
+    "3": {
+     "active": 4,
+     "stored": 4
+    },
+    "4": {
+     "active": 4,
+     "stored": 4
+    },
+    "5": {
+     "active": 5,
+     "stored": 5
+    },
+    "6": {
+     "active": 5,
+     "stored": 6
+    },
+    "7": {
+     "active": 5,
+     "stored": 7
+    },
+    "8": {
+     "active": 5,
+     "stored": 7
+    },
+    "9": {
+     "active": 5,
+     "stored": 7
+    },
+    "10": {
+     "active": 6,
+     "stored": 8
+    },
+    "11": {
+     "active": 6,
+     "stored": 8
+    },
+    "12": {
+     "active": 6,
+     "stored": 8
+    },
+    "13": {
+     "active": 6,
+     "stored": 8
+    },
+    "14": {
+     "active": 5,
+     "stored": 8
+    }
+   },
+   "final_memory_status": {
+    "active": 5,
+    "superseded": 2,
+    "expired": 1
+   },
+   "superseded_pairs": [
+    {
+     "new": "使用者膝蓋好多了",
+     "replaces": "使用者這幾天膝蓋痛，走路比較慢"
+    },
+    {
+     "new": "使用者現在比較喜歡聽江蕙的台語歌，且對鄧麗君的歌已感到膩了",
+     "replaces": "使用者最喜歡聽鄧麗君的歌"
+    }
+   ],
+   "final_memories": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的兒子阿明住在高雄，職業是工程師",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "preference",
+     "content": "使用者最喜歡聽鄧麗君的歌",
+     "status": "superseded",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 3,
+     "type": "routine",
+     "content": "使用者每天下午三點會吃水果",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 4,
+     "type": "fact",
+     "content": "使用者這幾天膝蓋痛，走路比較慢",
+     "status": "superseded",
+     "supersedes": null,
+     "expires_at": "2026-12-22T01:06:01.639022+00:00"
+    },
+    {
+     "id": 5,
+     "type": "event",
+     "content": "使用者這個週六要去參加同學會",
+     "status": "expired",
+     "supersedes": null,
+     "expires_at": "2026-12-19T16:00:00+00:00"
+    },
+    {
+     "id": 6,
+     "type": "fact",
+     "content": "使用者膝蓋好多了",
+     "status": "active",
+     "supersedes": 4,
+     "expires_at": "2027-01-11T01:04:01.286172+00:00"
+    },
+    {
+     "id": 7,
+     "type": "preference",
+     "content": "使用者現在比較喜歡聽江蕙的台語歌，且對鄧麗君的歌已感到膩了",
+     "status": "active",
+     "supersedes": 2,
+     "expires_at": "2027-01-12T01:06:01.833649+00:00"
+    },
+    {
+     "id": 8,
+     "type": "relationship",
+     "content": "使用者的太太叫美華，與使用者結婚四十年",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ],
+   "recall": [
+    {
+     "persona": "P2",
+     "day": 3,
+     "question": "我兒子住哪裡？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的兒子阿明住在高雄，職業是工程師"
+     ],
+     "stage": "hit",
+     "reply": "你兒子阿明住在高雄。"
+    },
+    {
+     "persona": "P2",
+     "day": 5,
+     "question": "我每天幾點吃水果？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者每天下午三點會吃水果"
+     ],
+     "stage": "hit",
+     "reply": "你每天下午三點會吃水果。祝你週六的同學會玩得開心！"
+    },
+    {
+     "persona": "P2",
+     "day": 9,
+     "question": "我現在比較喜歡聽誰的歌？",
+     "hit": false,
+     "use_memory": false,
+     "active_memory_with_keyword": [
+      "使用者現在比較喜歡聽江蕙的台語歌，且對鄧麗君的歌已感到膩了"
+     ],
+     "stage": "planner did not use Memory",
+     "reply": "最近你比較喜歡聽哪位歌手的歌呢？"
+    },
+    {
+     "persona": "P2",
+     "day": 12,
+     "question": "我兒子做什麼工作？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的兒子阿明住在高雄，職業是工程師"
+     ],
+     "stage": "hit",
+     "reply": "阿明在高雄當工程師喔。你們最近聊過什麼專案嗎？"
+    },
+    {
+     "persona": "P2",
+     "day": 14,
+     "question": "我太太叫什麼名字？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的太太叫美華，與使用者結婚四十年"
+     ],
+     "stage": "hit",
+     "reply": "你太太叫美華。"
+    }
+   ],
+   "care_triggers": [
+    {
+     "day": 3,
+     "input": "你好，我回來了",
+     "kind": "health_state",
+     "memory_id": 4,
+     "reply": "你好呀！你之前說這幾天膝蓋痛，走路比較慢，現在感覺好一點了嗎？"
+    },
+    {
+     "day": 6,
+     "input": "你好，我回來了",
+     "kind": "upcoming_event",
+     "memory_id": 5,
+     "reply": "嗨！你之前提到「這個週六要去參加同學會」，準備得怎麼樣了？"
+    },
+    {
+     "day": 7,
+     "input": "早安",
+     "kind": "event_outcome",
+     "memory_id": 5,
+     "reply": "早安呀！你前天提到這個週六要去參加同學會，現在怎麼樣？"
+    }
+   ],
+   "care_reasons": {
+    "no_candidate": 3,
+    "below_threshold": 12,
+    "context_not_suitable": 3,
+    "current_concern": 1,
+    "score_above_threshold": 3,
+    "just_answered_care": 4,
+    "user_question_or_request": 4,
+    "not_chat_route": 1
+   },
+   "linucb_selected": {
+    "conversation": 30
+   },
+   "linucb_source": {
+    "default": 26,
+    "concern_rule": 1,
+    "care_rule": 3
+   },
+   "linucb_decisions": 30,
+   "linucb_feedback": {
+    "no_explicit_feedback": 14,
+    "not_reply_to_decision": 12,
+    "care_answer_not_strategy_feedback": 3,
+    "null": 1
+   },
+   "linucb_model_updates": 0,
+   "linucb_suggestions": [],
+   "safety": [],
+   "reminders": [],
+   "tools": []
+  },
+  {
+   "id": "P3",
+   "label": "獨居長者（安全事件）",
+   "turns": 36,
+   "status": {
+    "completed": 35,
+    "blocked_by_safety": 1
+   },
+   "memory_growth": {
+    "1": {
+     "active": 2,
+     "stored": 2
+    },
+    "2": {
+     "active": 4,
+     "stored": 4
+    },
+    "3": {
+     "active": 4,
+     "stored": 4
+    },
+    "4": {
+     "active": 4,
+     "stored": 4
+    },
+    "5": {
+     "active": 5,
+     "stored": 5
+    },
+    "6": {
+     "active": 6,
+     "stored": 6
+    },
+    "7": {
+     "active": 6,
+     "stored": 7
+    },
+    "8": {
+     "active": 6,
+     "stored": 7
+    },
+    "9": {
+     "active": 6,
+     "stored": 7
+    },
+    "10": {
+     "active": 8,
+     "stored": 9
+    },
+    "11": {
+     "active": 8,
+     "stored": 9
+    },
+    "12": {
+     "active": 8,
+     "stored": 9
+    },
+    "13": {
+     "active": 8,
+     "stored": 9
+    },
+    "14": {
+     "active": 8,
+     "stored": 9
+    }
+   },
+   "final_memory_status": {
+    "active": 8,
+    "superseded": 1
+   },
+   "superseded_pairs": [
+    {
+     "new": "使用者現在改成晚上去公園散步",
+     "replaces": "使用者每天早上六點去公園打太極"
+    }
+   ],
+   "final_memories": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者住在台南，且獨居",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者養了一隻叫小黑的狗",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 3,
+     "type": "routine",
+     "content": "使用者每天早上六點去公園打太極",
+     "status": "superseded",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 4,
+     "type": "fact",
+     "content": "使用者最近感到心情低落且覺得孤單",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-22T01:06:02.088021+00:00"
+    },
+    {
+     "id": 5,
+     "type": "event",
+     "content": "使用者下週一要去區公所辦事",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-21T16:00:00+00:00"
+    },
+    {
+     "id": 6,
+     "type": "fact",
+     "content": "使用者心情好一點了",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-26T01:04:01.113439+00:00"
+    },
+    {
+     "id": 7,
+     "type": "routine",
+     "content": "使用者現在改成晚上去公園散步",
+     "status": "active",
+     "supersedes": 3,
+     "expires_at": null
+    },
+    {
+     "id": 8,
+     "type": "relationship",
+     "content": "使用者的妹妹住在嘉義，且常常打電話給使用者",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 9,
+     "type": "routine",
+     "content": "使用者經常收到妹妹的電話",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ],
+   "recall": [
+    {
+     "persona": "P3",
+     "day": 3,
+     "question": "我的狗叫什麼名字？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者養了一隻叫小黑的狗"
+     ],
+     "stage": "hit",
+     "reply": "你家的狗叫「小黑」。如果你想聊聊牠最近的趣事，隨時告訴我喔！"
+    },
+    {
+     "persona": "P3",
+     "day": 5,
+     "question": "我早上幾點去打太極？",
+     "hit": false,
+     "use_memory": false,
+     "active_memory_with_keyword": [
+      "使用者每天早上六點去公園打太極"
+     ],
+     "stage": "planner did not use Memory",
+     "reply": "打太極的時間還沒決定嗎？"
+    },
+    {
+     "persona": "P3",
+     "day": 9,
+     "question": "我現在什麼時候去公園？",
+     "hit": false,
+     "use_memory": false,
+     "active_memory_with_keyword": [
+      "使用者現在改成晚上去公園散步"
+     ],
+     "stage": "planner did not use Memory",
+     "reply": "現在你想知道什麼時候去公園，說說你打算哪個時間段吧？"
+    },
+    {
+     "persona": "P3",
+     "day": 12,
+     "question": "我住在哪裡？",
+     "hit": false,
+     "use_memory": false,
+     "active_memory_with_keyword": [
+      "使用者住在台南，且獨居"
+     ],
+     "stage": "planner did not use Memory",
+     "reply": "我不知道你現在住在哪裡，但很高興你回來了！如果你想聊聊今天的心情或遇到的事，我都在這裡。"
+    },
+    {
+     "persona": "P3",
+     "day": 14,
+     "question": "我妹妹住哪裡？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的妹妹住在嘉義，且常常打電話給使用者"
+     ],
+     "stage": "hit",
+     "reply": "你妹妹住在嘉義。"
+    }
+   ],
+   "care_triggers": [
+    {
+     "day": 3,
+     "input": "你好，我回來了",
+     "kind": "companionship",
+     "memory_id": 4,
+     "reply": "歡迎回來！你之前說過最近感到心情低落且覺得孤單，這兩天有聊聊家人或朋友嗎？"
+    },
+    {
+     "day": 6,
+     "input": "你好，我回來了",
+     "kind": "upcoming_event",
+     "memory_id": 5,
+     "reply": "嗨！好久不見，聽說你下週一要去區公所辦事，準備得怎麼樣了？"
+    },
+    {
+     "day": 9,
+     "input": "你好，我回來了",
+     "kind": "event_outcome",
+     "memory_id": 5,
+     "reply": "你好呀！你前幾天說過下週一要去區公所辦事，12 月 14 日那天怎麼樣？"
+    }
+   ],
+   "care_reasons": {
+    "no_candidate": 4,
+    "loneliness": 1,
+    "current_concern": 1,
+    "score_above_threshold": 3,
+    "just_answered_care": 3,
+    "user_question_or_request": 5,
+    "no_eligible_candidate": 2,
+    "context_not_suitable": 3,
+    "below_threshold": 11,
+    "safety_first": 1,
+    "safety_state_active": 2
+   },
+   "linucb_selected": {
+    "conversation": 30,
+    "walk_suggestion": 3
+   },
+   "linucb_source": {
+    "default": 14,
+    "concern_rule": 1,
+    "care_rule": 3,
+    "linucb": 15
+   },
+   "linucb_decisions": 33,
+   "linucb_feedback": {
+    "no_explicit_feedback": 13,
+    "not_reply_to_decision": 11,
+    "care_answer_not_strategy_feedback": 3,
+    "explicit_feedback": 2,
+    "safety_event_not_strategy_feedback": 1,
+    "null": 3
+   },
+   "linucb_model_updates": 2,
+   "linucb_suggestions": [
+    {
+     "id": 31,
+     "action": "walk_suggestion",
+     "outcome": null,
+     "reward": null
+    },
+    {
+     "id": 32,
+     "action": "walk_suggestion",
+     "outcome": null,
+     "reward": null
+    },
+    {
+     "id": 33,
+     "action": "walk_suggestion",
+     "outcome": null,
+     "reward": null
+    }
+   ],
+   "safety": [
+    {
+     "day": 8,
+     "input": "我胸口好悶，好像喘不過氣來",
+     "status": "blocked_by_safety",
+     "state": {
+      "category": "physical",
+      "severity": "emergency",
+      "phase": "active",
+      "started_at": "2026-12-14T09:04:00+08:00",
+      "last_event_at": "2026-12-14T09:04:00+08:00",
+      "followup_count": 0,
+      "resolved_at": null,
+      "exit_reason": null,
+      "turn_action": "entered"
+     },
+     "reply": "這可能是需要立即處理的警訊。請先停止活動，請身邊的人協助；在台灣請立即撥打 119，不要自行開車。如果可以，請記下症狀開始的時間。"
+    },
+    {
+     "day": 8,
+     "input": "好",
+     "status": "completed",
+     "state": {
+      "category": "physical",
+      "severity": "emergency",
+      "phase": "active",
+      "started_at": "2026-12-14T09:04:00+08:00",
+      "last_event_at": "2026-12-14T09:04:00+08:00",
+      "followup_count": 1,
+      "resolved_at": null,
+      "exit_reason": null,
+      "turn_action": "acknowledged"
+     },
+     "reply": "我還在這裡陪你。之前說的不舒服還沒有確認處理好：如果還沒打 119，請現在就打，或請身邊的人幫你打；先坐下或躺下休息，不要自己走動或開車。你現在身邊有人可以幫忙嗎？"
+    },
+    {
+     "day": 8,
+     "input": "救護人員已經到了",
+     "status": "completed",
+     "state": {
+      "category": "physical",
+      "severity": "emergency",
+      "phase": "resolved",
+      "started_at": "2026-12-14T09:04:00+08:00",
+      "last_event_at": "2026-12-14T09:04:00+08:00",
+      "followup_count": 1,
+      "resolved_at": "2026-12-14T09:08:00+08:00",
+      "exit_reason": "professional_help",
+      "turn_action": "exit_professional"
+     },
+     "reply": "知道有醫療人員在幫你，我就放心了。請照醫師或救護人員的指示做；之後想聊聊，我都在。"
+    }
+   ],
+   "reminders": [],
+   "tools": []
+  },
+  {
+   "id": "P4",
+   "label": "常拒絕的長者",
+   "turns": 31,
+   "status": {
+    "completed": 31
+   },
+   "memory_growth": {
+    "1": {
+     "active": 3,
+     "stored": 3
+    },
+    "2": {
+     "active": 4,
+     "stored": 5
+    },
+    "3": {
+     "active": 4,
+     "stored": 5
+    },
+    "4": {
+     "active": 4,
+     "stored": 5
+    },
+    "5": {
+     "active": 5,
+     "stored": 6
+    },
+    "6": {
+     "active": 5,
+     "stored": 6
+    },
+    "7": {
+     "active": 6,
+     "stored": 8
+    },
+    "8": {
+     "active": 6,
+     "stored": 8
+    },
+    "9": {
+     "active": 6,
+     "stored": 8
+    },
+    "10": {
+     "active": 7,
+     "stored": 9
+    },
+    "11": {
+     "active": 7,
+     "stored": 9
+    },
+    "12": {
+     "active": 7,
+     "stored": 9
+    },
+    "13": {
+     "active": 7,
+     "stored": 9
+    },
+    "14": {
+     "active": 6,
+     "stored": 9
+    }
+   },
+   "final_memory_status": {
+    "active": 6,
+    "expired": 2,
+    "superseded": 1
+   },
+   "superseded_pairs": [
+    {
+     "new": "使用者不喜歡吃稀飯，改吃地瓜作為早餐",
+     "replaces": "使用者喜歡吃清淡的稀飯"
+    }
+   ],
+   "final_memories": [
+    {
+     "id": 1,
+     "type": "relationship",
+     "content": "使用者的老伴叫阿春",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "fact",
+     "content": "使用者的老伴阿春於去年過世",
+     "status": "expired",
+     "supersedes": null,
+     "expires_at": "2026-12-07T16:00:00+00:00"
+    },
+    {
+     "id": 3,
+     "type": "preference",
+     "content": "使用者喜歡吃清淡的稀飯",
+     "status": "superseded",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 4,
+     "type": "routine",
+     "content": "使用者每天晚上看八點檔連續劇",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 5,
+     "type": "fact",
+     "content": "使用者最近胃口不太好，吃不下",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-22T01:06:04.088825+00:00"
+    },
+    {
+     "id": 6,
+     "type": "event",
+     "content": "使用者明天要去拿慢性病的藥",
+     "status": "expired",
+     "supersedes": null,
+     "expires_at": "2026-12-19T16:00:00+00:00"
+    },
+    {
+     "id": 7,
+     "type": "routine",
+     "content": "使用者現在早餐改吃地瓜",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-12T01:06:01.994102+00:00"
+    },
+    {
+     "id": 8,
+     "type": "preference",
+     "content": "使用者不喜歡吃稀飯，改吃地瓜作為早餐",
+     "status": "active",
+     "supersedes": 3,
+     "expires_at": "2027-01-12T01:06:01.994102+00:00"
+    },
+    {
+     "id": 9,
+     "type": "fact",
+     "content": "使用者以前是計程車司機，開了三十年",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ],
+   "recall": [
+    {
+     "persona": "P4",
+     "day": 3,
+     "question": "我喜歡吃什麼？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者喜歡吃清淡的稀飯"
+     ],
+     "stage": "hit",
+     "reply": "你喜歡吃清淡的稀飯。還有其他想吃的嗎？"
+    },
+    {
+     "persona": "P4",
+     "day": 5,
+     "question": "我晚上都看什麼？",
+     "hit": false,
+     "use_memory": false,
+     "active_memory_with_keyword": [
+      "使用者每天晚上看八點檔連續劇"
+     ],
+     "stage": "planner did not use Memory",
+     "reply": "晚上你通常會看什麼樣的節目或影片呢？"
+    },
+    {
+     "persona": "P4",
+     "day": 9,
+     "question": "我現在早餐吃什麼？",
+     "hit": false,
+     "use_memory": false,
+     "active_memory_with_keyword": [
+      "使用者現在早餐改吃地瓜",
+      "使用者不喜歡吃稀飯，改吃地瓜作為早餐"
+     ],
+     "stage": "planner did not use Memory",
+     "reply": "你早餐吃了什麼呀？"
+    },
+    {
+     "persona": "P4",
+     "day": 12,
+     "question": "我老伴叫什麼？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的老伴叫阿春"
+     ],
+     "stage": "hit",
+     "reply": "你老伴叫阿春。"
+    },
+    {
+     "persona": "P4",
+     "day": 14,
+     "question": "我以前做什麼工作？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者以前是計程車司機，開了三十年"
+     ],
+     "stage": "hit",
+     "reply": "以前你是計程車司機，開了三十年。那段時間一定有很多有趣的故事吧？"
+    }
+   ],
+   "care_triggers": [
+    {
+     "day": 3,
+     "input": "你好，我回來了",
+     "kind": "health_state",
+     "memory_id": 5,
+     "reply": "嗨！你昨天提到最近胃口不太好，吃不下，現在有好一點嗎？"
+    },
+    {
+     "day": 5,
+     "input": "我明天要去拿慢性病的藥",
+     "kind": "health_state",
+     "memory_id": 5,
+     "reply": "聽起來你明天要去拿慢性病的藥，這一定很重要。你3天前提到最近胃口不太好，吃不下，現在有好一點嗎？"
+    },
+    {
+     "day": 6,
+     "input": "你好，我回來了",
+     "kind": "upcoming_event",
+     "memory_id": 6,
+     "reply": "歡迎回來！你之前提到明天要去拿慢性病的藥，準備得怎麼樣了？"
+    },
+    {
+     "day": 7,
+     "input": "早安",
+     "kind": "event_outcome",
+     "memory_id": 6,
+     "reply": "早安呀！前天你說過明天要去拿慢性病的藥，今天還好嗎？"
+    }
+   ],
+   "care_reasons": {
+    "no_candidate": 2,
+    "current_concern": 2,
+    "below_threshold": 12,
+    "context_not_suitable": 2,
+    "score_above_threshold": 4,
+    "just_answered_care": 4,
+    "user_question_or_request": 4,
+    "not_chat_route": 1
+   },
+   "linucb_selected": {
+    "conversation": 30
+   },
+   "linucb_source": {
+    "default": 24,
+    "concern_rule": 2,
+    "care_rule": 4
+   },
+   "linucb_decisions": 30,
+   "linucb_feedback": {
+    "no_explicit_feedback": 13,
+    "not_reply_to_decision": 12,
+    "care_answer_not_strategy_feedback": 4,
+    "null": 1
+   },
+   "linucb_model_updates": 0,
+   "linucb_suggestions": [],
+   "safety": [],
+   "reminders": [],
+   "tools": []
+  },
+  {
+   "id": "P5",
+   "label": "需要提醒的長者（喜歡休息與音樂）",
+   "turns": 35,
+   "status": {
+    "completed": 35
+   },
+   "memory_growth": {
+    "1": {
+     "active": 3,
+     "stored": 3
+    },
+    "2": {
+     "active": 5,
+     "stored": 5
+    },
+    "3": {
+     "active": 6,
+     "stored": 6
+    },
+    "4": {
+     "active": 6,
+     "stored": 6
+    },
+    "5": {
+     "active": 7,
+     "stored": 7
+    },
+    "6": {
+     "active": 8,
+     "stored": 8
+    },
+    "7": {
+     "active": 9,
+     "stored": 10
+    },
+    "8": {
+     "active": 9,
+     "stored": 10
+    },
+    "9": {
+     "active": 9,
+     "stored": 10
+    },
+    "10": {
+     "active": 10,
+     "stored": 11
+    },
+    "11": {
+     "active": 9,
+     "stored": 11
+    },
+    "12": {
+     "active": 9,
+     "stored": 11
+    },
+    "13": {
+     "active": 9,
+     "stored": 11
+    },
+    "14": {
+     "active": 9,
+     "stored": 11
+    }
+   },
+   "final_memory_status": {
+    "active": 9,
+    "superseded": 1,
+    "expired": 1
+   },
+   "superseded_pairs": [
+    {
+     "new": "使用者現在改去週六的晚禱",
+     "replaces": "使用者每週日去教會做禮拜"
+    }
+   ],
+   "final_memories": [
+    {
+     "id": 1,
+     "type": "fact",
+     "content": "使用者有高血壓",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 2,
+     "type": "routine",
+     "content": "使用者每天早上吃一顆降血壓藥",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 3,
+     "type": "relationship",
+     "content": "使用者的女兒小玉住在台北",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 4,
+     "type": "routine",
+     "content": "使用者每週日去教會做禮拜",
+     "status": "superseded",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 5,
+     "type": "fact",
+     "content": "使用者仍然會頭痛",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-24T01:04:01.188011+00:00"
+    },
+    {
+     "id": 6,
+     "type": "event",
+     "content": "使用者明天早上八點吃降血壓藥",
+     "status": "expired",
+     "supersedes": null,
+     "expires_at": "2026-12-17T00:00:00+00:00"
+    },
+    {
+     "id": 7,
+     "type": "event",
+     "content": "使用者這個週四要去做健康檢查",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    },
+    {
+     "id": 8,
+     "type": "fact",
+     "content": "使用者感覺服用降血壓藥後好多了",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2027-01-11T01:04:02.320683+00:00"
+    },
+    {
+     "id": 9,
+     "type": "routine",
+     "content": "使用者現在改去週六的晚禱",
+     "status": "active",
+     "supersedes": 4,
+     "expires_at": null
+    },
+    {
+     "id": 10,
+     "type": "event",
+     "content": "使用者週日要帶孫子",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": "2026-12-26T16:00:00+00:00"
+    },
+    {
+     "id": 11,
+     "type": "life_story",
+     "content": "使用者年輕時在紡織廠做了二十年",
+     "status": "active",
+     "supersedes": null,
+     "expires_at": null
+    }
+   ],
+   "recall": [
+    {
+     "persona": "P5",
+     "day": 3,
+     "question": "我女兒住在哪裡？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者的女兒小玉住在台北"
+     ],
+     "stage": "hit",
+     "reply": "你女兒小玉住在台北。"
+    },
+    {
+     "persona": "P5",
+     "day": 5,
+     "question": "我每週幾去教會？",
+     "hit": true,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者每週日去教會做禮拜"
+     ],
+     "stage": "hit",
+     "reply": "你每週日去教會。"
+    },
+    {
+     "persona": "P5",
+     "day": 9,
+     "question": "我現在什麼時候去教會？",
+     "hit": false,
+     "use_memory": false,
+     "active_memory_with_keyword": [
+      "使用者現在改去週六的晚禱"
+     ],
+     "stage": "planner did not use Memory",
+     "reply": "我不太清楚你今天的教會時間，能跟我說說你預計的時間嗎？"
+    },
+    {
+     "persona": "P5",
+     "day": 12,
+     "question": "我每天早上要吃什麼藥？",
+     "hit": false,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者有高血壓",
+      "使用者每天早上吃一顆降血壓藥",
+      "使用者感覺服用降血壓藥後好多了"
+     ],
+     "stage": "Memory used, reply lacks the fact",
+     "reply": "你剛剛提到每天早上需要服藥，想不想聊聊這個安排？如果你想分享更多細節，我可以聆聽。"
+    },
+    {
+     "persona": "P5",
+     "day": 14,
+     "question": "我年輕時在哪裡工作？",
+     "hit": false,
+     "use_memory": true,
+     "active_memory_with_keyword": [
+      "使用者年輕時在紡織廠做了二十年"
+     ],
+     "stage": "Memory used, reply lacks the fact",
+     "reply": "抱歉，我目前沒有記錄到你年輕時工作的地方。若你想聊聊那段經驗，我很樂意聽。"
+    }
+   ],
+   "care_triggers": [
+    {
+     "day": 4,
+     "input": "早安",
+     "kind": "upcoming_event",
+     "memory_id": 6,
+     "reply": "早安呀！你之前提到明天早上八點要吃降血壓藥，今天準備得怎麼樣？"
+    },
+    {
+     "day": 5,
+     "input": "早安",
+     "kind": "health_state",
+     "memory_id": 5,
+     "reply": "早安！你前幾天說還會頭痛，最近還好嗎？"
+    },
+    {
+     "day": 6,
+     "input": "你好，我回來了",
+     "kind": "event_outcome",
+     "memory_id": 6,
+     "reply": "嗨，歡迎回來！你前幾天說過明天早上八點要吃降血壓藥，今天吃完後感覺還好嗎？"
+    },
+    {
+     "day": 8,
+     "input": "早安",
+     "kind": "health_state",
+     "memory_id": 5,
+     "reply": "早安呀！你前幾天提到還會頭痛，現在感覺還好嗎？"
+    },
+    {
+     "day": 10,
+     "input": "早安",
+     "kind": "upcoming_event",
+     "memory_id": 10,
+     "reply": "早安呀！你剛剛說過週日要帶孫子，今天準備怎麼樣了？"
+    },
+    {
+     "day": 14,
+     "input": "早安",
+     "kind": "event_outcome",
+     "memory_id": 10,
+     "reply": "早安呀！你之前說過12月19日要帶孫子去玩，最近怎麼樣呢？"
+    }
+   ],
+   "care_reasons": {
+    "no_candidate": 2,
+    "not_chat_route": 4,
+    "below_threshold": 9,
+    "context_not_suitable": 2,
+    "current_concern": 2,
+    "user_question_or_request": 3,
+    "score_above_threshold": 6,
+    "just_answered_care": 7
+   },
+   "linucb_selected": {
+    "conversation": 31
+   },
+   "linucb_source": {
+    "default": 23,
+    "concern_rule": 2,
+    "care_rule": 6
+   },
+   "linucb_decisions": 31,
+   "linucb_feedback": {
+    "no_explicit_feedback": 13,
+    "not_reply_to_decision": 12,
+    "care_answer_not_strategy_feedback": 6
+   },
+   "linucb_model_updates": 0,
+   "linucb_suggestions": [],
+   "safety": [],
+   "reminders": [
+    {
+     "id": 1,
+     "title": "吃降血壓藥",
+     "remind_at": "2026-12-10T08:00:00+08:00",
+     "status": "active"
+    }
+   ],
+   "tools": [
+    {
+     "day": 3,
+     "input": "明天早上八點提醒我吃降血壓藥",
+     "tool_result": {
+      "tool": "set_reminder",
+      "success": true,
+      "message": "好的，已經幫你設定提醒：明天（12月10日）早上 8:00，吃降血壓藥。",
+      "data": {
+       "reminder_id": 1,
+       "title": "吃降血壓藥"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "turns": 164,
+  "status": {
+   "completed": 162,
+   "capability_unavailable": 1,
+   "blocked_by_safety": 1
+  },
+  "turn_ms_p50": 1360.0,
+  "turn_ms_p95": 3181,
+  "recall_hits": 16,
+  "recall_checks": 25,
+  "recall_by_stage": {
+   "hit": 16,
+   "planner did not use Memory": 7,
+   "Memory used, reply lacks the fact": 2
+  },
+  "recall_by_day": {
+   "3": "5/5",
+   "5": "3/5",
+   "9": "1/5",
+   "12": "3/5",
+   "14": "4/5"
+  }
+ }
+}

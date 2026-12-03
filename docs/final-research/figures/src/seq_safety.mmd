@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor U as 長者
+  participant G as 規則安全閘
+  participant X as 執行器
+  participant ST as 短期安全狀態
+  participant LU as LinUCB／CareScore
+  U->>G: 我胸口好痛，喘不過氣來
+  G-->>X: 命中「胸悶或胸痛」emergency
+  X->>ST: enter(physical, emergency)
+  X->>LU: 關閉未回饋的策略決策（不學習）
+  X-->>U: 請立即撥打 119…（固定回覆，不進長期記憶）
+  U->>X: 好
+  X->>ST: classify_followup → acknowledged
+  X-->>U: 我還在這裡陪你…如果還沒打 119，請現在就打
+  U->>X: 今天天氣怎麼樣？
+  X->>ST: other → 照常回答＋安全提醒，移除「已通知」宣稱
+  X-->>U: 先提醒你…抱歉我查不到天氣
+  U->>X: 救護人員已經到了
+  X->>ST: exit_professional → resolved
+  X-->>U: 知道有醫療人員在幫你，我就放心了
+  U->>X: 我們來聊聊花園吧
+  X->>LU: 恢復策略選擇與記憶整理

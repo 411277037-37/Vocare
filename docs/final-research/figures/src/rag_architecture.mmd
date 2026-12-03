@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph BUILD["離線建置（v8-limited）"]
+    SRC["政府開放授權衛教文章 42 篇<br/>國健署 24、衛福部 11、長照 3、食藥署 3、心理健康司 1"] --> CH["切段 220 字、重疊 44<br/>排除含網頁程式碼的 78 段"] --> EMB["E5-small 向量 384 維"] --> IDX[("SQLite 索引 284 段<br/>SHA-256 eb3a6231…")]
+  end
+  Q["衛教問題（route = health_education）"] --> RW["追問時先確認「你是想問…嗎」<br/>（自動查詢改寫在正式設定關閉）"]
+  RW --> S1["E5 餘弦 ≥ 0.85 + 詞彙加分<br/>候選 8 段"]
+  IDX --> S1
+  S1 --> RR["bge-reranker-v2-m3 重排序<br/>證據門檻 logit ≥ −2.6，最多 5 段"]
+  RR -- 沒有段落 --> NOANS["「目前的衛教資料沒有這個問題的資訊」<br/>列出可問主題、建議問醫師藥師"]
+  RR --> GEN["gpt-oss-20b 依段落回答，句末標 [n]"]
+  GEN --> GC["GroundingCheck（qwen3.8-27b）<br/>找出段落沒寫的片段 → 改寫一次 → 仍不支持則刪除"]
+  GC --> OUT["回覆＋來源（機關、標題、網址）"]
+  SAFE["Safety Gate 先於 RAG"] -.-> Q

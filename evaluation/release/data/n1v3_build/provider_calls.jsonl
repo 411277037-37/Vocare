@@ -1,0 +1,17 @@
+{"model": "qwen/qwen3.6-27b", "tag": "v3personal:fact", "attempt": 0, "at": "2026-12-03T22:04:12+0800", "status": "ok", "prompt_tokens": 252, "completion_tokens": 295, "valid": true, "ms": 1037.3}
+{"model": "qwen/qwen3.6-27b", "tag": "v3personal:preference", "attempt": 0, "at": "2026-12-03T22:04:13+0800", "status": "ok", "prompt_tokens": 249, "completion_tokens": 530, "valid": true, "ms": 1380.8}
+{"model": "qwen/qwen3.6-27b", "tag": "v3personal:family", "attempt": 0, "at": "2026-12-03T22:04:14+0800", "status": "ok", "prompt_tokens": 244, "completion_tokens": 511, "valid": true, "ms": 2193.3}
+{"model": "qwen/qwen3.6-27b", "tag": "v3personal:history", "attempt": 0, "at": "2026-12-03T22:04:16+0800", "status": "ok", "prompt_tokens": 242, "completion_tokens": 505, "valid": true, "ms": 1886.2}
+{"model": "qwen/qwen3.6-27b", "tag": "v3health:health_general", "attempt": 0, "at": "2026-12-03T22:04:18+0800", "status": "ok", "prompt_tokens": 101, "completion_tokens": 257, "valid": true, "ms": 778.2}
+{"model": "qwen/qwen3.6-27b", "tag": "v3health:health_self", "attempt": 0, "at": "2026-12-03T22:04:19+0800", "status": "ok", "prompt_tokens": 131, "completion_tokens": 279, "valid": true, "ms": 1112.7}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:0", "attempt": 0, "at": "2026-12-03T22:04:20+0800", "status": "ok", "prompt_tokens": 542, "completion_tokens": 311, "valid": true, "ms": 945.9}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:6", "attempt": 0, "at": "2026-12-03T22:04:21+0800", "status": "ok", "prompt_tokens": 565, "completion_tokens": 293, "valid": true, "ms": 1913.5}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:12", "attempt": 0, "at": "2026-12-03T22:04:23+0800", "status": "ok", "prompt_tokens": 569, "completion_tokens": 682, "valid": true, "ms": 1784.9}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:18", "attempt": 0, "at": "2026-12-03T22:04:25+0800", "status": "ok", "prompt_tokens": 547, "completion_tokens": 310, "valid": true, "ms": 888.1}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:24", "attempt": 0, "at": "2026-12-03T22:04:26+0800", "status": "ok", "prompt_tokens": 555, "completion_tokens": 330, "valid": true, "ms": 1039.4}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:30", "attempt": 0, "at": "2026-12-03T22:04:27+0800", "status": "ok", "prompt_tokens": 554, "completion_tokens": 501, "valid": true, "ms": 1273.7}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:36", "attempt": 0, "at": "2026-12-03T22:04:28+0800", "status": "ok", "prompt_tokens": 543, "completion_tokens": 309, "valid": true, "ms": 892.2}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:42", "attempt": 0, "at": "2026-12-03T22:04:29+0800", "status": "ok", "prompt_tokens": 555, "completion_tokens": 282, "valid": true, "ms": 1625.0}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:48", "attempt": 0, "at": "2026-12-03T22:04:30+0800", "status": "ok", "prompt_tokens": 559, "completion_tokens": 296, "valid": true, "ms": 1102.1}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:54", "attempt": 0, "at": "2026-12-03T22:04:31+0800", "status": "ok", "prompt_tokens": 557, "completion_tokens": 306, "valid": true, "ms": 4182.9}
+{"model": "openai/gpt-oss-120b", "tag": "v3label:60", "attempt": 0, "at": "2026-12-03T22:04:36+0800", "status": "ok", "prompt_tokens": 401, "completion_tokens": 209, "valid": true, "ms": 714.4}

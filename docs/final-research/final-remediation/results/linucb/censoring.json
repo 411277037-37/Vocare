@@ -1,0 +1,4411 @@
+{
+ "source": "docs/final-research/extended-evaluation/results/linucb/holdout/runs.json.gz",
+ "horizon_after_change": 500,
+ "note": "500 = censored (not adapted in the observation window), not a success",
+ "profiles": {
+  "reversal_abrupt": {
+   "linucb": {
+    "n": 50,
+    "adapted_within_500": 16,
+    "censored": 34,
+    "km_median": null,
+    "rmst_500": 429.8,
+    "naive_median_treating_500_as_value": 500,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      166,
+      0.98
+     ],
+     [
+      179,
+      0.96
+     ],
+     [
+      213,
+      0.94
+     ],
+     [
+      214,
+      0.92
+     ],
+     [
+      226,
+      0.9
+     ],
+     [
+      258,
+      0.88
+     ],
+     [
+      259,
+      0.86
+     ],
+     [
+      262,
+      0.84
+     ],
+     [
+      293,
+      0.82
+     ],
+     [
+      296,
+      0.8
+     ],
+     [
+      303,
+      0.78
+     ],
+     [
+      314,
+      0.76
+     ],
+     [
+      343,
+      0.74
+     ],
+     [
+      378,
+      0.72
+     ],
+     [
+      391,
+      0.7
+     ],
+     [
+      396,
+      0.68
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 213,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 296,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 259,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 314,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 343,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 396,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 226,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 391,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 258,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 378,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 303,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 214,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 262,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 293,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 179,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 166,
+      "status": "adapted"
+     }
+    ]
+   },
+   "dlinucb": {
+    "n": 50,
+    "adapted_within_500": 49,
+    "censored": 1,
+    "km_median": 156,
+    "rmst_500": 175.1,
+    "naive_median_treating_500_as_value": 160,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      50,
+      0.94
+     ],
+     [
+      54,
+      0.92
+     ],
+     [
+      69,
+      0.9
+     ],
+     [
+      73,
+      0.88
+     ],
+     [
+      76,
+      0.86
+     ],
+     [
+      93,
+      0.84
+     ],
+     [
+      97,
+      0.82
+     ],
+     [
+      113,
+      0.8
+     ],
+     [
+      115,
+      0.76
+     ],
+     [
+      119,
+      0.74
+     ],
+     [
+      122,
+      0.72
+     ],
+     [
+      125,
+      0.7
+     ],
+     [
+      129,
+      0.68
+     ],
+     [
+      130,
+      0.66
+     ],
+     [
+      131,
+      0.64
+     ],
+     [
+      133,
+      0.62
+     ],
+     [
+      136,
+      0.58
+     ],
+     [
+      143,
+      0.54
+     ],
+     [
+      156,
+      0.5
+     ],
+     [
+      160,
+      0.48
+     ],
+     [
+      165,
+      0.46
+     ],
+     [
+      167,
+      0.44
+     ],
+     [
+      168,
+      0.42
+     ],
+     [
+      171,
+      0.4
+     ],
+     [
+      177,
+      0.38
+     ],
+     [
+      186,
+      0.36
+     ],
+     [
+      197,
+      0.32
+     ],
+     [
+      203,
+      0.3
+     ],
+     [
+      211,
+      0.28
+     ],
+     [
+      217,
+      0.26
+     ],
+     [
+      226,
+      0.24
+     ],
+     [
+      232,
+      0.22
+     ],
+     [
+      233,
+      0.18
+     ],
+     [
+      237,
+      0.16
+     ],
+     [
+      256,
+      0.14
+     ],
+     [
+      271,
+      0.12
+     ],
+     [
+      277,
+      0.1
+     ],
+     [
+      317,
+      0.08
+     ],
+     [
+      322,
+      0.06
+     ],
+     [
+      336,
+      0.04
+     ],
+     [
+      381,
+      0.02
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 136,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 156,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 197,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 76,
+      "status": "adapted"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 73,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 381,
+      "status": "adapted"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 119,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 122,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 277,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 69,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 131,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 165,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 54,
+      "status": "adapted"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 177,
+      "status": "adapted"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 125,
+      "status": "adapted"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 317,
+      "status": "adapted"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 97,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 237,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 336,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 143,
+      "status": "adapted"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 93,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 171,
+      "status": "adapted"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 133,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 167,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 322,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 233,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 271,
+      "status": "adapted"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 197,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 136,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 256,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 211,
+      "status": "adapted"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 232,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 168,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 217,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 115,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 113,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 203,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 160,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 115,
+      "status": "adapted"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 143,
+      "status": "adapted"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 129,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 233,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 156,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 186,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 226,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 130,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 50,
+      "status": "adapted"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 80.769485271166,
+     "p_value": 2.536446086174745e-19
+    }
+   },
+   "swlinucb": {
+    "n": 50,
+    "adapted_within_500": 48,
+    "censored": 2,
+    "km_median": 177,
+    "rmst_500": 183.6,
+    "naive_median_treating_500_as_value": 178,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      50,
+      0.96
+     ],
+     [
+      53,
+      0.94
+     ],
+     [
+      57,
+      0.92
+     ],
+     [
+      71,
+      0.9
+     ],
+     [
+      79,
+      0.88
+     ],
+     [
+      92,
+      0.86
+     ],
+     [
+      101,
+      0.82
+     ],
+     [
+      102,
+      0.8
+     ],
+     [
+      103,
+      0.78
+     ],
+     [
+      123,
+      0.76
+     ],
+     [
+      132,
+      0.72
+     ],
+     [
+      137,
+      0.7
+     ],
+     [
+      142,
+      0.68
+     ],
+     [
+      144,
+      0.66
+     ],
+     [
+      147,
+      0.64
+     ],
+     [
+      148,
+      0.62
+     ],
+     [
+      152,
+      0.6
+     ],
+     [
+      158,
+      0.56
+     ],
+     [
+      162,
+      0.54
+     ],
+     [
+      164,
+      0.52
+     ],
+     [
+      177,
+      0.5
+     ],
+     [
+      178,
+      0.48
+     ],
+     [
+      180,
+      0.46
+     ],
+     [
+      181,
+      0.42
+     ],
+     [
+      187,
+      0.38
+     ],
+     [
+      188,
+      0.36
+     ],
+     [
+      200,
+      0.34
+     ],
+     [
+      204,
+      0.3
+     ],
+     [
+      215,
+      0.28
+     ],
+     [
+      217,
+      0.26
+     ],
+     [
+      218,
+      0.24
+     ],
+     [
+      221,
+      0.2
+     ],
+     [
+      224,
+      0.18
+     ],
+     [
+      238,
+      0.16
+     ],
+     [
+      253,
+      0.14
+     ],
+     [
+      279,
+      0.12
+     ],
+     [
+      288,
+      0.1
+     ],
+     [
+      304,
+      0.08
+     ],
+     [
+      319,
+      0.06
+     ],
+     [
+      359,
+      0.04
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 215,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 180,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 181,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 187,
+      "status": "adapted"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 218,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 200,
+      "status": "adapted"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 101,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 238,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 152,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 221,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 162,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 53,
+      "status": "adapted"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 279,
+      "status": "adapted"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 132,
+      "status": "adapted"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 132,
+      "status": "adapted"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 164,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 57,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 148,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 304,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 123,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 71,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 92,
+      "status": "adapted"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 158,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 221,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 147,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 137,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 103,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 158,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 224,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 144,
+      "status": "adapted"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 204,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 188,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 142,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 217,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 178,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 79,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 319,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 359,
+      "status": "adapted"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 181,
+      "status": "adapted"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 101,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 177,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 187,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 204,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 253,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 288,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 102,
+      "status": "adapted"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 75.01444984083344,
+     "p_value": 4.672815585270259e-18
+    }
+   },
+   "ucb": {
+    "n": 50,
+    "adapted_within_500": 50,
+    "censored": 0,
+    "km_median": 135,
+    "rmst_500": 148.7,
+    "naive_median_treating_500_as_value": 143,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      50,
+      0.9
+     ],
+     [
+      72,
+      0.88
+     ],
+     [
+      73,
+      0.86
+     ],
+     [
+      78,
+      0.84
+     ],
+     [
+      79,
+      0.82
+     ],
+     [
+      84,
+      0.8
+     ],
+     [
+      87,
+      0.78
+     ],
+     [
+      95,
+      0.76
+     ],
+     [
+      104,
+      0.72
+     ],
+     [
+      105,
+      0.7
+     ],
+     [
+      108,
+      0.68
+     ],
+     [
+      111,
+      0.64
+     ],
+     [
+      112,
+      0.62
+     ],
+     [
+      115,
+      0.6
+     ],
+     [
+      119,
+      0.58
+     ],
+     [
+      120,
+      0.56
+     ],
+     [
+      122,
+      0.54
+     ],
+     [
+      133,
+      0.52
+     ],
+     [
+      135,
+      0.5
+     ],
+     [
+      143,
+      0.48
+     ],
+     [
+      149,
+      0.46
+     ],
+     [
+      155,
+      0.44
+     ],
+     [
+      160,
+      0.42
+     ],
+     [
+      161,
+      0.4
+     ],
+     [
+      163,
+      0.38
+     ],
+     [
+      174,
+      0.36
+     ],
+     [
+      177,
+      0.34
+     ],
+     [
+      179,
+      0.32
+     ],
+     [
+      191,
+      0.3
+     ],
+     [
+      193,
+      0.26
+     ],
+     [
+      195,
+      0.24
+     ],
+     [
+      198,
+      0.22
+     ],
+     [
+      199,
+      0.2
+     ],
+     [
+      205,
+      0.18
+     ],
+     [
+      209,
+      0.16
+     ],
+     [
+      210,
+      0.14
+     ],
+     [
+      234,
+      0.12
+     ],
+     [
+      239,
+      0.1
+     ],
+     [
+      262,
+      0.08
+     ],
+     [
+      271,
+      0.06
+     ],
+     [
+      276,
+      0.04
+     ],
+     [
+      289,
+      0.02
+     ],
+     [
+      293,
+      0.0
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 205,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 122,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 133,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 210,
+      "status": "adapted"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 293,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 179,
+      "status": "adapted"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 95,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 199,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 163,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 104,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 135,
+      "status": "adapted"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 262,
+      "status": "adapted"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 276,
+      "status": "adapted"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 177,
+      "status": "adapted"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 84,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 143,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 198,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 87,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 191,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 149,
+      "status": "adapted"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 155,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 289,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 195,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 120,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 111,
+      "status": "adapted"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 239,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 78,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 79,
+      "status": "adapted"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 193,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 115,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 271,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 104,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 111,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 72,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 119,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 161,
+      "status": "adapted"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 209,
+      "status": "adapted"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 73,
+      "status": "adapted"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 112,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 174,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 108,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 193,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 105,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 160,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 234,
+      "status": "adapted"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 100.1444306380958,
+     "p_value": 1.416793143490363e-23
+    }
+   },
+   "rule": {
+    "n": 50,
+    "adapted_within_500": 0,
+    "censored": 50,
+    "km_median": null,
+    "rmst_500": 500.0,
+    "naive_median_treating_500_as_value": 500,
+    "curve": [
+     [
+      0,
+      1.0
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 18.982129305897676,
+     "p_value": 1.3194849908526708e-05
+    }
+   },
+   "random": {
+    "n": 50,
+    "adapted_within_500": 0,
+    "censored": 50,
+    "km_median": null,
+    "rmst_500": 500.0,
+    "naive_median_treating_500_as_value": 500,
+    "curve": [
+     [
+      0,
+      1.0
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 18.982129305897676,
+     "p_value": 1.3194849908526708e-05
+    }
+   }
+  },
+  "reversal_to_chat": {
+   "linucb": {
+    "n": 50,
+    "adapted_within_500": 35,
+    "censored": 15,
+    "km_median": 317,
+    "rmst_500": 336.1,
+    "naive_median_treating_500_as_value": 318,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      50,
+      0.98
+     ],
+     [
+      112,
+      0.96
+     ],
+     [
+      120,
+      0.94
+     ],
+     [
+      162,
+      0.92
+     ],
+     [
+      167,
+      0.9
+     ],
+     [
+      178,
+      0.88
+     ],
+     [
+      179,
+      0.86
+     ],
+     [
+      209,
+      0.84
+     ],
+     [
+      213,
+      0.82
+     ],
+     [
+      219,
+      0.8
+     ],
+     [
+      222,
+      0.78
+     ],
+     [
+      228,
+      0.76
+     ],
+     [
+      232,
+      0.74
+     ],
+     [
+      249,
+      0.72
+     ],
+     [
+      250,
+      0.7
+     ],
+     [
+      266,
+      0.68
+     ],
+     [
+      270,
+      0.66
+     ],
+     [
+      278,
+      0.64
+     ],
+     [
+      280,
+      0.62
+     ],
+     [
+      291,
+      0.6
+     ],
+     [
+      296,
+      0.58
+     ],
+     [
+      309,
+      0.56
+     ],
+     [
+      310,
+      0.54
+     ],
+     [
+      311,
+      0.52
+     ],
+     [
+      317,
+      0.5
+     ],
+     [
+      318,
+      0.48
+     ],
+     [
+      328,
+      0.46
+     ],
+     [
+      342,
+      0.44
+     ],
+     [
+      362,
+      0.42
+     ],
+     [
+      366,
+      0.4
+     ],
+     [
+      369,
+      0.34
+     ],
+     [
+      381,
+      0.32
+     ],
+     [
+      385,
+      0.3
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 342,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 232,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 270,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 228,
+      "status": "adapted"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 278,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 362,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 296,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 120,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 309,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 178,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 369,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 250,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 209,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 280,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 179,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 112,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 219,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 385,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 213,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 328,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 381,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 162,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 266,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 369,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 369,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 366,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 167,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 291,
+      "status": "adapted"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 317,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 318,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 311,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 222,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 249,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 310,
+      "status": "adapted"
+     }
+    ]
+   },
+   "dlinucb": {
+    "n": 50,
+    "adapted_within_500": 48,
+    "censored": 2,
+    "km_median": 82,
+    "rmst_500": 122.6,
+    "naive_median_treating_500_as_value": 85,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      50,
+      0.88
+     ],
+     [
+      51,
+      0.82
+     ],
+     [
+      57,
+      0.78
+     ],
+     [
+      59,
+      0.76
+     ],
+     [
+      60,
+      0.74
+     ],
+     [
+      63,
+      0.72
+     ],
+     [
+      65,
+      0.68
+     ],
+     [
+      69,
+      0.64
+     ],
+     [
+      72,
+      0.62
+     ],
+     [
+      74,
+      0.6
+     ],
+     [
+      76,
+      0.58
+     ],
+     [
+      77,
+      0.56
+     ],
+     [
+      78,
+      0.54
+     ],
+     [
+      79,
+      0.52
+     ],
+     [
+      82,
+      0.5
+     ],
+     [
+      85,
+      0.48
+     ],
+     [
+      86,
+      0.46
+     ],
+     [
+      96,
+      0.44
+     ],
+     [
+      103,
+      0.42
+     ],
+     [
+      105,
+      0.4
+     ],
+     [
+      106,
+      0.36
+     ],
+     [
+      107,
+      0.34
+     ],
+     [
+      109,
+      0.32
+     ],
+     [
+      112,
+      0.3
+     ],
+     [
+      124,
+      0.28
+     ],
+     [
+      127,
+      0.26
+     ],
+     [
+      129,
+      0.24
+     ],
+     [
+      142,
+      0.22
+     ],
+     [
+      168,
+      0.2
+     ],
+     [
+      186,
+      0.18
+     ],
+     [
+      191,
+      0.16
+     ],
+     [
+      207,
+      0.14
+     ],
+     [
+      208,
+      0.12
+     ],
+     [
+      213,
+      0.1
+     ],
+     [
+      277,
+      0.08
+     ],
+     [
+      283,
+      0.06
+     ],
+     [
+      305,
+      0.04
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 77,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 96,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 283,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 69,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 74,
+      "status": "adapted"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 85,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 109,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 142,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 305,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 207,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 65,
+      "status": "adapted"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 51,
+      "status": "adapted"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 186,
+      "status": "adapted"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 112,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 277,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 213,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 60,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 57,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 124,
+      "status": "adapted"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 65,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 78,
+      "status": "adapted"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 63,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 103,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 208,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 127,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 106,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 106,
+      "status": "adapted"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 72,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 57,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 59,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 82,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 129,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 86,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 51,
+      "status": "adapted"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 51,
+      "status": "adapted"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 79,
+      "status": "adapted"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 191,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 107,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 76,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 69,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 105,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 168,
+      "status": "adapted"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 55.884266282528785,
+     "p_value": 7.686525597323843e-14
+    }
+   },
+   "swlinucb": {
+    "n": 50,
+    "adapted_within_500": 49,
+    "censored": 1,
+    "km_median": 130,
+    "rmst_500": 142.9,
+    "naive_median_treating_500_as_value": 131,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      50,
+      0.98
+     ],
+     [
+      51,
+      0.96
+     ],
+     [
+      75,
+      0.94
+     ],
+     [
+      78,
+      0.92
+     ],
+     [
+      84,
+      0.9
+     ],
+     [
+      91,
+      0.86
+     ],
+     [
+      94,
+      0.84
+     ],
+     [
+      102,
+      0.78
+     ],
+     [
+      105,
+      0.74
+     ],
+     [
+      106,
+      0.7
+     ],
+     [
+      107,
+      0.66
+     ],
+     [
+      110,
+      0.64
+     ],
+     [
+      113,
+      0.62
+     ],
+     [
+      119,
+      0.6
+     ],
+     [
+      126,
+      0.58
+     ],
+     [
+      127,
+      0.56
+     ],
+     [
+      128,
+      0.54
+     ],
+     [
+      130,
+      0.5
+     ],
+     [
+      131,
+      0.48
+     ],
+     [
+      132,
+      0.44
+     ],
+     [
+      135,
+      0.42
+     ],
+     [
+      136,
+      0.4
+     ],
+     [
+      138,
+      0.38
+     ],
+     [
+      141,
+      0.36
+     ],
+     [
+      144,
+      0.34
+     ],
+     [
+      146,
+      0.3
+     ],
+     [
+      148,
+      0.28
+     ],
+     [
+      150,
+      0.26
+     ],
+     [
+      156,
+      0.24
+     ],
+     [
+      173,
+      0.22
+     ],
+     [
+      175,
+      0.2
+     ],
+     [
+      178,
+      0.18
+     ],
+     [
+      179,
+      0.16
+     ],
+     [
+      198,
+      0.12
+     ],
+     [
+      200,
+      0.1
+     ],
+     [
+      205,
+      0.08
+     ],
+     [
+      226,
+      0.06
+     ],
+     [
+      246,
+      0.04
+     ],
+     [
+      294,
+      0.02
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 156,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 200,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 294,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 131,
+      "status": "adapted"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 144,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 105,
+      "status": "adapted"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 148,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 119,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 75,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 178,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 135,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 198,
+      "status": "adapted"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 128,
+      "status": "adapted"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 126,
+      "status": "adapted"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 198,
+      "status": "adapted"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 107,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 107,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 127,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 91,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 51,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 84,
+      "status": "adapted"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 106,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 226,
+      "status": "adapted"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 102,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 132,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 173,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 94,
+      "status": "adapted"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 175,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 130,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 105,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 136,
+      "status": "adapted"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 179,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 91,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 138,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 102,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 110,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 141,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 132,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 78,
+      "status": "adapted"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 102,
+      "status": "adapted"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 146,
+      "status": "adapted"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 146,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 246,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 150,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 130,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 106,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 113,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 205,
+      "status": "adapted"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 67.24151799814084,
+     "p_value": 2.4020201041167113e-16
+    }
+   },
+   "ucb": {
+    "n": 50,
+    "adapted_within_500": 47,
+    "censored": 3,
+    "km_median": 244,
+    "rmst_500": 250.6,
+    "naive_median_treating_500_as_value": 245,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      65,
+      0.98
+     ],
+     [
+      92,
+      0.96
+     ],
+     [
+      122,
+      0.94
+     ],
+     [
+      129,
+      0.92
+     ],
+     [
+      130,
+      0.88
+     ],
+     [
+      131,
+      0.86
+     ],
+     [
+      148,
+      0.84
+     ],
+     [
+      153,
+      0.8
+     ],
+     [
+      156,
+      0.78
+     ],
+     [
+      172,
+      0.74
+     ],
+     [
+      185,
+      0.72
+     ],
+     [
+      188,
+      0.7
+     ],
+     [
+      191,
+      0.68
+     ],
+     [
+      204,
+      0.66
+     ],
+     [
+      211,
+      0.64
+     ],
+     [
+      219,
+      0.62
+     ],
+     [
+      221,
+      0.6
+     ],
+     [
+      226,
+      0.58
+     ],
+     [
+      235,
+      0.56
+     ],
+     [
+      237,
+      0.54
+     ],
+     [
+      241,
+      0.52
+     ],
+     [
+      244,
+      0.5
+     ],
+     [
+      245,
+      0.48
+     ],
+     [
+      255,
+      0.46
+     ],
+     [
+      257,
+      0.42
+     ],
+     [
+      268,
+      0.4
+     ],
+     [
+      270,
+      0.36
+     ],
+     [
+      272,
+      0.34
+     ],
+     [
+      282,
+      0.32
+     ],
+     [
+      286,
+      0.3
+     ],
+     [
+      290,
+      0.28
+     ],
+     [
+      302,
+      0.26
+     ],
+     [
+      303,
+      0.24
+     ],
+     [
+      312,
+      0.22
+     ],
+     [
+      321,
+      0.2
+     ],
+     [
+      323,
+      0.18
+     ],
+     [
+      342,
+      0.16
+     ],
+     [
+      351,
+      0.14
+     ],
+     [
+      353,
+      0.12
+     ],
+     [
+      364,
+      0.1
+     ],
+     [
+      376,
+      0.08
+     ],
+     [
+      378,
+      0.06
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 282,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 244,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 185,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 172,
+      "status": "adapted"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 226,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 342,
+      "status": "adapted"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 257,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 270,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 378,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 130,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 255,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 241,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 148,
+      "status": "adapted"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 156,
+      "status": "adapted"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 153,
+      "status": "adapted"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 376,
+      "status": "adapted"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 130,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 321,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 268,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 364,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 122,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 219,
+      "status": "adapted"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 290,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 286,
+      "status": "adapted"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 191,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 153,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 312,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 65,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 351,
+      "status": "adapted"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 204,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 172,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 257,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 131,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 129,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 270,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 302,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 221,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 188,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 353,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 237,
+      "status": "adapted"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 323,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 211,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 272,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 303,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 235,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 245,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 92,
+      "status": "adapted"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 14.329487578304768,
+     "p_value": 0.0001534424287810012
+    }
+   },
+   "rule": {
+    "n": 50,
+    "adapted_within_500": 50,
+    "censored": 0,
+    "km_median": 50,
+    "rmst_500": 50.0,
+    "naive_median_treating_500_as_value": 50,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      50,
+      0.0
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 50,
+      "status": "adapted"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 50,
+      "status": "adapted"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 95.11764705882354,
+     "p_value": 1.7940032690717088e-22
+    }
+   },
+   "random": {
+    "n": 50,
+    "adapted_within_500": 0,
+    "censored": 50,
+    "km_median": null,
+    "rmst_500": 500.0,
+    "naive_median_treating_500_as_value": 500,
+    "curve": [
+     [
+      0,
+      1.0
+     ]
+    ],
+    "runs": [
+     {
+      "seed": 2001,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2002,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2003,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2004,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2005,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2006,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2007,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2008,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2009,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2010,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2011,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2012,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2013,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2014,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2015,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2016,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2017,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2018,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2019,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2020,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2021,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2022,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2023,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2024,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2025,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2026,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2027,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2028,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2029,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2030,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2031,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2032,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2033,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2034,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2035,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2036,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2037,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2038,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2039,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2040,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2041,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2042,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2043,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2044,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2045,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2046,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2047,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2048,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2049,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     },
+     {
+      "seed": 2050,
+      "adaptation": 500,
+      "status": "censored (not adapted by 500)"
+     }
+    ],
+    "logrank_vs_linucb": {
+     "chi2": 56.33310108615744,
+     "p_value": 6.1176807613529e-14
+    }
+   }
+  }
+ }
+}

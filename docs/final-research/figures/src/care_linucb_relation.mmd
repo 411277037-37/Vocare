@@ -1,0 +1,11 @@
+flowchart LR
+  MEM[("長期記憶<br/>四層＋期限")] --> CS["CareScore<br/>要不要關心、關心哪件事"]
+  MEM --> WP["散步偏好、長期不喜歡"]
+  CS -- "care_need、care_receptivity<br/>（兩個數字，不含記憶原文）" --> LIN["LinUCB<br/>用什麼方式陪伴"]
+  CS -- "本輪要關心 → 只允許聊天" --> RULE["防護規則"]
+  WP --> RULE
+  RULE --> LIN
+  SAFE["Safety Gate＋短期安全狀態"] -- "優先：危急時兩者都不執行、不學習" --> CS
+  SAFE --> LIN
+  CS -- "關懷問句的回答" --> CSFB["只更新關懷狀態<br/>不是策略回饋"]
+  LIN -- "明確接受／拒絕" --> LINFB["更新 LinUCB 參數"]

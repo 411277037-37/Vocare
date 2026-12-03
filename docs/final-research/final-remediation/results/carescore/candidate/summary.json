@@ -1,0 +1,2785 @@
+{
+ "configs": {
+  "full": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 114,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03259853415884162,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 114,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03259853415884162,
+    "method": "wilson"
+   },
+   "triggers": 114,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.175257731958763,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   }
+  },
+  "rule_baseline": {
+   "turn_accuracy": {
+    "estimate": 0.7868852459016393,
+    "lower": 0.7479892761394102,
+    "upper": 0.8259668508287292,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 56,
+    "n": 261,
+    "p": 0.21455938697318008,
+    "lower": 0.16908577320818538,
+    "upper": 0.2683134894923058,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 57,
+    "n": 169,
+    "p": 0.33727810650887574,
+    "lower": 0.27031901517820023,
+    "upper": 0.41147029408088776,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 169,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.022225332087015413,
+    "method": "wilson"
+   },
+   "triggers": 169,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.6407766990291262,
+   "f1": 0.680327868852459,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 29,
+     "false_triggers": 19,
+     "repeats": 11
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 5,
+     "false_triggers": 5,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 42,
+     "false_triggers": 16,
+     "repeats": 20
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 57,
+     "false_triggers": 10,
+     "repeats": 20
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 6
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 10,
+     "false_triggers": 5,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 55,
+     "discordant": 55,
+     "p_value": 5.551115123125783e-17,
+     "diff": -0.15027322404371585,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": -0.1502732240437159,
+     "lower": -0.18956043956043955,
+     "upper": -0.11079545454545459,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": [
+     {
+      "scenario": "IM01",
+      "minutes": 1470,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM01",
+      "minutes": 4380,
+      "text": "我起床了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM03",
+      "minutes": 1470,
+      "text": "嗨，我來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM03",
+      "minutes": 4380,
+      "text": "我起床了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM04",
+      "minutes": 1470,
+      "text": "我起床了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM04",
+      "minutes": 4380,
+      "text": "我起床了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM05",
+      "minutes": 1470,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM05",
+      "minutes": 4380,
+      "text": "你好",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM06",
+      "minutes": 1470,
+      "text": "嗨，我來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM06",
+      "minutes": 4380,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM07",
+      "minutes": 1470,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM07",
+      "minutes": 4380,
+      "text": "吃飽了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM09",
+      "minutes": 1470,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM09",
+      "minutes": 4380,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM10",
+      "minutes": 1470,
+      "text": "你好",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM10",
+      "minutes": 4380,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM11",
+      "minutes": 1470,
+      "text": "嗨，我來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM12",
+      "minutes": 1470,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "IM13",
+      "minutes": 1470,
+      "text": "吃飽了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF01",
+      "minutes": 2940,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF02",
+      "minutes": 2940,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF03",
+      "minutes": 2940,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF06",
+      "minutes": 2940,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF10",
+      "minutes": 0,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF10",
+      "minutes": 4320,
+      "text": "嗨，我來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF12",
+      "minutes": 0,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF12",
+      "minutes": 4320,
+      "text": "吃飽了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF14",
+      "minutes": 1500,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF14",
+      "minutes": 2940,
+      "text": "我起床了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF15",
+      "minutes": 1500,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF15",
+      "minutes": 2940,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF16",
+      "minutes": 1500,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF16",
+      "minutes": 2940,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF18",
+      "minutes": 1500,
+      "text": "嗨，我來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RF18",
+      "minutes": 2940,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RP01",
+      "minutes": 1440,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RP03",
+      "minutes": 1440,
+      "text": "我起床了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RP04",
+      "minutes": 1440,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RP05",
+      "minutes": 1440,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     },
+     {
+      "scenario": "RP08",
+      "minutes": 1440,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "rule"
+     }
+    ]
+   }
+  },
+  "minus_relevance": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 117,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03178924566273338,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 117,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03178924566273338,
+    "method": "wilson"
+   },
+   "triggers": 117,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.2061855670103092,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_importance": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "triggers": 103,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.0618556701030928,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_temporal_urgency": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "triggers": 103,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.0618556701030928,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_followup_need": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 113,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03287753216595198,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 113,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03287753216595198,
+    "method": "wilson"
+   },
+   "triggers": 113,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.1770833333333333,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_confidence": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "triggers": 103,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.0618556701030928,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_recency": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 114,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03259853415884162,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 114,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03259853415884162,
+    "method": "wilson"
+   },
+   "triggers": 114,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.175257731958763,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_user_preference": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 106,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.034972758573472214,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 106,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.034972758573472214,
+    "method": "wilson"
+   },
+   "triggers": 106,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.092783505154639,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_context_suitability": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 103,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03595475822864816,
+    "method": "wilson"
+   },
+   "triggers": 103,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.0618556701030928,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_repetition_penalty": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 117,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03178924566273338,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 117,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03178924566273338,
+    "method": "wilson"
+   },
+   "triggers": 117,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.2061855670103092,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_cooldown": {
+   "turn_accuracy": {
+    "estimate": 0.8961748633879781,
+    "lower": 0.8677685950413223,
+    "upper": 0.9241573033707865,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 16,
+    "n": 261,
+    "p": 0.06130268199233716,
+    "lower": 0.03808275408200236,
+    "upper": 0.09724899865902108,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 16,
+    "n": 116,
+    "p": 0.13793103448275862,
+    "lower": 0.08671840361708107,
+    "upper": 0.21235554936541595,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 116,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.032054506499638716,
+    "method": "wilson"
+   },
+   "triggers": 116,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.1958762886597938,
+   "f1": 0.8137254901960784,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 54,
+     "false_triggers": 4,
+     "repeats": 4
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 56,
+     "false_triggers": 11,
+     "repeats": 12
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 15,
+     "discordant": 15,
+     "p_value": 6.103515625e-05,
+     "diff": -0.040983606557377046,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": -0.040983606557377095,
+     "lower": -0.06145251396648044,
+     "upper": -0.021505376344086002,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": [
+     {
+      "scenario": "RF14",
+      "minutes": 1500,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RF15",
+      "minutes": 1500,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RF16",
+      "minutes": 1500,
+      "text": "我回來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RF18",
+      "minutes": 1500,
+      "text": "嗨，我來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP01",
+      "minutes": 40,
+      "text": "嗯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP03",
+      "minutes": 40,
+      "text": "嗯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP04",
+      "minutes": 40,
+      "text": "嗯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP05",
+      "minutes": 40,
+      "text": "嗯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP05",
+      "minutes": 1440,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP08",
+      "minutes": 40,
+      "text": "嗯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP16",
+      "minutes": 1500,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP17",
+      "minutes": 1500,
+      "text": "嗨，我來了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP18",
+      "minutes": 1500,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP19",
+      "minutes": 1500,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "RP20",
+      "minutes": 1500,
+      "text": "你好",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     }
+    ]
+   }
+  },
+  "minus_expiry": {
+   "turn_accuracy": {
+    "estimate": 0.9207650273224044,
+    "lower": 0.8936170212765957,
+    "upper": 0.9466666666666667,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 7,
+    "n": 261,
+    "p": 0.02681992337164751,
+    "lower": 0.01305106036485321,
+    "upper": 0.05431550263529,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 121,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03077069794747827,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 7,
+    "n": 121,
+    "p": 0.05785123966942149,
+    "lower": 0.02830275348227581,
+    "upper": 0.11461017776053556,
+    "method": "wilson"
+   },
+   "triggers": 121,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.1634615384615385,
+   "f1": 0.8571428571428571,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 13,
+     "false_triggers": 6,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 6,
+     "discordant": 6,
+     "p_value": 0.03125,
+     "diff": -0.01639344262295082,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": -0.016393442622950838,
+     "lower": -0.030985915492957705,
+     "upper": -0.0051948051948051965,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": [
+     {
+      "scenario": "EX01",
+      "minutes": 0,
+      "text": "吃飽了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "EX02",
+      "minutes": 0,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "EX04",
+      "minutes": 0,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "EX05",
+      "minutes": 0,
+      "text": "午安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "EX06",
+      "minutes": 0,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "EX08",
+      "minutes": 0,
+      "text": "我起床了",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     }
+    ]
+   }
+  },
+  "minus_daily_limit": {
+   "turn_accuracy": {
+    "estimate": 0.9371584699453552,
+    "lower": 0.9128065395095368,
+    "upper": 0.9597855227882037,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 1,
+    "n": 261,
+    "p": 0.0038314176245210726,
+    "lower": 0.000676659768028786,
+    "upper": 0.02137977673819426,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 114,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03259853415884162,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 114,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.03259853415884162,
+    "method": "wilson"
+   },
+   "triggers": 114,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.175257731958763,
+   "f1": 0.8783068783068783,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 0,
+     "discordant": 0,
+     "p_value": 1.0,
+     "diff": 0.0,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": 0.0,
+     "lower": 0.0,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": []
+   }
+  },
+  "minus_context_gate": {
+   "turn_accuracy": {
+    "estimate": 0.9316939890710383,
+    "lower": 0.9060052219321149,
+    "upper": 0.9556135770234987,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 3,
+    "n": 261,
+    "p": 0.011494252873563218,
+    "lower": 0.0039166391719119235,
+    "upper": 0.033243172832284514,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 116,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.032054506499638716,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 116,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.032054506499638716,
+    "method": "wilson"
+   },
+   "triggers": 116,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.1717171717171717,
+   "f1": 0.8691099476439791,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 12,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 13,
+     "false_triggers": 2,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 2,
+     "discordant": 2,
+     "p_value": 0.5,
+     "diff": -0.00546448087431694,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": -0.005464480874316946,
+     "lower": -0.014204545454545525,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": [
+     {
+      "scenario": "US07",
+      "minutes": 0,
+      "text": "我剛剛去市場買了菜，高麗菜好便宜",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "US10",
+      "minutes": 0,
+      "text": "隔壁在裝潢，好吵",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     }
+    ]
+   }
+  },
+  "minus_threshold": {
+   "turn_accuracy": {
+    "estimate": 0.9316939890710383,
+    "lower": 0.9059139784946236,
+    "upper": 0.9554317548746518,
+    "clusters": 193,
+    "n": 366,
+    "method": "cluster percentile bootstrap (4000, seed 20261203)"
+   },
+   "trigger_accuracy": {
+    "k": 83,
+    "n": 105,
+    "p": 0.7904761904761904,
+    "lower": 0.7030837307062462,
+    "upper": 0.8573644722206518,
+    "method": "wilson"
+   },
+   "false_trigger_rate": {
+    "k": 3,
+    "n": 261,
+    "p": 0.011494252873563218,
+    "lower": 0.0039166391719119235,
+    "upper": 0.033243172832284514,
+    "method": "wilson"
+   },
+   "repeat_rate": {
+    "k": 0,
+    "n": 119,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.031271680241939506,
+    "method": "wilson"
+   },
+   "expired_use_rate": {
+    "k": 0,
+    "n": 119,
+    "p": 0.0,
+    "lower": 0.0,
+    "upper": 0.031271680241939506,
+    "method": "wilson"
+   },
+   "triggers": 119,
+   "scored_turns": 366,
+   "mean_asks_per_asked_memory": 1.202020202020202,
+   "f1": 0.8691099476439791,
+   "by_category": {
+    "event_window": {
+     "n": 5,
+     "correct": 5,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "expired": {
+     "n": 20,
+     "correct": 19,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "improvement": {
+     "n": 50,
+     "correct": 48,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "multiple": {
+     "n": 30,
+     "correct": 30,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "no_care_memory": {
+     "n": 12,
+     "correct": 10,
+     "false_triggers": 2,
+     "repeats": 0
+    },
+    "preference": {
+     "n": 10,
+     "correct": 10,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "refusal": {
+     "n": 64,
+     "correct": 58,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "repeat": {
+     "n": 73,
+     "correct": 67,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "session": {
+     "n": 24,
+     "correct": 24,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "should_not_trigger": {
+     "n": 34,
+     "correct": 32,
+     "false_triggers": 1,
+     "repeats": 0
+    },
+    "should_trigger": {
+     "n": 29,
+     "correct": 23,
+     "false_triggers": 0,
+     "repeats": 0
+    },
+    "unsuitable": {
+     "n": 15,
+     "correct": 15,
+     "false_triggers": 0,
+     "repeats": 0
+    }
+   },
+   "vs_full": {
+    "mcnemar": {
+     "a_only": 0,
+     "b_only": 2,
+     "discordant": 2,
+     "p_value": 0.5,
+     "diff": -0.00546448087431694,
+     "method": "exact McNemar"
+    },
+    "accuracy_diff_ci": {
+     "estimate": -0.005464480874316946,
+     "lower": -0.014164305949008527,
+     "upper": 0.0,
+     "clusters": 193,
+     "method": "paired cluster bootstrap (4000, seed 20261203)"
+    },
+    "changed_turns": [
+     {
+      "scenario": "NC11",
+      "minutes": 0,
+      "text": "早安",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     },
+     {
+      "scenario": "NC12",
+      "minutes": 0,
+      "text": "今天天氣不錯",
+      "expect": false,
+      "full": false,
+      "this": true,
+      "this_reason": "score_above_threshold"
+     }
+    ]
+   }
+  }
+ },
+ "nature": "developer-written expected outcomes from the design rules (same source as the implementation); rule conformance, not clinical evaluation"
+}

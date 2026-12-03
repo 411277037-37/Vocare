@@ -1,0 +1,56 @@
+{
+ "dataset": "memory_scale_v1",
+ "dataset_sha256": "15a8d6d38aaf1013466b0aa9c19154646aa4ad34607226543fcc138ad2e4434e",
+ "device": "mps:0",
+ "embedding_model": "intfloat/multilingual-e5-small",
+ "model_load_ms": 4498.15433297772,
+ "base_now": "2026-12-03T10:00:00+08:00",
+ "started_at": "2026-12-03T11:22:06+08:00",
+ "original_semantic_sha256": "3dca05e8c8bda0425731222b1536846cd8cc6959ac841585e043a17e00bbfe24",
+ "current_semantic_sha256": "6bd02b8c5f5fcbbc320fcf76e7e44fad53ea7beee359d2715e9536a268df17b5",
+ "stores": {
+  "211": {
+   "rows": 211,
+   "vectors": 211,
+   "active_at_base_now": 186,
+   "insert_seconds": 0.14,
+   "embed_seconds": 0.43,
+   "db_bytes": 647168
+  },
+  "500": {
+   "rows": 500,
+   "vectors": 500,
+   "active_at_base_now": 475,
+   "insert_seconds": 0.29,
+   "embed_seconds": 0.48,
+   "db_bytes": 1425408
+  },
+  "1000": {
+   "rows": 1000,
+   "vectors": 1000,
+   "active_at_base_now": 975,
+   "insert_seconds": 0.62,
+   "embed_seconds": 0.85,
+   "db_bytes": 2764800
+  },
+  "3000": {
+   "rows": 3000,
+   "vectors": 3000,
+   "active_at_base_now": 2975,
+   "insert_seconds": 2.61,
+   "embed_seconds": 3.15,
+   "db_bytes": 8065024
+  },
+  "5000": {
+   "rows": 5000,
+   "vectors": 5000,
+   "active_at_base_now": 4975,
+   "insert_seconds": 4.73,
+   "embed_seconds": 4.44,
+   "db_bytes": 13504512
+  }
+ },
+ "command": "evaluation/extended/memory_scale.py run --work <scratch>/memwork",
+ "warmup_searches_per_size": 20,
+ "finished_at": "2026-12-03T11:30:04+08:00"
+}

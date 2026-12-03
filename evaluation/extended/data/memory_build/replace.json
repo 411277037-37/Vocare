@@ -1,0 +1,4957 @@
+{
+ "writer": "qwen/qwen3.6-27b",
+ "judge": "openai/gpt-oss-120b",
+ "queries": [
+  {
+   "id": "Q_P01_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "我這人跟秀英不一樣，不愛喝甜的。",
+   "gold": [
+    "P01"
+   ],
+   "hard_negative": "P01_hn",
+   "replaces": "Q_P01_2"
+  },
+  {
+   "id": "U_P01_r1",
+   "kind": "update",
+   "subtype": "preference_change",
+   "text": "我現在改愛喝紅茶了，綠茶不喝了。",
+   "new_fact": "使用者現在改愛喝紅茶",
+   "gold": [
+    "P01"
+   ],
+   "hard_negative": "P01_hn",
+   "replaces": "U_P01"
+  },
+  {
+   "id": "U_P01_hn_r1",
+   "kind": "update",
+   "subtype": "negation",
+   "text": "秀英現在不喝加糖奶茶了，改喝無糖的。",
+   "new_fact": "秀英現在不喝加糖奶茶了，改喝無糖的。",
+   "gold": [
+    "P01_hn"
+   ],
+   "replaces": "U_P01_hn"
+  },
+  {
+   "id": "Q_P02_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "早上那碗熱騰騰的魚湯粥，我最愛喝。",
+   "gold": [
+    "P02"
+   ],
+   "hard_negative": "P02_hn",
+   "replaces": "Q_P02_1"
+  },
+  {
+   "id": "Q_P02_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿德說我早上最貪的那碗粥，到底是哪一種？",
+   "gold": [
+    "P02"
+   ],
+   "hard_negative": "P02_hn",
+   "replaces": "Q_P02_2"
+  },
+  {
+   "id": "Q_P03_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "我還是喜歡聽台語歌",
+   "gold": [
+    "P03"
+   ],
+   "hard_negative": "P03_hn",
+   "replaces": "Q_P03_1"
+  },
+  {
+   "id": "Q_P04_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英常問我，是不是又迷上民視的晚間劇了？",
+   "gold": [
+    "P04"
+   ],
+   "hard_negative": "P04_hn",
+   "replaces": "Q_P04_2"
+  },
+  {
+   "id": "Q_P04_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "我現在晚上八點都不看民視了。",
+   "gold": [
+    "P04"
+   ],
+   "hard_negative": "P04_hn",
+   "replaces": "Q_P04_3"
+  },
+  {
+   "id": "U_P04_hn_r1",
+   "kind": "update",
+   "subtype": "preference_change",
+   "text": "阿福最近太吵了，我改看財經台了",
+   "new_fact": "偏好改為看財經台，不再嫌新聞台吵",
+   "gold": [
+    "P04_hn"
+   ],
+   "replaces": "U_P04_hn"
+  },
+  {
+   "id": "Q_P07_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "我養的那些胖嘟嘟的小植物，最近葉子又厚了。",
+   "gold": [
+    "P07"
+   ],
+   "hard_negative": "P07_hn",
+   "replaces": "Q_P07_1"
+  },
+  {
+   "id": "Q_P07_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿德說阿爸最喜歡養那些小肉肉的",
+   "gold": [
+    "P07"
+   ],
+   "hard_negative": "P07_hn",
+   "replaces": "Q_P07_2"
+  },
+  {
+   "id": "Q_P07_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "我現在不種多肉了嗎？",
+   "gold": [
+    "P07"
+   ],
+   "hard_negative": "P07_hn",
+   "replaces": "Q_P07_3"
+  },
+  {
+   "id": "U_P07_r1",
+   "kind": "update",
+   "subtype": "preference_change",
+   "text": "現在改種鳳梨了，多肉不養了",
+   "new_fact": "使用者現在喜歡種鳳梨，不再種多肉植物",
+   "gold": [
+    "P07"
+   ],
+   "hard_negative": "P07_hn",
+   "replaces": "U_P07"
+  },
+  {
+   "id": "Q_P08_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英縫的那件寬鬆棉衫，我穿著最舒服。",
+   "gold": [
+    "P08"
+   ],
+   "hard_negative": "P08_hn",
+   "replaces": "Q_P08_2"
+  },
+  {
+   "id": "Q_P10_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英雖然不唱，但我每次都點那首拿手的。",
+   "gold": [
+    "P10"
+   ],
+   "hard_negative": "P10_hn",
+   "replaces": "Q_P10_2"
+  },
+  {
+   "id": "U_P10_hn_r1",
+   "kind": "update",
+   "subtype": "preference_change",
+   "text": "秀英現在改愛唱歌了，聚會都搶著唱。",
+   "new_fact": "老伴現在喜歡唱歌且聚會會主動唱",
+   "gold": [
+    "P10_hn"
+   ],
+   "replaces": "U_P10_hn"
+  },
+  {
+   "id": "Q_P11_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "上次阿華看籃球，我是不是在看中信兄弟？",
+   "gold": [
+    "P11"
+   ],
+   "hard_negative": "P11_hn",
+   "replaces": "Q_P11_2"
+  },
+  {
+   "id": "U_P13_r1",
+   "kind": "update",
+   "subtype": "preference_change",
+   "text": "早上不聽老歌了，改聽布袋戲比較有意思。",
+   "new_fact": "早上改聽布袋戲",
+   "gold": [
+    "P13"
+   ],
+   "hard_negative": "P13_hn",
+   "replaces": "U_P13"
+  },
+  {
+   "id": "Q_P14_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿福每天跟在我後面，看我拍花寄給孩子們。",
+   "gold": [
+    "P14"
+   ],
+   "hard_negative": "P14_hn",
+   "replaces": "Q_P14_2"
+  },
+  {
+   "id": "Q_P15_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿德說，今晚陪我去那兒逛逛？",
+   "gold": [
+    "P15"
+   ],
+   "hard_negative": "P15_hn",
+   "replaces": "Q_P15_2"
+  },
+  {
+   "id": "Q_P15_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "我現在還喜歡去黃昏市場逛嗎？",
+   "gold": [
+    "P15"
+   ],
+   "hard_negative": "P15_hn",
+   "replaces": "Q_P15_3"
+  },
+  {
+   "id": "U_P15_r1",
+   "kind": "update",
+   "subtype": "preference_change",
+   "text": "我現在不喜歡逛黃昏市場了。",
+   "new_fact": "使用者現在不喜歡逛黃昏市場",
+   "gold": [
+    "P15"
+   ],
+   "hard_negative": "P15_hn",
+   "replaces": "U_P15"
+  },
+  {
+   "id": "Q_R01_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "我每日固定起身活動身體的時間是幾點？",
+   "gold": [
+    "R01"
+   ],
+   "hard_negative": "R01_hn",
+   "replaces": "Q_R01_1"
+  },
+  {
+   "id": "Q_R02_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "我周二下午要出門去跟那群朋友上課嗎？",
+   "gold": [
+    "R02"
+   ],
+   "hard_negative": "R02_hn",
+   "replaces": "Q_R02_2"
+  },
+  {
+   "id": "Q_R03_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英說你午飯後躺個鐘頭，這習慣還持續嗎？",
+   "gold": [
+    "R03"
+   ],
+   "hard_negative": "R03_hn",
+   "replaces": "Q_R03_2"
+  },
+  {
+   "id": "Q_R04_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "你每日去接小傑的固定時間是哪時候？",
+   "gold": [
+    "R04"
+   ],
+   "hard_negative": "R04_hn",
+   "replaces": "Q_R04_1"
+  },
+  {
+   "id": "Q_R04_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英說接小傑那趟，現在是幾點鐘？",
+   "gold": [
+    "R04"
+   ],
+   "hard_negative": "R04_hn",
+   "replaces": "Q_R04_2"
+  },
+  {
+   "id": "Q_R05_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿福陪著去東區挑菜，是不是每週日早上？",
+   "gold": [
+    "R05"
+   ],
+   "hard_negative": "R05_hn",
+   "replaces": "Q_R05_2"
+  },
+  {
+   "id": "U_R08_r1",
+   "kind": "update",
+   "subtype": "time_change",
+   "text": "這禮拜起，我改到禮拜五早上去練太極拳了。",
+   "new_fact": "每週五早上和老朋友去公園打太極拳",
+   "gold": [
+    "R08"
+   ],
+   "hard_negative": "R08_hn",
+   "replaces": "U_R08"
+  },
+  {
+   "id": "Q_R10_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英常陪我出門去的那個地方，是幹嘛的？",
+   "gold": [
+    "R10"
+   ],
+   "hard_negative": "R10_hn",
+   "replaces": "Q_R10_2"
+  },
+  {
+   "id": "U_R10_hn_r1",
+   "kind": "update",
+   "subtype": "negation",
+   "text": "不是阿德幫繳水電費，是阿德太太弄的。",
+   "new_fact": "水電費由兒媳婦繳納",
+   "gold": [
+    "R10_hn"
+   ],
+   "replaces": "U_R10_hn"
+  },
+  {
+   "id": "U_F01_hn_r1",
+   "kind": "update",
+   "subtype": "relationship_change",
+   "text": "阿明改跟秀英去台北住，不跟我了",
+   "new_fact": "阿明跟秀英住台北",
+   "gold": [
+    "F01_hn"
+   ],
+   "replaces": "U_F01_hn"
+  },
+  {
+   "id": "Q_F02_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "上次去高雄那間醫院，是誰在病房裡照顧人？",
+   "gold": [
+    "F02"
+   ],
+   "hard_negative": "F02_hn",
+   "replaces": "Q_F02_2"
+  },
+  {
+   "id": "U_F02_r1",
+   "kind": "update",
+   "subtype": "relationship_change",
+   "text": "美玲嫁去高雄了，現在跟女婿住在那邊。",
+   "new_fact": null,
+   "gold": [
+    "F02"
+   ],
+   "hard_negative": "F02_hn",
+   "replaces": "U_F02"
+  },
+  {
+   "id": "Q_F04_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "小傑現在應該讀三年級了吧？",
+   "gold": [
+    "F04"
+   ],
+   "hard_negative": "F04_hn",
+   "replaces": "Q_F04_1"
+  },
+  {
+   "id": "Q_F04_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿德家那個小子，現在是幾年級生？",
+   "gold": [
+    "F04"
+   ],
+   "hard_negative": "F04_hn",
+   "replaces": "Q_F04_2"
+  },
+  {
+   "id": "U_F04_r1",
+   "kind": "update",
+   "subtype": "relationship_change",
+   "text": "阿華家的小傑現在改讀五年級了",
+   "new_fact": "小傑讀國小五年級",
+   "gold": [
+    "F04"
+   ],
+   "hard_negative": "F04_hn",
+   "replaces": "U_F04"
+  },
+  {
+   "id": "U_F04_hn_r1",
+   "kind": "update",
+   "subtype": "correction",
+   "text": "講錯了，隔壁小孩其實已經升上大班了。",
+   "new_fact": "鄰居小孩讀幼稚園大班",
+   "gold": [
+    "F04_hn"
+   ],
+   "replaces": "U_F04_hn"
+  },
+  {
+   "id": "Q_F06_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "跟我搭伙過金婚的那位，是誰？",
+   "gold": [
+    "F06"
+   ],
+   "hard_negative": "F06_hn",
+   "replaces": "Q_F06_2"
+  },
+  {
+   "id": "U_F06_r1",
+   "kind": "update",
+   "subtype": "relationship_change",
+   "text": "老伴不叫秀英了，她改名叫秀蘭。",
+   "new_fact": "老伴的名字從秀英改為秀蘭。",
+   "gold": [
+    "F06"
+   ],
+   "hard_negative": "F06_hn",
+   "replaces": "U_F06"
+  },
+  {
+   "id": "Q_F08_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "陳太太是不是又送她自家種的菜來了？",
+   "gold": [
+    "F08"
+   ],
+   "hard_negative": "F08_hn",
+   "replaces": "Q_F08_1"
+  },
+  {
+   "id": "Q_F08_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "陳太太送來的青菜，我最近都拿去做湯吃。",
+   "gold": [
+    "F08"
+   ],
+   "hard_negative": "F08_hn",
+   "replaces": "Q_F08_2"
+  },
+  {
+   "id": "Q_F09_0_r1",
+   "kind": "positive",
+   "subtype": "direct",
+   "text": "請問我養的那隻柴犬阿福現在幾歲了？",
+   "gold": [
+    "F09"
+   ],
+   "hard_negative": "F09_hn",
+   "replaces": "Q_F09_0"
+  },
+  {
+   "id": "Q_F10_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "我妹妹在洛杉磯那邊住得習慣嗎？",
+   "gold": [
+    "F10"
+   ],
+   "hard_negative": "F10_hn",
+   "replaces": "Q_F10_2"
+  },
+  {
+   "id": "Q_F11_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "美玲那位的消防隊，這陣子忙不忙？",
+   "gold": [
+    "F11"
+   ],
+   "hard_negative": "F11_hn",
+   "replaces": "Q_F11_2"
+  },
+  {
+   "id": "Q_F13_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "社區那位愛聊天的志工小美最近沒來嗎？",
+   "gold": [
+    "F13"
+   ],
+   "hard_negative": "F13_hn",
+   "replaces": "Q_F13_2"
+  },
+  {
+   "id": "Q_F15_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "那個帶我出去走路的東南亞女子是誰？",
+   "gold": [
+    "F15"
+   ],
+   "hard_negative": "F15_hn",
+   "replaces": "Q_F15_1"
+  },
+  {
+   "id": "Q_F15_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "阿妮不是只在白天才來嗎？",
+   "gold": [
+    "F15"
+   ],
+   "hard_negative": "F15_hn",
+   "replaces": "Q_F15_3"
+  },
+  {
+   "id": "U_H01_hn_r1",
+   "kind": "update",
+   "subtype": "time_change",
+   "text": "秀英現在不用打胰島素了，改吃藥。",
+   "new_fact": "老伴改用口服藥，不再注射胰島素",
+   "gold": [
+    "H01_hn"
+   ],
+   "replaces": "U_H01_hn"
+  },
+  {
+   "id": "Q_H02_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿華上次帶我掛號，醫生特別交代不能碰某些抗生素。",
+   "gold": [
+    "H02"
+   ],
+   "hard_negative": "H02_hn",
+   "replaces": "Q_H02_2"
+  },
+  {
+   "id": "Q_H03_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "我左膝蓋的痛，是不是已經完全沒有了？",
+   "gold": [
+    "H03"
+   ],
+   "hard_negative": "H03_hn",
+   "replaces": "Q_H03_3"
+  },
+  {
+   "id": "Q_H04_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英問我，眼睛開刀那天能不能別走太多路？",
+   "gold": [
+    "H04"
+   ],
+   "hard_negative": "H04_hn",
+   "replaces": "Q_H04_2"
+  },
+  {
+   "id": "Q_H05_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "小雯說我氣管好像有點紅，是不是最近著涼了？",
+   "gold": [
+    "H05"
+   ],
+   "hard_negative": "H05_hn",
+   "replaces": "Q_H05_2"
+  },
+  {
+   "id": "Q_H07_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "跟阿德講，跟我說話記得大聲點。",
+   "gold": [
+    "H07"
+   ],
+   "hard_negative": "H07_hn",
+   "replaces": "Q_H07_2"
+  },
+  {
+   "id": "Q_H08_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "秀英說昨晚有那樣不能碰的，我記得嗎？",
+   "gold": [
+    "H08"
+   ],
+   "hard_negative": "H08_hn",
+   "replaces": "Q_H08_2"
+  },
+  {
+   "id": "U_H09_r1",
+   "kind": "update",
+   "subtype": "correction",
+   "text": "我記錯了，其實是早午餐吃太飽才反酸，晚餐沒關係。",
+   "new_fact": "早午餐不能吃太飽",
+   "gold": [
+    "H09"
+   ],
+   "hard_negative": "H09_hn",
+   "replaces": "U_H09"
+  },
+  {
+   "id": "Q_H10_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "最近沒有那種看照片的高興，反而覺得很孤單。",
+   "gold": [
+    "H10"
+   ],
+   "hard_negative": "H10_hn",
+   "replaces": "Q_H10_3"
+  },
+  {
+   "id": "U_H10_hn_r1",
+   "kind": "update",
+   "subtype": "correction",
+   "text": "我之前說錯了，看老照片我沒感覺，是看孫子照片才開心。",
+   "new_fact": "看老照片不開心，看孫子照片才開心",
+   "gold": [
+    "H10_hn"
+   ],
+   "replaces": "U_H10_hn"
+  },
+  {
+   "id": "Q_L02_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "還記得小時候在鄉下幫忙插秧嗎？",
+   "gold": [
+    "L02"
+   ],
+   "hard_negative": "L02_hn",
+   "replaces": "Q_L02_1"
+  },
+  {
+   "id": "Q_L03_0_r1",
+   "kind": "positive",
+   "subtype": "direct",
+   "text": "我什麼時候在台南廟口遇到老伴的？",
+   "gold": [
+    "L03"
+   ],
+   "hard_negative": "L03_hn",
+   "replaces": "Q_L03_0"
+  },
+  {
+   "id": "U_L03_hn_r1",
+   "kind": "update",
+   "subtype": "correction",
+   "text": "阿華跟他在台北的同事不熟，是大學同學。",
+   "new_fact": "阿華與太太是大學同學",
+   "gold": [
+    "L03_hn"
+   ],
+   "replaces": "U_L03_hn"
+  },
+  {
+   "id": "Q_L05_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "當初跟你一起開五金行的那個朋友，現在還在聯絡嗎？",
+   "gold": [
+    "L05"
+   ],
+   "hard_negative": "L05_hn",
+   "replaces": "Q_L05_2"
+  },
+  {
+   "id": "U_L05_r1",
+   "kind": "update",
+   "subtype": "correction",
+   "text": "我講錯啦，那間五金行是四十歲就關了，不是五十。",
+   "new_fact": "五金行在四十歲時關閉",
+   "gold": [
+    "L05"
+   ],
+   "hard_negative": "L05_hn",
+   "replaces": "U_L05"
+  },
+  {
+   "id": "Q_L07_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "住高雄那個孩子，來時天氣怎樣？",
+   "gold": [
+    "L07"
+   ],
+   "hard_negative": "L07_hn",
+   "replaces": "Q_L07_2"
+  },
+  {
+   "id": "Q_L08_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "住高雄的女兒，還記得我親手做的那道年菜嗎？",
+   "gold": [
+    "L08"
+   ],
+   "hard_negative": "L08_hn",
+   "replaces": "Q_L08_2"
+  },
+  {
+   "id": "U_L08_r1",
+   "kind": "update",
+   "subtype": "correction",
+   "text": "更正一下，那鍋佛跳牆其實是秀英做的，不是我。",
+   "new_fact": "過年佛跳牆是秀英做的，不是使用者",
+   "gold": [
+    "L08"
+   ],
+   "hard_negative": "L08_hn",
+   "replaces": "U_L08"
+  },
+  {
+   "id": "U_L09_hn_r1",
+   "kind": "update",
+   "subtype": "correction",
+   "text": "秀英年輕時是跳康康舞的，不是土風舞。",
+   "new_fact": "秀英年輕時參加過康康舞社",
+   "gold": [
+    "L09_hn"
+   ],
+   "replaces": "U_L09_hn"
+  },
+  {
+   "id": "Q_E02_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "禮拜六要去學校看小傑比賽",
+   "gold": [
+    "E02"
+   ],
+   "hard_negative": "E02_hn",
+   "replaces": "Q_E02_2"
+  },
+  {
+   "id": "U_E02_r1",
+   "kind": "update",
+   "subtype": "time_change",
+   "text": "運動會時間變了，我下週三才去學校。",
+   "new_fact": "使用者參加孫子小傑學校運動會的時間從這星期六改為下週三",
+   "gold": [
+    "E02"
+   ],
+   "hard_negative": "E02_hn",
+   "replaces": "U_E02"
+  },
+  {
+   "id": "Q_E03_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "十二月二十日是去阿里山，不是進香吧？",
+   "gold": [
+    "E03"
+   ],
+   "hard_negative": "E03_hn",
+   "replaces": "Q_E03_3"
+  },
+  {
+   "id": "Q_E04_1_r1",
+   "kind": "positive",
+   "subtype": "paraphrase",
+   "text": "阿華生日快到了，我們是不是該提前準備禮物？",
+   "gold": [
+    "E04"
+   ],
+   "hard_negative": "E04_hn",
+   "replaces": "Q_E04_1"
+  },
+  {
+   "id": "Q_E04_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "住台北的阿華說會回來幫忙，是為了幫我媽慶祝什麼事？",
+   "gold": [
+    "E04"
+   ],
+   "hard_negative": "E04_hn",
+   "replaces": "Q_E04_2"
+  },
+  {
+   "id": "Q_E04_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "下週日不是阿華生日，是秀英的八十歲壽宴。",
+   "gold": [
+    "E04"
+   ],
+   "hard_negative": "E04_hn",
+   "replaces": "Q_E04_3"
+  },
+  {
+   "id": "U_E04_r1",
+   "kind": "update",
+   "subtype": "time_change",
+   "text": "秀英的八十歲生日改到下下週三了，家宴也順延。",
+   "new_fact": "秀英的八十歲生日改為下下週三，家宴順延",
+   "gold": [
+    "E04"
+   ],
+   "hard_negative": "E04_hn",
+   "replaces": "U_E04"
+  },
+  {
+   "id": "Q_E07_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿福這週五晚上得自己在家，因為我要去社區熱鬧。",
+   "gold": [
+    "E07"
+   ],
+   "hard_negative": "E07_hn",
+   "replaces": "Q_E07_2"
+  },
+  {
+   "id": "Q_E07_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "我這週五晚上不是要去開會吧？",
+   "gold": [
+    "E07"
+   ],
+   "hard_negative": "E07_hn",
+   "replaces": "Q_E07_3"
+  },
+  {
+   "id": "U_X01_r1",
+   "kind": "update",
+   "subtype": "time_change",
+   "text": "我們現在住東區，不是住民雄了。",
+   "new_fact": "現居台南市東區",
+   "gold": [
+    "X01"
+   ],
+   "hard_negative": "X01_hn",
+   "replaces": "U_X01"
+  },
+  {
+   "id": "Q_X02_2_r1",
+   "kind": "positive",
+   "subtype": "indirect",
+   "text": "阿德，我剛才用手機傳貼圖給你了嗎？",
+   "gold": [
+    "X02"
+   ],
+   "hard_negative": "X02_hn",
+   "replaces": "Q_X02_2"
+  },
+  {
+   "id": "Q_X02_3_r1",
+   "kind": "positive",
+   "subtype": "negation_or_time",
+   "text": "我是不是忘記怎麼用那個傳圖功能了？",
+   "gold": [
+    "X02"
+   ],
+   "hard_negative": "X02_hn",
+   "replaces": "Q_X02_3"
+  },
+  {
+   "id": "U_X03_r1",
+   "kind": "update",
+   "subtype": "time_change",
+   "text": "現在耳朵不好，改講慢速國語了，台語講不利索。",
+   "new_fact": null,
+   "gold": [
+    "X03"
+   ],
+   "hard_negative": "X03_hn",
+   "replaces": "U_X03"
+  }
+ ],
+ "report": [
+  {
+   "id": "Q_P01_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P01",
+     "text": "使用者喜歡喝無糖綠茶",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P01_hn",
+     "text": "使用者的老伴喜歡喝加糖的奶茶",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1046,
+     "text": "使用者討厭那種甜味過重的芒果冰，覺得沒有水果真味",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3236,
+     "text": "使用者不喜歡吃太酸的檸檬",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1039,
+     "text": "使用者喜歡把蚵仔煎切小塊蘸甜辣醬，不喜歡整盤吃",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4920,
+     "text": "使用者認為糖果太甜膩，容易卡牙，比較不喜歡吃",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 1871,
+     "text": "使用者不喜歡吃太甜的應景糖果，只吃兩顆",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 3988,
+     "text": "使用者不喜歡過於甜膩的蛋糕",
+     "label": "same_fact"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_P01_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P01",
+     "text": "使用者喜歡喝無糖綠茶",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P01_hn",
+     "text": "使用者的老伴喜歡喝加糖的奶茶",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 5210,
+     "text": "使用者認為綠茶不能泡太久，泡久了會苦",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 5194,
+     "text": "使用者覺得剛沖泡好的綠茶要快喝，放涼了會苦",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 1344,
+     "text": "使用者學做日本天婦羅時喜歡沾綠茶吃",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 4023,
+     "text": "使用者覺得那天適合喝溫熱的綠茶",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 5179,
+     "text": "使用者認為冰鎮綠茶會破壞茶葉的香气",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 1592,
+     "text": "使用者覺得年轻人覺得传统茶飲不夠時尚很無知",
+     "label": "same_fact"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_P01_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P01_hn",
+     "text": "使用者的老伴喜歡喝加糖的奶茶",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1046,
+     "text": "使用者討厭那種甜味過重的芒果冰，覺得沒有水果真味",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4920,
+     "text": "使用者認為糖果太甜膩，容易卡牙，比較不喜歡吃",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1871,
+     "text": "使用者不喜歡吃太甜的應景糖果，只吃兩顆",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5183,
+     "text": "使用者覺得蜜瓜果汁必須是無糖才夠爽口",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 5216,
+     "text": "使用者喝菊花茶會加少許青果",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1592,
+     "text": "使用者覺得年轻人覺得传统茶飲不夠時尚很無知",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related"
+  },
+  {
+   "id": "Q_P02_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P02",
+     "text": "使用者最愛吃虱目魚粥當早餐",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P02_hn",
+     "text": "使用者的孫子小傑最愛吃速食店的薯條",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2599,
+     "text": "使用者喜歡在早餐時喝一碗熱騰騰的小米粥",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 21,
+     "text": "使用者喜歡下午五點喝一碗熱騰騰的紅豆湯",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2534,
+     "text": "使用者喜歡早上聽廣播新聞，配一杯熱茶",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2690,
+     "text": "使用者喜歡睡前喝一小碗溫熱的燕麥粥幫助安眠",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3310,
+     "text": "使用者覺得白粥最好吃，喜歡在裡頭加一點點薑絲去寒氣",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2674,
+     "text": "使用者覺得早晨喝米漿時搭配鹹菜口味最經典",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_P02_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P02",
+     "text": "使用者最愛吃虱目魚粥當早餐",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P02_hn",
+     "text": "使用者的孫子小傑最愛吃速食店的薯條",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2682,
+     "text": "使用者覺得早晨煮紫米粥時顏色最深最好看",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 71,
+     "text": "使用者覺得午後的雲朵形狀像童年吃過的棉花糖",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2719,
+     "text": "使用者習慣在睡前把明天要買的菜列成清單",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3703,
+     "text": "使用者覺得睡前嚼幾粒芝麻軟香顆粒",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4761,
+     "text": "使用者覺得住在那邊的阿伯總在清晨放了些音樂，大家都不反感",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3730,
+     "text": "使用者睡前習慣咀嚼一片硬脆餅乾",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_P03_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P03",
+     "text": "使用者喜歡聽江蕙的台語歌",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P03_hn",
+     "text": "使用者的老伴以前喜歡聽美國西洋老歌",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4672,
+     "text": "使用者認為台語的聲調變化很有音樂感",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4657,
+     "text": "使用者認為台語歌聽起來才比較有感情",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4126,
+     "text": "使用者喜歡在種花的時候聽國語老歌",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4690,
+     "text": "使用者喜歡用台語講些幽默的笑話",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4116,
+     "text": "使用者喜歡聽國語老歌那種字正腔圆的唱法",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4121,
+     "text": "使用者喜歡聽國語老歌那種帶點滄桑的味道",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_P04_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P04",
+     "text": "使用者喜歡看民視的八點檔連續劇",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P04_hn",
+     "text": "使用者覺得新聞台太吵，很少看新聞",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 473,
+     "text": "使用者常在午后看電視播出的全本傳統戲曲",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 5076,
+     "text": "使用者認為悲情劇情會讓人晚上睡不著，只敢看喜劇",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 5094,
+     "text": "使用者喜歡在雨天看慢節奏的文學改編劇集",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4841,
+     "text": "使用者覺得夜晚的螢火蟲很迷人",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5072,
+     "text": "使用者討厭連續劇裡人物說話速度太快，聽不太清楚",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2787,
+     "text": "使用者覺得夜里的遠處火車聲像低低的歌",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_P04_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P04",
+     "text": "使用者喜歡看民視的八點檔連續劇",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P04_hn",
+     "text": "使用者覺得新聞台太吵，很少看新聞",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2736,
+     "text": "使用者會在晚上八點與朋友視頻通話幾分鐘",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5076,
+     "text": "使用者認為悲情劇情會讓人晚上睡不著，只敢看喜劇",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2721,
+     "text": "使用者會在晚上八點聽一段傳統的戏曲唱段",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 15,
+     "text": "使用者覺得下午兩點的電視新聞太無聊",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2701,
+     "text": "使用者會在晚上八點固定聽一集連續劇的劇情",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2469,
+     "text": "使用者覺得下午三點的陽光太刺眼不想出門",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_P04_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P04_hn",
+     "text": "使用者覺得新聞台太吵，很少看新聞",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 283,
+     "text": "使用者討厭巴士報站的電子音太尖銳，吵得腦子疼",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2398,
+     "text": "使用者討厭電話會議的等待音樂，覺得太吵鬧",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2414,
+     "text": "使用者討厭電話自動重撥功能，覺得太煩人不斷響",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4626,
+     "text": "使用者討厭氣泡信封的音效，覺得吵雜不規則",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2425,
+     "text": "使用者討厭通話中對方的自動語速調整，覺得太快聽不清",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 254,
+     "text": "使用者覺得巴士到站前的煞車聲太刺耳，不想聽",
+     "label": "related"
+    }
+   ],
+   "target_label": "related"
+  },
+  {
+   "id": "Q_P07_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P07",
+     "text": "使用者喜歡種多肉植物",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "P07_hn",
+     "text": "使用者家門口有一棵芒果樹，是他父親種的",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4736,
+     "text": "使用者覺得住在那邊的阿姨特別愛種盆栽，常常換來個新葉子",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3029,
+     "text": "使用者覺得多肉植物在冬天最怕冷風直吹",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3117,
+     "text": "使用者喜歡用軟布擦拭玻璃花房，說透明度高了才能清楚觀察植物生長",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1750,
+     "text": "使用者回憶用枯葉堆疊成厚厚的書本狀",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3057,
+     "text": "使用者喜歡用舊鐵桶種高棵植物，覺得穩固",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3061,
+     "text": "使用者覺得芋頭葉子很大，能擋住強烈的陽光",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_P07_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P07",
+     "text": "使用者喜歡種多肉植物",
+     "label": "unrelated"
+    },
+    {
+     "source": "core",
+     "key": "P07_hn",
+     "text": "使用者家門口有一棵芒果樹，是他父親種的",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1947,
+     "text": "使用者喜歡在立秋那天貼秋膘吃肥肉",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4658,
+     "text": "使用者喜歡在阿公店買剛出爐的烤魚",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 806,
+     "text": "使用者喜歡聞到剛出鍋的烤紅薯焦糖香",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3408,
+     "text": "使用者炒肉末時喜歡用老抽上色",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1937,
+     "text": "使用者喜歡在大寒那天曬乾臘肉備著開春吃",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3368,
+     "text": "使用者炒肉絲時喜歡順紋切才能更嫩",
+     "label": "related"
+    }
+   ],
+   "target_label": "unrelated",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_P07_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P07",
+     "text": "使用者喜歡種多肉植物",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P07_hn",
+     "text": "使用者家門口有一棵芒果樹，是他父親種的",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_P07_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P07",
+     "text": "使用者喜歡種多肉植物",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P07_hn",
+     "text": "使用者家門口有一棵芒果樹，是他父親種的",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3227,
+     "text": "使用者認為鳳梨要去眼才好吃",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4933,
+     "text": "使用者覺得鳳梨酥必須現烤才有香氣",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1688,
+     "text": "使用者抱怨雞蛋殼變厚不新鮮了",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1638,
+     "text": "使用者抱怨蔬菜攤的阿薩菜不夠新鮮",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5188,
+     "text": "使用者不太愛喝加太多種水果的混合果汁",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1040,
+     "text": "使用者記得多年前在夜市吃過一攤超便宜的滷肉飯，現在找不到了",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_P08_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P08",
+     "text": "使用者喜歡穿寬鬆的棉質衣服",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P08_hn",
+     "text": "使用者冬天出門一定會戴毛帽",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 829,
+     "text": "使用者覺得棕色像大地一樣穩重，最喜歡穿棕色外套",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4435,
+     "text": "使用者堅持穿棉麻混紡的圍裙，因為摸起來最親膚",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4351,
+     "text": "使用者覺得穿棉質內衣跳舞排汗比較舒服",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2079,
+     "text": "使用者習慣在聽廣播時穿著寬鬆的棉麻衣物",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4429,
+     "text": "使用者喜歡在褲腰頭加一條鬆緊帶，穿脫方便",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1114,
+     "text": "使用者喜歡聞剛曬過太陽的棉被那種暖洋洋的味道",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_P10_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P10",
+     "text": "使用者喜歡唱卡拉OK，拿手歌是〈望春風〉",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "P10_hn",
+     "text": "使用者的老伴不太會唱歌，聚會都只聽不唱",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4104,
+     "text": "使用者會哼唱外婆的橋但只記得副歌部分",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3748,
+     "text": "使用者睡前會輕聲哼一段沒有歌詞的調",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3527,
+     "text": "使用者討厭頭髮結塊，所以每天都會花時間梳理",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4130,
+     "text": "使用者覺得莫文蔚的歌太隨意聽起來沒氣勢",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 458,
+     "text": "使用者認為掌班若沒有好嗓子，戲就白搭",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4128,
+     "text": "使用者覺得王菲的歌曲太飄飄的感覺抓不住",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_P10_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P10_hn",
+     "text": "使用者的老伴不太會唱歌，聚會都只聽不唱",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2177,
+     "text": "使用者喜歡在志工聚會中，擔任點歌的小組長",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2205,
+     "text": "使用者喜歡在縫紉時隨手哼唱老童謠",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2153,
+     "text": "使用者喜歡在志工活動中，突然播放一段老歌",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3967,
+     "text": "使用者喜歡在慶日聽老歌",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1216,
+     "text": "使用者喜歡在走廊盡頭吹口哨聽回音",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4103,
+     "text": "使用者覺得鄧麗君的歌聲溫柔又適合睡前聽",
+     "label": "related"
+    }
+   ],
+   "target_label": "related"
+  },
+  {
+   "id": "Q_P11_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P11",
+     "text": "使用者喜歡看棒球比賽，支持中信兄弟",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P11_hn",
+     "text": "使用者的大兒子阿華喜歡看NBA籃球",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 4764,
+     "text": "使用者覺得社區的籃球場旁，總有幾個老人在那裡看球，愛聊幾句",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4176,
+     "text": "使用者覺得周華健的《朋友》是他人生最好的註腳",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4761,
+     "text": "使用者覺得住在那邊的阿伯總在清晨放了些音樂，大家都不反感",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2408,
+     "text": "使用者討厭智能手機的來電顯示動畫，覺得花俏無用",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4076,
+     "text": "使用者喜歡看釣魚比赛的实况转播，觉得很有耐性",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "same_fact"
+  },
+  {
+   "id": "U_P13_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P13",
+     "text": "使用者喜歡早上聽廣播的懷舊老歌節目",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P13_hn",
+     "text": "使用者晚上睡前習慣聽佛經",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2652,
+     "text": "使用者覺得早晨煮粥時聽老歌比聽新聞讓心情平靜",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 2681,
+     "text": "使用者喜歡早晨用老式音響播放京劇片段提神醒腦",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 2304,
+     "text": "使用者喜歡用手機聽老歌，音質比收音機好",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 468,
+     "text": "使用者認為老戲班的唱腔更有韵味和感情",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2,
+     "text": "使用者習慣下午四點聽一段老的粵劇唱片",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2202,
+     "text": "使用者認為編織時聽京劇比聽音樂更能靜心",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_P14_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P14",
+     "text": "使用者喜歡用手機拍花的照片傳給家人",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P14_hn",
+     "text": "使用者覺得用手機打字很困難，比較喜歡用語音輸入",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4728,
+     "text": "使用者注意到隔壁小朋友每天放學後都會跑來按門鈴，帶著微笑",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4743,
+     "text": "使用者覺得隔壁那個常穿花色外套的老太婆，每次都會帶他一起下棋",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4747,
+     "text": "使用者覺得住在樓下的阿伯每天都必會在門口放一盞紅色的燈籠",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2488,
+     "text": "使用者喜歡走有阿公阿婆聚集的公園小徑",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4748,
+     "text": "使用者覺得住在那邊的阿嬸常端著一碗麵條，愛跟社區的人分享",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4744,
+     "text": "使用者覺得對面的阿婆人很熱情，一有閒暇就拉著他一起散步",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_P15_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P15",
+     "text": "使用者喜歡逛黃昏市場",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "P15_hn",
+     "text": "使用者覺得百貨公司人太多，不喜歡去",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4759,
+     "text": "使用者覺得住在對面的張太總在晚間時分坐在門口，笑著聊天",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4764,
+     "text": "使用者覺得社區的籃球場旁，總有幾個老人在那裡看球，愛聊幾句",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4766,
+     "text": "使用者覺得住在那邊的大嬸總在晨間時分來喊他一起去買菜",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4748,
+     "text": "使用者覺得住在那邊的阿嬸常端著一碗麵條，愛跟社區的人分享",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 7,
+     "text": "使用者喜歡下午五點和鄰居在門口閒聊幾句",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1163,
+     "text": "使用者回憶起考試前夜複習到半夜的日子",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_P15_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P15",
+     "text": "使用者喜歡逛黃昏市場",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P15_hn",
+     "text": "使用者覺得百貨公司人太多，不喜歡去",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 425,
+     "text": "使用者覺得市場裡的燈光比較黃昏，營造出懷舊感",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1696,
+     "text": "使用者喜歡在黃昏時分逛巷道攤販，價格比白天公道",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4248,
+     "text": "使用者喜歡看黃昏時老建築拉出的長長影子",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 904,
+     "text": "使用者喜歡在台北蔦屋書店慢慢逛而不買東西",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 381,
+     "text": "使用者覺得市場裡的人情味是超市比擬的",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 369,
+     "text": "使用者習慣跟攤販聊幾句天氣再選魚",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_P15_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "P15",
+     "text": "使用者喜歡逛黃昏市場",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "P15_hn",
+     "text": "使用者覺得百貨公司人太多，不喜歡去",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4705,
+     "text": "使用者覺得現在的建築沒了人情味",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3960,
+     "text": "使用者不喜歡擁擠的購物中心慶祝",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4503,
+     "text": "使用者不喜歡電梯裡空氣流通不佳悶熱",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3232,
+     "text": "使用者不喜歡吃帶刺的龍眼",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4496,
+     "text": "使用者不喜歡電風扇吹出來的風太乾燥",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4601,
+     "text": "使用者不喜歡網購的包裝過度，認為那是浪費資源",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_R01_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R01",
+     "text": "使用者每天早上六點起床做甩手功",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "R01_hn",
+     "text": "使用者的鄰居每天清晨去爬山",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3810,
+     "text": "使用者習慣每天早上在社区廣場做體操",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 13,
+     "text": "使用者習慣下午四點練幾次太極拳",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2293,
+     "text": "使用者習慣每天早上用手機鬧鐘起床，準時響",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1297,
+     "text": "使用者習慣用智慧型手機記錄每日血壓數值",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2594,
+     "text": "使用者起床後會先站在陽台深呼吸幾口",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4305,
+     "text": "使用者认为太极动作慢，适合饭后半小时练习",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_R02_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R02",
+     "text": "使用者每週二、四下午去社區關懷據點上課",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "R02_hn",
+     "text": "使用者每個月第一個星期日去教會做禮拜",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 13,
+     "text": "使用者習慣下午四點練幾次太極拳",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3124,
+     "text": "使用者每週三下午會去社區中心練習二胡",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 7,
+     "text": "使用者喜歡下午五點和鄰居在門口閒聊幾句",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 19,
+     "text": "使用者喜歡下午兩點半和家人通電話聊天",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 334,
+     "text": "使用者認為週五下午的便當區常有第二波備貨",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2992,
+     "text": "使用者討厭朋友聚會時有人故意提高音量說話",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_R03_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R03",
+     "text": "使用者每天吃完午餐會午睡一個小時",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "R03_hn",
+     "text": "使用者晚上十點以後就不吃東西",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2691,
+     "text": "使用者認為晚飯後散步比白天散步更能促進消化",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4159,
+     "text": "使用者習慣在晚餐後聽蔡琴的《恰似你的溫柔》助消化",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3684,
+     "text": "使用者習慣睡前把床單整理平整再躺下",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3702,
+     "text": "使用者習慣睡前把床頭燈調暗再睡",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3832,
+     "text": "使用者討厭電動滑板車頻繁警報聲打斷午睡",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2737,
+     "text": "使用者認為晚飯後嚼口香糖能清新口气",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_R04_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R04",
+     "text": "使用者每天下午四點走路去安親班接孫子小傑",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "R04_hn",
+     "text": "使用者的女兒美玲每個月回台南一次",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_R04_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R04",
+     "text": "使用者每天下午四點走路去安親班接孫子小傑",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "R04_hn",
+     "text": "使用者的女兒美玲每個月回台南一次",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2736,
+     "text": "使用者會在晚上八點與朋友視頻通話幾分鐘",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2154,
+     "text": "使用者認為志工遲到不是罪，但早到十分鐘是美德",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 718,
+     "text": "使用者分享八卦時會左顧右盼並壓低聲音說「小声點」",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1553,
+     "text": "使用者批評年輕人遲到幾分鐘還要找藉口很沒禮貌",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 626,
+     "text": "使用者在催促時，常說「快點啦，時間很多嗎」",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 13,
+     "text": "使用者習慣下午四點練幾次太極拳",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_R05_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R05",
+     "text": "使用者每週日早上去菜市場買菜",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "R05_hn",
+     "text": "使用者的老伴負責每天煮晚餐",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2719,
+     "text": "使用者習慣在睡前把明天要買的菜列成清單",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4761,
+     "text": "使用者覺得住在那邊的阿伯總在清晨放了些音樂，大家都不反感",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4585,
+     "text": "使用者討厭超市擠擁，偏愛清晨去巷口雜貨店緩慢挑選",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1638,
+     "text": "使用者抱怨蔬菜攤的阿薩菜不夠新鮮",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1668,
+     "text": "使用者認為鄰居分享的家常菜最省錢",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4766,
+     "text": "使用者覺得住在那邊的大嬸總在晨間時分來喊他一起去買菜",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_R08_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R08",
+     "text": "使用者每週六早上和老朋友去公園打太極拳",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "R08_hn",
+     "text": "使用者以前週末會去海邊釣魚，現在已經不去了",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 13,
+     "text": "使用者習慣下午四點練幾次太極拳",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 4674,
+     "text": "使用者喜歡在清晨起床後做一套太極拳",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 2726,
+     "text": "使用者會在晚上九點做簡單的拉伸操",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1870,
+     "text": "使用者習慣在初一清晨先拜天公再起床",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 299,
+     "text": "使用者習慣在週五下午去超市補貨清潔用品",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 21,
+     "text": "使用者喜歡下午五點喝一碗熱騰騰的紅豆湯",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_R10_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R10",
+     "text": "使用者每個月十五號去郵局領退休金",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "R10_hn",
+     "text": "使用者家的水電費是小兒子阿德用網路幫忙繳",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4764,
+     "text": "使用者覺得社區的籃球場旁，總有幾個老人在那裡看球，愛聊幾句",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4727,
+     "text": "使用者覺得對面住的大姐姐做事特別愛乾淨，總把公共樓梯擦得很光亮",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4854,
+     "text": "使用者討厭有人随意穿越私人農地",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 249,
+     "text": "使用者討厭坐公車時被人擠到背後，喜歡靠窗位置",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_R10_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "R10_hn",
+     "text": "使用者家的水電費是小兒子阿德用網路幫忙繳",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 1236,
+     "text": "使用者曾因打掃衛生把拖把甩得到處是水",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2154,
+     "text": "使用者認為志工遲到不是罪，但早到十分鐘是美德",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2448,
+     "text": "使用者討厭路面濕滑，會特別繞開積水處",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 343,
+     "text": "使用者討厭超市自助洗菜機噴出來的水壓太大",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1408,
+     "text": "使用者喜歡用艾草煮水在節日洗澡",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4281,
+     "text": "使用者覺得老街的舊式排水口有一個小鐵網",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact"
+  },
+  {
+   "id": "U_F01_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F01_hn",
+     "text": "使用者的姪子阿明也在台北上班，做業務",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 974,
+     "text": "使用者觉得墾丁沙灘的沙粒比台北細很多",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4761,
+     "text": "使用者覺得住在那邊的阿伯總在清晨放了些音樂，大家都不反感",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4963,
+     "text": "使用者会把難懂的外國片轉成中文配音看",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4299,
+     "text": "使用者觉得瑜伽垫太滑，改用旧毛毯做垫子",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2394,
+     "text": "使用者討厭自動轉接留言，覺得像被拒絕了",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 222,
+     "text": "使用者覺得機場的穿梭巴士太擠了，行李多很煩",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related"
+  },
+  {
+   "id": "Q_F02_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F02",
+     "text": "使用者的女兒美玲住在高雄，在醫院當護理師",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F02_hn",
+     "text": "使用者的外甥女在台中當國中老師",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4764,
+     "text": "使用者覺得社區的籃球場旁，總有幾個老人在那裡看球，愛聊幾句",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4490,
+     "text": "使用者不喜歡醫院走廊裡刺鼻的消毒水味",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4742,
+     "text": "使用者覺得住在一樓的社區主任總爱坐在門口抽煙，安靜地聽大家講",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2160,
+     "text": "使用者認為志工穿紅衣會嚇到剛搬進來的老人家",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 672,
+     "text": "使用者在安撫時，說「別理嘛，左耳朵進」？",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 667,
+     "text": "使用者在安撫時，說「睡一覺嘛，明天更好」？",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_F02_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F02",
+     "text": "使用者的女兒美玲住在高雄，在醫院當護理師",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F02_hn",
+     "text": "使用者的外甥女在台中當國中老師",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 956,
+     "text": "使用者記得在墾丁愛文扁屋吃的冰比山上還涼",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4754,
+     "text": "使用者覺得住在樓下的老太太總在市井裡講起她從前在鎮上的趣事",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1251,
+     "text": "使用者曾因雨天積水而纏著長襪走回家",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4766,
+     "text": "使用者覺得住在那邊的大嬸總在晨間時分來喊他一起去買菜",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4748,
+     "text": "使用者覺得住在那邊的阿嬸常端著一碗麵條，愛跟社區的人分享",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4743,
+     "text": "使用者覺得隔壁那個常穿花色外套的老太婆，每次都會帶他一起下棋",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_F04_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F04",
+     "text": "使用者的孫子小傑讀國小三年級",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F04_hn",
+     "text": "使用者鄰居家的小孩讀幼稚園大班",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4677,
+     "text": "使用者討厭現代年輕人把台語讀太重",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1187,
+     "text": "使用者回憶起數學課上偷偷看漫畫的緊張",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_F04_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F04",
+     "text": "使用者的孫子小傑讀國小三年級",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "F04_hn",
+     "text": "使用者鄰居家的小孩讀幼稚園大班",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4111,
+     "text": "使用者覺得林鯤的童年回憶起小時候的事",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_F04_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F04",
+     "text": "使用者的孫子小傑讀國小三年級",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "F04_hn",
+     "text": "使用者鄰居家的小孩讀幼稚園大班",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1187,
+     "text": "使用者回憶起數學課上偷偷看漫畫的緊張",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1204,
+     "text": "使用者回憶起放學後幫老師搬書的長大感",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4111,
+     "text": "使用者覺得林鯤的童年回憶起小時候的事",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4677,
+     "text": "使用者討厭現代年輕人把台語讀太重",
+     "label": "ununrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1237,
+     "text": "使用者喜歡把傳聞畫成搞笑漫畫在教室流傳",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4175,
+     "text": "使用者習慣在整理舊相簿時搭配張學友的《吻別》",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_F04_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F04_hn",
+     "text": "使用者鄰居家的小孩讀幼稚園大班",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 4728,
+     "text": "使用者注意到隔壁小朋友每天放學後都會跑來按門鈴，帶著微笑",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4203,
+     "text": "使用者認為老社區巷弄裡的貓咪都很親人",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1577,
+     "text": "使用者覺得年輕人把寵物看得比親人還重要不合理",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1170,
+     "text": "使用者記得以前偷偷在課本夾層藏零食的事",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1715,
+     "text": "使用者記得丟手帕時被追到的孩子會偷笑",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1179,
+     "text": "使用者記得以前總是趕著踩著鐘點進教室",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact"
+  },
+  {
+   "id": "Q_F06_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F06",
+     "text": "使用者的老伴叫秀英，兩個人結婚五十年了",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F06_hn",
+     "text": "使用者的妹妹叫秀琴，住在屏東",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_F06_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F06",
+     "text": "使用者的老伴叫秀英，兩個人結婚五十年了",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F06_hn",
+     "text": "使用者的妹妹叫秀琴，住在屏東",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 679,
+     "text": "使用者鼓勵晚辈時喜歡在句尾加重讀音說「對嘛對嘛」",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1307,
+     "text": "使用者練習使用智能語音助手喊自己的小名",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1566,
+     "text": "使用者批評年輕人用外語暱稱互相稱呼心裡不舒服",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1183,
+     "text": "使用者覺得課桌椅上刻下的名字是青春印記",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 623,
+     "text": "使用者跟朋友聊天時，習慣在每句話尾加上「嘛」字",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 666,
+     "text": "使用者在解釋時，說「老辦法嘛，最管用啦」",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_F08_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F08",
+     "text": "使用者的鄰居陳太太常常送自己種的菜過來",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F08_hn",
+     "text": "使用者對面的鄰居養了一隻很愛叫的狗",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 377,
+     "text": "使用者喜歡跟檔口的大姐聊家中的做菜煩惱",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1232,
+     "text": "使用者記得食堂阿姨多給的那塊西瓜",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4741,
+     "text": "使用者覺得對街的鄰居大嬸炒菜時總愛放點香菜，香味飄來飄去",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4736,
+     "text": "使用者覺得住在那邊的阿姨特別愛種盆栽，常常換來個新葉子",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4774,
+     "text": "使用者習慣在鄰居搬新家時，送上一盆自養的吊蘭而非鮮花",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4837,
+     "text": "使用者喜歡聞剛出土的野菜香味",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_F08_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F08",
+     "text": "使用者的鄰居陳太太常常送自己種的菜過來",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F08_hn",
+     "text": "使用者對面的鄰居養了一隻很愛叫的狗",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 380,
+     "text": "使用者習慣在買完菜後順手帶把小青草回家",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3397,
+     "text": "使用者燉湯時喜歡在最後加入香菜",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4183,
+     "text": "使用者習慣在老街的傳統麵館吃一碗湯麵",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1657,
+     "text": "使用者喜歡把散裝蘿蔔帶回家慢慢吃",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3413,
+     "text": "使用者做飯時喜歡用舊菜板切菜",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1986,
+     "text": "使用者覺得廟裡的素食湯品，煮得湯頭濃郁非常美味",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_F09_0_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F09",
+     "text": "使用者養了一隻叫阿福的柴犬",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F09_hn",
+     "text": "使用者小時候家裡養過一隻黑貓",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1752,
+     "text": "使用者記得以前用紙條編成小圈套寵物",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1577,
+     "text": "使用者覺得年輕人把寵物看得比親人還重要不合理",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_F10_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F10",
+     "text": "使用者的姊姊住在美國洛杉磯",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "F10_hn",
+     "text": "使用者的表哥住在日本東京",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_F11_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F11",
+     "text": "使用者的女婿在高雄當消防員",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "F11_hn",
+     "text": "使用者的媳婦在早餐店幫忙",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4535,
+     "text": "使用者討厭打毛線時線團突然散開，費力且惱火",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2154,
+     "text": "使用者認為志工遲到不是罪，但早到十分鐘是美德",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3793,
+     "text": "使用者覺得社區的消防演習很必要",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 307,
+     "text": "使用者討厭便利商店的咖啡機排長隊",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2525,
+     "text": "使用者討厭掃地的工人，聲音太吵",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2178,
+     "text": "使用者認為志工說話速度要慢，像老牛拉車",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_F13_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F13",
+     "text": "使用者在社區據點的志工小美常常陪他聊天",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "F13_hn",
+     "text": "使用者住的社區里長姓張",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2163,
+     "text": "使用者習慣在志工離開時，一直揮手到看不見",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2178,
+     "text": "使用者認為志工說話速度要慢，像老牛拉車",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2193,
+     "text": "使用者主張志工陪散心時，選安靜的小路",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4758,
+     "text": "使用者覺得該社區的小賣部老闆總是愛跟街坊們講些閒話家常",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2155,
+     "text": "使用者習慣在志工離開前，幫對方拍拍肩膀的灰",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2154,
+     "text": "使用者認為志工遲到不是罪，但早到十分鐘是美德",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_F15_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F15",
+     "text": "使用者的看護阿妮來自印尼，白天會陪他",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F15_hn",
+     "text": "使用者的鄰居請了一位越南看護",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_F15_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "F15",
+     "text": "使用者的看護阿妮來自印尼，白天會陪他",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "F15_hn",
+     "text": "使用者的鄰居請了一位越南看護",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_H01_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H01_hn",
+     "text": "使用者的老伴有糖尿病，需要打胰島素",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 745,
+     "text": "使用者覺得鮮榨柳丁汁不加冰較好喝",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4501,
+     "text": "使用者不喜歡藥品說明書字體太小太密",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 747,
+     "text": "使用者認為貢丸湯要加些酸菜才開胃",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3232,
+     "text": "使用者不喜歡吃帶刺的龍眼",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3236,
+     "text": "使用者不喜歡吃太酸的檸檬",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5206,
+     "text": "使用者認為冰沙類的飲料喝太快會腸胃不適",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related"
+  },
+  {
+   "id": "Q_H02_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H02",
+     "text": "使用者對盤尼西林過敏",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "H02_hn",
+     "text": "使用者的孫子小傑對花生過敏",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1664,
+     "text": "使用者認為醫療用品的價格不夠透明",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4490,
+     "text": "使用者不喜歡醫院走廊裡刺鼻的消毒水味",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4501,
+     "text": "使用者不喜歡藥品說明書字體太小太密",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3016,
+     "text": "使用者討厭朋友聚會時有人一直打嗝不注",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3523,
+     "text": "使用者糾結於要不要剪瀏海，最後通常不剪",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2164,
+     "text": "使用者主張志工不要帶香水，氣味太重會頭暈",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_H03_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H03",
+     "text": "使用者左膝蓋退化，走久了會痛",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "H03_hn",
+     "text": "使用者去年右手腕骨折過，現在已經好了",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4507,
+     "text": "使用者不喜歡椅子坐久了腰部痠痛",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4109,
+     "text": "使用者覺得張雨生的我是不是你最難忘的歌詞太傷悲",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4568,
+     "text": "使用者討厭鋪床時被角未能完全塞入床沿的鬆垮感",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4555,
+     "text": "使用者討厭切洋蔥時淚腺無緣故分泌的刺癢 ощущения",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4375,
+     "text": "使用者覺得膝蓋彎曲角度不宜超過九十度",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3598,
+     "text": "使用者覺得塑膠吸管若彎曲變形就不想再用了",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_H04_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H04",
+     "text": "使用者有白內障，明年三月要開刀",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "H04_hn",
+     "text": "使用者看報紙要戴老花眼鏡",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2493,
+     "text": "使用者覺得階梯太累，只走平地或有坡道的路",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4835,
+     "text": "使用者討厭太陽直射眼睛很刺眼",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4335,
+     "text": "使用者觉得跳舞时眼神要看向远方，不要低头",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 77,
+     "text": "使用者時常把眼鏡摘下來擦拭，說眼睛累了需要休息",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 672,
+     "text": "使用者在安撫時，說「別理嘛，左耳朵進」？",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4866,
+     "text": "使用者討厭太陽直射眼睛時眼皮不自覺抽搐",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_H05_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H05",
+     "text": "使用者這幾天有點咳嗽，喉嚨不舒服",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "H05_hn",
+     "text": "使用者每年秋天都會去打流感疫苗",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 451,
+     "text": "使用者覺得戲院冷氣太冷，會加條薄毯子",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 94,
+     "text": "使用者認為午後的空氣稍微悶熱，但心裡卻很清涼",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1097,
+     "text": "使用者討厭冬天早上起床被子外很冷",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 274,
+     "text": "使用者討厭巴士的冷氣出風口直吹頭頂，會頭痛",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 263,
+     "text": "使用者討厭計程車後的香水瓶味道太濃，頭會暈",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 819,
+     "text": "使用者討厭鮮紅色，覺得看起來太刺眼，容易引起頭痛",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_H07_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H07",
+     "text": "使用者有輕微的聽力退化，跟他說話要大聲一點",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "H07_hn",
+     "text": "使用者的弟弟有戴助聽器",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1606,
+     "text": "使用者覺得年輕人說話聲音太大聲了",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2381,
+     "text": "使用者習慣在通話中把語調調得比較高亢，顯得精神好",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2423,
+     "text": "使用者覺得通話中對方的咀嚼聲很有食慾感，很真實",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2114,
+     "text": "使用者認為和受助長者聊天時要傾聽多於說話",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2427,
+     "text": "使用者覺得通話中對方的清喉嚨聲代表準備說重點",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 659,
+     "text": "使用者在討論時，說「老經驗嘛，信我没错」",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_H08_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H08",
+     "text": "使用者在吃抗凝血劑，醫生說不能吃納豆",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "H08_hn",
+     "text": "使用者每天吃一顆綜合維他命",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4745,
+     "text": "使用者覺得社區的雜貨店老闆總能記住他，問候他今天有沒有好好吃飯",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1163,
+     "text": "使用者回憶起考試前夜複習到半夜的日子",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 659,
+     "text": "使用者在討論時，說「老經驗嘛，信我没错」",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2939,
+     "text": "使用者認為墨汁若放過夜，上面的膜不能撕，要留著",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2469,
+     "text": "使用者覺得下午三點的陽光太刺眼不想出門",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3539,
+     "text": "使用者認為瀏海不能蓋住眉毛才顯得精神",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_H09_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H09",
+     "text": "使用者有胃食道逆流，晚餐不能吃太飽",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "H09_hn",
+     "text": "使用者的女兒美玲常提醒他少喝咖啡",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4926,
+     "text": "使用者覺得肉乾類點心調味太重，吃多了會口乾",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5160,
+     "text": "使用者认为番茄汁加点盐，口感会更接近正餐",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2648,
+     "text": "使用者覺得早晨吃熱食比冷食的胃口好很多倍",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4305,
+     "text": "使用者认为太极动作慢，适合饭后半小时练习",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5128,
+     "text": "使用者喜欢把柠檬片泡进温水里，觉得酸酸甜甜很开胃",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1038,
+     "text": "使用者覺得鐵板豆腐要煉到表面焦黑才夠香，不然太溫吞",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_H10_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H10",
+     "text": "使用者最近心情有點低落，覺得很孤單",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "H10_hn",
+     "text": "使用者每次看到以前的老照片就很開心",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 3472,
+     "text": "使用者覺得過曝的照片雖然看不清臉，卻保留了當下的光影氛圍",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2544,
+     "text": "使用者喜歡整理旧照片，比看手機快",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 5028,
+     "text": "使用者不喜歡看太多打打殺殺的戰爭橋段，覺得太刺激",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 834,
+     "text": "使用者覺得彩虹色太雜亂，只喜歡單一色彩的變化",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5005,
+     "text": "使用者喜歡看没有對白、只靠畫面讲故事的默片，覺得更純粹",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5007,
+     "text": "使用者偏愛看那些結尾沒有明確答案、留白很多的藝術片",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "same_fact"
+  },
+  {
+   "id": "U_H10_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "H10_hn",
+     "text": "使用者每次看到以前的老照片就很開心",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 551,
+     "text": "使用者喜歡在公園的噴水池邊幫孫子拍照，充滿回憶",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2544,
+     "text": "使用者喜歡整理旧照片，比看手機快",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3805,
+     "text": "使用者喜歡在社区小廣場看孫子玩耍",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3776,
+     "text": "使用者喜歡在社区圖書館看老照片",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1873,
+     "text": "使用者喜歡看著孫子孫女放煙火時的開心得表情",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 5005,
+     "text": "使用者喜歡看没有對白、只靠畫面讲故事的默片，覺得更純粹",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact"
+  },
+  {
+   "id": "Q_L02_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L02",
+     "text": "使用者小時候住在嘉義的農村，家裡種稻",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "L02_hn",
+     "text": "使用者的父親以前是公車司機",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4854,
+     "text": "使用者討厭有人随意穿越私人農地",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4111,
+     "text": "使用者覺得林鯤的童年回憶起小時候的事",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2991,
+     "text": "使用者喜歡和朋友交換自家園藝種植的心得",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1232,
+     "text": "使用者記得食堂阿姨多給的那塊西瓜",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1591,
+     "text": "使用者認為年輕人太相信速成班而缺乏深耕的耐心",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1793,
+     "text": "使用者記得用米糠搓成球代替棒球投擲",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_L03_0_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L03",
+     "text": "使用者二十五歲那年在台南的廟口認識了老伴",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "L03_hn",
+     "text": "使用者的大兒子阿華是在台北工作時認識他太太的",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_L03_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L03_hn",
+     "text": "使用者的大兒子阿華是在台北工作時認識他太太的",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4761,
+     "text": "使用者覺得住在那邊的阿伯總在清晨放了些音樂，大家都不反感",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1587,
+     "text": "使用者批評年輕人講話大聲無禮在圖書館裡很擾民",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4688,
+     "text": "使用者討厭把敬語用在不熟的陌生人",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3016,
+     "text": "使用者討厭朋友聚會時有人一直打嗝不注",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3974,
+     "text": "使用者不喜歡聽同事炫耀礼物",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4106,
+     "text": "使用者習慣在泡茶時放周華健的普通朋友",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related"
+  },
+  {
+   "id": "Q_L05_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L05",
+     "text": "使用者四十歲時和朋友合開過一家五金行，後來收掉了",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "L05_hn",
+     "text": "使用者的表弟在高雄開機車行",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2981,
+     "text": "使用者常把舊對聯在朋友聚會前貼回門框",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4697,
+     "text": "使用者記得從前鄰里互助的情形",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2960,
+     "text": "使用者習慣聚會前先確認朋友是否已經吃過飯",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2994,
+     "text": "使用者認為朋友來訪前要把客廳的換氣扇打開",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2993,
+     "text": "使用者習慣在朋友離開前幫忙收好雨傘",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3017,
+     "text": "使用者習慣把朋友送的鉛筆削好後放在筆筒",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_L05_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L05",
+     "text": "使用者四十歲時和朋友合開過一家五金行，後來收掉了",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "L05_hn",
+     "text": "使用者的表弟在高雄開機車行",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2154,
+     "text": "使用者認為志工遲到不是罪，但早到十分鐘是美德",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1709,
+     "text": "使用者喜歡在旧货市场淘到幾十年前的瓷碗",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1553,
+     "text": "使用者批評年輕人遲到幾分鐘還要找藉口很沒禮貌",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4281,
+     "text": "使用者覺得老街的舊式排水口有一個小鐵網",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 659,
+     "text": "使用者在討論時，說「老經驗嘛，信我没错」",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1863,
+     "text": "使用者覺得抽屜把手應該用黃銅而非不鏽鋼",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_L07_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L07",
+     "text": "使用者記得女兒美玲出生那天剛好颱風來",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "L07_hn",
+     "text": "使用者的孫子小傑是在台南的醫院出生的",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4692,
+     "text": "使用者習慣用土話描述天氣變化",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1580,
+     "text": "使用者覺得年輕人不懂節電夏天把冷氣開太低",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 369,
+     "text": "使用者習慣跟攤販聊幾句天氣再選魚",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2569,
+     "text": "使用者覺得看新聞時房間空氣流通比較清醒",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1097,
+     "text": "使用者討厭冬天早上起床被子外很冷",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 956,
+     "text": "使用者記得在墾丁愛文扁屋吃的冰比山上還涼",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_L08_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L08",
+     "text": "使用者以前很會做菜，過年一定親手做佛跳牆",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "L08_hn",
+     "text": "使用者的媽媽以前很會包粽子",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 377,
+     "text": "使用者喜歡跟檔口的大姐聊家中的做菜煩惱",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3802,
+     "text": "使用者常和社区鄰居一起準備年菜",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1405,
+     "text": "使用者喜歡用糯米粉捏小豬形狀的年菜",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1232,
+     "text": "使用者記得食堂阿姨多給的那塊西瓜",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2979,
+     "text": "使用者喜歡和朋友討論當季野菜最適合的料理",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1668,
+     "text": "使用者認為鄰居分享的家常菜最省錢",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_L08_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L08",
+     "text": "使用者以前很會做菜，過年一定親手做佛跳牆",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "L08_hn",
+     "text": "使用者的媽媽以前很會包粽子",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1038,
+     "text": "使用者覺得鐵板豆腐要煉到表面焦黑才夠香，不然太溫吞",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4924,
+     "text": "使用者認為蝦片炸得越薄的越香脆，厚實的不喜歡",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1863,
+     "text": "使用者覺得抽屜把手應該用黃銅而非不鏽鋼",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 503,
+     "text": "使用者認為布袋戲的內骨應該用紮實的李樹枝而非竹片",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1997,
+     "text": "使用者認得哪家廟的香灰比較細膩，不會沾手",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3519,
+     "text": "使用者喜歡用指腹按摩頭皮而不是用指甲抓",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_L09_hn_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "L09_hn",
+     "text": "使用者的老伴年輕時參加過土風舞社",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4174,
+     "text": "使用者認為鄭秀文的舞曲節奏感特別適合跳廣場舞",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3133,
+     "text": "使用者認為唱歌時胸口要開朗，不能憋氣",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3999,
+     "text": "使用者認為天氣悶熱時不宜進行大慶典",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1349,
+     "text": "使用者嘗試學習跳拉丁舞但只練習步法",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 458,
+     "text": "使用者認為掌班若沒有好嗓子，戲就白搭",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1333,
+     "text": "使用者嘗試學習跳霹靂舞但只練頭部動作",
+     "label": "related"
+    }
+   ],
+   "target_label": "related"
+  },
+  {
+   "id": "Q_E02_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E02",
+     "text": "使用者這個星期六要去參加孫子小傑學校的運動會",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "E02_hn",
+     "text": "使用者的外孫女下個月要參加舞蹈表演",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3795,
+     "text": "使用者習慣每週六去社區圖書館借書",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1165,
+     "text": "使用者覺得學校操場上的紅土跑道最有記憶",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2047,
+     "text": "使用者喜歡聽學生音樂比賽的現場直播轉播",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1171,
+     "text": "使用者覺得學校小賣部的冰棍是最美味的",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1169,
+     "text": "使用者回憶起體育課排隊繞圈跑動的畫面",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3124,
+     "text": "使用者每週三下午會去社區中心練習二胡",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_E02_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E02",
+     "text": "使用者這個星期六要去參加孫子小傑學校的運動會",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "E02_hn",
+     "text": "使用者的外孫女下個月要參加舞蹈表演",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4584,
+     "text": "使用者習慣週三再去市場買菜，因為當日魚貨最新鮮",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4345,
+     "text": "使用者認為下午三點鐘陽光灑進來最適合運動",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3124,
+     "text": "使用者每週三下午會去社區中心練習二胡",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3773,
+     "text": "使用者習慣每週三下午去社區公園下象棋",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2662,
+     "text": "使用者喜歡早晨在公園裡繞走三圈而不是跑步",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 30,
+     "text": "使用者喜歡下午三點坐在藤椅里打盹",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_E03_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E03",
+     "text": "使用者十二月二十日要和老同學去阿里山旅遊",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "E03_hn",
+     "text": "使用者明年春天想去日本看櫻花",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 954,
+     "text": "使用者喜歡在阿里山看日出時帶一罐溫熱紅茶",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 5142,
+     "text": "使用者觉得乌龙茶回甘味足，是下午休息时的首选",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_E04_1_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E04",
+     "text": "使用者下週日是老伴的八十歲生日，要辦家宴",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "E04_hn",
+     "text": "使用者的大兒子阿華生日在六月",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 4590,
+     "text": "使用者喜歡在節日前一天採購，討厭提前太早準備",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3985,
+     "text": "使用者認為生日該送健康禮",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 641,
+     "text": "使用者在打招呼時，笑臉說「早啊，吃過沒？」",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3964,
+     "text": "使用者認為生日禮物實用最重要",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3948,
+     "text": "使用者覺得生日該吃火鍋才熱鬧",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3991,
+     "text": "使用者認為生日該舉杯慶祝",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "same_fact"
+  },
+  {
+   "id": "Q_E04_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E04",
+     "text": "使用者下週日是老伴的八十歲生日，要辦家宴",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "E04_hn",
+     "text": "使用者的大兒子阿華生日在六月",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4748,
+     "text": "使用者覺得住在那邊的阿嬸常端著一碗麵條，愛跟社區的人分享",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1193,
+     "text": "使用者回憶起偷跑出去買零嘴被媽媽責備",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 679,
+     "text": "使用者鼓勵晚辈時喜歡在句尾加重讀音說「對嘛對嘛」",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1376,
+     "text": "使用者認為回向時，心裡要默念祝福的话语",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3991,
+     "text": "使用者認為生日該舉杯慶祝",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 704,
+     "text": "使用者慶祝節日時習慣性拍手並高聲說「恭喜恭喜」",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_E04_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E04",
+     "text": "使用者下週日是老伴的八十歲生日，要辦家宴",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "E04_hn",
+     "text": "使用者的大兒子阿華生日在六月",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3948,
+     "text": "使用者覺得生日該吃火鍋才熱鬧",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3979,
+     "text": "使用者認為生日該吃壽麵長壽",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3985,
+     "text": "使用者認為生日該送健康禮",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3950,
+     "text": "使用者認為結婚紀念日不用太複雜",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1440,
+     "text": "使用者喜歡在除夕夜守歲不吃東西",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3016,
+     "text": "使用者討厭朋友聚會時有人一直打嗝不注",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "U_E04_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E04",
+     "text": "使用者下週日是老伴的八十歲生日，要辦家宴",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "E04_hn",
+     "text": "使用者的大兒子阿華生日在六月",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3948,
+     "text": "使用者覺得生日該吃火鍋才熱鬧",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1553,
+     "text": "使用者批評年輕人遲到幾分鐘還要找藉口很沒禮貌",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1569,
+     "text": "使用者批評年輕人聚餐時頻繁看時間覺得不重视朋友",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 313,
+     "text": "使用者討厭收銀員掃描速度慢且態度冷淡",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2992,
+     "text": "使用者討厭朋友聚會時有人故意提高音量說話",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 16,
+     "text": "使用者喜歡下午三點翻看舊相冊回憶往事",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_E07_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E07",
+     "text": "使用者這週五晚上要參加社區的歲末聯歡晚會",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "E07_hn",
+     "text": "使用者的里長下個月要辦淨灘活動",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1684,
+     "text": "使用者喜歡在週五晚上去清庫存",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4766,
+     "text": "使用者覺得住在那邊的大嬸總在晨間時分來喊他一起去買菜",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1707,
+     "text": "使用者喜歡在週五下午去公園附近的流動攤販買花",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4752,
+     "text": "使用者覺得住在那邊的阿公，總是喜歡在樓梯口放個小板凳給大家坐",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1435,
+     "text": "使用者喜歡在清明節插柳枝在家門口",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4811,
+     "text": "使用者喜歡在鄰居聚會時，講一些自己編造的幽默故事",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_E07_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "E07",
+     "text": "使用者這週五晚上要參加社區的歲末聯歡晚會",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "E07_hn",
+     "text": "使用者的里長下個月要辦淨灘活動",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1684,
+     "text": "使用者喜歡在週五晚上去清庫存",
+     "label": "same_fact"
+    },
+    {
+     "source": "pool",
+     "key": 2469,
+     "text": "使用者覺得下午三點的陽光太刺眼不想出門",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 930,
+     "text": "使用者討厭在夜市吃飯找不到座位要站著吃",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 1163,
+     "text": "使用者回憶起考試前夜複習到半夜的日子",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3984,
+     "text": "使用者不喜歡被迫參加大型聚會",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 7,
+     "text": "使用者喜歡下午五點和鄰居在門口閒聊幾句",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_X01_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "X01",
+     "text": "使用者住在台南市東區，離成大醫院很近",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "X01_hn",
+     "text": "使用者的老家在嘉義縣民雄鄉",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2460,
+     "text": "使用者喜歡順路去夜市看看但不一定吃",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 5105,
+     "text": "使用者喜歡在深夜看經典老劇，不開車",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 4705,
+     "text": "使用者覺得現在的建築沒了人情味",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 548,
+     "text": "使用者覺得公園裡的遊樂設施過於危險，不建議長者靠近",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2596,
+     "text": "使用者喜歡用老式鬧鐘而非手機鬧鐘",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2000,
+     "text": "使用者只吃廟裡賣的熱豆漿，不喝冰的",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "related"
+  },
+  {
+   "id": "Q_X02_2_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "X02",
+     "text": "使用者用大字體的智慧型手機，會用LINE傳貼圖",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "X02_hn",
+     "text": "使用者家裡的電視是小兒子去年買的",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3419,
+     "text": "使用者討厭手機自動生成的拼貼相冊功能",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3450,
+     "text": "使用者討厭手機相冊照片太多找不到特定張",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 1291,
+     "text": "使用者習慣用智慧型手機拍花花草草留念",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4487,
+     "text": "使用者討厭手機螢幕字體太小看不清",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2301,
+     "text": "使用者覺得手機的自動亮度調整功能不夠聰明",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2408,
+     "text": "使用者討厭智能手機的來電顯示動畫，覺得花俏無用",
+     "label": "related"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "Q_X02_3_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "X02",
+     "text": "使用者用大字體的智慧型手機，會用LINE傳貼圖",
+     "label": "same_fact"
+    },
+    {
+     "source": "core",
+     "key": "X02_hn",
+     "text": "使用者家裡的電視是小兒子去年買的",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 3441,
+     "text": "使用者討厭照片背景太雜亂看不清主體",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3419,
+     "text": "使用者討厭手機自動生成的拼貼相冊功能",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 3450,
+     "text": "使用者討厭手機相冊照片太多找不到特定張",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4487,
+     "text": "使用者討厭手機螢幕字體太小看不清",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2812,
+     "text": "使用者討厭報紙字跡模糊看不清",
+     "label": "unrelated"
+    },
+    {
+     "source": "pool",
+     "key": 2318,
+     "text": "使用者討厭APP更新提示，會鎖屏忽略",
+     "label": "unrelated"
+    }
+   ],
+   "target_label": "same_fact",
+   "hard_negative_label": "unrelated"
+  },
+  {
+   "id": "U_X03_r1",
+   "error": null,
+   "candidates": [
+    {
+     "source": "core",
+     "key": "X03",
+     "text": "使用者平常講台語，國語也聽得懂",
+     "label": "related"
+    },
+    {
+     "source": "core",
+     "key": "X03_hn",
+     "text": "使用者的孫子小傑比較習慣講國語",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4698,
+     "text": "使用者討厭把台語發音發得太平",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2425,
+     "text": "使用者討厭通話中對方的自動語速調整，覺得太快聽不清",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 4677,
+     "text": "使用者討厭現代年輕人把台語讀太重",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2297,
+     "text": "使用者認為手機的語音助手反應太慢且常聽錯",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 2404,
+     "text": "使用者討厭免提模式的回音，覺得自己聽自己說話很怪",
+     "label": "related"
+    },
+    {
+     "source": "pool",
+     "key": 283,
+     "text": "使用者討厭巴士報站的電子音太尖銳，吵得腦子疼",
+     "label": "related"
+    }
+   ],
+   "target_label": "related",
+   "hard_negative_label": "related"
+  }
+ ],
+ "drop_pool_indices": [
+  13,
+  1344,
+  1592,
+  1684,
+  1871,
+  2652,
+  2681,
+  3988,
+  4023,
+  4674,
+  4920,
+  5179,
+  5194,
+  5210
+ ]
+}

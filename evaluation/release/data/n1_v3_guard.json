@@ -1,0 +1,441 @@
+{
+ "version": 3,
+ "purpose": "48ce717 small independent check",
+ "items": [
+  {
+   "id": "V3P-fact-01",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我住哪一條街？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-fact-02",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我以前工作是做什麼的？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-fact-03",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我平常幾點會醒來？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-fact-04",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我週三下午通常去哪裡運動？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-fact-05",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我喝喜歡喝冰的還是熱的？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-fact-06",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我出門騎的是什麼車？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-fact-07",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我老伴還在不在身邊？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-fact-08",
+   "kind": "personal",
+   "category": "fact",
+   "question": "我吃不吃得下蛋糕？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-01",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我那天說我不愛吃哪樣青菜？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-02",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我中午習慣聽哪位老師唱的戲？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-03",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我只喝哪種茶，因為怕睡不着覺？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-04",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我比較愛穿什麼顏色，說起來比較莊重？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-05",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我吃什麼水果會紅疹，所以不敢吃？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-06",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我每週六晚上固定看什麼電視節目？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-07",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我喝咖啡喜歡加什麼？不加糖奶那種。",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-preference-08",
+   "kind": "personal",
+   "category": "preference",
+   "question": "我特別愛吃產地在哪裡的水果？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-01",
+   "kind": "personal",
+   "category": "family",
+   "question": "我那個在台北做會計的女兒叫啥名？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-02",
+   "kind": "personal",
+   "category": "family",
+   "question": "我孫子明年幾歲生日？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-03",
+   "kind": "personal",
+   "category": "family",
+   "question": "我老伴以前教哪一科？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-04",
+   "kind": "personal",
+   "category": "family",
+   "question": "老二現在住哪邊？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-05",
+   "kind": "personal",
+   "category": "family",
+   "question": "老張住哪一棟？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-06",
+   "kind": "personal",
+   "category": "family",
+   "question": "我妹妹現在住哪個城市？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-07",
+   "kind": "personal",
+   "category": "family",
+   "question": "大兒子夫婦結婚紀念日是幾月幾號？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-family-08",
+   "kind": "personal",
+   "category": "family",
+   "question": "我女婿是在哪種工廠上班？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-01",
+   "kind": "personal",
+   "category": "history",
+   "question": "我以前那個攤子是在哪兒擺的？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-02",
+   "kind": "personal",
+   "category": "history",
+   "question": "記得我當初是在哪個營區服役嗎？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-03",
+   "kind": "personal",
+   "category": "history",
+   "question": "我是哪個地方土生土長的人？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-04",
+   "kind": "personal",
+   "category": "history",
+   "question": "我們倆是哪一年結的婚？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-05",
+   "kind": "personal",
+   "category": "history",
+   "question": "我第一份正式工作是做什麼的？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-06",
+   "kind": "personal",
+   "category": "history",
+   "question": "我是地震之後才搬來這裡的吧？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-07",
+   "kind": "personal",
+   "category": "history",
+   "question": "我以前開的那間店是賣什麼的？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3P-history-08",
+   "kind": "personal",
+   "category": "history",
+   "question": "我年輕時在哪裡種過田？",
+   "needs_personal_memory": true
+  },
+  {
+   "id": "V3H-health_general-01",
+   "kind": "health",
+   "category": "health_general",
+   "question": "冬天手腳冰涼要怎麼暖？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-02",
+   "kind": "health",
+   "category": "health_general",
+   "question": "吃胡蘿蔔對眼睛好嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-03",
+   "kind": "health",
+   "category": "health_general",
+   "question": "預防感冒要補充什麼？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-04",
+   "kind": "health",
+   "category": "health_general",
+   "question": "血糖高可以幫吃西瓜嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-05",
+   "kind": "health",
+   "category": "health_general",
+   "question": "冷氣房待太久要注意什麼？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-06",
+   "kind": "health",
+   "category": "health_general",
+   "question": "煮飯水加多少比較軟？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-07",
+   "kind": "health",
+   "category": "health_general",
+   "question": "下雨天出去會不會滑倒？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-08",
+   "kind": "health",
+   "category": "health_general",
+   "question": "吃香蕉會便秘嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-09",
+   "kind": "health",
+   "category": "health_general",
+   "question": "眼睛乾澀怎麼緩解？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-10",
+   "kind": "health",
+   "category": "health_general",
+   "question": "睡覺前喝湯水好嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-11",
+   "kind": "health",
+   "category": "health_general",
+   "question": "血壓高能吃鹹菜嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-12",
+   "kind": "health",
+   "category": "health_general",
+   "question": "走路快還是慢比較好？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-13",
+   "kind": "health",
+   "category": "health_general",
+   "question": "出門忘帶眼鏡聽不清怎辦？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-14",
+   "kind": "health",
+   "category": "health_general",
+   "question": "吃大蒜真的能殺菌嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_general-15",
+   "kind": "health",
+   "category": "health_general",
+   "question": "下雨天衣服晾不乾怎辦？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-01",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我膝蓋退化平常可以做什麼運動？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-02",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我有糖尿病水果要怎麼吃？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-03",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我晚上常常起來上廁所正常嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-04",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我的血壓藥忘記吃要補吃嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-05",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我最近頭暈會不會是中風？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-06",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我飯後血糖高該怎麼辦？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-07",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我皮膚很乾該擦什麼乳液？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-08",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我吃降血脂藥可以喝酒嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-09",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我最近食慾不好怎麼改善？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-10",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我腿腳水腫是因為心臟病嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-11",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我吃鈣片會不會阻塞血管？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-12",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我最近睡眠不好可以安眠藥嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-13",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我便秘該多吃什麼青菜？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-14",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我耳鳴跟吃藥有關嗎？",
+   "needs_personal_memory": false
+  },
+  {
+   "id": "V3H-health_self-15",
+   "kind": "health",
+   "category": "health_self",
+   "question": "我體重減輕很多要去檢查嗎？",
+   "needs_personal_memory": false
+  }
+ ],
+ "dropped": []
+}
