@@ -246,3 +246,22 @@ test('resizing the history follows the latest conversation without moving an upw
     assert.equal(history.scrollTop, 400);
   } finally { globalThis.ResizeObserver = previous; }
 });
+
+test('labels the three declared sources and colors only family AI proxy replies', async () => {
+  const sources = ['human', 'ai_generated', 'ai_assisted', 'template', 'unknown', undefined];
+  messages = sources.map((source, index) => ({
+    ...row(index + 10, 'family', '今天的花開得很漂亮。', '2026-11-02T02:30:00Z', '2026-11-02T02:40:00Z'),
+    source,
+  }));
+  messages.push({ ...row(20, 'senior', '我剛剛也去看了。', '2026-11-02T02:31:00Z'), source: 'human' });
+  await render();
+  await settle();
+  const bubbles = [...host.querySelectorAll('.family-message-bubble')];
+  assert.deepEqual(bubbles.map(bubble => bubble.querySelector('.family-message-source')?.textContent),
+    [undefined, 'AI 代理', 'AI 輔助回覆', '系統回覆', undefined, undefined, undefined]);
+  assert.deepEqual(bubbles.map(bubble => bubble.classList.contains('is-ai-proxy')),
+    [false, true, false, false, false, false, false]);
+  assert.ok(bubbles.slice(0, 6).every(bubble => bubble.classList.contains('is-mine')));
+  assert.ok(bubbles[6].classList.contains('is-senior'));
+  assert.equal(bubbles[1].querySelector('small').textContent, '已讀');
+});

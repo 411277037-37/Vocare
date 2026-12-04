@@ -1,9 +1,12 @@
 "use client";
 
+import { PersonaAgentControls } from "./persona-agent-controls";
+import { MessageDataConsentSettings, useMessageDataConsent } from "./message-data-consent";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, CircleAlert, Clock3, Info, LockKeyhole, MessageCircle } from "lucide-react";
 import { FamilyContactHistory } from "./contact-calls";
 import { vocareApi, VoCareApiError, type ApiMessage, type ApiSession } from "./vocare-api";
+import { messageSourceLabel } from "./message-source-label";
 import { playUiSound } from "./ui-sounds";
 import { FamilySnapshotCamera } from "./family-snapshot-camera";
 import { ProfileAvatar } from "./profile-avatar";
@@ -70,6 +73,7 @@ export function FamilyMessageCenter({
   session, seniorId, familyMemberId, seniorName, familyName, allowed,
   initialMessages, draft, onDraftChange, onMessagesChange, onCall,
 }: Props) {
+  const dataConsent = useMessageDataConsent(session, seniorId, familyMemberId);
   const [messages, setMessages] = useState(() => sortFamilyMessages(initialMessages.filter(message =>
     message.senior_id === seniorId && message.family_member_id === familyMemberId
   )));
@@ -192,11 +196,12 @@ export function FamilyMessageCenter({
         family_member_id: familyMemberId,
         sender_role: "family",
         content,
+        ...dataConsent.snapshot(),
       });
       if (generation !== sendGeneration.current) return;
       const next = mergeMessages(messages, [created]);
       forceBottom.current = true;
-      setMessages(next); onMessagesChange(next); onDraftChange(""); setLoadState("success");
+      dataConsent.reset(); setMessages(next); onMessagesChange(next); onDraftChange(""); setLoadState("success");
       void playUiSound("success");
     } catch {
       if (generation === sendGeneration.current) {
@@ -236,6 +241,10 @@ export function FamilyMessageCenter({
           </details>
         </header>
 
+        <MessageDataConsentSettings controller={dataConsent} />
+        {allowed && dataConsent.consent?.effective.history_retrieval && dataConsent.consent.effective.personalization_analysis &&
+          dataConsent.consent.effective.reply_preview && <PersonaAgentControls key={`${session.profileId}:${seniorId}:${familyMemberId}`}
+            session={session} seniorId={seniorId} familyId={familyMemberId} />}
         {!allowed || loadState === "unauthorized" ? <div className="family-message-state"><LockKeyhole aria-hidden="true" /><div><strong>未獲授權查看或傳送留言</strong><p>請由長者本人調整留言與聯絡授權。</p></div></div> : loadState === "loading" && !messages.length ? <div className="family-message-state" role="status"><Clock3 aria-hidden="true" /><div><strong>正在取得留言</strong><p>請稍候。</p></div></div> : loadState === "error" && !messages.length ? <div className="family-message-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得留言</strong><p>目前無法判斷是否已有留言。</p><button type="button" onClick={() => { setLoadState("loading"); setRefreshNotice(""); setReload(value => value + 1); }}>重新載入</button></div></div> : <>
           {refreshNotice && <div className="family-message-refresh-error" role="alert"><CircleAlert aria-hidden="true" /><span>{refreshNotice}</span></div>}
           <div className="family-message-history-shell">
@@ -254,12 +263,14 @@ export function FamilyMessageCenter({
                 const day = createdAt ? dateKey.format(createdAt) : "unknown";
                 const showDate = !previous || (previousDate ? dateKey.format(previousDate) : "unknown") !== day;
                 const mine = message.sender_role === "family";
+                const sourceLabel = messageSourceLabel(message.source);
+                const proxyReply = mine && message.source === "ai_generated";
                 return <div className="family-message-entry" key={message.id}>
                   {showDate && <div className="family-message-date"><span>{createdAt ? messageDate.format(createdAt) : "日期未提供"}</span></div>}
-                  <article className={`family-message-bubble ${mine ? "is-mine" : "is-senior"}`}>
+                  <article className={`family-message-bubble ${mine ? "is-mine" : "is-senior"}${proxyReply ? " is-ai-proxy" : ""}`}>
                     <strong className="family-message-sr-only">{mine ? familyName : seniorName}</strong>
                     <p>{message.content}</p>
-                    <footer className="family-message-stamp">{createdAt ? <time dateTime={message.created_at}>{messageTime.format(createdAt)}</time> : <span>時間未提供</span>}{mine && message.read_at && <small>已讀</small>}</footer>
+                    <footer className="family-message-stamp">{sourceLabel && <span className="family-message-source">{sourceLabel}</span>}{createdAt ? <time dateTime={message.created_at}>{messageTime.format(createdAt)}</time> : <span>時間未提供</span>}{mine && message.read_at && <small>已讀</small>}</footer>
                   </article>
                 </div>;
               })}
@@ -269,7 +280,7 @@ export function FamilyMessageCenter({
           <form className="family-message-composer" onSubmit={event => { event.preventDefault(); void sendMessage(); }}>
             <label htmlFor="family-message-composer">留言內容</label>
             <div className="family-message-input-row">
-              <textarea ref={composerRef} id="family-message-composer" maxLength={1000} rows={1} value={draft} disabled={sending} onChange={event => onDraftChange(event.target.value)} placeholder={`傳送訊息給${seniorName}…`} aria-describedby={draft.length ? "family-message-count" : undefined} />
+              <textarea ref={composerRef} id="family-message-composer" maxLength={1000} rows={1} value={draft} disabled={sending} {...dataConsent.editorEvents} onChange={event => { dataConsent.observe(event); onDraftChange(event.target.value); }} placeholder={`傳送訊息給${seniorName}…`} aria-describedby={draft.length ? "family-message-count" : undefined} />
               <button type="submit" disabled={sending || !draft.trim()} aria-label={sending ? "傳送中…" : "傳送留言"} title="傳送留言"><ArrowUp aria-hidden="true" /><span className="family-message-sr-only">{sending ? "傳送中…" : "傳送留言"}</span></button>
             </div>
             {draft.length > 0 && <small className="family-message-count" id="family-message-count">{draft.length} / 1000</small>}

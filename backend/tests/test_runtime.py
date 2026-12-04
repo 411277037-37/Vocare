@@ -126,7 +126,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
     def test_v1_release_identity_schema_and_migration_head(self) -> None:
         self.assertEqual(settings.app_version, "1.0.0")
         self.assertEqual(app.version, "1.0.0")
-        self.assertEqual(len(Base.metadata.tables), 32)
+        self.assertEqual(len(Base.metadata.tables), 48)  # + medication_ocr_history (20261204_0034)
 
         project_root = Path(__file__).resolve().parent.parent
         alembic_config = Config(project_root / "alembic.ini")
@@ -134,7 +134,7 @@ class RuntimeConfigurationTest(unittest.TestCase):
             "script_location", str(project_root / "alembic")
         )
         heads = ScriptDirectory.from_config(alembic_config).get_heads()
-        self.assertEqual(heads, ["20261202_0028"])
+        self.assertEqual(heads, ["20261204_0035"])
 
     def test_valid_production_settings_pass(self) -> None:
         from tests.production_fixtures import production_settings
@@ -162,8 +162,11 @@ class RuntimeConfigurationTest(unittest.TestCase):
         ]
         # 2026-12-01: + GET /api/v1/assistant/adaptive (AI 自適應決策分析, senior only)
         # and POST /api/v1/assistant/requests/{request_id}/interrupted (voice barge-in report, senior only).
-        self.assertEqual(len(schema["paths"]), 95)
-        self.assertEqual(len(operations), 112)
+        # 2026-12-04: + GET /api/v1/seniors/{senior_id}/medication-ocr-history and .../{entry_id} (OCR 辨識歷史).
+        # 2026-12-04: + POST /api/v1/medications/document-draft/cancel (取消核對留下歷史並停用草稿).
+        self.assertEqual(len(schema["paths"]), 113)
+        self.assertEqual(len(operations), 133)
+        self.assertIn("get", schema["paths"]["/api/v1/seniors/{senior_id}/medication-ocr-history/{entry_id}"])
         self.assertIn("get", schema["paths"]["/api/v1/assistant/adaptive"])
         self.assertIn("HTTPBearer", schema["components"]["securitySchemes"])
         telemetry_operations = {

@@ -161,6 +161,22 @@ class Settings:
     openai_base_url: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     openai_vision_model: str = os.getenv("OPENAI_VISION_MODEL", "gpt-6-astra")
     openai_chat_model: str = os.getenv("OPENAI_CHAT_MODEL", "gpt-6-astra")
+    persona_agent_enabled: bool = _env_bool("VOCARE_PERSONA_AGENT_ENABLED", "false")
+    persona_agent_adaptive_profiles: bool = _env_bool("VOCARE_PERSONA_AGENT_ADAPTIVE_PROFILES", "true")
+    persona_agent_demo_seconds: int = _env_int("VOCARE_PERSONA_AGENT_DEMO_SECONDS", "0")
+    reply_preview_enabled: bool = _env_bool("VOCARE_REPLY_PREVIEW_ENABLED", "false")
+    reply_preview_model: str = os.getenv("VOCARE_REPLY_PREVIEW_MODEL", "")
+    reply_preview_recent: int = _env_int("VOCARE_REPLY_PREVIEW_RECENT", "20")
+    reply_preview_examples: int = _env_int("VOCARE_REPLY_PREVIEW_EXAMPLES", "5")
+    reply_preview_search: int = _env_int("VOCARE_REPLY_PREVIEW_SEARCH", "250")
+    medication_draft_enabled: bool = _env_bool("VOCARE_MEDICATION_DRAFT_ENABLED")
+    medication_submit_enabled: bool = _env_bool("VOCARE_MEDICATION_SUBMIT_ENABLED")
+    prescription_pickup_enabled: bool = _env_bool("VOCARE_PRESCRIPTION_PICKUP_ENABLED")
+    # Days the de-identified raw OCR text stays in recognition history (0 = never stored, max 30).
+    medication_ocr_raw_retention_days: int = _env_int("VOCARE_MEDICATION_OCR_RAW_RETENTION_DAYS", "7")
+    medication_draft_python: str = os.getenv("VOCARE_MEDICATION_DRAFT_PYTHON", "")
+    medication_draft_det_model: str = os.getenv("VOCARE_MEDICATION_DRAFT_DET_MODEL", "")
+    medication_draft_rec_model: str = os.getenv("VOCARE_MEDICATION_DRAFT_REC_MODEL", "")
     medication_scan_max_image_bytes: int = _env_int("MEDICATION_SCAN_MAX_IMAGE_BYTES", str(5 * 1024 * 1024))
     memory_storage_backend: str = os.getenv(
         "MEMORY_STORAGE_BACKEND",

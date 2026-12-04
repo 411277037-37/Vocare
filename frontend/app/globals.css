@@ -1576,6 +1576,51 @@ button, summary { min-height: 44px; min-width: 44px; }
 .face-consent-dialog { width: min(560px, 100%); }
 .face-consent-dialog ul { margin: 0 0 1rem; padding-left: 1.3rem; display: grid; gap: .45rem; line-height: 1.6; }
 
+.medication-document-review { display: grid; gap: 12px; }
+.medication-document-review fieldset { display: grid; min-width: 0; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.medication-document-review label:not(.medication-photo-picker) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; }
+.medication-document-review input:not([type=checkbox], [type=file]), .medication-document-review select { min-width: 0; max-width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; }
+.medication-document-review input[type=checkbox] { width: 22px; height: 22px; }
+.medication-document-review button { min-height: 44px; }
+.medication-document-field { display: grid; gap: 4px; overflow-wrap: anywhere; }
+.medication-document-review .medication-photo-picker:focus-within { outline: 2px solid var(--violet-dark); }
+
+/* OCR 辨識歷史: read-only summaries; same field and button sizes as the document review above. */
+.medication-ocr-history { display: grid; gap: 12px; min-width: 0; }
+.medication-ocr-history p { margin: 0; line-height: 1.5; }
+.medication-ocr-history button { min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; background: #fff; font: inherit; }
+.medication-ocr-history button[type=submit] { background: var(--violet-soft); }
+.medication-ocr-history button:disabled { opacity: .55; }
+.medication-ocr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.medication-ocr-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.medication-ocr-filters label { display: grid; gap: 4px; font-size: .95rem; }
+.medication-ocr-filters input, .medication-ocr-filters select { min-width: 0; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; background: #fff; font: inherit; }
+.medication-ocr-filters .medication-ocr-actions { grid-column: 1 / -1; }
+.medication-ocr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.medication-ocr-list li { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fff; overflow-wrap: anywhere; }
+.medication-ocr-list li small { color: var(--muted); }
+.medication-ocr-list li button { justify-self: start; }
+.medication-ocr-history-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.medication-ocr-history-head h3 { margin: 0; font-size: 1.1rem; }
+.medication-ocr-status { border-radius: 999px; padding: 4px 12px; font-size: .95rem; white-space: nowrap; background: #eef1f3; color: #3f525e; }
+.medication-ocr-status.status-saved { background: #e3f1e7; color: #2f6440; }
+.medication-ocr-status.status-confirmed, .medication-ocr-status.status-recognized { background: #fbf0dc; color: #7a5317; }
+.medication-ocr-status.status-expired, .medication-ocr-status.status-superseded { background: #f3e7e4; color: #8a3f33; }
+.medication-ocr-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 0 0 8px; }
+.medication-ocr-summary div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
+.medication-ocr-summary dt { color: var(--muted); font-size: .9rem; }
+.medication-ocr-summary dd { margin: 2px 0 0; }
+.medication-ocr-history details { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.medication-ocr-history summary { min-height: 32px; cursor: pointer; }
+.medication-ocr-diff { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.medication-ocr-diff li { display: grid; gap: 6px; border-left: 4px solid #d3a35c; padding: 4px 0 4px 10px; min-width: 0; }
+.medication-ocr-diff table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.medication-ocr-diff th, .medication-ocr-diff td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.medication-ocr-diff thead th { color: var(--muted); font-weight: inherit; font-size: .9rem; }
+.medication-ocr-lines { margin: 8px 0 0; padding-left: 1.4rem; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.medication-ocr-lines small { color: var(--muted); }
+.medication-ocr-privacy { color: var(--muted); font-size: .95rem; }
+
 /* 11-29 健康與用藥 polish (family): calmer status colours, readable text (16px and up), no empty card bottoms.
  */
 /* Today's medicine: white rows with a slim status bar on the left instead of a pink fill; the time stays on one line. */

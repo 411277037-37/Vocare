@@ -44,6 +44,7 @@
 .family-message-bubble.is-mine { margin-left: auto; }
 .family-message-bubble > p { width: fit-content; max-width: 100%; margin: 0; padding: 10px 15px; border: 0; border-radius: 18px 18px 18px 5px; background: #f0f1f2; color: var(--family-message-ink); font-size: 1rem; font-weight: 500; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: none; }
 .family-message-bubble.is-mine > p { margin-left: auto; border-radius: 18px 18px 5px 18px; background: #353638; color: #fff; }
+.family-message-bubble.is-mine.is-ai-proxy > p { background: #dce8f2; color: #17354f; }
 .family-message-stamp { margin: 5px 3px 0; display: flex; align-items: baseline; gap: 7px; color: var(--family-message-muted); font-size: .8125rem; font-weight: 450; line-height: 1.5; }
 .family-message-stamp small { color: inherit; font-size: inherit; font-weight: inherit; }
 .family-message-bubble.is-mine .family-message-stamp { justify-content: flex-end; }

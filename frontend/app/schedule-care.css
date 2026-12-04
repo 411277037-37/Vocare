@@ -1106,3 +1106,102 @@
   .schedule-medication-card .medication-plans article { grid-template-columns: 40px minmax(0, 1fr); }
   .schedule-medication-card .confirm-buttons { grid-column: 1 / -1; justify-self: end; }
 }
+
+.prescription-panel {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+  font-size: max(1.125rem, 18px);
+  line-height: 1.55;
+}
+
+.prescription-panel h3, .prescription-panel h4, .prescription-panel p,
+.prescription-panel dl, .prescription-panel ul {
+  margin: 0;
+}
+
+.prescription-panel h3, .prescription-panel h4, .prescription-panel legend {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.prescription-panel fieldset, fieldset.prescription-panel, .prescription-reminder {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid #8798ad;
+  border-radius: 12px;
+}
+
+.prescription-panel label, .prescription-fields, .prescription-list button {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.prescription-fields {
+  gap: 0.9rem;
+}
+
+.prescription-panel:is(section, fieldset) :is(input, select, textarea, button, summary) {
+  min-height: 2.75rem;
+  font-size: inherit;
+}
+
+.prescription-panel:is(section, fieldset) :is(input, select, textarea, button) {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #647996;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b47;
+}
+
+.prescription-panel:is(section, fieldset) button:not(:disabled) {
+  cursor: pointer;
+}
+
+.prescription-panel button:disabled {
+  opacity: 0.65;
+}
+
+.prescription-panel :focus-visible {
+  outline: 3px solid #1b59ad;
+  outline-offset: 2px;
+}
+
+.prescription-panel dl {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.prescription-panel dt {
+  font-weight: 700;
+}
+
+.prescription-panel dd {
+  margin: 0;
+}
+
+.prescription-panel [role="alert"] {
+  color: #9c1c1c;
+}
+
+.prescription-actions {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.prescription-list {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+}
+
+.prescription-list button {
+  width: 100%;
+  text-align: left;
+}

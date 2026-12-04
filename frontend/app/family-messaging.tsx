@@ -1,9 +1,12 @@
 "use client";
 
+import { PersonaAgentControls } from "./persona-agent-controls";
+import { MessageDataConsentSettings, useMessageDataConsent } from "./message-data-consent";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, MessageCircle, MessageCircleMore, Phone, Plus, Send, Video } from "lucide-react";
 import { VoCareApiError, vocareApi, type ApiMessage, type ApiSession } from "./vocare-api";
 import { ProfileAvatar } from "./profile-avatar";
+import { messageSourceLabel } from "./message-source-label";
 import { playUiSound } from "./ui-sounds";
 import { DemoVideoCall } from "./demo-video-call";
 import { FamilySnapshots } from "./family-snapshots";
@@ -38,6 +41,7 @@ export function FamilyMessaging(props: FamilyMessagingProps) {
 function Messaging({ session, seniorId, onInvite, onManageContacts, onCall, cameraEnabled = true }: FamilyMessagingProps) {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
+  const dataConsent = useMessageDataConsent(session, seniorId, selected);
   const [draft, setDraft] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
@@ -177,9 +181,9 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall, came
         }
         return;
       }
-      await vocareApi.createMessage(client, { senior_id: seniorId, family_member_id: id, sender_role: "senior", content });
+      await vocareApi.createMessage(client, { senior_id: seniorId, family_member_id: id, sender_role: "senior", content, ...dataConsent.snapshot() });
       if (!alive.current || generation !== sequence.current) return;
-      if (selection.current === id) { setDraft(""); setNotice("已傳送"); }
+      if (selection.current === id) { dataConsent.reset(); setDraft(""); setNotice("已傳送"); }
       void playUiSound("success");
       const target = roomsSnapshot.current.find(room => room.id === id);
       if (target) await refreshMessages([target], { waitForCurrent: true, allowDuringSend: true });
@@ -286,12 +290,27 @@ function Messaging({ session, seniorId, onInvite, onManageContacts, onCall, came
               <div><h2 ref={heading} tabIndex={-1}>{room.name}{room.relationship_label ? `（${room.relationship_label}）` : ""}</h2><p role="status" aria-live="polite">共 {room.messages.length} 則留言</p></div>
             </div>
           </div>
-          <ol aria-label="歷史訊息" className="family-chat-messages" tabIndex={0}>{room.messages.map(message => <li key={message.id} className={message.sender_role === "senior" ? "family-chat-own" : "family-chat-incoming"}><strong>{message.sender_role === "senior" ? "我" : room.name}</strong><p>{message.content}</p><time dateTime={message.created_at}>{threadTimestamp.format(new Date(message.created_at))}</time></li>)}</ol>
+          <ol aria-label="歷史訊息" className="family-chat-messages" tabIndex={0}>{room.messages.map(message => {
+            const own = message.sender_role === "senior";
+            const sourceLabel = messageSourceLabel(message.source);
+            return <li key={message.id} className={own ? "family-chat-own" : "family-chat-incoming"}>
+              <strong>{own ? "我" : room.name}</strong>
+              <p>{message.content}</p>
+              {sourceLabel ? <div className="family-chat-message-meta">
+                <span className="family-chat-message-source">{sourceLabel}</span>
+                <time dateTime={message.created_at}>{threadTimestamp.format(new Date(message.created_at))}</time>
+              </div> : <time dateTime={message.created_at}>{threadTimestamp.format(new Date(message.created_at))}</time>}
+            </li>;
+          })}</ol>
           {!room.messages.length && <p className="family-chat-no-messages">尚無留言，可以傳送第一則訊息。</p>}
+          <MessageDataConsentSettings controller={dataConsent} />
+          {dataConsent.consent?.effective.history_retrieval && dataConsent.consent.effective.personalization_analysis &&
+            dataConsent.consent.effective.reply_preview && <PersonaAgentControls key={`${session.profileId}:${seniorId}:${room.id}`}
+              session={session} seniorId={seniorId} familyId={room.id} />}
           <form className="family-chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
             <label htmlFor="senior-family-message">留言內容</label>
             <div className="family-chat-compose-row">
-              <textarea id="senior-family-message" maxLength={1000} rows={2} placeholder="寫下想對家人說的話…" value={draft} disabled={busy} onChange={event => setDraft(event.target.value)} />
+              <textarea id="senior-family-message" maxLength={1000} rows={2} placeholder="寫下想對家人說的話…" value={draft} disabled={busy} {...dataConsent.editorEvents} onChange={event => { dataConsent.observe(event); setDraft(event.target.value); }} />
               <button type="submit" disabled={busy || !draft.trim()}><Send aria-hidden="true" />傳送</button>
             </div>
           </form>

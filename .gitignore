@@ -36,3 +36,15 @@ e2e-artifacts/
 
 # Python bytecode from running scripts/*.py
 __pycache__/
+
+# Local PaddleOCR model weights
+official_models/
+
+# Local databases, OCR weights and generated OCR artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.pdiparams
+*.pdparams
+*.safetensors
+/backend/experiments/medication_ocr/**/artifacts/

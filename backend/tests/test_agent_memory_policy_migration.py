@@ -50,6 +50,6 @@ def test_policy_migration_preserves_rows_through_upgrade_rollback_and_reupgrade(
                 db.execute("SELECT set_config('vocare.senior_id',%s,true)", (str(senior),))
                 assert db.execute("SELECT content,source_kind,observed_at FROM vocare_agent.memories").fetchone() == ('喜歡茶','user_statement','2026-11-17T02:00:00+00:00')
                 assert db.execute("SELECT turn_id FROM vocare_agent.memory_processed_turns").fetchone() == ('receipt',)
-                assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ('20261202_0028',)
+                assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ('20261204_0035',)
         finally:
             admin.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))

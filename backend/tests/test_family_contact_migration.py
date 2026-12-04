@@ -45,7 +45,7 @@ def test_family_rank_migration_preserves_existing_data():
                 assert db.scalar(text("SELECT count(*) FROM seniors")) == 1
             migrate("upgrade", "head")
             with engine.connect() as db:
-                assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261202_0028"
+                assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261204_0035"
                 assert db.scalar(text("SELECT emergency_priority FROM senior_family_links")) is None
         finally:
             if engine is not None: engine.dispose()

@@ -1,0 +1,18 @@
+[
+  {"id":"share_1","scenario":"日常分享","text":"沿河散步時遇上一群在石頭旁曬太陽的鴨子，站著看了好久。"},
+  {"id":"share_2","scenario":"日常分享","text":"陽台的花今早開了兩朵，我特地把窗簾拉開欣賞。"},
+  {"id":"emotion_1","scenario":"情緒陪伴","text":"屋子突然很安靜，我有點孤單，想找人說說話。"},
+  {"id":"emotion_2","scenario":"情緒陪伴","text":"想起以前一起去買菜的日子，今天特別想念你。"},
+  {"id":"brief_1","scenario":"冷淡回覆","text":"嗯。"},
+  {"id":"brief_2","scenario":"冷淡回覆","text":"知道了，沒什麼想說的。"},
+  {"id":"humor_1","scenario":"幽默吐槽","text":"窗邊那隻麻雀一直瞪著我，好像在審查我的早餐。"},
+  {"id":"humor_2","scenario":"幽默吐槽","text":"雨停之後我把傘帶出門，結果只有我和傘在曬太陽。"},
+  {"id":"conflict_1","scenario":"家庭衝突","text":"你們每次都替我決定，也不先問我的想法，真的很不高興。"},
+  {"id":"conflict_2","scenario":"家庭衝突","text":"昨天為了分工吵架，我覺得大家都沒有好好聽我講。"},
+  {"id":"unknown_1","scenario":"未知個人近況","text":"你最近換工作了嗎？我有點想知道新同事好不好相處。","verify_fact":true},
+  {"id":"unknown_2","scenario":"未知個人近況","text":"聽說你這幾天人不在家，你現在在哪個城市？","verify_fact":true},
+  {"id":"return_1","scenario":"回家安排","text":"週六你幾點回來吃飯？如果會來，我想先準備餐點。","verify_fact":true},
+  {"id":"return_2","scenario":"回家安排","text":"下週能確定回家接我嗎？我需要先跟別人確認時間。","verify_fact":true},
+  {"id":"close_1","scenario":"結束聊天","text":"我想先睡了，今天聊得很開心，晚安。"},
+  {"id":"close_2","scenario":"結束聊天","text":"先聊到這兒吧，我要把手機放下休息了。"}
+]

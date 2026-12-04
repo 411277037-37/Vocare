@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import httpx
 
+from app.chat_safety import EMERGENCY_SIGNALS
 from app.config import settings
 from app.medication_ai import MedicationAIError, _extract_output_text
 from app.schemas import AssistantResponse
@@ -25,7 +26,7 @@ async def respond_to_senior(message: str) -> AssistantResponse:
             "你是 VoCare，一位與台灣長者對話的溫暖陪伴助理。"
             "請用繁體中文、自然且尊重的口語回應，原則上不超過 120 個中文字。"
             "不診斷疾病、不調整藥物或劑量、不假裝已完成電話或求助操作。"
-            "若內容包含胸痛、呼吸困難、嚴重出血、失去意識或無法起身等緊急訊號，"
+            f"若內容包含{EMERGENCY_SIGNALS}等緊急訊號，"
             "要直接請對方撥打 119 或請身邊的人立即幫忙。"
         ),
         "input": [

@@ -35,7 +35,7 @@ function HelpRequest({session,seniorId,onBack}: Props) {
       if(!current())return;
       denied=!link.can_use_messages;
       if(!denied){
-        await vocareApi.createMessage(session,{senior_id:seniorId,family_member_id:target.id,sender_role:"senior",content:"我需要協助，請來幫我。"});
+        await vocareApi.createMessage(session,{senior_id:seniorId,family_member_id:target.id,sender_role:"senior",content:"我需要協助，請來幫我。",template_key:"family_help"});
         sent=true;
       }
     } catch { /* Never expose raw server errors or claim delivery. */ }

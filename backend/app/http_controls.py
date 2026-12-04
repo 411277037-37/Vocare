@@ -207,7 +207,11 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
 
     @staticmethod
     def _set_headers(request: Request, response) -> None:
-        if request.url.path.startswith("/api/v1/auth/"):
+        path = request.url.path
+        draft_path = "/api/v1/medications/document-draft"
+        parts = path.split("/")
+        prescription_path = len(parts) >= 6 and parts[:4] == ["", "api", "v1", "seniors"] and parts[5] == "prescriptions"
+        if path.startswith(("/api/v1/auth/", draft_path + "/")) or path == draft_path or prescription_path:
             response.headers["Cache-Control"] = "no-store"
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["X-Content-Type-Options"] = "nosniff"

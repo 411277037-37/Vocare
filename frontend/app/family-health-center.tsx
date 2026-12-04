@@ -2,6 +2,8 @@
 
 import {
   CalendarClock,
+  Camera,
+
   CircleAlert,
   ClipboardList,
   Clock3,
@@ -48,6 +50,7 @@ type FamilyHealthCenterProps = {
   weeklyTrend: WeeklyTrendSummary | null;
   medicationSaving: boolean;
   onAddMedication: () => void;
+  onManagePickups?: () => void;
   onEditMedication: (plan: ApiMedication) => void;
   onDisableMedication: (plan: ApiMedication) => void;
   onRetry: () => void;
@@ -176,7 +179,7 @@ function DeviceReadings({ summary }: { summary: AppleHealthSummary | null | unde
 export function FamilyHealthCenter({
   permissions, permissionState, medicationLoadState, dailySummaryLoadState, weeklyTrendLoadState, conversationNotes,
   medicines, medicationPlans, dailySummary, weeklyTrend, medicationSaving,
-  onAddMedication, onEditMedication, onDisableMedication, onRetry, healthSync, deviceHealth, appleNights, alerts, alertsLoadState, onViewAlert,
+  onAddMedication, onManagePickups, onEditMedication, onDisableMedication, onRetry, healthSync, deviceHealth, appleNights, alerts, alertsLoadState, onViewAlert,
 }: FamilyHealthCenterProps) {
   const appleSleep = deviceHealth?.metrics.sleep.state === "ok" && deviceHealth.metrics.sleep.hours != null ? deviceHealth.metrics.sleep : null;
   const healthAuthorized = permissions?.can_view_health === true;
@@ -207,6 +210,9 @@ export function FamilyHealthCenter({
   const hasMissed = medicationReady && missed > 0;
   const hasPending = medicationReady && !hasMissed && (attention ?? 0) > 0;
   const retryNeeded = [medicationLoadState, dailySummaryLoadState, weeklyTrendLoadState].includes("error");
+  const addMedication = <button type="button" className="family-health-add" onClick={onAddMedication}>
+    <Camera aria-hidden="true" />新增用藥
+  </button>;
 
   const summaryText = (authorized: boolean, state: LoadState, value: string, empty: string) => {
     if (summaryUnavailable) return permissionState === "error" ? "授權讀取失敗" : "正在確認授權";
@@ -236,7 +242,10 @@ export function FamilyHealthCenter({
     <header className="family-health-heading">
       <div><p className="eyebrow">HEALTH &amp; MEDICATION</p><h1 id="family-health-page-title">健康、生活與用藥趨勢</h1><p>查看今日照護紀錄與最近七日客觀趨勢；本頁不提供診斷或調整劑量建議。</p></div>
       <div className="family-health-heading-actions">
-        {healthAuthorized && <button type="button" className="family-health-add" onClick={onAddMedication}><Plus aria-hidden="true" />新增用藥</button>}
+      {healthAuthorized && (onManagePickups ? <div className="prescription-actions">
+        {addMedication}
+        <button type="button" className="family-health-add" onClick={onManagePickups}><Pill aria-hidden="true" />領藥管理</button>
+      </div> : addMedication)}
         {healthSync}
       </div>
     </header>
@@ -259,7 +268,7 @@ export function FamilyHealthCenter({
 
     <section className="family-health-plans medication-plans panel" aria-label="有效用藥計畫">
       <header><div><p className="eyebrow">ACTIVE MEDICATION PLANS</p><h2>有效用藥計畫</h2><p>可以編輯或停用；停用後，過去的服藥紀錄仍會保留。</p></div></header>
-      {!healthAuthorized ? <div className="family-health-state"><ShieldCheck aria-hidden="true" /><div><strong>未獲授權管理用藥計畫</strong><p>目前不會顯示可執行的編輯操作。</p></div></div> : medicationLoadState === "loading" ? <div className="family-health-state" role="status"><Clock3 aria-hidden="true" /><div><strong>正在取得用藥計畫</strong><p>請稍候。</p></div></div> : medicationLoadState === "error" ? <div className="family-health-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得用藥計畫</strong><p>無法判斷目前是否有有效計畫。</p></div></div> : medicationPlans.length ? <div className="family-health-plan-grid">{medicationPlans.map((plan) => <article key={plan.id}><header><span><Pill aria-hidden="true" /></span><div><small>有效計畫</small><h3>{plan.name}</h3></div></header><dl><div><dt>每次劑量</dt><dd>{plan.dosage}</dd></div><div><dt>提醒時間</dt><dd>{plan.reminder_times.length ? plan.reminder_times.join("、") : "尚未設定"}</dd></div><div><dt>注意事項</dt><dd>{plan.instruction || "未填寫"}</dd></div></dl><footer><button type="button" aria-label={`編輯用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onEditMedication(plan)}>編輯</button><button type="button" className="is-danger" aria-label={`停用用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onDisableMedication(plan)}>停用</button></footer></article>)}</div> : <div className="family-health-state"><Pill aria-hidden="true" /><div><strong>目前沒有有效用藥計畫</strong><p>新增後才會建立對應的每日排程。</p></div></div>}
+      {!healthAuthorized ? <div className="family-health-state"><ShieldCheck aria-hidden="true" /><div><strong>未獲授權管理用藥計畫</strong><p>目前不會顯示可執行的編輯操作。</p></div></div> : medicationLoadState === "loading" ? <div className="family-health-state" role="status"><Clock3 aria-hidden="true" /><div><strong>正在取得用藥計畫</strong><p>請稍候。</p></div></div> : medicationLoadState === "error" ? <div className="family-health-state is-error" role="alert"><CircleAlert aria-hidden="true" /><div><strong>暫時無法取得用藥計畫</strong><p>無法判斷目前是否有有效計畫。</p></div></div> : medicationPlans.length ? <div className="family-health-plan-grid">{medicationPlans.map((plan) => <article key={plan.id}><header><span><Pill aria-hidden="true" /></span><div><small>有效計畫</small><h3>{plan.name}{plan.strength ? `（${plan.strength}）` : ""}</h3></div></header><dl><div><dt>每次劑量</dt><dd>{plan.dosage}</dd></div><div><dt>提醒時間</dt><dd>{plan.reminder_times.length ? plan.reminder_times.join("、") : "尚未設定"}</dd></div><div><dt>注意事項</dt><dd>{plan.instruction || "未填寫"}</dd></div></dl><footer><button type="button" aria-label={`編輯用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onEditMedication(plan)}>編輯</button><button type="button" className="is-danger" aria-label={`停用用藥計畫：${plan.name}`} disabled={medicationSaving} onClick={() => onDisableMedication(plan)}>停用</button></footer></article>)}</div> : <div className="family-health-state"><Pill aria-hidden="true" /><div><strong>目前沒有有效用藥計畫</strong><p>確認提醒時刻後才會建立對應的每日排程。</p></div></div>}
     </section>
 
     <FamilyCareAnalytics trend={weeklyTrend} state={weeklyTrendLoadState} authorized={trendAuthorized} appleNights={appleNights} steps={permissions?.can_view_device_health ? deviceHealth?.metrics.steps.trend : undefined} alerts={alerts} alertsState={alertsLoadState} onViewAlert={onViewAlert} />

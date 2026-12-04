@@ -897,6 +897,15 @@
 .family-chat .family-chat-send-notice:empty { display: none; }
 .family-chat .family-chat-date { line-height: 1.2; }  /* 16px date in the same 19.2px line as other pages' 12.8px eyebrow, so the title lines up */
 
+.family-chat .family-chat-messages .family-chat-message-meta {
+  margin-top: 3px;
+  color: var(--family-muted);
+  font-size: .875rem;
+}
+.family-chat .family-chat-messages .family-chat-message-meta time { display: inline; margin: 0; }
+.family-chat-message-source { margin-inline-end: .6em; font-weight: var(--font-weight-action); }
+.family-chat .family-chat-messages .family-chat-own .family-chat-message-meta { color: #e1edf5; text-align: right; }
+
 /* 11-29 最近的對話: the card hugs its rows (one family member no longer leaves a tall empty card); with many family
  * members it stops at the old height and the list scrolls inside. */
 .family-chat .family-chat-list,
