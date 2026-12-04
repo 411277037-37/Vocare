@@ -144,6 +144,19 @@ docker compose -f compose.local.yaml up --build
 
 畫面進入「更多功能」後會顯示「本機後端已連線・兩端資料已同步」。
 
+## 啟用本機 OCR 文件辨識與辨識歷史（選用）
+
+`start-local.sh` 啟動的是標準映像，不含 PaddleOCR，也未開啟文件辨識，因此拍照辨識、人工核對、正式儲存與辨識歷史不會出現。要使用真正的 PP-OCRv5 Mobile 辨識：
+
+```bash
+./start-ocr-local.sh        # 前端 http://localhost:5174，後端 http://127.0.0.1:8100
+docker compose -f compose.ocr.yaml down   # 停止（保留資料）
+```
+
+- 模型權重不在 Git 中。請把官方 `PP-OCRv5_mobile_det`、`PP-OCRv5_mobile_rec` 推論模型（各含 `inference.json`、`inference.pdiparams`、`inference.yml`）放在 `backend/experiments/medication_ocr/common/artifacts/models/official_models/`，或以 `VOCARE_OCR_MODEL_DIR` 指定資料夾。啟動前會以 `backend/experiments/medication_ocr/MODELS.SHA256SUMS` 驗證，不一致就不啟動，不會改用其他模型或假資料。
+- 使用獨立的專案名稱、連接埠、資料卷與映像名稱（`vocare-ocr-local`），不會沿用其他資料夾 `compose.local.yaml` 的資料庫或映像。
+- 第一次建置會從 PyPI 安裝 `backend/experiments/medication_ocr/common/requirements.txt` 指定版本的 PaddlePaddle 與 PaddleOCR，需要數分鐘。
+
 ## 團隊共用 development database（選用）
 
 本機 Docker PostgreSQL 仍是預設且最安全的開發方式。需要共用開發資料時，向專案負責人取得 `vocare_app` 使用的 **Neon runtime pooled `DATABASE_URL`**。`vocare_app` 是 backend 連 PostgreSQL 的帳號，不是 VoCare 網頁登入帳號；一般組員不應取得 `neondb_owner` 或 migration URL。

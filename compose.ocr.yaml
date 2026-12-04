@@ -1,0 +1,104 @@
+# Local stack for this integration branch with real PaddleOCR (PP-OCRv5 Mobile) document recognition.
+# Start with ./start-ocr-local.sh, which verifies the model weights first. It uses its own project name, ports,
+# volumes and image tags, so it never reuses the data or images of another checkout's compose.local.yaml stack.
+#   frontend http://localhost:5174   backend http://127.0.0.1:8100   postgres 127.0.0.1:5434
+name: vocare-ocr-local
+
+x-backend-environment: &backend-environment
+  APP_ENV: development
+  DATABASE_URL: postgresql+psycopg://vocare_user:vocare_password@postgres:5432/vocare
+  JWT_SECRET: ${JWT_SECRET:?Generate a JWT_SECRET of at least 32 characters}
+  DEMO_MODE: ${DEMO_MODE:-true}
+  TRUSTED_HOSTS: localhost,127.0.0.1,testserver,backend
+  ALLOWED_HOSTS: localhost,127.0.0.1,backend,testserver
+  ALLOWED_ORIGINS: http://localhost:5174,http://127.0.0.1:5174
+  PUBLIC_FRONTEND_URL: http://localhost:5174
+  API_DOCS_ENABLED: "true"
+  HSTS_ENABLED: "false"
+  LOG_FORMAT: text
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  SMTP_FROM: noreply@vocare.local
+  SMTP_TLS: "false"
+  BACKUP_DIRECTORY: /backups
+  MAX_REQUEST_BODY_BYTES: "8388608"
+  MEDICATION_SCAN_MAX_IMAGE_BYTES: "5242880"
+  MEMORY_STORAGE_BACKEND: local
+  MEMORY_STORAGE_LOCAL_DIR: /memory-data
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  # Local document recognition, human review, formal saving, prescriptions and OCR history.
+  VOCARE_MEDICATION_DRAFT_ENABLED: "true"
+  VOCARE_MEDICATION_SUBMIT_ENABLED: "true"
+  VOCARE_PRESCRIPTION_PICKUP_ENABLED: "true"
+  VOCARE_MEDICATION_OCR_RAW_RETENTION_DAYS: ${VOCARE_MEDICATION_OCR_RAW_RETENTION_DAYS:-7}
+
+x-backend-image: &backend-image
+  image: vocare-backend-ocr-local
+  build:
+    context: ./backend
+    target: medication-ocr
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vocare
+      POSTGRES_USER: vocare_user
+      POSTGRES_PASSWORD: vocare_password
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vocare_user -d vocare"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  setup:
+    <<: *backend-image
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["alembic upgrade head && python scripts/ensure_demo.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: *backend-environment
+
+  backend:
+    <<: *backend-image
+    restart: unless-stopped
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    environment: *backend-environment
+    volumes:
+      # The verified PP-OCRv5 Mobile weights (see backend/experiments/medication_ocr/MODELS.SHA256SUMS), read-only.
+      - ${VOCARE_OCR_MODEL_DIR:?Set VOCARE_OCR_MODEL_DIR to the verified PP-OCRv5 Mobile model folder}:/opt/vocare-models:ro
+      - backups:/backups:ro
+      - memory_data:/memory-data
+    ports:
+      - "127.0.0.1:8100:8000"
+
+  frontend:
+    image: vocare-frontend-ocr-local
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.local
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VOCARE_BACKEND_PROXY_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5174:5173"
+
+volumes:
+  postgres_data:
+  backups:
+  memory_data:
