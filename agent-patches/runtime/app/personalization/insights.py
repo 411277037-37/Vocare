@@ -65,7 +65,7 @@ def _linucb_block(trace: Any) -> dict[str, Any]:
 
 
 def adaptive_insights(*, memory_store: Any, personalization_store: Any, trace_store: Any, user_id: str = "default",
-                      limit: int = 20) -> dict[str, Any]:
+                      limit: int = 20, now: datetime | None = None) -> dict[str, Any]:
     traces = trace_store.list_recent(limit)
     interactions = [row for row in personalization_store.list_interactions(user_id=user_id)]
     with memory_store.transaction() as connection:
@@ -73,7 +73,7 @@ def adaptive_insights(*, memory_store: Any, personalization_store: Any, trace_st
         enabled = memory_store.memory_enabled(connection=connection)
         rows = [dict(row) for row in connection.execute(
             "SELECT id, type, content, sensitive, persistence, status, expires_at FROM memories").fetchall()]
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_iso = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat()
     active = [row for row in rows if row["status"] == "active" and (not row["expires_at"] or row["expires_at"] > now_iso)]
     layers: dict[str, int] = {}
     for row in active:

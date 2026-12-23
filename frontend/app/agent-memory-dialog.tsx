@@ -306,7 +306,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
   useEffect(() => {
     const version = ++generation.current;
     alive.current = true;
-    (async () => {
+    void (async () => {
       try {
         const result = await fetchAllMemoryPages(version);
         if (alive.current && generation.current === version) {
@@ -471,7 +471,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
   }
 
   return (
-    <div className="overlay memory-center-overlay" onMouseDown={handleDismiss}>
+    <div role="presentation" className="overlay memory-center-overlay" onMouseDown={handleDismiss}>
       <AccessibleDialog
         aria-label="VoCare 記得的事"
         className="memory-center-dialog"
@@ -1137,6 +1137,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
         {/* 9. Edit Sub-Modal */}
         {edit && (
           <div
+            role="presentation"
             className="memory-submodal-backdrop"
             onMouseDown={() => {
               if (!busy) setEdit(null);
@@ -1218,6 +1219,7 @@ function OwnedMemoryDialog({ session, seniorId, onClose }: MemoryDialogProps) {
         {/* 10. Delete Confirmation Sub-Modal */}
         {deletingEntry && (
           <div
+            role="presentation"
             className="memory-submodal-backdrop"
             onMouseDown={() => {
               if (!busy) setDeleting(null);

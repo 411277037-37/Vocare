@@ -1,0 +1,367 @@
+{
+ "seeds": [
+  3001,
+  3050
+ ],
+ "profiles": [
+  "chat_medium",
+  "music_strong",
+  "music_medium",
+  "music_weak",
+  "walk_strong",
+  "walk_medium",
+  "walk_weak",
+  "context",
+  "health_missing",
+  "reversal_abrupt",
+  "reversal_to_chat",
+  "drift_gradual",
+  "periodic",
+  "refusal_low",
+  "refusal_medium",
+  "refusal_high",
+  "missing_45",
+  "missing_75"
+ ],
+ "horizon": 1000,
+ "alphas": {
+  "0.1": {
+   "mean": 0.25054333333333334,
+   "sd": 0.013252995354464487,
+   "n": 50,
+   "lower": 0.24677687372769502,
+   "upper": 0.25430979293897166,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": -0.018673333333333337,
+    "sd": 0.013080995814505792,
+    "n": 50,
+    "lower": -0.022390911210568687,
+    "upper": -0.014955755456097987,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "context",
+    -0.04684
+   ],
+   "inappropriate_rate": 0.0011444444444444445,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.44578,
+    "music_strong": 0.44408000000000003,
+    "music_medium": 0.30548,
+    "music_weak": 0.22213999999999998,
+    "walk_strong": 0.3993,
+    "walk_medium": 0.29808,
+    "walk_weak": 0.2089,
+    "context": 0.22984000000000002,
+    "health_missing": 0.17098,
+    "reversal_abrupt": 0.21612,
+    "reversal_to_chat": 0.32183999999999996,
+    "drift_gradual": 0.1998,
+    "periodic": 0.20936,
+    "refusal_low": 0.37868,
+    "refusal_medium": 0.15316000000000002,
+    "refusal_high": 0.0081,
+    "missing_45": 0.20264,
+    "missing_75": 0.0955
+   }
+  },
+  "0.3": {
+   "mean": 0.2563111111111111,
+   "sd": 0.010847084127266463,
+   "n": 50,
+   "lower": 0.25322840391084434,
+   "upper": 0.25939381831137787,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": -0.01290555555555556,
+    "sd": 0.010096412592654817,
+    "n": 50,
+    "lower": -0.01577492426617555,
+    "upper": -0.010036186844935572,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "context",
+    -0.03952
+   ],
+   "inappropriate_rate": 0.0013644444444444444,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.4449,
+    "music_strong": 0.44966,
+    "music_medium": 0.31679999999999997,
+    "music_weak": 0.21922,
+    "walk_strong": 0.40454,
+    "walk_medium": 0.30614,
+    "walk_weak": 0.21372,
+    "context": 0.23716,
+    "health_missing": 0.16988,
+    "reversal_abrupt": 0.22426,
+    "reversal_to_chat": 0.32502000000000003,
+    "drift_gradual": 0.2058,
+    "periodic": 0.21648,
+    "refusal_low": 0.38911999999999997,
+    "refusal_medium": 0.16612000000000002,
+    "refusal_high": 0.01862,
+    "missing_45": 0.21286000000000002,
+    "missing_75": 0.0933
+   }
+  },
+  "0.5": {
+   "mean": 0.26292333333333334,
+   "sd": 0.008069550670401163,
+   "n": 50,
+   "lower": 0.26062999240754187,
+   "upper": 0.2652166742591248,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": -0.006293333333333337,
+    "sd": 0.007507878116488261,
+    "n": 50,
+    "lower": -0.008427048685484504,
+    "upper": -0.004159617981182171,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "context",
+    -0.02242
+   ],
+   "inappropriate_rate": 0.0020555555555555557,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.44409999999999994,
+    "music_strong": 0.45938,
+    "music_medium": 0.32766,
+    "music_weak": 0.22814,
+    "walk_strong": 0.42,
+    "walk_medium": 0.30508,
+    "walk_weak": 0.2227,
+    "context": 0.25426,
+    "health_missing": 0.17176,
+    "reversal_abrupt": 0.23168,
+    "reversal_to_chat": 0.32328,
+    "drift_gradual": 0.22128,
+    "periodic": 0.22324000000000002,
+    "refusal_low": 0.3922,
+    "refusal_medium": 0.16934000000000002,
+    "refusal_high": 0.025460000000000003,
+    "missing_45": 0.21584,
+    "missing_75": 0.09722
+   }
+  },
+  "0.7": {
+   "mean": 0.26921666666666666,
+   "sd": 0.006472748949399715,
+   "n": 50,
+   "lower": 0.267377131768834,
+   "upper": 0.27105620156449933,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n": 50,
+    "lower": 0.0,
+    "upper": 0.0,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "chat_medium",
+    0.0
+   ],
+   "inappropriate_rate": 0.0026344444444444445,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.4422,
+    "music_strong": 0.46674,
+    "music_medium": 0.335,
+    "music_weak": 0.23266,
+    "walk_strong": 0.42418,
+    "walk_medium": 0.31622,
+    "walk_weak": 0.22596,
+    "context": 0.27668,
+    "health_missing": 0.17861999999999997,
+    "reversal_abrupt": 0.24526,
+    "reversal_to_chat": 0.32295999999999997,
+    "drift_gradual": 0.22552,
+    "periodic": 0.23122,
+    "refusal_low": 0.40082,
+    "refusal_medium": 0.17865999999999999,
+    "refusal_high": 0.0213,
+    "missing_45": 0.22386,
+    "missing_75": 0.09804
+   }
+  },
+  "1.0": {
+   "mean": 0.27159,
+   "sd": 0.006832479621468169,
+   "n": 50,
+   "lower": 0.2696482307763401,
+   "upper": 0.2735317692236599,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": 0.0023733333333333263,
+    "sd": 0.005332696012563311,
+    "n": 50,
+    "lower": 0.0008577978952482163,
+    "upper": 0.0038888687714184363,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "health_missing",
+    -0.004739999999999999
+   ],
+   "inappropriate_rate": 0.002842222222222222,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.4376,
+    "music_strong": 0.47238,
+    "music_medium": 0.33418,
+    "music_weak": 0.23128,
+    "walk_strong": 0.42628,
+    "walk_medium": 0.31452,
+    "walk_weak": 0.23257999999999998,
+    "context": 0.28884,
+    "health_missing": 0.17388,
+    "reversal_abrupt": 0.2531,
+    "reversal_to_chat": 0.32030000000000003,
+    "drift_gradual": 0.23803999999999997,
+    "periodic": 0.23512,
+    "refusal_low": 0.40722,
+    "refusal_medium": 0.1776,
+    "refusal_high": 0.02228,
+    "missing_45": 0.2259,
+    "missing_75": 0.09752000000000001
+   }
+  },
+  "1.5": {
+   "mean": 0.27310222222222225,
+   "sd": 0.005764411540929605,
+   "n": 50,
+   "lower": 0.2714639945885068,
+   "upper": 0.2747404498559377,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": 0.0038855555555555553,
+    "sd": 0.004967181409659068,
+    "n": 50,
+    "lower": 0.0024738982182536014,
+    "upper": 0.005297212892857509,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "chat_medium",
+    -0.012720000000000004
+   ],
+   "inappropriate_rate": 0.0035633333333333333,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.42948000000000003,
+    "music_strong": 0.47229999999999994,
+    "music_medium": 0.3336,
+    "music_weak": 0.23372,
+    "walk_strong": 0.4228,
+    "walk_medium": 0.31552,
+    "walk_weak": 0.23565999999999998,
+    "context": 0.29254,
+    "health_missing": 0.17714,
+    "reversal_abrupt": 0.26732,
+    "reversal_to_chat": 0.3204,
+    "drift_gradual": 0.24896000000000001,
+    "periodic": 0.24358000000000002,
+    "refusal_low": 0.4046,
+    "refusal_medium": 0.17422,
+    "refusal_high": 0.02158,
+    "missing_45": 0.22486,
+    "missing_75": 0.09756000000000001
+   }
+  },
+  "2.0": {
+   "mean": 0.2700911111111111,
+   "sd": 0.006342742344481264,
+   "n": 50,
+   "lower": 0.26828852368158995,
+   "upper": 0.2718936985406323,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": 0.0008744444444444432,
+    "sd": 0.005478062826912537,
+    "n": 50,
+    "lower": -0.0006824037851721486,
+    "upper": 0.002431292674061035,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "chat_medium",
+    -0.022640000000000004
+   ],
+   "inappropriate_rate": 0.0037033333333333337,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.41956000000000004,
+    "music_strong": 0.46787999999999996,
+    "music_medium": 0.33048,
+    "music_weak": 0.22914,
+    "walk_strong": 0.419,
+    "walk_medium": 0.31188,
+    "walk_weak": 0.23260000000000003,
+    "context": 0.29532,
+    "health_missing": 0.17222,
+    "reversal_abrupt": 0.26756,
+    "reversal_to_chat": 0.31738,
+    "drift_gradual": 0.24278,
+    "periodic": 0.24778,
+    "refusal_low": 0.39978,
+    "refusal_medium": 0.1732,
+    "refusal_high": 0.018619999999999998,
+    "missing_45": 0.22126,
+    "missing_75": 0.09519999999999999
+   }
+  },
+  "3.0": {
+   "mean": 0.26437666666666665,
+   "sd": 0.00608749601311989,
+   "n": 50,
+   "lower": 0.26264661944189516,
+   "upper": 0.26610671389143814,
+   "method": "t 95% CI",
+   "minus_0.7": {
+    "mean": -0.004840000000000008,
+    "sd": 0.005289355245355018,
+    "n": 50,
+    "lower": -0.006343218128329749,
+    "upper": -0.0033367818716702677,
+    "method": "t 95% CI"
+   },
+   "worst_profile": [
+    "chat_medium",
+    -0.043320000000000004
+   ],
+   "inappropriate_rate": 0.004086666666666666,
+   "violation_rate": 0.0,
+   "by_profile": {
+    "chat_medium": 0.39887999999999996,
+    "music_strong": 0.45905999999999997,
+    "music_medium": 0.32268,
+    "music_weak": 0.22812000000000002,
+    "walk_strong": 0.40978000000000003,
+    "walk_medium": 0.3035,
+    "walk_weak": 0.22932,
+    "context": 0.28309999999999996,
+    "health_missing": 0.16699999999999998,
+    "reversal_abrupt": 0.27646,
+    "reversal_to_chat": 0.3089,
+    "drift_gradual": 0.25256,
+    "periodic": 0.24952000000000002,
+    "refusal_low": 0.39194,
+    "refusal_medium": 0.16236,
+    "refusal_high": 0.008600000000000002,
+    "missing_45": 0.21486,
+    "missing_75": 0.09214
+   }
+  }
+ },
+ "seconds": 412.8,
+ "nature": "synthetic seniors, not real users"
+}

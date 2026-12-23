@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Annotated, Callable
 from uuid import uuid4
 
+import anyio
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import select
 from starlette.concurrency import run_in_threadpool
@@ -98,12 +99,12 @@ def create_avatar_router(service_provider: Callable, storage_provider: Callable)
         key = None
         try:
             received = 0
-            with temporary.open("wb") as output:
+            async with await anyio.open_file(temporary, "wb") as output:
                 async for chunk in request.stream():
                     received += len(chunk)
                     if received > PROFILE_AVATAR_MAX_BYTES:
                         raise MemoryImageTooLarge(f"頭貼圖片不可超過 {PROFILE_AVATAR_MAX_MIB} MiB")
-                    output.write(chunk)
+                    await output.write(chunk)
             if received == 0:
                 raise InvalidMemoryImage("圖片內容不可為空")
             normalized = await run_in_threadpool(

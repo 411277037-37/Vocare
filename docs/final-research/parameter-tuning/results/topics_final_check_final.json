@@ -1,0 +1,35 @@
+{
+ "concern": {
+  "n": 22,
+  "taken_as_a_concern": 19,
+  "right_kind": 18,
+  "wrong": [
+   [
+    "使用者最近臉色很蒼白",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這陣子瘦了五公斤",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近夜裡總是要到凌晨才有辦法入眠",
+    "sleep_issue",
+    "health_state"
+   ],
+   [
+    "使用者最近睡一下就醒，醒了就看天花板",
+    "sleep_issue",
+    null
+   ]
+  ]
+ },
+ "none": {
+  "n": 16,
+  "taken_as_a_concern": 0,
+  "right_kind": 16,
+  "wrong": []
+ }
+}

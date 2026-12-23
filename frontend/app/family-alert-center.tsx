@@ -277,7 +277,7 @@ export function FamilyAlertCenter({
       </>}
     </section>
 
-    {selectedAlert && <div className="family-alert-detail-backdrop" onMouseDown={handleDialogClick}>
+    {selectedAlert && <div role="presentation" className="family-alert-detail-backdrop" onMouseDown={handleDialogClick}>
       <aside ref={detailDialogRef} className="family-alert-detail" role="dialog" aria-modal="true" aria-labelledby="family-alert-detail-title">
         <header><div><p className="eyebrow">EVENT DETAILS</p><h2 id="family-alert-detail-title">事件詳情</h2></div><button ref={closeButtonRef} type="button" aria-label="關閉事件詳情" onClick={closeDetails}><X aria-hidden="true" /></button></header>
         <div className="family-alert-detail-status"><span className={`family-alert-severity severity-${selectedAlert.severity}`}>{severityLabels[selectedAlert.severity]}</span><span className={`family-alert-status status-${selectedAlert.status}`}>{statusLabels[selectedAlert.status]}</span></div>

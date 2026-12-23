@@ -163,6 +163,7 @@ python scripts/verify_local_stack.py
 | `HSTS_ENABLED` | HTTPS 回應是否加入 HSTS | 開發 `false`、正式預設 `true` |
 | `LOG_LEVEL`／`LOG_FORMAT` | 日誌層級與 `json`／`text` 格式 | `INFO`／`json` |
 | `MAX_REQUEST_BODY_BYTES` | 接受的最大 HTTP request body | `8388608` |
+| `MAX_INFLIGHT_REQUESTS` | 每個 worker 同時處理的請求上限，超過立即回 503 與 `Retry-After: 1`（健康檢查與 metrics 不受限）；`0` 表示不限制 | `100` |
 | `OPENAI_API_KEY` | 藥袋影像 AI 辨識所需的後端 API Key | 無，必須自行設定 |
 | `OPENAI_VISION_MODEL` | 藥袋辨識使用的視覺模型 | `gpt-6-astra` |
 | `OPENAI_CHAT_MODEL` | 長者 AI 陪伴對話使用的模型 | `gpt-6-astra` |

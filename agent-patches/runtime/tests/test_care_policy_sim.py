@@ -7,7 +7,8 @@ def _without_timing(steps):
 
 
 def test_the_same_seed_gives_the_same_run():
-    assert _without_timing(run('context', 'linucb', 7)['steps']) == _without_timing(run('context', 'linucb', 7)['steps'])
+    first, second = run('context', 'linucb', 7), run('context', 'linucb', 7)
+    assert _without_timing(first['steps']) == _without_timing(second['steps'])
 
 
 def test_every_policy_meets_the_same_situations():

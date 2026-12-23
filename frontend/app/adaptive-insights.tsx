@@ -53,6 +53,7 @@ const REASONS: Record<string, string> = {
   max_followups: "已問到上限",
   resolved_by_later_feedback: "較早的紀錄，之後已表示改善",
   mentioned_today: "今天剛提過，不重複問",
+  too_old: "超過兩週沒再提起，不再問",
   preference_health_off: "長者關閉了身體與心情關懷",
   preference_events_off: "長者關閉了生活事件關懷",
   linucb: "LinUCB 依情境選擇",

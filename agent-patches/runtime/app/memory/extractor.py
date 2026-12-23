@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from copy import deepcopy
 from datetime import datetime
@@ -105,6 +106,25 @@ def _create_client() -> Any:
             "The groq package is not installed. Install requirements-llm.txt."
         ) from exc
     return Groq()
+
+
+# N-4 (2026-12-23): asked 「吃了降血壓藥有沒有好一點？」, the person said 「好多了」, and the memory became 「使用者感覺服用
+# 降血壓藥後好多了」: a health cause the person never stated. The prompt already forbids it; this removes the clause when
+# the person's own turn names no medicine and does not confirm the question (「對，吃了有比較好」).
+_AFTER_MEDICINE = re.compile(
+    r"(?:因為|由於|在|自從)?(?:有)?(?:服用|吃了?|使用(?!者)|(?<!使)用了?|注射|打了?)[^，,。；;]{0,12}?(?:藥物?|胰島素|針)[^，,。；;]{0,2}?(?:之後|以後|後)(?:，|,|就|便|已經)?"
+)
+_NAMES_MEDICINE = re.compile(r"藥|胰島素|打針|針劑|吃了|服用")
+_CONFIRMS = re.compile(r"^\s*(?:對|是|有|沒錯|確定|確實|真的有)")
+
+
+def without_borrowed_medicine(content: Any, user_text: str) -> Any:
+    """The memory without 「服用…藥後」 that came only from the system's question."""
+    if (not isinstance(content, str) or not _AFTER_MEDICINE.search(content)
+            or _NAMES_MEDICINE.search(user_text) or _CONFIRMS.search(user_text)):
+        return content
+    kept = _AFTER_MEDICINE.sub("", content).strip("，, ")
+    return kept if len(re.sub(r"使用者|\W", "", kept)) >= 2 else content
 
 
 def extract_candidate_memories(
@@ -277,6 +297,8 @@ def extract_candidate_memories(
             evidence = user_text if structured_turns is None else structured_turns[index - 1]["user_text"]
             if not isinstance(quote, str) or not quote.strip() or quote not in evidence:
                 raise MemoryExtractionError("evidence_quote must occur in the original user's words")
+            if structured_turns is not None:
+                memory["content"] = without_borrowed_medicine(memory.get("content"), evidence)
         if "event_time" not in memory:
             raise MemoryExtractionError("Every candidate must include event_time")
         event_time = memory["event_time"]

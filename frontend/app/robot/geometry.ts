@@ -1,9 +1,10 @@
 import type { OccupancyMap, RobotScan } from "./types";
 
 export type Point = { x: number; y: number };
+const NO_PAN: Point = { x: 0, y: 0 };
 // Render in the grid's local axes. Invert origin translation/rotation for EVERY world point,
 // then apply the same fit/zoom/pan and ROS-up -> Canvas-down conversion as the raster.
-export function createMapTransform(map: OccupancyMap, size: Point, zoom = 1, pan: Point = { x: 0, y: 0 }) {
+export function createMapTransform(map: OccupancyMap, size: Point, zoom = 1, pan: Point = NO_PAN) {
   const scale = Math.max(.001, Math.min((size.x - 32) / map.width, (size.y - 32) / map.height)) * zoom;
   const left = (size.x - map.width * scale) / 2 + pan.x;
   const top = (size.y - map.height * scale) / 2 + pan.y;

@@ -8,10 +8,11 @@ from unittest.mock import patch
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import create_engine, inspect, select
+from sqlalchemy import inspect, select
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 
+from app.database import create_database_engine
 from app.models import Alert, Base, PasswordResetToken, UserAccount
 from app.schemas import AuthUser
 from app.security import InvalidTokenError, create_access_token, decode_access_token
@@ -40,12 +41,9 @@ class VoCareServiceTest(unittest.TestCase):
         is_ephemeral_pglite = os.getenv("VOCARE_TEST_EPHEMERAL_PGLITE") == "1"
         if not database_name.endswith("_test") and not is_ephemeral_pglite:
             raise RuntimeError("TEST_DATABASE_URL 必須指向名稱以 _test 結尾的測試資料庫")
-        connect_args = {"prepare_threshold": None} if is_ephemeral_pglite else {}
-        cls.engine = create_engine(
-            TEST_DATABASE_URL,
-            pool_pre_ping=True,
-            connect_args=connect_args,
-        )
+        # The app's own engine settings, including the UTC session timezone, so
+        # the results do not depend on the test server's default timezone.
+        cls.engine = create_database_engine(TEST_DATABASE_URL)
         cls.session_factory = sessionmaker(
             bind=cls.engine, autoflush=False, expire_on_commit=False
         )

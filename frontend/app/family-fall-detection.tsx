@@ -946,7 +946,7 @@ export function FamilyFallDetection({ seniorName }: FamilyFallDetectionProps) {
           aria-label={`${previewEvent.type} 現場截圖`}
           onMouseDown={() => setPreviewEvent(null)}
         >
-          <div className="family-fall-lightbox-card" onMouseDown={(event) => event.stopPropagation()}>
+          <div role="presentation" className="family-fall-lightbox-card" onMouseDown={(event) => event.stopPropagation()}>
             <header>
               <div>
                 <strong>{previewEvent.type}・{previewEvent.area}</strong>

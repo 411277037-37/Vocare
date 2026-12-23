@@ -24,6 +24,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 from app.memory.temporal import (
+    CONTEXTUAL_HEALTH_DAYS,
     PHASE_LABELS,
     TAIPEI,
     event_phase,
@@ -36,7 +37,7 @@ from app.memory.temporal import (
 from .config import DEFAULT_CARE_CONFIG, CareConfig
 from .rules import (
     HEALTH_APPOINTMENT,
-    IMPROVED_CONTENT,
+    NOT_BETTER,
     PERSON,
     TOPIC_WORDS,
     CareKind,
@@ -44,8 +45,10 @@ from .rules import (
     context_suitability,
     event_keywords,
     mentions_topic,
+    open_concern,
     reports_improvement,
     topic_of,
+    unnamed_health_concern,
 )
 from .storage import (
     CarePreferences,
@@ -69,6 +72,8 @@ _FIRST_FOLLOWUP_NEED = {"sleep_issue": 1.0, "health_state": 1.0, "emotional_dist
 _CONFIDENCE = {"high": 1.0, "medium": 0.7, "low": 0.4}
 _UNCERTAIN = re.compile(r"好像|可能|似乎|不確定|大概")
 _CONDITIONAL = re.compile(r"時候|時(?![間常刻])|每當|每次|一.{0,6}就|容易|如果|要是|換季|天氣變")
+# 「最近很煩躁，容易生氣」「最近睡眠很淺，一點聲音就醒」 say how it is now; 「天氣變冷時關節容易痛」 does not (U-C1).
+_CURRENT = re.compile(r"最近|近來|這陣子|這幾天|這兩天|這[一幾兩]?個?(?:週|周|禮拜|星期|月)|前幾天|昨[天晚]|今[天早]|一直")
 _WEEKDAYS = "一二三四五六日"
 
 # 2026-11-30 demo: with 「這一輪可以用，也可以不用」 the reply to 「你好」 asked 「今天過得怎麼樣？」 instead. Whether to ask
@@ -184,8 +189,36 @@ def _date_label(moment: datetime) -> str:
     return text
 
 
+# 「明天」 in a memory counts from the day it was said. Read days later in a care question it is simply wrong
+# (「你前幾天說過明天早上八點要…」, N-3), so an event's day word is replaced by where that day is from now.
+_DAY_WORD = re.compile(
+    r"大?[後前]天|明[天早晚]|今[天早晚]|昨[天晚]|(?:這個?|下個?|上個?|本)?(?:週|周|禮拜|星期)(?:[一二三四五六日天]|末)")
+_PART_OF_DAY = {"早": "早上", "晚": "晚上"}
+
+
+def _day_from(now: datetime, moment: datetime) -> str:
+    days = _local_days(now, moment)
+    near = {-2: "前天", -1: "昨天", 0: "今天", 1: "明天", 2: "後天"}.get(days)
+    if near:
+        return near
+    local = moment.astimezone(TAIPEI)
+    return f"{local.month} 月 {local.day} 日"
+
+
+def event_summary(memory: dict[str, Any], now: datetime) -> str:
+    """The event as it stands today: 「明天下午兩點要去回診」 said three days ago is 「前天下午兩點要去回診」 now."""
+    summary = _summary(str(memory.get("content", "")))
+    reference = event_reference_time(memory)
+    words = _DAY_WORD.findall(summary)
+    if reference is None or len(words) != 1:
+        return summary  # no known day, or several days in one sentence: leave the person's words
+    word = words[0]
+    part = _PART_OF_DAY.get(word[-1], "") if word[0] in "明今昨" else ""
+    return summary.replace(word, _day_from(now, reference) + part, 1)
+
+
 def _summary(content: str) -> str:
-    return re.sub(r"^使用者(?:的)?", "", content.strip()).replace("使用者", "他")
+    return re.sub(r"^使用者(?:的)?\s*", "", content.strip()).replace("使用者", "他")
 
 
 def care_kind_of(memory: dict[str, Any], *, now: datetime, config: CareConfig = DEFAULT_CARE_CONFIG
@@ -206,18 +239,22 @@ def care_kind_of(memory: dict[str, Any], *, now: datetime, config: CareConfig = 
         if phase == "past_unconfirmed" and now - reference <= config.outcome_window:
             return "event_outcome", "", layer, phase
         return None, "", layer, phase
-    if layer == "working" or IMPROVED_CONTENT.search(content):
+    concern = open_concern(content)
+    if layer == "working" or not concern:
         return None, "", layer, None
-    topic = topic_of(content)
+    topic = topic_of(concern)
     # A current state is a reported fact (or goal), not a preference, a routine or a conditional pattern:
     # 「心情不好的時候希望有人陪說話」「天氣變冷時關節容易痛」 are not something to ask 「好一點了嗎」 about
     # (found on the demo account's 176 memories, 2026-11-30).
-    if topic and (kind not in {"fact", "goal"} or _CONDITIONAL.search(content)):
+    if topic and (kind not in {"fact", "goal"} or (_CONDITIONAL.search(content) and not _CURRENT.search(content))):
         topic = None
     if topic in {"mood", "lonely"} and layer != "core":
         return ("companionship" if topic == "lonely" else "emotional_distress"), topic, layer, None
     if topic and memory.get("sensitive") == "health" and is_health_related(memory) and layer == "contextual":
         return ("sleep_issue" if topic == "sleep" else "health_state"), topic, layer, None
+    if (topic is None and kind == "fact" and layer == "contextual" and memory.get("sensitive") == "health"
+            and (_CURRENT.search(content) or NOT_BETTER.search(content)) and unnamed_health_concern(content)):
+        return "health_state", "other_symptom", layer, None
     if kind == "relationship" and PERSON.search(content):
         return "important_person", "", layer, None
     return None, topic or "", layer, None
@@ -355,7 +392,7 @@ class MemoryCareService:
                 state = self._state_for(memory, states, chain) or CareState(memory_id, kind, topic)
                 if state.followup_status in {"resolved", "dismissed"}:
                     continue
-                if reports_improvement(text, topic):
+                if reports_improvement(text, topic, str(memory.get("content", ""))):
                     self._apply_answer(state, "improved", now=now, config=config)
                     feedback = "improved"
                 elif mentions_topic(text, topic):
@@ -588,13 +625,19 @@ class MemoryCareService:
             # An older report (often a background extraction that finished late) cannot reopen what the person
             # has since said is better.
             return "resolved_by_later_feedback"
+        if kind in HEALTH_KINDS and said is not None:
+            confirmed = parse_time(state.last_confirmed_at) if state else None
+            if now - max(said, confirmed or said) > timedelta(days=CONTEXTUAL_HEALTH_DAYS):
+                # How someone was two weeks ago. A memory in words the lifetime rule does not know lasts 30 days.
+                return "too_old"
         if kind in HEALTH_KINDS and said is not None and _local_days(said, now) <= 0:
             return "mentioned_today"  # said today: the conversation already carries it
         return "eligible"
 
     def _hint(self, candidate: CareCandidate, *, now: datetime) -> str:
         memory = candidate.memory
-        summary = _summary(str(memory.get("content", "")))
+        summary = event_summary(memory, now) if candidate.kind in {"upcoming_event", "event_outcome"} else _summary(
+            str(memory.get("content", "")))
         said = mentioned_at(memory) or now
         when = relative_day(said, now)
         if candidate.kind in {"upcoming_event", "event_outcome"}:
@@ -602,7 +645,7 @@ class MemoryCareService:
             date = f"，日期是 {_date_label(reference)}" if reference is not None else ""
             label = PHASE_LABELS.get(candidate.phase or "undated", "")
             if candidate.kind == "upcoming_event":
-                return f"他{when}提到：「{summary}」（{label}{date}；原句的「明天、下週」是以說的那天為準）。可以自然地問他準備得怎麼樣。"
+                return f"他{when}提到：「{summary}」（{label}{date}）。可以自然地問他準備得怎麼樣。"
             return (f"他{when}提到：「{summary}」（{label}{date}）。可以問他後來怎麼樣；"
                     "不要假設已經去了或已經完成。")
         prompts = {
@@ -675,15 +718,17 @@ def care_question(candidate: CareCandidate, now: datetime) -> str:
     if candidate.kind == "sleep_issue":
         return f"你{when}提到{summary}，這幾天有睡得比較好嗎？"
     if candidate.kind == "health_state":
+        if candidate.topic == "other_symptom":  # not always something that gets 「better」
+            return f"你{when}提到{summary}，現在身體還好嗎？"
         return f"你{when}提到{summary}，現在有好一點嗎？"
     if candidate.kind == "emotional_distress":
         return f"你{when}提到{summary}，這幾天心情有好一點嗎？"
     if candidate.kind == "companionship":
         return f"你{when}提到{summary}，最近有跟家人或朋友聊聊嗎？"
     if candidate.kind == "upcoming_event":
-        return f"你之前提到「{summary}」，準備得怎麼樣了？"
+        return f"你之前提到「{event_summary(memory, now)}」，準備得怎麼樣了？"
     if candidate.kind == "event_outcome":
-        return f"你之前提到「{summary}」，後來怎麼樣了？"
+        return f"你之前提到「{event_summary(memory, now)}」，後來怎麼樣了？"
     person = next(iter(PERSON.findall(str(memory.get("content", "")))), "家人")
     return f"你的{person}最近好嗎？"
 

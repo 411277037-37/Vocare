@@ -1,0 +1,35 @@
+{
+ "concern": {
+  "n": 12,
+  "taken_as_a_concern": 8,
+  "right_kind": 8,
+  "wrong": [
+   [
+    "使用者昨天切菜切到手指",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這兩天聲音沙啞",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近心跳得很快",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這陣子頭髮掉很多",
+    "health_state",
+    null
+   ]
+  ]
+ },
+ "none": {
+  "n": 12,
+  "taken_as_a_concern": 0,
+  "right_kind": 12,
+  "wrong": []
+ }
+}

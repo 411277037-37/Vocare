@@ -13,6 +13,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import date
 from typing import Annotated, Literal
 
+import anyio
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -160,7 +161,12 @@ app = FastAPI(
     openapi_url="/openapi.json" if settings.api_docs_enabled else None,
 )
 
+# The last middleware added runs first. CORS goes outermost so that every
+# response, including 413, 500 and 503 from RequestControlsMiddleware and 400
+# from TrustedHostMiddleware, carries the CORS headers the browser needs to
+# let the frontend read it.
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
+app.add_middleware(RequestControlsMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.allowed_origins),
@@ -168,7 +174,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.add_middleware(RequestControlsMiddleware)
 install_exception_handlers(app)
 app.include_router(create_avatar_router(lambda: service, lambda: memory_storage))
 apple_health_router = create_apple_health_router(lambda: service)
@@ -1102,12 +1107,12 @@ async def upload_memory_image(memory_id: int, request: Request, current_user: Cu
     normalized = None
     try:
         received = 0
-        with input_path.open("wb") as output:
+        async with await anyio.open_file(input_path, "wb") as output:
             async for chunk in request.stream():
                 received += len(chunk)
                 if received > settings.memory_image_max_bytes:
                     raise MemoryImageTooLarge("圖片超過允許大小")
-                output.write(chunk)
+                await output.write(chunk)
         if received == 0:
             raise InvalidMemoryImage("圖片內容不可為空")
         normalized = await run_in_threadpool(
@@ -1216,8 +1221,8 @@ async def delete_memory_moment(memory_id: int, current_user: CurrentUser):
 def daily_summary(
     senior_id: int, current_user: CurrentUser, target_date: date = Query(alias="date")
 ):
-    service.authorize_senior_access(current_user, senior_id, "daily_summary", "daily_summary")
-    visibility = service.summary_visibility(current_user, senior_id)
+    link = service.authorize_senior_access(current_user, senior_id, "daily_summary", "daily_summary")
+    visibility = service.summary_visibility(current_user, senior_id, link)
     result = service.daily_summary(senior_id, target_date, visibility)
     service.record_data_access(current_user, senior_id, "daily_summary")
     return result
@@ -1233,8 +1238,8 @@ def weekly_trend(
     current_user: CurrentUser,
     end_date: date | None = Query(default=None),
 ):
-    service.authorize_senior_access(current_user, senior_id, "daily_summary", "weekly_trend")
-    visibility = service.summary_visibility(current_user, senior_id)
+    link = service.authorize_senior_access(current_user, senior_id, "daily_summary", "weekly_trend")
+    visibility = service.summary_visibility(current_user, senior_id, link)
     result = service.weekly_trend(senior_id, end_date, visibility)
     service.record_data_access(current_user, senior_id, "weekly_trend")
     return result
@@ -1362,7 +1367,8 @@ def request_reset(payload: PasswordResetRequest, request: Request):
 
 @app.post("/api/v1/auth/password-reset/confirm", status_code=204)
 def confirm_reset(payload: PasswordResetConfirm, request: Request):
-    return reset_password(payload, request)
+    reset_password(payload, request)
+    return Response(status_code=204)
 
 
 @app.get("/metrics", include_in_schema=False)

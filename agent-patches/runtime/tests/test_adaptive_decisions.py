@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 import pytest
 
 from app.agent.executor import AgentExecutor
+from app.care.config import DEFAULT_CARE_CONFIG
 from app.care.service import MemoryCareService
 from app.decision_trace.schemas import DecisionTrace
 from app.decision_trace.storage import DecisionTraceStore
@@ -284,9 +285,10 @@ def test_the_analysis_page_reports_only_what_was_recorded(tmp_path):
     result = asyncio.run(executor.execute("早安", _plan()))
     traces.insert(DecisionTrace("i1", "c", "t1", NOW.isoformat(), NOW.isoformat(),
                                 memory_care=result.memory_care, adaptive=result.adaptive))
-    data = adaptive_insights(memory_store=memory, personalization_store=store, trace_store=traces)
+    # The page's own clock is the test's: against the real date the memory expired on 2026-12-17 and this failed.
+    data = adaptive_insights(memory_store=memory, personalization_store=store, trace_store=traces, now=NOW)
     assert data["record_kind"] == "實際紀錄" and data["decisions"][0]["simulated"] is False
-    assert data["care"]["decision"]["triggered"] is True and data["care"]["threshold"] == 0.55
+    assert data["care"]["decision"]["triggered"] is True and data["care"]["threshold"] == DEFAULT_CARE_CONFIG.threshold
     assert data["care"]["candidates"][0]["content"] == "使用者最近晚上睡不好"     # the owner's own memory
     assert data["linucb"]["source"] == "care_rule" and data["learning"]["decisions"] == 1
     assert data["context"]["active_by_layer"] == {"contextual": 1}

@@ -65,7 +65,7 @@ _RESOLVED = re.compile(
     r"|(?:恢復|好轉|改善|緩解|穩定)了|好(?:多|些|一點)了|不再|沒有了"
     r"|沒有再(?:頭暈|眩暈|咳嗽|喘|噎到|嗆到|失眠|睡不著|忘記.{0,4}藥|漏.{0,6}藥)"
 )
-_ABSENT = re.compile(r"沒有|沒(?:有)?|否認|並未|不是")
+_ABSENT = re.compile(r"沒有?|否認|並未|不是")
 # These negative words describe a problem or lack of recovery, not denial of
 # the health observation. Protect only their spans, not every denial in text.
 _NEGATIVE_SYMPTOM = re.compile(

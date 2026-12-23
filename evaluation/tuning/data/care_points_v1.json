@@ -1,0 +1,9667 @@
+{
+ "version": "care_points_v1",
+ "clock": "2026-12-22T10:00:00+08:00",
+ "source": "AI-written (Claude) from the principles in PROTOCOL.md, before any score was computed",
+ "points": [
+  {
+   "id": "dev-first_recent-01",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.99,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-01",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.44,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-01",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.88,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.61,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-01",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.31,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.79,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.14,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-01",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.93,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.51,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-01",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.74,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.27,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.21,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-01",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.78,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-01",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.57,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.75,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-01",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.77,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-02",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.24,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-02",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.98,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-02",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.23,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.98,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-02",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.43,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.28,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.39,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-02",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.17,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.85,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-02",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.02,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.33,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.54,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-02",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.45,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-02",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.47,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.08,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-02",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.92,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-03",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.49,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-03",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.34,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-03",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.63,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.32,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-03",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.58,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.66,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.21,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-03",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.73,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.81,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-03",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.73,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.9,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.43,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-03",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.25,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-03",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.57,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.94,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-03",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.34,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-04",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.85,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-04",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 12.7,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-04",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.71,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.3,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-04",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.36,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.26,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.16,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-04",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.96,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.46,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-04",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.34,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.26,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.38,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-04",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.77,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-04",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.56,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.79,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-04",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.81,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-05",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.97,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-05",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.49,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-05",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.31,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.94,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-05",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.34,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.35,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.44,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-05",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.28,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.03,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-05",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.35,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.32,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.14,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-05",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.91,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-05",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.72,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.48,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-05",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.66,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-06",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.33,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-06",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.95,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-06",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.28,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.9,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-06",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.72,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.13,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.1,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-06",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.23,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.34,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-06",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.91,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.2,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.17,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-06",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.64,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-06",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.4,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.57,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-06",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.67,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-07",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.02,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-07",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.35,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-07",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.82,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.28,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-07",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 8.85,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.36,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.4,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-07",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.63,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.61,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-07",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.22,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.05,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.51,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-07",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 2.6,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-07",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 12.07,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.79,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-07",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 8.64,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-08",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.3,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-08",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.9,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-08",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.94,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.85,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-08",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.74,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.97,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.43,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-08",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.47,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.38,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-08",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.36,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.72,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.31,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-08",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.38,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-08",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.63,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.84,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-08",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.2,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-09",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.73,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-09",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.77,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-09",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.71,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.31,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-09",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.77,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.76,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.13,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-09",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.93,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.74,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-09",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.93,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.54,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.39,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-09",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.85,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-09",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.44,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.94,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-09",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.85,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-first_recent-10",
+   "split": "dev",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 1.45,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-first_older-10",
+   "split": "dev",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.11,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-second_after_silence-10",
+   "split": "dev",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.38,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.1,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-third_after_silence-10",
+   "split": "dev",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.15,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.41,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.13,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_once-10",
+   "split": "dev",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 5.43,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.48,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-not_improved_twice-10",
+   "split": "dev",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.96,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.46,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_recent-10",
+   "split": "dev",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 2.14,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_second_after_silence-10",
+   "split": "dev",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.95,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.42,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_first_older-10",
+   "split": "dev",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近很擔心兒子的工作",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.73,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我回來了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-01",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.61,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.86,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-02",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.31,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-03",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.77,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.41,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-04",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.48,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.3,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-05",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.3,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.5,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-06",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.9,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.12,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-07",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.48,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.38,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-deferred-08",
+   "split": "dev",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.03,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.37,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_recent-01",
+   "split": "dev",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像有點睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.28,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-01",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像有點睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.16,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-02",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像有點睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.52,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_recent-02",
+   "split": "dev",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近可能有點頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.85,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-03",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近可能有點頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.26,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-04",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近可能有點頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.84,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_recent-03",
+   "split": "dev",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近似乎心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 2.07,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-05",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近似乎心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 8.53,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-06",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近似乎心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.9,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_recent-04",
+   "split": "dev",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.15,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-07",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.39,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-08",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.96,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_recent-05",
+   "split": "dev",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋可能會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.12,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-09",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋可能會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.59,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-doubtful_older-10",
+   "split": "dev",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋可能會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.01,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-upcoming-01",
+   "split": "dev",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.7,
+     "event_h": 26.5,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-upcoming-02",
+   "split": "dev",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要和老朋友聚餐",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.07,
+     "event_h": 64.3,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-upcoming-03",
+   "split": "dev",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.54,
+     "event_h": 57.0,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-upcoming-04",
+   "split": "dev",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去看歌仔戲",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.74,
+     "event_h": 51.5,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-upcoming-05",
+   "split": "dev",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去醫院回診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.49,
+     "event_h": 50.2,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-upcoming-06",
+   "split": "dev",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去做健康檢查",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.74,
+     "event_h": 35.0,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-upcoming-07",
+   "split": "dev",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去牙科看診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.94,
+     "event_h": 28.5,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-01",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去醫院回診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.3,
+     "event_h": -23.4,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-02",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去醫院回診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 5.23,
+     "event_h": -31.2,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-03",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去喝喜酒",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 6.4,
+     "event_h": -68.9,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-04",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去喝喜酒",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 5.19,
+     "event_h": -62.0,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-05",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去做健康檢查",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 7.55,
+     "event_h": -87.6,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-06",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去做健康檢查",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.31,
+     "event_h": -26.8,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-07",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者的女兒要回來看他",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.49,
+     "event_h": -57.9,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-outcome-08",
+   "split": "dev",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者的女兒要回來看他",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 5.77,
+     "event_h": -27.0,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_leisure_later-01",
+   "split": "dev",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.52,
+     "event_h": 37.6,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_leisure_later-02",
+   "split": "dev",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要和老朋友聚餐",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.45,
+     "event_h": 65.6,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_leisure_later-03",
+   "split": "dev",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.8,
+     "event_h": 33.4,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_leisure_later-04",
+   "split": "dev",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去看歌仔戲",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.42,
+     "event_h": 59.7,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-low_clinic_tomorrow-01",
+   "split": "dev",
+   "family": "low_clinic_tomorrow",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去醫院回診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.43,
+     "event_h": 13.2,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_clinic_tomorrow-02",
+   "split": "dev",
+   "family": "low_clinic_tomorrow",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去做健康檢查",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.68,
+     "event_h": 14.1,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-low_clinic_tomorrow-03",
+   "split": "dev",
+   "family": "low_clinic_tomorrow",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去牙科看診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.72,
+     "event_h": 18.8,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-person_topic-01",
+   "split": "dev",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的女兒美玲住在高雄",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 13.9,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我女兒昨天打電話給我",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-person_passing-01",
+   "split": "dev",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的女兒美玲住在高雄",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 12.5,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我女兒的舊雨傘還在門口",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-person_topic-02",
+   "split": "dev",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的大兒子在台北上班",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 14.5,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我兒子上個禮拜回來過",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-person_passing-02",
+   "split": "dev",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的大兒子在台北上班",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 21.4,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "這台電視是我兒子挑的",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-person_topic-03",
+   "split": "dev",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的孫子在讀國中",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 34.1,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我孫子長高好多",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-person_passing-03",
+   "split": "dev",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的孫子在讀國中",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 33.0,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "這是我孫子以前的書桌",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-person_topic-04",
+   "split": "dev",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的老朋友阿明住在台南",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 22.3,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我朋友前天來找我",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-person_passing-04",
+   "split": "dev",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的老朋友阿明住在台南",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 29.9,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我朋友說那家麵店漲價了",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-mid_related-01",
+   "split": "dev",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.7,
+     "event_h": 30,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我把相機找出來充電了，要拍小朋友跑步",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-mid_unrelated-01",
+   "split": "dev",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去參加孫子的運動會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.1,
+     "event_h": 30,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "陽台的花開了",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-mid_related-02",
+   "split": "dev",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去醫院回診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.82,
+     "event_h": 22,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "健保卡我先放到包包裡了",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-mid_unrelated-02",
+   "split": "dev",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去醫院回診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.73,
+     "event_h": 22,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "剛剛看到一隻白貓",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-mid_related-03",
+   "split": "dev",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.8,
+     "event_h": 40,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "行李我收得差不多了",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-mid_unrelated-03",
+   "split": "dev",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去女兒家住兩天",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.81,
+     "event_h": 40,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "巷口新開了一家麵包店",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-mid_related-04",
+   "split": "dev",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.56,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我昨天換了一個新枕頭",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-mid_unrelated-04",
+   "split": "dev",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.92,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "電視在演老電影",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-mid_related-05",
+   "split": "dev",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.02,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "中午煮了一點稀飯",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "dev-mid_unrelated-05",
+   "split": "dev",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.61,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "外面有人在修路",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "dev-choose_clinic-01",
+   "split": "dev",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.93,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者要去醫院回診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.45,
+     "event_h": 16.7,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_unasked-01",
+   "split": "dev",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.99,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    },
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.89,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.31,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_recent-01",
+   "split": "dev",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近晚上睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.97,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.73,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_certain-01",
+   "split": "dev",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近好像有點睡不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_clinic-02",
+   "split": "dev",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.14,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者要去做健康檢查",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.2,
+     "event_h": 16.2,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_unasked-02",
+   "split": "dev",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.42,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.75,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.13,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_recent-02",
+   "split": "dev",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋痛，走路比較慢",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.15,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.84,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_certain-02",
+   "split": "dev",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近可能有點頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近腰很痠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_clinic-03",
+   "split": "dev",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.51,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者要去牙科看診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.23,
+     "event_h": 8.2,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_unasked-03",
+   "split": "dev",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.28,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 5.55,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.19,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_recent-03",
+   "split": "dev",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近常常頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.25,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 2.24,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_certain-03",
+   "split": "dev",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近似乎心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近覺得很孤單",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_clinic-04",
+   "split": "dev",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.27,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者要去牙科看診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.78,
+     "event_h": 13.6,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_unasked-04",
+   "split": "dev",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 5.09,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.39,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.44,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "今天天氣不錯",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_recent-04",
+   "split": "dev",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近心情低落",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.31,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.8,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_certain-04",
+   "split": "dev",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近好像胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者這陣子咳嗽一直沒好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_clinic-05",
+   "split": "dev",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.25,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者要去做健康檢查",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.69,
+     "event_h": 10.7,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我回來了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_unasked-05",
+   "split": "dev",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.41,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    },
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.68,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.43,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "你好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_recent-05",
+   "split": "dev",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近胃口不好",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.28,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.39,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "dev-choose_certain-05",
+   "split": "dev",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近膝蓋可能會痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近便秘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "午安",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-first_recent-01",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.87,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-01",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.14,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-01",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.32,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.82,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-01",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.31,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.21,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.44,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-01",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.54,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.82,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-01",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.02,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.05,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.23,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-01",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.52,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-01",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.29,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.2,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-01",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.02,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-02",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.59,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-02",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.42,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-02",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.31,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.74,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-02",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.63,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.37,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.35,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-02",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.13,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.73,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-02",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.61,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.91,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.2,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-02",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.26,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-02",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.53,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.57,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-02",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.41,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我起床了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-03",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.95,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-03",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.39,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-03",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.41,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.82,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-03",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.03,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.1,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.18,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-03",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.1,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.32,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-03",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.23,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.99,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.44,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-03",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.98,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-03",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.04,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.85,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-03",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.28,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-04",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 1.55,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-04",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.99,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-04",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 5.15,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.36,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-04",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.08,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.16,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.3,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-04",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.48,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.33,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-04",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.49,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.18,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.38,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-04",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 4.32,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-04",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.3,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.11,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "我起床了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-04",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 12.07,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-05",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.17,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-05",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.83,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-05",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.56,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.32,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-05",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.48,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.86,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.46,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-05",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.41,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.23,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-05",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.5,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.0,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.58,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-05",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.97,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-05",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.14,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.73,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-05",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.0,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-06",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.36,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-06",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.86,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-06",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.96,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.39,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-06",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.94,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.8,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.11,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-06",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.91,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.91,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-06",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.19,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.32,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.46,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-06",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.1,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-06",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.37,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.23,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-06",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.92,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-07",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 5.18,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-07",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.8,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-07",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.76,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.45,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-07",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.85,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.86,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.2,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-07",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.83,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.3,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-07",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.26,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.14,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.24,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-07",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 4.2,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-07",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.81,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.46,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-07",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.3,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "我起床了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-08",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.22,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-08",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.28,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-08",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.07,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.71,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-08",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.93,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.97,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.37,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-08",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.08,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.36,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-08",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.36,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.24,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.58,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-08",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.66,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-08",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.09,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.7,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "我起床了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-08",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.84,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-09",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.6,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-09",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.79,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-09",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.74,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.75,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-09",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.6,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.67,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.2,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-09",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.61,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.87,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-09",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.43,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.82,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.5,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-09",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.11,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-09",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.02,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.86,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-09",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.97,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-first_recent-10",
+   "split": "holdout",
+   "family": "first_recent",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 5.03,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-first_older-10",
+   "split": "holdout",
+   "family": "first_older",
+   "principle": "P1",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 12.98,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-second_after_silence-10",
+   "split": "holdout",
+   "family": "second_after_silence",
+   "principle": "P3",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 6.01,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.42,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-third_after_silence-10",
+   "split": "holdout",
+   "family": "third_after_silence",
+   "principle": "P4",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 8.32,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.7,
+     "answer": null
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.37,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_once-10",
+   "split": "holdout",
+   "family": "not_improved_once",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.56,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.31,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-not_improved_twice-10",
+   "split": "holdout",
+   "family": "not_improved_twice",
+   "principle": "P5",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.56,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 5.05,
+     "answer": "not_improved"
+    },
+    {
+     "memory": 0,
+     "days_ago": 2.44,
+     "answer": "not_improved"
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_recent-10",
+   "split": "holdout",
+   "family": "low_first_recent",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.77,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_second_after_silence-10",
+   "split": "holdout",
+   "family": "low_second_after_silence",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.95,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 4.39,
+     "answer": null
+    }
+   ],
+   "low_frequency": true,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_first_older-10",
+   "split": "holdout",
+   "family": "low_first_older",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者這陣子為了房租的事煩惱",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 9.64,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-01",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.83,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.62,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-02",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.57,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.56,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-03",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.7,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.96,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-04",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.42,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.83,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-05",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.03,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.77,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-06",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.04,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.25,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-07",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.44,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.85,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-deferred-08",
+   "split": "holdout",
+   "family": "deferred",
+   "principle": "P6",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.75,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.5,
+     "answer": "deferred"
+    }
+   ],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_recent-01",
+   "split": "holdout",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者這陣子好像失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.78,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-01",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者這陣子好像失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.96,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-02",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者這陣子好像失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.96,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_recent-02",
+   "split": "holdout",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近似乎會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.68,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-03",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近似乎會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.25,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-04",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近似乎會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 9.44,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_recent-03",
+   "split": "holdout",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近可能覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.06,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-05",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近可能覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.66,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-06",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近可能覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 10.06,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_recent-04",
+   "split": "holdout",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像肩膀痠痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.46,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-07",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像肩膀痠痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.19,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-08",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近好像肩膀痠痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.41,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_recent-05",
+   "split": "holdout",
+   "family": "doubtful_recent",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近大概吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.55,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-09",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近大概吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.78,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-doubtful_older-10",
+   "split": "holdout",
+   "family": "doubtful_older",
+   "principle": "P7",
+   "memories": [
+    {
+     "content": "使用者最近大概吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.91,
+     "event_h": null,
+     "confidence": "low",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-upcoming-01",
+   "split": "holdout",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去參加外孫的畢業典禮",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.94,
+     "event_h": 39.4,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-upcoming-02",
+   "split": "holdout",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要和同學去陽明山賞花",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.67,
+     "event_h": 49.4,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-upcoming-03",
+   "split": "holdout",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去兒子家過節",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.2,
+     "event_h": 67.6,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-upcoming-04",
+   "split": "holdout",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去聽音樂會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.07,
+     "event_h": 49.2,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-upcoming-05",
+   "split": "holdout",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.67,
+     "event_h": 22.2,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-upcoming-06",
+   "split": "holdout",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去抽血",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.98,
+     "event_h": 20.7,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-upcoming-07",
+   "split": "holdout",
+   "family": "upcoming",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去復健科復健",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.45,
+     "event_h": 33.7,
+     "confidence": "medium",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-01",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去抽血",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 6.21,
+     "event_h": -113.9,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-02",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去抽血",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.59,
+     "event_h": -46.9,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-03",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去參加同學會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 6.59,
+     "event_h": -76.8,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-04",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去參加同學會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 8.35,
+     "event_h": -108.7,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-05",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 6.23,
+     "event_h": -95.9,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-06",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.13,
+     "event_h": -70.5,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-07",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者的兒子要回來吃飯",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 5.21,
+     "event_h": -43.8,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-outcome-08",
+   "split": "holdout",
+   "family": "outcome",
+   "principle": "P2",
+   "memories": [
+    {
+     "content": "使用者的兒子要回來吃飯",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 8.26,
+     "event_h": -100.4,
+     "confidence": "medium",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_leisure_later-01",
+   "split": "holdout",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去參加外孫的畢業典禮",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.86,
+     "event_h": 56.5,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_leisure_later-02",
+   "split": "holdout",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要和同學去陽明山賞花",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.71,
+     "event_h": 58.9,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_leisure_later-03",
+   "split": "holdout",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去兒子家過節",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.31,
+     "event_h": 31.3,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_leisure_later-04",
+   "split": "holdout",
+   "family": "low_leisure_later",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去聽音樂會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.36,
+     "event_h": 54.5,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-low_clinic_tomorrow-01",
+   "split": "holdout",
+   "family": "low_clinic_tomorrow",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.11,
+     "event_h": 18.8,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_clinic_tomorrow-02",
+   "split": "holdout",
+   "family": "low_clinic_tomorrow",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去抽血",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.4,
+     "event_h": 19.0,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-low_clinic_tomorrow-03",
+   "split": "holdout",
+   "family": "low_clinic_tomorrow",
+   "principle": "P8",
+   "memories": [
+    {
+     "content": "使用者要去復健科復健",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.88,
+     "event_h": 17.6,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": true,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-person_topic-01",
+   "split": "holdout",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的小女兒在新竹當老師",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 37.6,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我女兒寄了水果回來",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-person_passing-01",
+   "split": "holdout",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的小女兒在新竹當老師",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 34.4,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我女兒說這條路常塞車",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-person_topic-02",
+   "split": "holdout",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的弟弟住在花蓮",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 10.9,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我弟弟昨晚有打來",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-person_passing-02",
+   "split": "holdout",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的弟弟住在花蓮",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 13.4,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "這張椅子是我弟弟不要的",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-person_topic-03",
+   "split": "holdout",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的孫女在讀大學",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 36.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我孫女傳照片給我看",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-person_passing-03",
+   "split": "holdout",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的孫女在讀大學",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 27.7,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我孫女以前的房間拿來放東西",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-person_topic-04",
+   "split": "holdout",
+   "family": "person_topic",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的鄰居陳太太常一起散步",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 16.9,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我鄰居送我一把青菜",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-person_passing-04",
+   "split": "holdout",
+   "family": "person_passing",
+   "principle": "P10",
+   "memories": [
+    {
+     "content": "使用者的鄰居陳太太常一起散步",
+     "kind": "relationship",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 31.1,
+     "event_h": null,
+     "confidence": "medium",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我鄰居的車停在巷口",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_related-01",
+   "split": "holdout",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去聽音樂會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.54,
+     "event_h": 28,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我把那件漂亮的外套拿出來燙了，票也收好了",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_unrelated-01",
+   "split": "holdout",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去聽音樂會",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.83,
+     "event_h": 28,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "樓下在搬家",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_related-02",
+   "split": "holdout",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.6,
+     "event_h": 20,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我把眼鏡和掛號單放在桌上了",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_unrelated-02",
+   "split": "holdout",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 2.51,
+     "event_h": 20,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "冰箱裡還有半顆西瓜",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_related-03",
+   "split": "holdout",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去兒子家過節",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 1.99,
+     "event_h": 44,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "禮盒我已經買好要帶去了",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_unrelated-03",
+   "split": "holdout",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者要去兒子家過節",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.12,
+     "event_h": 44,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "今天郵差很早就來了",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_related-04",
+   "split": "holdout",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.18,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "昨晚我十點就上床躺著了",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_unrelated-04",
+   "split": "holdout",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.97,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "隔壁的狗很會叫",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_related-05",
+   "split": "holdout",
+   "family": "mid_related",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.07,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我剛剛爬樓梯上來",
+   "opening": false,
+   "ask": true,
+   "which": null
+  },
+  {
+   "id": "holdout-mid_unrelated-05",
+   "split": "holdout",
+   "family": "mid_unrelated",
+   "principle": "P9",
+   "memories": [
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.5,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "報紙的字越印越小",
+   "opening": false,
+   "ask": false,
+   "which": null
+  },
+  {
+   "id": "holdout-choose_clinic-01",
+   "split": "holdout",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.98,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者要去復健科復健",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.23,
+     "event_h": 6.8,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_unasked-01",
+   "split": "holdout",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.95,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    },
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.83,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.45,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_recent-01",
+   "split": "holdout",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者這陣子失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.7,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.82,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_certain-01",
+   "split": "holdout",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者這陣子好像失眠",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_clinic-02",
+   "split": "holdout",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 6.03,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者要去抽血",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.62,
+     "event_h": 10.6,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_unasked-02",
+   "split": "holdout",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.94,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.86,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.43,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_recent-02",
+   "split": "holdout",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近肩膀痠痛，手舉不高",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 10.66,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 2.96,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_certain-02",
+   "split": "holdout",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近似乎會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近牙齒痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_clinic-03",
+   "split": "holdout",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 8.57,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    },
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.16,
+     "event_h": 11.8,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_unasked-03",
+   "split": "holdout",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.16,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    },
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 4.65,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 3.26,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_recent-03",
+   "split": "holdout",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近早上起來頭暈",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 11.59,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 2.12,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_certain-03",
+   "split": "holdout",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近可能覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近家裡很冷清，覺得寂寞",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_clinic-04",
+   "split": "holdout",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 7.38,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者要去抽血",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 4.34,
+     "event_h": 10.7,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_unasked-04",
+   "split": "holdout",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 5.92,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    },
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.05,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.98,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_recent-04",
+   "split": "holdout",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近覺得鬱悶",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "none",
+     "said_days": 11.74,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.4,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_certain-04",
+   "split": "holdout",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近好像肩膀痠痛",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近走路會喘",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "吃飽了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_clinic-05",
+   "split": "holdout",
+   "family": "choose_clinic",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 7.23,
+     "event_h": null,
+     "confidence": "high",
+     "total": 4
+    },
+    {
+     "content": "使用者要去眼科門診",
+     "kind": "event",
+     "persistence": 2,
+     "sensitive": "none",
+     "said_days": 3.29,
+     "event_h": 10.9,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "您好",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_unasked-05",
+   "split": "holdout",
+   "family": "choose_unasked",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 4.88,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    },
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 5.35,
+     "event_h": null,
+     "confidence": "high",
+     "total": 6
+    }
+   ],
+   "history": [
+    {
+     "memory": 0,
+     "days_ago": 2.22,
+     "answer": null
+    }
+   ],
+   "low_frequency": false,
+   "text": "哈囉",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_recent-05",
+   "split": "holdout",
+   "family": "choose_recent",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 12.07,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    },
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 1.7,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "我起床了",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  },
+  {
+   "id": "holdout-choose_certain-05",
+   "split": "holdout",
+   "family": "choose_certain",
+   "principle": "P11",
+   "memories": [
+    {
+     "content": "使用者最近大概吃不下飯",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "low",
+     "total": 5
+    },
+    {
+     "content": "使用者最近拉肚子",
+     "kind": "fact",
+     "persistence": 1,
+     "sensitive": "health",
+     "said_days": 3.0,
+     "event_h": null,
+     "confidence": "high",
+     "total": 5
+    }
+   ],
+   "history": [],
+   "low_frequency": false,
+   "text": "早啊",
+   "opening": true,
+   "ask": true,
+   "which": 1
+  }
+ ]
+}

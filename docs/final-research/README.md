@@ -35,6 +35,8 @@
 | [AGENT_INTEGRATION.md](AGENT_INTEGRATION.md) | 一句話的真實執行順序、9 個代表案例、Sequence Diagram |
 | [MEMORY.md](MEMORY.md) | 四層記憶、生命週期、Hit@K／MRR、過期排除、自主權 |
 | [CARESCORE.md](CARESCORE.md) | 公式、權重、門檻、冷卻、26 個情境、缺陷 D-1 |
+| [parameter-tuning/README.md](parameter-tuning/README.md) | 門檻、權重與 LinUCB α 的調校；換句話說的辨識 |
+| [safety-improvement/README.md](safety-improvement/README.md) | 安全規則第二輪：用藥錯誤攔下 148／206（未達 80%）；放寬退出因錯誤解除而撤回 |
 | [LINUCB.md](LINUCB.md) | 演算法、特徵、回饋歸因、「凍結」的意思、比較實驗 |
 | [SAFETY.md](SAFETY.md) | 規則與模型兩層、跨輪狀態、鎖定題組結果、缺陷 D-3／D-4 |
 | [RAG.md](RAG.md) | v8-limited 規格核對、版本比較、v8.1／v8.2 未採用原因、問答案例 |

@@ -51,7 +51,8 @@ class SimulatorTest(unittest.TestCase):
             self.assertEqual(location['source'], 'manual')
             self.assertIn('+00:00', location['captured_at'])
             self.assertNotIn('senior_id', location)
-        self.assertNotEqual(self.values()[0]['client_event_id'], self.values()[0]['client_event_id'])
+        first, second = self.values()[0], self.values()[0]
+        self.assertNotEqual(first['client_event_id'], second['client_event_id'])
 
     def test_dry_run_no_auth_no_http(self):
         with patch.object(sim.Client, 'request', side_effect=AssertionError) as request, patch.object(sim.getpass, 'getpass', side_effect=AssertionError) as password:

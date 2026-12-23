@@ -373,10 +373,10 @@ class ConversationMemoryRuntime:
         )
 
     async def _wait_for_idle(self) -> None:
+        # A cancelled timer ends as cancelled (nothing is extracted); the
+        # shutdown path gathers it with return_exceptions=True.
         try:
             await asyncio.sleep(self.idle_seconds)
-        except asyncio.CancelledError:
-            return
         finally:
             if self._idle_task is asyncio.current_task():
                 self._idle_task = None

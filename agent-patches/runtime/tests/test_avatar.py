@@ -46,7 +46,8 @@ def test_joyvasa_rejects_video_source(tmp_path):
 
 def test_joyvasa_output_paths_are_unique(tmp_path):
     provider = JoyVASAProvider(runtime_root=tmp_path, output_dir=tmp_path)
-    assert provider._next_output_path() != provider._next_output_path()
+    first, second = provider._next_output_path(), provider._next_output_path()
+    assert first != second
 
 
 def test_joyvasa_result_parser():
@@ -89,7 +90,8 @@ def test_cache_key_changes_with_source(tmp_path):
 
 def test_output_paths_are_unique(tmp_path):
     provider = Wav2LipProvider(output_dir=tmp_path)
-    assert provider._next_output_path() != provider._next_output_path()
+    first, second = provider._next_output_path(), provider._next_output_path()
+    assert first != second
 
 
 def test_model_name_follows_checkpoint(tmp_path):

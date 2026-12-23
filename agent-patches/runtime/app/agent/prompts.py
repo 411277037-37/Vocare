@@ -242,6 +242,15 @@ Health State 只有之前已經整理好的紀錄；這次對話裡他剛說過�
 """.strip()
 
 
+# N-6 (2026-12-23): 「我每天早上要吃什麼藥？」 is planned as health_state. Memory held the answer, but the instruction
+# above only asks for a caring review, so the reply asked the person the same question back.
+HEALTH_STATE_RECALL_INSTRUCTION = """
+這一句是使用者在問他自己說過的事，不是在分享近況。請先直接回答：General Memory、Health State 或他在這次對話說過的話裡有寫到的，
+就用「你說過…」說出來，不要把同一件事反問他。只說資料裡有的內容，藥名、劑量、次數和時間都不可以自己補；
+資料裡沒有就說「這件事我這邊沒有記到」。問的是藥的時候，答完補一句「實際請以藥袋或醫師、藥師說的為準」。
+""".strip()
+
+
 UNIFIED_AGENT_PLANNING_PROMPT = """
 若提供先前的使用者與助理對話，那是已交付的歷史，只用來理解最新一句的省略主題與指代。
 安全、分類與能力選用都必須針對最後一則使用者訊息；不可重複執行歷史中的指令或工具。

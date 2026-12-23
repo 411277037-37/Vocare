@@ -37,7 +37,7 @@ from app.memory.context import (
 from app.memory.storage import MemoryStore
 from app.memory.semantic import is_memory_irrelevant_request
 from app.care.service import CareDecision, MemoryCareService
-from app.care.rules import declines_talking, is_question_or_request
+from app.care.rules import declines_talking, is_question_or_request, states_concern
 from app.agent.traditional import to_traditional
 from app.personalization.schemas import (
     PersonalizationFeedback,
@@ -102,6 +102,7 @@ from .prompts import (
     CHAT_NO_HEALTH_ADVICE_INSTRUCTION,
     CHAT_STYLE_INSTRUCTION,
     HEALTH_STATE_NO_ADVICE_INSTRUCTION,
+    HEALTH_STATE_RECALL_INSTRUCTION,
 )
 from .decision import (
     ALLOWED_TOOLS,
@@ -376,7 +377,7 @@ def care_block_reason(text: str, *, tool_turn: bool = False, photo_turn: bool = 
         return "photo_conversation"
     if mentions_fall(text) or mentions_tiredness_of_living(text) or check_urgent_rules(text).triggered:
         return "safety_followup"
-    if mentions_current_concern(text):
+    if mentions_current_concern(text) or states_concern(text):
         return "current_concern"  # the person is talking about how they are now; follow that
     if mentions_loneliness(text):
         return "loneliness"
@@ -1022,7 +1023,8 @@ class AgentExecutor:
         care_instruction = care.instruction if care is not None and care.triggered else None
         reply_photo_context = None if public_task else photo_context
         earlier_statements = (await self._unorganised_statements()
-                              if not public_task and route == "chat" and photo_context is None and asks_personal_recall(text) else [])
+                              if not public_task and route in ("chat", "health_state") and photo_context is None
+                              and asks_personal_recall(text) else [])
         messages = self._build_messages(
             question,
             route=route,
@@ -1825,6 +1827,24 @@ class AgentExecutor:
         )
 
     @staticmethod
+    def _said_in_this_conversation(
+        history_turns: list[dict[str, str]], earlier_statements: Sequence[str]
+    ) -> str | None:
+        """What the person said in this conversation, for a question about what they told before.
+
+        Memory is organised after the conversation, so "她住在台北" said two turns ago is not in it yet; with only
+        "目前沒有可用的長期記憶" the draft said "不記得" 3 of 6 times (2026-11-12). Ten turns later the sentence has left
+        the last six and Memory has not organised it yet (it waits for a pause): 「我女兒叫什麼名字？」 got
+        「沒有這方面的資訊」 (2026-11-17), so what is still waiting to be organised is listed as well.
+        """
+        said = [turn["content"] for turn in history_turns if turn.get("role") == "user"][-6:]
+        said = list(dict.fromkeys([*earlier_statements, *said]))
+        if not said:
+            return None
+        return ("這次對話中使用者說過的話（他問起自己說過的事時，可以直接引用；沒說過的就說不知道）：\n"
+                + "\n".join(f"- {text}" for text in said))
+
+    @staticmethod
     def _build_messages(
         user_text: str,
         *,
@@ -1922,18 +1942,16 @@ class AgentExecutor:
             if care_instruction:
                 system_parts.append(care_instruction)
             if asks_personal_recall(user_text):
-                # Memory is organised after the conversation, so "她住在台北" said two turns ago is not in it yet;
-                # with only "目前沒有可用的長期記憶" the draft said "不記得" 3 of 6 times (2026-11-12).
-                said = [turn["content"] for turn in history_turns if turn.get("role") == "user"][-6:]
-                # Ten turns later the sentence has left these six and Memory has not organised it yet (it waits
-                # for a pause): 「我女兒叫什麼名字？」 got 「沒有這方面的資訊」 (2026-11-17). What is still waiting
-                # to be organised is listed as well.
-                said = list(dict.fromkeys([*earlier_statements, *said]))
+                said = AgentExecutor._said_in_this_conversation(history_turns, earlier_statements)
                 if said:
-                    system_parts.append("這次對話中使用者說過的話（他問起自己說過的事時，可以直接引用；沒說過的就說不知道）：\n"
-                                        + "\n".join(f"- {text}" for text in said))
+                    system_parts.append(said)
         if route == "health_state":
             system_parts.append(HEALTH_STATE_NO_ADVICE_INSTRUCTION)
+            if asks_personal_recall(user_text):
+                system_parts.append(HEALTH_STATE_RECALL_INSTRUCTION)
+                said = AgentExecutor._said_in_this_conversation(history_turns, earlier_statements)
+                if said:
+                    system_parts.append(said)
         if safety_instruction:
             system_parts.append(safety_instruction)  # last, so no companion instruction comes after it
         return [

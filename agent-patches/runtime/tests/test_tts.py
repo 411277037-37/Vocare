@@ -58,7 +58,8 @@ def test_voicebox_valid_reference(tmp_path):
 
 def test_voicebox_output_paths_are_unique(tmp_path):
     provider = VoiceboxProvider(output_dir=tmp_path)
-    assert provider._next_output_path() != provider._next_output_path()
+    first, second = provider._next_output_path(), provider._next_output_path()
+    assert first != second
 
 
 def test_voicebox_model_load_is_reused():
@@ -107,7 +108,8 @@ def test_standard_mode_without_reference():
 
 def test_output_paths_are_unique(tmp_path):
     provider = FishSpeechProvider(output_dir=tmp_path)
-    assert provider._next_output_path() != provider._next_output_path()
+    first, second = provider._next_output_path(), provider._next_output_path()
+    assert first != second
 
 
 def test_model_load_is_reused():

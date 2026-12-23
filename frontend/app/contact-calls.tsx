@@ -90,7 +90,7 @@ export function ContactEditor({ session, seniorId, contact, onSaved, onCancel }:
     <label><input type="checkbox" checked={draft.is_favorite} onChange={e => setDraft({ ...draft, is_favorite: e.target.checked })} />常用聯絡人</label>
     <label><input type="checkbox" checked={draft.is_emergency_contact} onChange={e => setDraft({ ...draft, is_emergency_contact: e.target.checked })} />緊急聯絡人（一般聯絡人，非 119）</label>
     {error && <p role="alert">{error}</p>}
-    <button className="primary-wide" disabled={busy}>儲存聯絡人</button><button type="button" className="secondary-wide" disabled={busy} onClick={onCancel}>取消</button>
+    <button type="submit" className="primary-wide" disabled={busy}>儲存聯絡人</button><button type="button" className="secondary-wide" disabled={busy} onClick={onCancel}>取消</button>
   </form>;
 }
 

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { access } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import test from 'node:test';
 import { Window } from 'happy-dom';
 import { clientModuleUrl } from './client-modules.mjs';
@@ -27,7 +27,16 @@ test('the current voice is the default, a choice is remembered and anything else
 });
 
 test('every voice has its own sample greeting', async () => {
-  for (const voice of OFFERED) await access(new URL(`../public${voices.replyVoiceSampleUrl(voice)}`, import.meta.url));
+  const sampleUrls = new Set();
+  for (const voice of OFFERED) {
+    const sampleUrl = voices.replyVoiceSampleUrl(voice);
+    assert.equal(sampleUrl, `/voice-samples/${voice}.m4a`);
+    sampleUrls.add(sampleUrl);
+    const info = await stat(new URL(`../public${sampleUrl}`, import.meta.url));
+    assert.equal(info.isFile(), true, `${sampleUrl} should be a file`);
+    assert.ok(info.size > 0, `${sampleUrl} should be non-empty`);
+  }
+  assert.equal(sampleUrls.size, OFFERED.length);
 });
 
 test('the settings card lists the seven voices, plays a sample and keeps the chosen one', async () => {

@@ -7,7 +7,7 @@ from typing import Any, TypeVar
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import Date, cast, delete, func, select
+from sqlalchemy import Date, and_, cast, delete, func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
@@ -291,15 +291,35 @@ class VoCareService:
         permission: str | None = None,
         resource_type: str | None = None,
         resource_identifier: str | None = None,
-    ) -> None:
+    ) -> SeniorFamilyLink | None:
+        """Raise unless the user may act on this senior; return a family user's link.
+
+        The senior and the family link are read in one query, and the loaded
+        link is returned so callers need not read it again.
+        """
         denial: str | None = None
+        link: SeniorFamilyLink | None = None
         with transaction(self.session_factory) as session:
-            self._require(session, Senior, senior_id)
             if user.role == "senior":
+                if session.scalar(select(Senior.id).where(Senior.id == senior_id)) is None:
+                    raise NotFoundError("找不到指定的長者資料")
                 if user.profile_id != senior_id:
                     denial = "無權查看或操作其他長者資料"
             else:
-                link = session.get(SeniorFamilyLink, (senior_id, user.profile_id))
+                row = session.execute(
+                    select(Senior.id, SeniorFamilyLink)
+                    .outerjoin(
+                        SeniorFamilyLink,
+                        and_(
+                            SeniorFamilyLink.senior_id == Senior.id,
+                            SeniorFamilyLink.family_member_id == user.profile_id,
+                        ),
+                    )
+                    .where(Senior.id == senior_id)
+                ).one_or_none()
+                if row is None:
+                    raise NotFoundError("找不到指定的長者資料")
+                link = row[1]
                 if link is None:
                     denial = "這個帳號未與該長者綁定"
                 elif permission is not None:
@@ -319,6 +339,7 @@ class VoCareService:
                 )
         if denial:
             raise AuthorizationError(denial)
+        return link
 
     def authorize_family_link(self, user: AuthUser, senior_id: int) -> None:
         if user.role != "senior" or user.profile_id != senior_id:
@@ -751,8 +772,7 @@ class VoCareService:
             byteorder="big",
             signed=True,
         )
-        session.execute(select(func.pg_advisory_xact_lock(advisory_key)))
-        recent = session.scalar(
+        recent_entry = (
             select(DataAccessLog.id)
             .where(
                 DataAccessLog.senior_id == senior_id,
@@ -765,7 +785,12 @@ class VoCareService:
             )
             .limit(1)
         )
-        if recent is None:
+        # Most views repeat within the window: skip the lock when an entry
+        # already exists. The lock only has to serialize new inserts.
+        if session.scalar(recent_entry) is not None:
+            return
+        session.execute(select(func.pg_advisory_xact_lock(advisory_key)))
+        if session.scalar(recent_entry) is None:
             session.add(
                 DataAccessLog(
                     senior_id=senior_id,
@@ -1746,19 +1771,26 @@ class VoCareService:
                 session.flush()
             return model_dict(message)
 
-    def summary_visibility(self, user: AuthUser, senior_id: int) -> dict[str, bool]:
+    def summary_visibility(
+        self, user: AuthUser, senior_id: int, link: SeniorFamilyLink | None = None
+    ) -> dict[str, bool]:
+        """Which summary sections the user may see.
+
+        Pass the link authorize_senior_access returned to skip reading it again.
+        """
         if user.role == "senior":
             return {key: True for key in ("health", "schedule", "life_status", "safety", "alerts", "messages")}
-        with transaction(self.session_factory) as session:
-            link = self._require_link(session, senior_id, user.profile_id)
-            return {
-                "health": link.can_view_health,
-                "schedule": link.can_view_schedule,
-                "life_status": link.can_view_life_status,
-                "safety": link.can_view_safety_status,
-                "alerts": link.can_receive_alerts,
-                "messages": link.can_use_messages,
-            }
+        if link is None or (link.senior_id, link.family_member_id) != (senior_id, user.profile_id):
+            with transaction(self.session_factory) as session:
+                link = self._require_link(session, senior_id, user.profile_id)
+        return {
+            "health": link.can_view_health,
+            "schedule": link.can_view_schedule,
+            "life_status": link.can_view_life_status,
+            "safety": link.can_view_safety_status,
+            "alerts": link.can_receive_alerts,
+            "messages": link.can_use_messages,
+        }
 
     @staticmethod
     def _availability(available: bool, has_data: bool = False) -> dict[str, Any]:

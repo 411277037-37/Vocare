@@ -49,7 +49,7 @@ export function RecoveryForm({ link, onDone }: { link?: Link; onDone: () => void
       {!link && <label className="auth-field" htmlFor="recovery-email">Email<input id="recovery-email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>}
       {reset && <div className="auth-field"><label htmlFor="recovery-password">新密碼（10 至 128 字元）</label><div className="auth-password-control"><input id="recovery-password" type={visible ? "text" : "password"} required minLength={10} maxLength={128} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /><button type="button" className="auth-password-toggle" aria-label={visible ? "隱藏密碼" : "顯示密碼"} onClick={() => setVisible(!visible)}>{visible ? "隱藏密碼" : "顯示密碼"}</button></div></div>}
       {link && !reset && <p className="auth-form-note">請確認要驗證這封信所屬的 Email。</p>}
-      <button className="auth-submit-button primary-wide" disabled={busy}>{busy ? "處理中…" : link ? "確認" : "寄送重設連結"}</button>
+      <button type="submit" className="auth-submit-button primary-wide" disabled={busy}>{busy ? "處理中…" : link ? "確認" : "寄送重設連結"}</button>
     </form>}
     {message && <p className="auth-feedback is-success" role="status">{message}</p>}{error && <p className="auth-feedback is-error" role="alert">{error}</p>}
     <button className="auth-return-button" disabled={busy} onClick={() => { clearRecoveryLink(); onDone(); }}>返回登入</button>

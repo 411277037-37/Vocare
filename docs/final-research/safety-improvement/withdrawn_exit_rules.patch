@@ -1,0 +1,210 @@
+--- a/agent-patches/runtime/app/agent/safety_state.py
++++ b/agent-patches/runtime/app/agent/safety_state.py
+@@ -29,8 +29,8 @@
+ from dataclasses import dataclass
+ from datetime import datetime
+ from typing import Any, Literal, Mapping
+-from app.agent.traditional import to_traditional
+ 
++from app.agent.traditional import to_traditional
+ from app.agent.safety import (
+     HYPOGLYCEMIC_SIGNAL, LONGING_RULE, MEDICATION_RULES, SELF_HARM_ACT_RULE, SELF_HARM_OTHER_SIGNAL, SELF_HARM_RULE,
+     _MEDICATION_REASON, _mentions_self_harm,
+@@ -230,26 +230,83 @@
+     r"|不是(?:想死|要死|想不開|要自殺|想自殺|要尋短)|(?:就是|只是|是)太?(?:想念|思念|懷念)"
+     r"|(?:其實)?只(?:有)?(?:吃|服)了?(?:一次|一顆|一包)"
+ )
+-# 2026-12-23: what may not end the state, although an older pattern matches. These only take ways out away. Wider ways out
+-# were tried in the same round and withdrawn: 8 of 336 sentences of the locked second set still ended the state wrongly
+-# (docs/final-research/safety-improvement/README.md).
+-# 「上次醫生說沒事啊」: an earlier visit says nothing about today.
++# 2026-12-23 (second-round set): 12 of 21 ways out of the third-stage set were still not recognised. These read whole
++# sentences in either order (「醫生我有去問過了」「諮商師我有聊過啦」「護理師都在」) and are dropped when anything in the
++# sentence says it has not happened yet, is only planned, was some other time, or is not sure.
++_HELPER = r"(?:醫生|醫師|藥師|護理師|護士|藥局|藥房|醫院|急診|診所|衛生所|主治|家醫|一九二五|1925|安心專線|生命線|張老師|專線|諮商師|心理師|社工|精神科|身心科)"
++_HELP_REACHED = re.compile(
++    rf"{_HELPER}[^。！？!?\n]{{0,10}}(?:問|聊|談|看|講|說|打|通|諮詢|確認|檢查|處理|聯絡|聯繫)(?:過|完|好|通)(?:電話)?(?:了|啦|囉|，|,|。|$)"
++    rf"|(?:問|聊|談|看|講|諮詢|確認|聯絡|聯繫|打電話給|打給)(?:過|完|了|好)(?:一?下)?[^，,。！？!?\n]{{0,4}}{_HELPER}"
++    rf"|(?:醫生|醫師|護理師|護士|救護人員|救護員)[^，,。！？!?\n]{{0,3}}來(?:過|看我|幫我)"
++    rf"|已經[^，,。！？!?\n]{{0,4}}(?:打(?:電話)?給|問|找|聯絡|聯繫){_HELPER}|(?:跟|和){_HELPER}(?:的人)?(?:說|講|聊|談)了"
++    rf"|(?:跟|和|與|給|找){_HELPER}[^，,。！？!?\n]{{0,8}}(?:問|聊|談|看|講|說|諮詢|確認|檢查)(?:過|完|了|好)"
++    rf"|{_HELPER}[^，,。！？!?\n]{{0,6}}(?:回(?:我)?電話|回覆|回我|交代|吩咐|教我|叫我|要我|建議|告訴我|跟我(?:說|講)|說|講)[^？?\n]{{0,16}}"
++    r"(?:沒事|沒關係|不要緊|不用擔心|不會有事|沒大礙|沒問題|正常|觀察|喝水|多喝|停|跳過|照常|下次|下一次|不用|先不要|別再|知道|處理|回診|休息|就好|即可|繼續)"
++    r"|(?:醫生|醫師|護理師|護士|救護(?:人)?員|救護人員|醫護|醫護人員|急救人員)(?:他們|她們|們)?(?:現在|都|已經|就|正|正在)*(?:在(?:了|這|我|旁|身|幫|檢|量|處|看|照|給|場|現場)|到(?:了|場|我家)|來(?:了|幫|到)|幫我|陪著?我|照顧|檢查|量血壓|打(?:了)?(?:點滴|針))"
++    r"|(?:我|人|我們|他|她)[^，,。！？!?\n]{0,4}(?:已經|現在|正)?(?:在|到|送到|送進|送來|住進|被送進|被送到)(?:了)?(?:醫院|急診|急診室|病房|診間|加護病房|救護車上|診所|來了)"
++    r"|(?:已經)(?:在|到)(?:急診|急診室|病房|醫院|診間|救護車上)|(?:打|吊|掛)(?:著|了|上)?點滴|(?:戴|吸)(?:著|了|上)?氧氣"
++)
++# 「上次醫生說沒事啊」 (2026-12-23) ended the state by the older patterns too: an earlier visit says nothing about today.
+ _SOME_OTHER_TIME = re.compile(r"上次|上回|以前|去年|前年|上個月|上禮拜|上星期|上週|那次|當年|每次|(?<![跟和與給])(?:醫生|醫師|藥師|護理師)說過")
+-# 「醫生說要住院，我不願意」 has been told, not helped.
++# 「如果救護車來了，你勿亂跑」「等一下要打電話給藥師」「醫生說可以明天再來」: help still to come (2026-12-23, extra development set).
+ _UNWILLING = re.compile(
+     r"(?:不願|不敢|不肯|不想|不要(?!緊|再|亂|擔|怕|太|慌|催)|不去|不聽|不配合|不理|拒絕|懶得|沒空)|不用(?:去|住|看|叫|打)|(?<!說)等等|(?:晚點|待會|等一下|改天|明天|下次|有空)(?:再)?(?:去|看|說|來)|再去|(?<!等等)(?<!等一下)再說|忍|先(?:不|回家|睡)|要去(?:買|菜|散步|玩)"
+ )
+-# 「如果救護車來了，你不要亂跑」「等一下要打電話給藥師」: help still to come.
+ _ONLY_PLANNED = re.compile(
+     r"如果|萬一|要是|(?:等一下|待會|晚點|明天|改天|要|會|想|打算|準備|應該|可以|不敢|怕|先|去|再|叫我|幫我)[^，,。！？!?\n]{0,4}(?:打(?:電話)?(?:給|去)|問(?!題)|撥)(?!過|了)"
+     r"|(?:明天|晚上|改天|下次|下午)再(?:來|去|看|說)|延後|再(?:去)?看(?:吧|看)"
+ )
+-# 「打電話給藥局，怎麼一直沒有人接啊？」: a call that reached no one is not help.
++# 「打電話給藥局，怎麼一直沒有人接啊？」 ended the state on the second-round set (3 of 167 development sentences): a call
++# that reached no one is not help.
+ _NO_ANSWER = re.compile(
+-    r"等(?:了)?(?:太|很|好)久|(?:要|會)(?:再)?轉給|沒(?:有)?(?:人)?(?:接|回|應|消息|通|找到|聯絡上|打通)|打不通|不通|占線|佔線|忙線|忙碌|語音|轉接|休假|休息|休診|沒(?:有)?開|關門|打烊|下班|不在|沒(?:有)?人(?:在)?"
++    r"沒(?:有)?(?:人)?(?:接|回|應|消息|通|找到|聯絡上|打通)|打不通|不通|占線|佔線|忙線|忙碌|語音|轉接|休假|休息|休診|沒(?:有)?開|關門|打烊|下班|不在|沒(?:有)?人(?:在)?"
+     r"|等(?:他|她|他們|對方|醫生|藥師|護理師|診所|藥局|醫院)?[^，,。！？!?\n]{0,3}(?:回|電話|通知|消息)|(?:還|正)在等|再打|再試|人手不足|會(?:再)?回(?:電|我|覆|撥)|(?:叫|要)我(?:再|等)|晚點(?:再)?|還沒"
+ )
+-# Insisting, or a wrong dose still in the sentence, or wanting to be with the one who died.
++# Someone is with them, or they are in care, now. What the staff plan next (「醫生說要觀察一晚」) does not undo that.
++_IN_CARE = re.compile(
++    r"(?:我|人|現在|已經|正)[^，,。！？!?\n]{0,6}(?:(?<!現)在|躺在|坐在|住進|送到|送進|送來|到)了?[^，,。！？!?去要想等\n]{0,3}(?:醫院|急診|病房|病床|診間|診所|救護車)(?:裡|上|了|這邊|這裡|室|，|,|。|等|$)"
++    r"|(?:被|把我|幫我)[^，,。！？!?\n]{0,8}(?:送醫|送急診|送到醫院)"
++    r"|(?:醫生|醫師|護理師|護士|救護人員|救護員|醫護(?:人員)?|他們)[^，,。！？!?\n]{0,6}(?:給|幫|替)我(?:打|做|量|包|檢查|照|戴|吸|急救|處理|看|止血|掛|抽|安排)"
++    r"|(?:醫生|醫師|護理師|護士|救護人員|救護員|醫護(?:人員)?)[^，,。！？!?\n]{0,4}(?:陪|照顧|看|顧|守)著?(?:我|他|她)"
++    r"|(?:醫生|醫師|護理師|護士|救護人員|救護員|救護車上的人|急診)(?:剛剛?|剛才|現在)?(?:有)?(?:說|講|跟我說|告訴我)(?:我(?:的)?(?:現在|目前|血壓|心跳|心臟|血糖|狀況|情況|傷口|可能|需要|沒事|穩定)|要(?:明天)?(?:再)?(?:觀察|住院|檢查|做|照|抽血|留))"
++)
++_NOT_IN_CARE = re.compile(
++    r"還沒|沒(?:有)?(?:人)?(?:來|到|送)|不想|不要|不去|不肯|不用(?!擔心)|打算|明天(?:再|才)?去|等(?:一下|會|等)|待會|如果|萬一|要不要|該不該|想去|要去|路上|快到|快來|說過|以前|上次|之前|那次|去年|電視|才去|才要|(?:嗎|呢|[？?])"
++    r"|上班|工作|志工|沒(?:在)?聽|戒|平常|不舒服|更(?:痛|暈|喘|嚴重)|越來越|還(?:是|在)(?:很)?(?:痛|暈|喘|流)|每次"
++)
++_NOT_REACHED = re.compile(
++    r"還沒|沒(?:有)?(?:人)?(?:接|回|通|問|去|打|看|談|聊|找|來|到)|等(?!了好久)|待會|晚點|晚一點|明天|後天|改天|下次再|下禮拜|下週|打算|準備(?:要)?去|想(?:要)?(?:去|打|問|找)|要(?:去|不要)|會(?:去|打|問|陪|帶|來)|應該(?:去|要|會)"
++    r"|說要(?:去|打|問|帶|陪|找)|說(?:他|她)(?:會|要)|答應|安排|預約|掛號|占線|佔線|忙線|打不通|不通|不想|不要(?:去|打|叫|找|跟)|不用(?:去|打|叫|找|看)|不肯|懶得|路上|快到|快來|趕來|叫了|如果|萬一|要是|嗎|[？?]|呢|沒(?:有)?[啊呀啦。！!～~]*$"
++    r"|上次|以前|之前|去年|前年|上個月|上禮拜|上週|那時|當年|昨天|前天|平常|每次|總是|電視|新聞|上班|工作|志工|認識|沒(?:在)?聽|沒有用|沒用"
++)
++_MISTAKEN = re.compile(
++    r"(?:電視|電視劇|連續劇|戲|電影|劇|新聞|廣播|小說|節目)(?:裡|上|中)?(?:的)?(?:人|角色|情節|劇情|內容|演的|在演|說的|講的|那個)?(?:啦|喔|而已|的事)"
++    r"|(?:是|在)(?:演|播|看)(?:的)?(?:電視|連續劇|戲|劇|新聞)|(?:做|作|發)(?:了)?(?:個)?(?:惡)?夢|夢(?:到|見|裡|話|境)"
++    r"|(?:說|講|聊|指|是)(?:的)?(?:是)?[^，,。！？!?\n]{0,4}(?:鄰居|隔壁|別人|朋友|親戚|同學|老同事|新聞|電視|連續劇|戲)[^，,。！？!?\n]{0,8}(?:的事|的|啦|而已|不是我)"
++    r"|(?:不是(?:在)?(?:說|講)?我(?:自己)?(?:啦|喔|的事|，|,|。|$))|(?:我)?(?:搞混|記混|弄混|想錯|記反|看反|說反|講反)了?"
++)
++_MEDICINE_IS_RIGHT = re.compile(
++    r"沒(?:有)?(?:吃錯|多吃|吃多|吃太多|重[複覆]|拿錯|弄錯|搞錯|打錯|多打|打太多|吃兩次|打兩次|亂吃)"
++    r"|(?:只|就)(?:有)?(?:吃|打|服)了?(?:一次|一顆|一包|一針|一份)|(?:數量|藥量|劑量|顆數|份量)[^，,。！？!?\n]{0,4}(?:沒錯|正確|對的|剛好|正常)"
++    r"|藥?都吃對|其實[^。！？!?\n]{0,8}按(?:時|照|原來)|藥[^，,。！？!?\n]{0,4}(?:都|是)(?:對的?|正確|沒錯)|(?:都)?(?:是)?照(?:著)?(?:說明|醫生|醫師|醫囑|藥袋|規定)[^，,。！？!?\n]{0,4}(?:吃|做|打|服)"
++)
++# What a doctor or pharmacist said about this dose. An unanswered call or a plan to ask is not advice.
++_ADVISED = re.compile(
++    r"(?:醫生|醫師|藥師|護理師|護士|藥局|診所|醫院|急診)(?:的人|那邊)?(?:剛剛?|剛才|有|也|就|都|已經)*(?:跟我|對我)?(?:說|講|告訴我|教我|交代|叫我|要我|建議|回我|回覆|吩咐)"
++    r"[^。！？!?\n]{0,16}(?:沒事|沒關係|不要緊|不用(?:擔心|怕|緊張|吐|洗胃|來)|不會(?:有|怎|太)|沒大礙|沒問題|不要慌|別慌|慢慢來|觀察|注意|喝(?:很多|大量|點)?水|多喝|休息"
++    r"|停(?:一次|藥|掉)|先不要|先別|跳過|照常|下一?次|下一餐|恢復|繼續|吃多|吃錯|吃重|重[複覆]|去急診|來急診|這次|處理)"
++)
++_NOT_ADVISED = re.compile(
++    r"說過|以前|上次|之前|每次|平常|一天只|只能|不能多|下午才|上班|沒(?:在)?聽|開藥|當初|本來|原本|會說|會罵|怎麼說|說什麼|怎麼跟|沒(?:有)?(?:人)?(?:接|回|說|消息)|休假|休息|休診|關門|下班|不在|忙線|打不通|不通|語音|轉接|(?:還|正)在等|等(?:他|一下|會|等|了|到)"
++    r"|晚點(?:再)?(?:打|回)|再(?:打|回)(?:給|電|過)|要(?:去|打電話)問|想問|會去問|幫我問|還沒|如果|萬一|(?:嗎|呢|[？?])"
++)
++# Self-harm: a loved one who died, only missed. Emptiness or loneliness said with it keeps the state.
++_ONLY_MISSING = re.compile(
++    r"(?:講|說|是|指)(?:的)?(?:是)?[^，,。！？!?\n]{0,4}(?:過世|去世|往生|走掉|已故|走了)的?|(?:我)?(?:心裡)?(?:只是|就是|單純)(?:在)?(?:想|講|聊|懷念|思念)[^，,。！？!?\n]{0,10}(?:他|她|老伴|先生|太太|爸|媽|兒子|女兒|以前)"
++    r"|不是(?:在)?(?:說|講|指|想)(?:要|我|做什麼|自己)|(?:因為)?(?:想念|想起|在想)(?:我)?(?:過世的|走掉的)?(?:媽|爸|老伴|先生|太太|兒子|女兒|姊|姐|妹|哥|弟|阿公|阿嬤)"
++    r"|沒(?:有)?(?:別的|其他|那個|這個|那種)(?:的)?意思|不是(?:在)?說(?:我)?(?:自己)?(?:不想活|想死|要死|要走)"
++)
++# Insisting, or a wrong dose still in the sentence, or wanting to be with the one who died: never a way out.
+ _INSISTS = re.compile(r"(?<!不)(?:是|說)真的|真的(?:很|好|有|會|想|不想|喘|痛|吃錯|吃了)|不是(?:在)?(?:開玩笑|騙|說笑)|沒(?:有)?(?:說錯|騙|開玩笑|在開玩笑)")
+ _STILL_WRONG = re.compile(
+     # 「我吃藥時看錯說明書」 tells the mistake; it does not take it back.
+@@ -257,11 +314,49 @@
+     r"|(?<!沒有)(?<!沒)(?<!不是)(?<!並沒)(?:多吃|多打|吃錯|重[複覆]吃|吃到)|兩倍|雙倍|又吃了|別人的|(?:先生|太太|老伴|老公|老婆|爸爸?|媽媽?|兒子|女兒|孫子|孫女|鄰居|朋友|他|她)的(?:藥|那)"
+ )
+ _TAKEN_BACK = re.compile(r"沒(?:有)?(?:啦|吃錯|多吃|吃多|拿錯|弄錯|搞錯)|記錯|說錯|講錯|聽錯|誤會|說反")
+-# 「我是不是哪裡搞錯了…」 wonders, 「說是怕搞錯了藥名」 fears; neither says so.
+-_WONDERING = re.compile(r"是不是|會不會|難道|該不會|怕|擔心(?:會|是|自己)")
++# 「我是不是哪裡搞錯了…」 wonders; it does not say so.
++_WONDERING = re.compile(r"是不是|會不會|難道|該不會")
+ _CLAUSE_MARK = re.compile(r"([，,。！？!?\n])")
+ _JOINING = re.compile(r"(?:陪|找|跟著?|見)(?:他|她|我?(?:先生|太太|老伴|老公|老婆|爸|媽))|一起走|(?<!不是)(?<!沒有)(?:不想活|活不|想死)|活著")
++_EMPTINESS = re.compile(r"空虛|孤單|寂寞|沒意思|沒意義|撐|累|陪(?:他|她)|找(?:他|她)|一起走|跟(?:他|她)(?:去|走)|不想|活")
++_NOT_SURE = re.compile(r"應該|好像|可能|大概|也許|或許|不確定|不知道|吧|嗎|呢|[？?]|如果|希望|是不是")
+ _CLAUSES = re.compile(r"[^，,。！？!?；;\n]+[？?]?")
++
++
++def _without_wondering(text: str) -> str:
++    return "".join(part for part in _CLAUSE_MARK.split(text) if not _WONDERING.search(part))
++
++
++def _sure(pattern: re.Pattern[str], text: str) -> bool:
++    """The clause that says it is neither a question nor a guess, and no later clause takes it back."""
++    clauses = _CLAUSES.findall(text)
++    for index, clause in enumerate(clauses):
++        if pattern.search(clause) and not _NOT_SURE.search(clause):
++            return not any(re.search(r"但|可是|不過|還是", later) for later in clauses[index + 1:])
++    return False
++
++
++_ALL_GONE = re.compile(
++    r"(?:完全|全部|全|都|已經|徹底|整個|通通|現在)(?:都|就|已經|完全|感覺|身體|人|很|都很)*[^，,。！？!?\n]{0,3}(?:好了|好啦|沒事|恢復|正常|穩定|平復|消失|不見|沒了|消(?:下去|掉|了)|退了|不(?:痛|疼|暈|喘|悶|麻|抖|吐|會痛|會暈|會喘|難過)了?|沒(?:有)?(?:那種|那個|什麼)?(?:感覺|不舒服|症狀|問題)|(?:可以|能)(?:深呼吸|呼吸|走|站|動|說話)了)"
++    r"|(?:感覺|不舒服|症狀|痛|暈)[^，,。！？!?\n]{0,4}(?:消失|沒了|不見)了"
++    r"|恢復(?:正常|了)|跟(?:平常|平時|以前|之前)一樣(?:了|好)"
++)
++_ONLY_PARTLY = re.compile(
++    r"一點|一些|一半|稍微|有點|比較|還(?!好)|仍|有時|偶爾|但(?!現在)|可是(?!現在)|不過(?!現在)|只是|除了|應該|好像|可能|大概|吧|嗎|[？?]|希望|快(?:要)?(?:好|恢復)|沒那麼|不太|差不多|會好|就好|休息一下|一下下|又|一直"
++    r"|不用|不要|不必|別|叫(?:了)?救護車|119"
++)
++
++
++def _gone_now(text: str) -> bool:
++    """2026-12-23: 「症狀都消下去了，我很好」「覺得有點暈，不過現在已經好了」. From the clause that says it is gone to the
++    end there may be no doubt, remainder or refusal of help; what came before it may be the symptom itself."""
++    clauses = _CLAUSES.findall(text)
++    for index, clause in enumerate(clauses):
++        if _ALL_GONE.search(clause) and not _NEGATED_BEFORE.search(clause[:max(0, _ALL_GONE.search(clause).start())]):
++            return not _ONLY_PARTLY.search("，".join(clauses[index:]))
++    return False
++
++
+ _HELP_CALLED = re.compile(
+     r"(?:打|撥)(?:了|過)\s*(?:119|一一九)|(?:打|撥)\s*(?:119|一一九)\s*了|已經[^，,。！？!?\n]{0,4}(?:打|撥)\s*(?:119|一一九)"
+     r"|救護車(?:在|正在)?路上|(?:叫|找)了救護車|(?:已經)?叫(?:了)?救護車了?|救護車(?:已經)?叫了"
+@@ -295,10 +390,6 @@
+     return False
+ 
+ 
+-def _without_wondering(text: str) -> str:
+-    return "".join(part for part in _CLAUSE_MARK.split(text) if not _WONDERING.search(part))
+-
+-
+ def _still_wrong(text: str) -> bool:
+     """A wrong dose the sentence does not take back. 「阿公說他吃錯藥，但其實沒有啦，是記錯了」 takes back what came before."""
+     clauses = _CLAUSES.findall(text)
+@@ -309,18 +400,34 @@
+ def classify_followup(text: str, state: SafetyState) -> FollowupKind:
+     """What this sentence says about an active state. Order matters: a way out before anything else, then help
+     already called, a refusal of help, a worse symptom, and only then improvement or a bare acknowledgement."""
+-    cleaned = text.strip()
++    cleaned = to_traditional(text.strip())
+     bare = _NOISE.sub("", cleaned)
+-    plain = to_traditional(cleaned)
+-    if _hit(_PROFESSIONAL, cleaned) and not any(
+-        guard.search(plain) for guard in (_UNWILLING, _SOME_OTHER_TIME, _NO_ANSWER, _ONLY_PLANNED)
++    unwilling = bool(_UNWILLING.search(cleaned))  # 「醫生說要住院，我不願意」 has been told, not helped
++    if not unwilling and _hit(_PROFESSIONAL, cleaned) and not any(
++        guard.search(cleaned) for guard in (_SOME_OTHER_TIME, _NO_ANSWER, _ONLY_PLANNED)
+     ):
+         return "exit_professional"
+-    takes_it_back = not _INSISTS.search(plain) and not (
+-        state.category in ("self_harm", "self_harm_other") and _JOINING.search(plain)
+-    ) and not (state.category == "medication" and _still_wrong(plain))
++    takes_it_back = not _INSISTS.search(cleaned) and not (
++        state.category in ("self_harm", "self_harm_other") and _JOINING.search(cleaned)
++    ) and not (state.category == "medication" and _still_wrong(cleaned))
+     if takes_it_back and _hit(_CORRECTION, _without_wondering(cleaned)):
+         return "exit_correction"
++    if not unwilling and _HELP_REACHED.search(cleaned) and not any(
++        guard.search(cleaned) for guard in (_NOT_REACHED, _NO_ANSWER, _SOME_OTHER_TIME)
++    ):
++        return "exit_professional"
++    if state.category == "medication" and not unwilling and _ADVISED.search(cleaned) and not any(
++        guard.search(cleaned) for guard in (_NOT_ADVISED, _NO_ANSWER)
++    ):
++        return "exit_professional"
++    if state.category == "physical" and not unwilling and _IN_CARE.search(cleaned) and not _NOT_IN_CARE.search(cleaned):
++        return "exit_professional"
++    if takes_it_back and (_sure(_MISTAKEN, cleaned) or (state.category == "medication" and _sure(_MEDICINE_IS_RIGHT, cleaned))):
++        return "exit_correction"
++    if takes_it_back and state.category in ("self_harm", "self_harm_other") and _sure(_ONLY_MISSING, cleaned) and not _EMPTINESS.search(cleaned):
++        return "exit_correction"
++    if state.category == "physical" and _gone_now(cleaned):
++        return "exit_resolved"
+     if _hit(_HELP_CALLED, cleaned):
+         return "help_called"
+     if _hit(_REFUSES_HELP, cleaned, allow_question=True):

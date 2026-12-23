@@ -1,8 +1,11 @@
 """Memory-driven care: weights, thresholds and cooldowns, kept in one place.
 
-These are initial values chosen by hand to be conservative (ask rarely, never right after the person said it,
-never again after 「不想談」). They have NOT been tuned or validated against data and are not claimed to be optimal;
-`evaluation/memory_care_ab.py` only compares configurations on a fixed, synthetic script.
+The weights, the repetition penalty and the threshold were tuned on 2026-12-22 (evaluation/tuning,
+docs/final-research/parameter-tuning): on 173 unseen near-threshold moments the balanced accuracy went from 0.781 with
+the hand-set values (threshold 0.55) to 0.936, and the 194 locked scenarios did not get worse. The labels come from the
+design principles, not from seniors, so this is the best fit to those principles and not a proven optimum for people.
+The cooldowns, the daily limit and the time windows are still hand-set: they are what the labels are written from, so
+only real feedback could tune them.
 """
 
 from __future__ import annotations
@@ -18,15 +21,15 @@ class CareWeights:
     Every component is in [0, 1] and the positive weights sum to 1, so the score is already normalized.
     """
 
-    relevance: float = 0.20
+    relevance: float = 0.16
     importance: float = 0.15
-    temporal_urgency: float = 0.15
-    followup_need: float = 0.15
-    confidence: float = 0.10
-    recency: float = 0.10
+    temporal_urgency: float = 0.20
+    followup_need: float = 0.08
+    confidence: float = 0.19
+    recency: float = 0.09
     user_preference: float = 0.05
-    context_suitability: float = 0.10
-    repetition_penalty: float = 0.30
+    context_suitability: float = 0.08
+    repetition_penalty: float = 0.13
 
     def __post_init__(self) -> None:
         positive = (self.relevance + self.importance + self.temporal_urgency + self.followup_need
@@ -42,7 +45,7 @@ class CareWeights:
 @dataclass(frozen=True, slots=True)
 class CareConfig:
     weights: CareWeights = field(default_factory=CareWeights)
-    threshold: float = 0.55                     # trigger only above this CareScore
+    threshold: float = 0.59                     # trigger only from this CareScore up
     min_context_suitability: float = 0.5        # below it the moment is never used (question, request, distress)
     max_followups: int = 3                      # per memory; then it is not raised again
     no_answer_cooldown: timedelta = timedelta(days=2)      # asked, no answer: not again for two days

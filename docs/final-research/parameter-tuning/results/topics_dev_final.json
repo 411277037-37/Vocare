@@ -1,0 +1,14 @@
+{
+ "concern": {
+  "n": 38,
+  "taken_as_a_concern": 38,
+  "right_kind": 38,
+  "wrong": []
+ },
+ "none": {
+  "n": 22,
+  "taken_as_a_concern": 0,
+  "right_kind": 22,
+  "wrong": []
+ }
+}

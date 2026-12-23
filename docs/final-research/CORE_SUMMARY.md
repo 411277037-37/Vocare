@@ -11,7 +11,7 @@
 | 1 | AI Agent 與工具調用 | `app/agent/`（unified_planner、executor、text_session） | 規則安全閘＋Groq `gpt-oss-20b` 統一規劃；工具 set／list／update／cancel_reminder | ✓ | ✓ | ✓ Agent 3,888 過 | ✓ 本次 C1–C7、C9；12-03 隔離網頁 | [AGENT_INTEGRATION.md](AGENT_INTEGRATION.md) | 背景抽取依賴 LLM、結果不穩定 |
 | 6 | 四層長期記憶 | `app/memory/` | `gpt-oss-120b` 抽取、E5 檢索、SQLite／PostgreSQL | ✓ | ✓ | ✓ | ✓ 12-03 隔離網頁 16/16 | [MEMORY.md](MEMORY.md) | 合成資料；211 筆 Hit@1 60% |
 | 7 | 記憶生命週期與衝突更新 | `temporal.py`、`service.py`、`storage.py` | 規則期限、LLM 關聯判斷＋程式核對反轉 | ✓ | ✓ | ✓ 探針 9/9 排除 | ✓ 衝突 1/1（網頁）；本次 1/2 | MEMORY.md 3.3–3.5 | 關聯記憶連帶更新不穩定 |
-| 8 | CareScore 主動關懷 | `app/care/` | 固定權重規則、E5 相關度 | ✓ | ✓ | ✓ 情境 16/16、29/29 | ✓ 本次 C3；12-01 隔離網頁 | [CARESCORE.md](CARESCORE.md) | 手設權重；缺陷 D-1 |
+| 8 | CareScore 主動關懷 | `app/care/` | 固定權重規則、E5 相關度 | ✓ | ✓ | ✓ 情境 16/16、29/29 | ✓ 本次 C3；12-01 隔離網頁 | [CARESCORE.md](CARESCORE.md) | 權重以合成題目調校（[結果](parameter-tuning/README.md)）；缺陷 D-1 |
 | 9 | LinUCB 自適應決策 | `app/personalization/` | disjoint LinUCB α=0.7、9 維（v2）、影子 v3 | ✓ | ✓（Demo 會線上學習） | ✓ 模擬 | ✓ 本次 C4；12-03 F1、P1–P6 | [LINUCB.md](LINUCB.md) | 偏好反轉適應慢；模擬非真人 |
 | 10 | Safety Gate 與跨輪安全 | `safety.py`、`unified_planner.py`、`safety_state.py` | 13 條規則＋`gpt-oss-20b`；PostgreSQL 安全狀態 | ✓ | ✓ | ✓ 14/15 狀態 | ✓ 本次 C7；12-03 15/15＋4/4 | [SAFETY.md](SAFETY.md) | 缺陷 D-3、D-4；不會自動通知家屬 |
 | 11 | 衛教 RAG | `app/rag/` | E5＋bge-reranker-v2-m3＋`gpt-oss-20b`＋GroundingCheck（qwen3.8-27b）；v8-limited 42 篇 284 段 | ✓ | ✓ | ✓ 鎖定評估 | ✓ 本次 C5；12-03 隔離網頁 | [RAG.md](RAG.md) | LLM 評審、無醫療審查；來源重複列出 |
@@ -63,7 +63,7 @@
 | **第三方模型整合** | Groq `gpt-oss-20b`／`gpt-oss-120b`／`qwen3.8-27b`、`multilingual-e5-small`、`bge-reranker-v2-m3` |
 | **工程貢獻** | 決策軌跡與 AI 決策分析頁、每位長者 FORCE RLS、授權語料審查、事先鎖定的評估與切換規則、可重現的實驗程式 |
 
-不可宣稱：LinUCB、RAG、YOLO 是自行提出；CareScore 權重是學習得來或最佳；系統經過醫療或臨床驗證；改善長者健康或孤獨感。
+不可宣稱：LinUCB、RAG、YOLO 是自行提出；CareScore 權重是從長者資料學來或對長者最佳；系統經過醫療或臨床驗證；改善長者健康或孤獨感。
 
 ## 6. 是否建議修改正式展示版本
 
