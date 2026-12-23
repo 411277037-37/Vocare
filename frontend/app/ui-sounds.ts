@@ -28,7 +28,7 @@ function releaseAudioContext() {
   const context = audioContext;
   audioContext = null;
   if (context && context.state !== "closed") {
-    try { void context.close().catch(() => undefined); } catch { /* Context shutdown is best effort. */ }
+    context.close().catch(() => undefined); // best effort
   }
 }
 

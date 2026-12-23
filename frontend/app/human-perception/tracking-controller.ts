@@ -366,7 +366,8 @@ export function stepTrackingController(
     command: nextCommand,
     pendingCommand,
     pendingCount,
-    stopReason: nextCommand === "STOP" ? "none" : "none",
+    // A debounced STOP from the dead band is not a safety stop.
+    stopReason: "none",
     lockedTarget: nextLock,
     lastFrameAtMs: nowMs,
     angularZ: computeSimulatedAngularZ(nextCommand, smoothedOffsetX, config),

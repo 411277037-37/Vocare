@@ -211,7 +211,7 @@ function MemoryManager({ memories, viewerRole, viewerAccountId, onUpdate, onDesc
         {drafted && <p className="memory-vision-note" role="status">AI 寫好了。AI 可能看錯，請確認或修改後，再按「儲存修改」。</p>}
         {describeError && <p className="memory-form-error" role="alert">{describeError}</p>}
       </fieldset>
-      <div><button type="button" disabled={busy || describing} onClick={() => openEditor(null)}>取消</button><button className="memory-primary" disabled={busy || describing}>{busy ? "儲存中…" : "儲存修改"}</button></div>
+      <div><button type="button" disabled={busy || describing} onClick={() => openEditor(null)}>取消</button><button type="submit" className="memory-primary" disabled={busy || describing}>{busy ? "儲存中…" : "儲存修改"}</button></div>
     </form>}
     {pendingDelete && <div className="memory-delete-confirm" role="alertdialog" aria-modal="true" aria-labelledby="memory-delete-title"><div><h3 id="memory-delete-title">要刪除「{pendingDelete.title}」嗎？</h3><p>刪除後將從回憶相簿移除，確定要繼續嗎？</p>{error && <p className="memory-form-error" role="alert">{error}</p>}<span><button type="button" disabled={busy} onClick={() => setPendingDelete(null)}>取消</button><button type="button" disabled={busy} className="memory-danger" onClick={confirmDelete}>{busy ? "刪除中…" : "確認刪除"}</button></span></div></div>}
   </section>;

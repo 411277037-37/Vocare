@@ -65,7 +65,7 @@ export function LoginForm({ demo, externalError = "" }: { demo: boolean; externa
       <div className="auth-field"><label htmlFor="auth-password">密碼</label><div className="auth-password-control"><input id="auth-password" required type={visible ? "text" : "password"} minLength={register ? 10 : 1} maxLength={128} autoComplete={register ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} /><button type="button" className="auth-password-toggle" aria-label={visible ? "隱藏密碼" : "顯示密碼"} onClick={() => setVisible(!visible)}>{visible ? "隱藏密碼" : "顯示密碼"}</button></div></div>
       {register && <p className="auth-form-note">密碼需 10–128 字元。Email 尚未驗證；家屬需接受長者邀請並獲授權。</p>}
       {error && <p className="auth-feedback is-error" role="alert">{error}</p>}
-      <button className="auth-submit-button primary-wide" disabled={busy}>{busy ? "處理中…" : register ? "註冊" : "登入"}</button>
+      <button type="submit" className="auth-submit-button primary-wide" disabled={busy}>{busy ? "處理中…" : register ? "註冊" : "登入"}</button>
     </form>
     {notice && <p className="auth-feedback is-success" role="status">{notice}</p>}
     <div className="auth-secondary-actions">
@@ -150,7 +150,7 @@ function AccountWorkspace({ session, demo, children, onError }: { session: Login
             <details className="senior-account-group account-invitation-settings">
               <summary className="senior-account-row">{rowBody(Ticket, "接受長者邀請", "輸入長者給的邀請碼")}</summary>
               <div className="senior-account-panel">
-                <form className="family-invite-form" onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label><span>長者邀請碼</span><input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button className="senior-account-action is-primary" disabled={busy}>接受邀請</button></form>
+                <form className="family-invite-form" onSubmit={e => { e.preventDefault(); void action(async () => { await vocareApi.acceptInvitation(session, invite); setInvite(""); setReload(n => n + 1); }); }}><label><span>長者邀請碼</span><input required value={invite} onChange={e => setInvite(e.target.value)} /></label><button type="submit" className="senior-account-action is-primary" disabled={busy}>接受邀請</button></form>
                 <p className="senior-account-hint">接受後，長者仍會逐項決定要分享哪些資料。</p>
               </div>
             </details>

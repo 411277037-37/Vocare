@@ -211,6 +211,6 @@
   .family-alert-state.is-loading > svg { animation: none; }
 }
 @media (forced-colors: active) {
-  .family-alert-toolbar select { appearance: auto; -webkit-appearance: auto; padding-right: 14px; }
+  .family-alert-toolbar select { appearance: auto; padding-right: 14px; }
   .family-alert-select > svg { display: none; }
 }

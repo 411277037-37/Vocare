@@ -715,7 +715,7 @@ export function AgentVoiceDialog(props: Props) {
   }
 
   const closeButton = <button type="button" className="dialog-close" onClick={props.onClose} aria-label="關閉"><X aria-hidden="true" /></button>;
-  return <div className={companion ? "overlay agent-companion-overlay" : "overlay"} onMouseDown={props.onClose}>
+  return <div role="presentation" className={companion ? "overlay agent-companion-overlay" : "overlay"} onMouseDown={props.onClose}>
     <AccessibleDialog aria-label={photo ? `一起聊照片：${photo.title}` : "語音陪伴"} onDismiss={props.onClose}
       className={`dialog voice-dialog${companion ? " with-companion" : ""}`} onMouseDown={event => event.stopPropagation()}>
       {!companion && closeButton}

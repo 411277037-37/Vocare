@@ -189,7 +189,7 @@ export function CompanionNotices({ session, seniorId, reminderNotifications, onC
   const Icon = (kind: Notice["kind"]) => kind === "message" ? MessageCircleMore : kind === "medication" ? Pill : CalendarDays;
   const Badge = (badge: Notice["badge"]) => badge === "message" ? MessageCircleMore : badge === "done" ? Check : badge === "missed" ? AlertCircle : Clock3;
 
-  return <div className="notice-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+  return <div role="presentation" className="notice-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <AccessibleDialog className="notice-center" role="dialog" aria-modal="true" aria-labelledby="notice-center-title" onDismiss={onClose}>
       <header className="notice-head">
         <h2 id="notice-center-title">通知中心</h2>

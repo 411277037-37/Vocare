@@ -31,7 +31,7 @@ const step = {
 const recorded = {
   ...empty,
   context: { ...empty.context, active_memories: 2, active_by_layer: { contextual: 1, core: 1 }, latest: step },
-  care: { trace_id: 't1', created_at: step.created_at, threshold: 0.55, min_context_suitability: 0.5,
+  care: { trace_id: 't1', created_at: step.created_at, threshold: 0.59, min_context_suitability: 0.5,
     decision: { triggered: true, reason: 'score_above_threshold', memory_id: 7, kind: 'sleep_issue', score: 0.75, context_suitability: 1, delivered: true },
     cooldown: { asked_today: 1, max_per_day: 2, global_cooldown_minutes: 30, last_care_at: step.created_at },
     candidates: [{ memory_id: 7, kind: 'sleep_issue', kind_label: '睡眠', layer: 'contextual', score: 0.75, eligible: true, reason: 'eligible', components: {}, content: '使用者最近晚上睡不好' }] },

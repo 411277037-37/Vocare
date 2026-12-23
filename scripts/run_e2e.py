@@ -84,8 +84,9 @@ def main():
         if (ROOT / "frontend/.vinext").exists():
             shutil.copytree(ROOT / "frontend/.vinext", tree / "frontend/.vinext", dirs_exist_ok=True)
         backend_port, frontend_port = free_port(), free_port()
+        db_password = secrets.token_hex(24)
         for kind, image, ports, extra in [
-            ("postgres", "postgres:17-alpine", [5432], ["--tmpfs", "/var/lib/postgresql/data", "-e", "POSTGRES_HOST_AUTH_METHOD=trust", "-e", f"POSTGRES_DB={database}"]),
+            ("postgres", "postgres:17-alpine", [5432], ["--tmpfs", "/var/lib/postgresql/data", "-e", f"POSTGRES_PASSWORD={db_password}", "-e", f"POSTGRES_DB={database}"]),
             ("mailpit", "axllent/mailpit:v1.29.2", [1025, 8025], []),
         ]:
             name = f"vocare-e2e-{tag}-{kind}"
@@ -99,7 +100,7 @@ def main():
         dbport = port(containers[0], 5432)
         mailport, smtpport = port(containers[1], 8025), port(containers[1], 1025)
         origin = f"http://127.0.0.1:{frontend_port}"
-        env.update(DATABASE_URL=f"postgresql+psycopg://postgres@127.0.0.1:{dbport}/{database}",
+        env.update(DATABASE_URL=f"postgresql+psycopg://postgres:{db_password}@127.0.0.1:{dbport}/{database}",
                    SMTP_HOST="127.0.0.1", SMTP_PORT=smtpport, PUBLIC_FRONTEND_URL=origin,
                    MEMORY_STORAGE_BACKEND="local", MEMORY_STORAGE_LOCAL_DIR=str(avatar_storage),
                    ALLOWED_ORIGINS=origin, VOCARE_E2E_ORIGIN=origin, VOCARE_E2E_DATABASE=database,
