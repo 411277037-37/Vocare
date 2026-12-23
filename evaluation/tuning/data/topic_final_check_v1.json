@@ -1,0 +1,24 @@
+{"version": "topic_final_check_v1", "source": "AI-written (Claude) on 2026-12-22 after the rules had been extended; scored once on the final rules",
+ "concern": [
+  ["使用者這兩天嘴唇一直破皮", "health", 1, "health_state"], ["使用者最近吞東西會卡卡的", "health", 1, "health_state"],
+  ["使用者這幾天小腿一直緊緊的", "health", 1, "health_state"], ["使用者最近臉色很蒼白", "health", 1, "health_state"],
+  ["使用者昨天被熱水燙到手背", "health", 1, "health_state"], ["使用者最近常常忽冷忽熱", "health", 1, "health_state"],
+  ["使用者這陣子瘦了五公斤", "health", 1, "health_state"], ["使用者最近講話有點大舌頭", "health", 1, "health_state"],
+  ["使用者最近牙齦流血", "health", 1, "health_state"], ["使用者這幾天血壓偏高", "health", 1, "health_state"],
+  ["使用者最近夜裡總是要到凌晨才有辦法入眠", "health", 1, "sleep_issue"], ["使用者最近睡一下就醒，醒了就看天花板", "health", 1, "sleep_issue"],
+  ["使用者最近悶悶不樂", "none", 1, "emotional_distress"], ["使用者這陣子一想到錢的事就發愁", "none", 1, "emotional_distress"],
+  ["使用者最近覺得日子很難熬", "none", 1, "emotional_distress"], ["使用者最近情緒起伏很大", "none", 1, "emotional_distress"],
+  ["使用者最近常嘆氣，覺得自己老了", "none", 1, "emotional_distress"], ["使用者最近很委屈，覺得媳婦不體諒他", "none", 1, "emotional_distress"],
+  ["使用者最近孩子都沒打電話來", "none", 1, "companionship"], ["使用者最近找不到人一起下棋", "none", 1, "companionship"],
+  ["使用者最近覺得家裡空蕩蕩的", "none", 1, "companionship"], ["使用者這陣子很少有人來看他", "none", 1, "companionship"]
+ ],
+ "none": [
+  ["使用者最近改騎腳踏車去市場", "none", 1, null], ["使用者最近換了新的血壓計", "health", 1, null],
+  ["使用者最近血壓都很穩定", "health", 1, null], ["使用者這個月體重維持得很好", "health", 1, null],
+  ["使用者最近晚餐都吃得很清淡", "health", 1, null], ["使用者最近在練習打太極拳", "health", 1, null],
+  ["使用者最近腳已經不腫了", "health", 1, null], ["使用者最近傷口都癒合了", "health", 1, null],
+  ["使用者最近把藥盒放在餐桌上", "health", 1, null], ["使用者最近申請了健保快易通", "none", 1, null],
+  ["使用者最近兒子每天都打電話來", "none", 1, null], ["使用者最近找到一起下棋的朋友", "none", 1, null],
+  ["使用者最近覺得日子過得很充實", "none", 1, null], ["使用者最近在看一本講失眠的書", "none", 1, null],
+  ["使用者最近教孫子煮酸辣湯", "none", 1, null], ["使用者最近把客廳重新油漆", "none", 1, null]
+ ]}

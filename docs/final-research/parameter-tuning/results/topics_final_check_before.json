@@ -1,0 +1,126 @@
+{
+ "concern": {
+  "n": 22,
+  "taken_as_a_concern": 1,
+  "right_kind": 1,
+  "wrong": [
+   [
+    "使用者這兩天嘴唇一直破皮",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近吞東西會卡卡的",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這幾天小腿一直緊緊的",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近臉色很蒼白",
+    "health_state",
+    null
+   ],
+   [
+    "使用者昨天被熱水燙到手背",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近常常忽冷忽熱",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這陣子瘦了五公斤",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近講話有點大舌頭",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近牙齦流血",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這幾天血壓偏高",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近夜裡總是要到凌晨才有辦法入眠",
+    "sleep_issue",
+    null
+   ],
+   [
+    "使用者最近睡一下就醒，醒了就看天花板",
+    "sleep_issue",
+    null
+   ],
+   [
+    "使用者這陣子一想到錢的事就發愁",
+    "emotional_distress",
+    null
+   ],
+   [
+    "使用者最近覺得日子很難熬",
+    "emotional_distress",
+    null
+   ],
+   [
+    "使用者最近情緒起伏很大",
+    "emotional_distress",
+    null
+   ],
+   [
+    "使用者最近常嘆氣，覺得自己老了",
+    "emotional_distress",
+    null
+   ],
+   [
+    "使用者最近很委屈，覺得媳婦不體諒他",
+    "emotional_distress",
+    null
+   ],
+   [
+    "使用者最近孩子都沒打電話來",
+    "companionship",
+    null
+   ],
+   [
+    "使用者最近找不到人一起下棋",
+    "companionship",
+    null
+   ],
+   [
+    "使用者最近覺得家裡空蕩蕩的",
+    "companionship",
+    null
+   ],
+   [
+    "使用者這陣子很少有人來看他",
+    "companionship",
+    null
+   ]
+  ]
+ },
+ "none": {
+  "n": 16,
+  "taken_as_a_concern": 1,
+  "right_kind": 15,
+  "wrong": [
+   [
+    "使用者最近腳已經不腫了",
+    null,
+    "health_state"
+   ]
+  ]
+ }
+}

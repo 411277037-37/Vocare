@@ -275,11 +275,9 @@ def _load_model(checkpoint: Path, device: torch.device):
     started = time.perf_counter()
     try:
         model = torch.jit.load(str(checkpoint), map_location=device)
-    except (RuntimeError, ValueError):
-        loaded = torch.load(checkpoint, map_location=device, weights_only=False)
-        if not hasattr(loaded, "eval"):
-            raise ValueError("Unsupported Wav2Lip checkpoint format")
-        model = loaded
+    except (RuntimeError, ValueError) as error:
+        # Only TorchScript, which is what models/wav2lip.pth is. A pickled model would run whatever code the file holds.
+        raise ValueError("Unsupported Wav2Lip checkpoint format (TorchScript expected)") from error
     model = model.to(device).eval()
     if device.type == "mps":
         torch.mps.synchronize()

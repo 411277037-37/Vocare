@@ -26,13 +26,15 @@ _REFUSE = re.compile(
 )
 _REMEMBER = re.compile(
     r"(?:^|[，,。！？!?；;\n])\s*"
-    r"(?:(?:請你|请你|請|请|麻煩你|麻煩|麻烦|我希望你|希望你|你幫我|幫我|帮我|幫忙|要|務必|一定要|please)\s*)*"
+    # 你幫我 right after 請/请/麻煩 is already read as 請你/请你/麻煩你 + 幫我; the
+    # lookbehind drops that second reading, which made long inputs backtrack exponentially.
+    r"(?:(?:請你|请你|請|请|麻煩你|麻煩|麻烦|我希望你|希望你|(?<![請请煩])你幫我|幫我|帮我|幫忙|要|務必|一定要|please)\s*)*"
     r"(?:記住|记住|記下|记下|remember\b)", re.I,
 )
 _UNCERTAIN_HEALTH = re.compile(r"好像|可能|不太確定|是不是|會不會|我猜|怀疑|懷疑")
 _DIAGNOSIS = re.compile(r"確診|确诊|診斷|诊断|罹患|患有")
 _DIAGNOSIS_UNCERTAINTY = re.compile(r"擔心|担心|懷疑|怀疑|疑慮|是否|是不是|會不會|可能|好像|不確定|不确定")
-_DIAGNOSIS_NEGATION = re.compile(r"(?:沒有|没有|尚未|還沒|还没|並未|并未|不是|否認|未)(?:被|曾|已|已經|正式|醫師|醫生|經|由|過)*$")
+_DIAGNOSIS_NEGATION = re.compile(r"(?:沒有|没有|尚未|還沒|还没|並未|并未|不是|否認|未)(?:被|曾|已|正式|醫師|醫生|經|由|過)*$")  # 已經 = 已 + 經; listing it too backtracked exponentially
 _HYPOTHESIS_DISCLAIMER = re.compile(
     r"(?:只是|純粹|纯粹).{0,6}(?:假設|假设|假想|舉例|举例|例子|比方)"
     r"|不是真的(?:計畫|计划|打算)|沒有(?:這個|這樣的)(?:計畫|打算)"

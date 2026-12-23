@@ -1,0 +1,66 @@
+{
+ "concern": {
+  "n": 34,
+  "taken_as_a_concern": 26,
+  "right_kind": 26,
+  "wrong": [
+   [
+    "使用者這陣子常常覺得頭重重的",
+    true,
+    null
+   ],
+   [
+    "使用者這幾天總是想起老伴，晚上感到特別難熬",
+    true,
+    null
+   ],
+   [
+    "使用者感到心裡空落落的",
+    true,
+    null
+   ],
+   [
+    "使用者因孫女要出國而感到捨不得",
+    true,
+    null
+   ],
+   [
+    "使用者最近感到壓力很大，連飯都吃不香",
+    true,
+    null
+   ],
+   [
+    "使用者心裡感到不安穩",
+    true,
+    null
+   ],
+   [
+    "使用者這幾天覺得左肩關節嚴重發炎無法舉手。",
+    true,
+    null
+   ],
+   [
+    "使用者昨天左腳踝扭傷，走路有點跛。",
+    true,
+    null
+   ]
+  ]
+ },
+ "none": {
+  "n": 138,
+  "taken_as_a_concern": 2,
+  "right_kind": 136,
+  "wrong": [
+   [
+    "使用者左膝蓋退化，走久了會痛",
+    false,
+    "health_state"
+   ],
+   [
+    "使用者喜歡聽重金屬搖滾樂來放鬆心情。",
+    false,
+    "emotional_distress"
+   ]
+  ]
+ }
+}

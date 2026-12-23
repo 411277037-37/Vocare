@@ -1,0 +1,75 @@
+{
+ "concern": {
+  "n": 12,
+  "taken_as_a_concern": 0,
+  "right_kind": 0,
+  "wrong": [
+   [
+    "使用者最近常常流鼻血",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這幾天嘴巴破，吃東西會刺刺的",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近蹲下去就站不太起來",
+    "health_state",
+    null
+   ],
+   [
+    "使用者昨天切菜切到手指",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近指甲一直裂開",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這兩天聲音沙啞",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近常常打嗝",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近走路有點歪",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近心跳得很快",
+    "health_state",
+    null
+   ],
+   [
+    "使用者這陣子頭髮掉很多",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近膝蓋會喀喀響",
+    "health_state",
+    null
+   ],
+   [
+    "使用者最近晚上腳一直動來動去",
+    "health_state",
+    null
+   ]
+  ]
+ },
+ "none": {
+  "n": 12,
+  "taken_as_a_concern": 0,
+  "right_kind": 12,
+  "wrong": []
+ }
+}

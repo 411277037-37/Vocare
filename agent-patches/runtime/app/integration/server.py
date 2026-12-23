@@ -621,8 +621,10 @@ def create_app(registry=None, token=None):
     async def lifespan(app):
         if registry.stack_factory is None:
             threading.Thread(target=registry.warm_up, name='agent-model-warm-up', daemon=True).start()
-        yield
-        await registry.close()
+        try:
+            yield
+        finally:  # also when the server is cancelled: memories still being saved are finished, connections closed
+            await registry.close()
 
     app = FastAPI(title='VoCare local Agent', lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None,
                   dependencies=[Depends(authenticate)])

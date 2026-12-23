@@ -23,13 +23,13 @@
     },
     {
       "path": "app/agent/decision.py",
-      "sha256": "01a414a6d8fd6b853cca209cd4d0a2628a0ed98bdb54627f86f988f73e332ef3",
-      "bytes": 19683
+      "sha256": "c3e5adf5bdef7a6cc01cf0c0976f501777690911c865556240fa8f2c1f339431",
+      "bytes": 20080
     },
     {
       "path": "app/agent/executor.py",
-      "sha256": "a3ab2bd5e33d02c278d2cb2f11aebc08a18dbedb363ded45496c73a9884e5e4e",
-      "bytes": 103605
+      "sha256": "2f1869647e813226d9ca6428813ebd55f0bf0c36942edfad2eb8f52c9a2d46d0",
+      "bytes": 104357
     },
     {
       "path": "app/agent/jokes.py",
@@ -43,8 +43,8 @@
     },
     {
       "path": "app/agent/prompts.py",
-      "sha256": "7511306e706372f3416a60e7a1c7a0b830f6d4687667e1a818d32d42098a2a30",
-      "bytes": 23913
+      "sha256": "f20302980d76cc67389ff5ce96e9ecf8d6a854bf800460916e89431985428852",
+      "bytes": 24682
     },
     {
       "path": "app/agent/router.py",
@@ -53,13 +53,13 @@
     },
     {
       "path": "app/agent/safety.py",
-      "sha256": "25ec6ac10a94d5f6f2323c0c78872dfc3984d5c3b1f0596c84d970021cc50390",
-      "bytes": 50422
+      "sha256": "3148d38d9b5612f2b402744a188ddbd371ca65f742a509282da4de2784cda221",
+      "bytes": 80871
     },
     {
       "path": "app/agent/safety_state.py",
-      "sha256": "29e6fcae27c61528bca8f6e2f903aefe77d68972060d5c8e6eeb8d810e02fda6",
-      "bytes": 25999
+      "sha256": "117de0d4f10bf0984949d64ff8d99caf846fb5344bd2ea28de2535ea1c7c0e5e",
+      "bytes": 30600
     },
     {
       "path": "app/agent/service.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "app/avatar/wav2lip_worker.py",
-      "sha256": "2f1dc5f57ae1f9279aa2f331a9663a1d8ce142da50108fc5716577e88155927a",
-      "bytes": 22737
+      "sha256": "bf5dcc3d2134b6394adff3abde7d8c966ac867f32c214f86e91bac4f52fec38f",
+      "bytes": 22753
     },
     {
       "path": "app/care/__init__.py",
@@ -213,18 +213,18 @@
     },
     {
       "path": "app/care/config.py",
-      "sha256": "ba7450ca9a190095909918e73bdb2bd8af012e623d02c81447cad571db17741a",
-      "bytes": 4465
+      "sha256": "eb9e165562a85f15f58fd1536c895b9bf411765429603f8a58ae269d4f53f7d0",
+      "bytes": 4755
     },
     {
       "path": "app/care/rules.py",
-      "sha256": "f3a2d93a509105312e47492e2edb3a0ad9be46ea9574a0705031dbb2573d302c",
-      "bytes": 10027
+      "sha256": "7799112759bf5f9c024418671f4c7c9bf42f403e87d36f9713c4040b715fff32",
+      "bytes": 16590
     },
     {
       "path": "app/care/service.py",
-      "sha256": "da243730a97f28a0cd1944c9c0908ffd7e499c8411e5e091e18af224baa6af2c",
-      "bytes": 38111
+      "sha256": "a92e6c2779becb9cb52a1802592455f3652301b94e26bd643a86965090046444",
+      "bytes": 40913
     },
     {
       "path": "app/care/storage.py",
@@ -388,8 +388,8 @@
     },
     {
       "path": "app/health/storage.py",
-      "sha256": "56e35aedc9026acca1d1ca75b8218e506a79a78af0cdb89353486cd192ede47b",
-      "bytes": 15898
+      "sha256": "9c48b8124539d278ddf9a0a90ff70f202c5b3fe6cadf39d2ea44d7d42bf9b0e4",
+      "bytes": 15887
     },
     {
       "path": "app/health/test_device.py",
@@ -423,8 +423,8 @@
     },
     {
       "path": "app/integration/server.py",
-      "sha256": "35537924c945677552b775c2251e7417818b3d87f36810d5b92610987dd9fdb2",
-      "bytes": 45438
+      "sha256": "e7e8dc3a1a5c22aa227c647d9d8289f5cac4f2aa5944dfd06e6aeb5a7e9d88bd",
+      "bytes": 45574
     },
     {
       "path": "app/llm/__init__.py",
@@ -458,13 +458,13 @@
     },
     {
       "path": "app/memory/context.py",
-      "sha256": "d73c060b67c1dde84c2ac2cc6726a3dd0c865f66b9ba2ffcdec7151eaa4600d6",
-      "bytes": 22815
+      "sha256": "1304395860d9d85413523479605f32456be35b97d58274ef31ff2d3ab3bdd7c6",
+      "bytes": 23607
     },
     {
       "path": "app/memory/extractor.py",
-      "sha256": "cca93de561fb9fe05590a80ea20b70542c6b6d8111ca0a4b5f7c8cd2fc2f39a4",
-      "bytes": 14600
+      "sha256": "705e670654c79cfebc057168acbfccfad5ecf5d565f6adce0632c111da6d51fe",
+      "bytes": 16031
     },
     {
       "path": "app/memory/prompts.py",
@@ -473,8 +473,8 @@
     },
     {
       "path": "app/memory/runtime.py",
-      "sha256": "be2bed2deec195bb70788e159f2ab65a90f14c8864e8e89b654d73387331ea26",
-      "bytes": 18232
+      "sha256": "ba8123aeba19602db99076d9e5ad4bca787c141fad327f3d6efb840595f360e7",
+      "bytes": 18312
     },
     {
       "path": "app/memory/save_blocks.py",
@@ -483,8 +483,8 @@
     },
     {
       "path": "app/memory/scorer.py",
-      "sha256": "8b8feea008dd7b535728eb8da71ec02c53b9d6f0fb25d01584f72cf51f532720",
-      "bytes": 10007
+      "sha256": "ab15343a4d78970bddd188245e149236b7f8fba016a4d9f63f26dc6f5a5cbf79",
+      "bytes": 10272
     },
     {
       "path": "app/memory/semantic.py",
@@ -503,8 +503,8 @@
     },
     {
       "path": "app/memory/temporal.py",
-      "sha256": "8247abe60a42dc6985bf3491594d8159f1450e1eec3fa4c1d312be1877fc78bf",
-      "bytes": 13043
+      "sha256": "79d0a986719159a5b0a103806771441eaf9f658386b5169a9380ce71573ee064",
+      "bytes": 13127
     },
     {
       "path": "app/memory/test_memory_pipeline.py",
@@ -533,8 +533,8 @@
     },
     {
       "path": "app/personalization/context.py",
-      "sha256": "b7e229b5fc60dd76382a52023d3d16c620f041a1d7716a8c5ded57a8afc62e7f",
-      "bytes": 14117
+      "sha256": "19aba3456ae779dc893cece452f03e35438e2a5ed1a9fc4f9c73806e05ac9f58",
+      "bytes": 14315
     },
     {
       "path": "app/personalization/delivery.py",
@@ -548,8 +548,8 @@
     },
     {
       "path": "app/personalization/insights.py",
-      "sha256": "7ef5e4e8ce9d7d6db0c85ac576b0e454e8052f8b217959b1311730a16fc56f49",
-      "bytes": 8692
+      "sha256": "2b655a0a051d921aa9d18c4c735b6985048eb2e0a80c71534ce2281e377caf57",
+      "bytes": 8755
     },
     {
       "path": "app/personalization/linucb.py",
@@ -1998,8 +1998,8 @@
     },
     {
       "path": "tests/test_adaptive_decisions.py",
-      "sha256": "596567f408a43072d8a8193ec17b8c5c8ae482b5d0523ed18abd254e8dc73a6a",
-      "bytes": 22992
+      "sha256": "55158bdb9a8e36b35cbea1fba462e2a0e6ececf1fc17bc6527ae3907270a9c12",
+      "bytes": 23188
     },
     {
       "path": "tests/test_aec_recovery.py",
@@ -2033,8 +2033,8 @@
     },
     {
       "path": "tests/test_avatar.py",
-      "sha256": "702792f6a7953a11fc38c32a0a8603d4710bace5c7efc633cde7b0db5cae8ac0",
-      "bytes": 4309
+      "sha256": "f6a2fd4a0156ef0839ae461e3cb1843759f5a257e0ef5a83f631dcf55e0f1597",
+      "bytes": 4377
     },
     {
       "path": "tests/test_captions.py",
@@ -2048,8 +2048,13 @@
     },
     {
       "path": "tests/test_care_policy_sim.py",
-      "sha256": "ad069750b80257b73370d120c690816090b373e0a437cb853529150c89a336e7",
-      "bytes": 1375
+      "sha256": "90be1baabf0fd279f30d0251efaf79ee914cdc8954ae622f6c90b6ad88805c8d",
+      "bytes": 1409
+    },
+    {
+      "path": "tests/test_care_tuning.py",
+      "sha256": "6c447e8fedadf30200752713b2da6415c1de6380d03437c276ae21000332284f",
+      "bytes": 9151
     },
     {
       "path": "tests/test_chat_advice_check.py",
@@ -2728,8 +2733,8 @@
     },
     {
       "path": "tests/test_tts.py",
-      "sha256": "2226a6ee1383a4c4ae7e6accefcb0d083446af758fc4169c7d17ffa27fdfcef5",
-      "bytes": 6796
+      "sha256": "366e6820e1571996cb06570aa904933203a0acfcc0d83ae537ab275e713ad4b0",
+      "bytes": 6864
     },
     {
       "path": "tests/test_tts_registry.py",

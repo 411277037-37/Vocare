@@ -165,14 +165,29 @@ def select_context_memories(
     return [memory for _, memory in sorted(selected, key=lambda pair: -pair[0])]
 
 
+def _spoken_time(value: str) -> str:
+    """「2026年12月14日（星期一）14:00」 in Taipei time. Given the stored UTC string, the reply model worked out the day
+    itself and called Monday 14 December a Saturday (N-5)."""
+    from .temporal import TAIPEI
+    try:
+        moment = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return str(value)
+    if moment.tzinfo is None:
+        return str(value)
+    local = moment.astimezone(TAIPEI)
+    day = f"{local.year}年{local.month}月{local.day}日（星期{'一二三四五六日'[local.weekday()]}）"
+    return day if (local.hour, local.minute) == (0, 0) else f"{day}{local.hour:02d}:{local.minute:02d}"
+
+
 def _time_label(memory: dict, now: datetime | None = None) -> str:
     if memory.get("type") not in {"event"} and memory.get("sensitive") != "health" and memory.get("persistence") != 1:
         return ""
     labels = []
     if memory.get("observed_at"):
-        labels.append("提及時間：" + memory["observed_at"])
+        labels.append("提及時間：" + _spoken_time(memory["observed_at"]))
     if memory.get("event_time"):
-        labels.append("事件時間：" + memory["event_time"])
+        labels.append("事件時間：" + _spoken_time(memory["event_time"]))
     if memory.get("type") == "event":
         # 2026-11-30: a passed event time is not a completed event; say where it stands.
         from .temporal import PHASE_LABELS, event_phase
@@ -183,7 +198,8 @@ def _time_label(memory: dict, now: datetime | None = None) -> str:
 
 
 DEFAULT_MEMORY_CONTEXT_TOKEN_BUDGET = 1_000
-_TOKEN_PARTS = re.compile(r"[\u3400-\u9fff]|[A-Za-z0-9_]+|[^\s]")
+# One token per CJK character or other symbol, one per ASCII word run.
+_TOKEN_PARTS = re.compile(r"[A-Za-z0-9_]+|[^\s]")
 # Match each story's event and participant, not a global permission to recall
 # every painful story. Euphemistic death references require a mourning period;
 # an ordinary "走了三公里" is never a bereavement mention.

@@ -1,0 +1,10 @@
+8b36890549207baf50559c452aa01d1a4bd02d534c972df1025c86d169adffd3  docs/final-research/parameter-tuning/PROTOCOL.md
+27dc7549d6d784bf16af03e0a42f4a465e387cc5ce35fb339e393ab49604d59a  evaluation/tuning/data/care_points_v1.json
+5934796f11e163eb310c66b15936812d503325db4ea2a07b7b07dbba5d186fbd  evaluation/tuning/data/topic_paraphrases_v1.json
+9b8ef1fadb0f2ff5d0b8e0a760c7a201ee48e2a56d997a99b1a8b8790507d495  evaluation/tuning/build_care_points.py
+fec250cbfde156bae6e172b1dd6f15ec82f332180982d2055ed2146109c34854  docs/final-research/parameter-tuning/PROTOCOL.md   # before the holdout (R1)
+ed232535b2e7253a680f85a98f944e363b526e3f9567388c68c74b024acd153a  evaluation/tuning/care_params.py   # before the holdout (R1)
+c1e4707c10538d0a81c95175b16add0ca9a4cf35d1437aa79ff615be18f7d6b5  docs/final-research/parameter-tuning/results/dev.json   # before the holdout (R1)
+e24312336e357ee79bb44daa34ff758153d314293273fd474a1202b1df080823  evaluation/tuning/data/topic_extracted_v1.json
+0a4f77408f4f6a2cf7ef711519948d3ded88e5b98d6da2efbdc854741de83ea6  evaluation/tuning/data/topic_final_check_v1.json
+84e9afb2762c6b4a9277e18276866a2b6f650582eeaff4e250865466ed14eb96  evaluation/tuning/data/topic_final_check_v2.json

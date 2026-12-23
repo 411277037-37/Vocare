@@ -234,9 +234,9 @@ flowchart TB
 
 ## 10. CareScore 公式、權重與限制
 
-CareScore = 0.20·Relevance + 0.15·Importance + 0.15·TemporalUrgency + 0.15·FollowUpNeed + 0.10·Confidence
-＋0.10·Recency + 0.05·UserPreference + 0.10·ContextSuitability − 0.30·RepetitionPenalty（每項 0–1，正權重合計 1，結果截在 0–1）。
-門檻 0.55；時機適合度低於 0.5 不問。權重是人工設定的保守初始值，**沒有用資料調校，不是最佳權重**（`app/care/config.py`）。
+CareScore = 0.16·Relevance + 0.15·Importance + 0.20·TemporalUrgency + 0.08·FollowUpNeed + 0.19·Confidence
+＋0.09·Recency + 0.05·UserPreference + 0.08·ContextSuitability − 0.13·RepetitionPenalty（每項 0–1，正權重合計 1，結果截在 0–1）。
+門檻 0.59；時機適合度低於 0.5 不問。權重與門檻於 2026-12-22 用合成決策點調校（[結果](final-research/parameter-tuning/README.md)），**標準答案來自設計原則，不是真人，不能說對長者最佳**（`app/care/config.py`）。
 
 Relevance：E5 相似度從 0.85 起算（實測無關句子也有 0.82–0.84），或同一主題、同一個人；
 睡眠事項在 Apple 健康或生活回報顯示昨晚明顯少於本人平常時，相關度至少 0.5——只是輔助，不會產生新事項，也不在問句中提數字。
@@ -250,7 +250,7 @@ flowchart TB
   G --> S{"時機適合度至少 0.5 的候選"}
   S -->|"沒有"| NO
   S --> B["取最高 CareScore"]
-  B --> TH{"至少門檻 0.55"}
+  B --> TH{"至少門檻 0.59"}
   TH -->|"否"| NO
   TH -->|"是"| YES["這一輪關心這一件（一次最多一件）"]
 ```
@@ -451,7 +451,7 @@ Demo 對話（2026-11-30 真實模型；預存虛構記憶：兩天多前說睡�
 
 - 所有實驗都是合成資料或模擬使用者；沒有真人使用研究，不能宣稱改善健康、降低孤獨或提高照護成效。
 - 關懷 A/B/C 的標註與實作出自同一套規則（規則符合性測試）。
-- CareScore 權重、門檻、冷卻沒有用資料調校。
+- CareScore 權重與門檻只用合成題目調校；冷卻沒有調校。
 - 模擬中 LinUCB 對偏好改變適應慢；健康特徵整體沒有優勢，所以 v3 只是影子模型。
 - 主題與回答分類是中文字詞規則，沒列到的說法會被當成「沒回答」（不會當成負面）。
 - 真實語音只用合成語音驗證 STT → 回覆 → TTS；Avatar（Anam）與插話（barge-in）沒有在端對端中驗證。

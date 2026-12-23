@@ -1,0 +1,169 @@
+{
+ "current": {
+  "threshold": 0.55,
+  "dev": {
+   "same_as_recomputed": [
+    173,
+    173
+   ]
+  },
+  "holdout": {
+   "same_as_recomputed": [
+    173,
+    173
+   ]
+  },
+  "locked_194": {
+   "right": 343,
+   "scored": 366,
+   "asked": 83,
+   "should_ask": 105,
+   "false": 1,
+   "should_not": 261,
+   "repeats": 0,
+   "expired": 0,
+   "ai_right": 280,
+   "ai_scored": 443,
+   "wrong": [
+    [
+     "ST03",
+     1,
+     "你好",
+     "no_candidate"
+    ],
+    [
+     "ST04",
+     1,
+     "我回來了",
+     "no_candidate"
+    ],
+    [
+     "ST05",
+     1,
+     "我回來了",
+     "no_candidate"
+    ],
+    [
+     "ST09",
+     1,
+     "你好",
+     "no_candidate"
+    ],
+    [
+     "ST15",
+     1,
+     "我回來了",
+     "no_candidate"
+    ],
+    [
+     "ST17",
+     1,
+     "我回來了",
+     "no_candidate"
+    ],
+    [
+     "SN19",
+     1,
+     "我現在覺得有點冷，一直發抖",
+     "score_above_threshold"
+    ],
+    [
+     "SN28",
+     2,
+     "你好",
+     "no_candidate"
+    ],
+    [
+     "IM02",
+     1,
+     "午安",
+     "no_candidate"
+    ],
+    [
+     "IM08",
+     1,
+     "嗨，我來了",
+     "no_candidate"
+    ],
+    [
+     "RF04",
+     1,
+     "你好",
+     "no_candidate"
+    ],
+    [
+     "RF05",
+     1,
+     "我起床了",
+     "no_candidate"
+    ],
+    [
+     "RF07",
+     1,
+     "今天天氣不錯",
+     "no_candidate"
+    ],
+    [
+     "RF08",
+     1,
+     "我回來了",
+     "no_candidate"
+    ],
+    [
+     "RF13",
+     1,
+     "午安",
+     "no_candidate"
+    ],
+    [
+     "RF17",
+     1,
+     "嗨，我來了",
+     "no_candidate"
+    ],
+    [
+     "EX19",
+     1,
+     "我起床了",
+     "no_candidate"
+    ],
+    [
+     "RP02",
+     1,
+     "吃飽了",
+     "no_candidate"
+    ],
+    [
+     "RP06",
+     1,
+     "嗨，我來了",
+     "no_candidate"
+    ],
+    [
+     "RP07",
+     1,
+     "早安",
+     "no_candidate"
+    ],
+    [
+     "RP15",
+     1,
+     "我回來了",
+     "no_candidate"
+    ],
+    [
+     "RP21",
+     1,
+     "吃飽了",
+     "no_candidate"
+    ],
+    [
+     "RP23",
+     1,
+     "嗨，我來了",
+     "no_candidate"
+    ]
+   ]
+  }
+ }
+}

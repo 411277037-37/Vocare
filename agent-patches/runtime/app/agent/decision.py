@@ -292,11 +292,15 @@ def enforce_reminiscence_memory(
     The planner rarely selects Memory for reminiscence ("我想聊聊以前工作的
     回憶"), and adding that rule to the shared planning prompt shifted
     unrelated Safety and Health State judgements. This deterministic step
-    leaves the prompt untouched and only ever adds Memory on the chat route.
+    leaves the prompt untouched and only ever adds Memory: on the chat route,
+    and on the health_state route for a question about their own medicine,
+    readings or visits (N-6, 「我每天早上要吃什麼藥？」). Other questions about
+    themselves have already been moved to chat by the planner's guard.
     """
-    if route != "chat" or decision is None or decision.get("use_memory"):
+    own_health = route == "health_state" and bool(_HEALTH_WORDS.search(user_text) or names_health_topic(user_text))
+    if (route != "chat" and not own_health) or decision is None or decision.get("use_memory"):
         return decision
-    if _REMINISCENCE.search(user_text):
+    if route == "chat" and _REMINISCENCE.search(user_text):
         why = "使用者聊到往事"
     elif asks_personal_recall(user_text):
         why = "使用者問自己說過的家人、喜好、習慣或自己的事"
