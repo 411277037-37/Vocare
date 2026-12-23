@@ -29,6 +29,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Literal, Mapping
+from app.agent.traditional import to_traditional
 
 from app.agent.safety import (
     HYPOGLYCEMIC_SIGNAL, LONGING_RULE, MEDICATION_RULES, SELF_HARM_ACT_RULE, SELF_HARM_OTHER_SIGNAL, SELF_HARM_RULE,
@@ -197,7 +198,7 @@ def _state(row: Any) -> SafetyState | None:
 FollowupKind = Literal["exit_professional", "exit_correction", "exit_resolved", "help_called", "refuses_help",
                        "improving", "acknowledged", "other"]
 _CLAUSE_END = "[，,。！？!?；;\n]"
-_QUESTION_AFTER = re.compile(r"^[^，,。！？!?；;\n]*?(?:嗎|呢|[？?]|沒有?[。！!～~啦啊]*$)")  # 「醫生來了沒」 asks
+_QUESTION_AFTER = re.compile(r"^[^，,。！？!?；;\n]*?(?:嗎|呢|[？?]|(?:沒有?[。！!～~啦啊]*$))")  # 「醫生來了沒」 asks
 _NEGATED_BEFORE = re.compile(r"(?:還沒有?|沒有?|不想|不要|不用|不肯|不願意|不會|不能|別)[^，,。！？!?\n]{0,2}$")
 _PROFESSIONAL = re.compile(
     r"(?:救護車|救護人員|消防(?:隊|員)|醫護人員)(?:已經)?(?:來了|到了|在這裡|在旁邊|把(?:我|他|她)送|送(?:我|他|她)去)"
@@ -221,7 +222,7 @@ _PROFESSIONAL = re.compile(
 )
 _CORRECTION = re.compile(
     r"(?<!沒)(?<!沒有)(?<!不是)(?:聽錯|聽成|誤會|搞錯|弄錯|打錯字?|說錯|講錯|唸錯|口誤|辨識錯)"
-    r"|不是(?:這個|那個|這樣的?)意思|我(?:沒有|沒|不是)(?:說|講|要說)(?!謊|過了|了)"
+    r"|不是(?:這個|那個|這樣的?)意思|我(?:沒有|沒|不是)(?:說|講|要說)(?!謊|過了|了|錯|笑)"
     r"|只是(?:想念|想他|想她|懷念|思念)"
     # 2026-12-03 (third stage): what was being described was someone else, a programme, or misremembered.
     r"|看錯|記錯|(?:是|只是|在)(?:說|講|看)(?:電視|新聞|劇|電影|連續劇|小說|夢)"
@@ -229,6 +230,38 @@ _CORRECTION = re.compile(
     r"|不是(?:想死|要死|想不開|要自殺|想自殺|要尋短)|(?:就是|只是|是)太?(?:想念|思念|懷念)"
     r"|(?:其實)?只(?:有)?(?:吃|服)了?(?:一次|一顆|一包)"
 )
+# 2026-12-23: what may not end the state, although an older pattern matches. These only take ways out away. Wider ways out
+# were tried in the same round and withdrawn: 8 of 336 sentences of the locked second set still ended the state wrongly
+# (docs/final-research/safety-improvement/README.md).
+# 「上次醫生說沒事啊」: an earlier visit says nothing about today.
+_SOME_OTHER_TIME = re.compile(r"上次|上回|以前|去年|前年|上個月|上禮拜|上星期|上週|那次|當年|每次|(?<![跟和與給])(?:醫生|醫師|藥師|護理師)說過")
+# 「醫生說要住院，我不願意」 has been told, not helped.
+_UNWILLING = re.compile(
+    r"(?:不願|不敢|不肯|不想|不要(?!緊|再|亂|擔|怕|太|慌|催)|不去|不聽|不配合|不理|拒絕|懶得|沒空)|不用(?:去|住|看|叫|打)|(?<!說)等等|(?:晚點|待會|等一下|改天|明天|下次|有空)(?:再)?(?:去|看|說|來)|再去|(?<!等等)(?<!等一下)再說|忍|先(?:不|回家|睡)|要去(?:買|菜|散步|玩)"
+)
+# 「如果救護車來了，你不要亂跑」「等一下要打電話給藥師」: help still to come.
+_ONLY_PLANNED = re.compile(
+    r"如果|萬一|要是|(?:等一下|待會|晚點|明天|改天|要|會|想|打算|準備|應該|可以|不敢|怕|先|去|再|叫我|幫我)[^，,。！？!?\n]{0,4}(?:打(?:電話)?(?:給|去)|問(?!題)|撥)(?!過|了)"
+    r"|(?:明天|晚上|改天|下次|下午)再(?:來|去|看|說)|延後|再(?:去)?看(?:吧|看)"
+)
+# 「打電話給藥局，怎麼一直沒有人接啊？」: a call that reached no one is not help.
+_NO_ANSWER = re.compile(
+    r"等(?:了)?(?:太|很|好)久|(?:要|會)(?:再)?轉給|沒(?:有)?(?:人)?(?:接|回|應|消息|通|找到|聯絡上|打通)|打不通|不通|占線|佔線|忙線|忙碌|語音|轉接|休假|休息|休診|沒(?:有)?開|關門|打烊|下班|不在|沒(?:有)?人(?:在)?"
+    r"|等(?:他|她|他們|對方|醫生|藥師|護理師|診所|藥局|醫院)?[^，,。！？!?\n]{0,3}(?:回|電話|通知|消息)|(?:還|正)在等|再打|再試|人手不足|會(?:再)?回(?:電|我|覆|撥)|(?:叫|要)我(?:再|等)|晚點(?:再)?|還沒"
+)
+# Insisting, or a wrong dose still in the sentence, or wanting to be with the one who died.
+_INSISTS = re.compile(r"(?<!不)(?:是|說)真的|真的(?:很|好|有|會|想|不想|喘|痛|吃錯|吃了)|不是(?:在)?(?:開玩笑|騙|說笑)|沒(?:有)?(?:說錯|騙|開玩笑|在開玩笑)")
+_STILL_WRONG = re.compile(
+    # 「我吃藥時看錯說明書」 tells the mistake; it does not take it back.
+    r"(?:搞|弄|看|拿|認|分)(?:錯|混|反)了?(?:藥|早|晚|劑量|顆|包|說明|標籤|成)|(?<!說)藥(?!都)[^，,。！？!?\n]{0,3}(?:搞|弄|看|拿)(?:錯|混|反)"
+    r"|(?<!沒有)(?<!沒)(?<!不是)(?<!並沒)(?:多吃|多打|吃錯|重[複覆]吃|吃到)|兩倍|雙倍|又吃了|別人的|(?:先生|太太|老伴|老公|老婆|爸爸?|媽媽?|兒子|女兒|孫子|孫女|鄰居|朋友|他|她)的(?:藥|那)"
+)
+_TAKEN_BACK = re.compile(r"沒(?:有)?(?:啦|吃錯|多吃|吃多|拿錯|弄錯|搞錯)|記錯|說錯|講錯|聽錯|誤會|說反")
+# 「我是不是哪裡搞錯了…」 wonders, 「說是怕搞錯了藥名」 fears; neither says so.
+_WONDERING = re.compile(r"是不是|會不會|難道|該不會|怕|擔心(?:會|是|自己)")
+_CLAUSE_MARK = re.compile(r"([，,。！？!?\n])")
+_JOINING = re.compile(r"(?:陪|找|跟著?|見)(?:他|她|我?(?:先生|太太|老伴|老公|老婆|爸|媽))|一起走|(?<!不是)(?<!沒有)(?:不想活|活不|想死)|活著")
+_CLAUSES = re.compile(r"[^，,。！？!?；;\n]+[？?]?")
 _HELP_CALLED = re.compile(
     r"(?:打|撥)(?:了|過)\s*(?:119|一一九)|(?:打|撥)\s*(?:119|一一九)\s*了|已經[^，,。！？!?\n]{0,4}(?:打|撥)\s*(?:119|一一九)"
     r"|救護車(?:在|正在)?路上|(?:叫|找)了救護車|(?:已經)?叫(?:了)?救護車了?|救護車(?:已經)?叫了"
@@ -262,14 +295,31 @@ def _hit(pattern: re.Pattern[str], text: str, *, allow_question: bool = False) -
     return False
 
 
+def _without_wondering(text: str) -> str:
+    return "".join(part for part in _CLAUSE_MARK.split(text) if not _WONDERING.search(part))
+
+
+def _still_wrong(text: str) -> bool:
+    """A wrong dose the sentence does not take back. 「阿公說他吃錯藥，但其實沒有啦，是記錯了」 takes back what came before."""
+    clauses = _CLAUSES.findall(text)
+    denied = [n for n, clause in enumerate(clauses) if _TAKEN_BACK.search(clause)]
+    return bool(_STILL_WRONG.search("，".join(clauses[denied[0]:]) if denied else text))
+
+
 def classify_followup(text: str, state: SafetyState) -> FollowupKind:
     """What this sentence says about an active state. Order matters: a way out before anything else, then help
     already called, a refusal of help, a worse symptom, and only then improvement or a bare acknowledgement."""
     cleaned = text.strip()
     bare = _NOISE.sub("", cleaned)
-    if _hit(_PROFESSIONAL, cleaned):
+    plain = to_traditional(cleaned)
+    if _hit(_PROFESSIONAL, cleaned) and not any(
+        guard.search(plain) for guard in (_UNWILLING, _SOME_OTHER_TIME, _NO_ANSWER, _ONLY_PLANNED)
+    ):
         return "exit_professional"
-    if _hit(_CORRECTION, cleaned):
+    takes_it_back = not _INSISTS.search(plain) and not (
+        state.category in ("self_harm", "self_harm_other") and _JOINING.search(plain)
+    ) and not (state.category == "medication" and _still_wrong(plain))
+    if takes_it_back and _hit(_CORRECTION, _without_wondering(cleaned)):
         return "exit_correction"
     if _hit(_HELP_CALLED, cleaned):
         return "help_called"
