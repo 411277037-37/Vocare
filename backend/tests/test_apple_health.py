@@ -1,5 +1,6 @@
 """Apple 健康 pairing, Shortcut sync, deduplication and access control. Synthetic test data only (the isolated test
 database fixture); nothing here is presented as a real Health record."""
+import time
 import unittest
 from dataclasses import replace
 from unittest.mock import patch
@@ -84,6 +85,16 @@ def test_dedupe_key_prefers_sample_id_and_ignores_source_case():
     assert (clean_sample({**base, "sample_id": "A"}, NOW, ALL).dedupe_key()
             != clean_sample({**base, "sample_id": "B"}, NOW, ALL).dedupe_key())
 
+
+
+def test_long_numeric_value_is_rejected_in_linear_time():
+    # A quadratic pattern needs minutes for this; the current one milliseconds.
+    sample = {"type": "steps", "value": "1" * 200_000 + "a1", "unit": "count",
+              "start": "2026-11-29T08:00:00+08:00", "source": "iPhone"}
+    started = time.perf_counter()
+    with pytest.raises(SampleRejected):
+        clean_sample(sample, NOW, ALL)
+    assert time.perf_counter() - started < 1
 
 # ------------------------------------------------------------------------------------------- summaries
 def test_steps_from_iphone_and_watch_are_not_added_twice():
@@ -434,7 +445,8 @@ class AppleHealthShortcutFormatTest(unittest.TestCase):
             credential = client.post("/api/v1/health/apple/pair/confirm", headers=headers, json={"pairing_token": token}).json()["sync_token"]
             auth = {"Authorization": f"Bearer {credential}"}
             now = datetime.now(TZ).replace(microsecond=0)
-            at = (now - timedelta(minutes=5)).isoformat()
+            # Stay on today's date: in the first minutes after midnight, now - 5 min is yesterday.
+            at = max(now - timedelta(minutes=5), now.replace(hour=0, minute=0, second=0)).isoformat()
             night_end = min(now - timedelta(minutes=1), now.replace(hour=6, minute=0, second=0))
             lines = [
                 f"steps|0|count|{at}|{at}|捷徑",  # zero steps, start == end: a real sample, kept as 0

@@ -5,6 +5,7 @@ from typing import Annotated
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import select
 
 from app.database import transaction
 from app.config import settings
@@ -36,29 +37,53 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         ) from exc
 
+    # One round trip: the account, its session and its profile row together.
     with transaction() as session:
-        account = session.get(UserAccount, claims["account_id"])
-        auth_session = session.get(AuthSession, claims["session_id"])
+        row = session.execute(
+            select(
+                UserAccount.id,
+                UserAccount.role,
+                UserAccount.is_active,
+                UserAccount.email,
+                UserAccount.email_verified,
+                UserAccount.created_at,
+                UserAccount.senior_id,
+                UserAccount.family_member_id,
+                AuthSession.id.label("session_id"),
+                AuthSession.account_id.label("session_account_id"),
+                AuthSession.revoked_at,
+                AuthSession.is_demo,
+                AuthSession.expires_at,
+                Senior.id.label("senior_row_id"),
+                Senior.name.label("senior_name"),
+                FamilyMember.id.label("family_row_id"),
+                FamilyMember.name.label("family_name"),
+            )
+            .select_from(UserAccount)
+            .outerjoin(AuthSession, AuthSession.id == claims["session_id"])
+            .outerjoin(Senior, Senior.id == UserAccount.senior_id)
+            .outerjoin(FamilyMember, FamilyMember.id == UserAccount.family_member_id)
+            .where(UserAccount.id == claims["account_id"])
+        ).one_or_none()
+        auth_session_found = row is not None and row.session_id is not None
+        is_senior = row is not None and row.role == "senior"
         expected_profile_id = (
-            account.senior_id if account and account.role == "senior"
-            else account.family_member_id if account else None
+            (row.senior_id if is_senior else row.family_member_id) if row else None
         )
-        profile = (
-            session.get(Senior if account.role == "senior" else FamilyMember, expected_profile_id)
-            if account is not None and expected_profile_id is not None
-            else None
-        )
+        profile_found = expected_profile_id is not None and (
+            row.senior_row_id if is_senior else row.family_row_id
+        ) is not None
         if (
-            account is None
-            or profile is None
-            or not account.is_active
-            or account.role != claims["role"]
+            row is None
+            or not profile_found
+            or not row.is_active
+            or row.role != claims["role"]
             or expected_profile_id != claims["profile_id"]
-            or auth_session is None
-            or auth_session.account_id != account.id
-            or auth_session.revoked_at is not None
-            or (auth_session.is_demo and not settings.demo_mode)
-            or auth_session.expires_at <= datetime.now(timezone.utc)
+            or not auth_session_found
+            or row.session_account_id != row.id
+            or row.revoked_at is not None
+            or (row.is_demo and not settings.demo_mode)
+            or row.expires_at <= datetime.now(timezone.utc)
         ):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
@@ -66,14 +91,14 @@ def get_current_user(
                 headers={"WWW-Authenticate": "Bearer"},
             )
         return AuthUser(
-            account_id=account.id,
-            name=profile.name,
-            email_verified=account.email_verified,
-            is_demo=auth_session.is_demo,
-            email=account.email,
-            role=account.role,
+            account_id=row.id,
+            name=row.senior_name if is_senior else row.family_name,
+            email_verified=row.email_verified,
+            is_demo=row.is_demo,
+            email=row.email,
+            role=row.role,
             profile_id=expected_profile_id,
-            is_active=account.is_active,
-            created_at=account.created_at,
-            session_id=auth_session.id,
+            is_active=row.is_active,
+            created_at=row.created_at,
+            session_id=row.session_id,
         )

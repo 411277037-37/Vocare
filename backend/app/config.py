@@ -99,6 +99,8 @@ class Settings:
     log_level: str = os.getenv("LOG_LEVEL", "INFO").upper()
     log_format: str = os.getenv("LOG_FORMAT", "json").lower()
     max_request_body_bytes: int = _env_int("MAX_REQUEST_BODY_BYTES", str(1024 * 1024))
+    # Requests one worker process handles at once before answering 503; 0 turns the limit off.
+    max_inflight_requests: int = _env_int("MAX_INFLIGHT_REQUESTS", "100")
     database_pool_size: int = _env_int("DATABASE_POOL_SIZE", "5")
     database_max_overflow: int = _env_int("DATABASE_MAX_OVERFLOW", "10")
     database_pool_timeout_seconds: int = _env_int("DATABASE_POOL_TIMEOUT_SECONDS", "10")

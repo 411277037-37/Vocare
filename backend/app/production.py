@@ -87,7 +87,10 @@ def validate_production_settings(s):
     require(bool(s.smtp_username), "SMTP_USERNAME")
     require(bool(s.smtp_password), "SMTP_PASSWORD")
     require(s.smtp_tls and s.smtp_port in {587, 2525}, "SMTP_TLS/SMTP_PORT")
-    require(bool(re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", s.smtp_from)) and not re.search(r"(^test@|@example\.|\.(test|invalid|localhost)$)", s.smtp_from, re.I), "SMTP_FROM")
+    # local@domain, where the domain has a dot that is neither its first nor its last character.
+    smtp_from = re.fullmatch(r"[^\s@]+@([^\s@]+)", s.smtp_from)
+    smtp_from_valid = bool(smtp_from) and "." in smtp_from.group(1)[1:-1]
+    require(smtp_from_valid and not re.search(r"(?:^test@)|(?:@example\.)|(?:\.(?:test|invalid|localhost)$)", s.smtp_from, re.I), "SMTP_FROM")
     require(bool(s.openai_api_key), "OPENAI_API_KEY")
     require(s.hsts_enabled, "HSTS_ENABLED")
     require(s.memory_storage_backend in {"disabled", "s3"}, "MEMORY_STORAGE_BACKEND")

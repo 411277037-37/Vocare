@@ -285,7 +285,9 @@ def _number(raw: Any) -> float:
         number = float(raw)
     elif isinstance(raw, str):
         # Shortcuts may format numbers with thousands separators or a trailing unit.
-        match = re.fullmatch(r"\s*(-?[\d,]*\.?\d+)\s*[^\d]*", raw)
+        # The two alternatives cannot overlap, so matching stays linear in the
+        # input length (the former [\d,]*\.?\d+ was quadratic on long digit runs).
+        match = re.fullmatch(r"\s*(-?(?:[\d,]*\.\d+|[\d,]*\d))\s*[^\d]*", raw)
         if not match:
             raise SampleRejected("value 必須是數字")
         number = float(match.group(1).replace(",", ""))

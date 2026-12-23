@@ -27,6 +27,8 @@ logger = logging.getLogger("vocare.http")
 REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
 MEMORY_IMAGE_UPLOAD_PATTERN = re.compile(r"^/api/v1/memory-moments/[0-9]+/image$")
 AVATAR_UPLOAD_PATH = "/api/v1/me/avatar"
+# Health checks and metrics must still answer while the API sheds load.
+OVERLOAD_EXEMPT_PATHS = frozenset({"/health", "/health/live", "/health/ready", "/metrics"})
 
 
 class JsonFormatter(logging.Formatter):
@@ -128,9 +130,44 @@ async def _request_body_exceeds_limit(request: Request) -> bool:
 
 
 class RequestControlsMiddleware(BaseHTTPMiddleware):
+    def __init__(self, app, max_inflight: int | None = None) -> None:
+        super().__init__(app)
+        self.max_inflight = settings.max_inflight_requests if max_inflight is None else max_inflight
+        self.inflight = 0
+
+    def _overloaded(self, request: Request) -> bool:
+        return (
+            self.max_inflight > 0
+            and self.inflight >= self.max_inflight
+            and request.url.path not in OVERLOAD_EXEMPT_PATHS
+        )
+
     async def dispatch(self, request: Request, call_next):
         started = time.perf_counter()
         code = 500
+        if self._overloaded(request):
+            # Answer at once instead of queueing work the client may abandon.
+            request.state.request_id = _request_id(request)
+            response = error_response(
+                request,
+                status_code=503,
+                code="overloaded",
+                message="伺服器目前忙碌，請稍後再試",
+                headers={"Retry-After": "1"},
+            )
+            self._set_headers(request, response)
+            logger.warning(
+                "request_rejected",
+                extra={
+                    "request_id": request.state.request_id,
+                    "method": safe_method(request),
+                    "route": "__overloaded__",
+                    "status_code": 503,
+                },
+            )
+            http_requests.labels(safe_method(request), "__overloaded__", "503").inc()
+            return response
+        self.inflight += 1
         http_inflight.inc()
         try:
             response = await self._dispatch(request, call_next)
@@ -142,6 +179,7 @@ class RequestControlsMiddleware(BaseHTTPMiddleware):
             http_requests.labels(method, route, str(code)).inc()
             http_latency.labels(method, route).observe(time.perf_counter() - started)
             http_inflight.dec()
+            self.inflight -= 1
 
     async def _dispatch(self, request: Request, call_next):
         request.state.request_id = _request_id(request)

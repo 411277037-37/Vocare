@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch, Mock
 
 from tests.http_client import TestClient
-from sqlalchemy import create_engine
+from app.database import create_database_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 
@@ -40,10 +40,9 @@ class VoCareApiTest(unittest.TestCase):
         is_ephemeral_pglite = os.getenv("VOCARE_TEST_EPHEMERAL_PGLITE") == "1"
         if not database_name.endswith("_test") and not is_ephemeral_pglite:
             raise RuntimeError("TEST_DATABASE_URL 必須指向名稱以 _test 結尾的測試資料庫")
-        connect_args = {"prepare_threshold": None} if is_ephemeral_pglite else {}
-        cls.engine = create_engine(
-            TEST_DATABASE_URL, pool_pre_ping=True, connect_args=connect_args
-        )
+        # The app's own engine settings, including the UTC session timezone, so
+        # the results do not depend on the test server's default timezone.
+        cls.engine = create_database_engine(TEST_DATABASE_URL)
         cls.session_factory = sessionmaker(
             bind=cls.engine, autoflush=False, expire_on_commit=False
         )
@@ -1176,6 +1175,88 @@ class VoCareApiTest(unittest.TestCase):
             self.assertEqual(
                 sorted(item["result"] for item in daily_logs),
                 ["allowed", "denied"],
+            )
+
+    def test_cors_headers_present_on_error_responses(self) -> None:
+        allowed_origin = main_module.settings.allowed_origins[0]
+        with TestClient(main_module.app) as client:
+            oversized = client.post(
+                "/api/v1/auth/login",
+                content=b"x" * (main_module.settings.max_request_body_bytes + 1),
+                headers={
+                    "Content-Type": "application/json",
+                    "Origin": allowed_origin,
+                },
+            )
+            self.assertEqual(oversized.status_code, 413)
+            self.assertEqual(
+                oversized.headers.get("access-control-allow-origin"),
+                allowed_origin,
+            )
+            self.assertEqual(
+                oversized.headers.get("access-control-allow-credentials"),
+                "true",
+            )
+
+            disallowed = client.post(
+                "/api/v1/auth/login",
+                content=b"x" * (main_module.settings.max_request_body_bytes + 1),
+                headers={
+                    "Content-Type": "application/json",
+                    "Origin": "https://untrusted.example",
+                },
+            )
+            self.assertEqual(disallowed.status_code, 413)
+            self.assertIsNone(
+                disallowed.headers.get("access-control-allow-origin")
+            )
+
+            with patch.object(
+                main_module,
+                "check_database",
+                side_effect=RuntimeError("unexpected failure"),
+            ):
+                server_error = client.get(
+                    "/health/ready",
+                    headers={"Origin": allowed_origin},
+                )
+            self.assertEqual(server_error.status_code, 503)
+            self.assertEqual(
+                server_error.headers.get("access-control-allow-origin"),
+                allowed_origin,
+            )
+
+            registered = client.post(
+                "/api/v1/auth/register/senior",
+                json={
+                    "name": "CORS錯誤測試",
+                    "birth_date": None,
+                    "phone": None,
+                    "preferred_language": "zh-TW",
+                    "email": "cors-error-test@example.com",
+                    "password": "ErrorTestPassword123!",
+                },
+            ).json()
+            with patch.object(
+                main_module.service,
+                "list_accessible_seniors",
+                side_effect=RuntimeError("boom"),
+            ):
+                internal_error = client.get(
+                    "/api/v1/seniors",
+                    headers={
+                        "Authorization": f"Bearer {registered['access_token']}",
+                        "Origin": allowed_origin,
+                    },
+                )
+            self.assertEqual(internal_error.status_code, 500)
+            self.assertEqual(
+                internal_error.headers.get("access-control-allow-origin"),
+                allowed_origin,
+            )
+            self.assertEqual(
+                internal_error.headers.get("access-control-allow-credentials"),
+                "true",
             )
 
 
