@@ -982,7 +982,7 @@ test("senior home: two clean actions retain keyboard access and settings at mobi
 
       await expect(home.getByText("設定與隱私", { exact: true })).toHaveCount(0);
       // The unchanged illustration contains each large title once; no overlay label remains.
-      await expect(home.locator(".face-preview-art")).toHaveAttribute("src", "/vocare-first-screen-mouth.png");
+      await expect(home.locator(".face-preview-art")).toHaveAttribute("src", "/vocare-first-screen-mouth.webp");
       await expect(actions.locator("span")).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       for (const name of ["更多功能", "打電話"]) {

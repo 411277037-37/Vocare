@@ -282,7 +282,7 @@ test('a photo chat opened from the album ends with its dialog; the next general 
 test('the home screen switches between the drawn face and the VoCare 陪伴員 after one explanation', async () => {
   window.localStorage.clear(); companionConfigured = true;
   await act(async () => root.render(createElement(AuthenticatedPage))); await flush();
-  const drawn = () => container.querySelector('.face-preview-art')?.getAttribute('src') === '/vocare-first-screen-mouth.png';
+  const drawn = () => container.querySelector('.face-preview-art')?.getAttribute('src') === '/vocare-first-screen-mouth.webp';
   const scene = () => container.querySelector('.avatar-scene');
   assert.ok(drawn()); assert.ok(container.querySelector('.blink-eyes')); assert.equal(scene(), null);
   await click('真人陪伴');
@@ -365,7 +365,7 @@ test('without the face service the drawn face stays and says why', async () => {
   window.localStorage.clear(); companionConfigured = false;
   await act(async () => root.render(createElement(AuthenticatedPage))); await flush();
   await click('真人陪伴');
-  assert.equal(container.querySelector('.face-preview-art').getAttribute('src'), '/vocare-first-screen-mouth.png');
+  assert.equal(container.querySelector('.face-preview-art').getAttribute('src'), '/vocare-first-screen-mouth.webp');
   assert.equal(container.querySelector('.avatar-scene'), null);
   assert.doesNotMatch(document.body.textContent, /要開啟真人陪伴嗎/);
   assert.match(document.body.textContent, /沒有設定真人陪伴服務/);

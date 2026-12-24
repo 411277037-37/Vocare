@@ -3658,7 +3658,7 @@ function HomePage({ session, seniorId, familyMemberId, seniorName, familyName }:
         </div>
         <div className="avatar-scene-veil" aria-hidden="true" />
       </div> : <div className="face-art-stage">
-        <img className="face-preview-art" src="/vocare-first-screen-mouth.png" alt="VoCare 陪伴首頁：會自然眨動的紫色眼睛、藍紫色聲波嘴巴、更多功能與打電話" />
+        <img className="face-preview-art" src="/vocare-first-screen-mouth.webp" alt="VoCare 陪伴首頁：會自然眨動的紫色眼睛、藍紫色聲波嘴巴、更多功能與打電話" />
         <div className={`blink-eyes${isBlinking ? " is-blinking" : ""}`} aria-hidden="true">
           <span className="blink-eye blink-eye-left">
             <i className="blink-lid blink-lid-top"><b /></i>

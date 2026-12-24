@@ -108,12 +108,12 @@ button:focus-visible { outline: 3px solid #514176; outline-offset: 3px; }
 .blink-eye-left { left: 19.8%; width: 24.4%; }
 .blink-eye-right { left: 56.7%; width: 25.9%; }
 .blink-lid { position: absolute; z-index: 1; left: -2%; width: 104%; height: 52%; overflow: hidden; transform: scaleY(0); will-change: transform; }
-.blink-lid b { position: absolute; display: block; width: 394.1%; height: 667.8%; background: url("/vocare-first-screen-mouth.png") 0 0 / 100% 100% no-repeat; }
+.blink-lid b { position: absolute; display: block; width: 394.1%; height: 667.8%; background: url("/vocare-first-screen-mouth.webp") 0 0 / 100% 100% no-repeat; }
 .blink-eye-left .blink-lid b { left: -76.1%; top: -53.4%; }
 .blink-eye-right .blink-lid b { width: 371.3%; left: -208.6%; top: -53.4%; }
 .blink-lid-top { top: 0; transform-origin: top; }
 .blink-lid-bottom { bottom: 0; transform-origin: bottom; }
-.blink-closed-line { position: absolute; z-index: 2; inset: 0; opacity: 0; background: url("/vocare-first-screen-mouth.png") 0 0 / 410% 347.3% no-repeat; clip-path: polygon(7% 47%, 25% 49%, 50% 51%, 75% 49%, 93% 46%, 93% 54%, 75% 56%, 50% 58%, 25% 56%, 7% 53%); }
+.blink-closed-line { position: absolute; z-index: 2; inset: 0; opacity: 0; background: url("/vocare-first-screen-mouth.webp") 0 0 / 410% 347.3% no-repeat; clip-path: polygon(7% 47%, 25% 49%, 50% 51%, 75% 49%, 93% 46%, 93% 54%, 75% 56%, 50% 58%, 25% 56%, 7% 53%); }
 .blink-eye-left .blink-closed-line { background-position: 26.4% 32.9%; }
 .blink-eye-right .blink-closed-line { background-size: 386.2% 347.3%; background-position: 76.5% 32.9%; }
 .blink-eyes.is-blinking .blink-lid-top { animation: vocare-lid-top 360ms ease-in-out both; }

@@ -207,8 +207,9 @@ def health() -> dict[str, str]:
     }
 
 
+# async: it does no blocking work, so it must not wait for a free worker thread.
 @app.get("/health/live", tags=["System"])
-def health_live() -> dict[str, str]:
+async def health_live() -> dict[str, str]:
     return {
         "status": "ok",
         "service": settings.app_name,
