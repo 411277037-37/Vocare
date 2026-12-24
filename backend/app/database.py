@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from contextlib import contextmanager
+from functools import lru_cache
 from typing import Iterator
 
 from sqlalchemy import create_engine, text
@@ -77,14 +78,24 @@ def check_database(database_engine: Engine | None = None) -> None:
         connection.execute(text("SELECT 1"))
 
 
-def check_schema_revision(database_engine: Engine | None = None) -> None:
+@lru_cache(maxsize=1)
+def required_schema_heads() -> tuple[str, ...]:
+    """Migration heads shipped with this process.
+
+    The files cannot change while the process runs, so they are read once.
+    Reading them on every readiness probe took most of the probe's time.
+    """
     from pathlib import Path
     from alembic.config import Config
     from alembic.script import ScriptDirectory
     root = Path(__file__).resolve().parents[1]
     config = Config(root / "alembic.ini")
     config.set_main_option("script_location", str(root / "alembic"))
-    required = ScriptDirectory.from_config(config).get_heads()
+    return tuple(ScriptDirectory.from_config(config).get_heads())
+
+
+def check_schema_revision(database_engine: Engine | None = None) -> None:
+    required = list(required_schema_heads())
     with (database_engine or engine).connect() as connection:
         current = list(connection.scalars(text("SELECT version_num FROM alembic_version")))
         if len(required) != 1 or current != required:
